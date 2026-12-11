@@ -1,6 +1,6 @@
 // Bump BUILD on every deploy: it names the cache, so a new deploy installs a new worker,
 // activate() drops the old cache, and the page reloads itself once the new worker takes control.
-const BUILD = "2026-12-11T2002";
+const BUILD = "2026-12-11T2003";
 const CACHE = "my3go-" + BUILD;
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
 const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "sim.js", "stickers.js", "stickers-all-1.js", "stickers-all-2.js", "extra.js", "figs2.js", "figs3_np.js", "figs3_photo.js", "figs3_tech.js", "clark.js", "clark_figs.js", "summ.js", "figs_gen1.js", "figs_gen2.js", "figs_gen3.js", "figs_gen4.js", "figs_gen5.js", "figs_gen6.js", "figs_gen7.js", "figs_gen8.js", "figs_gen9.js", "figs_gen10.js", "figs_gen11.js", "figs_gen12.js", "figs_gen13.js", "figs_gen14.js", "figs_gen15.js", "figs_gen16.js", "figs_gen17.js", "figs_gen18.js", "figs_gen19.js", "figs_gen20.js", "figs_gen21.js", "figs_gen22.js", "figs_gen23.js", "figs_gen24.js", "figs_gen25.js", "figs_gen26.js", "figs_gen27.js", "figs_gen28.js", "figs_gen29.js", "figs_gen30.js", "figs_gen31.js", "figs_gen32.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
@@ -17,13 +17,27 @@ self.addEventListener("activate", (e) => {
 const CREDIT = '<div id="hk-credit" style="position:fixed;bottom:3px;left:0;right:0;text-align:center;font-size:10px;font-family:system-ui,sans-serif;opacity:.45;pointer-events:none;z-index:99999;direction:ltr;line-height:1.4">Designed by R.t:Hassan kmal</div>';
 const TAG = '<script src="figs2.js" defer></' + 'script><script src="figs3_np.js" defer></' + 'script><script src="figs3_photo.js" defer></' + 'script><script src="figs3_tech.js" defer></' + 'script><script src="extra.js" defer></' + 'script><script src="clark.js" defer></' + 'script><script src="clark_figs.js" defer></' + 'script><script src="summ.js" defer></' + 'script>';
 const GENTAG = '<script src="figs_gen1.js" defer></' + 'script><script src="figs_gen2.js" defer></' + 'script><script src="figs_gen3.js" defer></' + 'script><script src="figs_gen4.js" defer></' + 'script><script src="figs_gen5.js" defer></' + 'script><script src="figs_gen6.js" defer></' + 'script><script src="figs_gen7.js" defer></' + 'script><script src="figs_gen8.js" defer></' + 'script><script src="figs_gen9.js" defer></' + 'script><script src="figs_gen10.js" defer></' + 'script><script src="figs_gen11.js" defer></' + 'script><script src="figs_gen12.js" defer></' + 'script>' + '<script src="figs_gen13.js" defer></' + 'script><script src="figs_gen14.js" defer></' + 'script><script src="figs_gen15.js" defer></' + 'script><script src="figs_gen16.js" defer></' + 'script><script src="figs_gen17.js" defer></' + 'script><script src="figs_gen18.js" defer></' + 'script><script src="figs_gen19.js" defer></' + 'script><script src="figs_gen20.js" defer></' + 'script><script src="figs_gen21.js" defer></' + 'script><script src="figs_gen22.js" defer></' + 'script><script src="figs_gen23.js" defer></' + 'script><script src="figs_gen24.js" defer></' + 'script><script src="figs_gen25.js" defer></' + 'script><script src="figs_gen26.js" defer></' + 'script><script src="figs_gen27.js" defer></' + 'script><script src="figs_gen28.js" defer></' + 'script><script src="figs_gen29.js" defer></' + 'script><script src="figs_gen30.js" defer></' + 'script><script src="figs_gen31.js" defer></' + 'script><script src="figs_gen32.js" defer></' + 'script>';
-const SWFIX = '<script>(function(){if(!("serviceWorker" in navigator)||location.protocol!=="https:")return;'
-  + 'document.documentElement.setAttribute("data-build","' + BUILD + '");'
-  + 'navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){'
-  + 'r.update().catch(function(){});'
-  + 'setInterval(function(){r.update().catch(function(){})},60000);'
-  + 'document.addEventListener("visibilitychange",function(){if(!document.hidden)r.update().catch(function(){})});'
-  + '}).catch(function(){})})()</' + 'script>';
+const SWFIX = '<script>(function(){'
+  + 'if(!("serviceWorker" in navigator)||location.protocol!=="https:")return;'
+  + 'var CUR="' + BUILD + '";'
+  + 'document.documentElement.setAttribute("data-build",CUR);'
+  + 'navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update().catch(function(){})}).catch(function(){});'
+  + 'function probe(){'
+  + 'fetch("sw.js?probe="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){'
+  + 'var m=/const BUILD = "([^"]+)"/.exec(t);'
+  + 'if(!m||m[1]===CUR)return;'
+  + 'var guard="my3go.upd";if(sessionStorage.getItem(guard)===m[1])return;'
+  + 'sessionStorage.setItem(guard,m[1]);'
+  + 'caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("my3go")===0}).map(function(k){return caches.delete(k)}))})'
+  + '.then(function(){return navigator.serviceWorker.getRegistration()})'
+  + '.then(function(rg){return rg&&rg.unregister()})'
+  + '.then(function(){location.reload()}).catch(function(){location.reload()});'
+  + '}).catch(function(){});'
+  + '}'
+  + 'setTimeout(probe,3000);setInterval(probe,30000);'
+  + 'document.addEventListener("visibilitychange",function(){if(!document.hidden)probe()});'
+  + 'window.addEventListener("online",probe);'
+  + '})()</' + 'script>';
 const FIXSTYLE = '<style>.pic{padding-top:36px}.pic .vexp{top:0;right:10px}.trfade{opacity:.55;font-size:.92em}</style>';
 function inject(res, req) {
   if (!res || !res.ok || req.mode !== "navigate") return Promise.resolve(res);
