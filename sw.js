@@ -1,8 +1,14 @@
-const CACHE = "my3go-v43";
+// Bump BUILD on every deploy: it names the cache, so a new deploy installs a new worker,
+// activate() drops the old cache, and the page reloads itself once the new worker takes control.
+const BUILD = "2026-12-11T2000";
+const CACHE = "my3go-" + BUILD;
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
 const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "sim.js", "stickers.js", "stickers-all-1.js", "stickers-all-2.js", "extra.js", "figs2.js", "figs3_np.js", "figs3_photo.js", "figs3_tech.js", "clark.js", "clark_figs.js", "summ.js", "figs_gen1.js", "figs_gen2.js", "figs_gen3.js", "figs_gen4.js", "figs_gen5.js", "figs_gen6.js", "figs_gen7.js", "figs_gen8.js", "figs_gen9.js", "figs_gen10.js", "figs_gen11.js", "figs_gen12.js", "figs_gen13.js", "figs_gen14.js", "figs_gen15.js", "figs_gen16.js", "figs_gen17.js", "figs_gen18.js", "figs_gen19.js", "figs_gen20.js", "figs_gen21.js", "figs_gen22.js", "figs_gen23.js", "figs_gen24.js", "figs_gen25.js", "figs_gen26.js", "figs_gen27.js", "figs_gen28.js", "figs_gen29.js", "figs_gen30.js", "figs_gen31.js", "figs_gen32.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map(a=>new Request(a,{cache:"reload"})))).then(() => self.skipWaiting()));
+});
+self.addEventListener("message", (e) => {
+  if (e.data === "build" && e.source) e.source.postMessage({ build: BUILD });
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k.startsWith("my3go-")).map((k) => caches.delete(k)))).then(() => self.clients.claim()).then(() => caches.open(CACHE).then((c) => c.addAll(REST.map(a=>new Request(a,{cache:"reload"})))).catch(() => {})));
@@ -11,7 +17,13 @@ self.addEventListener("activate", (e) => {
 const CREDIT = '<div id="hk-credit" style="position:fixed;bottom:3px;left:0;right:0;text-align:center;font-size:10px;font-family:system-ui,sans-serif;opacity:.45;pointer-events:none;z-index:99999;direction:ltr;line-height:1.4">Designed by R.t:Hassan kmal</div>';
 const TAG = '<script src="figs2.js" defer></' + 'script><script src="figs3_np.js" defer></' + 'script><script src="figs3_photo.js" defer></' + 'script><script src="figs3_tech.js" defer></' + 'script><script src="extra.js" defer></' + 'script><script src="clark.js" defer></' + 'script><script src="clark_figs.js" defer></' + 'script><script src="summ.js" defer></' + 'script>';
 const GENTAG = '<script src="figs_gen1.js" defer></' + 'script><script src="figs_gen2.js" defer></' + 'script><script src="figs_gen3.js" defer></' + 'script><script src="figs_gen4.js" defer></' + 'script><script src="figs_gen5.js" defer></' + 'script><script src="figs_gen6.js" defer></' + 'script><script src="figs_gen7.js" defer></' + 'script><script src="figs_gen8.js" defer></' + 'script><script src="figs_gen9.js" defer></' + 'script><script src="figs_gen10.js" defer></' + 'script><script src="figs_gen11.js" defer></' + 'script><script src="figs_gen12.js" defer></' + 'script>' + '<script src="figs_gen13.js" defer></' + 'script><script src="figs_gen14.js" defer></' + 'script><script src="figs_gen15.js" defer></' + 'script><script src="figs_gen16.js" defer></' + 'script><script src="figs_gen17.js" defer></' + 'script><script src="figs_gen18.js" defer></' + 'script><script src="figs_gen19.js" defer></' + 'script><script src="figs_gen20.js" defer></' + 'script><script src="figs_gen21.js" defer></' + 'script><script src="figs_gen22.js" defer></' + 'script><script src="figs_gen23.js" defer></' + 'script><script src="figs_gen24.js" defer></' + 'script><script src="figs_gen25.js" defer></' + 'script><script src="figs_gen26.js" defer></' + 'script><script src="figs_gen27.js" defer></' + 'script><script src="figs_gen28.js" defer></' + 'script><script src="figs_gen29.js" defer></' + 'script><script src="figs_gen30.js" defer></' + 'script><script src="figs_gen31.js" defer></' + 'script><script src="figs_gen32.js" defer></' + 'script>';
-const SWFIX = '<script>if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){if(r)r.update()}).catch(function(){})}</' + 'script>';
+const SWFIX = '<script>(function(){if(!("serviceWorker" in navigator)||location.protocol!=="https:")return;'
+  + 'document.documentElement.setAttribute("data-build","' + BUILD + '");'
+  + 'navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){'
+  + 'r.update().catch(function(){});'
+  + 'setInterval(function(){r.update().catch(function(){})},60000);'
+  + 'document.addEventListener("visibilitychange",function(){if(!document.hidden)r.update().catch(function(){})});'
+  + '}).catch(function(){})})()</' + 'script>';
 const FIXSTYLE = '<style>.pic{padding-top:36px}.pic .vexp{top:0;right:10px}.trfade{opacity:.55;font-size:.92em}</style>';
 function inject(res, req) {
   if (!res || !res.ok || req.mode !== "navigate") return Promise.resolve(res);
@@ -34,6 +46,19 @@ function inject(res, req) {
   });
 }
 // network first (fresh content when online), cache fallback (works offline)
+// A page load must never be answered from a stale edge or disk copy. GitHub Pages serves HTML
+// through a CDN with a ten-minute TTL, so the navigation is fetched from a URL that carries the
+// build stamp: a new build is a new URL, which the CDN cannot have cached.
+function freshNav() {
+  return fetch("./index.html?b=" + BUILD, { cache: "no-store" }).then((res) => {
+    if (res && res.ok) {
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => { c.put("./", copy.clone()); c.put("index.html", copy); }).catch(() => {});
+      return res;
+    }
+    return res;
+  });
+}
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
@@ -41,12 +66,14 @@ self.addEventListener("fetch", (e) => {
   // pronunciation, any API) is network only: if it fails it must fail, never be answered with a
   // cached response for a different query or with the app page.
   if (url.origin !== location.origin) return;
-  e.respondWith(fetch(e.request, { cache: "no-store" }).then((res) => {
-    if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
+  const isNav = e.request.mode === "navigate";
+  const net = isNav ? freshNav() : fetch(e.request, { cache: "no-store" });
+  e.respondWith(net.then((res) => {
+    if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {}); }
     return inject(res, e.request);
   }).catch(() => caches.match(e.request).then((hit) => inject(hit, e.request)).then((r) => {
     if (r) return r;
-    if (e.request.mode === "navigate") return caches.match("./").then((h) => inject(h, e.request));
+    if (isNav) return caches.match("./").then((h) => inject(h, e.request));
     return Response.error();
   })));
 });
