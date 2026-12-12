@@ -1,9 +1,9 @@
 // Bump BUILD on every deploy: it names the cache, so a new deploy installs a new worker,
 // activate() drops the old cache, and the page reloads itself once the new worker takes control.
-const BUILD = "2026-12-11T2004";
+const BUILD = "2026-12-12T1345";
 const CACHE = "my3go-" + BUILD;
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
-const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "sim.js", "stickers.js", "stickers-all-1.js", "stickers-all-2.js", "extra.js", "figs2.js", "figs3_np.js", "figs3_photo.js", "figs3_tech.js", "clark.js", "clark_figs.js", "summ.js", "figs_gen1.js", "figs_gen2.js", "figs_gen3.js", "figs_gen4.js", "figs_gen5.js", "figs_gen6.js", "figs_gen7.js", "figs_gen8.js", "figs_gen9.js", "figs_gen10.js", "figs_gen11.js", "figs_gen12.js", "figs_gen13.js", "figs_gen14.js", "figs_gen15.js", "figs_gen16.js", "figs_gen17.js", "figs_gen18.js", "figs_gen19.js", "figs_gen20.js", "figs_gen21.js", "figs_gen22.js", "figs_gen23.js", "figs_gen24.js", "figs_gen25.js", "figs_gen26.js", "figs_gen27.js", "figs_gen28.js", "figs_gen29.js", "figs_gen30.js", "figs_gen31.js", "figs_gen32.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
+const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "sim.js", "stickers.js", "stickers-all-1.js", "stickers-all-2.js", "extra.js", "figs2.js", "figs3_np.js", "figs3_photo.js", "figs3_tech.js", "clark.js", "clark_figs.js", "summ.js", "notes-ar.js", "na-ct.js", "na-bio.js", "na-np.js", "na-photo.js", "na-tech.js", "figs_gen1.js", "figs_gen2.js", "figs_gen3.js", "figs_gen4.js", "figs_gen5.js", "figs_gen6.js", "figs_gen7.js", "figs_gen8.js", "figs_gen9.js", "figs_gen10.js", "figs_gen11.js", "figs_gen12.js", "figs_gen13.js", "figs_gen14.js", "figs_gen15.js", "figs_gen16.js", "figs_gen17.js", "figs_gen18.js", "figs_gen19.js", "figs_gen20.js", "figs_gen21.js", "figs_gen22.js", "figs_gen23.js", "figs_gen24.js", "figs_gen25.js", "figs_gen26.js", "figs_gen27.js", "figs_gen28.js", "figs_gen29.js", "figs_gen30.js", "figs_gen31.js", "figs_gen32.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map(a=>new Request(a,{cache:"reload"})))).then(() => self.skipWaiting()));
 });
@@ -56,7 +56,9 @@ function inject(res, req) {
         out4.replace(/(<script src="clark_figs\.js[^"]*" defer><\/script>)/, FIXSTYLE + "$1" + GENTAG) :
         (out4.includes("</body>") ? out4.replace("</body>", FIXSTYLE + GENTAG + "</body>") : out4 + FIXSTYLE + GENTAG));
     const out6 = out5.includes("updateViaCache") ? out5 : (out5.includes("</body>") ? out5.replace("</body>", SWFIX + "</body>") : out5 + SWFIX);
-    return new Response(out6, { status: res.status, statusText: res.statusText, headers: h });
+    const NATAG = '<script src="na-ct.js" defer></' + 'script><script src="na-bio.js" defer></' + 'script><script src="na-np.js" defer></' + 'script><script src="na-photo.js" defer></' + 'script><script src="na-tech.js" defer></' + 'script><script src="notes-ar.js" defer></' + 'script>';
+    const out7 = out6.includes("notes-ar.js") ? out6 : (out6.includes("</body>") ? out6.replace("</body>", NATAG + "</body>") : out6 + NATAG);
+    return new Response(out7, { status: res.status, statusText: res.statusText, headers: h });
   });
 }
 // network first (fresh content when online), cache fallback (works offline)
