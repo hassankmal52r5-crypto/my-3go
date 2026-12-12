@@ -29,6 +29,7 @@
 
   var OLD = window.notes; /* whatever was there before us: auto key points, or summ.js */
   var WAITING = {};       /* subject -> array of callbacks waiting on that file */
+  var FAILED = {};        /* subject whose file could not be fetched: never retry in a loop */
 
   function groupOf(sid) {
     var m = /^(ct|bio|np|photo|tech)\d/.exec(String(sid || ''));
@@ -36,19 +37,19 @@
   }
 
   function loadGroup(g, cb) {
-    if (!g) return cb();
+    if (!g || FAILED[g]) return cb(false);
     if (WAITING[g]) { WAITING[g].push(cb); return; }
     WAITING[g] = [cb];
     var s = document.createElement('script');
     s.src = 'na-' + g + '.js';
     s.async = true;
-    var done = function () {
+    var done = function (ok) {
       var q = WAITING[g] || [];
       delete WAITING[g];
-      for (var i = 0; i < q.length; i++) { try { q[i](); } catch (e) {} }
+      for (var i = 0; i < q.length; i++) { try { q[i](ok); } catch (e) {} }
     };
-    s.onload = done;
-    s.onerror = done;
+    s.onload = function () { done(true); };
+    s.onerror = function () { FAILED[g] = 1; done(false); };
     document.head.appendChild(s);
   }
 
@@ -94,8 +95,9 @@
     if (ready) return ready;
     /* first visit to this subject: fetch its prose file once, then redraw if he is still here */
     var g = groupOf(sid);
-    if (!g) return oldNotes(sid);
-    loadGroup(g, function () {
+    if (!g || FAILED[g]) return oldNotes(sid);
+    loadGroup(g, function (ok) {
+      if (!ok) return;
       try {
         if (typeof cur !== 'undefined' && cur === sid && typeof tab !== 'undefined' && tab === 'notes' && typeof render === 'function') render();
       } catch (e) {}
