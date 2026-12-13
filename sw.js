@@ -1,6 +1,6 @@
 // Bump BUILD on every deploy: it names the cache, so a new deploy installs a new worker,
 // activate() drops the old cache, and the page reloads itself once the new worker takes control.
-const BUILD = "2026-12-13T1225";
+const BUILD = "2026-12-13T1235";
 const CACHE = "my3go-" + BUILD;
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
 const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "sim.js", "stickers.js", "stickers-all-1.js", "stickers-all-2.js", "extra.js", "figs2.js", "figs3_np.js", "figs3_photo.js", "figs3_tech.js", "clark.js", "clark_figs.js", "summ.js", "notes-ar.js", "appextras.js", "ne-mri.js", "figs_gen1.js", "figs_gen2.js", "figs_gen3.js", "figs_gen4.js", "figs_gen5.js", "figs_gen6.js", "figs_gen7.js", "figs_gen8.js", "figs_gen9.js", "figs_gen10.js", "figs_gen11.js", "figs_gen12.js", "figs_gen13.js", "figs_gen14.js", "figs_gen15.js", "figs_gen16.js", "figs_gen17.js", "figs_gen18.js", "figs_gen19.js", "figs_gen20.js", "figs_gen21.js", "figs_gen22.js", "figs_gen23.js", "figs_gen24.js", "figs_gen25.js", "figs_gen26.js", "figs_gen27.js", "figs_gen28.js", "figs_gen29.js", "figs_gen30.js", "figs_gen31.js", "figs_gen32.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
@@ -38,6 +38,7 @@ const SWFIX = '<script>(function(){'
   + 'document.addEventListener("visibilitychange",function(){if(!document.hidden)probe()});'
   + 'window.addEventListener("online",probe);'
   + '})()</' + 'script>';
+const MASK = "<style id=\"jl-mask-css\">html.jl-loading body{visibility:hidden!important}html.jl-loading::before{content:\"\";position:fixed;inset:0;background:#f7f9fc;z-index:2147483000}html.jl-loading::after{content:\"Preparing your lectures...\";position:fixed;top:45%;left:0;right:0;text-align:center;font:600 17px/1.5 system-ui,-apple-system,sans-serif;color:#334155;z-index:2147483001;animation:jlpulse 1.3s ease-in-out infinite}@keyframes jlpulse{0%,100%{opacity:.35}50%{opacity:1}}</style><script id=\"jl-mask-boot\">(function(){var d=document.documentElement;d.className+=\" jl-loading\";var done=false;window.jlReady=function(){if(done)return;done=true;d.className=d.className.replace(/\\s*jl-loading/g,\"\")};window.addEventListener(\"load\",function(){setTimeout(window.jlReady,400)});setTimeout(window.jlReady,15000)})();</script>";
 const FIXSTYLE = '<style>.pic{padding-top:36px}.pic .vexp{top:0;right:10px}.trfade{opacity:.55;font-size:.92em}</style>';
 function inject(res, req) {
   if (!res || !res.ok || req.mode !== "navigate") return Promise.resolve(res);
@@ -45,6 +46,8 @@ function inject(res, req) {
   if (!ct.includes("text/html")) return Promise.resolve(res);
   const h = res.headers;
   return res.text().then((html) => {
+    // loading mask first: it must be in the document before anything paints
+    if (!html.includes("jl-mask-css") && /<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (m) { return m + MASK; });
     const out = html.includes("figs2.js") ? html : (html.includes("</body>") ? html.replace("</body>", TAG + "</body>") : html + TAG);
     const out2 = out.includes("summ.js") ? out : out.replace("</body>", '<script src="summ.js" defer></' + 'script></body>');
   const out3 = out2.includes("hk-credit") ? out2 : (out2.includes("</body>") ? out2.replace("</body>", CREDIT + "</body>") : out2 + CREDIT);
@@ -56,7 +59,7 @@ function inject(res, req) {
         out4.replace(/(<script src="clark_figs\.js[^"]*" defer><\/script>)/, FIXSTYLE + "$1" + GENTAG) :
         (out4.includes("</body>") ? out4.replace("</body>", FIXSTYLE + GENTAG + "</body>") : out4 + FIXSTYLE + GENTAG));
     const out6 = out5.includes("updateViaCache") ? out5 : (out5.includes("</body>") ? out5.replace("</body>", SWFIX + "</body>") : out5 + SWFIX);
-    const NATAG = '<script src="notes-ar.js" defer></' + 'script><script src="appextras.js?v=6" defer></' + 'script>';
+    const NATAG = '<script src="notes-ar.js" defer></' + 'script><script src="appextras.js?v=7" defer></' + 'script>';
     const out7 = out6.includes("notes-ar.js") ? out6 : (out6.includes("</body>") ? out6.replace("</body>", NATAG + "</body>") : out6 + NATAG);
     return new Response(out7, { status: res.status, statusText: res.statusText, headers: h });
   });
