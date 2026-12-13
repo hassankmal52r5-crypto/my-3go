@@ -8,6 +8,7 @@
     try {
       if (typeof DATA === 'undefined' || !DATA) return false;
       if (!DATA.ct4) DATA.ct4 = CT4;
+      if (!DATA.ct4.name) DATA.ct4.name = (typeof SUBJECTS !== 'undefined' && SUBJECTS.ct && SUBJECTS.ct.name) || 'Basic CT Radiography';
       if (typeof SUBJECTS !== 'undefined' && SUBJECTS.ct && SUBJECTS.ct.titles &&
           SUBJECTS.ct.titles.indexOf(TITLE) < 0) SUBJECTS.ct.titles.push(TITLE);
       return true;
@@ -41,6 +42,7 @@
     try {
       if (typeof DATA === 'undefined' || !DATA) return false;
       if (!DATA.mri1) DATA.mri1 = LEC;
+      if (!DATA.mri1.name) DATA.mri1.name = SUBJ.name;
       if (typeof SUBJECTS !== 'undefined' && SUBJECTS) {
         if (!SUBJECTS.mri) SUBJECTS.mri = SUBJ;
         if (!SUBJECTS.mri.name) SUBJECTS.mri.name = SUBJ.name;
@@ -71,6 +73,7 @@
     try {
       if (typeof DATA === 'undefined' || !DATA) return false;
       if (!DATA.bio4) DATA.bio4 = LEC;
+      if (!DATA.bio4.name) DATA.bio4.name = (typeof SUBJECTS !== 'undefined' && SUBJECTS.bio && SUBJECTS.bio.name) || 'Radiobiology';
       if (window.__CT4 && !DATA.ct4) { DATA.ct4 = window.__CT4;
         if (SUBJECTS.ct && SUBJECTS.ct.titles && SUBJECTS.ct.titles.indexOf(window.__CT4TITLE) < 0) SUBJECTS.ct.titles.push(window.__CT4TITLE); }
       if (typeof SUBJECTS !== 'undefined' && SUBJECTS && SUBJECTS.bio && SUBJECTS.bio.titles &&
