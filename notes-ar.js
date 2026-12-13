@@ -1,18 +1,21 @@
-/* Notes tab for my-3go: connected Arabic prose as the default view.
-   The prose lives in na-<subject>.js and is fetched only when a lecture's Notes tab is opened,
-   so it never sits in the boot path of the app. [[n]] in the text = slide number of the deck.
-   The previous Notes view (auto key points, or the English smart summary from summ.js) is kept
-   collapsed behind one tap. His own saved items stay below the written notes. */
+/* Notes tab for my-3go: English prose with one short Arabic line where the concept actually trips
+   students up. Prose lives in ne-<subject>.js (English) and na-<subject>.js (Arabic, the older
+   version, used only where the English one is not written yet); both load on demand when a
+   lecture's Notes tab is opened, so nothing sits in the app's boot path.
+   [[n]] in the text = slide number of the deck. */
 (function () {
   if (window.__naBoot) return;
   window.__naBoot = 1;
 
   var css = [
     '.naprose{padding:6px 16px 12px}',
-    '.naprose .ph{font-size:15px;font-weight:800;color:#4f46e5;margin:20px 0 7px;line-height:1.5}',
+    '.naprose .ph{font-size:15px;font-weight:800;color:#4f46e5;margin:20px 0 7px;line-height:1.45}',
     '.naprose .ph:first-child{margin-top:4px}',
     '.naprose .pp{font-size:16px;line-height:2;color:#1f2937;margin:0 0 11px;text-align:start}',
+    '.naprose.en .pp{font-size:15.5px;line-height:1.75;text-align:left}',
     '.naprose .sn{font-size:10px;color:#6d28d9;font-weight:800;vertical-align:super;padding:0 1px;opacity:.9}',
+    '.naprose .naar{margin:0 0 14px;padding:9px 12px;background:#f5f3ff;border-left:3px solid #7c3aed;border-radius:10px;font-size:14.5px;line-height:1.85;color:#4c1d95;direction:rtl;text-align:right}',
+    '.naprose .naar b{font-weight:800}',
     '.nahead{display:flex;align-items:center;justify-content:space-between;gap:8px;direction:rtl}',
     '.naload{padding:22px 16px;text-align:center;direction:rtl;color:var(--muted);font-size:14px}',
     '.naold{margin-top:14px}',
@@ -28,8 +31,8 @@
   (document.head || document.documentElement).appendChild(st);
 
   var OLD = window.notes; /* whatever was there before us: auto key points, or summ.js */
-  var WAITING = {};       /* subject -> array of callbacks waiting on that file */
-  var FAILED = {};        /* subject whose file could not be fetched: never retry in a loop */
+  var WAITING = {};       /* subject -> callbacks waiting on its files */
+  var FAILED = {};        /* subject whose files could not be fetched: never retry in a loop */
 
   function groupOf(sid) {
     var m = /^(ct|bio|np|photo|tech)\d/.exec(String(sid || ''));
@@ -40,17 +43,23 @@
     if (!g || FAILED[g]) return cb(false);
     if (WAITING[g]) { WAITING[g].push(cb); return; }
     WAITING[g] = [cb];
-    var s = document.createElement('script');
-    s.src = 'na-' + g + '.js';
-    s.async = true;
+    var pending = 2, okAny = false;
     var done = function (ok) {
+      if (ok) okAny = true;
+      if (--pending > 0) return;
       var q = WAITING[g] || [];
       delete WAITING[g];
-      for (var i = 0; i < q.length; i++) { try { q[i](ok); } catch (e) {} }
+      if (!okAny) FAILED[g] = 1;
+      for (var i = 0; i < q.length; i++) { try { q[i](okAny); } catch (e) {} }
     };
-    s.onload = function () { done(true); };
-    s.onerror = function () { FAILED[g] = 1; done(false); };
-    document.head.appendChild(s);
+    ['ne-', 'na-'].forEach(function (pre) {
+      var s = document.createElement('script');
+      s.src = pre + g + '.js';
+      s.async = true;
+      s.onload = function () { done(true); };
+      s.onerror = function () { done(false); };
+      document.head.appendChild(s);
+    });
   }
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
@@ -74,13 +83,27 @@
     } catch (e) { return ''; }
   }
 
-  function prose(sid) {
-    var P = (window.PROSE_AR || {})[sid];
-    if (!P || !P.length) return null;
+  function english(sid, E) {
+    var h = '<div class="card"><div class="nahead"><div style="text-align:left"><b>Lecture notes</b>' +
+      '<div class="small">Written from the lecture slides. The small number marks the slide the point comes from. One short Arabic line is kept where the idea usually trips people up.</div></div>' +
+      '<div class="small" style="direction:rtl;text-align:right">ملاحظات المحاضرة</div></div></div>';
+    h += '<div class="card naprose en" dir="ltr" lang="en">';
+    E.forEach(function (b) {
+      if (b.h) h += '<h3 class="ph">' + esc(b.h) + '</h3>';
+      else if (b.p) h += '<p class="pp">' + refs(b.p) + '</p>';
+      else if (b.ar) h += '<div class="naar" lang="ar" dir="rtl">' + esc(b.ar) + '</div>';
+    });
+    h += '</div>';
+    h += '<details class="naold"><summary><span>الشكل القديم · النقاط والملخص</span></summary>' + oldNotes(sid) + '</details>';
+    h += savedBlock();
+    return h;
+  }
+
+  function arabic(sid, A) {
     var h = '<div class="card"><div class="nahead"><div dir="rtl" style="text-align:right"><b>ملاحظات المحاضرة</b>' +
       '<div class="small">فصل مكتوب بالعربي من شرائح المحاضرة نفسها. الرقم الصغير جنب الجملة هو رقم الشريحة اللي الكلام جاي منها.</div></div></div></div>';
     h += '<div class="card naprose" dir="rtl" lang="ar">';
-    P.forEach(function (b) {
+    A.forEach(function (b) {
       if (b.h) h += '<h3 class="ph">' + esc(b.h) + '</h3>';
       else h += '<p class="pp">' + refs(b.p) + '</p>';
     });
@@ -90,10 +113,17 @@
     return h;
   }
 
+  function prose(sid) {
+    var E = (window.PROSE_EN || {})[sid];
+    if (E && E.length) return english(sid, E);
+    var A = (window.PROSE_AR || {})[sid];
+    if (A && A.length) return arabic(sid, A);
+    return null;
+  }
+
   window.notes = function (sid) {
     var ready = prose(sid);
     if (ready) return ready;
-    /* first visit to this subject: fetch its prose file once, then redraw if he is still here */
     var g = groupOf(sid);
     if (!g || FAILED[g]) return oldNotes(sid);
     loadGroup(g, function (ok) {
