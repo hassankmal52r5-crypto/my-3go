@@ -72,6 +72,12 @@
       return true;
     } catch (e) { return false; }
   }
+  if (typeof render === 'function' && !render.__ct4) {
+    var _r = render;
+    var wrapped = function () { apply(); return _r.apply(this, arguments); };
+    wrapped.__ct4 = 1;
+    render = wrapped;
+  }
   if (apply()) return;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
   setTimeout(apply, 300); setTimeout(apply, 1200);
