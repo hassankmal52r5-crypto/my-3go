@@ -10,7 +10,7 @@
       var app = document.getElementById('app');
       if (!app || app.querySelector('[data-mri]')) return;
       var cards = app.querySelectorAll('button.card.subj');
-      var anchor = cards.length ? cards[cards.length - 1] : null;
+      var anchor = null; for (var i = 0; i < cards.length; i++) { var oc = cards[i].getAttribute('onclick') || ''; if (oc.indexOf('goSubj(') >= 0) anchor = cards[i]; }
       var tmp = document.createElement('div');
       tmp.innerHTML = cardHtml;
       var card = tmp.firstChild;
