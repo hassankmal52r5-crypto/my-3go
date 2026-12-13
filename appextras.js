@@ -42,6 +42,7 @@
       if (typeof DATA === 'undefined' || !DATA) return false;
       if (!DATA.mri1) DATA.mri1 = LEC;
       if (typeof SUBJECTS !== 'undefined' && SUBJECTS && !SUBJECTS.mri) SUBJECTS.mri = SUBJ;
+      try { if (typeof LECTURES !== 'undefined' && LECTURES && !LECTURES.mri) LECTURES.mri = [SUBJ.titles[0]]; } catch (e) {}
       if (typeof home === 'function' && !home.__mri) {
         var orig = home;
         var wrapped = function () { var r = orig.apply(this, arguments); addCard(); return r; };
