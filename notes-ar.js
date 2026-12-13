@@ -84,9 +84,9 @@
   }
 
   function english(sid, E) {
-    var h = '<div class="card"><div class="nahead"><div style="text-align:left"><b>Lecture notes</b>' +
+    var h = '<div class="card"><div class="nahead" style="direction:ltr"><div style="text-align:left"><b>Lecture notes</b>' +
       '<div class="small">Written from the lecture slides. The small number marks the slide the point comes from. One short Arabic line is kept where the idea usually trips people up.</div></div>' +
-      '<div class="small" style="direction:rtl;text-align:right">ملاحظات المحاضرة</div></div></div>';
+      '<div class="small" style="text-align:right">From the slides</div></div></div>';
     h += '<div class="card naprose en" dir="ltr" lang="en">';
     E.forEach(function (b) {
       if (b.h) h += '<h3 class="ph">' + esc(b.h) + '</h3>';
@@ -94,7 +94,7 @@
       else if (b.ar) h += '<div class="naar" lang="ar" dir="rtl">' + esc(b.ar) + '</div>';
     });
     h += '</div>';
-    h += '<details class="naold"><summary><span>الشكل القديم · النقاط والملخص</span></summary>' + oldNotes(sid) + '</details>';
+    h += '<details class="naold"><summary><span>Old format · points and summary</span></summary>' + oldNotes(sid) + '</details>';
     h += savedBlock();
     return h;
   }
