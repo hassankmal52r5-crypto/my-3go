@@ -68,7 +68,7 @@
       if (window.__CT4 && !DATA.ct4) { DATA.ct4 = window.__CT4;
         if (SUBJECTS.ct && SUBJECTS.ct.titles && SUBJECTS.ct.titles.indexOf(window.__CT4TITLE) < 0) SUBJECTS.ct.titles.push(window.__CT4TITLE); }
       if (typeof SUBJECTS !== 'undefined' && SUBJECTS && SUBJECTS.bio && SUBJECTS.bio.titles &&
-          SUBJECTS.bio.titles.indexOf(TITLE) < 0) SUBJECTS.bio.titles.push(TITLE);
+          !SUBJECTS.bio.titles[3] && SUBJECTS.bio.titles.indexOf(TITLE) < 0) SUBJECTS.bio.titles.push(TITLE);
       return true;
     } catch (e) { return false; }
   }
