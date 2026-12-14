@@ -1,17 +1,25 @@
 // Bump BUILD on every deploy: it names the cache, so a new deploy installs a new worker,
 // activate() drops the old cache, and the page reloads itself once the new worker takes control.
-const BUILD = "2026-12-14T2110";
+const BUILD = "2026-12-14T1652";
 const CACHE = "my3go-" + BUILD;
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
 const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "sim.js", "stickers.js", "stickers-all-1.js", "stickers-all-2.js", "extra.js", "planfix.js?v=4", "figs2.js", "figs3_np.js", "figs3_photo.js", "figs3_tech.js", "clark.js", "clark_figs.js", "summ.js", "notes-ar.js?v=31", "appextras.js", "bio5.js", "export-progress.js", "ne-mri.js", "figs_gen1.js", "figs_gen2.js", "figs_gen3.js", "figs_gen4.js", "figs_gen5.js", "figs_gen6.js", "figs_gen7.js", "figs_gen8.js", "figs_gen9.js", "figs_gen10.js", "figs_gen11.js", "figs_gen12.js", "figs_gen13.js", "figs_gen14.js", "figs_gen15.js", "figs_gen16.js", "figs_gen17.js", "figs_gen18.js", "figs_gen19.js", "figs_gen20.js", "figs_gen21.js", "figs_gen22.js", "figs_gen23.js", "figs_gen24.js", "figs_gen25.js", "figs_gen26.js", "figs_gen27.js", "figs_gen28.js", "figs_gen29.js", "figs_gen30.js", "figs_gen31.js", "figs_gen32.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
+// Cache each file on its own. addAll() is all-or-nothing: one failed fetch (a phone on a
+// flaky connection, a 26 MB app) killed the whole install and the new worker never activated,
+// so the old build kept being served. A miss now costs one file, never the install.
+function cacheEach(cache, list) {
+  return Promise.all(list.map((a) => fetch(new Request(a, { cache: "reload" }))
+    .then((r) => (r && r.ok ? cache.put(a, r).catch(() => {}) : null))
+    .catch(() => null)));
+}
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map(a=>new Request(a,{cache:"reload"})))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => cacheEach(c, CORE)).catch(() => {}).then(() => self.skipWaiting().catch(() => {})));
 });
 self.addEventListener("message", (e) => {
   if (e.data === "build" && e.source) e.source.postMessage({ build: BUILD });
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k.startsWith("my3go-")).map((k) => caches.delete(k)))).then(() => self.clients.claim()).then(() => caches.open(CACHE).then((c) => c.addAll(REST.map(a=>new Request(a,{cache:"reload"})))).catch(() => {})));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k.startsWith("my3go-")).map((k) => caches.delete(k)))).then(() => self.clients.claim()).then(() => caches.open(CACHE).then((c) => cacheEach(c, REST))).catch(() => {}));
 });
 // inject the extra.js loader into served HTML (no index.html edit needed)
 const CREDIT = '<div id="hk-credit" style="position:fixed;bottom:3px;left:0;right:0;text-align:center;font-size:10px;font-family:system-ui,sans-serif;opacity:.45;pointer-events:none;z-index:99999;direction:ltr;line-height:1.4">Designed by R.t:Hassan kmal</div>';
@@ -22,7 +30,25 @@ const SWFIX = '<script>(function(){'
   + 'var CUR="' + BUILD + '";'
   + 'document.documentElement.setAttribute("data-build",CUR);'
   + 'navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update().catch(function(){})}).catch(function(){});'
+  + 'var RL="my3go.rl";'
+  + 'function busy(){try{'
+  + 'var ae=document.activeElement;'
+  + 'if(ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA"||ae.isContentEditable))return true;'
+  + 'if(typeof qlock!=="undefined"&&qlock)return true;'
+  + 'if(typeof tab!=="undefined"&&(tab==="quiz"||tab==="recall")){'
+  + 'if((typeof qi!=="undefined"&&qi>0)||(typeof qscore!=="undefined"&&qscore>0)||(typeof ri!=="undefined"&&ri>0)||(typeof rshown!=="undefined"&&rshown))return true;'
+  + '}'
+  + '}catch(e){}return false;}'
+  + 'function reloadNow(){'
+  + 'try{var k=sessionStorage.getItem(RL);if(k&&Date.now()-Number(k)<30000)return;}catch(e){}'
+  + 'if(busy()){setTimeout(reloadNow,20000);return;}'
+  + 'try{sessionStorage.setItem(RL,String(Date.now()))}catch(e){}'
+  + 'location.reload();'
+  + '}'
+  + 'window.my3goReload=reloadNow;'
+  + 'if(navigator.serviceWorker.addEventListener){navigator.serviceWorker.addEventListener("controllerchange",function(){setTimeout(reloadNow,600)});}'
   + 'function probe(){'
+  + 'if(busy()){setTimeout(probe,20000);return;}'
   + 'fetch("sw.js?probe="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){'
   + 'var m=/const BUILD = "([^"]+)"/.exec(t);'
   + 'if(!m||m[1]===CUR)return;'
@@ -31,7 +57,7 @@ const SWFIX = '<script>(function(){'
   + 'caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("my3go")===0}).map(function(k){return caches.delete(k)}))})'
   + '.then(function(){return navigator.serviceWorker.getRegistration()})'
   + '.then(function(rg){return rg&&rg.unregister()})'
-  + '.then(function(){location.reload()}).catch(function(){location.reload()});'
+  + '.then(function(){reloadNow()}).catch(function(){reloadNow()});'
   + '}).catch(function(){});'
   + '}'
   + 'setTimeout(probe,3000);setInterval(probe,30000);'
