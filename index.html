@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="sc.js" defer></script>
 <style id="jl-mask-css">html.jl-loading body{visibility:hidden!important}html.jl-loading::before{content:"";position:fixed;inset:0;background:#f7f9fc;z-index:2147483000}html.jl-loading::after{content:"Preparing your lectures...";position:fixed;top:45%;left:0;right:0;text-align:center;font:600 17px/1.5 system-ui,-apple-system,sans-serif;color:#334155;z-index:2147483001;animation:jlpulse 1.3s ease-in-out infinite}@keyframes jlpulse{0%,100%{opacity:.35}50%{opacity:1}}</style><script id="jl-mask-boot">(function(){var d=document.documentElement;d.className+=" jl-loading";var done=false;window.jlReady=function(){if(done)return;done=true;d.className=d.className.replace(/\s*jl-loading/g,"")};window.addEventListener("load",function(){setTimeout(window.jlReady,400)});setTimeout(window.jlReady,15000)})();</script>
 <script src="lec/manifest.js"></script>
+<script>/* Start the lecture files downloading before the app's ~26 MB of figures are asked for, so a
+ lecture has its text the moment it is opened. lec/loader.js awaits this and fills DATA. */
+(function(){var m=window.__LEC_MANIFEST;if(!m||!m.lectures)return;var out=[];
+for(var i=0;i<m.lectures.length;i++){(function(L){
+out.push(fetch(L.file+"?v="+L.h,{cache:"no-cache"}).then(function(r){return r.ok?r.text():""})
+ .then(function(t){try{new Function(t)()}catch(e){}}).catch(function(){}));})(m.lectures[i]);}
+window.__LECLOAD=Promise.all(out);})();</script>
+<script src="lec/loader.js" defer></script>
 <title>My 3go</title>
 <meta name="theme-color" content="#7c3aed">
 <meta name="mobile-web-app-capable" content="yes">
@@ -428,6 +436,7 @@ window.hydrate=hydrate;
 new MutationObserver(hydrate).observe(document.documentElement,{childList:true,subtree:true});
 function learn(sid){
  const d=DATA[sid], s=st(sid);
+ if(d.lazy&&!(d.sections&&d.sections.length))return `<div class="card center" dir="rtl"><div style="font-size:40px">⏳</div><h3 style="margin:6px 0">المحاضرة بتتحمّل</h3><p class="small">نص المحاضرة لسه بيوصل. الصور بتيجي بعد كده وحدها.</p><button class="btn ghost" onclick="render()">حدّث</button></div>`;
  let h="";let secIdx=0;
  for(const sec of d.sections){
   const arOn=!!S.lang[sec.id];
@@ -2183,4 +2192,3 @@ jlNet();jlUpdate();
 </html>
 
 <script src="figs2.js?v=74" defer></script><script src="figs3_np.js?v=74" defer></script><script src="figs3_photo.js?v=74" defer></script><script src="figs3_tech.js?v=74" defer></script><script src="extra.js?v=74" defer></script><script src="clark.js?v=74" defer></script><script src="clark_figs.js?v=76" defer></script><script src="sim.js" defer></script>
-<script src="lec/loader.js" defer></script>

@@ -70,7 +70,9 @@
   }
 
   if (!man || !man.lectures || !man.lectures.length) { release(); return; }
-  var all = [];
-  for (var i = 0; i < man.lectures.length; i++) all.push(grab(man.lectures[i]));
-  Promise.all(all).then(function () { apply(man.lectures); release(); }, function () { apply(man.lectures); release(); });
+  /* index.html started these downloads from the head; if it did not, start them here. */
+  var all;
+  if (window.__LECLOAD) { all = window.__LECLOAD; }
+  else { all = []; for (var i = 0; i < man.lectures.length; i++) all.push(grab(man.lectures[i])); }
+  Promise.resolve(all).then(function () { apply(man.lectures); release(); }, function () { apply(man.lectures); release(); });
 })();

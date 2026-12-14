@@ -52,6 +52,8 @@
   var busy = 0;
   function topUp() {
     if (busy) return false;
+    /* planv5.js owns the plan from now on: it is the sheet's shape, not a top-up target. */
+    try { if (S && S.__planV5) return false; } catch (e) {}
     busy = 1;
     try {
       if (typeof S === "undefined" || !S || !S.plan || typeof LECTURES === "undefined") return false;
