@@ -26,14 +26,18 @@
     };
     try { out.build = (typeof BUILD !== 'undefined') ? BUILD : null; } catch (e) {}
 
-    /* everything the app stored, exactly as stored */
+    /* this app's own keys, exactly as stored. Other apps live on the same origin and share
+       localStorage, so anything not belonging to my-3go is skipped and only counted. */
     out.storage = {};
+    var own = /^(my3go|clarkpos)([._]|$)/i, skipped = 0;
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
+        if (!own.test(k)) { skipped++; continue; }
         out.storage[k] = parse(localStorage.getItem(k));
       }
     } catch (e) { out.storageError = String(e); }
+    out.skippedOtherAppKeys = skipped;
 
     /* readable summary, per subject and per lecture */
     var subjects = [];
