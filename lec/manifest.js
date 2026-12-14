@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-14T1745",
+ "build": "2026-12-14T1746",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -692,8 +692,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 17,
    "recall": 8,
-   "bytes": 18387,
-   "h": "dbd42fc897"
+   "bytes": 19301,
+   "h": "7b5d4ef459"
   },
   {
    "id": "tech12",
@@ -705,8 +705,8 @@ window.__LEC_MANIFEST={
    "secs": 3,
    "quiz": 16,
    "recall": 8,
-   "bytes": 8948,
-   "h": "e84ef7f887"
+   "bytes": 9463,
+   "h": "19c0cfd02c"
   },
   {
    "id": "tech13",
@@ -718,8 +718,8 @@ window.__LEC_MANIFEST={
    "secs": 6,
    "quiz": 16,
    "recall": 8,
-   "bytes": 18516,
-   "h": "7cf2c2d9b3"
+   "bytes": 18924,
+   "h": "144c7f17cd"
   },
   {
    "id": "tech14",
@@ -731,8 +731,8 @@ window.__LEC_MANIFEST={
    "secs": 6,
    "quiz": 17,
    "recall": 8,
-   "bytes": 19352,
-   "h": "c4064e7075"
+   "bytes": 20753,
+   "h": "a49e5bc945"
   },
   {
    "id": "tech15",
@@ -744,8 +744,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 16,
    "recall": 8,
-   "bytes": 18587,
-   "h": "b141122279"
+   "bytes": 19759,
+   "h": "9331eee4dd"
   },
   {
    "id": "tech16",
@@ -996,6 +996,7 @@ window.__LEC_MANIFEST={
   }
  ]
 };
+
 
 
 
