@@ -30,7 +30,17 @@
     var n = 0, miss = [];
     for (var i = 0; i < lectures.length; i++) {
       var L = lectures[i], p = window.__LECQ && window.__LECQ[L.id];
-      if (p) { D[L.id] = p; n++; } else { miss.push(L.id); }
+      if (p) {
+        /* A lecture file that leaves a list out (Radiobiology 5 ships without flash cards) used to
+           take the whole tab down: the boss screen walks every lecture's flash cards. Every lecture
+           gets all five lists, so a missing one is empty instead of a crash. */
+        if (!p.sections) p.sections = [];
+        if (!p.flash) p.flash = [];
+        if (!p.quiz) p.quiz = [];
+        if (!p.recall) p.recall = [];
+        if (p.slides === undefined) p.slides = 0;
+        D[L.id] = p; n++;
+      } else { miss.push(L.id); }
     }
     window.__LEC_STATE = { loaded: n, missing: miss };
     if (miss.length) { try { console.warn("my-3go: lecture files missing: " + miss.join(", ")); } catch (e) {} }
