@@ -1,14 +1,15 @@
 /* planfix.js - keeps the saved study plan intact and adds any lecture it does not have yet.
    Two things it protects:
-   1. the app's own plan builder wipes the plan on every load (it rebuilds whenever the plan
-      version does not match), so the "تم" marks never survived a reload;
-   2. the new lectures (CT 4, Radiobiology 4, MRI Physics) have to join an existing plan
-      without touching the start date, the days or the marks already there.
-   Loaded by sw.js right after appextras.js, so it runs before extra.js's plan module,
-   and again once the page is fully loaded (clark.js adds its lectures late). */
+   1. the app rebuilds the plan from scratch whenever S.planV does not match what that builder
+      expects, and extra.js renders once before its own plan code is in place - so the "تم"
+      marks never survived a reload. Every assignment to planState is intercepted here, and
+      while a saved plan exists the saved plan is what gets returned;
+   2. the new lectures (CT 4, Radiobiology 4, MRI Physics) join an existing plan without
+      touching the start date, the days or the marks already there.
+   Loaded by sw.js right after appextras.js, so it runs before extra.js's plan module. */
 (function () {
   if (window.__planFix) return;
-  window.__planFix = "2";
+  window.__planFix = "3";
 
   /* LECTURES is what the plan reads for counts and labels. appextras.js pushes the new
      titles into SUBJECTS only, so copy them across before anything builds a plan. */
@@ -23,30 +24,13 @@
   }
 
   /* extra.js carries a one-time "restart the plan" flag that throws away every done mark.
-     Set it here first so that block can never fire; an existing plan is left as it is. */
+     Set it here first so that block can never fire, and keep S.planV at the value the
+     builder in index.html accepts, so it never rebuilds a plan that is already saved. */
   function keepPlan() {
     try {
       if (typeof S === "undefined" || !S) return;
       if (!S.__planRestartV4) S.__planRestartV4 = 1;
-      if (S.plan && S.planV !== 4) S.planV = 4;
-    } catch (e) {}
-  }
-
-  /* The plan builder in index.html rebuilds from scratch whenever S.planV is not 2, and
-     extra.js renders once before its own plan code is in place. With S.planV = 4 that render
-     threw the plan away on every load. Answer with the saved plan instead; only build a new
-     one when there is none at all. */
-  function guardPlanState() {
-    try {
-      if (typeof planState !== "function" || planState.__pfGuard) return;
-      var orig = planState;
-      var guarded = function () {
-        try { if (S && S.plan) return S.plan; } catch (e) {}
-        return orig.apply(this, arguments);
-      };
-      guarded.__pfGuard = 1;
-      planState = guarded;
-      window.planState = guarded;
+      if (S.plan && S.planV !== 2) { S.planV = 2; if (typeof save === "function") save(); }
     } catch (e) {}
   }
 
@@ -112,34 +96,41 @@
     finally { busy = 0; }
   }
 
-  function repaint() {
-    try { if (typeof render === "function" && (typeof cur === "undefined" || !cur || cur === "plan")) render(); } catch (e) {}
-  }
-
-  function hook() {
+  /* Every planState the app installs lands in `impl`. While a saved plan exists, the saved
+     plan is returned instead of letting a builder throw it away. */
+  var impl = (typeof window.planState === "function") ? window.planState : null;
+  function proxy() {
     try {
-      if (typeof planState !== "function" || planState.__pf) return;
-      var prev = planState;
-      var wrapped = function () {
-        var r = prev.apply(this, arguments);
-        try { if (topUp()) repaint(); } catch (e) {}
-        return r;
-      };
-      wrapped.__pf = 1;
-      planState = wrapped;
-      window.planState = wrapped;
+      if (typeof S !== "undefined" && S && S.plan) {
+        try { topUp(); } catch (e) {}
+        return S.plan;
+      }
     } catch (e) {}
+    return impl ? impl.apply(this, arguments) : undefined;
+  }
+  function install() {
+    try {
+      Object.defineProperty(window, "planState", {
+        configurable: true,
+        get: function () { return proxy; },
+        set: function (fn) { if (fn !== proxy && typeof fn === "function") impl = fn; }
+      });
+    } catch (e) {
+      try { window.planState = proxy; } catch (e2) {}
+    }
   }
 
   function run() {
     syncLectures();
     keepPlan();
-    guardPlanState();
-    if (topUp()) repaint();
+    install();
+    if (topUp()) {
+      try { if (typeof render === "function" && (typeof cur === "undefined" || !cur || cur === "plan")) render(); } catch (e) {}
+    }
   }
 
   run();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
-  setTimeout(function () { run(); hook(); }, 400);
-  setTimeout(function () { run(); hook(); }, 1500);
+  setTimeout(run, 400);
+  setTimeout(run, 1500);
 })();
