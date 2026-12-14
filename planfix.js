@@ -9,7 +9,7 @@
    Loaded by sw.js right after appextras.js, so it runs before extra.js's plan module. */
 (function () {
   if (window.__planFix) return;
-  window.__planFix = "3";
+  window.__planFix = "4";
 
   /* LECTURES is what the plan reads for counts and labels. appextras.js pushes the new
      titles into SUBJECTS only, so copy them across before anything builds a plan. */
@@ -30,7 +30,20 @@
     try {
       if (typeof S === "undefined" || !S) return;
       if (!S.__planRestartV4) S.__planRestartV4 = 1;
-      if (S.plan && S.planV !== 2) { S.planV = 2; if (typeof save === "function") save(); }
+      /* 4 satisfies extra.js's plan builder, which runs before the timers below put the
+         stored value back to 2 so the builder in index.html never rebuilds on the next load */
+      if (S.plan && S.planV !== 4) S.planV = 4;
+    } catch (e) {}
+  }
+
+  /* Once the page is up, store the value index.html's builder accepts (2) and put our own
+     planState back, so nothing rebuilds a plan that is already saved - not on this load and
+     not on the next one. */
+  function settle() {
+    try {
+      if (typeof S === "undefined" || !S || !S.plan) return;
+      if (S.planV !== 2) { S.planV = 2; if (typeof save === "function") save(); }
+      if (window.planState !== proxy) window.planState = proxy;
     } catch (e) {}
   }
 
@@ -109,15 +122,7 @@
     return impl ? impl.apply(this, arguments) : undefined;
   }
   function install() {
-    try {
-      Object.defineProperty(window, "planState", {
-        configurable: true,
-        get: function () { return proxy; },
-        set: function (fn) { if (fn !== proxy && typeof fn === "function") impl = fn; }
-      });
-    } catch (e) {
-      try { window.planState = proxy; } catch (e2) {}
-    }
+    try { window.planState = proxy; } catch (e) {}
   }
 
   function run() {
@@ -129,8 +134,15 @@
     }
   }
 
+  function later() {
+    syncLectures();
+    topUp();
+    install();
+    settle();
+  }
+
   run();
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
-  setTimeout(run, 400);
-  setTimeout(run, 1500);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", later);
+  setTimeout(later, 400);
+  setTimeout(later, 1500);
 })();
