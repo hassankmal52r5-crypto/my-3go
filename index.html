@@ -303,7 +303,7 @@ function subjProgress(subj){
  if(!ls.length)return 0;
  return Math.round(ls.reduce((a,l)=>a+lecProgress(l),0)/ls.length);
 }
-function headerHome(){ hdr.innerHTML=`<div class="hrow"><h1>My 3go 🧪</h1><span><button class="tourbtn" onclick="pomoOpen()">🍅</button> <button class="tourbtn" onclick="tourStart()">؟ جولة</button></span></div><p>Semester 1 - Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span> · <span id="buildstamp" style="color:#64748b;font-size:.82em">build 2026-12-14 20:52</span></p>`; }
+function headerHome(){ hdr.innerHTML=`<div class="hrow"><h1>My 3go 🧪</h1><span><button class="tourbtn" onclick="pomoOpen()">🍅</button> <button class="tourbtn" onclick="tourStart()">؟ جولة</button></span></div><p>Semester 1 - Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span> · <span id="buildstamp" style="color:#dbeafe;font-size:.85em;opacity:.9">build 2026-12-14 20:52</span></p>`; }
 function headerSubj(sid){ const d=DATA[sid]; const subj=sid.replace(/\d+$/,''); hdr.innerHTML=`<button class="back" onclick="goSubj('${subj}')">&#8592; Lectures</button><div class="hrow"><h1>${d.name}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p>${d.lec}</p>`; }
 
 function goHome(){cur=null;render()}
