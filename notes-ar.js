@@ -12,6 +12,7 @@
     '.naprose .ph{font-size:15px;font-weight:800;color:#4f46e5;margin:20px 0 7px;line-height:1.45}',
     '.naprose .ph:first-child{margin-top:4px}',
     '.naprose .pp{font-size:16px;line-height:2;color:#1f2937;margin:0 0 11px;text-align:start}',
+    '.naprose .pp b{font-weight:800;color:#111827}',
     '.naprose.en .pp{font-size:15.5px;line-height:1.75;text-align:left}',
     '.naprose .sn{font-size:10px;color:#6d28d9;font-weight:800;vertical-align:super;padding:0 1px;opacity:.9}',
     '.naprose .naar{margin:0 0 14px;padding:9px 12px;background:#f5f3ff;border-left:3px solid #7c3aed;border-radius:10px;font-size:14.5px;line-height:1.85;color:#4c1d95;direction:rtl;text-align:right}',
@@ -54,7 +55,7 @@
     };
     ['ne-', 'na-'].forEach(function (pre) {
       var s = document.createElement('script');
-      s.src = pre + g + '.js';
+      s.src = pre + g + '.js?v=3';
       s.async = true;
       s.onload = function () { done(true); };
       s.onerror = function () { done(false); };
@@ -63,7 +64,7 @@
   }
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  function refs(s) { return esc(s).replace(/\[\[(\d+)\]\]/g, '<sup class="sn">$1</sup>'); }
+  function refs(s) { return esc(s).replace(/\[\[(\d+)\]\]/g, '<sup class="sn">$1</sup>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'); }
 
   function oldNotes(sid) {
     if (typeof OLD !== 'function') return '';
@@ -84,8 +85,9 @@
   }
 
   function english(sid, E) {
+    var hasSn = /\[\[\d+\]\]/.test(JSON.stringify(E));
     var h = '<div class="card"><div class="nahead" style="direction:ltr"><div style="text-align:left"><b>Lecture notes</b>' +
-      '<div class="small">Written from the lecture slides. The small number marks the slide the point comes from. One short Arabic line is kept where the idea usually trips people up.</div></div>' +
+      '<div class="small">Written from the lecture slides. ' + (hasSn ? 'The small number marks the slide the point comes from. ' : '') + 'One short Arabic line is kept where the idea usually trips people up.</div></div>' +
       '<div class="small" style="text-align:right;white-space:nowrap;flex:0 0 auto">From the slides</div></div></div>';
     h += '<div class="card naprose en" dir="ltr" lang="en">';
     E.forEach(function (b) {
