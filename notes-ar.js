@@ -55,7 +55,7 @@
     };
     ['ne-', 'na-'].forEach(function (pre) {
       var s = document.createElement('script');
-      s.src = pre + g + '.js?v=16';
+      s.src = pre + g + '.js?v=17';
       s.async = true;
       s.onload = function () { done(true); };
       s.onerror = function () { done(false); };
