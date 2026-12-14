@@ -35,7 +35,7 @@
   var FAILED = {};        /* subject whose files could not be fetched: never retry in a loop */
 
   function groupOf(sid) {
-    var m = /^(ct|bio|np|photo|tech|mri)\d/.exec(String(sid || ''));
+    var m = /^(clark|ct|bio|np|photo|tech|mri)\d/.exec(String(sid || ''));
     return m ? m[1] : null;
   }
 
