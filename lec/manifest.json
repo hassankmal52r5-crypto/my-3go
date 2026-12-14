@@ -1,5 +1,5 @@
 {
- "build": "2026-12-14T1706",
+ "build": "2026-12-14T1707",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -22,8 +22,7 @@
     "Types of ionizing radiation, cellular and molecular effects",
     "Factors modifying radiation effects and tissue radiosensitivity",
     "Acute radiation syndrome, early lethal effects and the prodromal syndrome",
-    "Haematopoietic, pulmonary and cutaneous syndromes, and late effects",
-    "TEST temporary lecture"
+    "Haematopoietic, pulmonary and cutaneous syndromes, and late effects"
    ]
   },
   {
@@ -991,19 +990,6 @@
    "recall": 7,
    "bytes": 28931,
    "h": "4dde792f72"
-  },
-  {
-   "id": "bio6",
-   "subj": "bio",
-   "num": 6,
-   "file": "lec/bio-06.js",
-   "title": "TEST temporary lecture",
-   "slides": 28,
-   "secs": 27,
-   "quiz": 5,
-   "recall": 4,
-   "bytes": 17627,
-   "h": "0a941bb307"
   }
  ]
 }
