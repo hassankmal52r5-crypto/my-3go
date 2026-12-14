@@ -70,7 +70,7 @@
 
   S.plan = p;
   S.planStart = START;
-  S.planV = 4; /* what extra.js's plan builder accepts, so nothing rebuilds over this */
+  S.planV = 5; /* planv5 owns the plan: both other builders skip planV 5, so nothing rebuilds over it */
   S.__planV5 = 1;
   try { if (typeof save === "function") save(); } catch (e) {}
   try { if (typeof render === "function") render(); } catch (e) {}

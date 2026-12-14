@@ -39,7 +39,7 @@
     }
     S.planV=4; save();
   }
-  planState=function(){ if(!S.plan||S.planV!==4)genPlanV3(); return S.plan; };
+  planState=function(){ if(!S.plan||(S.planV!==4&&S.planV!==5))genPlanV3(); return S.plan; };
   window.planState=planState;
   /* --- today-only view --- */
   planView=function(){

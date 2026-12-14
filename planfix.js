@@ -32,7 +32,7 @@
       if (!S.__planRestartV4) S.__planRestartV4 = 1;
       /* 4 satisfies extra.js's plan builder, which runs before the timers below put the
          stored value back to 2 so the builder in index.html never rebuilds on the next load */
-      if (S.plan && S.planV !== 4) S.planV = 4;
+      if (S.plan && S.planV !== 4 && S.planV !== 5) S.planV = 4;
     } catch (e) {}
   }
 
@@ -42,6 +42,10 @@
   function settle() {
     try {
       if (typeof S === "undefined" || !S || !S.plan) return;
+      /* planv5.js stamps its plan with planV 4 and __planV5. Downgrading that to 2 here made
+         extra.js's plan builder think the plan was stale and rebuild the old 74-session one on
+         every load. Leave a planv5 plan alone. */
+      if (S.__planV5 || S.planV === 4 || S.planV === 5) { if (window.planState !== proxy) window.planState = proxy; return; }
       if (S.planV !== 2) { S.planV = 2; if (typeof save === "function") save(); }
       if (window.planState !== proxy) window.planState = proxy;
     } catch (e) {}
