@@ -1,6 +1,6 @@
 // Bump BUILD on every deploy: it names the cache, so a new deploy installs a new worker,
 // activate() drops the old cache, and the page reloads itself once the new worker takes control.
-const BUILD = "2026-12-14T2055";
+const BUILD = "2026-12-14T2115";
 const CACHE = "my3go-" + BUILD;
 const CORE = ["./", "index.html", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
 const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "sim.js", "stickers.js", "stickers-all-1.js", "stickers-all-2.js", "extra.js", "planfix.js?v=5", "figs2.js", "figs3_np.js", "figs3_photo.js", "figs3_tech.js", "clark.js", "clark_figs.js", "summ.js", "notes-ar.js?v=31", "appextras.js", "export-progress.js", "ne-mri.js", "figs_gen1.js", "figs_gen2.js", "figs_gen3.js", "figs_gen4.js", "figs_gen5.js", "figs_gen6.js", "figs_gen7.js", "figs_gen8.js", "figs_gen9.js", "figs_gen10.js", "figs_gen11.js", "figs_gen12.js", "figs_gen13.js", "figs_gen14.js", "figs_gen15.js", "figs_gen16.js", "figs_gen17.js", "figs_gen18.js", "figs_gen19.js", "figs_gen20.js", "figs_gen21.js", "figs_gen22.js", "figs_gen23.js", "figs_gen24.js", "figs_gen25.js", "figs_gen26.js", "figs_gen27.js", "figs_gen28.js", "figs_gen29.js", "figs_gen30.js", "figs_gen31.js", "figs_gen32.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
@@ -131,8 +131,20 @@ self.addEventListener("fetch", (e) => {
     })));
     return;
   }
-  // assets: answer from this build's cache immediately, refresh in the background.
-  // The cache name carries BUILD, so a new deploy starts from a clean cache and never serves an old asset.
+  // Code is network-first: the app shell, the loader, the plan, the notes and the figure scripts
+  // are always asked for over the network (revalidated, so a 304 costs almost nothing) and only
+  // fall back to this build's cache when there is no connection. A stale build can no longer be
+  // pinned as the thing we serve.
+  const isCode = /\.(?:js|mjs|json|webmanifest)$/i.test(url.pathname) || url.pathname === "/" || /\/index\.html$/.test(url.pathname);
+  if (isCode) {
+    e.respondWith(fetch(new Request(e.request, { cache: "no-cache" })).then((res) => {
+      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {}); }
+      return res;
+    }).catch(() => caches.match(e.request).then((hit) => hit || Response.error())));
+    return;
+  }
+  // Heavy immutable assets (figures, icons, fonts) stay cache-first so the app opens instantly
+  // offline and does not re-download them on every launch. They are refreshed in the background.
   e.respondWith(caches.match(e.request).then((hit) => {
     const refresh = fetch(e.request, { cache: "reload" }).then((res) => {
       if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {}); }
