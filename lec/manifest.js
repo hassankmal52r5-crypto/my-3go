@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-14T1707",
+ "build": "2026-12-14T1722",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -133,8 +133,8 @@ window.__LEC_MANIFEST={
    "secs": 20,
    "quiz": 12,
    "recall": 6,
-   "bytes": 37435,
-   "h": "d5783c0c99"
+   "bytes": 39199,
+   "h": "c85509d61d"
   },
   {
    "id": "ct2",
@@ -146,8 +146,8 @@ window.__LEC_MANIFEST={
    "secs": 23,
    "quiz": 16,
    "recall": 6,
-   "bytes": 39548,
-   "h": "2670ba4690"
+   "bytes": 41332,
+   "h": "28ae3b0fb5"
   },
   {
    "id": "ct3",
@@ -159,8 +159,8 @@ window.__LEC_MANIFEST={
    "secs": 23,
    "quiz": 20,
    "recall": 6,
-   "bytes": 42787,
-   "h": "a1a5d88982"
+   "bytes": 44810,
+   "h": "d65a7a17aa"
   },
   {
    "id": "ct4",
@@ -172,8 +172,8 @@ window.__LEC_MANIFEST={
    "secs": 30,
    "quiz": 8,
    "recall": 4,
-   "bytes": 24981,
-   "h": "5458ceb346"
+   "bytes": 26423,
+   "h": "002bca8253"
   },
   {
    "id": "bio1",
@@ -996,3 +996,4 @@ window.__LEC_MANIFEST={
   }
  ]
 };
+
