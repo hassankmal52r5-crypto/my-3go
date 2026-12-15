@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Builds the signed APK for this app: the site's files are copied into assets/www so the app opens
+# offline from the first launch, then Gradle assembles and signs it with android/keystore.
+#
+#   ./android/build-apk.sh [versionCode] [versionName]
+#
+# Needs a JDK 17 and an Android SDK (compileSdk 34) plus Gradle 8.7; on GitHub's ubuntu runner both
+# are already installed.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+VCODE="${1:-1}"
+VNAME="${2:-1.0.0}"
+SITE_URL="https://hassankmal52r5-crypto.github.io/my-3go/index.html"
+ZIP_PREFIX="my-3go-main/"
+
+WWW=android/app/src/main/assets/www
+rm -rf "$WWW"; mkdir -p "$WWW"
+tar -c --exclude=./android --exclude=./.git --exclude=./.github --exclude=./.well-known \
+    --exclude=./.gitignore --exclude=./README.md . | tar -x -C "$WWW"
+STAMP=$(grep -m1 -oE 'const BUILD = "[^"]*"' "$WWW/sw.js" 2>/dev/null | sed 's/.*"\(.*\)"/\1/' || true)
+ETAG=$(curl -sI "$SITE_URL" | grep -i '^etag:' | sed 's/^[Ee][Tt]ag: *//' | tr -d '\r')
+printf '%s\n%s\n' "$STAMP" "$ETAG" > "$WWW/BUILD.txt"
+echo "bundled $(du -sh "$WWW" | cut -f1) from the site, build stamp '$STAMP'"
+
+cd android
+gradle --no-daemon assembleRelease -Pvcode="$VCODE" -Pvname="$VNAME"
+ls -l app/build/outputs/apk/release/app-release.apk
