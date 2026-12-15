@@ -281,3 +281,56 @@
 (window.__BOSSDEF)["np6|Why gamma group easy to transport"]={w:[
  {t:"Reasonably long half-lives and easily transported targets.",was:"Reasonably long half-lives",now:"Reasonably long half-lives and easily transported targets"},
  {t:"Reasonably long half-lives and high-energy protons.",was:"Reasonably long half-lives",now:"Reasonably long half-lives and high-energy protons"}]};
+(window.__BOSSDEF)["np1|Mass number A"]={w:[
+ {t:"Protons + electrons.",was:"neutrons",now:"electrons"},
+ {t:"Neutrons + electrons.",was:"Protons",now:"Neutrons"}]};
+(window.__BOSSDEF)["np1|Radioactivity unaffected by"]={w:[
+ {t:"Temperature, pressure, chemical form, half-life.",was:"physical state",now:"half-life"},
+ {t:"Temperature, pressure, chemical form, mode of decay.",was:"physical state",now:"mode of decay"}]};
+(window.__BOSSDEF)["np1|Nucleus characterised by"]={w:[
+ {t:"Half-life, mode of decay, chemical form.",was:"energy of decay",now:"chemical form"},
+ {t:"Temperature, pressure, energy of decay.",was:"Half-life, mode of decay",now:"Temperature, pressure"}]};
+(window.__BOSSDEF)["np2|Spontaneous fission occurs in"]={w:[
+ {t:"Heavy nuclei: Z < 90, A < 230.",was:"Z > 90, A > 230",now:"Z < 90, A < 230"}]};
+(window.__BOSSDEF)["np2|Alpha particle"]={w:[
+ {t:"Helium-4 nucleus (2 protons + 2 electrons).",was:"2 neutrons",now:"2 electrons"},
+ {t:"Helium-4 nucleus (2 protons + 4 neutrons).",was:"2 neutrons",now:"4 neutrons"}]};
+(window.__BOSSDEF)["np2|Annihilation"]={w:[
+ {t:"Positron + proton → two 511 keV photons in opposite directions.",was:"Positron + electron",now:"Positron + proton"},
+ {t:"Positron + electron → two 1022 keV photons in opposite directions.",was:"511 keV",now:"1022 keV"}]};
+(window.__BOSSDEF)["np2|Annihilation photons"]={w:[
+ {t:"Two 511 keV photons opposite the positron.",was:"in opposite directions",now:"opposite the positron"},
+ {t:"Two 1022 keV photons in opposite directions.",was:"511 keV",now:"1022 keV"}]};
+(window.__BOSSDEF)["np3|1 R"]={w:[
+ {t:"Deposits energy in tissue to give 2.58x10^-4 C/kg.",was:"in dry air",now:"in tissue"}]};
+(window.__BOSSDEF)["np3|Roentgen limits"]={w:[
+ {t:"Only gamma and X-rays, only in tissue.",was:"only in air",now:"only in tissue"},
+ {t:"Only alpha and beta, only in air.",was:"gamma and X-rays",now:"alpha and beta"}]};
+(window.__BOSSDEF)["np3|1 Gy"]={w:[
+ {t:"1 joule per kg = 100 rem.",was:"100 rad",now:"100 rem"},
+ {t:"1 joule per gram = 100 rad.",was:"per kg",now:"per gram"}]};
+(window.__BOSSDEF)["np3|1 rad"]={w:[
+ {t:"100 ergs per kg.",was:"per gram",now:"per kg"},
+ {t:"1 rem per gram.",was:"100 ergs",now:"1 rem"}]};
+(window.__BOSSDEF)["np5|Three ways to produce isotopes"]={w:[
+ {t:"Cyclotron, reactor, column.",was:"Generator",now:"column"},
+ {t:"Generator, reactor, column.",was:"cyclotron",now:"column"}]};
+(window.__BOSSDEF)["np5|Secular equilibrium generators"]={w:[
+ {t:"Ge-68/Ga-68, Rb-81/Kr-81m, Sr-82/Rb-82, Mo-99/Tc-99m.",was:"Sn-113/In-113m",now:"Mo-99/Tc-99m"},
+ {t:"Ge-68/Ga-68, Rb-81/Kr-81m, Sn-113/In-113m, Mo-99/Tc-99m.",was:"Sr-82/Rb-82",now:"Mo-99/Tc-99m"}]};
+(window.__BOSSDEF)["np5|Mo-99 to Tc-99m"]={w:[
+ {t:"Parent half-life 6 h, daughter about 67 h.",was:"67 h, daughter about 6 h",now:"6 h, daughter about 67 h"},
+ {t:"Parent half-life 67 d, daughter about 6 h.",was:"67 h",now:"67 d"}]};
+(window.__BOSSDEF)["np6|Cyclotron parts"]={w:[
+ {t:"Ion source, two dees, magnet poles, target.",was:"RF oscillator",now:"target"},
+ {t:"Ion source, two targets, magnet poles, RF oscillator.",was:"two dees",now:"two targets"}]};
+(window.__BOSSDEF)["np6|In-111 production"]={w:[
+ {t:"Zn-68(p,n)Ga-67 with 12 MeV protons.",was:"Cd-111(p,n)In-111",now:"Zn-68(p,n)Ga-67"}]};
+(window.__BOSSDEF)["np6|Co-57 reactions"]={w:[
+ {t:"Ni-60(d,n) and Fe-56(p,α).",was:"Ni-60(p,α) and Fe-56(d,n)",now:"Ni-60(d,n) and Fe-56(p,α)"}]};
+(window.__BOSSDEF)["np6|Separation methods"]={w:[
+ {t:"Ion exchange and solvent extraction only.",was:"volatilization",now:"only ion exchange and solvent extraction"},
+ {t:"Solvent extraction, volatilization and ion source.",was:"Ion exchange",now:"ion source"}]};
+(window.__BOSSDEF)["np6|Half-lives C-11 / N-13 / O-15 / F-18"]={w:[
+ {t:"20.4 min / 9.96 min / 110 min / 2.05 min.",was:"2.05 min / 110 min",now:"110 min / 2.05 min"},
+ {t:"2.05 min / 9.96 min / 20.4 min / 110 min.",was:"20.4 min / 9.96 min / 2.05 min",now:"2.05 min / 9.96 min / 20.4 min"}]};
