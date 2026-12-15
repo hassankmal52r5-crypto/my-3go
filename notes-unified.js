@@ -134,16 +134,16 @@
     return null;
   }
 
-  /* ---------- unified notes: summary, ordered bullets, numbers to memorise ---------- */
+  /* ---------- unified notes: summary, ordered bullets, numbers to memorise (English) ---------- */
   var NULOADED = {}, NUFAIL = {};
-  /* groups that actually ship a nu-<group>.js file; others must not be requested, or every
+  /* groups that actually ship an unotes-<group>.js file; others must not be requested, or every
      Notes tab would log a 404 for a file that is not meant to exist. */
   var NU_GROUPS = { bio: 1 };
   function loadNU(g, cb) {
     if (!g || !NU_GROUPS[g] || NULOADED[g] || NUFAIL[g]) { try { cb && cb(); } catch (e) {} return; }
     NULOADED[g] = 1;
     var s = document.createElement('script');
-    s.src = 'nu-' + g + '.js?v=1';
+    s.src = 'unotes-' + g + '.js?v=1';
     s.async = true;
     s.onload = function () { try { cb && cb(); } catch (e) {} };
     s.onerror = function () { NUFAIL[g] = 1; delete NULOADED[g]; };
@@ -153,12 +153,12 @@
   function uni(sid) {
     var U = (window.NU || {})[sid];
     if (!U) return '';
-    var h = '<div class="card nu" dir="rtl" lang="ar">';
-    h += '<div class="nuh">ملخص المحاضرة</div>';
+    var h = '<div class="card nu" dir="ltr" lang="en">';
+    h += '<div class="nuh">Summary</div>';
     h += '<p class="nus">' + esc(U.s) + '</p>';
     if (U.b && U.b.length) h += '<ul class="nub">' + U.b.map(function (x) { return '<li>' + refs(x) + '</li>'; }).join('') + '</ul>';
     if (U.n && U.n.length) {
-      h += '<div class="nunh">الأرقام اللي لازم تحفظها</div><div class="nun">';
+      h += '<div class="nunh">Numbers to memorise</div><div class="nun">';
       h += U.n.map(function (x) { return '<div class="nuc"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('');
       h += '</div>';
     }
@@ -175,7 +175,7 @@
     if (ready) {
       var u = uni(sid);
       if (!u) return ready;
-      return u + '<details class="naold"><summary><span>الشرح الكامل من الشرائح</span></summary>' + ready + '</details>';
+      return u + '<details class="naold"><summary><span>Full explanation from the slides</span></summary>' + ready + '</details>';
     }
     var g = groupOf(sid);
     var u2 = uni(sid);
@@ -187,7 +187,7 @@
       } catch (e) {}
     });
     /* a lecture with no long-form prose (bio5 is one) still gets its summary, bullets and numbers */
-    if (u2) return u2 + '<details class="naold"><summary><span>نقاط المحاضرة</span></summary>' + oldNotes(sid) + '</details>';
-    return '<div class="card"><div class="naload">بيت حمّل ملاحظات المحاضرة…</div></div>' + oldNotes(sid);
+    if (u2) return u2 + '<details class="naold"><summary><span>Key points</span></summary>' + oldNotes(sid) + '</details>';
+    return '<div class="card"><div class="naload">Loading the lecture notes…</div></div>' + oldNotes(sid);
   };
 })();
