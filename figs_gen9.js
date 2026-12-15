@@ -6,8 +6,8 @@ var GEN={"ct1n_02.webp":1,"ct1n_03.webp":1,"ct1n_04.webp":1,"ct1n_05.webp":1,"ct
 var CTMAPS={"ct1":{"0":["ct1n_01.webp"],"1":["ct1n_02.webp"],"2":["ct1n_03.webp"],"3":["ct1n_04.webp"],"9":["ct1n_05.webp"],"11":["ct1n_06.webp"],"18":["ct1n_07.webp"]},"ct2":{"0":["ct2n_01.webp"],"1":["ct2n_03.webp"],"2":["ct2n_02.webp"],"13":["ct2n_04.webp"],"16":["ct2n_05.webp","ct2n_06.webp"],"18":["ct2n_07.webp"],"21":["ct2n_08.webp"]},"ct3":{"6":["ct3n_01.webp"],"13":["ct3n_02.webp"],"14":["ct3n_04.webp","ct3n_05.webp"],"16":["ct3n_06.webp"],"18":["ct3n_03.webp","ct3n_07.webp"],"19":["ct3n_08.webp"]}};
 function picHtml(f){
  var s=SLIDES[f]||0;
- var cap=GEN[f]?("رسمة توضيحية متولدة · مكان صورة سلايد "+s):("صورة من سلايدات المحاضرة · slide "+s);
- return '<div class="pic" onclick="openPic(\''+f+'\')"><button class="vexp" type="button">⤢ تكبير</button><img alt="illustration" data-f="'+f+'"><div class="figcap">'+cap+' · اضغط للتكبير</div></div>';
+ var cap=GEN[f]?("Generated diagram · stands in for slide "+s):("Slide image · slide "+s);
+ return '<div class="pic" onclick="openPic(\''+f+'\')"><button class="vexp" type="button">⤢ Zoom</button><img alt="illustration" data-f="'+f+'"><div class="figcap">'+cap+' · tap to zoom</div></div>';
 }
 function patch(){
  if(typeof window.picsFor!=="function")return;

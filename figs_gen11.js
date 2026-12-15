@@ -10,8 +10,8 @@ var GEN={"bio2n_01.webp":1,"bio2n_02.webp":1,"bio2n_03.webp":1,"bio2n_04.webp":1
 var BIOMAPS={"bio2":{"1":["bio2n_01.webp"],"3":["bio2n_02.webp"],"4":["bio2n_03.webp"],"5":["bio2n_04.webp"],"6":["bio2n_05.webp","bio2n_06.webp"]},"bio3":{"1":["bio3n_01.webp"],"2":["bio3n_02.webp","bio3n_03.webp"],"4":["bio3n_04.webp","bio3n_05.webp"],"5":["bio3n_06.webp"],"7":["bio3n_07.webp","bio3n_08.webp"]},"bio4":{"3":["bio4n_01.webp"]}};
 function picHtml(f){
  var s=SLIDES[f]||0;
- var cap=GEN[f]?("رسمة توضيحية متولدة · مكان صورة سلايد "+s):("صورة من سلايدات المحاضرة · slide "+s);
- return "<div class=\"pic\" onclick=\"openPic('"+f+"')\"><button class=\"vexp\" type=\"button\">⤢ تكبير</button><img alt=\"illustration\" data-f=\""+f+"\"><div class=\"figcap\">"+cap+" · اضغط للتكبير</div></div>";
+ var cap=GEN[f]?("Generated diagram · stands in for slide "+s):("Slide image · slide "+s);
+ return "<div class=\"pic\" onclick=\"openPic('"+f+"')\"><button class=\"vexp\" type=\"button\">⤢ Zoom</button><img alt=\"illustration\" data-f=\""+f+"\"><div class=\"figcap\">"+cap+" · tap to zoom</div></div>";
 }
 function patch(){
  if(typeof window.picsFor!=="function")return;

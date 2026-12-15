@@ -10,7 +10,7 @@ function patch(){
   if(typeof h!=="string"||!/^(photo|tech)/.test(sid))return h;
   return h.replace(/<img alt="slide (\d+)" data-f="([^"]+)"><div class="figcap">[^<]*<\/div>/g,function(m,s,f){
    if(!GEN[f])return m;
-   return '<img alt="illustration" data-f="'+f+'"><div class="figcap">رسمة توضيحية متولدة · مكان صورة سلايد '+s+' · اضغط للتكبير</div>';
+   return '<img alt="illustration" data-f="'+f+'"><div class="figcap">Generated diagram · stands in for slide '+s+' · tap to zoom</div>';
   });
  };
  n.__genpt=1;window.picsFor=n;

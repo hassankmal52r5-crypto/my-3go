@@ -9,8 +9,8 @@ var SLIDES={"bio1n_01.webp":11,"bio1n_02.webp":15,"bio1n_03.webp":19,"bio1n_04.w
 var BIO1MAP={1:["bio1n_01.webp"],4:["bio1n_02.webp"],8:["bio1n_03.webp"],9:["bio1n_04.webp","bio1n_05.webp"],10:["bio1g_cycle.webp"],11:["bio1g_mitosis.webp"],12:["bio1n_06.webp"]};
 function picHtml(f){
  var s=SLIDES[f]||0;
- var cap=s?("رسمة توضيحية متولدة · مكان صورة سلايد "+s):("رسمة توضيحية متولدة · رسمة إضافية للتوضيح");
- return '<div class="pic" onclick="openPic(\''+f+'\')"><button class="vexp" type="button">⤢ تكبير</button><img alt="illustration" data-f="'+f+'"><div class="figcap">'+cap+' · اضغط للتكبير</div></div>';
+ var cap=s?("Generated diagram · stands in for slide "+s):("Generated diagram · extra illustration");
+ return '<div class="pic" onclick="openPic(\''+f+'\')"><button class="vexp" type="button">⤢ Zoom</button><img alt="illustration" data-f="'+f+'"><div class="figcap">'+cap+' · tap to zoom</div></div>';
 }
 function patch(){
  if(typeof window.picsFor!=="function")return;
