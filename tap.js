@@ -15,7 +15,7 @@
   var CSS = ''
     + '.fighot{position:relative;display:block}'
     + '.fighot img{display:block;width:100%}'
-    + '.fhp{position:absolute;padding:0;margin:0;border:1px dashed rgba(124,58,237,.20);background:transparent;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s}'
+    + '.fhp{position:absolute;padding:0;margin:0;border:1px dashed rgba(124,58,237,.20);background:transparent;border-radius:10px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s}'
     + '.fhp:after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#7c3aed;opacity:.33}'
     + '.fhp:active{background:rgba(124,58,237,.10)}'
     + '.fhp.on{background:rgba(124,58,237,.12);border-style:solid;border-color:rgba(124,58,237,.75)}'
@@ -24,6 +24,7 @@
     + '.fhline.show{display:block}'
     + '.fhline .fhn{display:block;font-weight:800;color:#4c1d95;font-size:13.5px;margin-bottom:1px}'
     + '.fhline .fhx{float:left;border:0;background:#e9e1ff;color:#6d28d9;width:22px;height:22px;border-radius:50%;font-family:inherit;font-size:13px;font-weight:700;line-height:1;cursor:pointer}'
+    + '.fhp,.fhx,.whyx,tr.tap{touch-action:manipulation}'
     + '.fhhint{display:block;margin-top:6px;font-size:11.5px;color:#8b83a8;text-align:center;line-height:1.4}';
 
   function style() {
@@ -141,31 +142,82 @@
     tr.setAttribute('aria-expanded', 'true');
   }
 
-  function onClick(e) {
-    var t = e.target;
+  /* One place decides what a tap landed on, so the same targets answer to a finger
+     (touchend), a mouse (click) and a keyboard alike. */
+  function hit(t) {
     var btn = closest(t, '.fhp');
-    if (btn) { e.stopPropagation(); e.preventDefault(); figTap(btn); return; }
+    if (btn) { figTap(btn); return true; }
     if (closest(t, '.fhx')) {
-      e.stopPropagation();
       var fl = closest(t, '.fhline');
       if (fl) {
         var bx = fl.previousElementSibling;
         if (bx) { var hs = bx.querySelectorAll('.fhp'); for (var i = 0; i < hs.length; i++) hs[i].className = 'fhp'; }
         fl.className = 'fhline'; fl.innerHTML = '';
       }
-      return;
+      return true;
     }
-    var line = closest(t, '.fhline');
-    if (line) { e.stopPropagation(); return; }
+    if (closest(t, '.fhline')) return true;
     if (closest(t, '.whyx')) {
-      e.stopPropagation();
       var xr = closest(t, 'tr.twhy');
       if (xr && xr.previousElementSibling) closeWhy(xr.previousElementSibling);
-      return;
+      return true;
     }
-    if (closest(t, 'tr.twhy')) { e.stopPropagation(); return; }
+    if (closest(t, 'tr.twhy')) return true;
     var tr = closest(t, 'tr[data-why]');
-    if (tr) { e.stopPropagation(); rowTap(tr); return; }
+    if (tr) { rowTap(tr); return true; }
+    return false;
+  }
+
+  function onClick(e) {
+    if (skipClick) { skipClick = false; e.stopPropagation(); return; }
+    if (hit(e.target)) { e.stopPropagation(); e.preventDefault(); }
+  }
+
+  /* ---------- a real finger: touchend is the primary path ----------
+     Some phones never deliver the synthetic click to these targets (a scroll container or a
+     touch handler above us swallows it), so the tap is taken straight from the touch sequence.
+     A tap that drifts more than a few pixels, or that lasts too long, is a scroll or a long
+     press and is left alone. When the touch path handles a tap it cancels the following
+     synthetic click so nothing fires twice; click stays as the fallback for desktop. */
+  var touchStart = null, skipClick = false, skipTimer = 0;
+  var TAP_SLOP = 12, TAP_TIME = 900;
+
+  function onTouchStart(e) {
+    if (!e.touches || e.touches.length !== 1) { touchStart = null; return; }
+    var t = e.touches[0];
+    touchStart = { x: t.clientX, y: t.clientY, at: Date.now(), moved: false, target: e.target };
+  }
+  function onTouchMove(e) {
+    if (!touchStart || !e.touches || !e.touches.length) return;
+    var t = e.touches[0];
+    if (Math.abs(t.clientX - touchStart.x) > TAP_SLOP || Math.abs(t.clientY - touchStart.y) > TAP_SLOP) touchStart.moved = true;
+  }
+  function onTouchEnd(e) {
+    var s0 = touchStart; touchStart = null;
+    if (!s0 || s0.moved) return;
+    if (Date.now() - s0.at > TAP_TIME) return;
+    if (!s0.target || !s0.target.nodeType) return;
+    if (!hit(s0.target)) return;
+    skipClick = true;
+    clearTimeout(skipTimer);
+    skipTimer = setTimeout(function () { skipClick = false; }, 800);
+    if (e.cancelable) e.preventDefault();
+  }
+  function onTouchCancel() { touchStart = null; }
+
+  /* pointerup is the belt to touchend's braces: some embedded webviews deliver pointer
+     events with no touch events at all. It only acts for a real finger, so a mouse click
+     still arrives once, through click. */
+  function onPointerUp(e) {
+    if (!e.pointerType || e.pointerType === 'mouse') return;
+    if (touchStart) return;   /* a live touch sequence is on: touchend owns this tap */
+    if (skipClick) return;    /* this tap was already handled */
+    var t = e.target;
+    if (!t || !t.nodeType) return;
+    if (!hit(t)) return;
+    skipClick = true;
+    clearTimeout(skipTimer);
+    skipTimer = setTimeout(function () { skipClick = false; }, 800);
   }
 
   function onKey(e) {
@@ -186,6 +238,11 @@
   setTimeout(boot, 3000);
   window.addEventListener('load', boot);
   document.addEventListener('click', onClick, true);
+  document.addEventListener('touchstart', onTouchStart, { capture: true, passive: true });
+  document.addEventListener('touchmove', onTouchMove, { capture: true, passive: true });
+  document.addEventListener('touchend', onTouchEnd, { capture: true, passive: false });
+  document.addEventListener('touchcancel', onTouchCancel, true);
+  document.addEventListener('pointerup', onPointerUp, true);
   document.addEventListener('keydown', onKey, true);
   try {
     var app = document.getElementById('app') || document.body;
