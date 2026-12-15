@@ -641,66 +641,66 @@ window.TAPPARTS = {
     { n: "Receiving bin", j: "The dry film comes out here.", r: [86, 62, 13, 28] }
   ] },
   "photo8_6.webp": { parts: [
-    { n: "التجفيف", j: "غرفة التجفيف بهوا سخن ورولات بتعدّي الفيلم.", r: [2, 8, 16, 72] },
-    { n: "الأحواض", j: "أحواض المظهر والمثبت والغسيل، والفيلم بيمشي بينها على رولات.", r: [20, 15, 55, 50] },
-    { n: "صينية الاستلام", j: "الفيلم بيطلع منها ناشف.", r: [76, 22, 22, 20] }
+    { n: "Drying", j: "The drying chamber, with warm air and rollers carrying the film through.", r: [2, 8, 16, 72] },
+    { n: "The tanks", j: "Developer, fixer and wash tanks, with the film moving between them on rollers.", r: [20, 15, 55, 50] },
+    { n: "Receiving bin", j: "The film comes out here dry.", r: [76, 22, 22, 20] }
   ] },
   "photo8_7.webp": { parts: [
-    { n: "لوحة التحكم", j: "مفاتيح لضبط حرارة وزمن كل مرحلة: مظهر، مثبت، غسيل، تجفيف.", r: [30, 12, 45, 12] },
-    { n: "رولات السحب", j: "رولات بتسحب الفيلم جوه الجهاز.", r: [28, 30, 45, 20] },
-    { n: "صينية الدخول", j: "الفيلم بيتحط على الصينية وبيدخل على الرولات.", r: [3, 55, 50, 35] }
+    { n: "Control panel", j: "Switches that set the temperature and time of each stage: developer, fixer, wash, dry.", r: [30, 12, 45, 12] },
+    { n: "Transport rollers", j: "Rollers that draw the film through the machine.", r: [28, 30, 45, 20] },
+    { n: "Feed tray", j: "The film is laid on the tray and fed onto the rollers.", r: [3, 55, 50, 35] }
   ] },
   "photo9_4.webp": { parts: [
-    { n: "صينية الدخول", j: "الفيلم بيدخل من هنا على رولات الدخول.", r: [2, 24, 24, 16] },
-    { n: "حوض المظهر", j: "أول حوض في المسار: المظهر.", r: [26, 32, 15, 40] },
-    { n: "حوض المثبت", j: "بعد المظهر على طول — مافيش حوض شطف منفصل.", r: [44, 32, 15, 40] },
-    { n: "حوض الغسيل", j: "الغسيل بيشيل بقايا المثبت.", r: [60, 32, 15, 40] },
-    { n: "غرفة التجفيف", j: "هوا سخن بيمر على الفيلم.", r: [78, 11, 16, 68] },
-    { n: "المعوّضات", j: "عبوات تعويض بتمد كل حوض بمحلول جديد.", r: [26, 76, 26, 22] },
-    { n: "صينية الاستلام", j: "الفيلم الناشف بيقع هنا.", r: [81, 81, 17, 16] }
+    { n: "Feed tray", j: "The film enters here onto the entry rollers.", r: [2, 24, 24, 16] },
+    { n: "Developer tank", j: "The first tank on the path: the developer.", r: [26, 32, 15, 40] },
+    { n: "Fixer tank", j: "Straight after the developer, with no separate rinse tank.", r: [44, 32, 15, 40] },
+    { n: "Wash tank", j: "The wash removes fixer residue.", r: [60, 32, 15, 40] },
+    { n: "Drying chamber", j: "Warm air passes over the film.", r: [78, 11, 16, 68] },
+    { n: "Replenishers", j: "Replenisher bottles feed fresh solution to each tank.", r: [26, 76, 26, 22] },
+    { n: "Receiving bin", j: "The dry film drops out here.", r: [81, 81, 17, 16] }
   ] },
   "photo9_6.webp": { parts: [
-    { n: "مسار مستقيم", j: "الرولات متقابلة والفيلم بيمشي مستقيم بينها.", r: [2, 2, 38, 94] },
-    { n: "مسار متعرج", j: "الرولات متبادلة (staggered) فالفيلم بيتحرك في مسار متعرج جوه نفس الحوض.", r: [58, 2, 40, 94] }
+    { n: "Straight path", j: "The rollers face each other and the film runs straight between them.", r: [2, 2, 38, 94] },
+    { n: "Staggered path", j: "The rollers are staggered, so the film follows a zigzag path inside the same tank.", r: [58, 2, 40, 94] }
   ] },
   "photo9_12.webp": { parts: [
-    { n: "خزان المظهر", j: "المحلول بيتسحب من فتحة في الجنب ويرجع من فتحة تحت.", r: [4, 6, 22, 45] },
-    { n: "خزان المية", j: "مية الغسيل بتتحرك بنفس الطريقة، حوالي 12 لتر في الدقيقة.", r: [72, 8, 22, 42] },
-    { n: "المبادل الحراري", j: "المحلول بيعدّي في أنابيب ضيقة جوه جاكيت مية، فياخد أو يدي حرارة.", r: [38, 41, 20, 17] },
-    { n: "طلمبة الدوران", j: "طلمبة بتلف المحلول في الحوض حوالي ست مرات في الدقيقة.", r: [8, 72, 16, 16] },
-    { n: "الفلتر", j: "الفلتر قبل رجوع المحلول بيشيل الشوائب.", r: [27, 66, 12, 20] },
-    { n: "المصرف", j: "الزيادة بتصرّف من هنا.", r: [42, 86, 12, 12] }
+    { n: "Developer tank", j: "Solution is drawn from a side opening and returned through a lower inlet.", r: [4, 6, 22, 45] },
+    { n: "Water tank", j: "Wash water moves the same way, about 12 litres per minute.", r: [72, 8, 22, 42] },
+    { n: "Heat exchanger", j: "Solution passes through narrow tubes inside a water jacket, gaining or losing heat.", r: [38, 41, 20, 17] },
+    { n: "Circulation pump", j: "A pump moves the solution through the tank about six times per minute.", r: [8, 72, 16, 16] },
+    { n: "Filter", j: "The filter removes debris before the solution returns.", r: [27, 66, 12, 20] },
+    { n: "Drain", j: "Overflow drains away here.", r: [42, 86, 12, 12] }
   ] },
   "photo9_16.webp": { parts: [
-    { n: "رشاش المحلول", j: "المحلول بينزل من فوق على الفيلم.", r: [25, 10, 55, 10] },
-    { n: "رَك الرولات", j: "الفيلم لافف على رولات الرَك جوه الحوض، فالرولات بتعمل تقليب منتظم على السطح.", r: [14, 22, 72, 60] },
-    { n: "جاكيت المية", j: "مية بتلف حوالين الحوض للتحكم في الحرارة.", r: [72, 22, 18, 52] },
-    { n: "مخرج المحلول", j: "المحلول بيطلع من تحت.", r: [30, 88, 20, 10] }
+    { n: "Solution spray", j: "Solution comes down onto the film from above.", r: [25, 10, 55, 10] },
+    { n: "Roller rack", j: "The film winds over the rack rollers inside the tank, so the rollers give even surface agitation.", r: [14, 22, 72, 60] },
+    { n: "Water jacket", j: "Water circulates around the tank for temperature control.", r: [72, 22, 18, 52] },
+    { n: "Solution outlet", j: "Solution leaves from below.", r: [30, 88, 20, 10] }
   ] },
   "photo9_21.webp": { parts: [
-    { n: "صينية الدخول", j: "الفيلم بيدخل من هنا على رولات الدخول.", r: [2, 8, 22, 22] },
-    { n: "حوض المظهر", j: "أول حوض، والفيلم لافف على رَك الرولات جواه.", r: [20, 22, 24, 62] },
-    { n: "حوض المثبت", j: "تاني حوض، ومن غير شطف بينهم.", r: [44, 22, 24, 62] },
-    { n: "السخانات", j: "سخانات بتسخن الهوا اللي بيمر على الفيلم.", r: [60, 18, 6, 62] },
-    { n: "المروحة", j: "بتدفع الهوا السخن في غرفة التجفيف.", r: [67, 72, 13, 16] },
-    { n: "الفلتر", j: "فلتر بيشيل التراب من الهوا.", r: [60, 68, 7, 20] },
-    { n: "غرفة التجفيف", j: "الفيلم بيعدّي فيها على رولات لحد ما ينشف.", r: [66, 12, 16, 68] },
-    { n: "صينية الاستلام", j: "الفيلم الناشف بيقع هنا.", r: [82, 66, 17, 26] }
+    { n: "Feed tray", j: "The film enters here onto the entry rollers.", r: [2, 8, 22, 22] },
+    { n: "Developer tank", j: "The first tank, with the film wound over the roller rack inside it.", r: [20, 22, 24, 62] },
+    { n: "Fixer tank", j: "The second tank, with no rinse between them.", r: [44, 22, 24, 62] },
+    { n: "Heaters", j: "Heaters warm the air that passes over the film.", r: [60, 18, 6, 62] },
+    { n: "Fan", j: "Drives the warm air into the drying chamber.", r: [67, 72, 13, 16] },
+    { n: "Filter", j: "A filter removes dust from the air.", r: [60, 68, 7, 20] },
+    { n: "Drying chamber", j: "The film passes through it on rollers until dry.", r: [66, 12, 16, 68] },
+    { n: "Receiving bin", j: "The dry film drops out here.", r: [82, 66, 17, 26] }
   ] },
   "photo10_6.webp": { parts: [
-    { n: "علب الأفلام", j: "الأفلام متخزنة في علب، كل مقاس في مكانه.", r: [36, 8, 62, 40] },
-    { n: "الرفوف", j: "التخزين على الرفوف بعيد عن الحرارة والرطوبة.", r: [30, 50, 66, 48] }
+    { n: "Film boxes", j: "Films are stored in boxes, each size in its own place.", r: [36, 8, 62, 40] },
+    { n: "Shelves", j: "Stored on shelves away from heat and humidity.", r: [30, 50, 66, 48] }
   ] },
   "photo10_8.webp": { parts: [
-    { n: "السيف لايت", j: "سيف لايت أحمر فوق منطقة الشغل.", r: [58, 2, 24, 16] },
-    { n: "صينية الدخول", j: "الفيلم بيتحط في صينية الدخول.", r: [36, 40, 30, 22] },
-    { n: "المعالج", j: "المعالج الأوتوماتيك، والتحميل بيحصل في الغرفة المظلمة.", r: [44, 26, 54, 62] },
-    { n: "صينية المحاليل", j: "صواني المحاليل للشغل اليدوي.", r: [70, 72, 28, 26] }
+    { n: "Safelight", j: "A red safelight above the working area.", r: [58, 2, 24, 16] },
+    { n: "Feed tray", j: "The film is placed on the feed tray.", r: [36, 40, 30, 22] },
+    { n: "Processor", j: "The automatic processor, loaded in the darkroom.", r: [44, 26, 54, 62] },
+    { n: "Solution trays", j: "Solution trays for manual work.", r: [70, 72, 28, 26] }
   ] },
   "photo10_9.webp": { parts: [
-    { n: "المعالج", j: "معالج أوتوماتيك في الغرفة المظلمة، بيتحمّل يدوي.", r: [2, 18, 46, 74] },
-    { n: "لوحة التحكم", j: "منها بيتضبط الزمن والحرارة.", r: [10, 24, 28, 10] },
-    { n: "معالج صغير", j: "وحدة أصغر لنفس الشغل.", r: [58, 50, 40, 46] }
+    { n: "Processor", j: "An automatic processor in the darkroom, loaded by hand.", r: [2, 18, 46, 74] },
+    { n: "Control panel", j: "Used to set time and temperature.", r: [10, 24, 28, 10] },
+    { n: "Small processor", j: "A smaller unit for the same work.", r: [58, 50, 40, 46] }
   ] },
   "photo10_10.webp": { parts: [
     { n: "الإضاءة البيضاء", j: "لمبة بيضاء حوالي 60 وات للسطح، بتستخدم في التنضيف والإصلاح.", r: [4, 2, 18, 10] },
