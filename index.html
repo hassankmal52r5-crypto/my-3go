@@ -1414,7 +1414,6 @@ function docView(){
   if(!ok&&my)h+=`<div class="fbr"><span class="fbl">Your answer</span> ${esc(it.o[DR.sel]||"")} — ${my}</div>`;
   if(!ok)h+=`<div class="fbr ok2"><span class="fbl">Correct</span> ${esc(it.o[it.a])} — ${ry}</div>`;
   else h+=`<div class="fbr ok2"><span class="fbl">Why</span> ${ry}</div>`;
-  if(it.w&&!ok&&!wx)h+=`<div class="fbr">${it.w}</div>`;
   h+=`</div><button class="btn" onclick="labDocNext()">${DR.k>=DR.q.length-1?"النتيجة":"التالي"}</button>`}
  return h+`</div>`}
 
