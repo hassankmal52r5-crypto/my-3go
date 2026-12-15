@@ -1544,12 +1544,16 @@ function tbCands(c,pool,shape){
  const sc=function(o){return tbSim(o.b,c.b)};
  const fs=function(o){return tbSim(o.f,c.f)};
  const arr=pool.filter(function(o){return o.f!==c.f&&o.b!==c.b}).filter(function(o){return sc(o)<0.6})
+  /* A candidate far from the answer's length is refused outright: within five characters is always
+     fine, and beyond that only up to a proportional cap (a 14-character answer may not take a
+     74-character option). A borrowed line that different in size gives the answer away on sight. */
+  .filter(function(o){const L=String(o.b).length,A=String(c.b).length;return Math.abs(L-A)<=5||(L<=A*1.6&&L>=A*0.6)})
   .map(function(o){const osh=tbShape(o);let s=0;
     if(osh!==shape){s+=4;if(tbFamily(osh)!==fam)s+=3}
     if(tbQK(o.f)!==qk)s+=1;
     if(tbForm(o.b)!==tbForm(c.b))s+=1;
     if(o.lid!==c.lid)s+=2;
-    return {o:o,s:s,a:sc(o),t:fs(o)}});
+    return {o:o,s:s,a:sc(o),t:fs(o),l:Math.abs(String(o.b).length-String(c.b).length)}});
  /* Hard rule: an option may never differ in kind-family from the answer (a number where the answer
     is a description, a list where the answer is a sentence). If the subject has nothing of the same
     family, the question gets fewer options or is dropped rather than padded. */
@@ -1571,7 +1575,10 @@ function tbCands(c,pool,shape){
  if(!relOk.length)return [];
  const formOk=relOk.filter(function(x){return tbForm(x.o.b)===tbForm(c.b)});
  const pick=(tbForm(c.b)==="clause"&&formOk.length)?formOk:relOk;
- pick.sort(function(x,y){if(x.s!==y.s)return x.s-y.s;if(x.t!==y.t)return y.t-x.t;return x.a-y.a});
+ /* Between candidates that are equally close in shape and kind, the one whose answer is nearest in
+    length wins: a 25-character answer must not be offered a 100-character option while a 30-character
+    one is available. Length only reorders; it never removes a candidate, so build counts do not move. */
+ pick.sort(function(x,y){if(x.s!==y.s)return x.s-y.s;if(x.l!==y.l)return x.l-y.l;if(x.t!==y.t)return y.t-x.t;return x.a-y.a});
  return pick.map(function(x){return x.o});
 }
 function tbMake(c,pool){
