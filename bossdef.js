@@ -334,6 +334,15 @@
 (window.__BOSSDEF)["np6|Half-lives C-11 / N-13 / O-15 / F-18"]={w:[
  {t:"20.4 min / 9.96 min / 110 min / 2.05 min.",was:"2.05 min / 110 min",now:"110 min / 2.05 min"},
  {t:"2.05 min / 9.96 min / 20.4 min / 110 min.",was:"20.4 min / 9.96 min / 2.05 min",now:"2.05 min / 9.96 min / 20.4 min"}]};
+(window.__BOSSDEF)["ct1|Which generation has a stationary detector ring?"]={w:[
+ {t:"3rd generation (rotate-rotate).",was:"4th generation",now:"3rd generation"},
+ {t:"5th generation (electron beam CT, EBCT).",was:"4th generation",now:"5th generation"}]};
+(window.__BOSSDEF)["ct1|Name the three limits of projection radiography."]={w:[
+ {t:"Superimposition, collimation, quantitation (qualitative only).",was:"contrast (needs 5-10%)",now:"collimation"},
+ {t:"Superimposition, contrast (needs 0.25-0.5%), quantitation (qualitative only).",was:"5-10%",now:"0.25-0.5%"}]};
+(window.__BOSSDEF)["ct1|HU values for air, water, fat, bone?"]={w:[
+ {t:"Air -1000, water 0, fat +700 to +3000, bone -50 to -100.",was:"fat -50 to -100, bone +700 to +3000",now:"fat +700 to +3000, bone -50 to -100"},
+ {t:"Air 0, water -1000, fat -50 to -100, bone +700 to +3000.",was:"Air -1000, water 0",now:"Air 0, water -1000"}]};
 (window.__BOSSDEF)["ct1|What was CT formerly called?"]={w:[
  {t:"ACTA - the ACTA scanner of Dr Robert Ledley (1974).",was:"Computerized Axial Tomography",now:"the ACTA scanner of Dr Robert Ledley (1974)"},
  {t:"EMI - the early prototypes (1967-71).",was:"Computerized Axial Tomography",now:"the early prototypes (1967-71)"}]};
