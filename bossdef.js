@@ -647,3 +647,15 @@
 (window.__BOSSDEF)["photo4|Screen cleaning"]={w:[ {t:"Manufacturer cleaner with alcohol; never detergent.",was:"antistatic",now:"alcohol"}, {t:"Manufacturer cleaner with detergent; never alcohol.",was:"antistatic",now:"detergent"}]};
 (window.__BOSSDEF)["photo5|Frenkel defect"]={w:[ {t:"Silver ion vacancy plus interstitial bromide ion.",was:"silver ion",now:"bromide ion"}, {t:"Silver atom vacancy plus interstitial silver ion.",was:"Silver ion",now:"Silver atom"}]};
 (window.__BOSSDEF)["photo5|Electron trap"]={w:[ {t:"Sensitivity speck; high energy region made in manufacture.",was:"low energy",now:"high energy"}, {t:"Silver speck; low energy region made in manufacture.",was:"Sensitivity",now:"Silver"}]};
+
+(window.__BOSSDEF)["clark8|Glasgow Coma Scale range?"]={w:[ {t:"5 to 15.",was:"3 to 15",now:"5 to 15"}, {t:"3 to 15, at 5 levels.",was:"3",now:"3, at 5 levels"}]};
+(window.__BOSSDEF)["clark9|Palmer letters/numbers?"]={w:[ {t:"Deciduous 1-8, permanent A-E.",was:"Deciduous A-E, permanent 1-8",now:"Deciduous 1-8, permanent A-E"}, {t:"Deciduous A-E, permanent 1 to 8.",was:"A-E",now:"A-D"}]};
+(window.__BOSSDEF)["clark10|Wait time before decubitus exposure?"]={w:[ {t:"About 20 minutes.",was:"10 minutes",now:"20 minutes"}, {t:"About 10 minutes, on the left side.",was:"left",now:"right"}]};
+(window.__BOSSDEF)["clark11|Decubitus wait time on ward?"]={w:[ {t:"About 10 minutes.",was:"20 minutes",now:"10 minutes"}, {t:"About 20 minutes, supine.",was:"decubitus",now:"supine"}]};
+(window.__BOSSDEF)["clark12|How is the C-arm positioned for DHS?"]={w:[ {t:"Long axis between the legs beside the unaffected limb, rotating 45° from PA to lateral.",was:"90°",now:"45°"}, {t:"Long axis beside the affected limb, rotating 90° from PA to lateral.",was:"unaffected",now:"affected"}]};
+(window.__BOSSDEF)["clark12|What is left at the end of PCNL?"]={w:[ {t:"A 18F pigtail catheter for antegrade drainage.",was:"6F",now:"18F"}, {t:"A 30F pigtail catheter for antegrade drainage.",was:"6F",now:"30F"}]};
+(window.__BOSSDEF)["clark13|How much higher is a child's risk of late radiation effects?"]={w:[ {t:"2 to 3 times higher.",was:"4 times",now:"3 times"}, {t:"4 to 8 times higher.",was:"2 to 4",now:"4 to 8"}]};
+(window.__BOSSDEF)["clark13|Which five sizes are used for paediatric reference doses?"]={w:[ {t:"0, 1, 5, 10 and 15 years.",was:"2",now:"1"}, {t:"0, 2, 5, 10 and 15 years, at 6 sizes.",was:"five",now:"6"}]};
+(window.__BOSSDEF)["clark13|Extra filtration recommended by CEC?"]={w:[ {t:"0.1 mm Al or up to 3 mm Cu.",was:"Cu or up to 3 mm Al",now:"Al or up to 3 mm Cu"}, {t:"0.1 mm Cu or up to 1 mm Al.",was:"3 mm Al",now:"1 mm Al"}]};
+(window.__BOSSDEF)["clark13|When is a prone invertogram done?"]={w:[ {t:"After 24 hours of life, head-down 10-15 minutes, supine.",was:"prone",now:"supine"}, {t:"After 24 hours of life, prone for 10-15 minutes.",was:"head-down",now:"head-up"}]};
+(window.__BOSSDEF)["clark13|Why PA erect for scoliosis?"]={w:[ {t:"Higher breast dose; add lateral breast cones.",was:"Lower breast dose",now:"Higher breast dose"}, {t:"Lower breast dose; add lateral chest cones.",was:"breast",now:"chest"}]};
