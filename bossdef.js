@@ -662,3 +662,5 @@
 
 
 (window.__BOSSDEF)["clark13|When is a prone invertogram done?"]={w:[ {t:"After 24 hours of life, head-down for 15 minutes.",was:"10-15","now":"15"}, {t:"After 28 hours of life, head-down 10-15 minutes.",was:"24","now":"28"}]};
+
+(window.__BOSSDEF)["clark8|What does OM show?"]={w:[ {t:"Zygomatic arches and lateral maxillary walls, baseline 45\u00b0.",was:"Facial bones, orbits and maxillary sinuses","now":"Zygomatic arches and lateral maxillary walls"}, {t:"Facial bones, orbits and maxillary sinuses, baseline 35\u00b0.",was:"45\u00b0","now":"35\u00b0"}]};

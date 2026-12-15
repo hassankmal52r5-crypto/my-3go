@@ -1751,6 +1751,19 @@ function tbFamily(s){return (s==="num"||s==="numlist")?"num":((s==="list"||s==="
    answer of the same shape family, and only then the lecture's other answers. Cross-lecture picks stay
    on the closest topic, and within a tier the least similar answer comes first so the right option is
    not given away. */
+/* A borrowed option may come from another lecture only when the two lectures are about the same
+   thing: their own titles have to share a content word, and the borrowed answer has to share one
+   with the answer it is standing in for. clark8 (skull and sinuses) shares nothing with clark7
+   (heart) or clark4 (leg alignment), which is how a cardiac oblique ended up beside an OM view. */
+const TB_LTOP={};
+function tbLecWords(lid){
+ if(TB_LTOP[lid])return TB_LTOP[lid];
+ const d=(typeof DATA!=="undefined"&&DATA[lid])||{};
+ const t=[d.lec||""];
+ (d.sections||[]).forEach(function(s){t.push(s.title_en||"")});
+ TB_LTOP[lid]=tbTopicWords(t.join(" "));
+ return TB_LTOP[lid]}
+function tbLecShare(a,b){const A=tbLecWords(a),B=tbLecWords(b);for(const w in A)if(B[w])return true;return false}
 function tbCands(c,pool,shape){
  const qk=tbQK(c.f),fam=tbFamily(shape);
  const sc=function(o){return tbSim(o.b,c.b)};
@@ -1770,6 +1783,9 @@ function tbCands(c,pool,shape){
     option for a proton mass, a list of decay types is not an option for a list of CT subsystems. If
     nothing related is left, the question gets no option from the pool and is dropped. */
  const relOk=famOk.filter(function(x){
+  /* Cross-lecture borrowing is the tier that can produce a plainly wrong option, so it gets the
+     strict gate: same lecture topic and a shared content word in the answers themselves. */
+  if(x.o.lid!==c.lid)return tbLecShare(c.lid,x.o.lid)&&tbRelated(c.b,x.o.b);
   if(tbRelated(c.f,x.o.f))return true;
   /* Prose from the same lecture on the same kind of question stays usable: it is the same lecture's
      own wording and asks for the same kind of answer. Multi-part shapes never take this route. */
