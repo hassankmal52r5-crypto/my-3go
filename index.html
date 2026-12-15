@@ -1328,7 +1328,13 @@ function numCands(b,t){
  const others=[...b.matchAll(/\d+(?:\.\d+)?/g)].map(m=>parseFloat(m[0]));
  return [v+1,v-1,v*2,v+5,v+10,v-5].filter(x=>x>0&&x!==v&&others.indexOf(x)<0).map(x=>dec?x.toFixed(dec):String(Math.round(x)))
   .filter(s=>s!==t[0]&&s.length===t[0].length&&(s.split(".")[1]||"").length===dec&&b.indexOf(s)<0&&!/\.0+$/.test(s)&&!bad(s))}
-function plant(b){const m=[...b.matchAll(/(?<![A-Za-z])\d+(\.\d+)?(?!\s*(st|nd|rd|th)\b)/g)];if(!m.length)return null;const t=m[Math.floor(Math.random()*m.length)];let c=numCands(b,t);if(!c.length)return null;const ns=c[Math.floor(Math.random()*c.length)];
+/* Whether a question builds at all must not depend on the dice: try every numeral in the answer
+   until one has a usable replacement, and only the replacement value itself stays random. */
+function plant(b){const m=[...b.matchAll(/(?<![A-Za-z])\d+(\.\d+)?(?!\s*(st|nd|rd|th)\b)/g)];if(!m.length)return null;
+ const cands=shuf(m.slice());let t=null,c=null;
+ for(const x of cands){const cc=numCands(b,x);if(cc.length){t=x;c=cc;break}}
+ if(!t)return null;
+ const ns=c[Math.floor(Math.random()*c.length)];
  return{html:b.slice(0,t.index)+"<mark>"+ns+"</mark>"+b.slice(t.index+t[0].length),was:t[0],now:ns}}
 /* Two independent numeral swaps from one answer, so a question with two numbers can be built
    entirely from the answer's own text: same topic, same shape and same length by construction. */
