@@ -432,43 +432,43 @@ window.TAPPARTS = {
     { n: "Recovery or death", j: "The end of the syndrome. If the latent stage is absent and illness follows straight on, the dose was probably very high.", r: [74, 17, 16, 71] }
   ] },
   "photo1_7.webp": { parts: [
-    { n: "الثقب", j: "فتحة صغيرة في وش الصندوق، منها بيدخل الضوء ويتكوّن المشهد على الحيطة المقابلة.", r: [46, 43, 3, 4] },
-    { n: "الصورة المقلوبة", j: "الصورة بتطلع مقلوبة فوق تحت، بس مش معكوسة يمين وشمال.", r: [79, 32, 13, 33] },
-    { n: "الصندوق المظلم", j: "كاميرا الغرفة (camera obscura): صندوق مقفول بفتحة واحدة بيرسم اللي قدامه جوه.", r: [35, 12, 64, 73] },
-    { n: "المشهد الخارجي", j: "اللي بره الصندوق هو اللي بيتصوّر، وكل نقطة منه بتبعت شعاع بيمر بالثقب.", r: [7, 34, 34, 38] }
+    { n: "The pinhole", j: "A small hole in the front of the box, through which light enters and forms the scene on the opposite wall.", r: [46, 43, 3, 4] },
+    { n: "Inverted image", j: "The image comes out upside down, but not mirrored left to right.", r: [79, 32, 13, 33] },
+    { n: "Darkened box", j: "The camera obscura: a closed box with one opening that draws what is in front of it inside.", r: [35, 12, 64, 73] },
+    { n: "Outside scene", j: "What lies outside the box is what is imaged, and every point of it sends a ray through the hole.", r: [7, 34, 34, 38] }
   ] },
   "photo1_8.webp": { parts: [
-    { n: "الهيكل الخارجي", j: "الغلاف الخارجي للكاميرا المظلمة، وفيه عدسة في نص كل حيطة.", r: [1, 22, 45, 58] },
-    { n: "الورق الشفاف", j: "ورق شفاف جوه الهيكل الداخلي، عليه بيترسم المشهد.", r: [12, 20, 30, 15] },
-    { n: "الفنان", j: "كان بيدخل من باب في الأرض ويقعد يرسم الصورة اللي بتتكوّن على الورق.", r: [58, 6, 40, 78] }
+    { n: "Outer shell", j: "The outer shell of the camera obscura, with a lens in the middle of each wall.", r: [1, 22, 45, 58] },
+    { n: "Tracing paper", j: "Transparent paper inside the inner shell, on which the scene is drawn.", r: [12, 20, 30, 15] },
+    { n: "The artist", j: "Entered through a trap door in the floor and sat drawing the image formed on the paper.", r: [58, 6, 40, 78] }
   ] },
   "photo1_12.webp": { parts: [
-    { n: "كاميرا الديسك", j: "كاميرا كوداك 1983؛ المحاضرة بتحطها مع محطات تاريخ التصوير.", r: [3, 22, 72, 36] },
-    { n: "العدسة", j: "بتجمّع الضوء المنعكس من الجسم على الفيلم.", r: [34, 36, 9, 10] },
-    { n: "فيلم القرص", j: "الفيلم على شكل قرص دائري بيتلف جوه الكاميرا لصورة ورا صورة.", r: [52, 53, 46, 39] }
+    { n: "Disc camera", j: "The Kodak disc camera of 1983, listed among the milestones in the history of photography.", r: [3, 22, 72, 36] },
+    { n: "Lens", j: "Collects the light reflected from the subject onto the film.", r: [34, 36, 9, 10] },
+    { n: "Disc film", j: "Film in the form of a disc that turns inside the camera, one frame after another.", r: [52, 53, 46, 39] }
   ] },
   "photo1_23.webp": { parts: [
-    { n: "قفل ومفتاحه", j: "الصورة العادية بتوري السطح، وصورة الأشعة بتوري اللي جوه: المسامير والياي.", r: [2, 1, 46, 48] },
-    { n: "بكرة اللاصق", j: "الأشعة بتتوهن حسب نوع المادة وسُمكها، فالأجزاء المختلفة بتطلع بدرجات مختلفة.", r: [51, 1, 47, 48] },
-    { n: "الماوس", j: "البلاستيك بيعدّي الأشعة تقريباً، والدواير والبطارية بتبان جواه.", r: [2, 51, 46, 48] },
-    { n: "الراس", j: "العضم بيمتص الأشعة أكتر من الأنسجة الرخوة، فبيبان أبيض — دي صورة ظل.", r: [51, 51, 47, 48] }
+    { n: "Padlock and key", j: "An ordinary photograph shows the surface; the radiograph shows what is inside, the pins and the spring.", r: [2, 1, 46, 48] },
+    { n: "Roll of tape", j: "Rays are attenuated according to material and thickness, so different parts come out at different densities.", r: [51, 1, 47, 48] },
+    { n: "Mouse", j: "Plastic lets most of the beam through, while the circuit and battery show up inside.", r: [2, 51, 46, 48] },
+    { n: "Skull", j: "Bone absorbs more than soft tissue, so it appears white: this is a shadow image.", r: [51, 51, 47, 48] }
   ] },
   "photo1_24.webp": { parts: [
-    { n: "صورة اليد", j: "صورة ظل: العضم بيوقف الأشعة والأنسجة الرخوة بتعديها.", r: [2, 5, 43, 90] },
-    { n: "الخاتم", j: "معدن كثيف فبيبان أوضح من العضم نفسه؛ فرق المادة هو اللي بيرسم التفاصيل.", r: [17, 32, 4, 5] },
-    { n: "الإطار", j: "الصورة الفوتوغرافية بتتشاف بضوء منعكس، وصورة الأشعة بتتشاف بضوء نافذ.", r: [48, 7, 50, 86] }
+    { n: "Hand image", j: "A shadow image: bone stops the rays and soft tissue lets them pass.", r: [2, 5, 43, 90] },
+    { n: "Ring", j: "Dense metal, so it shows more clearly than bone itself; the difference in material is what draws the detail.", r: [17, 32, 4, 5] },
+    { n: "The frame", j: "A photograph is viewed by reflected light, while a radiograph is viewed by transmitted light.", r: [48, 7, 50, 86] }
   ] },
   "photo1_25.webp": { parts: [
-    { n: "1 — التعريض", j: "الأشعة بتعدي الجسم وتوصل للفيلم.", r: [20, 11, 58, 6] },
-    { n: "2 — الصورة الكامنة", j: "تغيّر مش باين في حبيبات الفضة، وبيظهر بس بعد التحميض.", r: [20, 19, 58, 6] },
-    { n: "3 — تحميل الفيلم", j: "الفيلم بيتحط في الماكينة أو الكاسيت قبل التحميض.", r: [20, 28, 58, 6] },
-    { n: "4 — التحميض", j: "المطوّر بيحوّل حبيبات الفضة اللي اتعرضت لفضة معدنية سودا.", r: [20, 37, 58, 6] },
-    { n: "5 — الشطف", j: "شطف بين المطوّر والمثبت قبل الخطوة اللي بعدها.", r: [20, 45, 58, 6] },
-    { n: "6 — التثبيت", j: "المثبت بيشيل الفضة اللي ما اتحمّضتش عشان الصورة تفضل ثابتة.", r: [20, 54, 58, 6] },
-    { n: "7 — الغسيل", j: "غسيل الفيلم لإزالة بقايا الكيماويات.", r: [20, 63, 58, 6] },
-    { n: "8 — التجفيف", j: "تجفيف الفيلم قبل ما يتشاف.", r: [20, 71.5, 58, 6] },
-    { n: "9 — الصورة النهائية", j: "الصورة بقت جاهزة للتشف.", r: [20, 80, 58, 6] },
-    { n: "10 — التفسير", j: "قراءة الصورة وتفسيرها.", r: [20, 89, 58, 6] }
+    { n: "1 - Exposure", j: "Rays pass through the body and reach the film.", r: [20, 11, 58, 6] },
+    { n: "2 - Latent image", j: "An invisible change in the silver grains, which appears only after development.", r: [20, 19, 58, 6] },
+    { n: "3 - Loading the film", j: "The film goes into the processor or cassette before development.", r: [20, 28, 58, 6] },
+    { n: "4 - Development", j: "The developer turns the exposed silver grains into black metallic silver.", r: [20, 37, 58, 6] },
+    { n: "5 - Rinse", j: "A rinse between developer and fixer before the next step.", r: [20, 45, 58, 6] },
+    { n: "6 - Fixing", j: "The fixer removes the undeveloped silver so the image stays permanent.", r: [20, 54, 58, 6] },
+    { n: "7 - Washing", j: "Washing the film to remove chemical residues.", r: [20, 63, 58, 6] },
+    { n: "8 - Drying", j: "Drying the film before it is viewed.", r: [20, 71.5, 58, 6] },
+    { n: "9 - Final image", j: "The image is now ready to view.", r: [20, 80, 58, 6] },
+    { n: "10 - Interpretation", j: "Reading and interpreting the image.", r: [20, 89, 58, 6] }
   ] },
   "photo2_13.webp": { parts: [
     { n: "حبيبة هاليد الفضة", j: "حبيبة مسطحة عرضها حوالي 1 ميكرومتر، معلّقة في الجيلاتين — دي الوحدة اللي بتتأثر بالأشعة.", r: [2, 55, 72, 40] },
