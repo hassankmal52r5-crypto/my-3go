@@ -1730,6 +1730,10 @@ function tbCands(c,pool,shape){
 function tbMake(c,pool){
  const shape=tbShape(c),wrongs=[];
  const addW=function(w){if(w&&wrongs.length<2)wrongs.push(w)};
+ const cur=(window.__BOSSDEF||{})[tbKey(c.lid,c)];
+ if(cur&&cur.w&&(shape==="term"||shape==="desc")){
+  cur.w.forEach(function(g){addW({html:g.t,k:"def",was:g.was,now:g.now})});
+ }
  {
   const tryP=/\d/.test(c.b)?plant(c.b):null;
   if(tryP)addW({html:tryP.html,k:"num",was:tryP.was,now:tryP.now});
@@ -2611,6 +2615,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)jlUp
 if("serviceWorker" in navigator){navigator.serviceWorker.addEventListener("controllerchange",function(){var k="jl_rl",t=+sessionStorage.getItem(k)||0,n=Date.now();if(n-t>30000){sessionStorage.setItem(k,n);location.reload()}})}
 jlNet();jlUpdate();
 </script>
+<script src="bossdef.js?v=1"></script>
 <script src="figs.js" defer></script>
 <script src="stickers.js" defer></script><script src="stickers-all-1.js" defer></script><script src="stickers-all-2.js" defer></script>
 <script>/* broken or missing images (offline, a stale cache) must never leave a placeholder or alt
