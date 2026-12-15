@@ -1409,7 +1409,7 @@ function docView(){
  const it=DR.q[DR.k];
  let h=`<div class="card"><div class="docrow"><div class="docface${DR.melt?" melt":""}${DR.glee?" glee":""}">${DR.face||MOOD[DR.mood]}</div><div class="docbub" style="text-align:center"><img class="stk-react" style="margin:0 auto" src="${DR.rs=DR.rs||stkAny()}" alt=""></div></div><div class="small">سؤال ${DR.k+1}/${DR.q.length}${DR.lid?"":" · "+DATA[it.lid].lec} <span class="qtime" id="dqtime">${DR.lock?"":fmtLeft(DR)}</span></div><div class="q" style="margin-top:8px">${it.q}</div>`;
  it.o.forEach((op,i)=>{let c="opt";if(DR.lock){if(i===it.a)c+=" ok";else if(i===DR.sel)c+=" bad"}h+=`<button class="${c}" ${DR.lock?"disabled":""} onclick="labDocAns(${i})">${op}</button>`});
- if(DR.lock){const ok=DR.sel===it.a;const wx=Array.isArray(it.wx)?it.wx:null;const cln=s=>String(s||"").replace(/^\s*(correct|right|wrong|not quite)\s*:\s*/i,"");const my=wx&&DR.sel>=0?cln(wx[DR.sel]):"";const ry=wx?cln(wx[it.a]):(it.w||"");
+ if(DR.lock){const ok=DR.sel===it.a;const wx=Array.isArray(it.wx)?it.wx:null;const cln=s=>String(s||"").replace(/^\s*(correct|right|wrong|not quite)\s*:\s*/i,"");const pick=(s)=>{const t=cln(s);return t&&t.replace(/[.\s]/g,"").length>10?t:(it.w||t)};const my=wx&&DR.sel>=0?pick(wx[DR.sel]):"";const ry=wx?pick(wx[it.a]):(it.w||"");
   h+=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"✅ Correct":(DR.sel<0?"⏱ Time up":"❌ Not quite")}</b>`;
   if(!ok&&my)h+=`<div class="fbr"><span class="fbl">Your answer</span> ${esc(it.o[DR.sel]||"")} — ${my}</div>`;
   if(!ok)h+=`<div class="fbr ok2"><span class="fbl">Correct</span> ${esc(it.o[it.a])} — ${ry}</div>`;
