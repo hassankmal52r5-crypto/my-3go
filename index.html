@@ -408,7 +408,7 @@ function home(){
    <div class="bar"><div style="width:${pl.pct}%"></div></div>
    <div class="pct">${pl.done}/${pl.total} sessions done (${pl.pct}%)</div>
  </button>`;
- h+=`<div class="footer-note">Content from your lecture slides only. Figures are original redrawn illustrations, not the slide images.<br>Progress is saved on this device.</div>`;
+ h+=`<div class="footer-note">Content and figures come from your own lecture files.<br>Progress is saved on this device.</div>`;
  app.innerHTML=h;
 }
 
@@ -1123,6 +1123,20 @@ window.tourNext=tourNext;
 function tourEnd(){$("#tourbg").style.display="none";$("#tourhl").style.display="none";$("#tourcard").style.display="none";S.tourDone=true;save();goHome()}
 window.tourEnd=tourEnd;
 
+/* The study plan card is always the last card on the home screen. The Clark's card and the MRI card
+   are added by their own scripts after this markup is written, so its position is enforced after every
+   render instead of being assumed from the order the markup happens to be in. */
+function planCardLast(){
+ try{
+  const a=document.getElementById("app");if(!a)return;
+  const cards=a.querySelectorAll(".card");let plan=null;
+  for(let i=0;i<cards.length;i++){if((cards[i].getAttribute("onclick")||"").indexOf("goPlan(")>=0)plan=cards[i]}
+  if(!plan)return;
+  const note=a.querySelector(".footer-note");
+  const last=note?note.previousElementSibling:a.lastElementChild;
+  if(last!==plan){if(note)a.insertBefore(plan,note);else a.appendChild(plan)}
+ }catch(e){}
+}
 function render(){
  if(!cur){home();return}
  if(cur.startsWith("subj:")){picker(cur.slice(5));return}
@@ -2041,6 +2055,10 @@ function s2render(){const c=cur;
  else if(c==="lab2:err"){s2hdr("امسك الغلطة");app.innerHTML=errView()}
  else{cur="lab";render()}}
 const _r2=render;render=function(){if(!(cur&&cur.indexOf("lab2:")===0))stopT();if(cur&&cur.indexOf("lab2:")===0){s2render();return}_r2();if(cur==="lab"){app.insertAdjacentHTML("afterbegin",lvlCard());app.insertAdjacentHTML("beforeend",hub2())}};
+/* Runs after every render, so the plan card is last even though other scripts add cards afterwards. */
+const _r3=render;render=function(){_r3();planCardLast()};
+try{window.addEventListener("load",planCardLast)}catch(e){}
+setTimeout(planCardLast,400);
 })();
 
 /* ===== lecture lock: lectures open in order per subject ===== */
