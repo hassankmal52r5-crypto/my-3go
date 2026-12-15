@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-15T1955";
+const BUILD = "2026-12-15T2042";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
@@ -173,7 +173,7 @@ const SWFIX = '<script>(function(){'
   + 'function probe(){'
   + 'if(busy()){setTimeout(probe,20000);return;}'
   + 'fetch("sw.js?probe="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){'
-  + 'var m=/const BUILD = "([^"]+)"/.exec(t);'
+  + 'var m=/const BUILD = "2026-12-15T2042"]+)"/.exec(t);'
   + 'if(!m||m[1]===CUR)return;'
   + 'var guard="my3go.upd";if(sessionStorage.getItem(guard)===m[1])return;'
   + 'sessionStorage.setItem(guard,m[1]);'
