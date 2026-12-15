@@ -2434,7 +2434,24 @@ function srchGoto(sec,b,n){
 render();
 if(!S.tourDone){setTimeout(tourStart,700)}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!planEdit&&(cur==="plan"||!cur))render()});
-if("serviceWorker" in navigator&&location.protocol==="https:"){(function(){var t=1;var go=function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update().catch(function(){})}).catch(function(){if(t<1)return;t--;navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.unregister()}))}).then(function(){setTimeout(go,300)}).catch(function(){})})};go()})()}try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}catch(e){}
+if("serviceWorker" in navigator&&location.protocol==="https:"){(function(){
+ var tries=1;
+ /* Never call update() while a worker is installing or waiting, and never tear the registration
+    down over a transient browser state error: the old code unregistered every worker on any
+    failure, which on a phone can drop the offline copy and then re-download it. */
+ function upd(r){try{if(!r||r.installing||r.waiting)return;r.update().catch(function(){})}catch(e){}}
+ function go(){
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){
+   setTimeout(function(){upd(r)},8000);
+  }).catch(function(e){
+   var n=e&&e.name;
+   if(n==="InvalidStateError"||n==="AbortError"){setTimeout(go,1500);return}
+   if(tries<1)return;tries--;
+   navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.unregister()}))}).then(function(){setTimeout(go,300)}).catch(function(){});
+  });
+ }
+ go();
+})()}try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}catch(e){}
 function jlNet(){var el=document.getElementById("netstat");if(!el)return;var on=navigator.onLine;el.textContent=on?"online":"offline";el.style.color=on?"#16a34a":"#dc2626"}
 function jlUpdate(){if(!("serviceWorker" in navigator)||!navigator.onLine)return;navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){})}
 window.addEventListener("online",function(){jlNet();jlUpdate()});
