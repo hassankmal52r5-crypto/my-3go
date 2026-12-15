@@ -1769,7 +1769,10 @@ function tbCands(c,pool,shape){
   if(tbRelated(c.f,x.o.f))return true;
   /* Prose from the same lecture on the same kind of question stays usable: it is the same lecture's
      own wording and asks for the same kind of answer. Multi-part shapes never take this route. */
-  return fam==="text"&&x.o.lid===c.lid&&tbQK(x.o.f)===tbQK(c.f)&&tbTextKind(x.o.b)===tbTextKind(c.b);});
+  if(fam!=="text"||x.o.lid!==c.lid||tbQK(x.o.f)!==tbQK(c.f)||tbTextKind(x.o.b)!==tbTextKind(c.b))return false;
+  /* ...and it must still be about the same thing as this question. A prose card about beta range is
+     not an option for a question about cancer risk, however alike the two answers look. */
+  return tbRelated(c.f+" "+c.b,x.o.f+" "+x.o.b);});
  if(!relOk.length)return [];
  const formOk=relOk.filter(function(x){return tbForm(x.o.b)===tbForm(c.b)});
  const pick=(tbForm(c.b)==="clause"&&formOk.length)?formOk:relOk;

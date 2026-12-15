@@ -442,3 +442,7 @@
 (window.__BOSSDEF)["photo12|Age fog"]={w:[ {t:"Expired film or low humidity.",was:"warm humid storage","now":"low humidity"}, {t:"Expired film or radiation before development.",was:"warm humid storage",now:"radiation before development"}]};
 (window.__BOSSDEF)["photo12|Safelight fog causes"]={w:[ {t:"Wrong filter, cracks or pinholes, low humidity.",was:"wrong wattage",now:"low humidity"}, {t:"Wrong filter, scratches, wrong wattage.",was:"cracks or pinholes",now:"scratches"}]};
 (window.__BOSSDEF)["photo12|Handling artifacts"]={w:[ {t:"Light fog, age fog, static, kink marks, hyporetention stain, scratches.",was:"radiation fog",now:"age fog"}, {t:"Light fog, radiation fog, static, grid cut-off, hyporetention stain, scratches.",was:"kink marks",now:"grid cut-off"}]};
+
+(window.__BOSSDEF)["np11|Cancer risk 0.5-4 Gy"]={w:[
+ {t:"Approximately linear with severity.",was:"with dose","now":"with severity"},
+ {t:"Approximately proportional with severity.",was:"linear with dose","now":"proportional with severity"}]};
