@@ -1791,9 +1791,13 @@ function tbMake(c,pool){
   cur.w.forEach(function(g){addW({html:g.t,k:"def",was:g.was,now:g.now})});
  }
  {
-  const tryP=/\d/.test(c.b)?plant(c.b):null;
+  /* A bilingual answer cannot be edited safely: a swap applied to the English half leaves the Arabic
+     half saying the old thing, so the option contradicts itself inside one line. Those cards build
+     only from a curated entry, where both halves are authored together. */
+  const bil=/[\u0600-\u06FF]/.test(c.b);
+  const tryP=(!bil&&/\d/.test(c.b))?plant(c.b):null;
   if(tryP)addW({html:tryP.html,k:"num",was:tryP.was,now:tryP.now});
-  const sw=tbSwap(c.b);if(sw)addW({html:sw.html,k:"word",was:sw.was,now:sw.now});
+  const sw=bil?null:tbSwap(c.b);if(sw)addW({html:sw.html,k:"word",was:sw.was,now:sw.now});
  }
  const cands=tbCands(c,pool,shape);
  let bi=0;
