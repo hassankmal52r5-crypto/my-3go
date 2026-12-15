@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-15T2345";
+const BUILD = "2026-12-15T2400";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
@@ -77,11 +77,21 @@ async function fill(cache) {
 }
 // current cache first, then any older cache of this app, and the same path with the query ignored
 // (a file cached under one ?v= still answers a request for another)
+// A lecture file is matched on its exact URL, hash included: the ignoreSearch fallback let an old
+// copy answer a request for a new ?v= hash, which is how a rebuilt question bank could be served
+// stale. Everything else keeps the fallback, so a script cached under one ?v= still answers another.
+function isLecKey(key) {
+  try {
+    const u = new URL(typeof key === "string" ? key : key.url, self.location.href);
+    return /\/lec\/[^/]+\.js$/.test(u.pathname) && !/\/lec\/manifest\.(js|json)$/.test(u.pathname);
+  } catch (e) { return false; }
+}
 async function lookup(key) {
+  const strict = isLecKey(key);
   try {
     const cur = await caches.open(CACHE);
     let hit = await cur.match(key);
-    if (!hit) hit = await cur.match(key, { ignoreSearch: true });
+    if (!hit && !strict) hit = await cur.match(key, { ignoreSearch: true });
     if (hit) return hit;
   } catch (e) {}
   try {
@@ -90,7 +100,7 @@ async function lookup(key) {
       if (k === CACHE || !k.startsWith(PREFIX)) continue;
       const c = await caches.open(k);
       let h = await c.match(key);
-      if (!h) h = await c.match(key, { ignoreSearch: true });
+      if (!h && !strict) h = await c.match(key, { ignoreSearch: true });
       if (h) return h;
     }
   } catch (e) {}
@@ -233,20 +243,11 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin) return;
   // The lecture manifest is the one file that must never come from a cache: it is how a newly
   // added lecture appears on the next open. Network first, cache busted past the CDN.
-  // Lecture files are network first too: they carry the questions, and a cached copy kept an old
-  // question bank on the phone even after the file changed on the server. Offline still works from
-  // the cache.
-  if (/\/lec\/[^/]+\.js$/.test(url.pathname) && !/\/lec\/manifest\.js$/.test(url.pathname)) {
-    e.respondWith((async () => {
-      try {
-        const res = await fetch(new Request(url.origin + url.pathname + "?t=" + Date.now(), { cache: "no-store" }));
-        if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {}); return res; }
-      } catch (err) {}
-      const hit = await lookup(e.request) || await lookup(url.pathname);
-      return hit || Response.error();
-    })());
-    return;
-  }
+  // Lecture files themselves are cache first again. Every lecture URL carries the manifest's hash
+  // as ?v=, so a rebuilt file has a new URL: it misses the cache once, is fetched once, and is then
+  // served from cache instantly. Serving them network first made every open re-download the whole
+  // lecture set (69 requests, 2.1 MB) and left a lecture on the loading card whenever that refetch
+  // was slow or failed.
   if (/\/lec\/manifest\.(js|json)$/.test(url.pathname)) {
     e.respondWith(fetch(url.origin + url.pathname + "?t=" + Date.now(), { cache: "no-store" }).then((res) => {
       if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {}); }
