@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-15T2305";
+const BUILD = "2026-12-15T2310";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
@@ -233,6 +233,20 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin) return;
   // The lecture manifest is the one file that must never come from a cache: it is how a newly
   // added lecture appears on the next open. Network first, cache busted past the CDN.
+  // Lecture files are network first too: they carry the questions, and a cached copy kept an old
+  // question bank on the phone even after the file changed on the server. Offline still works from
+  // the cache.
+  if (/\/lec\/[^/]+\.js$/.test(url.pathname) && !/\/lec\/manifest\.js$/.test(url.pathname)) {
+    e.respondWith((async () => {
+      try {
+        const res = await fetch(new Request(url.origin + url.pathname + "?t=" + Date.now(), { cache: "no-store" }));
+        if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {}); return res; }
+      } catch (err) {}
+      const hit = await lookup(e.request) || await lookup(url.pathname);
+      return hit || Response.error();
+    })());
+    return;
+  }
   if (/\/lec\/manifest\.(js|json)$/.test(url.pathname)) {
     e.respondWith(fetch(url.origin + url.pathname + "?t=" + Date.now(), { cache: "no-store" }).then((res) => {
       if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {}); }
