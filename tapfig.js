@@ -888,529 +888,529 @@ window.TAPPARTS = {
     { n: "The mandible", j: "8 periapicals of the mandible.", r: [4, 60, 92, 34] }
   ] },
   "tech5_35.webp": { parts: [
-    { n: "The packet", j: "The packet: a film inside a plastic wrapper, black paper and lead foil.", r: [20, 8, 66, 74] },
-    { n: "The enamel", j: "The enamel: the hardest tissue in the body, and the part that shows white on the film.", r: [30, 78, 40, 20] }
+    { n: "Dilated bowel", j: "Loops of small bowel dilated with gas: a sign of obstruction or ileus.", r: [20, 8, 66, 74] },
+    { n: "The pelvis", j: "The film reaches down to the symphysis.", r: [30, 78, 40, 20] }
   ] },
   "tech5_34.webp": { parts: [
-    { n: "The dentin", j: "The dentin lies under the enamel and is less dense than it.", r: [22, 14, 16, 22] },
-    { n: "The pulp", j: "The pulp: nerves and blood vessels in the middle of the tooth.", r: [60, 12, 18, 24] },
-    { n: "The root", j: "The root, with the root canal inside it.", r: [42, 2, 16, 66] },
-    { n: "The dot", j: "A raised dot in the corner of the packet: it is found by touch, and the convex side faces the beam.", r: [8, 66, 84, 32] }
+    { n: "The right kidney", j: "Both kidneys are seen on either side of the spine.", r: [22, 14, 16, 22] },
+    { n: "The left kidney", j: "Both kidneys are seen on either side of the spine.", r: [60, 12, 18, 24] },
+    { n: "The lumbar spine", j: "The lumbar spine in the middle of the image.", r: [42, 2, 16, 66] },
+    { n: "The pelvis", j: "The pelvis and the symphysis, which is the lower edge of the film.", r: [8, 66, 84, 32] }
   ] },
   "tech5_20.webp": { parts: [
-    { n: "The finger", j: "The finger feels the dot before the packet goes into the mouth.", r: [60, 36, 12, 12] },
-    { n: "The packet", j: "The packet, without being bent, and the edge that carries the dot.", r: [42, 2, 16, 64] },
-    { n: "The crowns", j: "The crowns of the lower front teeth.", r: [12, 66, 78, 32] }
+    { n: "A calculus", j: "A small calcification in the kidney: a stone, and the KUB is what shows it.", r: [60, 36, 12, 12] },
+    { n: "The lumbar spine", j: "The lumbar spine.", r: [42, 2, 16, 64] },
+    { n: "The pelvis", j: "The pelvis and the hips.", r: [12, 66, 78, 32] }
   ] },
   "tech5_25.webp": { parts: [
-    { n: "The roots", j: "The roots and the root canal are visible in the periapical.", r: [2, 2, 46, 96] },
-    { n: "The alveolar bone", j: "The bone around the roots, and its density is lower than the tooth's.", r: [52, 2, 46, 96] }
+    { n: "A normal abdomen", j: "A normal abdomen: gas in the colon only, not dilated.", r: [2, 2, 46, 96] },
+    { n: "A dilated abdomen", j: "The same abdomen with gas-dilated loops: obstruction.", r: [52, 2, 46, 96] }
   ] },
   "tech5_29.webp": { parts: [
-    { n: "The orbitomeatal line", j: "An imaginary line from the outer corner of the eye to the ear canal (OML).", r: [10, 10, 32, 80] },
-    { n: "The outer corner of the eye", j: "The starting point of the line.", r: [14, 4, 14, 84] },
-    { n: "The ear canal", j: "The end point of the line, at the opening of the ear.", r: [56, 22, 26, 22] },
-    { n: "The film", j: "The packet is in the holder, parallel to the tooth in the paralleling technique.", r: [78, 2, 20, 92] }
+    { n: "The patient standing", j: "The patient stands with his back to the vertical Bucky.", r: [10, 10, 32, 80] },
+    { n: "The vertical Bucky", j: "The vertical Bucky carries the film.", r: [14, 4, 14, 84] },
+    { n: "The horizontal tube", j: "The beam is horizontal, so air-fluid levels show.", r: [56, 22, 26, 22] },
+    { n: "The stand", j: "The tube is on a stand that moves up and down.", r: [78, 2, 20, 92] }
   ] },
   "tech5_33.webp": { parts: [
-    { n: "The tooth", j: "The tooth axis is parallel to the film.", r: [14, 8, 28, 52] },
-    { n: "The X-ray tube", j: "The tube is perpendicular to the tooth and the film together.", r: [46, 34, 14, 30] },
-    { n: "The holder", j: "The film holder with a handle outside the mouth fixes the position and prevents cone cutting.", r: [14, 58, 74, 10] },
-    { n: "Dilated bowel", j: "Loops of small bowel dilated with gas: a sign of obstruction or ileus.", r: [24, 66, 52, 18] }
+    { n: "The lungs", j: "The lungs.", r: [14, 8, 28, 52] },
+    { n: "The heart", j: "The heart.", r: [46, 34, 14, 30] },
+    { n: "The diaphragm", j: "The standing chest film is the best projection for air under the diaphragm.", r: [14, 58, 74, 10] },
+    { n: "Under the diaphragm", j: "Under the diaphragm: free air shows here if there is a perforation.", r: [24, 66, 52, 18] }
   ] },
   "tech6_3.webp": { parts: [
-    { n: "The pelvis", j: "The film reaches down to the symphysis.", r: [42, 2, 16, 58] },
-    { n: "The right kidney", j: "Both kidneys are seen on either side of the spine.", r: [16, 20, 28, 32] },
-    { n: "The left kidney", j: "Both kidneys are seen on either side of the spine.", r: [10, 60, 80, 36] }
+    { n: "The lumbar spine", j: "The lumbar spine.", r: [42, 2, 16, 58] },
+    { n: "Bowel gas", j: "Gas inside the bowel, which is normal as long as it is not dilated.", r: [16, 20, 28, 32] },
+    { n: "The pelvis", j: "The pelvis and the symphysis, which is the lower edge of the film.", r: [10, 60, 80, 36] }
   ] },
   "tech6_2.webp": { parts: [
-    { n: "The lumbar spine", j: "The lumbar spine in the middle of the image.", r: [33, 22, 34, 10] },
-    { n: "The pelvis", j: "The pelvis and the symphysis, which is the lower edge of the film.", r: [26, 42, 20, 10] },
-    { n: "A calculus", j: "A small calcification in the kidney: a stone, and the KUB is what shows it.", r: [21, 62, 15, 10] },
-    { n: "The lumbar spine", j: "The lumbar spine.", r: [38, 62, 17, 10] },
-    { n: "The pelvis", j: "The pelvis and the hips.", r: [57, 42, 22, 10] },
-    { n: "A normal abdomen", j: "A normal abdomen: gas in the colon only, not dilated.", r: [50, 62, 16, 10] },
-    { n: "A dilated abdomen", j: "The same abdomen with gas-dilated loops: obstruction.", r: [66, 62, 16, 10] },
-    { n: "The patient standing", j: "The patient stands with his back to the vertical Bucky.", r: [58, 82, 32, 10] }
+    { n: "Image quality", j: "Image quality splits into two things: visibility and sharpness.", r: [33, 22, 34, 10] },
+    { n: "Visibility", j: "Visibility = density + contrast.", r: [26, 42, 20, 10] },
+    { n: "Density", j: "Density: from light to dark.", r: [21, 62, 15, 10] },
+    { n: "Contrast", j: "Contrast: the visible difference between densities.", r: [38, 62, 17, 10] },
+    { n: "Sharpness", j: "Sharpness = detail + distortion.", r: [57, 42, 22, 10] },
+    { n: "Detail", j: "Detail: the smallest thing that shows in the image.", r: [50, 62, 16, 10] },
+    { n: "Distortion", j: "Distortion: a change in size or shape.", r: [66, 62, 16, 10] },
+    { n: "Size and shape", j: "Two kinds: size distortion (magnification) and shape distortion (elongation or shortening).", r: [58, 82, 32, 10] }
   ] },
   "tech6_10.webp": { parts: [
-    { n: "The vertical Bucky", j: "The vertical Bucky carries the film.", r: [10, 12, 80, 50] },
-    { n: "The horizontal tube", j: "The beam is horizontal, so air-fluid levels show.", r: [10, 66, 80, 30] }
+    { n: "Air-fluid levels", j: "Multiple air-fluid levels: a sign of bowel obstruction.", r: [10, 12, 80, 50] },
+    { n: "The pelvis", j: "The standing film includes the pelvis and the symphysis.", r: [10, 66, 80, 30] }
   ] },
   "tech6_15.webp": { parts: [
-    { n: "The stand", j: "The tube is on a stand that moves up and down.", r: [10, 8, 80, 45] },
-    { n: "The lungs", j: "The lungs.", r: [44, 2, 14, 55] },
-    { n: "The heart", j: "The heart.", r: [12, 66, 76, 30] }
+    { n: "Air-fluid levels", j: "Standing, the stomach always holds a level, and the colon may show one or two.", r: [10, 8, 80, 45] },
+    { n: "The lumbar spine", j: "The lumbar spine.", r: [44, 2, 14, 55] },
+    { n: "The pelvis", j: "The pelvis.", r: [12, 66, 76, 30] }
   ] },
   "tech6_22.webp": { parts: [
-    { n: "The diaphragm", j: "The standing chest film is the best projection for air under the diaphragm.", r: [20, 10, 60, 50] },
-    { n: "Under the diaphragm", j: "Under the diaphragm: free air shows here if there is a perforation.", r: [44, 2, 14, 55] },
-    { n: "The lumbar spine", j: "The lumbar spine.", r: [12, 66, 76, 30] }
+    { n: "Scattered calcifications", j: "Small scattered calcifications: stones or foreign bodies, and the KUB locates them.", r: [20, 10, 60, 50] },
+    { n: "The lumbar spine", j: "The lumbar spine.", r: [44, 2, 14, 55] },
+    { n: "The pelvis", j: "The pelvis.", r: [12, 66, 76, 30] }
   ] },
   "tech6_26.webp": { parts: [
-    { n: "Bowel gas", j: "Gas inside the bowel, which is normal as long as it is not dilated.", r: [44, 60, 16, 14] },
-    { n: "The pelvis", j: "The pelvis and the symphysis, which is the lower edge of the film.", r: [8, 4, 84, 32] },
-    { n: "Image quality", j: "Image quality splits into two things: visibility and sharpness.", r: [44, 74, 12, 18] }
+    { n: "Calcification in the pelvis", j: "A round calcification in the pelvis: a bladder stone or calcification of a haematoma.", r: [44, 60, 16, 14] },
+    { n: "The hips", j: "The hip joints.", r: [8, 4, 84, 32] },
+    { n: "The symphysis", j: "The pubic symphysis, which is the lower edge of the film.", r: [44, 74, 12, 18] }
   ] },
   "tech7_2.webp": { parts: [
-    { n: "Visibility", j: "Visibility = density + contrast.", r: [52, 4, 38, 44] },
-    { n: "Density", j: "Density: from light to dark.", r: [10, 20, 50, 78] }
+    { n: "The film", j: "A chest film, and the doctor compares the five densities in it.", r: [52, 4, 38, 44] },
+    { n: "The doctor", j: "The doctor reads the image, and the order from lightest to darkest is: metal, bone, soft tissue, fat, gas.", r: [10, 20, 50, 78] }
   ] },
   "tech7_11.webp": { parts: [
-    { n: "Contrast", j: "Contrast: the visible difference between densities.", r: [30, 4, 40, 20] },
-    { n: "Sharpness", j: "Sharpness = detail + distortion.", r: [10, 36, 80, 32] },
-    { n: "Detail", j: "Detail: the smallest thing that shows in the image.", r: [20, 70, 60, 26] }
+    { n: "Gas", j: "Gas is the darkest density, like colonic gas.", r: [30, 4, 40, 20] },
+    { n: "Bone", j: "Bone is less bright than metal and more than soft tissue.", r: [10, 36, 80, 32] },
+    { n: "Soft tissue", j: "Soft tissue (water) sits in the middle, between bone and fat.", r: [20, 70, 60, 26] }
   ] },
   "tech7_13.webp": { parts: [
-    { n: "Distortion", j: "Distortion: a change in size or shape.", r: [2, 4, 18, 92] },
-    { n: "Size and shape", j: "Two kinds: size distortion (magnification) and shape distortion (elongation or shortening).", r: [20, 4, 20, 92] },
-    { n: "Air-fluid levels", j: "Multiple air-fluid levels: a sign of bowel obstruction.", r: [42, 2, 20, 94] },
-    { n: "The pelvis", j: "The standing film includes the pelvis and the symphysis.", r: [64, 4, 18, 92] },
-    { n: "Air-fluid levels", j: "Standing, the stomach always holds a level, and the colon may show one or two.", r: [84, 2, 14, 94] }
+    { n: "Plain radiography", j: "Plain radiography: a broad ionising beam, and the image follows the density of the body.", r: [2, 4, 18, 92] },
+    { n: "CT", j: "CT: axial sections.", r: [20, 4, 20, 92] },
+    { n: "MRI", j: "MRI: no ionising radiation.", r: [42, 2, 20, 94] },
+    { n: "Ultrasound", j: "Ultrasound: sound waves, with no radiation.", r: [64, 4, 18, 92] },
+    { n: "Interventional radiology", j: "Interventional radiology: catheters and angiography.", r: [84, 2, 14, 94] }
   ] },
   "tech8_3.webp": { parts: [
-    { n: "The lumbar spine", j: "The lumbar spine.", r: [12, 8, 30, 50] },
-    { n: "The pelvis", j: "The pelvis.", r: [44, 36, 16, 30] },
-    { n: "Scattered calcifications", j: "Small scattered calcifications: stones or foreign bodies, and the KUB locates them.", r: [10, 10, 80, 46] },
-    { n: "The lumbar spine", j: "The lumbar spine.", r: [12, 58, 76, 10] }
+    { n: "The lungs", j: "The lungs: the black area = gas.", r: [12, 8, 30, 50] },
+    { n: "The heart", j: "The heart: soft-tissue density.", r: [44, 36, 16, 30] },
+    { n: "The ribs", j: "The ribs: bone density.", r: [10, 10, 80, 46] },
+    { n: "The diaphragm", j: "The diaphragm.", r: [12, 58, 76, 10] }
   ] },
   "tech8_6.webp": { parts: [
-    { n: "The pelvis", j: "The pelvis.", r: [56, 66, 22, 18] },
-    { n: "Calcification in the pelvis", j: "A round calcification in the pelvis: a bladder stone or calcification of a haematoma.", r: [12, 8, 30, 50] },
-    { n: "The hips", j: "The hip joints.", r: [44, 36, 16, 30] }
+    { n: "The stomach", j: "The air bubble in the stomach, under the diaphragm.", r: [56, 66, 22, 18] },
+    { n: "The lungs", j: "The lungs.", r: [12, 8, 30, 50] },
+    { n: "The heart", j: "The heart.", r: [44, 36, 16, 30] }
   ] },
   "tech8_11.webp": { parts: [
-    { n: "The symphysis", j: "The pubic symphysis, which is the lower edge of the film.", r: [44, 0, 12, 10] },
-    { n: "The film", j: "A chest film, and the doctor compares the five densities in it.", r: [24, 42, 52, 10] },
-    { n: "The doctor", j: "The doctor reads the image, and the order from lightest to darkest is: metal, bone, soft tissue, fat, gas.", r: [14, 52, 72, 36] },
-    { n: "Gas", j: "Gas is the darkest density, like colonic gas.", r: [2, 88, 96, 12] }
+    { n: "The focal spot", j: "The focal spot at the top.", r: [44, 0, 12, 10] },
+    { n: "The object", j: "The object being imaged.", r: [24, 42, 52, 10] },
+    { n: "The shadow", j: "The shadow of the object on the film is wider than the object: that is geometric unsharpness.", r: [14, 52, 72, 36] },
+    { n: "The film", j: "The film at the base.", r: [2, 88, 96, 12] }
   ] },
   "tech9_17.webp": { parts: [
-    { n: "Bone", j: "Bone is less bright than metal and more than soft tissue.", r: [50, 4, 50, 58] },
-    { n: "Soft tissue", j: "Soft tissue (water) sits in the middle, between bone and fat.", r: [50, 30, 50, 30] },
-    { n: "Plain radiography", j: "Plain radiography: a broad ionising beam, and the image follows the density of the body.", r: [0, 62, 100, 38] }
+    { n: "Drip lines", j: "Lines that look like a run of solution: developer on the crossover rollers.", r: [50, 4, 50, 58] },
+    { n: "Horizontal lines", j: "Horizontal lines = hesitation marks, when the film stops for a moment in the processor.", r: [50, 30, 50, 30] },
+    { n: "The caption", j: "It gives two causes: solution running down the film, and the film stopping in the processor.", r: [0, 62, 100, 38] }
   ] },
   "tech9_11.webp": { parts: [
-    { n: "CT", j: "CT: axial sections.", r: [0, 0, 26, 60] },
-    { n: "MRI", j: "MRI: no ionising radiation.", r: [42, 4, 16, 56] },
-    { n: "Ultrasound", j: "Ultrasound: sound waves, with no radiation.", r: [74, 0, 26, 60] }
+    { n: "Artifact marks", j: "Spots and splashes from chemical processing that block out the anatomy.", r: [0, 0, 26, 60] },
+    { n: "The lumbar spine", j: "The anatomy still shows in the middle, but the marks hide the detail.", r: [42, 4, 16, 56] },
+    { n: "Marks on the right", j: "The same marks on the other side.", r: [74, 0, 26, 60] }
   ] },
   "tech9_12.webp": { parts: [
-    { n: "Interventional radiology", j: "Interventional radiology: catheters and angiography.", r: [0, 58, 100, 20] },
-    { n: "The lungs", j: "The lungs: the black area = gas.", r: [62, 26, 20, 60] }
+    { n: "Horizontal lines", j: "Horizontal lines = hesitation marks from the film stopping.", r: [0, 58, 100, 20] },
+    { n: "A prosthetic joint", j: "A hip prosthesis, and the lines run along the whole film.", r: [62, 26, 20, 60] }
   ] },
   "tech9_28.webp": { parts: [
-    { n: "The heart", j: "The heart: soft-tissue density.", r: [30, 20, 52, 60] },
-    { n: "The ribs", j: "The ribs: bone density.", r: [2, 20, 96, 70] }
+    { n: "Marks on the film", j: "The arrows point to faults: lines and spots on the film itself.", r: [30, 20, 52, 60] },
+    { n: "The fingers", j: "An image of fingers, and the faults run along the bones.", r: [2, 20, 96, 70] }
   ] },
   "tech9_31.webp": { parts: [
-    { n: "The diaphragm", j: "The diaphragm.", r: [2, 2, 96, 20] },
-    { n: "The stomach", j: "The air bubble in the stomach, under the diaphragm.", r: [12, 20, 32, 50] }
+    { n: "A brown tone", j: "The brown tone = dichroic stain from retained thiosulphate (hypo retention).", r: [2, 2, 96, 20] },
+    { n: "The lungs", j: "The lungs, and the faults prevent full assessment.", r: [12, 20, 32, 50] }
   ] },
   "tech9_32.webp": { parts: [
-    { n: "The lungs", j: "The lungs.", r: [60, 78, 40, 22] },
-    { n: "The heart", j: "The heart.", r: [18, 20, 50, 62] }
+    { n: "The arrow", j: "The arrow points to a small mark on the edge of the calcaneus, one of the examples of artefacts.", r: [60, 78, 40, 22] },
+    { n: "The calcaneus", j: "The calcaneus, and the mark the arrow points at is the fault in the film.", r: [18, 20, 50, 62] }
   ] },
   "tech10_37.webp": { parts: [
-    { n: "The focal spot", j: "The focal spot at the top.", r: [20, 4, 30, 10] },
-    { n: "The object", j: "The object being imaged.", r: [44, 4, 12, 18] },
-    { n: "The shadow", j: "The shadow of the object on the film is wider than the object: that is geometric unsharpness.", r: [34, 28, 14, 16] },
-    { n: "The film", j: "The film at the base.", r: [50, 20, 16, 8] },
-    { n: "Drip lines", j: "Lines that look like a run of solution: developer on the crossover rollers.", r: [46, 40, 22, 18] },
-    { n: "Horizontal lines", j: "Horizontal lines = hesitation marks, when the film stops for a moment in the processor.", r: [16, 64, 32, 10] },
-    { n: "The caption", j: "It gives two causes: solution running down the film, and the film stopping in the processor.", r: [16, 72, 22, 10] },
-    { n: "Artifact marks", j: "Spots and splashes from chemical processing that block out the anatomy.", r: [50, 82, 22, 8] }
+    { n: "The lung apex", j: "The lung apex at the top of the cage, under the clavicle.", r: [20, 4, 30, 10] },
+    { n: "The trachea", j: "The trachea in the middle, and its slight tilt to the right is normal.", r: [44, 4, 12, 18] },
+    { n: "The right border", j: "The right border of the heart: the superior vena cava above and the right atrium below.", r: [34, 28, 14, 16] },
+    { n: "The aortic arch", j: "The aortic arch makes a knob on the left side.", r: [50, 20, 16, 8] },
+    { n: "The heart", j: "The heart: the left border of the left ventricle, and the apex below.", r: [46, 40, 22, 18] },
+    { n: "The right hemidiaphragm", j: "The right hemidiaphragm is 1 to 1.5 cm higher than the left.", r: [16, 64, 32, 10] },
+    { n: "The costophrenic angle", j: "The costophrenic angle must be sharp.", r: [16, 72, 22, 10] },
+    { n: "Gastric gas", j: "A bubble of gas under the left hemidiaphragm.", r: [50, 82, 22, 8] }
   ] },
   "tech10_43.webp": { parts: [
-    { n: "The lumbar spine", j: "The anatomy still shows in the middle, but the marks hide the detail.", r: [28, 6, 32, 10] },
-    { n: "Marks on the right", j: "The same marks on the other side.", r: [64, 22, 16, 14] },
-    { n: "Horizontal lines", j: "Horizontal lines = hesitation marks from the film stopping.", r: [14, 40, 24, 22] },
-    { n: "A prosthetic joint", j: "A hip prosthesis, and the lines run along the whole film.", r: [38, 28, 22, 16] },
-    { n: "Marks on the film", j: "The arrows point to faults: lines and spots on the film itself.", r: [60, 44, 20, 18] },
-    { n: "The fingers", j: "An image of fingers, and the faults run along the bones.", r: [18, 72, 32, 10] },
-    { n: "A brown tone", j: "The brown tone = dichroic stain from retained thiosulphate (hypo retention).", r: [16, 84, 32, 10] }
+    { n: "The lung apex", j: "The lung apex at the top of the lateral film.", r: [28, 6, 32, 10] },
+    { n: "The sternum", j: "The sternum in front.", r: [64, 22, 16, 14] },
+    { n: "The vertebrae", j: "The thoracic vertebrae behind, and the density falls from top to bottom.", r: [14, 40, 24, 22] },
+    { n: "The hilar region", j: "The dotted circle on the hilum: the pulmonary trunk and the bronchi.", r: [38, 28, 22, 16] },
+    { n: "The heart", j: "The heart in front, under the sternum.", r: [60, 44, 20, 18] },
+    { n: "The diaphragm", j: "The diaphragm: the right continues to the front of the chest, and the left stops at the border of the heart.", r: [18, 72, 32, 10] },
+    { n: "The angles", j: "The costophrenic angles behind.", r: [16, 84, 32, 10] }
   ] },
   "tech10_12.webp": { parts: [
-    { n: "The lungs", j: "The lungs, and the faults prevent full assessment.", r: [0, 0, 34, 62] },
-    { n: "The arrow", j: "The arrow points to a small mark on the edge of the calcaneus, one of the examples of artefacts.", r: [26, 10, 32, 66] },
-    { n: "The calcaneus", j: "The calcaneus, and the mark the arrow points at is the fault in the film.", r: [48, 22, 52, 78] }
+    { n: "A light film", j: "Too few photons: the vertebral bodies do not show through the heart.", r: [0, 0, 34, 62] },
+    { n: "A middling film", j: "The vertebrae barely show.", r: [26, 10, 32, 66] },
+    { n: "An adequate film", j: "Enough penetration: the vertebral bodies show through the heart.", r: [48, 22, 52, 78] }
   ] },
   "tech10_28.webp": { parts: [
-    { n: "The lung apex", j: "The lung apex at the top of the cage, under the clavicle.", r: [34, 10, 14, 22] },
-    { n: "The trachea", j: "The trachea in the middle, and its slight tilt to the right is normal.", r: [18, 46, 18, 18] },
-    { n: "The right border", j: "The right border of the heart: the superior vena cava above and the right atrium below.", r: [34, 50, 28, 28] },
-    { n: "The aortic arch", j: "The aortic arch makes a knob on the left side.", r: [60, 46, 14, 22] },
-    { n: "The heart", j: "The heart: the left border of the left ventricle, and the apex below.", r: [52, 16, 20, 10] },
-    { n: "The right hemidiaphragm", j: "The right hemidiaphragm is 1 to 1.5 cm higher than the left.", r: [52, 26, 20, 8] },
-    { n: "The costophrenic angle", j: "The costophrenic angle must be sharp.", r: [52, 34, 20, 8] },
-    { n: "Gastric gas", j: "A bubble of gas under the left hemidiaphragm.", r: [56, 64, 24, 10] }
+    { n: "The superior vena cava", j: "The right border above = the superior vena cava.", r: [34, 10, 14, 22] },
+    { n: "The right atrium", j: "The right border below = the right atrium.", r: [18, 46, 18, 18] },
+    { n: "The right ventricle", j: "The right ventricle lies in front and forms no border on the frontal image.", r: [34, 50, 28, 28] },
+    { n: "The left border", j: "The left border = the left ventricle.", r: [60, 46, 14, 22] },
+    { n: "The aortic arch", j: "The aortic arch at the top of the left border.", r: [52, 16, 20, 10] },
+    { n: "The pulmonary trunk", j: "The pulmonary trunk under the arch.", r: [52, 26, 20, 8] },
+    { n: "The atrial appendage", j: "The left atrial appendage under the pulmonary trunk.", r: [52, 34, 20, 8] },
+    { n: "The cardiac apex", j: "The cardiac apex = the left ventricle.", r: [56, 64, 24, 10] }
   ] },
   "tech10_30.webp": { parts: [
-    { n: "The lung apex", j: "The lung apex at the top of the lateral film.", r: [4, 26, 22, 28] },
-    { n: "The sternum", j: "The sternum in front.", r: [20, 28, 60, 20] },
-    { n: "The vertebrae", j: "The thoracic vertebrae behind, and the density falls from top to bottom.", r: [42, 18, 16, 62] }
+    { n: "The medial ends", j: "The medial end of each clavicle, right and left, and the distance to the spinous process must be equal.", r: [4, 26, 22, 28] },
+    { n: "The line", j: "The line between the two ends shows the two distances.", r: [20, 28, 60, 20] },
+    { n: "The spinous process", j: "The spinous process in the middle; if it comes close to one clavicle there is rotation, and the lung on that side shows darker.", r: [42, 18, 16, 62] }
   ] },
   "tech11_27.webp": { parts: [
-    { n: "The hilar region", j: "The dotted circle on the hilum: the pulmonary trunk and the bronchi.", r: [20, 8, 22, 12] },
-    { n: "The heart", j: "The heart in front, under the sternum.", r: [40, 16, 18, 14] },
-    { n: "The diaphragm", j: "The diaphragm: the right continues to the front of the chest, and the left stops at the border of the heart.", r: [40, 28, 18, 10] },
-    { n: "The angles", j: "The costophrenic angles behind.", r: [40, 34, 16, 16] },
-    { n: "A light film", j: "Too few photons: the vertebral bodies do not show through the heart.", r: [16, 44, 22, 26] },
-    { n: "A middling film", j: "The vertebrae barely show.", r: [16, 64, 22, 10] },
-    { n: "An adequate film", j: "Enough penetration: the vertebral bodies show through the heart.", r: [60, 44, 22, 26] },
-    { n: "The superior vena cava", j: "The right border above = the superior vena cava.", r: [44, 64, 20, 14] }
+    { n: "The nasal cavity", j: "The nasal cavity above, which warms and moistens the air.", r: [20, 8, 22, 12] },
+    { n: "The pharynx", j: "The pharynx, a muscular tube shared by breathing and digestion.", r: [40, 16, 18, 14] },
+    { n: "The larynx", j: "The larynx from C4 to C6, the voice box.", r: [40, 28, 18, 10] },
+    { n: "The trachea", j: "The trachea, C-shaped cartilage rings from C6 to the carina.", r: [40, 34, 16, 16] },
+    { n: "The right lung", j: "The right lung has 3 lobes.", r: [16, 44, 22, 26] },
+    { n: "The middle lobe", j: "The middle lobe exists in the right lung only.", r: [16, 64, 22, 10] },
+    { n: "The left lung", j: "The left has two lobes only.", r: [60, 44, 22, 26] },
+    { n: "The heart", j: "The heart in the middle mediastinum.", r: [44, 64, 20, 14] }
   ] },
   "tech11_4.webp": { parts: [
-    { n: "The right atrium", j: "The right border below = the right atrium.", r: [40, 6, 20, 12] },
-    { n: "The right ventricle", j: "The right ventricle lies in front and forms no border on the frontal image.", r: [44, 26, 12, 8] },
-    { n: "The left border", j: "The left border = the left ventricle.", r: [44, 32, 12, 18] },
-    { n: "The aortic arch", j: "The aortic arch at the top of the left border.", r: [40, 46, 20, 22] },
-    { n: "The pulmonary trunk", j: "The pulmonary trunk under the arch.", r: [22, 44, 22, 26] },
-    { n: "The atrial appendage", j: "The left atrial appendage under the pulmonary trunk.", r: [26, 78, 46, 16] }
+    { n: "The nasal cavity", j: "The upper part: the nose and the nasal cavity.", r: [40, 6, 20, 12] },
+    { n: "The larynx", j: "The larynx between the pharynx and the trachea.", r: [44, 26, 12, 8] },
+    { n: "The trachea", j: "The trachea with C rings, and it divides into two bronchi.", r: [44, 32, 12, 18] },
+    { n: "The bronchial tree", j: "The bronchial tree inside the lung.", r: [40, 46, 20, 22] },
+    { n: "The lung", j: "The lungs: exchange of oxygen and carbon dioxide.", r: [22, 44, 22, 26] },
+    { n: "The diaphragm", j: "The diaphragm separates the chest from the abdomen, and it contracts on inspiration.", r: [26, 78, 46, 16] }
   ] },
   "tech11_11.webp": { parts: [
-    { n: "The cardiac apex", j: "The cardiac apex = the left ventricle.", r: [10, 8, 50, 20] },
-    { n: "The medial ends", j: "The medial end of each clavicle, right and left, and the distance to the spinous process must be equal.", r: [28, 30, 34, 10] },
-    { n: "The line", j: "The line between the two ends shows the two distances.", r: [14, 40, 40, 26] },
-    { n: "The spinous process", j: "The spinous process in the middle; if it comes close to one clavicle there is rotation, and the lung on that side shows darker.", r: [40, 54, 14, 10] },
-    { n: "The nasal cavity", j: "The nasal cavity above, which warms and moistens the air.", r: [44, 62, 16, 14] },
-    { n: "The pharynx", j: "The pharynx, a muscular tube shared by breathing and digestion.", r: [50, 76, 16, 20] },
-    { n: "The larynx", j: "The larynx from C4 to C6, the voice box.", r: [78, 8, 18, 84] }
+    { n: "The nasal cavity", j: "The nasopharynx: air only.", r: [10, 8, 50, 20] },
+    { n: "The palate", j: "The palate separates the nose from the mouth.", r: [28, 30, 34, 10] },
+    { n: "The mouth and tongue", j: "The oropharynx: air and food.", r: [14, 40, 40, 26] },
+    { n: "The epiglottis", j: "The epiglottis closes the larynx during swallowing.", r: [40, 54, 14, 10] },
+    { n: "The larynx", j: "The larynx, C4 to C6.", r: [44, 62, 16, 14] },
+    { n: "The trachea", j: "The tracheal rings below the larynx.", r: [50, 76, 16, 20] },
+    { n: "The vertebrae", j: "The cervical vertebrae behind.", r: [78, 8, 18, 84] }
   ] },
   "tech11_24.webp": { parts: [
-    { n: "The trachea", j: "The trachea, C-shaped cartilage rings from C6 to the carina.", r: [0, 0, 50, 14] },
-    { n: "The right lung", j: "The right lung has 3 lobes.", r: [52, 0, 48, 14] },
-    { n: "The middle lobe", j: "The middle lobe exists in the right lung only.", r: [8, 70, 34, 16] },
-    { n: "The left lung", j: "The left has two lobes only.", r: [58, 70, 34, 14] },
-    { n: "The heart", j: "The heart in the middle mediastinum.", r: [0, 20, 12, 50] }
+    { n: "Inspiration", j: "Inspiration: the diaphragm contracts and descends, the chest expands and air enters.", r: [0, 0, 50, 14] },
+    { n: "Expiration", j: "Expiration: the diaphragm relaxes and rises, and air leaves.", r: [52, 0, 48, 14] },
+    { n: "The diaphragm on inspiration", j: "The diaphragm has descended and flattened.", r: [8, 70, 34, 16] },
+    { n: "The diaphragm on expiration", j: "The diaphragm has risen back to its domed shape.", r: [58, 70, 34, 14] },
+    { n: "The ribs", j: "The ribs move with breathing.", r: [0, 20, 12, 50] }
   ] },
   "tech12_20.webp": { parts: [
-    { n: "The nasal cavity", j: "The upper part: the nose and the nasal cavity.", r: [46, 8, 10, 52] },
-    { n: "The larynx", j: "The larynx between the pharynx and the trachea.", r: [22, 14, 24, 16] },
-    { n: "The trachea", j: "The trachea with C rings, and it divides into two bronchi.", r: [24, 80, 52, 12] }
+    { n: "The midline", j: "The midline must pass through the middle of the distance between the two clavicles.", r: [46, 8, 10, 52] },
+    { n: "The medial end", j: "The distance between the medial end of the clavicle and the midline is unequal = rotation.", r: [22, 14, 24, 16] },
+    { n: "The caption", j: "The caption: the film is not centred and the distances are unequal.", r: [24, 80, 52, 12] }
   ] },
   "tech12_17.webp": { parts: [
-    { n: "The bronchial tree", j: "The bronchial tree inside the lung.", r: [4, 16, 30, 66] },
-    { n: "The lung", j: "The lungs: exchange of oxygen and carbon dioxide.", r: [58, 22, 28, 58] },
-    { n: "The diaphragm", j: "The diaphragm separates the chest from the abdomen, and it contracts on inspiration.", r: [6, 6, 24, 20] }
+    { n: "The posterior ribs", j: "The posterior ribs: 10 must show on full inspiration.", r: [4, 16, 30, 66] },
+    { n: "The anterior ribs", j: "The anterior ribs: 6 is enough for full inspiration.", r: [58, 22, 28, 58] },
+    { n: "The count", j: "The numbers are the count of the ribs on the film.", r: [6, 6, 24, 20] }
   ] },
   "tech12_4.webp": { parts: [
-    { n: "The nasal cavity", j: "The nasopharynx: air only.", r: [40, 6, 20, 12] },
-    { n: "The palate", j: "The palate separates the nose from the mouth.", r: [40, 20, 18, 10] },
-    { n: "The mouth and tongue", j: "The oropharynx: air and food.", r: [44, 26, 12, 8] },
-    { n: "The epiglottis", j: "The epiglottis closes the larynx during swallowing.", r: [44, 32, 12, 18] },
-    { n: "The larynx", j: "The larynx, C4 to C6.", r: [22, 44, 22, 26] },
-    { n: "The trachea", j: "The tracheal rings below the larynx.", r: [26, 78, 46, 16] }
+    { n: "The nasal cavity", j: "The nasal cavity is the first of the airway.", r: [40, 6, 20, 12] },
+    { n: "The oral cavity", j: "The oral cavity below the nose.", r: [40, 20, 18, 10] },
+    { n: "The larynx", j: "The larynx between the pharynx and the trachea.", r: [44, 26, 12, 8] },
+    { n: "The trachea", j: "The trachea, which divides into two bronchi.", r: [44, 32, 12, 18] },
+    { n: "The lungs", j: "The lungs, with the pleura around them.", r: [22, 44, 22, 26] },
+    { n: "The diaphragm", j: "The diaphragm below the lungs.", r: [26, 78, 46, 16] }
   ] },
   "tech12_14.webp": { parts: [
-    { n: "The vertebrae", j: "The cervical vertebrae behind.", r: [6, 14, 40, 52] },
-    { n: "Inspiration", j: "Inspiration: the diaphragm contracts and descends, the chest expands and air enters.", r: [0, 66, 42, 34] }
+    { n: "The right lung", j: "The detail in the lung is poor, so assessment is difficult.", r: [6, 14, 40, 52] },
+    { n: "A light area", j: "A light area with no anatomical detail, which prevents assessment of this part.", r: [0, 66, 42, 34] }
   ] },
   "tech12_22.webp": { parts: [
-    { n: "Expiration", j: "Expiration: the diaphragm relaxes and rises, and air leaves.", r: [44, 66, 32, 10] },
-    { n: "The diaphragm on inspiration", j: "The diaphragm has descended and flattened.", r: [28, 78, 32, 10] },
-    { n: "The diaphragm on expiration", j: "The diaphragm has risen back to its domed shape.", r: [58, 28, 26, 32] }
+    { n: "Loss of the heart border", j: "Loss of the right heart border = a sign of consolidation next to the heart.", r: [44, 66, 32, 10] },
+    { n: "The consolidation", j: "A white area in the right middle lobe.", r: [28, 78, 32, 10] },
+    { n: "The left lung", j: "The left lung for comparison.", r: [58, 28, 26, 32] }
   ] },
   "tech12_23.webp": { parts: [
-    { n: "The ribs", j: "The ribs move with breathing.", r: [2, 24, 26, 16] },
-    { n: "The midline", j: "The midline must pass through the middle of the distance between the two clavicles.", r: [56, 12, 28, 12] },
-    { n: "The medial end", j: "The distance between the medial end of the clavicle and the midline is unequal = rotation.", r: [60, 32, 26, 12] },
-    { n: "The caption", j: "The caption: the film is not centred and the distances are unequal.", r: [38, 48, 26, 14] }
+    { n: "The scapula", j: "The scapula must be moved out of the lung; if it covers it, that is a positioning fault.", r: [2, 24, 26, 16] },
+    { n: "The clavicle", j: "The clavicle, and the two clavicles should be at one level.", r: [56, 12, 28, 12] },
+    { n: "The rib", j: "The ribs.", r: [60, 32, 26, 12] },
+    { n: "The vertebra", j: "The thoracic vertebrae must show through the heart.", r: [38, 48, 26, 14] }
   ] },
   "tech13_29.webp": { parts: [
-    { n: "The posterior ribs", j: "The posterior ribs: 10 must show on full inspiration.", r: [2, 20, 46, 56] },
-    { n: "The anterior ribs", j: "The anterior ribs: 6 is enough for full inspiration.", r: [50, 20, 44, 56] },
-    { n: "The count", j: "The numbers are the count of the ribs on the film.", r: [2, 72, 44, 26] }
+    { n: "Landmarks from the side", j: "From the side: the ear canal, the angle, the glabella.", r: [2, 20, 46, 56] },
+    { n: "Landmarks from the front", j: "From the front: the glabella, the nasion and the orbit.", r: [50, 20, 44, 56] },
+    { n: "The list", j: "Seven basic landmarks for skull positioning.", r: [2, 72, 44, 26] }
   ] },
   "tech13_30.webp": { parts: [
-    { n: "The nasal cavity", j: "The nasal cavity is the first of the airway.", r: [4, 10, 44, 50] },
-    { n: "The oral cavity", j: "The oral cavity below the nose.", r: [50, 10, 44, 50] },
-    { n: "The larynx", j: "The larynx between the pharynx and the trachea.", r: [4, 66, 46, 30] }
+    { n: "The lateral diagram", j: "Lateral: the vertex, the inion, the ear canal, the outer canthus.", r: [4, 10, 44, 50] },
+    { n: "The frontal diagram", j: "Frontal: the infraorbital point, the nasion, the glabella.", r: [50, 10, 44, 50] },
+    { n: "The key", j: "The key names each number.", r: [4, 66, 46, 30] }
   ] },
   "tech13_36.webp": { parts: [
-    { n: "The trachea", j: "The trachea, which divides into two bronchi.", r: [8, 18, 46, 10] },
-    { n: "The lungs", j: "The lungs, with the pleura around them.", r: [8, 32, 46, 8] },
-    { n: "The diaphragm", j: "The diaphragm below the lungs.", r: [6, 42, 44, 10] },
-    { n: "The right lung", j: "The detail in the lung is poor, so assessment is difficult.", r: [58, 42, 26, 12] },
-    { n: "A light area", j: "A light area with no anatomical detail, which prevents assessment of this part.", r: [84, 38, 14, 12] }
+    { n: "The glabellomeatal line", j: "GML: from the glabella to the ear canal.", r: [8, 18, 46, 10] },
+    { n: "The orbitomeatal line", j: "OML: from the outer canthus to the centre of the ear canal, and it is the original baseline.", r: [8, 32, 46, 8] },
+    { n: "Reid's line", j: "IOML = the old Reid's line: from the lower orbital margin to the ear canal.", r: [6, 42, 44, 10] },
+    { n: "The ear canal", j: "EAM: the point where the lines meet.", r: [58, 42, 26, 12] },
+    { n: "The inion", j: "The inion: the external occipital protuberance.", r: [84, 38, 14, 12] }
   ] },
   "tech13_39.webp": { parts: [
-    { n: "Loss of the heart border", j: "Loss of the right heart border = a sign of consolidation next to the heart.", r: [2, 8, 46, 62] },
-    { n: "The consolidation", j: "A white area in the right middle lobe.", r: [52, 8, 46, 62] },
-    { n: "The left lung", j: "The left lung for comparison.", r: [14, 18, 32, 22] }
+    { n: "Without a pad", j: "Without a pad the neck is not extended enough.", r: [2, 8, 46, 62] },
+    { n: "With a pad", j: "With the pad the head is set right and the baseline straightens.", r: [52, 8, 46, 62] },
+    { n: "The red line", j: "The red line = the baseline, which must be perpendicular to the film.", r: [14, 18, 32, 22] }
   ] },
   "tech13_40.webp": { parts: [
-    { n: "The scapula", j: "The scapula must be moved out of the lung; if it covers it, that is a positioning fault.", r: [2, 6, 46, 72] },
-    { n: "The clavicle", j: "The clavicle, and the two clavicles should be at one level.", r: [52, 6, 46, 72] },
-    { n: "The rib", j: "The ribs.", r: [16, 20, 28, 24] }
+    { n: "Without support", j: "The interpupillary line is tilted, so the head is not level.", r: [2, 6, 46, 72] },
+    { n: "With support", j: "With a small support under the head the line is now perpendicular to the film.", r: [52, 6, 46, 72] },
+    { n: "The red line", j: "The red line = the interpupillary line.", r: [16, 20, 28, 24] }
   ] },
   "tech13_41.webp": { parts: [
-    { n: "The vertebra", j: "The thoracic vertebrae must show through the heart.", r: [2, 4, 46, 74] },
-    { n: "Landmarks from the side", j: "From the side: the ear canal, the angle, the glabella.", r: [52, 4, 46, 74] },
-    { n: "Landmarks from the front", j: "From the front: the glabella, the nasion and the orbit.", r: [10, 2, 26, 18] }
+    { n: "Without a pad", j: "The neck is not extended enough, so the line is tilted.", r: [2, 4, 46, 74] },
+    { n: "With a pad under the neck", j: "The pad extends the neck and the line straightens.", r: [52, 4, 46, 74] },
+    { n: "The red line", j: "The red line = the direction of the beam relative to the baseline.", r: [10, 2, 26, 18] }
   ] },
   "tech13_42.webp": { parts: [
-    { n: "The list", j: "Seven basic landmarks for skull positioning.", r: [2, 4, 44, 84] },
-    { n: "The lateral diagram", j: "Lateral: the vertex, the inion, the ear canal, the outer canthus.", r: [52, 4, 46, 84] },
-    { n: "The frontal diagram", j: "Frontal: the infraorbital point, the nasion, the glabella.", r: [26, 18, 14, 32] }
+    { n: "On a support", j: "The head is on a support, and the interpupillary line is perpendicular.", r: [2, 4, 44, 84] },
+    { n: "On the table", j: "The head lies directly on the table.", r: [52, 4, 46, 84] },
+    { n: "The red line", j: "The interpupillary line must be perpendicular to the film.", r: [26, 18, 14, 32] }
   ] },
   "tech14_4.webp": { parts: [
-    { n: "The key", j: "The key names each number.", r: [0, 6, 34, 88] },
-    { n: "The glabellomeatal line", j: "GML: from the glabella to the ear canal.", r: [36, 4, 62, 86] },
-    { n: "The orbitomeatal line", j: "OML: from the outer canthus to the centre of the ear canal, and it is the original baseline.", r: [36, 88, 62, 10] }
+    { n: "Positioning", j: "Positioning: the head in a true lateral, and the beam is set at the level of the baseline.", r: [0, 6, 34, 88] },
+    { n: "The film", j: "The lateral film: the whole skull, with no tilt or rotation.", r: [36, 4, 62, 86] },
+    { n: "The caption", j: "The caption describes a case: surgical excision of the frontal bone.", r: [36, 88, 62, 10] }
   ] },
   "tech14_11.webp": { parts: [
-    { n: "Reid's line", j: "IOML = the old Reid's line: from the lower orbital margin to the ear canal.", r: [38, 54, 26, 12] },
-    { n: "The ear canal", j: "EAM: the point where the lines meet.", r: [20, 50, 28, 12] },
-    { n: "The inion", j: "The inion: the external occipital protuberance.", r: [42, 64, 28, 10] },
-    { n: "Without a pad", j: "Without a pad the neck is not extended enough.", r: [10, 28, 30, 12] },
-    { n: "With a pad", j: "With the pad the head is set right and the baseline straightens.", r: [52, 18, 28, 12] }
+    { n: "The foramen magnum", j: "The foramen magnum in the middle = proof of correct positioning.", r: [38, 54, 26, 12] },
+    { n: "The petrous pyramid", j: "The petrous pyramid of the temporal bone.", r: [20, 50, 28, 12] },
+    { n: "The dorsum sellae", j: "The dorsum sellae is projected inside the foramen magnum in the Towne view.", r: [42, 64, 28, 10] },
+    { n: "The occipital bone", j: "The occipital bone.", r: [10, 28, 30, 12] },
+    { n: "The parietal bone", j: "The parietal bone.", r: [52, 18, 28, 12] }
   ] },
   "tech14_16.webp": { parts: [
-    { n: "The red line", j: "The red line = the baseline, which must be perpendicular to the film.", r: [26, 12, 20, 10] },
-    { n: "Without support", j: "The interpupillary line is tilted, so the head is not level.", r: [40, 34, 18, 10] },
-    { n: "With support", j: "With a small support under the head the line is now perpendicular to the film.", r: [22, 32, 20, 10] },
-    { n: "The red line", j: "The red line = the interpupillary line.", r: [22, 50, 22, 10] },
-    { n: "Without a pad", j: "The neck is not extended enough, so the line is tilted.", r: [40, 60, 24, 10] },
-    { n: "With a pad under the neck", j: "The pad extends the neck and the line straightens.", r: [12, 64, 22, 10] },
-    { n: "The red line", j: "The red line = the direction of the beam relative to the baseline.", r: [58, 30, 26, 10] },
-    { n: "On a support", j: "The head is on a support, and the interpupillary line is perpendicular.", r: [20, 88, 60, 10] }
+    { n: "The nasal septum", j: "The nasal septum in the middle.", r: [26, 12, 20, 10] },
+    { n: "The sphenoid sinus", j: "The sphenoid sinus in the middle.", r: [40, 34, 18, 10] },
+    { n: "The foramen ovale", j: "The foramen ovale and the foramen rotundum.", r: [22, 32, 20, 10] },
+    { n: "The petrous pyramid", j: "The petrous pyramid.", r: [22, 50, 22, 10] },
+    { n: "The foramen magnum", j: "The foramen magnum in the middle, below.", r: [40, 60, 24, 10] },
+    { n: "The mastoid process", j: "The mastoid process.", r: [12, 64, 22, 10] },
+    { n: "The mandible", j: "The mandible.", r: [58, 30, 26, 10] },
+    { n: "The caption", j: "SMV: the beam is perpendicular to the IOML.", r: [20, 88, 60, 10] }
   ] },
   "tech14_20.webp": { parts: [
-    { n: "On the table", j: "The head lies directly on the table.", r: [0, 4, 48, 92] },
-    { n: "The red line", j: "The interpupillary line must be perpendicular to the film.", r: [52, 4, 48, 92] }
+    { n: "The first film", j: "A correct SMV: the distance from the skull edge to the temporomandibular joint is equal on both sides.", r: [0, 4, 48, 92] },
+    { n: "The second film", j: "A tilted SMV: the distances are unequal = tilt.", r: [52, 4, 48, 92] }
   ] },
   "tech14_21.webp": { parts: [
-    { n: "Positioning", j: "Positioning: the head in a true lateral, and the beam is set at the level of the baseline.", r: [0, 6, 46, 88] },
-    { n: "The film", j: "The lateral film: the whole skull, with no tilt or rotation.", r: [52, 6, 48, 88] }
+    { n: "The first film", j: "SMV with less neck extension.", r: [0, 6, 46, 88] },
+    { n: "The second film", j: "SMV with more extension, so the base of the skull opens out.", r: [52, 6, 48, 88] }
   ] },
   "tech14_37.webp": { parts: [
-    { n: "The caption", j: "The caption describes a case: surgical excision of the frontal bone.", r: [40, 14, 30, 10] },
-    { n: "The foramen magnum", j: "The foramen magnum in the middle = proof of correct positioning.", r: [16, 24, 26, 10] },
-    { n: "The petrous pyramid", j: "The petrous pyramid of the temporal bone.", r: [52, 42, 30, 12] },
-    { n: "The dorsum sellae", j: "The dorsum sellae is projected inside the foramen magnum in the Towne view.", r: [6, 46, 24, 12] },
-    { n: "The occipital bone", j: "The occipital bone.", r: [56, 62, 28, 10] },
-    { n: "The parietal bone", j: "The parietal bone.", r: [14, 88, 72, 10] }
+    { n: "The frontal sinus", j: "The frontal sinus above.", r: [40, 14, 30, 10] },
+    { n: "The ethmoid air cells", j: "The ethmoid air cells in the middle.", r: [16, 24, 26, 10] },
+    { n: "The maxillary sinus", j: "The maxillary sinus: the largest sinus, and its borders must show.", r: [52, 42, 30, 12] },
+    { n: "The zygoma", j: "The zygomatic bone.", r: [6, 46, 24, 12] },
+    { n: "The petrous pyramid", j: "The petrous pyramid: it must show under the maxillary sinus in the Waters view.", r: [56, 62, 28, 10] },
+    { n: "The caption", j: "Waters: the OML at 37 degrees to the film.", r: [14, 88, 72, 10] }
   ] },
   "tech14_40.webp": { parts: [
-    { n: "The nasal septum", j: "The nasal septum in the middle.", r: [44, 10, 16, 34] },
-    { n: "The sphenoid sinus", j: "The sphenoid sinus in the middle.", r: [68, 24, 28, 12] },
-    { n: "The foramen ovale", j: "The foramen ovale and the foramen rotundum.", r: [10, 44, 30, 12] },
-    { n: "The petrous pyramid", j: "The petrous pyramid.", r: [4, 52, 24, 12] },
-    { n: "The foramen magnum", j: "The foramen magnum in the middle, below.", r: [68, 38, 28, 12] }
+    { n: "The nasal septum", j: "The bony nasal septum in the middle.", r: [44, 10, 16, 34] },
+    { n: "The maxillary sinus", j: "The maxillary sinus from the side.", r: [68, 24, 28, 12] },
+    { n: "The sphenoid sinus", j: "The sphenoid sinus in the middle.", r: [10, 44, 30, 12] },
+    { n: "The zygomatic arch", j: "The zygomatic arch.", r: [4, 52, 24, 12] },
+    { n: "The mandible", j: "The mandible.", r: [68, 38, 28, 12] }
   ] },
   "tech15_4.webp": { parts: [
-    { n: "The mastoid process", j: "The mastoid process.", r: [39, 9, 12, 14] },
-    { n: "The mandible", j: "The mandible.", r: [45, 19, 15, 15] },
-    { n: "The caption", j: "SMV: the beam is perpendicular to the IOML.", r: [54, 24, 13, 14] },
-    { n: "The first film", j: "A correct SMV: the distance from the skull edge to the temporomandibular joint is equal on both sides.", r: [40, 41, 16, 12] },
-    { n: "The second film", j: "A tilted SMV: the distances are unequal = tilt.", r: [40, 23, 6, 8] },
-    { n: "The first film", j: "SMV with less neck extension.", r: [45, 33, 14, 7] },
-    { n: "The second film", j: "SMV with more extension, so the base of the skull opens out.", r: [45, 40, 14, 7] },
-    { n: "The frontal sinus", j: "The frontal sinus above.", r: [44, 46, 14, 7] },
-    { n: "The ethmoid air cells", j: "The ethmoid air cells in the middle.", r: [30, 58, 16, 14] }
+    { n: "The frontal sinus", j: "The frontal sinus above the orbit, in the frontal bone.", r: [39, 9, 12, 14] },
+    { n: "The ethmoid air cells", j: "The ethmoid air cells are many small cells between the eye and the nose.", r: [45, 19, 15, 15] },
+    { n: "The sphenoid sinus", j: "The sphenoid sinus inside the body of the sphenoid bone, behind the ethmoids.", r: [54, 24, 13, 14] },
+    { n: "The maxillary sinus", j: "The maxillary sinus is the largest sinus, under the eye and above the teeth.", r: [40, 41, 16, 12] },
+    { n: "The lacrimal sac", j: "The lacrimal sac beside the nose; it is not an air sinus.", r: [40, 23, 6, 8] },
+    { n: "The superior concha", j: "The superior concha: a bony scroll in the roof of the nose.", r: [45, 33, 14, 7] },
+    { n: "The middle concha", j: "The middle concha, under which the maxillary and ethmoid sinuses open.", r: [45, 40, 14, 7] },
+    { n: "The inferior concha", j: "The inferior concha is the largest concha and a bone of its own.", r: [44, 46, 14, 7] },
+    { n: "The oral cavity", j: "The oral cavity, whose roof is the hard palate.", r: [30, 58, 16, 14] }
   ] },
   "tech15_7.webp": { parts: [
-    { n: "The maxillary sinus", j: "The maxillary sinus: the largest sinus, and its borders must show.", r: [1, 13, 40, 11] },
-    { n: "The zygoma", j: "The zygomatic bone.", r: [2, 29, 86, 11] },
-    { n: "The petrous pyramid", j: "The petrous pyramid: it must show under the maxillary sinus in the Waters view.", r: [2, 54, 80, 9] },
-    { n: "The caption", j: "Waters: the OML at 37 degrees to the film.", r: [2, 66, 55, 9] }
+    { n: "The frontal sinus", j: "The frontal sinus: the sinus that varies most from one person to another.", r: [1, 13, 40, 11] },
+    { n: "The variation", j: "Its shape and size differ in every person, like a fingerprint.", r: [2, 29, 86, 11] },
+    { n: "Absent in 5%", j: "It is absent altogether in 5% of people.", r: [2, 54, 80, 9] },
+    { n: "The L shape", j: "Its shape is roughly like the letter L.", r: [2, 66, 55, 9] }
   ] },
   "tech15_9.webp": { parts: [
-    { n: "The nasal septum", j: "The bony nasal septum in the middle.", r: [59, 20, 34, 28] },
-    { n: "The maxillary sinus", j: "The maxillary sinus from the side.", r: [59, 53, 34, 42] },
-    { n: "The sphenoid sinus", j: "The sphenoid sinus in the middle.", r: [1, 80, 56, 9] }
+    { n: "Positioning", j: "The head is lateral, and the side of interest is close to the film.", r: [59, 20, 34, 28] },
+    { n: "The film", j: "The film: the sinuses overlap, and the sphenoid shows on its own.", r: [59, 53, 34, 42] },
+    { n: "The central ray", j: "The central ray on the zygoma, at the midpoint between the outer canthus and the ear canal.", r: [1, 80, 56, 9] }
   ] },
   "tech15_12.webp": { parts: [
-    { n: "The zygomatic arch", j: "The zygomatic arch.", r: [59, 20, 34, 29] },
-    { n: "The mandible", j: "The mandible.", r: [56, 53, 40, 42] },
-    { n: "The frontal sinus", j: "The frontal sinus above the orbit, in the frontal bone.", r: [1, 80, 56, 9] }
+    { n: "Positioning", j: "The nose and forehead are on the table and the chin is raised.", r: [59, 20, 34, 29] },
+    { n: "The film", j: "Caldwell: the frontal sinus and the anterior ethmoid cells.", r: [56, 53, 40, 42] },
+    { n: "The central ray", j: "The central ray exits at the nasion.", r: [1, 80, 56, 9] }
   ] },
   "tech15_14.webp": { parts: [
-    { n: "The ethmoid air cells", j: "The ethmoid air cells are many small cells between the eye and the nose.", r: [52, 20, 44, 31] },
-    { n: "The sphenoid sinus", j: "The sphenoid sinus inside the body of the sphenoid bone, behind the ethmoids.", r: [62, 53, 32, 42] },
-    { n: "The maxillary sinus", j: "The maxillary sinus is the largest sinus, under the eye and above the teeth.", r: [1, 84, 56, 9] }
+    { n: "Positioning", j: "The neck is extended and the head rests on its vertex.", r: [52, 20, 44, 31] },
+    { n: "The film", j: "The petrous pyramid and the internal auditory canal on both sides.", r: [62, 53, 32, 42] },
+    { n: "The central ray", j: "The central ray at the midpoint between the angles of the jaw, 4 cm below the symphysis.", r: [1, 84, 56, 9] }
   ] },
   "tech16_27.webp": { parts: [
-    { n: "The lacrimal sac", j: "The lacrimal sac beside the nose; it is not an air sinus.", r: [8, 5, 42, 12] },
-    { n: "The superior concha", j: "The superior concha: a bony scroll in the roof of the nose.", r: [1, 13, 45, 75] },
-    { n: "The middle concha", j: "The middle concha, under which the maxillary and ethmoid sinuses open.", r: [50, 3, 48, 54] },
-    { n: "The inferior concha", j: "The inferior concha is the largest concha and a bone of its own.", r: [50, 61, 48, 35] }
+    { n: "The projection", j: "A PA projection of the skull, the beam perpendicular at 0 degrees.", r: [8, 5, 42, 12] },
+    { n: "The film", j: "The whole vault shows, and the petrous pyramids fill the orbits = no rotation.", r: [1, 13, 45, 75] },
+    { n: "Standing position", j: "The forehead and nose touch the film, and the OML is perpendicular to it.", r: [50, 3, 48, 54] },
+    { n: "From the other side", j: "The same position: the chin tucked in and the MSP on the middle of the Bucky.", r: [50, 61, 48, 35] }
   ] },
   "tech16_8.webp": { parts: [
-    { n: "The oral cavity", j: "The oral cavity, whose roof is the hard palate.", r: [10, 8, 22, 18] },
-    { n: "The frontal sinus", j: "The frontal sinus: the sinus that varies most from one person to another.", r: [45, 5, 26, 20] },
-    { n: "The variation", j: "Its shape and size differ in every person, like a fingerprint.", r: [32, 38, 11, 14] },
-    { n: "Absent in 5%", j: "It is absent altogether in 5% of people.", r: [57, 48, 17, 22] },
-    { n: "The L shape", j: "Its shape is roughly like the letter L.", r: [81, 45, 15, 22] },
-    { n: "Positioning", j: "The head is lateral, and the side of interest is close to the film.", r: [41, 12, 9, 26] },
-    { n: "The film", j: "The film: the sinuses overlap, and the sphenoid shows on its own.", r: [61, 71, 12, 10] },
-    { n: "The central ray", j: "The central ray on the zygoma, at the midpoint between the outer canthus and the ear canal.", r: [54, 79, 11, 10] }
+    { n: "The frontal bone", j: "The frontal bone in front, and it carries the frontal sinus.", r: [10, 8, 22, 18] },
+    { n: "The parietal bone", j: "The parietal bone: the two largest bones of the vault.", r: [45, 5, 26, 20] },
+    { n: "The sphenoid bone", j: "The greater wing of the sphenoid bone.", r: [32, 38, 11, 14] },
+    { n: "The temporal bone", j: "The temporal bone: it holds the ear canal and the mastoid process.", r: [57, 48, 17, 22] },
+    { n: "The occipital bone", j: "The occipital bone behind, and it holds the foramen magnum.", r: [81, 45, 15, 22] },
+    { n: "The coronal suture", j: "The coronal suture between the frontal and parietal bones.", r: [41, 12, 9, 26] },
+    { n: "The mastoid process", j: "The mastoid process behind the ear.", r: [61, 71, 12, 10] },
+    { n: "The styloid process", j: "The styloid process is slender and hangs down from the temporal bone.", r: [54, 79, 11, 10] }
   ] },
   "tech16_4.webp": { parts: [
-    { n: "Positioning", j: "The nose and forehead are on the table and the chin is raised.", r: [24, 14, 32, 26] },
-    { n: "The film", j: "Caldwell: the frontal sinus and the anterior ethmoid cells.", r: [18, 58, 28, 28] },
-    { n: "The central ray", j: "The central ray exits at the nasion.", r: [20, 78, 18, 14] }
+    { n: "The bones of the vault", j: "8 cranial bones make the box that protects the brain.", r: [24, 14, 32, 26] },
+    { n: "The bones of the face", j: "14 facial bones: they give the shape and protect the start of breathing and digestion.", r: [18, 58, 28, 28] },
+    { n: "The mandible", j: "The mandible: the only movable bone of the face.", r: [20, 78, 18, 14] }
   ] },
   "tech16_11.webp": { parts: [
-    { n: "Positioning", j: "The neck is extended and the head rests on its vertex.", r: [72, 33, 20, 10] },
-    { n: "The film", j: "The petrous pyramid and the internal auditory canal on both sides.", r: [3, 33, 32, 14] },
-    { n: "The central ray", j: "The central ray at the midpoint between the angles of the jaw, 4 cm below the symphysis.", r: [74, 58, 20, 10] },
-    { n: "The projection", j: "A PA projection of the skull, the beam perpendicular at 0 degrees.", r: [74, 75, 22, 10] }
+    { n: "The glabella", j: "The glabella: the smooth prominence between the eyebrows.", r: [72, 33, 20, 10] },
+    { n: "The supraorbital notch", j: "The supraorbital notch, above the eye.", r: [3, 33, 32, 14] },
+    { n: "The acanthion", j: "The acanthion: the base of the nasal septum, and the central ray exits here in the Waters view.", r: [74, 58, 20, 10] },
+    { n: "The menton", j: "The menton: the highest point in the middle of the chin.", r: [74, 75, 22, 10] }
   ] },
   "tech16_12.webp": { parts: [
-    { n: "The film", j: "The whole vault shows, and the petrous pyramids fill the orbits = no rotation.", r: [78, 4, 18, 10] },
-    { n: "Standing position", j: "The forehead and nose touch the film, and the OML is perpendicular to it.", r: [22, 35, 22, 10] },
-    { n: "From the other side", j: "The same position: the chin tucked in and the MSP on the middle of the Bucky.", r: [3, 35, 20, 9] },
-    { n: "The frontal bone", j: "The frontal bone in front, and it carries the frontal sinus.", r: [3, 55, 24, 9] },
-    { n: "The parietal bone", j: "The parietal bone: the two largest bones of the vault.", r: [74, 60, 22, 10] },
-    { n: "The sphenoid bone", j: "The greater wing of the sphenoid bone.", r: [70, 70, 26, 10] },
-    { n: "The temporal bone", j: "The temporal bone: it holds the ear canal and the mastoid process.", r: [3, 70, 24, 9] }
+    { n: "The vertex", j: "The vertex: the highest point of the vault.", r: [78, 4, 18, 10] },
+    { n: "The nasion", j: "The nasion: the junction between the nasal and frontal bones.", r: [22, 35, 22, 10] },
+    { n: "The glabella", j: "The glabella: the prominence between the eyebrows.", r: [3, 35, 20, 9] },
+    { n: "The acanthion", j: "The acanthion: the base of the nose, above the lip.", r: [3, 55, 24, 9] },
+    { n: "The inion", j: "The inion: the external occipital protuberance.", r: [74, 60, 22, 10] },
+    { n: "The gonion", j: "The gonion: the angle of the mandible, easily felt.", r: [70, 70, 26, 10] },
+    { n: "The menton", j: "The menton: the highest prominence of the chin.", r: [3, 70, 24, 9] }
   ] },
   "tech16_14.webp": { parts: [
-    { n: "The occipital bone", j: "The occipital bone behind, and it holds the foramen magnum.", r: [28, 3, 30, 10] },
-    { n: "The coronal suture", j: "The coronal suture between the frontal and parietal bones.", r: [6, 44, 28, 10] }
+    { n: "The midsagittal plane", j: "The midsagittal plane must be perpendicular to the middle of the Bucky.", r: [28, 3, 30, 10] },
+    { n: "The interpupillary line", j: "The interpupillary line is parallel to the film so the head is not tilted.", r: [6, 44, 28, 10] }
   ] },
   "tech17_7.webp": { parts: [
-    { n: "The mastoid process", j: "The mastoid process behind the ear.", r: [1, 14, 24, 12] },
-    { n: "The styloid process", j: "The styloid process is slender and hangs down from the temporal bone.", r: [1, 36, 24, 12] },
-    { n: "The bones of the vault", j: "8 cranial bones make the box that protects the brain.", r: [1, 55, 24, 12] },
-    { n: "The bones of the face", j: "14 facial bones: they give the shape and protect the start of breathing and digestion.", r: [1, 78, 24, 12] },
-    { n: "The mandible", j: "The mandible: the only movable bone of the face.", r: [30, 49, 26, 10] },
-    { n: "The glabella", j: "The glabella: the smooth prominence between the eyebrows.", r: [30, 71, 26, 10] }
+    { n: "The cervical curve", j: "The cervical curve is concave (lordosis); it forms when the child lifts the head and sits up.", r: [1, 14, 24, 12] },
+    { n: "The thoracic curve", j: "The thoracic curve is convex backwards (kyphosis), and is present from birth.", r: [1, 36, 24, 12] },
+    { n: "The lumbar curve", j: "The lumbar curve is concave, and forms when the child walks.", r: [1, 55, 24, 12] },
+    { n: "The sacral curve", j: "The sacral curve is convex, from birth.", r: [1, 78, 24, 12] },
+    { n: "Kyphosis", j: "Kyphosis: an increased thoracic convexity.", r: [30, 49, 26, 10] },
+    { n: "Lordosis", j: "Lordosis: an increased lumbar concavity.", r: [30, 71, 26, 10] }
   ] },
   "tech17_9.webp": { parts: [
-    { n: "The supraorbital notch", j: "The supraorbital notch, above the eye.", r: [18, 50, 20, 14] },
-    { n: "The acanthion", j: "The acanthion: the base of the nasal septum, and the central ray exits here in the Waters view.", r: [52, 50, 20, 14] },
-    { n: "The menton", j: "The menton: the highest point in the middle of the chin.", r: [82, 40, 16, 22] }
+    { n: "A normal spine", j: "The normal spine with its curves.", r: [18, 50, 20, 14] },
+    { n: "Kyphosis", j: "Kyphosis: increased convexity in the thoracic region.", r: [52, 50, 20, 14] },
+    { n: "Lordosis", j: "Lordosis: increased lumbar concavity, which shows in pregnancy and obesity.", r: [82, 40, 16, 22] }
   ] },
   "tech17_4.webp": { parts: [
-    { n: "The vertex", j: "The vertex: the highest point of the vault.", r: [2, 17, 24, 10] },
-    { n: "The nasion", j: "The nasion: the junction between the nasal and frontal bones.", r: [2, 40, 24, 10] },
-    { n: "The glabella", j: "The glabella: the prominence between the eyebrows.", r: [2, 68, 24, 10] },
-    { n: "The acanthion", j: "The acanthion: the base of the nose, above the lip.", r: [3, 85, 20, 8] },
-    { n: "The inion", j: "The inion: the external occipital protuberance.", r: [3, 92, 20, 7] },
-    { n: "The gonion", j: "The gonion: the angle of the mandible, easily felt.", r: [50, 46, 20, 10] },
-    { n: "The menton", j: "The menton: the highest prominence of the chin.", r: [84, 38, 14, 10] },
-    { n: "The midsagittal plane", j: "The midsagittal plane must be perpendicular to the middle of the Bucky.", r: [84, 67, 14, 10] }
+    { n: "Cervical (7)", j: "7 cervical vertebrae, the first of them the atlas and the axis.", r: [2, 17, 24, 10] },
+    { n: "Thoracic (12)", j: "12 thoracic vertebrae, each with a pair of ribs.", r: [2, 40, 24, 10] },
+    { n: "Lumbar (5)", j: "5 lumbar vertebrae, with the largest and thickest bodies.", r: [2, 68, 24, 10] },
+    { n: "The sacrum", j: "The sacrum: 5 fused vertebrae, the back wall of the pelvis.", r: [3, 85, 20, 8] },
+    { n: "The coccyx", j: "The coccyx: 3 to 5 fused vertebrae, the remains of the tail.", r: [3, 92, 20, 7] },
+    { n: "The discs", j: "The discs: fibrocartilage between the vertebrae that takes the pressure.", r: [50, 46, 20, 10] },
+    { n: "The thoracic curve", j: "The thoracic curve is convex backwards.", r: [84, 38, 14, 10] },
+    { n: "The lumbar curve", j: "The lumbar curve is concave.", r: [84, 67, 14, 10] }
   ] },
   "tech17_16.webp": { parts: [
-    { n: "The interpupillary line", j: "The interpupillary line is parallel to the film so the head is not tilted.", r: [28, 6, 44, 12] },
-    { n: "The cervical curve", j: "The cervical curve is concave (lordosis); it forms when the child lifts the head and sits up.", r: [36, 15, 26, 9] },
-    { n: "The thoracic curve", j: "The thoracic curve is convex backwards (kyphosis), and is present from birth.", r: [8, 40, 26, 16] },
-    { n: "The lumbar curve", j: "The lumbar curve is concave, and forms when the child walks.", r: [58, 46, 34, 16] }
+    { n: "The atlas, C1", j: "The atlas: no body, two arches only.", r: [28, 6, 44, 12] },
+    { n: "The dens", j: "The dens of C2 is the pivot on which the head turns.", r: [36, 15, 26, 9] },
+    { n: "The discs", j: "Cartilaginous discs between every two vertebrae.", r: [8, 40, 26, 16] },
+    { n: "The spinous process", j: "The spinous process behind, and it can be felt in the neck.", r: [58, 46, 34, 16] }
   ] },
   "tech17_17.webp": { parts: [
-    { n: "The sacral curve", j: "The sacral curve is convex, from birth.", r: [38, 8, 24, 13] },
-    { n: "Kyphosis", j: "Kyphosis: an increased thoracic convexity.", r: [42, 14, 16, 17] },
-    { n: "Lordosis", j: "Lordosis: an increased lumbar concavity.", r: [21, 18, 19, 22] },
-    { n: "A normal spine", j: "The normal spine with its curves.", r: [2, 38, 16, 12] },
-    { n: "Kyphosis", j: "Kyphosis: increased convexity in the thoracic region.", r: [38, 84, 24, 11] }
+    { n: "The anterior arch", j: "The anterior arch of C1.", r: [38, 8, 24, 13] },
+    { n: "The dens", j: "The dens of C2 stands in the middle, held by the transverse ligament.", r: [42, 14, 16, 17] },
+    { n: "The two superior facets", j: "The two large superior facets receive the occipital condyles.", r: [21, 18, 19, 22] },
+    { n: "The transverse process", j: "The transverse process holds a transverse foramen for the vertebral artery.", r: [2, 38, 16, 12] },
+    { n: "The posterior tubercle", j: "The posterior tubercle: the remains of the spinous process.", r: [38, 84, 24, 11] }
   ] },
   "tech17_19.webp": { parts: [
-    { n: "Lordosis", j: "Lordosis: increased lumbar concavity, which shows in pregnancy and obesity.", r: [14, 24, 20, 22] },
-    { n: "Cervical (7)", j: "7 cervical vertebrae, the first of them the atlas and the axis.", r: [36, 22, 28, 26] }
+    { n: "The lateral mass", j: "The lateral mass of C1 on both sides.", r: [14, 24, 20, 22] },
+    { n: "The dens and the body of C2", j: "The dens and the body of C2 show in the middle of the open mouth.", r: [36, 22, 28, 26] }
   ] },
   "tech17_21.webp": { parts: [
-    { n: "Thoracic (12)", j: "12 thoracic vertebrae, each with a pair of ribs.", r: [8, 8, 24, 9] },
-    { n: "Lumbar (5)", j: "5 lumbar vertebrae, with the largest and thickest bodies.", r: [55, 3, 26, 9] },
-    { n: "The sacrum", j: "The sacrum: 5 fused vertebrae, the back wall of the pelvis.", r: [78, 20, 20, 9] },
-    { n: "The coccyx", j: "The coccyx: 3 to 5 fused vertebrae, the remains of the tail.", r: [80, 49, 18, 9] },
-    { n: "The discs", j: "The discs: fibrocartilage between the vertebrae that takes the pressure.", r: [80, 71, 18, 9] },
-    { n: "The thoracic curve", j: "The thoracic curve is convex backwards.", r: [3, 87, 28, 9] }
+    { n: "The costotransverse joint", j: "The costotransverse joint: the rib with the transverse process.", r: [8, 8, 24, 9] },
+    { n: "The costovertebral joint", j: "The costovertebral joint: the head of the rib with the body of the vertebra.", r: [55, 3, 26, 9] },
+    { n: "T1 to T4", j: "T1 to T4 resemble the cervical vertebrae.", r: [78, 20, 20, 9] },
+    { n: "T5 to T8", j: "T5 to T8 are the typical thoracic vertebrae.", r: [80, 49, 18, 9] },
+    { n: "T9 to T12", j: "T9 to T12 resemble the lumbar vertebrae.", r: [80, 71, 18, 9] },
+    { n: "T11 and T12", j: "T11 and T12 have no costotransverse joint.", r: [3, 87, 28, 9] }
   ] },
   "tech18_27.webp": { parts: [
-    { n: "The lumbar curve", j: "The lumbar curve is concave.", r: [26, 15, 22, 7] },
-    { n: "The atlas, C1", j: "The atlas: no body, two arches only.", r: [5, 32, 26, 9] },
-    { n: "The dens", j: "The dens of C2 is the pivot on which the head turns.", r: [56, 31, 34, 11] },
-    { n: "The discs", j: "Cartilaginous discs between every two vertebrae.", r: [62, 42, 30, 10] },
-    { n: "The spinous process", j: "The spinous process behind, and it can be felt in the neck.", r: [8, 83, 28, 9] }
+    { n: "The dens", j: "The dens of C2, the landmark you check in the lateral view.", r: [26, 15, 22, 7] },
+    { n: "The intervertebral foramina", j: "The intervertebral foramen: the spinal nerve leaves through it.", r: [5, 32, 26, 9] },
+    { n: "The facet joints", j: "The facet joints between the superior and inferior articular processes.", r: [56, 31, 34, 11] },
+    { n: "The spinous processes", j: "The spinous processes behind.", r: [62, 42, 30, 10] },
+    { n: "The first rib", j: "The first rib on the right, a landmark for the upper thoracic region.", r: [8, 83, 28, 9] }
   ] },
   "tech18_5.webp": { parts: [
-    { n: "The anterior arch", j: "The anterior arch of C1.", r: [62, 5, 30, 7] },
-    { n: "The dens", j: "The dens of C2 stands in the middle, held by the transverse ligament.", r: [8, 19, 28, 7] },
-    { n: "The two superior facets", j: "The two large superior facets receive the occipital condyles.", r: [8, 28, 28, 7] },
-    { n: "The transverse process", j: "The transverse process holds a transverse foramen for the vertebral artery.", r: [8, 51, 30, 7] },
-    { n: "The posterior tubercle", j: "The posterior tubercle: the remains of the spinous process.", r: [8, 66, 28, 7] },
-    { n: "The lateral mass", j: "The lateral mass of C1 on both sides.", r: [3, 72, 32, 7] }
+    { n: "The occipital protuberance", j: "The occipital protuberance at the back of the skull.", r: [62, 5, 30, 7] },
+    { n: "The thyroid cartilage", j: "The thyroid cartilage in front of C5.", r: [8, 19, 28, 7] },
+    { n: "The sternal angle", j: "The sternal angle in front of T4-T5.", r: [8, 28, 28, 7] },
+    { n: "The lower costal margin", j: "The lower costal margin in front of L2-L3.", r: [8, 51, 30, 7] },
+    { n: "The iliac crest", j: "The iliac crest in front of L4-L5.", r: [8, 66, 28, 7] },
+    { n: "The anterior superior iliac spine", j: "The ASIS in front of S1-S2.", r: [3, 72, 32, 7] }
   ] },
   "tech18_4.webp": { parts: [
-    { n: "The dens and the body of C2", j: "The dens and the body of C2 show in the middle of the open mouth.", r: [28, 9, 44, 11] },
-    { n: "The costotransverse joint", j: "The costotransverse joint: the rib with the transverse process.", r: [16, 25, 22, 15] },
-    { n: "The costovertebral joint", j: "The costovertebral joint: the head of the rib with the body of the vertebra.", r: [41, 25, 18, 13] },
-    { n: "T1 to T4", j: "T1 to T4 resemble the cervical vertebrae.", r: [39, 43, 22, 11] },
-    { n: "T5 to T8", j: "T5 to T8 are the typical thoracic vertebrae.", r: [38, 70, 24, 12] }
+    { n: "The occipital condyles", j: "The occipital condyles sit on the two superior facets of C1.", r: [28, 9, 44, 11] },
+    { n: "The lateral mass", j: "The lateral mass of C1.", r: [16, 25, 22, 15] },
+    { n: "The dens", j: "The dens in the middle between the two masses.", r: [41, 25, 18, 13] },
+    { n: "The body of C2", j: "The body of C2 below the dens.", r: [39, 43, 22, 11] },
+    { n: "The spinous process", j: "The spinous process of C2 and C3 at the end of the film.", r: [38, 70, 24, 12] }
   ] },
   "tech18_14.webp": { parts: [
-    { n: "T9 to T12", j: "T9 to T12 resemble the lumbar vertebrae.", r: [28, 9, 44, 11] },
-    { n: "T11 and T12", j: "T11 and T12 have no costotransverse joint.", r: [16, 25, 22, 15] },
-    { n: "The dens", j: "The dens of C2, the landmark you check in the lateral view.", r: [41, 25, 18, 13] },
-    { n: "The intervertebral foramina", j: "The intervertebral foramen: the spinal nerve leaves through it.", r: [39, 43, 22, 11] },
-    { n: "The facet joints", j: "The facet joints between the superior and inferior articular processes.", r: [38, 70, 24, 12] }
+    { n: "The occipital condyles", j: "The occipital condyles sit on the two superior facets of C1.", r: [28, 9, 44, 11] },
+    { n: "The lateral mass", j: "The lateral mass of C1.", r: [16, 25, 22, 15] },
+    { n: "The dens", j: "The dens in the middle between the two masses.", r: [41, 25, 18, 13] },
+    { n: "The body of C2", j: "The body of C2 below the dens.", r: [39, 43, 22, 11] },
+    { n: "The spinous process", j: "The spinous process of C2 and C3 at the end of the film.", r: [38, 70, 24, 12] }
   ] },
   "tech18_26.webp": { parts: [
-    { n: "The spinous processes", j: "The spinous processes behind.", r: [60, 8, 34, 8] },
-    { n: "The first rib", j: "The first rib on the right, a landmark for the upper thoracic region.", r: [52, 14, 26, 8] },
-    { n: "The occipital protuberance", j: "The occipital protuberance at the back of the skull.", r: [16, 13, 34, 8] },
-    { n: "The thyroid cartilage", j: "The thyroid cartilage in front of C5.", r: [8, 26, 32, 20] },
-    { n: "The sternal angle", j: "The sternal angle in front of T4-T5.", r: [70, 78, 28, 9] }
+    { n: "The anterior arch of C1", j: "The anterior arch of C1.", r: [60, 8, 34, 8] },
+    { n: "The dens", j: "The dens: the pivot of the head between C1 and C2.", r: [52, 14, 26, 8] },
+    { n: "The posterior arch of C1", j: "The posterior arch of C1.", r: [16, 13, 34, 8] },
+    { n: "The intervertebral foramina", j: "The intervertebral foramina show in the oblique, not in a true lateral.", r: [8, 26, 32, 20] },
+    { n: "The first rib", j: "The first rib, a landmark for the change to the thoracic spine.", r: [70, 78, 28, 9] }
   ] },
   "tech19_5.webp": { parts: [
-    { n: "The lower costal margin", j: "The lower costal margin in front of L2-L3.", r: [8, 4, 14, 13] },
-    { n: "The iliac crest", j: "The iliac crest in front of L4-L5.", r: [9, 19, 13, 26] },
-    { n: "The anterior superior iliac spine", j: "The ASIS in front of S1-S2.", r: [9, 52, 13, 14] },
-    { n: "The occipital condyles", j: "The occipital condyles sit on the two superior facets of C1.", r: [8, 69, 22, 15] },
-    { n: "The lateral mass", j: "The lateral mass of C1.", r: [40, 30, 16, 22] }
+    { n: "Cervical", j: "Cervical: 7 vertebrae, the smallest and the most mobile.", r: [8, 4, 14, 13] },
+    { n: "Thoracic", j: "Thoracic: 12 vertebrae, each with a pair of ribs.", r: [9, 19, 13, 26] },
+    { n: "Lumbar", j: "Lumbar: 5 vertebrae, with the largest bodies.", r: [9, 52, 13, 14] },
+    { n: "The sacrum", j: "The sacrum sits between the two hip bones and completes the vertebral canal.", r: [8, 69, 22, 15] },
+    { n: "The discs", j: "The discs: fibrocartilage between every two vertebrae.", r: [40, 30, 16, 22] }
   ] },
   "tech19_6.webp": { parts: [
-    { n: "The dens", j: "The dens in the middle between the two masses.", r: [62, 5, 30, 7] },
-    { n: "The body of C2", j: "The body of C2 below the dens.", r: [8, 19, 28, 7] },
-    { n: "The spinous process", j: "The spinous process of C2 and C3 at the end of the film.", r: [8, 28, 28, 7] },
-    { n: "The occipital condyles", j: "The occipital condyles sit on the two superior facets of C1.", r: [8, 51, 30, 7] },
-    { n: "The lateral mass", j: "The lateral mass of C1.", r: [8, 66, 28, 7] },
-    { n: "The dens", j: "The dens in the middle between the two masses.", r: [3, 72, 32, 7] }
+    { n: "The occipital protuberance", j: "The occipital protuberance at the back of the skull.", r: [62, 5, 30, 7] },
+    { n: "The thyroid cartilage", j: "The thyroid cartilage in front of C5.", r: [8, 19, 28, 7] },
+    { n: "The sternal angle", j: "The sternal angle in front of T4-T5.", r: [8, 28, 28, 7] },
+    { n: "The lower costal margin", j: "The lower costal margin in front of L2-L3.", r: [8, 51, 30, 7] },
+    { n: "The iliac crest", j: "The iliac crest in front of L4-L5.", r: [8, 66, 28, 7] },
+    { n: "The anterior superior iliac spine", j: "The ASIS in front of S1-S2.", r: [3, 72, 32, 7] }
   ] },
   "tech19_21.webp": { parts: [
-    { n: "The body of C2", j: "The body of C2 below the dens.", r: [38, 38, 30, 30] },
-    { n: "The spinous process", j: "The spinous process of C2 and C3 at the end of the film.", r: [43, 12, 22, 55] }
+    { n: "Scoliosis", j: "Scoliosis: increased lateral curvature, imaged PA standing.", r: [38, 38, 30, 30] },
+    { n: "The spine", j: "A standing PA shows the whole curve without distortion.", r: [43, 12, 22, 55] }
   ] },
   "tech19_32.webp": { parts: [
-    { n: "The anterior arch of C1", j: "The anterior arch of C1.", r: [66, 59, 28, 8] },
-    { n: "The dens", j: "The dens: the pivot of the head between C1 and C2.", r: [50, 51, 32, 8] },
-    { n: "The posterior arch of C1", j: "The posterior arch of C1.", r: [3, 49, 26, 8] },
-    { n: "The intervertebral foramina", j: "The intervertebral foramina show in the oblique, not in a true lateral.", r: [66, 70, 28, 8] },
-    { n: "The first rib", j: "The first rib, a landmark for the change to the thoracic spine.", r: [56, 74, 24, 8] }
+    { n: "The vertebral body", j: "The vertebral body in front, and it is what carries the weight.", r: [66, 59, 28, 8] },
+    { n: "The disc space", j: "The disc space between every two bodies.", r: [50, 51, 32, 8] },
+    { n: "The spinous process", j: "The spinous process behind.", r: [3, 49, 26, 8] },
+    { n: "The transverse process", j: "The transverse process at the side.", r: [66, 70, 28, 8] },
+    { n: "The pedicle", j: "The pedicle between the body and the transverse process.", r: [56, 74, 24, 8] }
   ] },
   "tech19_46.webp": { parts: [
-    { n: "Cervical", j: "Cervical: 7 vertebrae, the smallest and the most mobile.", r: [14, 35, 50, 50] }
+    { n: "The sacrum and coccyx", j: "Sacrum and coccyx lateral: 90 kV and 50 mAs, and the central ray perpendicular 4 inches behind the ASIS.", r: [14, 35, 50, 50] }
   ] },
   "tech2_13.webp": { parts: [
-    { n: "Thoracic", j: "Thoracic: 12 vertebrae, each with a pair of ribs.", r: [24, 7, 26, 32] },
-    { n: "Lumbar", j: "Lumbar: 5 vertebrae, with the largest bodies.", r: [61, 13, 32, 10] },
-    { n: "The sacrum", j: "The sacrum sits between the two hip bones and completes the vertebral canal.", r: [64, 26, 28, 16] },
-    { n: "The discs", j: "The discs: fibrocartilage between every two vertebrae.", r: [67, 24, 16, 34] },
-    { n: "The occipital protuberance", j: "The occipital protuberance at the back of the skull.", r: [62, 62, 26, 30] }
+    { n: "The packet", j: "The packet: a film inside a plastic wrapper, black paper and lead foil.", r: [24, 7, 26, 32] },
+    { n: "The enamel", j: "The enamel: the hardest tissue in the body, and the part that shows white on the film.", r: [61, 13, 32, 10] },
+    { n: "The dentin", j: "The dentin lies under the enamel and is less dense than it.", r: [64, 26, 28, 16] },
+    { n: "The pulp", j: "The pulp: nerves and blood vessels in the middle of the tooth.", r: [67, 24, 16, 34] },
+    { n: "The root", j: "The root, with the root canal inside it.", r: [62, 62, 26, 30] }
   ] },
   "tech2_14.webp": { parts: [
-    { n: "The thyroid cartilage", j: "The thyroid cartilage in front of C5.", r: [42, 28, 14, 14] },
-    { n: "The sternal angle", j: "The sternal angle in front of T4-T5.", r: [56, 30, 42, 60] },
-    { n: "The lower costal margin", j: "The lower costal margin in front of L2-L3.", r: [2, 10, 52, 80] }
+    { n: "The dot", j: "A raised dot in the corner of the packet: it is found by touch, and the convex side faces the beam.", r: [42, 28, 14, 14] },
+    { n: "The finger", j: "The finger feels the dot before the packet goes into the mouth.", r: [56, 30, 42, 60] },
+    { n: "The packet", j: "The packet, without being bent, and the edge that carries the dot.", r: [2, 10, 52, 80] }
   ] },
   "tech2_21.webp": { parts: [
-    { n: "The iliac crest", j: "The iliac crest in front of L4-L5.", r: [18, 10, 62, 30] },
-    { n: "The anterior superior iliac spine", j: "The ASIS in front of S1-S2.", r: [24, 38, 52, 32] },
-    { n: "Scoliosis", j: "Scoliosis: increased lateral curvature, imaged PA standing.", r: [8, 58, 84, 32] }
+    { n: "The crowns", j: "The crowns of the lower front teeth.", r: [18, 10, 62, 30] },
+    { n: "The roots", j: "The roots and the root canal are visible in the periapical.", r: [24, 38, 52, 32] },
+    { n: "The alveolar bone", j: "The bone around the roots, and its density is lower than the tooth's.", r: [8, 58, 84, 32] }
   ] },
   "tech3_32.webp": { parts: [
-    { n: "The spine", j: "A standing PA shows the whole curve without distortion.", r: [8, 53, 50, 8] },
-    { n: "The vertebral body", j: "The vertebral body in front, and it is what carries the weight.", r: [6, 50, 10, 12] },
-    { n: "The disc space", j: "The disc space between every two bodies.", r: [52, 50, 9, 13] }
+    { n: "The orbitomeatal line", j: "An imaginary line from the outer corner of the eye to the ear canal (OML).", r: [8, 53, 50, 8] },
+    { n: "The outer corner of the eye", j: "The starting point of the line.", r: [6, 50, 10, 12] },
+    { n: "The ear canal", j: "The end point of the line, at the opening of the ear.", r: [52, 50, 9, 13] }
   ] },
   "tech4_24.webp": { parts: [
-    { n: "The spinous process", j: "The spinous process behind.", r: [20, 8, 12, 62] },
-    { n: "The transverse process", j: "The transverse process at the side.", r: [29, 25, 13, 42] },
-    { n: "The pedicle", j: "The pedicle between the body and the transverse process.", r: [64, 18, 34, 58] },
-    { n: "The sacrum and coccyx", j: "Sacrum and coccyx lateral: 90 kV and 50 mAs, and the central ray perpendicular 4 inches behind the ASIS.", r: [1, 45, 25, 50] }
+    { n: "The film", j: "The packet is in the holder, parallel to the tooth in the paralleling technique.", r: [20, 8, 12, 62] },
+    { n: "The tooth", j: "The tooth axis is parallel to the film.", r: [29, 25, 13, 42] },
+    { n: "The X-ray tube", j: "The tube is perpendicular to the tooth and the film together.", r: [64, 18, 34, 58] },
+    { n: "The holder", j: "The film holder with a handle outside the mouth fixes the position and prevents cone cutting.", r: [1, 45, 25, 50] }
   ] },
   "np7g_imaging.webp": { parts: [
     { n: "Camera head", j: "The head holds a NaI(Tl) crystal and photomultiplier tubes, and moves over the patient.", r: [15, 5, 38, 15] },
