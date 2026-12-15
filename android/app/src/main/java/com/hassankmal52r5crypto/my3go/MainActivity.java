@@ -12,31 +12,35 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
-import android.widget.FrameLayout;
+import android.webkit.WebViewClient;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.webkit.WebViewAssetLoader;
-import androidx.webkit.WebViewClientCompat;
-
 import java.io.ByteArrayInputStream;
-import java.util.Collections;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
- * Runs the whole web app from inside the APK, so it works offline from the first launch.
+ * Runs the web app from the real site origin, with the files themselves coming out of the APK.
  *
- * The site's files ship in assets/www. A downloaded newer copy lives in the app's own storage and
- * takes over only when the user taps the bar, or on the next cold start. The page is served from
- * https://appassets.androidplatform.net/... so that it keeps a normal secure origin (fetch, storage
- * and relative paths behave exactly as on the web).
+ * Keeping the real https origin matters: the page keeps the same storage and the same identity it
+ * has on the web, and everything relative resolves exactly as it does there. Offline the request
+ * never leaves the phone, because every one of the app's own files is answered from the bundled
+ * copy (or from a downloaded newer copy) in shouldInterceptRequest.
  */
 public final class MainActivity extends Activity {
 
-    private static final String ORIGIN = "https://appassets.androidplatform.net/";
+    private static final String ORIGIN = "https://hassankmal52r5-crypto.github.io/my-3go/";
+    private static final String HOST = "hassankmal52r5-crypto.github.io";
+    private static final String PATH_PREFIX = "/my-3go";
 
     private WebView web;
     private TextView bar;
     private UpdateManager updates;
+    private HtmlInjector injector;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,6 +48,7 @@ public final class MainActivity extends Activity {
 
         updates = new UpdateManager(this);
         updates.applyPendingIfAny();
+        injector = new HtmlInjector(this);
 
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
@@ -62,11 +67,7 @@ public final class MainActivity extends Activity {
         web = new WebView(this);
         column.addView(web, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-
-        FrameLayout root = new FrameLayout(this);
-        root.addView(column, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        setContentView(root);
+        setContentView(column);
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -77,29 +78,16 @@ public final class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
 
-        final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
-                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
-                .addPathHandler("/files/", new WebViewAssetLoader.InternalStoragePathHandler(this, getFilesDir()))
-                .build();
-
-        web.setWebViewClient(new WebViewClientCompat() {
+        web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                String path = request.getUrl().getPath();
-                if (path != null && path.endsWith("/sw.js")) {
-                    // No service worker inside the app: the files are already local, and a worker
-                    // would only risk serving the previous copy after an update.
-                    return new WebResourceResponse("text/javascript", "utf-8", 404, "Not Found",
-                            Collections.<String, String>emptyMap(), new ByteArrayInputStream(new byte[0]));
-                }
-                return loader.shouldInterceptRequest(request.getUrl());
+                return serve(request.getUrl());
             }
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri u = request.getUrl();
-                String host = u.getHost();
-                if (host != null && host.equals("appassets.androidplatform.net")) {
+                if (HOST.equals(u.getHost())) {
                     return false;
                 }
                 try {
@@ -138,7 +126,76 @@ public final class MainActivity extends Activity {
     }
 
     private void loadApp() {
-        web.loadUrl(ORIGIN + updates.activeBase() + "/www/index.html");
+        web.loadUrl(ORIGIN + "index.html");
+    }
+
+    /** Answers the app's own requests from the phone; anything else goes to the network. */
+    private WebResourceResponse serve(Uri url) {
+        if (!HOST.equals(url.getHost())) {
+            return null;
+        }
+        String path = url.getPath();
+        if (path == null || !path.startsWith(PATH_PREFIX)) {
+            return null;
+        }
+        String rel = path.substring(PATH_PREFIX.length());
+        if (rel.length() == 0 || rel.endsWith("/")) {
+            rel = rel + "index.html";
+        }
+        if (rel.endsWith("sw.js")) {
+            // No service worker in the app: the files are already local, and a worker would only
+            // risk serving the previous copy after an update.
+            return new WebResourceResponse("text/javascript", "utf-8", 404, "Not Found",
+                    new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
+        }
+        try {
+            boolean html = rel.endsWith(".html");
+            InputStream in = open(rel);
+            if (in == null) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found",
+                        new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
+            }
+            if (html) {
+                String text = injector.inject(HtmlInjector.read(in));
+                return new WebResourceResponse("text/html", "utf-8", 200, "OK",
+                        new HashMap<String, String>(), new ByteArrayInputStream(text.getBytes("UTF-8")));
+            }
+            return new WebResourceResponse(mime(rel), null, 200, "OK",
+                    new HashMap<String, String>(), in);
+        } catch (Throwable t) {
+            return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found",
+                    new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
+        }
+    }
+
+    private InputStream open(String rel) throws Exception {
+        if ("files".equals(updates.activeBase())) {
+            File f = new File(getFilesDir(), "www/" + rel);
+            if (f.isFile()) {
+                return new FileInputStream(f);
+            }
+        }
+        try {
+            return getAssets().open("www/" + rel);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static String mime(String rel) {
+        String r = rel.toLowerCase();
+        if (r.endsWith(".js")) return "text/javascript";
+        if (r.endsWith(".json")) return "application/json";
+        if (r.endsWith(".webmanifest")) return "application/manifest+json";
+        if (r.endsWith(".css")) return "text/css";
+        if (r.endsWith(".png")) return "image/png";
+        if (r.endsWith(".jpg") || r.endsWith(".jpeg")) return "image/jpeg";
+        if (r.endsWith(".webp")) return "image/webp";
+        if (r.endsWith(".svg")) return "image/svg+xml";
+        if (r.endsWith(".woff2")) return "font/woff2";
+        if (r.endsWith(".mp3")) return "audio/mpeg";
+        if (r.endsWith(".mp4")) return "video/mp4";
+        return "application/octet-stream";
     }
 
     private void renderBar(int state, int progress) {

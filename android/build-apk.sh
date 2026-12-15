@@ -22,6 +22,8 @@ ETAG=$(curl -sI "$SITE_URL" | grep -i '^etag:' | sed 's/^[Ee][Tt]ag: *//' | tr -
 printf '%s\n%s\n' "$STAMP" "$ETAG" > "$WWW/BUILD.txt"
 echo "bundled $(du -sh "$WWW" | cut -f1) from the site, build stamp '$STAMP'"
 
+node "$(dirname "$0")/extract-inject.js" "$WWW/sw.js" "$(dirname "$0")/app/src/main/assets/inject.txt"
+
 cd android
 gradle --no-daemon assembleRelease -Pvcode="$VCODE" -Pvname="$VNAME"
 ls -l app/build/outputs/apk/release/app-release.apk
