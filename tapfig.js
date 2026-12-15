@@ -7,120 +7,120 @@
    bigger one. */
 window.TAPPARTS = {
   "bio1n_01.webp": { parts: [
-    { n: "Atomic level", j: "Elements are the body's building blocks: O, C, H and N alone make up over 95% of body mass, and adding Na, K, P, Cl, Ca, Mg and S takes it past 99.5%.", r: [2, 6, 19, 85] },
-    { n: "Molecular level", j: "Body compounds fall into five groups: lipids, water, proteins, carbohydrates (glycogen) and minerals. Water alone is up to 60% of the adult body.", r: [22, 6, 18, 85] },
-    { n: "Cellular level", j: "More than 10 to the 18 cells, bathed in extracellular fluid and held by a framework of extracellular solids; the intracellular compartment is where most metabolic processes happen.", r: [41, 6, 18, 85] },
-    { n: "Tissue-system level", j: "The main components: adipose tissue, skeletal muscle, bone, visceral organs and brain.", r: [60, 6, 18, 85] },
-    { n: "Whole body", j: "The last of the five levels. Radiation damage at a lower level shows itself at the levels above it.", r: [79, 6, 20, 85] }
+    { n: "المستوى الذري", j: "العناصر اللي بيتكوّن منها الجسم: O وC وH وN لوحدهم أكتر من 95% من الكتلة، ولو ضفت Na وK وP وCl وCa وMg وS تبقى فوق 99.5%.", r: [2, 6, 19, 85] },
+    { n: "المستوى الجزيئي", j: "مركبات الجسم في خمس مجموعات: دهون، مية، بروتينات، كربوهيدرات (جليكوجين)، معادن — والمية لوحدها بتوصل 60% من جسم البالغ.", r: [22, 6, 18, 85] },
+    { n: "المستوى الخلوي", j: "أكتر من 10¹⁸ خلية محاطة بسائل خارج الخلية ودعامة من المواد الصلبة، والجزء الجواني هو مكان معظم التفاعلات الأيضية.", r: [41, 6, 18, 85] },
+    { n: "مستوى الأنسجة والأجهزة", j: "المكونات الأساسية: نسيج دهني، عضل هيكلي، عظم، أحشاء داخلية، مخ.", r: [60, 6, 18, 85] },
+    { n: "الجسم كله", j: "آخر مستوى في الخمسة، وأي ضرر إشعاعي في مستوى تحت بيظهر في المستويات اللي فوقه.", r: [79, 6, 20, 85] }
   ] },
   "bio1n_02.webp": { parts: [
-    { n: "Nucleus", j: "Holds most of the genetic information in chromosomes, and controls the cell by arranging gene expression while keeping the genes intact.", r: [33, 7, 20, 29] },
-    { n: "Nucleolus", j: "The centre of the nucleus, where protein and ribosomes are synthesised.", r: [40, 17, 12, 14] },
-    { n: "Smooth endoplasmic reticulum", j: "Channels between the cell membrane and the nuclear membrane; it circulates nutrition through the cytoplasm and synthesises lipids and steroid hormones.", r: [17, 28, 20, 28] },
-    { n: "Rough endoplasmic reticulum", j: "The same channels with ribosomes attached, so they carry the protein made on them.", r: [54, 12, 19, 26] },
-    { n: "Golgi apparatus", j: "Tubes and saccules close to the nucleus; it stores, secretes and packs the proteins the cell exports.", r: [58, 44, 21, 25] },
-    { n: "Mitochondrion", j: "The cell's energy unit, 2-3 micrometres long and 0.5 wide; it releases energy by breaking the chemical bonds of organic molecules.", r: [20, 47, 18, 16] },
-    { n: "Lysosome", j: "A round sac of hydrolytic enzymes that digests and clears excessive or harmful structures inside the cell.", r: [28, 66, 9, 10] },
-    { n: "Centrosome", j: "Tubes that form the spindle fibres at division; the spindle is what pulls the chromatids to the poles.", r: [42, 59, 13, 18] },
-    { n: "Ribosomes", j: "65% RNA and 35% protein; they synthesise protein, sitting on the rough ER and loose in the cytoplasm.", r: [56, 69, 11, 8] },
-    { n: "Cytoplasm", j: "The semifluid material between the membrane and the nucleus, where all the cell's vital events happen.", r: [64, 60, 13, 13] },
-    { n: "Cell membrane", j: "The covering around the cell that separates its inside from the outside.", r: [56, 79, 14, 7] }
+    { n: "النواة", j: "بتحمل معظم المعلومات الوراثية في كروموسومات، وبتنظّم التعبير الجيني وتحافظ على سلامته.", r: [33, 7, 20, 29] },
+    { n: "النوية", j: "مركز النواة، فيها بيتصنّع البروتين والرايبوسومات.", r: [40, 17, 12, 14] },
+    { n: "الشبكة الإندوبلازمية الملساء", j: "قنوات بين الغشاء الخلوي وغشاء النواة، بتدور الغذاء في السيتوبلازم وبتصنّع الدهون والهرمونات الستيرويدية.", r: [17, 28, 20, 28] },
+    { n: "الشبكة الإندوبلازمية الخشنة", j: "نفس القنوات بس عليها رايبوسومات، فبتنقل البروتين اللي بيتصنّع جواها.", r: [54, 12, 19, 26] },
+    { n: "جهاز جولجي", j: "أنابيب وأكياس جنب النواة، وظيفته تخزين وإفراز وتغليف البروتينات اللي الخلية بتطلعها.", r: [58, 44, 21, 25] },
+    { n: "الميتوكوندريا", j: "وحدة الطاقة في الخلية (2–3 ميكرومتر طول و0.5 عرض)، بتطلع الطاقة بكسر الروابط الكيميائية للمركبات العضوية.", r: [20, 47, 18, 16] },
+    { n: "الليزوسوم", j: "كيس مستدير فيه إنزيمات هاضمة، بيهضم وبيشيل التراكيب الزايدة أو الضارة جوه الخلية.", r: [28, 66, 9, 10] },
+    { n: "الجسم المركزي", j: "أنابيب بتكوّن ألياف المغزل وقت الانقسام، وهي اللي بتسحب الكروماتيدات للأقطاب.", r: [42, 59, 13, 18] },
+    { n: "الرايبوسومات", j: "65% RNA و35% بروتين، بتصنّع البروتين؛ موجودة على الشبكة الخشنة ومتفرقة في السيتوبلازم.", r: [56, 69, 11, 8] },
+    { n: "السيتوبلازم", j: "مادة نصف سائلة بين الغشاء والنواة، كل الأحداث الحيوية بتحصل فيها.", r: [64, 60, 13, 13] },
+    { n: "الغشاء الخلوي", j: "الغلاف اللي بيحيط بالخلية ويفصل جواها عن برّاها.", r: [56, 79, 14, 7] }
   ] },
   "bio1n_03.webp": { parts: [
-    { n: "Nuclear envelope", j: "The covering around the nucleus, with pores and ribosomes stuck to it.", r: [62, 9, 11, 78] },
-    { n: "Outer membrane", j: "The outer membrane of the nuclear envelope, with ribosomes attached to it.", r: [64, 13, 7, 7] },
-    { n: "Inner membrane", j: "The inner membrane next to the nucleus, with a small space between it and the outer one.", r: [66, 21, 7, 8] },
-    { n: "Nuclear pore", j: "Openings in the envelope that control what passes between the nucleus and the cytoplasm.", r: [16, 58, 10, 10] },
-    { n: "Ribosomes on the envelope", j: "Ribosomes on the outer nuclear membrane, making the protein that is exported from the cell.", r: [15, 9, 13, 27] },
-    { n: "Nucleolus", j: "The centre of the nucleus: it makes protein and ribosomes, disappears in prophase and reappears in telophase.", r: [41, 33, 16, 20] },
-    { n: "Nucleoplasm", j: "The medium filling the nucleus between the chromatin, containing proteins and ions.", r: [63, 44, 13, 13] },
-    { n: "Heterochromatin", j: "The dark condensed part of the chromatin as drawn; chromatin is DNA with protein and becomes chromosomes at division.", r: [60, 56, 13, 12] },
-    { n: "Euchromatin", j: "The open, dispersed part of the chromatin, drawn as light threads.", r: [53, 65, 14, 13] }
+    { n: "الغلاف النووي", j: "الغطاء اللي بيحيط بالنواة، فيه مسامات وعليه رايبوسومات ملتصقة.", r: [62, 9, 11, 78] },
+    { n: "الغشاء الخارجي", j: "الغشاء البرّاني من الغلاف النووي، والرايبوسومات بتبقى ملتصقة عليه.", r: [64, 13, 7, 7] },
+    { n: "الغشاء الداخلي", j: "الغشاء الداخلي الملاصق للنواة؛ بينه وبين الخارجي فراغ صغير.", r: [66, 21, 7, 8] },
+    { n: "المسام النووي", j: "فتحات في الغلاف النووي بتنظّم مرور المواد بين النواة والسيتوبلازم.", r: [16, 58, 10, 10] },
+    { n: "الرايبوسومات", j: "رايبوسومات على الغشاء النووي الخارجي، بتصنّع البروتين اللي بيتصدّر لبرّه.", r: [15, 9, 13, 27] },
+    { n: "النوية", j: "مركز النواة: بتصنّع البروتين والرايبوسومات، وبتختفي في الطور التمهيدي وترجع في النهائي.", r: [41, 33, 16, 20] },
+    { n: "النيوكليوبلازم", j: "الوسط اللي بيملا النواة بين الكروماتين، وفيه بروتينات وأيونات.", r: [63, 44, 13, 13] },
+    { n: "الهيتروكروماتين", j: "الجزء المتكدّس الغامق من الكروماتين زي ما هو مرسوم؛ الكروماتين هو DNA مع بروتين، وبيتحول لكروموسومات وقت الانقسام.", r: [60, 56, 13, 12] },
+    { n: "اليوكروماتين", j: "الجزء المفتوح المنتشر من الكروماتين، بيظهر في الرسم كخيوط فاتحة.", r: [53, 65, 14, 13] }
   ] },
   "bio1n_04.webp": { parts: [
-    { n: "Sister chromatid (left)", j: "One of two identical copies of the chromosome after replication; they stay joined at the centromere until anaphase.", r: [30, 9, 16, 50] },
-    { n: "Sister chromatid (right)", j: "The second copy; together the two make up the single chromosome.", r: [55, 9, 15, 50] },
-    { n: "Centromere", j: "The point that holds the two chromatids together, and where the spindle fibres attach to pull them to the poles.", r: [44, 40, 12, 11] },
-    { n: "Short arm (p)", j: "The part above the centromere; the whole chromosome runs from 0.2 to 20 micrometres as marked on the drawing.", r: [56, 13, 15, 22] },
-    { n: "Long arm (q)", j: "The part below the centromere; the two arms together give the chromosome its shape.", r: [57, 52, 15, 34] }
+    { n: "الكروماتيد الأختي (شمال)", j: "واحدة من نسختين متطابقتين للكروموسوم بعد التضاعف، وبيفضلوا متمسكين عند السنترومير لحد الطور الانفصالي.", r: [30, 9, 16, 50] },
+    { n: "الكروماتيد الأختي (يمين)", j: "النسخة التانية؛ الاتنين مع بعض بيكوّنوا الكروموسوم الواحد.", r: [55, 9, 15, 50] },
+    { n: "السنترومير", j: "نقطة التماسك بين الكروماتيدين، وعليها بتتعلق ألياف المغزل اللي بتسحبهم للأقطاب في الانقسام.", r: [44, 40, 12, 11] },
+    { n: "الذراع القصير (p)", j: "الجزء اللي فوق السنترومير؛ وطول الكروموسوم كله من 0.2 لـ 20 ميكرومتر زي ما مكتوب على الرسم.", r: [56, 13, 15, 22] },
+    { n: "الذراع الطويل (q)", j: "الجزء اللي تحت السنترومير، والذراعين مع بعض هما اللي بيحددوا شكل الكروموسوم.", r: [57, 52, 15, 34] }
   ] },
   "bio1n_05.webp": { parts: [
-    { n: "1 · DNA", j: "Two twisted strands: the DNA itself, the first level of packing.", r: [2, 4, 14, 79] },
-    { n: "2 · DNA + protein", j: "DNA winds around proteins (histones), and the two together form chromatin.", r: [19, 4, 15, 79] },
-    { n: "3 · Chromatin", j: "The coiled thread: DNA with protein, the form the chromosome takes through most of the cell cycle.", r: [38, 4, 17, 79] },
-    { n: "4 · Chromatid", j: "The chromatin condenses further and replicates, giving two sister chromatids joined together.", r: [59, 4, 16, 79] },
-    { n: "5 · Chromosome", j: "The final condensed form at division: two chromatids joined at the centromere.", r: [79, 4, 19, 79] }
+    { n: "1 · DNA", j: "شريطين ملتفتين: الحمض النووي نفسه، أول مستوى في التعبئة.", r: [2, 4, 14, 79] },
+    { n: "2 · DNA + بروتين", j: "الـ DNA بيلف حوالين بروتينات (هيستونات)، والاتنين مع بعض بيكوّنوا الكروماتين.", r: [19, 4, 15, 79] },
+    { n: "3 · الكروماتين", j: "الخيط المتكوّر: DNA مع البروتين، وهو الشكل اللي بيكون فيه الكروموسوم معظم دورة الخلية.", r: [38, 4, 17, 79] },
+    { n: "4 · الكروماتيد", j: "الكروماتين بيتكثف أكتر وبيتضاعف، فبيطلع كروماتيدين أختين ملتصقين.", r: [59, 4, 16, 79] },
+    { n: "5 · الكروموسوم", j: "الشكل النهائي المضغوط وقت الانقسام: كروماتيدين متصلين عند السنترومير.", r: [79, 4, 19, 79] }
   ] },
   "bio1n_06.webp": { parts: [
-    { n: "Pole and centrosome (left)", j: "The centrosome moves to the pole and the spindle fibres start from it, as happens in prophase.", r: [17, 24, 20, 47] },
-    { n: "Pole and centrosome (right)", j: "The other pole; each chromatid goes to one pole, so the result is two cells each with a full chromosome set.", r: [62, 24, 20, 47] },
-    { n: "Chromosomes moving to the poles", j: "In anaphase the spindle contracts and relaxes, breaking the centromere; the sister chromatids separate and move to the poles.", r: [34, 16, 33, 56] }
+    { n: "القطب والسنتروسوم (شمال)", j: "السنتروسوم بيتحرك للقطب وتبدأ منه ألياف المغزل زي ما بيحصل في الطور التمهيدي.", r: [17, 24, 20, 47] },
+    { n: "القطب والسنتروسوم (يمين)", j: "القطب التاني؛ كل كروماتيد بيروح لقطب عشان يبقى خليتين، كل واحدة بعدد كروموسومات كامل.", r: [62, 24, 20, 47] },
+    { n: "الكروموسومات المتجهة للأقطاب", j: "في الطور الانفصالي انقباض وانبساط المغزل بيكسر السنترومير، والكروماتيدات الأختية بتفترق وتتحرك للأقطاب.", r: [34, 16, 33, 56] }
   ] },
   "bio2n_01.webp": { parts: [
-    { n: "أشعة جاما", j: "بتطلع من داخل النواة لما نواة غير مستقرة بتضمحل؛ أقصر طول موجي وأعلى تردد في الرسم.", r: [19, 17, 42, 9] },
-    { n: "أشعة إكس", j: "من خارج النواة: إلكترونات بتتبطّأ في هدف تنجستن أو دهب؛ طبيعتها نفس طبيعة جاما والفرق في طريقة الإنتاج.", r: [19, 27, 42, 9] },
-    { n: "فوق البنفسجي", j: "طول موجي أطول من أشعة إكس، فطاقة الفوتون أقل، وبتبعد عن مجموعة الإشعاع المؤين.", r: [19, 39, 42, 9] },
-    { n: "الضوء المرئي", j: "الطاقات اللي العين بتحس بيها؛ طاقة فوتونه صغيرة جدًا مقارنة بأشعة إكس.", r: [19, 50, 42, 9] },
-    { n: "تحت الأحمر (حرارة)", j: "طول موجي أطول وطاقة فوتون أقل، والإحساس بيها حرارة.", r: [19, 61, 42, 9] },
-    { n: "الميكروويف", j: "طاقة فوتون صغيرة جدًا، مش قادرة تأين الذرات.", r: [19, 72, 42, 9] },
-    { n: "موجات الراديو", j: "أطول طول موجي وأقل طاقة فوتون، وبتتحرك بنفس سرعة الضوء c زي جاما بالظبط.", r: [19, 82, 42, 10] },
-    { n: "الأسهم الثلاثة", j: "الطول الموجي بيقل والتردد وطاقة الفوتون بيزيدوا مع بعض: E = hν، والعلاقة λ = 12.4 / E لما E بالكيلوفولت وλ بالأنجستروم.", r: [70, 10, 28, 66] }
+    { n: "Gamma rays", j: "Come from inside the nucleus when an unstable nucleus decays; shortest wavelength and highest frequency on the drawing.", r: [19, 17, 42, 9] },
+    { n: "X-rays", j: "From outside the nucleus: electrons are slowed in a tungsten or gold target. Same nature as gamma, and only the way they are produced differs.", r: [19, 27, 42, 9] },
+    { n: "Ultraviolet", j: "Longer wavelength than X-rays, so lower photon energy, and it falls outside the ionizing group.", r: [19, 39, 42, 9] },
+    { n: "Visible light", j: "The energies the eye responds to; its photon energy is tiny compared with X-rays.", r: [19, 50, 42, 9] },
+    { n: "Infrared (heat)", j: "Longer wavelength and lower photon energy; it is felt as heat.", r: [19, 61, 42, 9] },
+    { n: "Microwave", j: "Very low photon energy, not able to ionize atoms.", r: [19, 72, 42, 9] },
+    { n: "Radio waves", j: "Longest wavelength and lowest photon energy, travelling at the same speed c as gamma rays.", r: [19, 82, 42, 10] },
+    { n: "The three arrows", j: "Wavelength falls while frequency and photon energy rise together: E = hv, and wavelength = 12.4 / E when E is in keV and wavelength in angstroms.", r: [70, 10, 28, 66] }
   ] },
   "bio2n_02.webp": { parts: [
-    { n: "المحاور", j: "الرأسي عدد الخلايا والأفقي الجرعة؛ الرسم بيوضح المقايضة: جرعة أكتر = خلايا حية أقل وطفرات أكتر.", r: [0, 5, 7, 93] },
-    { n: "الخلايا الحية", j: "المنحنى النازل: عدد الخلايا اللي بتفضل حية بيقل مع زيادة الجرعة، لأن قدرة الإصلاح في الخلية محدودة.", r: [5, 8, 24, 46] },
-    { n: "خلايا حية بس متحولة", j: "المنحنى الأصفر على شكل جرس: عند جرعات صغيرة الخلايا بتفضل حية، والقمة هي الجرعة اللي فيها أكبر عدد متحول ولسه حي.", r: [24, 30, 42, 52] },
-    { n: "خلايا متحولة", j: "المنحنى البنفسجي الطالع: معدل الطفرات بيزيد مع الجرعة، والمحاضرة بتقول إنه خطي مع الجرعة، مش خطي عند الجرعات الصغيرة.", r: [54, 8, 41, 60] }
+    { n: "The axes", j: "Cells on the vertical axis, dose on the horizontal. The plot shows the trade-off: more dose means fewer surviving cells and more mutations.", r: [0, 5, 7, 93] },
+    { n: "Surviving cells", j: "The falling curve: the number of cells still alive drops as dose rises, because a cell's repair capacity is limited.", r: [5, 8, 24, 46] },
+    { n: "Live but transformed cells", j: "The yellow bell-shaped curve: at low doses cells stay alive, and its peak is the dose with the largest number of transformed cells that are still alive.", r: [24, 30, 42, 52] },
+    { n: "Transformed cells", j: "The rising purple curve: mutation rate increases with dose, linearly with dose but not linear at low doses, as the lecture says.", r: [54, 8, 41, 60] }
   ] },
   "bio2n_03.webp": { parts: [
-    { n: "الإشعاع", j: "نقطة البداية: الإشعاع المؤين بيحقن طاقة في المادة ويكسر الروابط في مساره.", r: [41, 5, 28, 9] },
-    { n: "الـ DNA", j: "الهدف الأهم: الـ DNA اللي شايل معلومات الانقسام والنمو، وأي ضرر فيه بيأثر على الخلية كلها.", r: [43, 25, 24, 9] },
-    { n: "التحول الخلوي", j: "لو الخلية ما ماتتش: الضرر بيتحول لتغيير دائم في سلوك الخلية.", r: [13, 44, 36, 12] },
-    { n: "موت الخلية الانقسامي", j: "الطريق التاني: الخلية بتموت وقت الانقسام؛ وكسر شريطين مع بعض غالبًا بيسبب الموت ده.", r: [60, 44, 37, 12] },
-    { n: "الضرر الجيني", j: "تغيير في الجينات بيتنقل للخلايا اللي بعدها.", r: [2, 67, 30, 11] },
-    { n: "التحول الخبيث", j: "الخلية بتفقد التنظيم وتبدأ تنقسم بدون ضابط — دي الخطوة اللي قبل السرطان.", r: [34, 67, 33, 11] },
-    { n: "السرطان", j: "النتيجة النهائية لو التحول الخبيث استمر؛ والمحاضرة بتقول إن معظم الضرر بيتصلح وبس أحيانًا بيحصل تحول.", r: [38, 86, 26, 10] }
+    { n: "Radiation", j: "The starting point: ionizing radiation injects energy into matter and breaks bonds along its path.", r: [41, 5, 28, 9] },
+    { n: "DNA", j: "The most important target: the DNA carrying the information for division and growth, so damage to it affects the whole cell.", r: [43, 25, 24, 9] },
+    { n: "Cell transformation", j: "If the cell does not die, the damage becomes a permanent change in its behaviour.", r: [13, 44, 36, 12] },
+    { n: "Mitotic cell death", j: "The other route: the cell dies at division, and a double-strand break commonly causes it.", r: [60, 44, 37, 12] },
+    { n: "Genetic damage", j: "A change in the genes that is passed on to the cells that follow.", r: [2, 67, 30, 11] },
+    { n: "Malignant transformation", j: "The cell loses control and starts dividing without restraint: the step before cancer.", r: [34, 67, 33, 11] },
+    { n: "Cancer", j: "The end result if malignant transformation continues. The lecture notes that most damage is repaired and only sometimes does transformation happen.", r: [38, 86, 26, 10] }
   ] },
   "bio2n_04.webp": { parts: [
-    { n: "التأثير المباشر (a)", j: "الفوتون بيأين ذرات الـ DNA نفسه (كهروضوئي أو كومبتون) فيكسر شريط واحد أو الاتنين؛ والتأثير ده بيغلب مع الإشعاع عالي LET.", r: [20, 20, 58, 25] },
-    { n: "كسر شريط واحد (b)", j: "شريط واحد مكسور: الخلية عادةً بتصلحه، فمش غالبًا بيقتلها.", r: [3, 50, 47, 33] },
-    { n: "كسر شريطين (c)", j: "شريطين مكسورين في نفس المكان: ده اللي غالبًا بيسبب موت الخلية، لأن الإصلاح بيبقى صعب.", r: [52, 50, 46, 35] }
+    { n: "Direct effect (a)", j: "The photon ionizes atoms of the DNA itself, by photoelectric or Compton interaction, breaking one or both strands; this dominates with high-LET radiation.", r: [20, 20, 58, 25] },
+    { n: "Single-strand break (b)", j: "One strand broken: the cell usually repairs it, so it rarely kills.", r: [3, 50, 47, 33] },
+    { n: "Double-strand break (c)", j: "Both strands broken at the same place: this is what commonly kills the cell, because repair is difficult.", r: [52, 50, 46, 35] }
   ] },
   "bio2n_05.webp": { parts: [
-    { n: "الـ DNA", j: "الهدف: المحاضرة بتقول إن تلت إلى ربع الضرر بس مباشر، والباقي غير مباشر عن طريق الجذور الحرة.", r: [7, 3, 21, 93] },
-    { n: "موقع الضرر", j: "نقطة الضرر على الشريط: الجذور الحرة بتضرب الـ DNA فتكسر الشريط.", r: [15, 40, 12, 17] },
-    { n: "OH•", j: "جذر الهيدروكسيل: متعادل كهربيًا وفيه إلكترون غير مرتبط، عالي النشاط، وعمره 10⁻¹⁰ ثانية بس.", r: [43, 37, 14, 9] },
-    { n: "H•", j: "جذر الهيدروجين: نفس العمر القصير (10⁻¹⁰ ثانية)، وعشان كده بيلتحم مع الأكسجين ويكوّن HO₂ الأطول عمرًا.", r: [43, 57, 13, 9] },
-    { n: "المية H₂O", j: "المصدر: جسم الإنسان حوالي 70% مية، فمعظم الجذور بتيجي من تحلل الماء بالإشعاع (radiolysis).", r: [58, 43, 21, 24] },
-    { n: "الفوتون", j: "الفوتون بيدّي طاقته للمية فبيأينها: H₂O → H₂O⁺ + e⁻، ومن هنا تبدأ سلسلة الجذور الحرة.", r: [70, 20, 25, 24] }
+    { n: "DNA", j: "The target: the lecture says only a quarter to a third of the damage is direct, and the rest is indirect through free radicals.", r: [7, 3, 21, 93] },
+    { n: "Site of damage", j: "The point of damage on the strand: free radicals hit the DNA and break it.", r: [15, 40, 12, 17] },
+    { n: "OH•", j: "The hydroxyl radical: electrically neutral with an unpaired electron, highly reactive, and living only 10 to the minus 10 seconds.", r: [43, 37, 14, 9] },
+    { n: "H•", j: "The hydrogen radical: the same short life, which is why it joins oxygen to form the longer-lived HO2.", r: [43, 57, 13, 9] },
+    { n: "Water H2O", j: "The source: the body is about 70% water, so most radicals come from radiolysis of water.", r: [58, 43, 21, 24] },
+    { n: "Photon", j: "The photon gives its energy to water and ionizes it: H2O to H2O+ plus e-, and the free radical chain starts there.", r: [70, 20, 25, 24] }
   ] },
   "bio2n_06.webp": { parts: [
-    { n: "الـ DNA", j: "نفس الهدف: ضرر غير مباشر عن طريق نواتج تحلل الماء.", r: [12, 2, 19, 96] },
-    { n: "مواقع الضرر", j: "النجوم الصفراء على الشريط: مواقع الكسر اللي وصلتها الجذور.", r: [11, 13, 14, 67] },
-    { n: "المية H₂O", j: "المصدر: تحلل الماء هو اللي بيولّد كل النواتج اللي على الشمال.", r: [66, 40, 14, 12] },
-    { n: "الإلكترون e⁻", j: "الإلكترون المتحرر من تأين الماء، وهو أول ناتج في السلسلة.", r: [40, 41, 11, 10] },
-    { n: "H₂O₂", j: "فوق أكسيد الهيدروجين: بيتكوّن أكتر مع الإشعاع عالي LET زي ألفا، وعمره 10⁻⁵ ثانية أطول من الجذور البسيطة.", r: [42, 12, 17, 12] },
-    { n: "جذر الأكسجين •O•", j: "من نواتج تحلل الماء كمان، وبيشارك في أكسدة الوسط حوالين الخلية.", r: [43, 71, 12, 12] }
+    { n: "DNA", j: "The same target: indirect damage through the products of water radiolysis.", r: [12, 2, 19, 96] },
+    { n: "Damage sites", j: "The yellow stars on the strand: the break points the radicals reached.", r: [11, 13, 14, 67] },
+    { n: "Water H2O", j: "The source: radiolysis of water generates every product shown on the left.", r: [66, 40, 14, 12] },
+    { n: "Electron e-", j: "The electron released when water is ionized, the first product in the chain.", r: [40, 41, 11, 10] },
+    { n: "H2O2", j: "Hydrogen peroxide: formed more with high-LET radiation such as alpha, and living 10 to the minus 5 seconds, longer than the simple radicals.", r: [42, 12, 17, 12] },
+    { n: "Oxygen radical", j: "Also a product of water radiolysis; it takes part in oxidizing the medium around the cell.", r: [43, 71, 12, 12] }
   ] },
   "bio3n_04.webp": { parts: [
-    { n: "قمة المنحنى", j: "أعلى RBE عند LET حوالي 100 keV/ميكرومتر: التأين هنا كفاية لقتل الخلية من غير إسراف.", r: [38, 13, 23, 18] },
-    { n: "الجانب الأيسر (LET منخفض)", j: "كل ما LET زاد نفس الجرعة بتعمل ضرر أكتر فالـ RBE بيزيد: RBE = جرعة أشعة إكس 250 كيلوفولت ÷ جرعة الإشعاع المختبر لنفس التأثير.", r: [5, 55, 24, 30] },
-    { n: "بعد 100 keV/ميكرومتر (تأثير الإفراط)", j: "فوق 100 keV/ميكرومتر الـ RBE بينزل: كثافة التأين بقت أكتر من الحد اللي بيعطّل الخلية، فالجرعة الزيادة بتضيع (overkill).", r: [64, 40, 29, 38] },
-    { n: "الخط المتقطع 100 keV/ميكرومتر", j: "بيعلّم قيمة الـ LET اللي عندها أقصى فعالية بيولوجية، وهي مرجع الرسم كله.", r: [48, 12, 7, 72] }
+    { n: "Peak of the curve", j: "Highest RBE at an LET of about 100 keV per micrometre: the ionization there is enough to kill the cell without waste.", r: [38, 13, 23, 18] },
+    { n: "Left side (low LET)", j: "As LET rises the same dose does more damage, so RBE rises. RBE = dose of 250 kV X-rays divided by the test dose for the same effect.", r: [5, 55, 24, 30] },
+    { n: "Beyond 100 keV/um (overkill)", j: "Above 100 keV per micrometre RBE falls: ionization density exceeds what is needed to inactivate the cell, so the extra dose is wasted. That is the overkill effect.", r: [64, 40, 29, 38] },
+    { n: "Dashed line at 100 keV/um", j: "Marks the LET of maximum biological effectiveness, the reference for the whole drawing.", r: [48, 12, 7, 72] }
   ] },
   "bio3n_05.webp": { parts: [
-    { n: "المرحلة الفيزيائية (10⁻¹⁵ ثانية)", j: "الفوتون الداخل بيدّي طاقته للإلكترونات في جزء من 10⁻¹⁵ ثانية — أسرع مرحلة في السلسلة.", r: [7, 2, 85, 16] },
-    { n: "المرحلة الكيميائية الأولى (10⁻¹⁰ ثانية)", j: "إلكترون سريع أو بوزيترون بيتكوّن، وبيأين المية حواليه في حدود 10⁻¹⁰ ثانية.", r: [7, 19, 85, 16] },
-    { n: "المرحلة الكيميائية التانية (10⁻⁵ ثانية)", j: "الجذور الحرة بتتكوّن وبتتفاعل مع بعض في حدود 10⁻⁵ ثانية، زي H₂O₂ اللي عمره 10⁻⁵ ثانية.", r: [7, 36, 85, 16] },
-    { n: "المرحلة البيولوجية (دقايق وشهور وسنين)", j: "الضرر البيولوجي بيظهر على مدى طويل: دقايق لشهور لسنين، حسب الخلية والنسيج.", r: [7, 52, 85, 16] },
-    { n: "كسر الـ DNA", j: "نهاية السلسلة الكيميائية: كسر في الـ DNA هو الضرر اللي بيوصل للخلية.", r: [7, 69, 85, 13] },
-    { n: "التأثير البيولوجي", j: "النتيجة النهائية: موت الخلية أو تحولها، وهي اللي بيتقاس عليها الـ WR والـ RBE.", r: [8, 86, 85, 11] }
+    { n: "Physical stage (10 to the minus 15 s)", j: "The incoming photon gives its energy to electrons in about 10 to the minus 15 seconds, the fastest stage of the chain.", r: [7, 2, 85, 16] },
+    { n: "First chemical stage (10 to the minus 10 s)", j: "A fast electron or positron is formed and ionizes the water around it within about 10 to the minus 10 seconds.", r: [7, 19, 85, 16] },
+    { n: "Second chemical stage (10 to the minus 5 s)", j: "Free radicals form and react with each other within about 10 to the minus 5 seconds, such as H2O2, which lives 10 to the minus 5 seconds.", r: [7, 36, 85, 16] },
+    { n: "Biological stage (minutes to years)", j: "Biological damage shows over a long span: minutes, months or years, depending on the cell and tissue.", r: [7, 52, 85, 16] },
+    { n: "DNA break", j: "The end of the chemical chain: a break in the DNA is the damage that reaches the cell.", r: [7, 69, 85, 13] },
+    { n: "Biological effect", j: "The final outcome: cell death or transformation, and this is what W_R and RBE are measured against.", r: [8, 86, 85, 11] }
   ] },
   "bio3n_07.webp": { parts: [
-    { n: "الوحدات الوظيفية السليمة", j: "أعضاء على التوالي (serial) زي النخاع الشوكي والمريء والمستقيم: الوحدات ورا بعض في سلسلة.", r: [18, 9, 14, 79] },
-    { n: "الإشعاع", j: "الإشعاع بيضرب وحدة واحدة بالذات، وفي الأعضاء على التوالي ده أخطر من الأعضاء على التوازي.", r: [4, 31, 16, 34] },
-    { n: "الوحدة المتضررة", j: "ضرر حرج في وحدة واحدة بيكفي لتعطيل العضو كله، لأن الوحدات على التوالي.", r: [18, 42, 14, 17] },
-    { n: "النتيجة: العضو تعطّل", j: "السلسلة اتقطعت عند الوحدة التالفة، فالعضو كله وقف عن الشغل.", r: [64, 10, 14, 79] }
+    { n: "Functional subunits in series", j: "Serial organs such as spinal cord, oesophagus and rectum: their subunits sit one after another in a chain.", r: [18, 9, 14, 79] },
+    { n: "Radiation", j: "Radiation hits a single subunit, and in a serial organ that is more serious than in a parallel one.", r: [4, 31, 16, 34] },
+    { n: "Damaged subunit", j: "Critical damage to one subunit is enough to disable the whole organ, because the subunits are in series.", r: [18, 42, 14, 17] },
+    { n: "Result: the organ fails", j: "The chain is broken at the damaged subunit, so the whole organ stops working.", r: [64, 10, 14, 79] }
   ] },
   "bio3n_08.webp": { parts: [
     { n: "الوحدات السليمة", j: "أعضاء على التوازي (parallel) زي الرئة والكبد وعضلة القلب: كل وحدة بتشتغل لوحدها.", r: [16, 15, 25, 72] },
