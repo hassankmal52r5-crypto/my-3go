@@ -7,54 +7,54 @@
    bigger one. */
 window.TAPPARTS = {
   "bio1n_01.webp": { parts: [
-    { n: "المستوى الذري", j: "العناصر اللي بيتكوّن منها الجسم: O وC وH وN لوحدهم أكتر من 95% من الكتلة، ولو ضفت Na وK وP وCl وCa وMg وS تبقى فوق 99.5%.", r: [2, 6, 19, 85] },
-    { n: "المستوى الجزيئي", j: "مركبات الجسم في خمس مجموعات: دهون، مية، بروتينات، كربوهيدرات (جليكوجين)، معادن — والمية لوحدها بتوصل 60% من جسم البالغ.", r: [22, 6, 18, 85] },
-    { n: "المستوى الخلوي", j: "أكتر من 10¹⁸ خلية محاطة بسائل خارج الخلية ودعامة من المواد الصلبة، والجزء الجواني هو مكان معظم التفاعلات الأيضية.", r: [41, 6, 18, 85] },
-    { n: "مستوى الأنسجة والأجهزة", j: "المكونات الأساسية: نسيج دهني، عضل هيكلي، عظم، أحشاء داخلية، مخ.", r: [60, 6, 18, 85] },
-    { n: "الجسم كله", j: "آخر مستوى في الخمسة، وأي ضرر إشعاعي في مستوى تحت بيظهر في المستويات اللي فوقه.", r: [79, 6, 20, 85] }
+    { n: "Atomic level", j: "Elements are the body's building blocks: O, C, H and N alone make up over 95% of body mass, and adding Na, K, P, Cl, Ca, Mg and S takes it past 99.5%.", r: [2, 6, 19, 85] },
+    { n: "Molecular level", j: "Body compounds fall into five groups: lipids, water, proteins, carbohydrates (glycogen) and minerals. Water alone is up to 60% of the adult body.", r: [22, 6, 18, 85] },
+    { n: "Cellular level", j: "More than 10 to the 18 cells, bathed in extracellular fluid and held by a framework of extracellular solids; the intracellular compartment is where most metabolic processes happen.", r: [41, 6, 18, 85] },
+    { n: "Tissue-system level", j: "The main components: adipose tissue, skeletal muscle, bone, visceral organs and brain.", r: [60, 6, 18, 85] },
+    { n: "Whole body", j: "The last of the five levels. Radiation damage at a lower level shows itself at the levels above it.", r: [79, 6, 20, 85] }
   ] },
   "bio1n_02.webp": { parts: [
-    { n: "النواة", j: "بتحمل معظم المعلومات الوراثية في كروموسومات، وبتنظّم التعبير الجيني وتحافظ على سلامته.", r: [33, 7, 20, 29] },
-    { n: "النوية", j: "مركز النواة، فيها بيتصنّع البروتين والرايبوسومات.", r: [40, 17, 12, 14] },
-    { n: "الشبكة الإندوبلازمية الملساء", j: "قنوات بين الغشاء الخلوي وغشاء النواة، بتدور الغذاء في السيتوبلازم وبتصنّع الدهون والهرمونات الستيرويدية.", r: [17, 28, 20, 28] },
-    { n: "الشبكة الإندوبلازمية الخشنة", j: "نفس القنوات بس عليها رايبوسومات، فبتنقل البروتين اللي بيتصنّع جواها.", r: [54, 12, 19, 26] },
-    { n: "جهاز جولجي", j: "أنابيب وأكياس جنب النواة، وظيفته تخزين وإفراز وتغليف البروتينات اللي الخلية بتطلعها.", r: [58, 44, 21, 25] },
-    { n: "الميتوكوندريا", j: "وحدة الطاقة في الخلية (2–3 ميكرومتر طول و0.5 عرض)، بتطلع الطاقة بكسر الروابط الكيميائية للمركبات العضوية.", r: [20, 47, 18, 16] },
-    { n: "الليزوسوم", j: "كيس مستدير فيه إنزيمات هاضمة، بيهضم وبيشيل التراكيب الزايدة أو الضارة جوه الخلية.", r: [28, 66, 9, 10] },
-    { n: "الجسم المركزي", j: "أنابيب بتكوّن ألياف المغزل وقت الانقسام، وهي اللي بتسحب الكروماتيدات للأقطاب.", r: [42, 59, 13, 18] },
-    { n: "الرايبوسومات", j: "65% RNA و35% بروتين، بتصنّع البروتين؛ موجودة على الشبكة الخشنة ومتفرقة في السيتوبلازم.", r: [56, 69, 11, 8] },
-    { n: "السيتوبلازم", j: "مادة نصف سائلة بين الغشاء والنواة، كل الأحداث الحيوية بتحصل فيها.", r: [64, 60, 13, 13] },
-    { n: "الغشاء الخلوي", j: "الغلاف اللي بيحيط بالخلية ويفصل جواها عن برّاها.", r: [56, 79, 14, 7] }
+    { n: "Nucleus", j: "Holds most of the genetic information in chromosomes, and controls the cell by arranging gene expression while keeping the genes intact.", r: [33, 7, 20, 29] },
+    { n: "Nucleolus", j: "The centre of the nucleus, where protein and ribosomes are synthesised.", r: [40, 17, 12, 14] },
+    { n: "Smooth endoplasmic reticulum", j: "Channels between the cell membrane and the nuclear membrane; it circulates nutrition through the cytoplasm and synthesises lipids and steroid hormones.", r: [17, 28, 20, 28] },
+    { n: "Rough endoplasmic reticulum", j: "The same channels with ribosomes attached, so they carry the protein made on them.", r: [54, 12, 19, 26] },
+    { n: "Golgi apparatus", j: "Tubes and saccules close to the nucleus; it stores, secretes and packs the proteins the cell exports.", r: [58, 44, 21, 25] },
+    { n: "Mitochondrion", j: "The cell's energy unit, 2-3 micrometres long and 0.5 wide; it releases energy by breaking the chemical bonds of organic molecules.", r: [20, 47, 18, 16] },
+    { n: "Lysosome", j: "A round sac of hydrolytic enzymes that digests and clears excessive or harmful structures inside the cell.", r: [28, 66, 9, 10] },
+    { n: "Centrosome", j: "Tubes that form the spindle fibres at division; the spindle is what pulls the chromatids to the poles.", r: [42, 59, 13, 18] },
+    { n: "Ribosomes", j: "65% RNA and 35% protein; they synthesise protein, sitting on the rough ER and loose in the cytoplasm.", r: [56, 69, 11, 8] },
+    { n: "Cytoplasm", j: "The semifluid material between the membrane and the nucleus, where all the cell's vital events happen.", r: [64, 60, 13, 13] },
+    { n: "Cell membrane", j: "The covering around the cell that separates its inside from the outside.", r: [56, 79, 14, 7] }
   ] },
   "bio1n_03.webp": { parts: [
-    { n: "الغلاف النووي", j: "الغطاء اللي بيحيط بالنواة، فيه مسامات وعليه رايبوسومات ملتصقة.", r: [62, 9, 11, 78] },
-    { n: "الغشاء الخارجي", j: "الغشاء البرّاني من الغلاف النووي، والرايبوسومات بتبقى ملتصقة عليه.", r: [64, 13, 7, 7] },
-    { n: "الغشاء الداخلي", j: "الغشاء الداخلي الملاصق للنواة؛ بينه وبين الخارجي فراغ صغير.", r: [66, 21, 7, 8] },
-    { n: "المسام النووي", j: "فتحات في الغلاف النووي بتنظّم مرور المواد بين النواة والسيتوبلازم.", r: [16, 58, 10, 10] },
-    { n: "الرايبوسومات", j: "رايبوسومات على الغشاء النووي الخارجي، بتصنّع البروتين اللي بيتصدّر لبرّه.", r: [15, 9, 13, 27] },
-    { n: "النوية", j: "مركز النواة: بتصنّع البروتين والرايبوسومات، وبتختفي في الطور التمهيدي وترجع في النهائي.", r: [41, 33, 16, 20] },
-    { n: "النيوكليوبلازم", j: "الوسط اللي بيملا النواة بين الكروماتين، وفيه بروتينات وأيونات.", r: [63, 44, 13, 13] },
-    { n: "الهيتروكروماتين", j: "الجزء المتكدّس الغامق من الكروماتين زي ما هو مرسوم؛ الكروماتين هو DNA مع بروتين، وبيتحول لكروموسومات وقت الانقسام.", r: [60, 56, 13, 12] },
-    { n: "اليوكروماتين", j: "الجزء المفتوح المنتشر من الكروماتين، بيظهر في الرسم كخيوط فاتحة.", r: [53, 65, 14, 13] }
+    { n: "Nuclear envelope", j: "The covering around the nucleus, with pores and ribosomes stuck to it.", r: [62, 9, 11, 78] },
+    { n: "Outer membrane", j: "The outer membrane of the nuclear envelope, with ribosomes attached to it.", r: [64, 13, 7, 7] },
+    { n: "Inner membrane", j: "The inner membrane next to the nucleus, with a small space between it and the outer one.", r: [66, 21, 7, 8] },
+    { n: "Nuclear pore", j: "Openings in the envelope that control what passes between the nucleus and the cytoplasm.", r: [16, 58, 10, 10] },
+    { n: "Ribosomes on the envelope", j: "Ribosomes on the outer nuclear membrane, making the protein that is exported from the cell.", r: [15, 9, 13, 27] },
+    { n: "Nucleolus", j: "The centre of the nucleus: it makes protein and ribosomes, disappears in prophase and reappears in telophase.", r: [41, 33, 16, 20] },
+    { n: "Nucleoplasm", j: "The medium filling the nucleus between the chromatin, containing proteins and ions.", r: [63, 44, 13, 13] },
+    { n: "Heterochromatin", j: "The dark condensed part of the chromatin as drawn; chromatin is DNA with protein and becomes chromosomes at division.", r: [60, 56, 13, 12] },
+    { n: "Euchromatin", j: "The open, dispersed part of the chromatin, drawn as light threads.", r: [53, 65, 14, 13] }
   ] },
   "bio1n_04.webp": { parts: [
-    { n: "الكروماتيد الأختي (شمال)", j: "واحدة من نسختين متطابقتين للكروموسوم بعد التضاعف، وبيفضلوا متمسكين عند السنترومير لحد الطور الانفصالي.", r: [30, 9, 16, 50] },
-    { n: "الكروماتيد الأختي (يمين)", j: "النسخة التانية؛ الاتنين مع بعض بيكوّنوا الكروموسوم الواحد.", r: [55, 9, 15, 50] },
-    { n: "السنترومير", j: "نقطة التماسك بين الكروماتيدين، وعليها بتتعلق ألياف المغزل اللي بتسحبهم للأقطاب في الانقسام.", r: [44, 40, 12, 11] },
-    { n: "الذراع القصير (p)", j: "الجزء اللي فوق السنترومير؛ وطول الكروموسوم كله من 0.2 لـ 20 ميكرومتر زي ما مكتوب على الرسم.", r: [56, 13, 15, 22] },
-    { n: "الذراع الطويل (q)", j: "الجزء اللي تحت السنترومير، والذراعين مع بعض هما اللي بيحددوا شكل الكروموسوم.", r: [57, 52, 15, 34] }
+    { n: "Sister chromatid (left)", j: "One of two identical copies of the chromosome after replication; they stay joined at the centromere until anaphase.", r: [30, 9, 16, 50] },
+    { n: "Sister chromatid (right)", j: "The second copy; together the two make up the single chromosome.", r: [55, 9, 15, 50] },
+    { n: "Centromere", j: "The point that holds the two chromatids together, and where the spindle fibres attach to pull them to the poles.", r: [44, 40, 12, 11] },
+    { n: "Short arm (p)", j: "The part above the centromere; the whole chromosome runs from 0.2 to 20 micrometres as marked on the drawing.", r: [56, 13, 15, 22] },
+    { n: "Long arm (q)", j: "The part below the centromere; the two arms together give the chromosome its shape.", r: [57, 52, 15, 34] }
   ] },
   "bio1n_05.webp": { parts: [
-    { n: "1 · DNA", j: "شريطين ملتفتين: الحمض النووي نفسه، أول مستوى في التعبئة.", r: [2, 4, 14, 79] },
-    { n: "2 · DNA + بروتين", j: "الـ DNA بيلف حوالين بروتينات (هيستونات)، والاتنين مع بعض بيكوّنوا الكروماتين.", r: [19, 4, 15, 79] },
-    { n: "3 · الكروماتين", j: "الخيط المتكوّر: DNA مع البروتين، وهو الشكل اللي بيكون فيه الكروموسوم معظم دورة الخلية.", r: [38, 4, 17, 79] },
-    { n: "4 · الكروماتيد", j: "الكروماتين بيتكثف أكتر وبيتضاعف، فبيطلع كروماتيدين أختين ملتصقين.", r: [59, 4, 16, 79] },
-    { n: "5 · الكروموسوم", j: "الشكل النهائي المضغوط وقت الانقسام: كروماتيدين متصلين عند السنترومير.", r: [79, 4, 19, 79] }
+    { n: "1 · DNA", j: "Two twisted strands: the DNA itself, the first level of packing.", r: [2, 4, 14, 79] },
+    { n: "2 · DNA + protein", j: "DNA winds around proteins (histones), and the two together form chromatin.", r: [19, 4, 15, 79] },
+    { n: "3 · Chromatin", j: "The coiled thread: DNA with protein, the form the chromosome takes through most of the cell cycle.", r: [38, 4, 17, 79] },
+    { n: "4 · Chromatid", j: "The chromatin condenses further and replicates, giving two sister chromatids joined together.", r: [59, 4, 16, 79] },
+    { n: "5 · Chromosome", j: "The final condensed form at division: two chromatids joined at the centromere.", r: [79, 4, 19, 79] }
   ] },
   "bio1n_06.webp": { parts: [
-    { n: "القطب والسنتروسوم (شمال)", j: "السنتروسوم بيتحرك للقطب وتبدأ منه ألياف المغزل زي ما بيحصل في الطور التمهيدي.", r: [17, 24, 20, 47] },
-    { n: "القطب والسنتروسوم (يمين)", j: "القطب التاني؛ كل كروماتيد بيروح لقطب عشان يبقى خليتين، كل واحدة بعدد كروموسومات كامل.", r: [62, 24, 20, 47] },
-    { n: "الكروموسومات المتجهة للأقطاب", j: "في الطور الانفصالي انقباض وانبساط المغزل بيكسر السنترومير، والكروماتيدات الأختية بتفترق وتتحرك للأقطاب.", r: [34, 16, 33, 56] }
+    { n: "Pole and centrosome (left)", j: "The centrosome moves to the pole and the spindle fibres start from it, as happens in prophase.", r: [17, 24, 20, 47] },
+    { n: "Pole and centrosome (right)", j: "The other pole; each chromatid goes to one pole, so the result is two cells each with a full chromosome set.", r: [62, 24, 20, 47] },
+    { n: "Chromosomes moving to the poles", j: "In anaphase the spindle contracts and relaxes, breaking the centromere; the sister chromatids separate and move to the poles.", r: [34, 16, 33, 56] }
   ] },
   "bio2n_01.webp": { parts: [
     { n: "Gamma rays", j: "Come from inside the nucleus when an unstable nucleus decays; shortest wavelength and highest frequency on the drawing.", r: [19, 17, 42, 9] },
@@ -123,42 +123,42 @@ window.TAPPARTS = {
     { n: "Result: the organ fails", j: "The chain is broken at the damaged subunit, so the whole organ stops working.", r: [64, 10, 14, 79] }
   ] },
   "bio3n_08.webp": { parts: [
-    { n: "الوحدات السليمة", j: "أعضاء على التوازي (parallel) زي الرئة والكبد وعضلة القلب: كل وحدة بتشتغل لوحدها.", r: [16, 15, 25, 72] },
-    { n: "الإشعاع", j: "الإشعاع بيضرب عمود واحد؛ والتأثير على العضو بيعتمد على كام وحدة فضلت سليمة.", r: [4, 24, 17, 29] },
-    { n: "الوحدة المتضررة", j: "ضرر حرج في وحدة واحدة بيأثر على الوحدة دي بس، والعضو بيكمل شغل بالباقي.", r: [20, 15, 10, 71] },
-    { n: "العضو لسه شغال", j: "الوحدات التانية سليمة فالعضو لسه بيأدي وظيفته — عشان كده الأعضاء على التوازي بتتحمل جرعة أكبر.", r: [59, 11, 33, 80] }
+    { n: "Healthy subunits", j: "Parallel organs such as lung, liver and myocardium: each subunit works on its own.", r: [16, 15, 25, 72] },
+    { n: "Radiation", j: "Radiation hits one column, and the effect on the organ depends on how many subunits are left intact.", r: [4, 24, 17, 29] },
+    { n: "Damaged subunit", j: "Critical damage to one subunit affects only that unit, and the organ carries on with the rest.", r: [20, 15, 10, 71] },
+    { n: "Organ still working", j: "The other subunits are intact, so the organ still does its job. That is why parallel organs tolerate a larger dose.", r: [59, 11, 33, 80] }
   ] },
   "np1_7.webp": { parts: [
-    { n: "موجات الراديو", j: "أطول طول موجي وأقل طاقة في الطيف، ومش مؤينة.", r: [18, 2, 64, 13] },
-    { n: "الميكروويف", j: "أقصر من الراديو وأطول من تحت الأحمر، وبرضه غير مؤين.", r: [18, 16, 64, 13] },
-    { n: "تحت الأحمر", j: "إشعاع حراري، طاقته أقل من المرئي فمش بيأين الذرات.", r: [18, 29, 64, 13] },
-    { n: "الضوء المرئي", j: "الجزء اللي العين شايفاه؛ طاقته متوسطة ومش بيأين الأنسجة.", r: [18, 42, 64, 13] },
-    { n: "فوق البنفسجي", j: "طاقة أعلى من المرئي، ممكن يأين ويضر الجلد والعدسة.", r: [18, 56, 64, 13] },
-    { n: "الأشعة السينية", j: "إشعاع مؤين قصير الطول الموجي، ومصدره غلاف الإلكترونات.", r: [18, 70, 64, 13] },
-    { n: "أشعة جاما", j: "أعلى طاقة وأقصر طول موجي، ومصدرها النواة — ودي اللي بنصوّر بيها في الطب النووي.", r: [18, 84, 64, 13] }
+    { n: "Radio waves", j: "Longest wavelength and lowest energy in the spectrum, and not ionizing.", r: [18, 2, 64, 13] },
+    { n: "Microwave", j: "Shorter than radio and longer than infrared, also not ionizing.", r: [18, 16, 64, 13] },
+    { n: "Infrared", j: "Heat radiation with less energy than visible light, so it cannot ionize atoms.", r: [18, 29, 64, 13] },
+    { n: "Visible light", j: "The part the eye sees; medium energy, and it does not ionize tissue.", r: [18, 42, 64, 13] },
+    { n: "Ultraviolet", j: "More energy than visible light; it can ionize and damage skin and the lens of the eye.", r: [18, 56, 64, 13] },
+    { n: "X-rays", j: "Ionizing radiation of short wavelength, produced outside the nucleus by the electron cloud.", r: [18, 70, 64, 13] },
+    { n: "Gamma rays", j: "Highest energy and shortest wavelength, produced in the nucleus, and the rays used in nuclear medicine imaging.", r: [18, 84, 64, 13] }
   ] },
   "np1_9.webp": { parts: [
-    { n: "المسافة 2d", j: "لو بعدت الضعف، نفس عدد الفوتونات بيتوزع على مساحة أكبر أربع مرات.", r: [6, 80, 84, 10] },
-    { n: "المسافة d", j: "عند مسافة d الإشعاع بيعدي على مساحة A.", r: [6, 68, 36, 10] },
-    { n: "مساحة 4A", j: "المساحة ×4 (2²) فالشدة بتنزل للربع: الشدة بتتناسب عكسي مع مربع المسافة.", r: [82, 20, 14, 61] },
-    { n: "مساحة A", j: "نفس الفوتونات على مساحة صغيرة، فالكثافة أعلى.", r: [40, 36, 7, 28] },
-    { n: "المصدر", j: "مصدر نقطي بيشع في كل الاتجاهات بالتساوي.", r: [3, 42, 9, 12] }
+    { n: "Distance 2d", j: "Twice as far, the same photons spread over four times the area.", r: [6, 80, 84, 10] },
+    { n: "Distance d", j: "At distance d the radiation passes through area A.", r: [6, 68, 36, 10] },
+    { n: "Area 4A", j: "Area times four, since 2 squared, so intensity falls to a quarter: intensity is inversely proportional to the square of distance.", r: [82, 20, 14, 61] },
+    { n: "Area A", j: "The same photons over a small area, so the density is higher.", r: [40, 36, 7, 28] },
+    { n: "Source", j: "A point source radiating equally in all directions.", r: [3, 42, 9, 12] }
   ] },
   "np1_16.webp": { parts: [
-    { n: "هيدروجين-1 (بروتيوم)", j: "بروتون واحد ومفيش نيوترون؛ أخف نظير للهيدروجين.", r: [2, 1, 30, 36] },
-    { n: "هيدروجين-2 (ديوتيريوم)", j: "بروتون ونيوترون؛ نفس كيمياء الهيدروجين بالظبط، بس النواة مختلفة.", r: [34, 1, 29, 36] },
-    { n: "هيدروجين-3 (تريتيوم)", j: "بروتون ونيوترونين؛ زيادة النيوترونات بتخليه غير مستقر وباعث بيتا.", r: [68, 1, 30, 36] },
-    { n: "بروتون", j: "شحنة +1، وكتلته حوالي 1836 مرة كتلة الإلكترون.", r: [24, 43, 12, 8] },
-    { n: "نيوترون", j: "متعادل الشحنة، وكتلته قريبة من البروتون (حوالي 1839 مرة الإلكترون).", r: [45, 43, 13, 8] }
+    { n: "Hydrogen-1 (protium)", j: "One proton and no neutron: the lightest isotope of hydrogen.", r: [2, 1, 30, 36] },
+    { n: "Hydrogen-2 (deuterium)", j: "One proton and one neutron; the chemistry is exactly that of hydrogen, only the nucleus differs.", r: [34, 1, 29, 36] },
+    { n: "Hydrogen-3 (tritium)", j: "One proton and two neutrons; the extra neutron makes it unstable and a beta emitter.", r: [68, 1, 30, 36] },
+    { n: "Proton", j: "Charge +1, and about 1836 times the electron mass.", r: [24, 43, 12, 8] },
+    { n: "Neutron", j: "No charge, with a mass close to the proton's, about 1839 electron masses.", r: [45, 43, 13, 8] }
   ] },
   "np1_21.webp": { parts: [
-    { n: "منحنى الاضمحلال", j: "الاضمحلال أُسّي: النشاط بيقل بنفس النسبة في كل عمر نصف، مش بخط مستقيم.", r: [13, 10, 70, 67] },
-    { n: "البداية 100%", j: "قبل أي اضمحلال: كل الأنوية موجودة والنشاط 100%.", r: [11, 10, 7, 7] },
-    { n: "بعد عمر نصف: 50%", j: "فضل نص الأنوية بس.", r: [28, 44, 7, 7] },
-    { n: "بعد عمرين: 25%", j: "نص اللي فضل، يعني ربع الأصل.", r: [46, 60, 7, 7] },
-    { n: "بعد 3 أعمار: 12.5%", j: "تُمن الأصل، والقيمة بتقرب من الصفر بس ما بتوصلهاش.", r: [64, 70, 7, 7] },
-    { n: "المحور الرأسي", j: "النشاط كنسبة من النشاط الابتدائي (%).", r: [1, 16, 7, 55] },
-    { n: "المحور الأفقي", j: "عدد أعمار النصف اللي عدت.", r: [45, 91, 16, 7] }
+    { n: "Decay curve", j: "Decay is exponential: activity falls by the same proportion in each half-life, not in a straight line.", r: [13, 10, 70, 67] },
+    { n: "Start at 100%", j: "Before any decay: all the nuclei are present and activity is 100%.", r: [11, 10, 7, 7] },
+    { n: "After one half-life: 50%", j: "Only half the nuclei are left.", r: [28, 44, 7, 7] },
+    { n: "After two: 25%", j: "Half of what was left, which is a quarter of the original.", r: [46, 60, 7, 7] },
+    { n: "After three: 12.5%", j: "One eighth of the original, and the value approaches zero without reaching it.", r: [64, 70, 7, 7] },
+    { n: "Vertical axis", j: "Activity as a percentage of the initial activity.", r: [1, 16, 7, 55] },
+    { n: "Horizontal axis", j: "The number of half-lives elapsed.", r: [45, 91, 16, 7] }
   ] },
   "np2_6.webp": { parts: [
     { n: "النواة الأم", j: "نواة ثقيلة كتلتها وعددها الذري كبيرين.", r: [2, 3, 37, 80] },
@@ -426,10 +426,10 @@ window.TAPPARTS = {
     { n: "أربع صور بسُمك 1.25 مم", j: "كل قناة طلعت صورة شريحة لوحدها، وده اللي بيعمل المسح المتعدد الشرائح.", r: [31, 73, 37, 14] }
   ] },
   "bio4n_01.webp": { parts: [
-    { n: "مرحلة الأعراض البادرية", j: "أول حاجة بعد التعريض: غثيان وقيء وتعب — وشدتها وطولها بيتوقفوا على الجرعة.", r: [20, 17, 19, 71] },
-    { n: "المرحلة الكامنة", j: "الأعراض بتختفي والمريض بيحس إنه كويس، من ساعات لأسابيع؛ وطولها بيتناسب عكسياً مع الجرعة.", r: [39, 17, 17, 71] },
-    { n: "المرض الظاهر", j: "هنا بتظهر المتلازمة حسب الجرعة: مخية وعائية فوق 100 Gy، معوية 5-12 Gy، أو دموية 2.5-5 Gy.", r: [56, 17, 17, 71] },
-    { n: "الشفاء أو الموت", j: "نهاية المتلازمة؛ ولو المرحلة الكامنة غابت ودخل على المرض الظاهر على طول، يبقى الجرعة غالباً عالية جداً.", r: [74, 17, 16, 71] }
+    { n: "Prodromal stage", j: "The first thing after exposure: nausea, vomiting and fatigue, whose severity and length depend on the dose.", r: [20, 17, 19, 71] },
+    { n: "Latent stage", j: "Symptoms disappear and the patient feels well, for hours to weeks; its length is inversely proportional to dose.", r: [39, 17, 17, 71] },
+    { n: "Manifest illness", j: "Here the syndrome appears according to dose: cerebrovascular above 100 Gy, gastrointestinal 5-12 Gy, haematopoietic 2.5-5 Gy.", r: [56, 17, 17, 71] },
+    { n: "Recovery or death", j: "The end of the syndrome. If the latent stage is absent and illness follows straight on, the dose was probably very high.", r: [74, 17, 16, 71] }
   ] },
   "photo1_7.webp": { parts: [
     { n: "الثقب", j: "فتحة صغيرة في وش الصندوق، منها بيدخل الضوء ويتكوّن المشهد على الحيطة المقابلة.", r: [46, 43, 3, 4] },
@@ -1551,9 +1551,9 @@ window.TAPPARTS = {
     { n: "فتحة الحامل", j: "فتحة الحامل (البور) اللي بيعدي منها المريض.", r: [56, 40, 42, 52] }
   ] },
   "bio1g_mitosis.webp": { parts: [
-    { n: "Prophase", j: "الغشاء النووي والشبكة الإندوبلازمية بيختفوا، والكروموسومات بتقصر وتتخن، والسنتروسومات بتتحرك للأقطاب، والنوية بتختفي، وألياف المغزل بتتكوّن من الأقطاب للنص.", r: [3, 12, 22, 58] },
-    { n: "Metaphase", j: "الكروموسومات بتقصر وتتخن أكتر، والكروماتيدات الشقيقة بتفضل متماسكة عند السنترومير، وبتصطف جنب بعض على المستوى الاستوائي ومربوطة بألياف المغزل.", r: [28, 12, 22, 58] },
-    { n: "Anaphase", j: "انقباض وانبساط المغزل بيكسر السنتروميرات، والكروماتيدات الشقيقة بتنفصل وتتحرك ناحية الأقطاب المتقابلة.", r: [53, 12, 22, 58] },
-    { n: "Telophase", j: "الكروموسومات بترجع كروماتين، وألياف المغزل بتختفي، والنوية والغشاء النووي بيرجعوا، وتصنيع RNA والبروتين يبدأ من جديد، وبعدها cytokinesis والانقسام بيخلص.", r: [77, 12, 21, 58] }
+    { n: "Prophase", j: "The nuclear membrane and endoplasmic reticulum disappear, the chromosomes shorten and thicken, centrosomes move to opposite poles, the nucleolus disappears and spindle fibres form from the poles to the centre.", r: [3, 12, 22, 58] },
+    { n: "Metaphase", j: "The chromosomes shorten and thicken further, sister chromatids stay joined at the centromeres, and they line up side by side on the equatorial plane, attached to spindle fibres.", r: [28, 12, 22, 58] },
+    { n: "Anaphase", j: "Contraction and relaxation of the spindle breaks the centromeres, and the sister chromatids separate and move to opposite poles.", r: [53, 12, 22, 58] },
+    { n: "Telophase", j: "The chromosomes become chromatin again, the spindle fibres disappear, the nucleolus and nuclear membrane return, RNA and protein synthesis restart, then cytokinesis finishes the division.", r: [77, 12, 21, 58] }
   ] }
 };
