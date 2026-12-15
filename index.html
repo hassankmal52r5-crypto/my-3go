@@ -1597,14 +1597,100 @@ const TB_ANT=[["increases","decreases"],["increase","decrease"],["increased","de
 function tbSwap(b){for(const p of TB_ANT){for(let d=0;d<2;d++){const a=p[d],z=p[1-d];const re=new RegExp("\\b"+a+"\\b","i");const m=b.match(re);if(m){let r=z;if(m[0][0]===m[0][0].toUpperCase()&&m[0][0]!==m[0][0].toLowerCase())r=r[0].toUpperCase()+r.slice(1);return{html:b.slice(0,m.index)+"<mark>"+r+"</mark>"+b.slice(m.index+m[0].length),was:m[0],now:r}}}}return null}
 function tbWords(t){return new Set(t.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>3))}
 function tbSim(a,b){const A=tbWords(a),B=tbWords(b);if(!A.size||!B.size)return 0;let n=0;A.forEach(w=>{if(B.has(w))n++});return n/Math.min(A.size,B.size)}
-function tbOk(c){return c.f&&c.f.length<=90&&c.b.length>=20&&c.b.length<=320&&!/slide|corrected|typo|\bnote\b/i.test(c.b)}
+function tbOk(c){return c.f&&c.f.length<=90&&c.b.length>=14&&c.b.length<=320&&!/slide|corrected|typo|\bnote\b/i.test(c.b)}
 function tbSubjPool(sj){const out=[];builtLecs(sj).forEach(l=>DATA[l].flash.forEach(c=>{if(tbOk(c))out.push({lid:l,f:c.f,b:c.b})}));return out}
-function tbMake(c,pool){const wrongs=[];const tryP=/\d/.test(c.b)?plant(c.b):null;if(tryP)wrongs.push({html:tryP.html,k:"num",was:tryP.was,now:tryP.now});
+/* A Boss question must not be answerable by elimination. The Doctor gives four options of the same
+   shape; the Boss used to pull a second fact from anywhere in the lecture, so "Function of lysosomes?"
+   was offered "Prophase, metaphase, anaphase, telophase." and he could drop it without knowing the
+   lecture. Every distractor is now chosen to match the shape of the correct answer, from that
+   lecture's own facts first:
+     - an answer that is a number or a duration gets another number from that lecture;
+     - an answer that is a list or a sequence gets another list or sequence;
+     - an answer that is the structure or function of a named thing gets the structure or function of
+       another thing in the same lecture.
+   If the lecture has nothing of that shape, the same subject's other lectures are used, and the
+   report says which questions needed that. Every option is still the lecture's own wording. */
+/* Shape of an answer: what the option text itself looks like. Parenthetical labels are ignored, so
+   "Scintillator crystal (x-ray->light) + photodiode (light->current)" counts as a two-part list, not a
+   chain, and an answer is only a chain when the arrows are the answer's own structure. */
+function tbTop(a){return String(a||"").replace(/\([^)]*\)/g," ").replace(/\[[^\]]*\]/g," ")}
+/* An answer that says what a thing does: it opens with the action ("Remove fixer and silver complex
+   salts"), or the part after a colon or semicolon does ("Boric acid; removes aluminium ions"). */
+const TB_ACT=/\b(?:remove[sd]?|removing|clear(s|ed)?|clearing|stop(s|ped)?|stopping|fix(es|ed|ing)?|harden(s|ed)?|neutralis\w*|neutraliz\w*|resist(s|ed)?|prevent(s|ed)?|reduc(e|es|ed|ing)|increas(e|es|ed|ing)|dissolv\w+|kill(s|ed)?|protect(s|ed)?|allow\w*|giv(e|es|ing)|set(s)?|determin\w+|govern\w*|control\w*|shap(e|es|ing)|reject\w*|flatten\w*|lower(s|ed)?|absorb\w*|scatter\w*|stor(e|es|ed|ing)|transport\w*|synthesi[sz]\w*|secret(e|es|ed|ing)|digest\w*|produc(e|es|ed|ing)|convert\w*|block(s|ed)?|bind(s|ing)?|carr(y|ies|ied)|deliver\w*|suppl(y|ies|ied)|maintain\w*|regulat\w+|limit(s|ed)?|measur\w+|record(s|ed)?|display\w*|rotat\w+|spin(s|ning)?|align\w*|repair\w*|transform\w*|lack(s|ed)?|caus(e|es|ed|ing)|result(s|ed)?|depend\w*|vari(es|ed|ation)|creat(e|es|ed|ing)|form(s|ed|ing)?|join(s|ed)?|enter(s|ed)?|leav(e|es|ing)|travel\w*|pass(es|ed)?|flow(s|ed)?|emerg(e|es|ed))/
+function tbFuncAns(a){const t=String(a||""),w=t.split(/[\s,.;:]/)[0]||"";
+ if(w&&TB_ACT.test(w))return true;
+ const p=t.split(/[;:]/);
+ for(let i=1;i<p.length;i++)if(TB_ACT.test(p[i]))return true;
+ return false}
+/* Shape of an answer: what the option text itself looks like. Parenthetical labels are ignored, so
+   "Scintillator crystal (x-ray->light) + photodiode (light->current)" is a two-part list rather than a
+   chain, and an answer is only a chain when the arrows are the answer's own structure. */
+function tbShape(c){
+ const a=tbTop(c.b),f=String(c.f||"");
+ const hasNum=/\d/.test(a.replace(/[A-Za-z]+\d+[A-Za-z0-9]*/g," "));
+ const commas=(a.match(/,/g)||[]).length;
+ const plus=/[A-Za-z]{3,}[^+]{0,60}\+[^+]{0,60}[A-Za-z]{3,}/.test(a);
+ const list=commas>=2||(commas>=1&&/\band\b/i.test(a))||plus;
+ const ordered=/\b(order|sequence|steps?|stages?|phases?|chain|levels?|cycle)\b/i.test(f);
+ if(/^who\b/i.test(f))return "who";
+ if(a.indexOf("\u2192")>=0)return "seq";
+ if(list&&ordered)return "seq";
+ if(list)return hasNum?"numlist":"list";
+ if(hasNum)return "num";
+ const fn=/^(function|role|purpose)\b|functions? of|purpose of|role of/i.test(f)
+   ||(/^what does\b/i.test(f)&&/\b(synthesi[sz]e[sd]?|produce[sd]?|secrete[sd]?|absorb[sd]?|transport[sd]?|regulate[sd]?|control[sd]?|determine[sd]?|govern[sd]?|measure[sd]?|record[sd]?|display[sd]?|store[sd]?|release[sd]?|digest[sd]?|filter[sd]?|remove[sd]?|clear[sd]?|fix(es)?|harden[sd]?|do)\b/i.test(f));
+ if(fn||tbFuncAns(a))return "func";
+ if(/^[^.;:]{1,70}\.?$/.test(a)&&a.split(/\s+/).length<=8)return "term";
+ return "desc";
+}
+/* What the question asks for. Used to pair a purpose question with the purpose of another thing, a who
+   question with another who answer, and so on. */
+function tbQK(f){
+ f=String(f||"");
+ if(/^who\b/i.test(f))return "who";
+ if(/^when\b|^how long\b|\bwhat year\b/i.test(f))return "when";
+ if(/^where\b/i.test(f))return "where";
+ if(/^why\b/i.test(f))return "why";
+ if(/^(function|role|purpose)\b|functions? of|purpose of|role of/i.test(f))return "func";
+ if(/difference|versus|\bvs\b/i.test(f))return "cmp";
+ if(/\bhow (many|much|strong|fast|large|big|long|often)\b|percent|%/i.test(f))return "amount";
+ if(/\b(order|sequence|steps?|stages?|phases?|chain|levels?|cycle)\b/i.test(f))return "steps";
+ if(/^name\b|^list\b|^the \w+|^which\b|^what are\b/i.test(f))return "listq";
+ return "what";
+}
+function tbFamily(s){return (s==="num"||s==="numlist")?"num":((s==="list"||s==="seq")?"list":"text")}
+/* Distractor order, cheapest first: the lecture's own answer of the same shape (and the same kind of
+   question) beats the same shape from the subject's other lectures, which beats the lecture's own
+   answer of the same shape family, and only then the lecture's other answers. Cross-lecture picks stay
+   on the closest topic, and within a tier the least similar answer comes first so the right option is
+   not given away. */
+function tbCands(c,pool,shape){
+ const qk=tbQK(c.f),fam=tbFamily(shape);
+ const sc=function(o){return tbSim(o.b,c.b)};
+ const fs=function(o){return tbSim(o.f,c.f)};
+ const arr=pool.filter(function(o){return o.f!==c.f&&o.b!==c.b}).filter(function(o){return sc(o)<0.6})
+  .map(function(o){const osh=tbShape(o);let s=0;
+    if(osh!==shape){s+=4;if(tbFamily(osh)!==fam)s+=3}
+    if(tbQK(o.f)!==qk)s+=1;
+    if(o.lid!==c.lid)s+=2;
+    return {o:o,s:s,a:sc(o),t:fs(o)}});
+ arr.sort(function(x,y){if(x.s!==y.s)return x.s-y.s;if(x.t!==y.t)return y.t-x.t;return x.a-y.a});
+ return arr.map(function(x){return x.o});
+}
+function tbMake(c,pool){
+ const wrongs=[];
+ const tryP=/\d/.test(c.b)?plant(c.b):null;
+ if(tryP)wrongs.push({html:tryP.html,k:"num",was:tryP.was,now:tryP.now});
  const sw=tbSwap(c.b);if(sw)wrongs.push({html:sw.html,k:"word",was:sw.was,now:sw.now});
- const near=pool.filter(o=>o.f!==c.f&&o.b!==c.b&&tbSim(o.b,c.b)<.6).map(o=>({o:o,sc:tbSim(o.b,c.b)+(o.lid===c.lid?.5:0)+Math.random()*.25})).sort((x,y)=>y.sc-x.sc).map(x=>x.o);
- let bi=0;while(wrongs.length<2&&bi<near.length){const o=near[bi++];wrongs.push({html:o.b,k:"other",of:o.f})}
+ const shape=tbShape(c),cands=tbCands(c,pool,shape);
+ let bi=0;
+ while(wrongs.length<2&&bi<cands.length){const o=cands[bi++];wrongs.push({html:o.b,k:"other",of:o.f,ol:o.lid,osh:tbShape(o)})}
  if(wrongs.length<2)return null;
- return{c:c,opts:shuf([{html:c.b,ok:true}].concat(wrongs.slice(0,2).map(w=>({html:w.html,ok:false,w:w}))))}}
+ const opts=wrongs.slice(0,2).map(function(w){
+  if(w.k!=="other")return {html:w.html,ok:false,w:w,sh:shape};
+  return {html:w.html,ok:false,w:w,sh:w.osh};
+ });
+ return{c:c,shape:shape,opts:shuf([{html:c.b,ok:true,sh:shape}].concat(opts))}}
 const TB_N=8,TB_NEED=100,TB_OPEN=85;
 function tbNeed(n){let k=n;while(Math.round(k*100/n)>=TB_NEED&&k>0)k--;return k+1}
 /* The Boss remembers. Every concept he got wrong in a Boss round weighs more next time, and a concept he
