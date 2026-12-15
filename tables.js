@@ -311,19 +311,33 @@
     } catch (e) {}
   }
 
+  /* The keys this file turns into tables. tapfig.js appends any figure of a lecture that the page
+     did not draw, and a converted table no longer draws its slide photograph, so it has to be able
+     to tell "converted on purpose" from "missing". */
+  window.TBLKEYS = window.TBLKEYS || {};
+  for (var ks in TBL) for (var kq = 0; kq < TBL[ks].length; kq++) window.TBLKEYS[TBL[ks][kq].f] = 1;
+
   patch();
   setTimeout(patch, 0);
   setTimeout(patch, 800);
   setTimeout(patch, 2000);
   window.addEventListener('load', patch);
-  /* if the tab painted before this file ran, paint it again so the tables are in place */
+  /* a later script replaces window.picsFor wholesale, so a one-shot wrap is lost; re-wrap whenever
+     that has happened, the same way the other figure wrappers stay installed. */
+  setInterval(patch, 250);
+
+  /* if the tab painted before this file ran, paint it again so the tables are in place: once, and
+     only while a converted slide is still showing as a photograph, so no section is drawn twice */
+  var repainted = 0;
   function refresh() {
     try {
+      if (repainted) return;
+      if (document.querySelector('.tblcard')) return;
       for (var sid in TBL) {
         var list = TBL[sid];
         for (var k = 0; k < list.length; k++) {
           if (document.querySelector('img[data-f="' + list[k].f + '"]')) {
-            if (typeof render === 'function') render();
+            if (typeof render === 'function') { repainted = 1; render(); }
             return;
           }
         }

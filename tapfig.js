@@ -1620,7 +1620,7 @@ window.TAPPARTS = {
    var n=1;
    try{n=(typeof DATA!=="undefined"&&DATA[sid]&&DATA[sid].sections&&DATA[sid].sections.length)||1}catch(e){n=1}
    if(i>=n-1){
-    all.forEach(function(k){ if(seen[sid][k])return; seen[sid][k]=1; h+=ph(k); });
+    all.forEach(function(k){ if(seen[sid][k])return; seen[sid][k]=1; if(window.TBLKEYS&&window.TBLKEYS[k])return; h+=ph(k); });
    }
    return h;
   };
@@ -1640,7 +1640,7 @@ window.TAPPARTS = {
   var secs=app.querySelectorAll('.sec'); if(!secs.length)return;
   var have={};
   Array.prototype.forEach.call(app.querySelectorAll('img[data-f]'),function(im){have[im.getAttribute('data-f')]=1});
-  var miss=all.filter(function(k){return !have[k]});
+  var miss=all.filter(function(k){return !have[k] && !(window.TBLKEYS&&window.TBLKEYS[k])});
   if(!miss.length)return;
   var box=document.createElement('div');
   box.setAttribute('data-figfix',lid);
