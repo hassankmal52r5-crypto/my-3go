@@ -3,8 +3,12 @@ package com.hassankmal52r5crypto.my3go;
 import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -36,12 +40,15 @@ public final class MainActivity extends Activity {
     private static final String ORIGIN = "https://hassankmal52r5-crypto.github.io/my-3go/";
     private static final String HOST = "hassankmal52r5-crypto.github.io";
     private static final String PATH_PREFIX = "/my-3go";
+    private static final int BAR_BG = 0xFF4F46E5;
 
     private WebView web;
     private TextView bar;
     private UpdateManager updates;
     private HtmlInjector injector;
+    private final Handler ui = new Handler(Looper.getMainLooper());
     private boolean showingFallback;
+    private boolean barShown;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,11 +64,14 @@ public final class MainActivity extends Activity {
         bar = new TextView(this);
         bar.setVisibility(View.GONE);
         bar.setTextSize(14f);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(dp(14), dp(11), dp(14), dp(11));
+        bar.setTypeface(Typeface.DEFAULT_BOLD);
         bar.setTextColor(Color.WHITE);
-        bar.setBackgroundColor(0x7C3AED);
-        bar.setText(R.string.update_checking);
+        bar.setBackgroundColor(BAR_BG);
+        bar.setGravity(Gravity.CENTER);
+        bar.setSingleLine(true);
+        bar.setEllipsize(TextUtils.TruncateAt.END);
+        bar.setMinHeight(dp(46));
+        bar.setPadding(dp(14), dp(10), dp(14), dp(10));
         column.addView(bar, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -119,26 +129,31 @@ public final class MainActivity extends Activity {
             public void onClick(View v) {
                 if (updates.ready()) {
                     updates.activate();
+                    hideBar();
                     loadApp();
-                    bar.setVisibility(View.GONE);
+                } else if (updates.failed()) {
+                    showBar(getString(R.string.update_downloading), true);
+                    updates.retry(listener);
                 }
             }
         });
 
         loadApp();
 
-        updates.checkInBackground(new UpdateManager.Listener() {
-            @Override
-            public void onState(final int state, final int progress) {
-                runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        renderBar(state, progress);
-                    }
-                });
-            }
-        });
+        updates.checkInBackground(listener);
     }
+
+    private final UpdateManager.Listener listener = new UpdateManager.Listener() {
+        @Override
+        public void onState(final int state, final int progress, final String reason) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    renderBar(state, progress, reason);
+                }
+            });
+        }
+    };
 
     private void loadApp() {
         web.loadUrl(ORIGIN + "index.html");
@@ -159,6 +174,48 @@ public final class MainActivity extends Activity {
         } catch (Throwable ignored) {
             // nothing further to fall back to
         }
+    }
+
+    private void renderBar(int state, int progress, String reason) {
+        if (state == UpdateManager.STATE_READY) {
+            showBar(getString(R.string.update_ready), true);
+        } else if (state == UpdateManager.STATE_DOWNLOADING) {
+            if (progress > 0) {
+                showBar(getString(R.string.update_downloading_pct, progress), true);
+            } else if (progress < 0) {
+                showBar(getString(R.string.update_downloading_mb, -progress - 1), true);
+            } else {
+                showBar(getString(R.string.update_downloading), true);
+            }
+        } else if (state == UpdateManager.STATE_FAILED) {
+            // Say what happened, then get out of the way: never an empty strip.
+            showBar(getString(R.string.update_failed, reason == null ? "?" : reason), false);
+            ui.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    hideBar();
+                }
+            }, 9000);
+        } else {
+            hideBar();
+        }
+    }
+
+    private void showBar(String text, boolean clickable) {
+        if (text == null || text.length() == 0) {
+            hideBar();
+            return;
+        }
+        bar.setText(text);
+        bar.setClickable(clickable);
+        bar.setVisibility(View.VISIBLE);
+        barShown = true;
+    }
+
+    private void hideBar() {
+        bar.setText("");
+        bar.setVisibility(View.GONE);
+        barShown = false;
     }
 
     /** Answers the app's own requests from the phone; anything else goes to the network. */
@@ -183,11 +240,8 @@ public final class MainActivity extends Activity {
         try {
             InputStream in = open(rel);
             if (in == null) {
-                // A missing file must not become an error page: a document falls back to the
-                // bundled app, anything else is answered empty.
                 if (document) {
-                    in = getAssets().open("www/index.html");
-                    String text = injector.inject(HtmlInjector.read(in));
+                    String text = injector.inject(HtmlInjector.read(getAssets().open("www/index.html")));
                     return body("text/html", text.getBytes("UTF-8"));
                 }
                 return body(mime(rel), new byte[0]);
@@ -244,20 +298,6 @@ public final class MainActivity extends Activity {
         if (r.endsWith(".mp3")) return "audio/mpeg";
         if (r.endsWith(".mp4")) return "video/mp4";
         return "application/octet-stream";
-    }
-
-    private void renderBar(int state, int progress) {
-        if (state == UpdateManager.STATE_READY) {
-            bar.setText(R.string.update_ready);
-            bar.setVisibility(View.VISIBLE);
-        } else if (state == UpdateManager.STATE_DOWNLOADING) {
-            bar.setText(progress > 0
-                    ? getString(R.string.update_downloading_pct, progress)
-                    : getString(R.string.update_downloading));
-            bar.setVisibility(View.VISIBLE);
-        } else {
-            bar.setVisibility(View.GONE);
-        }
     }
 
     @Override
