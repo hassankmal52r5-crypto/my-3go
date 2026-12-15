@@ -68,3 +68,57 @@
 (window.__BOSSDEF)["bio4|What does absence of a latent phase mean?"]={w:[
  {t:"That the dose was probably very high and the latent stage long.",was:"latent phase absent",now:"latent stage long"},
  {t:"That the dose was probably very high and the manifest illness short.",was:"absent latent phase",now:"short manifest illness"}]};
+(window.__BOSSDEF)["ct1|Which reconstruction algorithms are used in CT?"]={w:[
+ {t:"MPR (multiplanar reconstruction) and IR (iterative reconstruction).",was:"FBP (filtered back projection)",now:"MPR (multiplanar reconstruction)"},
+ {t:"FBP (filtered back projection) and 3D imaging.",was:"IR (iterative reconstruction)",now:"3D imaging"}]};
+(window.__BOSSDEF)["ct2|Pixel size formula?"]={w:[
+ {t:"Pixel size = matrix size ÷ FOV.",was:"FOV ÷ matrix size",now:"matrix size ÷ FOV"},
+ {t:"Pixel size = FOV × matrix size.",was:"FOV ÷ matrix size",now:"FOV × matrix size"}]};
+(window.__BOSSDEF)["ct2|Nyquist sampling rule?"]={w:[
+ {t:"Sample at the highest spatial frequency.",was:"at least twice the highest",now:"at the highest"},
+ {t:"Sample at least twice the highest temporal frequency.",was:"spatial",now:"temporal"}]};
+(window.__BOSSDEF)["ct2|What is a sinogram?"]={w:[
+ {t:"Image data plotted as detector position vs projection angle (0-360°).",was:"Raw data",now:"Image data"},
+ {t:"Raw data plotted as pixel value vs matrix size.",was:"detector position vs projection angle",now:"pixel value vs matrix size"}]};
+(window.__BOSSDEF)["ct2|Write the attenuation law."]={w:[
+ {t:"I = I₀ · e^(+μx).",was:"e^(−μx)",now:"e^(+μx)"},
+ {t:"I = I₀ · e^(−μ).",was:"e^(−μx)",now:"e^(−μ)"}]};
+(window.__BOSSDEF)["ct2|Narrow vs wide window contrast?"]={w:[
+ {t:"Narrow = low contrast; wide = high contrast.",was:"Narrow = high contrast; wide = low contrast",now:"Narrow = low contrast; wide = high contrast"},
+ {t:"Narrow = high brightness; wide = low brightness.",was:"contrast",now:"brightness"}]};
+(window.__BOSSDEF)["ct2|Which 3D technique suits CT angiography?"]={w:[
+ {t:"SSD (Shaded Surface Display).",was:"MIP (maximum intensity projection)",now:"SSD (Shaded Surface Display)"},
+ {t:"MinIP (Minimum Intensity Projection).",was:"MIP (maximum intensity projection)",now:"MinIP (Minimum Intensity Projection)"}]};
+(window.__BOSSDEF)["ct3|Why tilt the gantry in head CT?"]={w:[
+ {t:"Spare the eye lenses and reduce skull-base spatial resolution.",was:"beam hardening",now:"spatial resolution"},
+ {t:"Spare the eye lenses and reduce gantry rotation speed.",was:"skull-base beam hardening",now:"gantry rotation speed"}]};
+(window.__BOSSDEF)["ct3|What did slip rings enable?"]={w:[
+ {t:"Stop-and-shoot rotation = helical CT.",was:"Continuous one-direction rotation",now:"Stop-and-shoot rotation"},
+ {t:"Continuous one-direction rotation = multislice CT.",was:"helical CT",now:"multislice CT"}]};
+(window.__BOSSDEF)["ct3|What do dual focal spots balance?"]={w:[
+ {t:"Small = higher mA; large = spatial resolution.",was:"Small = spatial resolution; large = higher mA",now:"Small = higher mA; large = spatial resolution"},
+ {t:"Small = temporal resolution; large = higher mA.",was:"spatial resolution",now:"temporal resolution"}]};
+(window.__BOSSDEF)["ct3|Two types of AEC mA modulation?"]={w:[
+ {t:"Angular (x-y) and temporal (time).",was:"longitudinal (z-axis)",now:"temporal (time)"},
+ {t:"Angular (x-y) and longitudinal (pitch).",was:"longitudinal (z-axis)",now:"longitudinal (pitch)"}]};
+(window.__BOSSDEF)["ct3|Couch material and why?"]={w:[
+ {t:"Carbon fiber: high attenuation, no streak artifacts.",was:"low attenuation",now:"high attenuation"},
+ {t:"Carbon fiber: low attenuation, streak artifacts.",was:"no streak artifacts",now:"streak artifacts"}]};
+(window.__BOSSDEF)["ct3|Overall detector efficiency formula?"]={w:[
+ {t:"Geometric + quantum efficiency.",was:"Geometric × quantum efficiency",now:"Geometric + quantum efficiency"},
+ {t:"Geometric × temporal efficiency.",was:"quantum efficiency",now:"temporal efficiency"}]};
+(window.__BOSSDEF)["ct3|Where is the DAS mounted and why?"]={w:[
+ {t:"On the rotating gantry near detectors: more signal loss and noise.",was:"less signal loss and noise",now:"more signal loss and noise"},
+ {t:"On the rotating gantry near the control console: less signal loss and noise.",was:"near detectors",now:"near the control console"}]};
+(window.__BOSSDEF)["ct3|What determines temporal resolution?"]={w:[
+ {t:"Mainly detector efficiency (+ sector reconstruction).",was:"gantry rotation speed",now:"detector efficiency"},
+ {t:"Mainly gantry rotation speed (+ longitudinal modulation).",was:"sector reconstruction",now:"longitudinal modulation"}]};
+(window.__BOSSDEF)["ct4|What is pitch equal to 1?"]={w:[
+ {t:"The table advances exactly one beam width per rotation, so slices are stretched.",was:"slices are contiguous",now:"slices are stretched"},
+ {t:"The table advances two beam widths per rotation, so slices are contiguous.",was:"one beam width",now:"two beam widths"}]};
+(window.__BOSSDEF)["ct4|Why does effective slice thickness grow with pitch?"]={w:[
+ {t:"Because of overranging: the slice sensitivity profile widens.",was:"z-axis interpolation",now:"overranging"},
+ {t:"Because of overbeaming: the slice sensitivity profile widens.",was:"z-axis interpolation",now:"overbeaming"}]};
+(window.__BOSSDEF)["ct4|Difference between fixed and adaptive arrays?"]={w:[
+ {t:"Fixed: inner rows narrow, outer rows wider. Adaptive: all rows equal width.",was:"Fixed: all rows equal width. Adaptive: inner rows narrow, outer rows wider",now:"the two definitions swapped"},
+ {t:"Fixed: all rows equal width. Adaptive: inner rows wider, outer rows narrow.",was:"inner rows narrow, outer rows wider",now:"inner rows wider, outer rows narrow"}]};
