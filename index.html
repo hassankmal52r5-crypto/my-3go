@@ -418,8 +418,8 @@ function tabsHtml(sid){
 }
 
 function figHtml(fid){
- if(SVGS[fid])return `<div class="svgfig" data-svg="${fid}" onclick="openSvg(this.dataset.svg)"><button class="vexp" type="button">⤢ تكبير</button>${SVGS[fid]}</div><div class="figcap">${SVG_CAPS[fid]||""}</div>`;
- if(SCENES[fid])return `<div class="viewer" data-scene="${fid}"><div class="vtitle">${SCENES[fid].title}</div><div class="vhint">اسحب للف · إصبعين للتكبير · اضغط تكبير للشاشة الكاملة · drag to rotate, pinch to zoom, tap to enlarge</div></div><div class="figcap">${FIG_META[fid]||""}</div>`;
+ if(SVGS[fid])return `<div class="svgfig" data-svg="${fid}" onclick="openSvg(this.dataset.svg)"><button class="vexp" type="button">⤢ Zoom</button>${SVGS[fid]}</div><div class="figcap">${SVG_CAPS[fid]||""}</div>`;
+ if(SCENES[fid])return `<div class="viewer" data-scene="${fid}"><div class="vtitle">${SCENES[fid].title}</div><div class="vhint">Drag to rotate · pinch to zoom · tap Zoom for full screen</div></div><div class="figcap">${FIG_META[fid]||""}</div>`;
  return "";
 }
 
@@ -438,12 +438,12 @@ window.toggleTerm=toggleTerm;
 
 function picsFor(sid,i){
  const ps=PICS[sid]||[],n=DATA[sid].sections.length;let h="";
- ps.forEach((p,j)=>{if(Math.min(n-1,Math.floor((j+0.5)*n/ps.length))===i)h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">⤢ تكبير</button><img alt="slide ${p[1]}" data-f="${p[0]}"><div class="figcap">صورة من سلايدات المحاضرة · slide ${p[1]} · اضغط للتكبير</div></div>`});
+ ps.forEach((p,j)=>{if(Math.min(n-1,Math.floor((j+0.5)*n/ps.length))===i)h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">⤢ Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}"><div class="figcap">Slide image · slide ${p[1]} · tap to zoom</div></div>`});
  return h}
 function openPic(src){
  if(fullV)return;
  const o=document.createElement("div");o.id="vfull";
- o.innerHTML=`<div class="vfh"><div class="vft">Slide</div><button class="vfx" onclick="closeFull()">✕ إغلاق · Close</button></div><div class="svgsc"><div class="svgin"><img src="${(window.FIGDATA||{})[src]||''}" style="width:100%;display:block;border-radius:8px;background:#fff"></div></div><div class="svgz"><button onclick="picZ(-1)">−</button><button onclick="picZ(1)">+</button></div><div class="vfhint">اسحب للتحريك · زرار + و − للتكبير · drag to pan, use + / − to zoom</div>`;
+ o.innerHTML=`<div class="vfh"><div class="vft">Slide</div><button class="vfx" onclick="closeFull()">✕ Close</button></div><div class="svgsc"><div class="svgin"><img src="${(window.FIGDATA||{})[src]||''}" style="width:100%;display:block;border-radius:8px;background:#fff"></div></div><div class="svgz"><button onclick="picZ(-1)">−</button><button onclick="picZ(1)">+</button></div><div class="vfhint">Drag to pan · use + / − to zoom</div>`;
  document.body.appendChild(o);window.__vfull=1;history.pushState({vfull:1},"");
  fullV={V:null,o:o,z:1};picZ(0);
 }
@@ -703,7 +703,7 @@ function initViewer(el){
  if(!SCENES[sid])return;
  const cv=document.createElement("div");cv.className="vcv";el.appendChild(cv);
  const lg=document.createElement("div");lg.className="vleg";el.appendChild(lg);
- const eb=document.createElement("button");eb.className="vexp";eb.textContent="⤢ تكبير";eb.onclick=()=>openFull(sid);el.appendChild(eb);
+ const eb=document.createElement("button");eb.className="vexp";eb.textContent="⤢ Zoom";eb.onclick=()=>openFull(sid);el.appendChild(eb);
  const V=mkViewer(cv,sid,false);if(!V)return;
  lg.innerHTML=legendHTML(V.labs);
  lg.addEventListener("click",e=>{const b=e.target.closest(".lchip");if(b)V.hot(+b.dataset.i)});
@@ -713,7 +713,7 @@ function openFull(sid){
  if(fullV)return;
  const d=SCENES[sid];
  const o=document.createElement("div");o.id="vfull";
- o.innerHTML=`<div class="vfh"><div class="vft">${d.title}</div><button class="vfx" onclick="closeFull()">✕ إغلاق · Close</button></div><div class="vcv"></div><div class="vfl"></div><div class="vfhint">اسحب للف · إصبعين للتكبير · drag to rotate, pinch to zoom · اضغط على رقم في القايمة تلاقيه على الموديل</div>`;
+ o.innerHTML=`<div class="vfh"><div class="vft">${d.title}</div><button class="vfx" onclick="closeFull()">✕ Close</button></div><div class="vcv"></div><div class="vfl"></div><div class="vfhint">Drag to rotate · pinch to zoom · tap a number in the list to find it on the model</div>`;
  document.body.appendChild(o);window.__vfull=1;
  history.pushState({vfull:1},"");
  const V=mkViewer(o.querySelector(".vcv"),sid,true);
@@ -725,7 +725,7 @@ function closeFull(){if(!fullV)return;if(history.state&&history.state.vfull){his
 function openSvg(fid){
  if(fullV)return;
  const o=document.createElement("div");o.id="vfull";
- o.innerHTML=`<div class="vfh"><div class="vft">Diagram</div><button class="vfx" onclick="closeFull()">✕ إغلاق · Close</button></div><div class="svgsc"><div class="svgin">${SVGS[fid]}</div></div><div class="svgz"><button onclick="svgZ(-1)">−</button><button onclick="svgZ(1)">+</button></div><div class="vfhint">${SVG_CAPS[fid]||""}<br>اسحب للتحريك · زرار + و − للتكبير · drag to pan, use + / − to zoom</div>`;
+ o.innerHTML=`<div class="vfh"><div class="vft">Diagram</div><button class="vfx" onclick="closeFull()">✕ Close</button></div><div class="svgsc"><div class="svgin">${SVGS[fid]}</div></div><div class="svgz"><button onclick="svgZ(-1)">−</button><button onclick="svgZ(1)">+</button></div><div class="vfhint">${SVG_CAPS[fid]||""}<br>Drag to pan · use + / − to zoom</div>`;
  document.body.appendChild(o);window.__vfull=1;history.pushState({vfull:1},"");
  fullV={V:null,o:o,z:1};svgZ(0);
 }
@@ -988,7 +988,7 @@ const TOUR=[
  {go:["ct1","learn"],sel:".langbtn",text:"سويتش اللغة: حرّكه لناحية ع يظهر الترجمة العربية تحت كل فقرة إنجليزي في السكشن دا بس، وارجعه EN يرجع إنجليزي بس."},
  {go:["ct1","learn"],sel:".chip",text:"المصطلحات المهمة آخر كل سكشن: دوس على المصطلح يظهر تعريفه إنجليزي وعربي."},
  {go:["ct1","learn"],sel:".svgfig",text:"الرسومات دي 2D مسطّحة بتشرح الخلية والأنسجة والمخ والجانتري. الأرقام الصفرا على الرسمة بتفسرها القايمة تحتها."},
- {go:["ct1","learn"],sel:".svgfig",text:"الرسومات التوضيحية (2D) كمان: دوس على الرسمة أو زرار «⤢ تكبير» تفتح على الشاشة كلها بحجم كبير، حرّكها بإصبعك وكبّرها بزراري + و −."},
+ {go:["ct1","learn"],sel:".svgfig",text:"الرسومات التوضيحية (2D) كمان: دوس على الرسمة أو زرار «⤢ Zoom» تفتح على الشاشة كلها بحجم كبير، حرّكها بإصبعك وكبّرها بزراري + و −."},
  {go:["ct1","learn"],sel:".pic",text:"صور من سلايدات المحاضرة: أشعة وصور أجهزة ورسومات حقيقية من السلايدات نفسها وسط السكاشن (مش كل محاضرة فيها صور). دوس على الصورة تفتح بالحجم الكبير، حرّكها بإصبعك وكبّرها بزراري + و −."},
  {go:["ct1","notes"],sel:".nlist",text:"تبويب Notes (قبل الكويز): مراجعة سريعة، بيطلّعلك لوحده أهم نقاط المحاضرة مترتبة بالأهمية (★ الأهم الأول)، من غير ما تكتب حاجة. زرار «الأهم بس» يعرضلك أهم النقاط بس، ولو دوست «عرض الكل» تشوف الباقي والمصطلحات الأساسية."},
  {go:["ct1","quiz"],sel:".card",text:"تبويب Doctor (كان الكويز): أسئلة المحاضرة دي اختيار من متعدد، الدكتور يحكم على كل إجابة ويرد بروست، وبعد كل إجابة الشرح بالعربي. في الآخر درجتك وأفضل نتيجة وعدد المحاولات للمحاضرة دي لوحدها، وقايمة الأسئلة اللي غلطت فيها. وفيه نفس رد الدكتور: بيتجنن على كل صح وبيفرح ويتريّق على كل غلط."},
