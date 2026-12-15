@@ -1,0 +1,12 @@
+# never commit signing material
+*.jks
+*.keystore
+signing.properties
+
+# other key material
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
