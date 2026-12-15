@@ -250,7 +250,7 @@ header p{margin:4px 0 0;opacity:.85;font-size:13px}
 /*CSS:heat*/.hrow2{display:flex;align-items:flex-start;gap:8px;margin:6px 0;direction:ltr}.hrow2>b{width:42px;text-align:left;font-size:12px;padding-top:6px}
 .hcells{display:flex;flex-wrap:wrap;gap:4px;flex:1}
 .hcell{width:30px;height:30px;border-radius:8px;border:0;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;font-family:inherit;color:#1e1b4b}.hcell.sm{width:14px;height:14px;border-radius:4px}
-.tb-opt{display:block;width:100%;margin:8px 0 2px;text-align:left;white-space:normal;line-height:1.45;font-weight:500}.tb-ok{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}.tb-bad{background:#dc2626!important;color:#fff!important;border-color:#dc2626!important}.tb-why{margin:0 0 6px;color:#b91c1c}.tb-opt mark{background:#fde68a;color:#111}
+.tb-opt{display:block;width:100%;margin:8px 0 2px;text-align:left;white-space:normal;line-height:1.45;font-weight:500}.tb-ok{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}.tb-bad{background:#dc2626!important;color:#fff!important;border-color:#dc2626!important}.tb-why{margin:0 0 6px;color:#b91c1c}.tb-full{margin:0 0 8px;padding:2px 4px;color:#4b5563;font-size:13px;line-height:1.5}.tb-opt mark{background:#fde68a;color:#111}
 /* search inside a subject */
 .srchcard{margin:0 0 10px}
 .srchbox{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #ddd6fe;border-radius:14px;padding:9px 12px;box-shadow:0 2px 10px rgba(30,27,75,.06)}
@@ -1816,7 +1816,8 @@ function tbMake(c,pool){
  const halves=all.filter(function(o){return ar.test(String(o.html))}).length;
  if(halves>0&&halves<all.length){
   const cut=function(h){const t=String(h);return t.indexOf(" / ")>=0?t.split(" / ")[0]:t};
-  all.forEach(function(o){o.html=cut(o.html)});
+  /* Keep the full line on the option so the answer can be shown complete once it is revealed. */
+  all.forEach(function(o){o.full=String(o.html);o.html=cut(o.html)});
  }
  return{c:c,shape:shape,opts:shuf(all)}}
 const TB_N=8,TB_NEED=100,TB_OPEN=85,TB_MIN=6;
@@ -1904,6 +1905,9 @@ function tbView(){
  let h=`<div class="card"><div class="ltop"><b>👹 البوس</b><span class="small">${TB.k+1}/${TB.it.length}</span></div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b></div><p class="small" dir="rtl">أنهي شرح من التلاتة هو الصح؟</p>`;
  o.opts.forEach((p,i)=>{let cls="btn ghost";if(TB.ans!==null){if(p.ok)cls="btn tb-ok";else if(i===TB.ans)cls="btn tb-bad"}
   h+=`<button class="${cls} tb-opt" dir="ltr" ${TB.ans!==null?"disabled":""} onclick="labTbAns(${i})">${TB.ans===null?p.html.replace(/<\/?mark>/g,""):p.html}</button>`;
+  /* The revealed answer keeps its full bilingual line: neutral colour, and direction from its own
+     first strong character so the Arabic half lays out on the correct edge. */
+  if(TB.ans!==null&&p.ok&&p.full&&p.full!==p.html)h+=`<div class="small tb-full" dir="auto">${p.full}</div>`;
   if(TB.ans!==null&&!p.ok){const w=p.w;h+=`<div class="small tb-why" dir="rtl">${w.k==="other"?"دا شرح «"+w.of+"» مش «"+o.c.f+"».":(w.k==="num"?"الرقم اتغيّر من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.":"الكلمة اتغيّرت من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.")}</div>`}});
  if(TB.ans!==null){const ok=o.opts[TB.ans].ok;h+=`<div class="fb ${ok?"ok":"bad"}" dir="rtl">${ok?"✅ صح، دا الشرح اللي في السلايد.":"❌ غلط، الصح هو الأخضر."}</div><button class="btn" onclick="labTbNext()">${TB.k>=TB.it.length-1?"النتيجة":"التالي"}</button>`}
  return h+`</div>`}
