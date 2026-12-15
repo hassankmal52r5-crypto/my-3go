@@ -404,10 +404,10 @@ window.__LEC_MANIFEST={
    "title": "Introduction and historical background",
    "slides": 26,
    "secs": 5,
-   "quiz": 16,
+   "quiz": 13,
    "recall": 8,
-   "bytes": 13499,
-   "h": "130408"
+   "bytes": 20314,
+   "h": "82dd91"
   },
   {
    "id": "photo2",
@@ -419,8 +419,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 16,
    "recall": 8,
-   "bytes": 18339,
-   "h": "13e652"
+   "bytes": 27657,
+   "h": "7189dc"
   },
   {
    "id": "photo3",
@@ -430,10 +430,10 @@ window.__LEC_MANIFEST={
    "title": "Intensifying screens",
    "slides": 57,
    "secs": 7,
-   "quiz": 16,
+   "quiz": 25,
    "recall": 10,
-   "bytes": 23988,
-   "h": "e2cf44"
+   "bytes": 39210,
+   "h": "d7e009"
   },
   {
    "id": "photo4",
@@ -443,10 +443,10 @@ window.__LEC_MANIFEST={
    "title": "Cassettes",
    "slides": 38,
    "secs": 5,
-   "quiz": 15,
+   "quiz": 19,
    "recall": 8,
-   "bytes": 15808,
-   "h": "58c977"
+   "bytes": 25776,
+   "h": "abe07d"
   },
   {
    "id": "photo5",
@@ -456,10 +456,10 @@ window.__LEC_MANIFEST={
    "title": "Processing chemistry 1",
    "slides": 26,
    "secs": 5,
-   "quiz": 16,
+   "quiz": 13,
    "recall": 8,
-   "bytes": 15878,
-   "h": "d34abd"
+   "bytes": 21742,
+   "h": "f255f4"
   },
   {
    "id": "photo6",
@@ -471,8 +471,8 @@ window.__LEC_MANIFEST={
    "secs": 6,
    "quiz": 16,
    "recall": 8,
-   "bytes": 20411,
-   "h": "c2a281"
+   "bytes": 28783,
+   "h": "d32dca"
   },
   {
    "id": "photo7",
@@ -484,8 +484,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 16,
    "recall": 8,
-   "bytes": 17116,
-   "h": "dd09a9"
+   "bytes": 25023,
+   "h": "c98b27"
   },
   {
    "id": "photo8",
@@ -495,10 +495,10 @@ window.__LEC_MANIFEST={
    "title": "Automatic processors 1",
    "slides": 12,
    "secs": 5,
-   "quiz": 16,
+   "quiz": 10,
    "recall": 8,
-   "bytes": 11019,
-   "h": "67d07f"
+   "bytes": 15067,
+   "h": "b8ea9a"
   },
   {
    "id": "photo9",
@@ -508,10 +508,10 @@ window.__LEC_MANIFEST={
    "title": "Automatic processors 2",
    "slides": 22,
    "secs": 5,
-   "quiz": 16,
+   "quiz": 11,
    "recall": 8,
-   "bytes": 16278,
-   "h": "70489e"
+   "bytes": 20850,
+   "h": "39511c"
   },
   {
    "id": "photo10",
@@ -521,10 +521,10 @@ window.__LEC_MANIFEST={
    "title": "Darkroom",
    "slides": 64,
    "secs": 4,
-   "quiz": 15,
+   "quiz": 25,
    "recall": 8,
-   "bytes": 17141,
-   "h": "696623"
+   "bytes": 30383,
+   "h": "ff7cfe"
   },
   {
    "id": "photo11",
@@ -534,10 +534,10 @@ window.__LEC_MANIFEST={
    "title": "Image artifacts 1",
    "slides": 25,
    "secs": 4,
-   "quiz": 16,
+   "quiz": 13,
    "recall": 8,
-   "bytes": 12828,
-   "h": "ef39b6"
+   "bytes": 19029,
+   "h": "be4ae7"
   },
   {
    "id": "photo12",
@@ -547,10 +547,10 @@ window.__LEC_MANIFEST={
    "title": "Image artifacts 2",
    "slides": 45,
    "secs": 5,
-   "quiz": 16,
+   "quiz": 23,
    "recall": 8,
-   "bytes": 13743,
-   "h": "5f76a2"
+   "bytes": 23667,
+   "h": "09897e"
   },
   {
    "id": "tech1",
@@ -560,10 +560,10 @@ window.__LEC_MANIFEST={
    "title": "Introduction and course contents",
    "slides": 29,
    "secs": 3,
-   "quiz": 16,
+   "quiz": 15,
    "recall": 8,
-   "bytes": 11309,
-   "h": "bf2b3e"
+   "bytes": 18024,
+   "h": "19ce5c"
   },
   {
    "id": "tech2",
@@ -575,8 +575,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 16,
    "recall": 8,
-   "bytes": 16138,
-   "h": "e1c7f3"
+   "bytes": 23594,
+   "h": "95bded"
   },
   {
    "id": "tech3",
@@ -586,10 +586,10 @@ window.__LEC_MANIFEST={
    "title": "Intraoral radiographs",
    "slides": 33,
    "secs": 5,
-   "quiz": 16,
+   "quiz": 17,
    "recall": 8,
-   "bytes": 15969,
-   "h": "0598ea"
+   "bytes": 23979,
+   "h": "9833f0"
   },
   {
    "id": "tech4",
@@ -599,10 +599,10 @@ window.__LEC_MANIFEST={
    "title": "Paralleling technique",
    "slides": 39,
    "secs": 5,
-   "quiz": 16,
+   "quiz": 20,
    "recall": 8,
-   "bytes": 19044,
-   "h": "da7a00"
+   "bytes": 29703,
+   "h": "ce4fc1"
   },
   {
    "id": "tech5",
@@ -612,10 +612,10 @@ window.__LEC_MANIFEST={
    "title": "Abdomen technique",
    "slides": 35,
    "secs": 4,
-   "quiz": 16,
+   "quiz": 18,
    "recall": 8,
-   "bytes": 17001,
-   "h": "c18b30"
+   "bytes": 25967,
+   "h": "0dc29b"
   },
   {
    "id": "tech6",
@@ -625,10 +625,10 @@ window.__LEC_MANIFEST={
    "title": "Abdomen projections and pathology",
    "slides": 27,
    "secs": 5,
-   "quiz": 16,
+   "quiz": 14,
    "recall": 8,
-   "bytes": 18724,
-   "h": "5ff8a2"
+   "bytes": 25038,
+   "h": "472252"
   },
   {
    "id": "tech7",
@@ -638,10 +638,10 @@ window.__LEC_MANIFEST={
    "title": "Introduction to image review",
    "slides": 14,
    "secs": 2,
-   "quiz": 15,
+   "quiz": 10,
    "recall": 8,
-   "bytes": 8151,
-   "h": "c5126e"
+   "bytes": 11540,
+   "h": "0826fe"
   },
   {
    "id": "tech8",
@@ -651,10 +651,10 @@ window.__LEC_MANIFEST={
    "title": "Approach to diagnostic imaging",
    "slides": 18,
    "secs": 3,
-   "quiz": 15,
+   "quiz": 10,
    "recall": 8,
-   "bytes": 11724,
-   "h": "4b1dd5"
+   "bytes": 15308,
+   "h": "a36f7c"
   },
   {
    "id": "tech9",
@@ -794,10 +794,10 @@ window.__LEC_MANIFEST={
    "title": "Vertebral column techniques 2",
    "slides": 46,
    "secs": 6,
-   "quiz": 17,
+   "quiz": 23,
    "recall": 8,
-   "bytes": 19025,
-   "h": "d5a9f2"
+   "bytes": 29314,
+   "h": "d3ae21"
   },
   {
    "id": "mri1",
@@ -807,10 +807,10 @@ window.__LEC_MANIFEST={
    "title": "Introduction to MRI physics",
    "slides": 14,
    "secs": 8,
-   "quiz": 6,
+   "quiz": 10,
    "recall": 4,
-   "bytes": 8397,
-   "h": "183366"
+   "bytes": 13034,
+   "h": "309ae4"
   },
   {
    "id": "clark1",
