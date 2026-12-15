@@ -1363,12 +1363,12 @@ window.TAPPARTS = {
     { n: "The discs", j: "The discs: fibrocartilage between every two vertebrae.", r: [40, 30, 16, 22] }
   ] },
   "tech19_6.webp": { parts: [
-    { n: "The occipital protuberance", j: "The occipital protuberance at the back of the skull.", r: [62, 5, 30, 7] },
-    { n: "The thyroid cartilage", j: "The thyroid cartilage in front of C5.", r: [8, 19, 28, 7] },
-    { n: "The sternal angle", j: "The sternal angle in front of T4-T5.", r: [8, 28, 28, 7] },
-    { n: "The lower costal margin", j: "The lower costal margin in front of L2-L3.", r: [8, 51, 30, 7] },
-    { n: "The iliac crest", j: "The iliac crest in front of L4-L5.", r: [8, 66, 28, 7] },
-    { n: "The anterior superior iliac spine", j: "The ASIS in front of S1-S2.", r: [3, 72, 32, 7] }
+    { n: "The occipital protuberance", j: "The occipital protuberance at the back of the skull.", r: [56, 3, 10, 7] },
+    { n: "The thyroid cartilage", j: "The thyroid cartilage in front of C5.", r: [40, 17, 12, 7] },
+    { n: "The sternal angle", j: "The sternal angle in front of T4-T5.", r: [36, 28, 12, 7] },
+    { n: "The lower costal margin", j: "The lower costal margin in front of L2-L3.", r: [36, 62, 14, 7] },
+    { n: "The iliac crest", j: "The iliac crest in front of L4-L5.", r: [44, 67, 14, 7] },
+    { n: "The anterior superior iliac spine", j: "The ASIS in front of S1-S2.", r: [35, 74, 14, 7] }
   ] },
   "tech19_21.webp": { parts: [
     { n: "Scoliosis", j: "Scoliosis: increased lateral curvature, imaged PA standing.", r: [38, 38, 30, 30] },

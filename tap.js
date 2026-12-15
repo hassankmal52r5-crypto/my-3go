@@ -22,6 +22,8 @@
     + '.fhp.on:after{opacity:.95}'
     + '.fhline{display:none;margin:7px 0 2px;padding:9px 12px;border-radius:10px;background:#f6f3ff;border:1px solid #e4dcff;border-inline-start:3px solid #7c3aed;direction:rtl;text-align:right;font-size:13px;line-height:1.6;color:#312a52}'
     + '.fhline.show{display:block}'
+    + '.fhline[dir=ltr]{direction:ltr;text-align:left}'
+    + '.fhline[dir=ltr] .fhx{float:right}'
     + '.fhline .fhn{display:block;font-weight:800;color:#4c1d95;font-size:13.5px;margin-bottom:1px}'
     + '.fhline .fhx{float:left;border:0;background:#e9e1ff;color:#6d28d9;width:22px;height:22px;border-radius:50%;font-family:inherit;font-size:13px;font-weight:700;line-height:1;cursor:pointer}'
     + '.fhp,.fhx,.whyx,tr.tap{touch-action:manipulation}'
@@ -44,6 +46,11 @@
     return null;
   }
 
+  /* A line of text is set in the direction of its own content: the academic text is English,
+     the interface is Arabic, and both turn up in the same screen. */
+  var ARABIC = /[\u0600-\u06FF]/;
+  function dirOf(t) { return ARABIC.test(t || '') ? 'rtl' : 'ltr'; }
+
   /* ---------- drawn figures: one hotspot button per named part ---------- */
 
   function decorate() {
@@ -62,15 +69,21 @@
       box.appendChild(img);
       for (var k = 0; k < d.parts.length; k++) {
         var p = d.parts[k];
+        var r = p && p.r;
+        /* a part with no rectangle would be an empty box on the picture: leave it out */
+        if (!p || !p.n || !r || r.length !== 4) continue;
+        var left = Math.max(0, Math.min(100, +r[0])), top = Math.max(0, Math.min(100, +r[1]));
+        var wide = Math.min(100 - left, +r[2]), high = Math.min(100 - top, +r[3]);
+        if (!(wide > 0) || !(high > 0)) continue;
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'fhp';
         b.setAttribute('data-p', k);
         b.setAttribute('aria-label', p.n);
-        b.style.left = p.r[0] + '%';
-        b.style.top = p.r[1] + '%';
-        b.style.width = p.r[2] + '%';
-        b.style.height = p.r[3] + '%';
+        b.style.left = left + '%';
+        b.style.top = top + '%';
+        b.style.width = wide + '%';
+        b.style.height = high + '%';
         box.appendChild(b);
       }
       var line = document.createElement('div');
@@ -94,6 +107,7 @@
     btn.className = 'fhp on';
     line.innerHTML = '<button class="fhx" type="button" aria-label="إغلاق">✕</button>'
       + '<span class="fhn">' + p.n + '</span>' + p.j;
+    line.setAttribute('dir', dirOf(p.n + ' ' + p.j));
     line.className = 'fhline show';
   }
 
@@ -125,6 +139,7 @@
     td.colSpan = cols;
     var d = document.createElement('div');
     d.className = 'whyin';
+    d.setAttribute('dir', dirOf(txt));
     var s = document.createElement('span');
     s.className = 'whys';
     s.textContent = txt;
