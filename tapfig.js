@@ -302,43 +302,43 @@ window.TAPPARTS = {
     { n: "Concrete", j: "Absorbs neutrons, and needs a good thickness for gamma.", r: [77, 2, 22, 95] }
   ] },
   "ct1n_02.webp": { parts: [
-    { n: "أنبوبة أشعة إكس", j: "مصدر الأشعة بره المريض، والشعاع بيعدي على الجسم كله في خط واحد.", r: [33, 2, 13, 10] },
-    { n: "الجسم", j: "الشعاع بيمر فيه: هنا مربع ودائرة ومثلث في أعماق مختلفة.", r: [23, 42, 50, 26] },
-    { n: "الورم", j: "دائرة في نص الجسم، ومكانها في العمق مش باين من الصورة لوحدها.", r: [45, 52, 8, 10] },
-    { n: "الفيلم (الأشعة العادية)", j: "ظل التلاتة فوق بعض في صورة واحدة، ومش معروف مين قدام مين — ده التراكب اللي التصوير المقطعي بيمنعه.", r: [14, 78, 66, 18] }
+    { n: "X-ray tube", j: "The source is outside the patient, and the beam crosses the whole body in one line.", r: [33, 2, 13, 10] },
+    { n: "The body", j: "The beam passes through it: here a square, a circle and a triangle at different depths.", r: [23, 42, 50, 26] },
+    { n: "The lesion", j: "A circle in the middle of the body, whose depth cannot be told from the image alone.", r: [45, 52, 8, 10] },
+    { n: "Film (plain radiograph)", j: "All three shadows land on top of each other in one picture, with no telling which is in front: the superimposition CT removes.", r: [14, 78, 66, 18] }
   ] },
   "ct1n_03.webp": { parts: [
-    { n: "زوايا كتير", j: "نفس الشريحة بتتصور من مئات الاتجاهات، مش من اتجاه واحد.", r: [3, 12, 40, 72] },
-    { n: "الشريحة", j: "مقطع رقيق من الجسم هو اللي بيتصور، واللي فوقه وتحته بيتشال من الصورة.", r: [38, 36, 14, 25] },
-    { n: "الكاشف", j: "بيقرا شدة الشعاع النافذ عند كل زاوية، وكل قراية إسقاط.", r: [86, 20, 5, 55] }
+    { n: "Many angles", j: "The same slice is imaged from hundreds of directions, not from one.", r: [3, 12, 40, 72] },
+    { n: "The slice", j: "A thin section of the body is imaged, and what lies above and below it is taken out of the picture.", r: [38, 36, 14, 25] },
+    { n: "Detector", j: "Reads the transmitted beam intensity at each angle, and each reading is one projection.", r: [86, 20, 5, 55] }
   ] },
   "ct1n_04.webp": { parts: [
-    { n: "أنبوبة أشعة إكس", j: "بتلف 360 درجة حوالين الشريحة الرقيقة.", r: [3, 38, 21, 18] },
-    { n: "المريض", j: "التوهين بيحصل جوه الجسم: كل نسيج بيخصم جزء من الشعاع حسب عدده الذري وكثافته.", r: [46, 18, 18, 62] },
-    { n: "صف الكواشف", j: "بيقيس الشعاع النافذ بعد المريض؛ الإسقاط الواحد لوحده مش كفاية، عشان كده بتاخد إسقاطات من زوايا كتير.", r: [92, 8, 4, 72] }
+    { n: "X-ray tube", j: "Rotates 360 degrees around the thin slice.", r: [3, 38, 21, 18] },
+    { n: "Patient", j: "Attenuation happens inside the body: each tissue takes its share of the beam according to atomic number and density.", r: [46, 18, 18, 62] },
+    { n: "Detector row", j: "Measures the beam after the patient; one projection alone is not enough, which is why many angles are recorded.", r: [92, 8, 4, 72] }
   ] },
   "ct1n_05.webp": { parts: [
-    { n: "الأنبوبة (موضع 1)", j: "بتبدأ من ناحية، والفيلم بيتحرك في الاتجاه العكسي في نفس اللحظة.", r: [20, 12, 10, 12] },
-    { n: "الأنبوبة (موضع 2)", j: "الحركة مستمرة حوالين نقطة ارتكاز، فالأنبوبة والفيلم بيمشوا عكس بعض.", r: [45, 12, 10, 12] },
-    { n: "المريض", j: "الطبقة اللي عند نقطة الارتكاز هي اللي بتفضل حادة، والباقي بيتلاشى.", r: [8, 44, 68, 10] },
-    { n: "الفيلم (موضع 1)", j: "بيتحرك عكس الأنبوبة، والحركة دي هي اللي بتخلي الطبقات التانية تطلع مشوّشة.", r: [20, 74, 14, 5] },
-    { n: "الفيلم (موضع 2)", j: "الفيلم وصل للناحية التانية، والمستوى البؤري بس هو اللي بيتسجل حاد.", r: [40, 74, 14, 5] },
-    { n: "طبقات فوق المستوى البؤري", j: "اللي فوق المستوى البؤري بيطلع مشوّش.", r: [69, 13, 29, 15] },
-    { n: "المستوى البؤري", j: "الطبقة اللي عند نقطة الارتكاز هي الحادة بس.", r: [69, 31, 29, 15] },
-    { n: "طبقات تحت المستوى البؤري", j: "واللي تحته مشوّش كمان — وعيب الطريقة إن التشويش بيفضل متراكب وبيقلل التباين.", r: [69, 50, 29, 15] }
+    { n: "Tube (position 1)", j: "Starts at one side, while the film moves the opposite way at the same moment.", r: [20, 12, 10, 12] },
+    { n: "Tube (position 2)", j: "Motion continues about a fulcrum, so tube and film travel in opposite directions.", r: [45, 12, 10, 12] },
+    { n: "Patient", j: "The layer at the fulcrum stays sharp while the rest blurs away.", r: [8, 44, 68, 10] },
+    { n: "Film (position 1)", j: "Moves against the tube, and that motion is what blurs the other layers.", r: [20, 74, 14, 5] },
+    { n: "Film (position 2)", j: "The film has reached the other side, and only the focal plane is recorded sharply.", r: [40, 74, 14, 5] },
+    { n: "Layers above the focal plane", j: "Anything above the focal plane comes out blurred.", r: [69, 13, 29, 15] },
+    { n: "Focal plane", j: "Only the layer at the fulcrum is sharp.", r: [69, 31, 29, 15] },
+    { n: "Layers below the focal plane", j: "And what lies below is blurred too. The drawback is that the blur stays superimposed and lowers contrast.", r: [69, 50, 29, 15] }
   ] },
   "ct1n_06.webp": { parts: [
-    { n: "1967", j: "هاونسفيلد في معامل EMI فكّر يبني داخل صندوق مقفول من قراءات الأشعة، وكان أصلاً شغال على تمييز الأنماط.", r: [1, 30, 24, 35] },
-    { n: "1971 — EMI Mark I", j: "جهاز الراس الأول، وكان محتاج كيس مية مطاطي حوالين الراس فكان مقصور على المخ.", r: [25, 30, 25, 35] },
-    { n: "أول مريض", j: "أول فحص إكلينيكي في مستشفى أتكينسون مورلي بلندن مع د. جيمس أمبروز: ست عندها اشتباه ورم في الفص الجبهي، والصورة ورّت ورم كيسي.", r: [50, 30, 24, 35] },
-    { n: "1979 — نوبل", j: "جايزة نوبل في الطب مشتركة بين هاونسفيلد وكورماك، وولا واحد فيهم كان دكتور ولا حامل PhD.", r: [75, 30, 24, 35] }
+    { n: "1967", j: "Hounsfield at EMI labs set out to reconstruct the inside of a closed box from X-ray readings, while working on pattern recognition.", r: [1, 30, 24, 35] },
+    { n: "1971 - EMI Mark I", j: "The first head scanner, which needed a rubber water bag around the head and so was limited to the brain.", r: [25, 30, 25, 35] },
+    { n: "First patient", j: "The first clinical scan at Atkinson Morley's Hospital in London with Dr James Ambrose: a woman with a suspected frontal lobe lesion, and the image showed a cystic tumour.", r: [50, 30, 24, 35] },
+    { n: "1979 - Nobel", j: "The Nobel Prize in Medicine shared by Hounsfield and Cormack, neither of whom held a medical degree or a PhD.", r: [75, 30, 24, 35] }
   ] },
   "ct1n_07.webp": { parts: [
-    { n: "1 — خطي", j: "الأنبوبة بتتحرك في خط مستقيم للأمام والخلف: أبسط حركة.", r: [29, 10, 40, 19] },
-    { n: "2 — بيضاوي", j: "مسار على شكل قطع ناقص حوالين المريض.", r: [12, 32, 37, 28] },
-    { n: "3 — دائري", j: "مسار دايرة كاملة — ده اللي بيحصل لما الأنبوبة والكاشف يلفوا 360 درجة مع بعض.", r: [51, 32, 38, 28] },
-    { n: "4 — حلزوني", j: "دوران مستمر مع حركة الترابيزة، فالمسار بيطلع حلزوني — ده أساس المسح الحجمي.", r: [12, 62, 37, 28] },
-    { n: "5 — هيبوسيكلويدال", j: "حركة مركّبة من مسارين في نفس الوقت؛ المحاضرة بتذكرها كخامس نوع من حركات الأنبوبة.", r: [51, 62, 38, 28] }
+    { n: "1 - Linear", j: "The tube moves in a straight line forwards and back: the simplest movement.", r: [29, 10, 40, 19] },
+    { n: "2 - Elliptical", j: "A path shaped like an ellipse around the patient.", r: [12, 32, 37, 28] },
+    { n: "3 - Circular", j: "A full circle, which is what happens when tube and detector rotate 360 degrees together.", r: [51, 32, 38, 28] },
+    { n: "4 - Spiral", j: "Continuous rotation with table movement, so the path becomes a helix: the basis of volumetric scanning.", r: [12, 62, 37, 28] },
+    { n: "5 - Hypocycloidal", j: "A movement combining two paths at once, listed as the fifth type of tube movement.", r: [51, 62, 38, 28] }
   ] },
   "ct2n_01.webp": { parts: [
     { n: "البكسل", j: "مربع في المصفوفة شايل قيمة سطوع واحدة — بعدين اتنين بس.", r: [4, 35, 42, 34] },
