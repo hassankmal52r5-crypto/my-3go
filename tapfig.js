@@ -382,48 +382,48 @@ window.TAPPARTS = {
     { n: "Even dose", j: "With 360 degree rotation the dose spreads evenly around the body instead of concentrating on one side.", r: [32, 69, 36, 25] }
   ] },
   "ct3n_03.webp": { parts: [
-    { n: "أ: شعاع مروحي", j: "مروحة رقيقة في مستوى واحد، والكاشف صف واحد: شريحة واحدة كل لفة.", r: [11, 9, 35, 32] },
-    { n: "كاشف أحادي البعد", j: "صف واحد من العناصر على محور z، فكل لفة بتدي شريحة واحدة.", r: [23, 39, 57, 5] },
-    { n: "ب: شعاع مخروطي", j: "المخروط مفتوح على محور z كمان، فبيغطي كذا صف مرة واحدة.", r: [14, 56, 58, 25] },
-    { n: "كاشف ثنائي البعد", j: "صفوف كتير على z، وكل صف بيدي شريحة — ده أساس المسح المتعدد الشرائح.", r: [25, 82, 52, 9] }
+    { n: "a: fan beam", j: "A thin fan in one plane with a single detector row: one slice per rotation.", r: [11, 9, 35, 32] },
+    { n: "One-dimensional detector", j: "A single row of elements along z, so each rotation gives one slice.", r: [23, 39, 57, 5] },
+    { n: "b: cone beam", j: "The cone opens along z as well, covering several rows at once.", r: [14, 56, 58, 25] },
+    { n: "Two-dimensional detector", j: "Many rows along z, each giving a slice: the basis of multislice scanning.", r: [25, 82, 52, 9] }
   ] },
   "ct3n_04.webp": { parts: [
-    { n: "أنبوبة أشعة إكس", j: "مصدر الفوتونات، وفي CT بتشتغل تعريضات متكررة على مدى لفّات كتير.", r: [76, 11, 14, 16] },
-    { n: "المرشّح", j: "بيشيل الطاقات المنخفضة قبل ما الشعاع يدخل المريض.", r: [67, 14, 7, 18] },
-    { n: "الكوليماتور", j: "بيحدد عرض الشعاع على محور z — يعني سُمك الشريحة — وبيقلل جرعة الأنسجة المجاورة والتشتت.", r: [53, 18, 12, 19] },
-    { n: "الشعاع", j: "بعد الكوليماتور بقى مروحة رقيقة بتغطي الشريحة المطلوبة بس.", r: [4, 47, 53, 30] }
+    { n: "X-ray tube", j: "The source of photons, and in CT it runs repeated exposures over many rotations.", r: [76, 11, 14, 16] },
+    { n: "Filter", j: "Removes low energies before the beam enters the patient.", r: [67, 14, 7, 18] },
+    { n: "Collimator", j: "Sets the beam width along z, which is the slice thickness, and cuts dose to neighbouring tissue and scatter.", r: [53, 18, 12, 19] },
+    { n: "Beam", j: "After the collimator it is a thin fan covering only the slice wanted.", r: [4, 47, 53, 30] }
   ] },
   "ct3n_05.webp": { parts: [
-    { n: "البؤرة", j: "نقطة انطلاق الشعاع من الأنبوبة، ومنها بيبدأ المخروط يتفتح.", r: [3, 40, 4, 4] },
-    { n: "كوليماتور قبل المريض", j: "بين الأنبوبة والمريض: بيحدد عرض الشعاع على z قبل ما يدخل الجسم.", r: [25, 26, 4, 33] },
-    { n: "كوليماتور بعد المريض", j: "بين المريض والكاشف: بيرفض الأشعة المتشتتة اللي جاية بزاوية مائلة.", r: [74, 26, 4, 33] },
-    { n: "الكاشف", j: "بيستقبل الشعاع النافذ بعد الكوليماتور التاني.", r: [93, 20, 4, 42] },
-    { n: "عرض الشعاع", j: "المخروط بيتفتح، فعرض الشعاع عند الكوليماتور التاني أوسع من الأول — وده اللي بيحدد كفاءة الكوليماتور.", r: [6, 28.5, 88, 27] },
-    { n: "FCD", j: "المسافة من البؤرة لمحور الدوران.", r: [4, 69, 46, 3] },
-    { n: "FDD", j: "المسافة من البؤرة للكاشف، وهي أكبر من FCD.", r: [4, 79, 91, 3] }
+    { n: "Focal spot", j: "The point the beam starts from, and where the cone begins to open.", r: [3, 40, 4, 4] },
+    { n: "Pre-patient collimator", j: "Between tube and patient: sets the beam width along z before it enters the body.", r: [25, 26, 4, 33] },
+    { n: "Post-patient collimator", j: "Between patient and detector: rejects scattered rays arriving at an oblique angle.", r: [74, 26, 4, 33] },
+    { n: "Detector", j: "Receives the transmitted beam after the second collimator.", r: [93, 20, 4, 42] },
+    { n: "Beam width", j: "The cone opens out, so the beam is wider at the second collimator than the first, and that sets collimator efficiency.", r: [6, 28.5, 88, 27] },
+    { n: "FCD", j: "The distance from focal spot to the axis of rotation.", r: [4, 69, 46, 3] },
+    { n: "FDD", j: "The distance from focal spot to detector, which is larger than FCD.", r: [4, 79, 91, 3] }
   ] },
   "ct3n_06.webp": { parts: [
-    { n: "نافذة الدخول", j: "الوش اللي الأشعة بتدخل منه.", r: [8, 6, 84, 13] },
-    { n: "غرفة غاز الزينون", j: "زينون مضغوط بيتأين لما الأشعة تعدي، وكل غرفة عنصر كاشف لوحده.", r: [6, 19, 17, 51] },
-    { n: "الإلكترود الجامع", j: "بيجمع الشحنة اللي اتكوّنت من التأين ويطلعها إشارة كهربية.", r: [13, 19, 2, 50] },
-    { n: "حواجز التنجستن", j: "حواجز بين الغرف بتمنع التسريب بين العناصر وبتحدد صفوف الكاشف.", r: [23, 19, 3, 51] },
-    { n: "العازل", j: "طبقة عازلة تحت الغرف بتفصل الإشارة الكهربية عن جسم الكاشف.", r: [5, 69, 90, 6] }
+    { n: "Entrance window", j: "The face the rays enter through.", r: [8, 6, 84, 13] },
+    { n: "Xenon gas chamber", j: "Pressurised xenon ionizes as the rays pass, and each chamber is one detector element.", r: [6, 19, 17, 51] },
+    { n: "Collecting electrode", j: "Collects the charge the ionization produced and turns it into an electrical signal.", r: [13, 19, 2, 50] },
+    { n: "Tungsten septa", j: "Barriers between chambers that stop leakage between elements and define the detector rows.", r: [23, 19, 3, 51] },
+    { n: "Insulator", j: "An insulating layer under the chambers separating the electrical signal from the detector body.", r: [5, 69, 90, 6] }
   ] },
   "ct3n_07.webp": { parts: [
-    { n: "أحادي الشريحة", j: "صف كاشف واحد: شريحة كل لفة، فالمسح كله محتاج لفّات كتير.", r: [1, 2, 98, 47] },
-    { n: "الأنبوبة", j: "بتلف 360 درجة حوالين المريض في المستوى.", r: [45, 6, 11, 7] },
-    { n: "كاشف صف واحد", j: "بيستقبل مروحة واحدة، والشرائح بتتجمع شريحة ورا شريحة.", r: [44, 36, 12, 5] },
-    { n: "متعدد الشرائح", j: "كواشف متعددة الصفوف: كذا شريحة في اللفة، فالمسح أسرع.", r: [1, 49, 98, 50] },
-    { n: "لف حلزوني مستمر", j: "دوران مستمر مع حركة الترابيزة، والحلقات الانزلاقية هي اللي سمحت بده.", r: [24, 66, 59, 19] },
-    { n: "كاشف متعدد الصفوف", j: "صفوف على محور z (16، 64، 128، 256، 320 أو 640) بتدي شرائح رقيقة في نفس اللفة.", r: [34, 85, 29, 7] }
+    { n: "Single slice", j: "One detector row: a slice per rotation, so the whole scan needs many rotations.", r: [1, 2, 98, 47] },
+    { n: "Tube", j: "Rotates 360 degrees around the patient in the plane.", r: [45, 6, 11, 7] },
+    { n: "Single-row detector", j: "Receives one fan, and slices are collected one after another.", r: [44, 36, 12, 5] },
+    { n: "Multislice", j: "Multi-row detectors: several slices per rotation, so the scan is faster.", r: [1, 49, 98, 50] },
+    { n: "Continuous helix", j: "Continuous rotation with table movement, made possible by slip rings.", r: [24, 66, 59, 19] },
+    { n: "Multi-row detector", j: "Rows along z, 16, 64, 128, 256, 320 or 640, give thin slices in the same rotation.", r: [34, 85, 29, 7] }
   ] },
   "ct3n_08.webp": { parts: [
-    { n: "أنبوبة أشعة إكس", j: "مصدر الشعاع المخروطي فوق صف الكواشف.", r: [41, 2, 18, 15] },
-    { n: "الشعاع", j: "مخروط عريض بيغطي صفوف الكاشف كلها.", r: [13, 17, 73, 29] },
-    { n: "صف الكواشف", j: "عناصر كتير على محور z، وعرض العنصر 1.25 مم.", r: [3, 44, 94, 6] },
-    { n: "أربع قنوات 1.25 مم", j: "أربع عناصر متجاورة بتتجمع إلكترونياً عشان تدي أربع شرائح في اللفة.", r: [38, 43.5, 25, 8] },
-    { n: "محوّل تناظري/رقمي", j: "إشارة كل قناة بتتحول لرقم في الـDAS قبل إعادة البناء.", r: [36, 58, 27, 8] },
-    { n: "أربع صور بسُمك 1.25 مم", j: "كل قناة طلعت صورة شريحة لوحدها، وده اللي بيعمل المسح المتعدد الشرائح.", r: [31, 73, 37, 14] }
+    { n: "X-ray tube", j: "The source of the cone beam above the detector row.", r: [41, 2, 18, 15] },
+    { n: "Beam", j: "A wide cone covering all the detector rows.", r: [13, 17, 73, 29] },
+    { n: "Detector row", j: "Many elements along z, each 1.25 mm wide.", r: [3, 44, 94, 6] },
+    { n: "Four 1.25 mm channels", j: "Four neighbouring elements combined electronically to give four slices per rotation.", r: [38, 43.5, 25, 8] },
+    { n: "Analog to digital converter", j: "Each channel's signal is digitized in the DAS before reconstruction.", r: [36, 58, 27, 8] },
+    { n: "Four 1.25 mm images", j: "Each channel produced its own slice image, which is what makes multislice scanning.", r: [31, 73, 37, 14] }
   ] },
   "bio4n_01.webp": { parts: [
     { n: "Prodromal stage", j: "The first thing after exposure: nausea, vomiting and fatigue, whose severity and length depend on the dose.", r: [20, 17, 19, 71] },
@@ -1523,32 +1523,32 @@ window.TAPPARTS = {
     { n: "Handling tools", j: "Handling is done with tools, not bare hands, which is part of the time, distance and shielding rule.", r: [10, 2, 40, 22] }
   ] },
   "ct1n_01.webp": { parts: [
-    { n: "الحامل الدوار", j: "الحامل: إطار دائري فيه الأنبوبة والكواشف، والفتحة في وسطه.", r: [22, 10, 42, 62] },
-    { n: "الترابيزة", j: "ترابيزة المريض بتتحرك بدقة على المحور الطولي.", r: [38, 55, 46, 30] },
-    { n: "حقن الصبغة", j: "جهاز حقن الصبغة الوريدية اللي بيستخدم في الفحوصات بالصبغة.", r: [1, 30, 12, 34] },
-    { n: "ستاند المحاليل", j: "ستاند المحاليل جانب الترابيزة.", r: [76, 20, 12, 30] }
+    { n: "Rotating gantry", j: "A circular frame holding the tube and detectors, with the opening in the middle.", r: [22, 10, 42, 62] },
+    { n: "Table", j: "The patient table moves precisely along the long axis.", r: [38, 55, 46, 30] },
+    { n: "Contrast injector", j: "The intravenous contrast injector used for contrast studies.", r: [1, 30, 12, 34] },
+    { n: "Drip stand", j: "The drip stand beside the table.", r: [76, 20, 12, 30] }
   ] },
   "ct2n_05.webp": { parts: [
-    { n: "إعادة بناء ثلاثية الأبعاد", j: "إعادة بناء ثلاثية الأبعاد من بيانات المقاطع، هنا للعظام والأوعية.", r: [2, 2, 32, 46] },
-    { n: "مقطع إكليلي", j: "مقطع إكليلي (MPR) من نفس البيانات، يعني إعادة ترتيب المقاطع في أي اتجاه.", r: [2, 50, 32, 46] },
-    { n: "عمود فقري", j: "مقاطع للعمود الفقري بوني نافذة مختلفة.", r: [34, 2, 32, 46] },
-    { n: "صورة أشعة عادية", j: "صورة أشعة عادية للمقارنة، ودي مش مقطعية.", r: [66, 2, 32, 46] },
-    { n: "مقاطع محورية", j: "مقاطع محورية للبطن والحوض بنافذة الأنسجة الرخوة.", r: [34, 50, 32, 46] }
+    { n: "3D reconstruction", j: "A three-dimensional reconstruction from the slice data, here of bone and vessels.", r: [2, 2, 32, 46] },
+    { n: "Coronal slice", j: "A coronal slice by MPR from the same data, which is reordering the slices in any direction.", r: [2, 50, 32, 46] },
+    { n: "Spine", j: "Spine slices on a different window.", r: [34, 2, 32, 46] },
+    { n: "Plain radiograph", j: "A plain radiograph for comparison, and it is not tomographic.", r: [66, 2, 32, 46] },
+    { n: "Axial slices", j: "Axial slices of abdomen and pelvis on a soft tissue window.", r: [34, 50, 32, 46] }
   ] },
   "ct2n_07.webp": { parts: [
-    { n: "المقطع الأول", j: "مقطع محوري للمخ بنافذة الأنسجة الرخوة، والجمجمة بيضا لأنها أكتر كثافة.", r: [2, 8, 47, 84] },
-    { n: "المقطع التاني", j: "مقطع تاني على مستوى مختلف من نفس الفحص.", r: [51, 8, 47, 84] },
-    { n: "قبو الجمجمة", j: "عظام قبو الجمجمة: أعلى كثافة في الصورة.", r: [10, 10, 34, 18] }
+    { n: "First slice", j: "An axial brain slice on a soft tissue window, with the skull white because it is denser.", r: [2, 8, 47, 84] },
+    { n: "Second slice", j: "Another slice at a different level of the same study.", r: [51, 8, 47, 84] },
+    { n: "Skull vault", j: "The bones of the skull vault, the densest structure in the image.", r: [10, 10, 34, 18] }
   ] },
   "ct2n_08.webp": { parts: [
-    { n: "مفصل الحوض", j: "مفصل الحوض في مقطع إكليلي، والعظم أبيض عالي الكثافة.", r: [8, 30, 30, 45] },
-    { n: "المفصل الصناعي", j: "مفصل صناعي معدني: كثافته عالية جداً فبيعمل خطوط امتداد (streak artifact) حواليه.", r: [24, 30, 18, 45] },
-    { n: "الخطوط", j: "الخطوط دي عبارة عن أرتيفاكت من المعدن، وبتشوّه الأنسجة اللي حواليه.", r: [40, 20, 20, 55] }
+    { n: "Hip joint", j: "The hip joint in a coronal slice, with bone white and dense.", r: [8, 30, 30, 45] },
+    { n: "Prosthesis", j: "A metal prosthesis of very high density, which throws streak artifact around it.", r: [24, 30, 18, 45] },
+    { n: "Streaks", j: "Those lines are metal artifact, and they distort the tissue around the implant.", r: [40, 20, 20, 55] }
   ] },
   "ct3n_01.webp": { parts: [
-    { n: "الحلقة الانزلاقية", j: "مسارات معدنية متحدة المركز بتوصل الكهرباء للجزء الدوّار من غير كابل يلتوي.", r: [10, 12, 42, 48] },
-    { n: "الفرش", j: "فرش موصّل بيلمس الحلقات وينقل الكهرباء والبيانات.", r: [22, 30, 20, 22] },
-    { n: "فتحة الحامل", j: "فتحة الحامل (البور) اللي بيعدي منها المريض.", r: [56, 40, 42, 52] }
+    { n: "Slip ring", j: "Concentric metal tracks that carry power to the rotating part without a cable twisting.", r: [10, 12, 42, 48] },
+    { n: "Brushes", j: "Conducting brushes that touch the rings and carry power and data.", r: [22, 30, 20, 22] },
+    { n: "Gantry aperture", j: "The gantry opening, the bore, that the patient passes through.", r: [56, 40, 42, 52] }
   ] },
   "bio1g_mitosis.webp": { parts: [
     { n: "Prophase", j: "The nuclear membrane and endoplasmic reticulum disappear, the chromosomes shorten and thicken, centrosomes move to opposite poles, the nucleolus disappears and spindle fibres form from the poles to the centre.", r: [3, 12, 22, 58] },
