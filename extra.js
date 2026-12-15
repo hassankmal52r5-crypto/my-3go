@@ -1672,6 +1672,6 @@ for(var i=0;i<TR_TERMS.length;i++){var a=TR_TERMS[i][0].replace(/[.*+?^${}()|[\]
 return r;}
 function trWalk(o){if(!o||typeof o!=='object')return;
 if(Array.isArray(o)){for(var i=0;i<o.length;i++)trWalk(o[i]);return;}
-for(var k in o){if(k==='ar'||k==='title_ar'||k==='w'){if(typeof o[k]==='string')o[k]=trFix(o[k]);}else trWalk(o[k]);}}
+for(var k in o){if(k==='ar'||k==='title_ar'){if(typeof o[k]==='string')o[k]=trFix(o[k]);}else trWalk(o[k]);}}
 ['ct1','ct2','ct3','bio1','bio2','bio3','np1','np2','np3','np4','np5','np6','np7','np8','np9','np10','np11','np12','photo1','photo2','photo3','photo4','photo5','photo6','photo7','photo8','photo9','photo10','photo11','photo12','tech1','tech2','tech3','tech4','tech5','tech6','tech7','tech8','tech9','tech10','tech11','tech12','tech13','tech14','tech15','tech16','tech17','tech18','tech19'].forEach(function(lid){if(typeof DATA!=='undefined'&&DATA[lid])trWalk(DATA[lid]);});
 })();
