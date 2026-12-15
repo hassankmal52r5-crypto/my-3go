@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-15T1130";
+const BUILD = "2026-12-15T1145";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
@@ -40,8 +40,9 @@ function pool(items, fn) {
 }
 // Everything the app can ask for: the shell (from a URL the CDN cannot have cached), every script
 // and stylesheet the page references with its exact ?v=, and every lecture the manifest lists.
+const EXTRA = ["summ.js", "dict_ar.json", "ne-mri.js", "ct4data.js", "ne-clark.js"];
 async function fill(cache) {
-  const urls = CORE.concat(REST);
+  let urls = CORE.slice();
   let html = "";
   try {
     const r = await fetch("./index.html?b=" + BUILD, { cache: "no-store" });
@@ -59,6 +60,10 @@ async function fill(cache) {
       }
     }
   } catch (e) {}
+  // If the page could not be read, fall back to the old hand-kept list, so a bad connection during
+  // install still leaves a working offline copy.
+  if (!html) urls = urls.concat(REST);
+  urls = urls.concat(EXTRA);
   // one file per lecture, with the hash the manifest gives it
   try {
     const man = await (await fetch("lec/manifest.js?b=" + BUILD, { cache: "no-store" })).text();
