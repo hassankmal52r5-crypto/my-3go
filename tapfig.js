@@ -471,43 +471,43 @@ window.TAPPARTS = {
     { n: "10 - Interpretation", j: "Reading and interpreting the image.", r: [20, 89, 58, 6] }
   ] },
   "photo2_13.webp": { parts: [
-    { n: "حبيبة هاليد الفضة", j: "حبيبة مسطحة عرضها حوالي 1 ميكرومتر، معلّقة في الجيلاتين — دي الوحدة اللي بتتأثر بالأشعة.", r: [2, 55, 72, 40] },
-    { n: "الشبكة الذرية", j: "تكبير للحبيبة: أيونات فضة (Ag) وبروم (Br) ويود (I) في شبكة — بروميد فضة ويوديد فضة.", r: [26, 2, 70, 46] },
-    { n: "سُمك الحبيبة", j: "سُمكها 0.1 ميكرومتر، يعني أرق بكتير من عرضها.", r: [45, 80, 25, 15] }
+    { n: "Silver halide grain", j: "A flat grain about 1 micrometre across, suspended in gelatin: the unit the radiation acts on.", r: [2, 55, 72, 40] },
+    { n: "Atomic lattice", j: "A magnification of the grain: silver, bromide and iodide ions in a lattice, silver bromide and silver iodide.", r: [26, 2, 70, 46] },
+    { n: "Grain thickness", j: "It is 0.1 micrometre thick, far thinner than it is wide.", r: [45, 80, 25, 15] }
   ] },
   "photo2_16.webp": { parts: [
-    { n: "حبيبات مسطحة", j: "تقنية جديدة: حبيبات هاليد الفضة على شكل قرص مسطح، مش كتل غير منتظمة زي القديمة.", r: [2, 2, 96, 96] },
-    { n: "مقطع مثلث", j: "بعض الحبيبات مقطعها مثلث، والمحاضرة بتذكرها كمثال على الحبيبات المسطحة.", r: [28, 20, 15, 22] },
-    { n: "حبيبة سداسية", j: "السطح الكبير بيخلي الحبيبة تستقبل ضوء أكتر (سرعة أعلى) من غير ما تفقد التفاصيل.", r: [55, 40, 13, 15] }
+    { n: "Flat grains", j: "New technology: silver halide grains shaped as flat tablets, not the irregular lumps of the old type.", r: [2, 2, 96, 96] },
+    { n: "Triangular cross section", j: "Some grains have a triangular cross section, given as an example of the tabular grains.", r: [28, 20, 15, 22] },
+    { n: "Hexagonal grain", j: "The large surface lets the grain capture more light, so it is faster, without losing detail.", r: [55, 40, 13, 15] }
   ] },
   "photo2_22.webp": { parts: [
-    { n: "الطبقة العليا", j: "طبقة جيلاتين رقيقة شفافة بتحمي المستحلب من الخدش وبتدي سطح مناسب للتنظيف.", r: [6, 26, 88, 5] },
-    { n: "المستحلب", j: "حبيبات هاليد الفضة في الجيلاتين — هي اللي بتسجل الصورة.", r: [6, 32, 88, 7] },
-    { n: "القاعدة", j: "بولي إستر سُمكها 0.2 مم؛ بتشيل المستحلب وبتعدي الضوء عشان تشوف الصورة.", r: [6, 42, 88, 40] },
-    { n: "المستحلب التاني", j: "فيلم مزدوج المستحلب: طبقة على كل ناحية، وكل واحدة بتستقبل ضوء من الشاشة اللي جنبها.", r: [6, 82, 88, 7] },
-    { n: "الطبقة العليا التانية", j: "نفس طبقة الحماية على الناحية التانية.", r: [6, 90, 88, 5] }
+    { n: "Supercoat", j: "A thin clear gelatin layer that protects the emulsion from abrasion and gives a suitable surface for cleaning.", r: [6, 26, 88, 5] },
+    { n: "Emulsion", j: "Silver halide grains in gelatin: this is what records the image.", r: [6, 32, 88, 7] },
+    { n: "Base", j: "Polyester 0.2 mm thick; it supports the emulsion and transmits light so the image can be seen.", r: [6, 42, 88, 40] },
+    { n: "Second emulsion", j: "In a double-emulsion film there is a layer on each side, each receiving light from the screen beside it.", r: [6, 82, 88, 7] },
+    { n: "Second supercoat", j: "The same protective layer on the other side.", r: [6, 90, 88, 5] }
   ] },
   "photo2_23.webp": { parts: [
-    { n: "الفيلم", j: "الفيلم اللي بيسجل الصورة، وهو جوه العبوة.", r: [13, 8, 12, 78] },
-    { n: "الورق الأسود", j: "بيمنع النور يوصل للفيلم.", r: [29, 12, 8, 76] },
-    { n: "الورق الداخلي", j: "طبقة ورقية جوه العبوة حوالين الفيلم.", r: [39, 18, 6, 70] },
-    { n: "رقاقة الرصاص", j: "رقيقة رصاص ورا الفيلم بتحمي من الأشعة المرتدة اللي بتعمل ضباب.", r: [50, 22, 6, 66] },
-    { n: "الغلاف الخارجي", j: "غلاف فينيل أو ورق بيقفل العبوة ويمنع النور.", r: [60, 26, 10, 62] }
+    { n: "Film", j: "The film that records the image, inside the packet.", r: [13, 8, 12, 78] },
+    { n: "Black paper", j: "Keeps light from reaching the film.", r: [29, 12, 8, 76] },
+    { n: "Inner paper", j: "A paper layer inside the packet around the film.", r: [39, 18, 6, 70] },
+    { n: "Lead foil", j: "Thin lead behind the film, protecting against back-scatter that would cause fog.", r: [50, 22, 6, 66] },
+    { n: "Outer wrapper", j: "A vinyl or paper wrapper that seals the packet and keeps light out.", r: [60, 26, 10, 62] }
   ] },
   "photo2_24.webp": { parts: [
-    { n: "نمط المعينات", j: "لو الفيلم اتحط بالمقلوب، نقش الرصاص البارز بيبان على الصورة على شكل معينات.", r: [5, 10, 90, 80] },
-    { n: "الأسنان", j: "صورة أسنان داخل الفم بفيلم مباشر من غير شاشة مقوية.", r: [15, 20, 75, 60] },
-    { n: "السهم", j: "بيأشر على أثر الرصاص اللي بيثبت إن الفيلم اتحط بالمقلوب.", r: [2, 78, 11, 14] }
+    { n: "Diamond pattern", j: "If the film is placed backwards, the embossed lead pattern shows on the image as diamonds.", r: [5, 10, 90, 80] },
+    { n: "Teeth", j: "An intra-oral dental image made with direct film and no intensifying screen.", r: [15, 20, 75, 60] },
+    { n: "The arrow", j: "Points to the lead pattern that proves the film was placed backwards.", r: [2, 78, 11, 14] }
   ] },
   "photo3_43.webp": { parts: [
-    { n: "الأشعة الساقطة", j: "عدد الأشعة بيتحدد بالـ mAs: 10 هنا، و5 في الحالتين اللي جنبها.", r: [6, 3, 88, 14] },
-    { n: "تنغستات كالسيوم عادي", j: "سُمك عادي: بتمتص 20% من الأشعة وكفاءة تحويلها 5%، فالسرعة 100.", r: [7, 33, 29, 34] },
-    { n: "تنغستات أتخن مرتين", j: "بنفس الـ mAs بس الشاشة أتخن: بتمتص 40% بدل 20%، فبقت أسرع مرتين (200).", r: [41, 22, 32, 54] },
-    { n: "شاشة أرضية نادرة", j: "نفس السُمك بس كفاءة التحويل 10% بدل 5%، فالسرعة بقت 200 من غير ما نزوّد السُمك.", r: [74, 33, 23, 32] }
+    { n: "Incident rays", j: "The number of rays is set by mAs: 10 here, and 5 in the two cases beside it.", r: [6, 3, 88, 14] },
+    { n: "Ordinary calcium tungstate", j: "Normal thickness: it absorbs 20% of the rays with 5% conversion efficiency, giving speed 100.", r: [7, 33, 29, 34] },
+    { n: "Twice as thick tungstate", j: "Same mAs but a thicker screen: it absorbs 40% instead of 20%, so it is twice as fast, speed 200.", r: [41, 22, 32, 54] },
+    { n: "Rare earth screen", j: "Same thickness but 10% conversion efficiency instead of 5%, so speed is 200 without extra thickness.", r: [74, 33, 23, 32] }
   ] },
   "photo3_33.webp": { parts: [
-    { n: "تعرض مباشر", j: "من غير شاشة: التفاصيل الدقيقة باينة — أعلى دقة مكانية.", r: [3, 18, 46, 62] },
-    { n: "بشاشة مقوية", j: "الشاشة بتبعث الضوء في كل الاتجاهات، فالضوء بينتشر والصورة بتبقى أقل حدة.", r: [50, 18, 46, 62] }
+    { n: "Direct exposure", j: "Without a screen the fine detail is visible: the highest spatial resolution.", r: [3, 18, 46, 62] },
+    { n: "With an intensifying screen", j: "The screen emits light in all directions, the light spreads, and the image is less sharp.", r: [50, 18, 46, 62] }
   ] },
   "photo3_36.webp": { parts: [
     { n: "شاشة تفاصيل", j: "طبقة رقيقة وحبيبات صغيرة: ترابيق العظم الدقيقة باينة.", r: [9, 3, 82, 45] },
