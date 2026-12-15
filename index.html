@@ -422,7 +422,7 @@ window.shPlanOpen=shPlanOpen;
 function shFb(t){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}
 function picker(subj){
  const d=SUBJECTS[subj];
- hdr.innerHTML=`<button class="back" onclick="goHome()">&#8592; All subjects</button><div class="hrow"><h1>${d.name}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p>اختار المحاضرة · pick a lecture</p>`;
+ hdr.innerHTML=`<button class="back" onclick="goHome()">&#8592; All subjects</button><div class="hrow"><h1>${d.name}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p>اختار/ي المحاضرة · pick a lecture</p>`;
  let h=srchCard(subj),stk=0;
  d.titles.forEach((t,i)=>{
   const lid=subj+(i+1), built=!!DATA[lid];
@@ -485,8 +485,8 @@ window.hydrate=hydrate;
 new MutationObserver(hydrate).observe(document.documentElement,{childList:true,subtree:true});
 function learn(sid){
  const d=DATA[sid], s=st(sid);
- if(d.lazy&&!(d.sections&&d.sections.length))return `<div class="card center" dir="rtl"><div style="font-size:40px">⏳</div><h3 style="margin:6px 0">المحاضرة بتتحمّل</h3><p class="small">نص المحاضرة لسه بيوصل. الصور بتيجي بعد كده وحدها.</p><button class="btn ghost" onclick="render()">حدّث</button></div>`;
- let h=`<div class="card rdcard"><div class="rdt"><b>Read aloud · اسمع</b><div class="small" dir="rtl">بيقرا نص المحاضرة الإنجليزي بصوت الموبايل.</div></div><button class="rdbtn${rdKeyOn('lec:'+sid)?' on':''}" id="rdlec" onclick="rdLec('${sid}')">${rdKeyOn('lec:'+sid)?'⏹ وقف القراءة':'🔊 اسمع المحاضرة'}</button></div>`;
+ if(d.lazy&&!(d.sections&&d.sections.length))return `<div class="card center" dir="rtl"><div style="font-size:40px">⏳</div><h3 style="margin:6px 0">المحاضرة بتتحمّل</h3><p class="small">نص المحاضرة لسه بيوصل. الصور بتيجي بعد كده وحدها.</p><button class="btn ghost" onclick="render()">حدّث/ي</button></div>`;
+ let h=`<div class="card rdcard"><div class="rdt"><b>Read aloud · اسمع/ي</b><div class="small" dir="rtl">بيقرا نص المحاضرة الإنجليزي بصوت الموبايل.</div></div><button class="rdbtn${rdKeyOn('lec:'+sid)?' on':''}" id="rdlec" onclick="rdLec('${sid}')">${rdKeyOn('lec:'+sid)?'⏹ وقف القراءة':'🔊 اسمع/ي المحاضرة'}</button></div>`;
  let secIdx=0;
  for(const sec of d.sections){
   const arOn=!!S.lang[sec.id];
@@ -517,13 +517,13 @@ function quiz(sid){
   const p=pct(qscore,Q.length);
   if(p>s.quizBest)s.quizBest=p;
   s.quizAtt++;save();
-  const msg=p>=90?"جامد جوي يا جينو 🔥":p>=70?"كويس، راجع الغلطات 👌":"محتاج مراجعة تانية، بس هتظبط 💪";
+  const msg=p>=90?"جامد جوي يا جينو 🔥":p>=70?"كويس، راجع/ي الغلطات 👌":"محتاج مراجعة تانية، بس هتظبط 💪";
   let h=`<div class="card center"><div class="score-big">${qscore}/${Q.length}</div>
    <p><b>${p}%</b> · ${msg}</p>
    <p class="small">Best score: ${s.quizBest}% · attempts: ${s.quizAtt}</p>
-   <button class="btn" onclick="restartQuiz()">حاول تاني · Retry</button></div>`;
+   <button class="btn" onclick="restartQuiz()">حاول/ي تاني · Retry</button></div>`;
   if(qmiss.length){
-   h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+qmiss.map(m=>`<div class="missed"><b>${m.q}</b><br>Correct: ${m.o[m.a]}<span class="ar" style="display:block;direction:rtl;text-align:right;color:#57534e">${m.w}</span></div>`).join("")+`</div>`;
+   h+=`<div class="card"><b>راجع/ي الأسئلة دي:</b>`+qmiss.map(m=>`<div class="missed"><b>${m.q}</b><br>Correct: ${m.o[m.a]}<span class="ar" style="display:block;direction:rtl;text-align:right;color:#57534e">${m.w}</span></div>`).join("")+`</div>`;
   }
   return h;
  }
@@ -851,7 +851,7 @@ function revText(lecs){
 function revLabel(w,it){
  if(it.label&&!it.auto&&!it.lecs)return it.label;
  const l=revLecs(w,it);
- if(!l.length)return "مراجعة الأسبوع: لساته مفيش محاضرات متعلّم عليها «تم» (أو اختار المحاضرات من تعديل اليوم)";
+ if(!l.length)return "مراجعة الأسبوع: لساته مفيش محاضرات متعلّم عليها «تم» (أو اختار/ي المحاضرات من تعديل اليوم)";
  return "مراجعة الأسبوع: "+revText(l).join(" + ")+" · "+l.length+(l.length===1?" lecture":" lectures")+" (كويز + تسميع)";
 }
 function planStats(){
@@ -923,7 +923,7 @@ function planView(){
   lateL.forEach(x=>{
    const s=x.it,lid=s.s+(s.l+1),inApp=!!DATA[lid];
    h+=`<div class="sess late"><div class="dot" style="background:#dc2626"></div><div class="si"><span class="ltag">متأخرة</span>${SUBJECTS[s.s].name} - Lec ${s.l+1}: ${LECTURES[s.s][s.l]}<small>من أسبوع ${x.w} · ${DAYS.find(d=>d[0]===x.jd)[1]}</small></div>
-    ${inApp?`<button class="chk" style="background:var(--grad);color:#fff;border:0" onclick="goLec('${lid}')">افتح</button>`:''}
+    ${inApp?`<button class="chk" style="background:var(--grad);color:#fff;border:0" onclick="goLec('${lid}')">افتح/ي</button>`:''}
     <button class="chk" onclick="planToggleLate(${x.w},${x.jd},${x.i})">تم</button></div>`;
   });
   if(!list.length&&!lateL.length)h+=`<div class="small" style="margin:8px 0">مفيش جلسات - راحة 😌</div>`;
@@ -932,7 +932,7 @@ function planView(){
    const lid=s.s+(s.l+1);
    const inApp=(s.s!=="rev"&&DATA[lid]);
    h+=`<div class="sess ${s.done?'done':''}"><div class="dot"></div><div class="si">${label}<small>${s.s==="rev"?"مراجعة أسبوعية":(inApp?"موجودة في التطبيق ✅":"")}</small>${(LI.from[planWeek+"|"+jsd+"|"+i]&&!s.done)?`<small class="lnote">متأخرة ← ظاهرة في أسبوع ${LI.from[planWeek+"|"+jsd+"|"+i].w} يوم ${DAYS.find(d=>d[0]===LI.from[planWeek+"|"+jsd+"|"+i].jd)[1]}</small>`:""}</div>
-    ${inApp?`<button class="chk" style="background:var(--grad);color:#fff;border:0" onclick="goLec('${lid}')">افتح</button>`:''}
+    ${inApp?`<button class="chk" style="background:var(--grad);color:#fff;border:0" onclick="goLec('${lid}')">افتح/ي</button>`:''}
     <button class="chk" onclick="planToggle(${jsd},${i})">${s.done?'✓':'تم'}</button>
     <button class="del" onclick="planDel(${jsd},${i})">حذف</button></div>`;
   });
@@ -963,12 +963,12 @@ window.planAdd=planAdd;
 function subjOpts(sel){return Object.keys(SUBJECTS).map(k=>`<option value="${k}"${k===sel?' selected':''}>${SUBJECTS[k].name}</option>`).join("")}
 function planEditorHTML(jsd){
  const e=planEdit,fri=(jsd===5);
- let h=`<div class="addbox" style="border:2px solid #fbbf24"><div class="small" dir="rtl" style="text-align:right;margin-bottom:6px">${fri?"مراجعة الجمعة: اختار المحاضرات اللي عاوز تراجعها (الافتراضي: اللي علّمت عليها «تم» الأسبوع ده).":"اختار عدد المحاضرات واللي هتذاكرها اليوم دا. احذف صف أو ضيف صف."}</div>`;
+ let h=`<div class="addbox" style="border:2px solid #fbbf24"><div class="small" dir="rtl" style="text-align:right;margin-bottom:6px">${fri?"مراجعة الجمعة: اختار/ي المحاضرات اللي عاوز تراجعها (الافتراضي: اللي علّمت عليها «تم» الأسبوع ده).":"اختار/ي عدد المحاضرات واللي هتذاكرها اليوم دا. احذف/ي صف أو ضيف/ي صف."}</div>`;
  e.rows.forEach((r,i)=>{
   h+=`<div style="display:flex;gap:6px;margin:6px 0;align-items:center"><select style="flex:1;min-width:0" onchange="planEditSet(${i},'s',this.value)">${subjOpts(r.s)}</select><select style="flex:1.4;min-width:0" onchange="planEditSet(${i},'l',this.value)">${LECTURES[r.s].map((l,j)=>`<option value="${j}"${j===r.l?' selected':''}>Lec ${j+1}: ${l}</option>`).join("")}</select><button class="del" onclick="planEditDel(${i})">حذف</button></div>`;
  });
  if(!e.rows.length)h+=`<div class="small" style="margin:6px 0">${fri?"مفيش محاضرات مختارة، هتتبني تلقائي من اللي علّمت عليه «تم».":"اليوم دا هيبقى راحة."}</div>`;
- h+=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="chk" onclick="planEditAdd()">+ محاضرة</button>${fri?`<button class="chk" onclick="planEditAuto()">رجّع تلقائي</button>`:''}<button class="btn" style="flex:1;padding:8px" onclick="planEditSave()">حفظ</button><button class="chk" onclick="planEditCancel()">إلغاء</button></div></div>`;
+ h+=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="chk" onclick="planEditAdd()">+ محاضرة</button>${fri?`<button class="chk" onclick="planEditAuto()">رجّع/ي تلقائي</button>`:''}<button class="btn" style="flex:1;padding:8px" onclick="planEditSave()">حفظ</button><button class="chk" onclick="planEditCancel()">إلغاء</button></div></div>`;
  return h;
 }
 function planEditOpen(jsd){
@@ -1006,46 +1006,46 @@ window.planDel=planDel;
 
 /* ---------- guided tour ---------- */
 const TOUR=[
- {go:null,sel:null,text:"أهلاً بيك في My 3go يا خوي! دي جولة سريعة على كل المميزات. دقيقة واحدة بس."},
- {go:"home",sel:".subj",text:"كل بطاقة مادة فيها محاضرات كاملة: شرح ودكتور غاضب ولعبة غلطة وتسميع ونوتس وتقدم. دوس على المادة تفتح قائمة المحاضرات."},
- {go:"home",sel:".dockbg .heatbtn",text:"خريطة قوتك 🌡️ (دايرة تحت): صف لكل مادة وخانة لكل محاضرة بلون من إجاباتك المسجلة: أخضر بتجاوب صح، أحمر بتغلط، رمادي لسّا مافيش إجابات. دوس على رقم يفتح المحاضرة. الألوان بتتحدث مع كل إجابة في الدكتور والأسئلة."},
+ {go:null,sel:null,text:"أهلاً بيك/ي في My 3go! دي جولة سريعة على كل المميزات. دقيقة واحدة بس."},
+ {go:"home",sel:".subj",text:"كل بطاقة مادة فيها محاضرات كاملة: شرح ودكتور غاضب ولعبة غلطة وتسميع ونوتس وتقدم. دوس/ي على المادة تفتح قائمة المحاضرات."},
+ {go:"home",sel:".dockbg .heatbtn",text:"خريطة قوتك 🌡️ (دايرة تحت): صف لكل مادة وخانة لكل محاضرة بلون من إجاباتك المسجلة: أخضر بتجاوب صح، أحمر بتغلط، رمادي لسّا مافيش إجابات. دوس/ي على رقم يفتح المحاضرة. الألوان بتتحدث مع كل إجابة في الدكتور والأسئلة."},
  {go:"home",sel:".dockbg .weakbtn",text:"أضعف 10 ⏱️ (دايرة تحت جنب My 3go): 10 أسئلة من أكتر الأسئلة اللي بتغلط فيها (من تسجيل إجاباتك)، وعندك 60 ثانية. لو لسّا معندكش أسئلة ضعيفة كفاية بيكمل بأسئلة عشوائية وبيقولك. كل إجابة صح بتديك XP، وفي الآخر بتشوف الغلط والإجابة الصح."},
- {go:"home",sel:".dockbg .dexbtn",text:"Radi-dex 🧬 (دايرة تحت): كارت لكل محاضرة. الكارت بيتفتح لما تخلّص المحاضرة (🔒 قبلها). دوس على كارت مفتوح تشوف أهم كلماته العلمية ومعناها بالعربي. الكلمات اتاخدت من نص المحاضرة نفسه."},
- {go:"plan",sel:".shplanbtn",text:"📤 شارك خطتي: الزرار دا في صفحة جدول المذاكرة بيطلعلك ملخص نصي للخطة: إنت في الأسبوع الكام من 7، كام جلسة خلصت من كام، وجلسات كل أسبوع بالأيام وعلامة ✓ على اللي خلص. دوس نسخ وبعدين Paste في الشات. النص بيتنسخ على جهازك بس ومفيش حاجة بتتبعت لوحدها. دوس برا الصندوق يقفل."},
+ {go:"home",sel:".dockbg .dexbtn",text:"Radi-dex 🧬 (دايرة تحت): كارت لكل محاضرة. الكارت بيتفتح لما تخلّص المحاضرة (🔒 قبلها). دوس/ي على كارت مفتوح تشوف/ي أهم كلماته العلمية ومعناها بالعربي. الكلمات اتاخدت من نص المحاضرة نفسه."},
+ {go:"plan",sel:".shplanbtn",text:"📤 شارك خطتي: الزرار دا في صفحة جدول المذاكرة بيطلعلك ملخص نصي للخطة: إنت/ي في الأسبوع الكام من 7، كام جلسة خلصت من كام، وجلسات كل أسبوع بالأيام وعلامة ✓ على اللي خلص. دوس/ي نسخ وبعدين Paste في الشات. النص بيتنسخ على جهازك بس ومفيش حاجة بتتبعت لوحدها. دوس/ي برا الصندوق يقفل."},
  {go:"home",sel:".dockbg .chest",text:"صندوق اليوم 🎁 (دايرة تحت): مرة كل يوم تفتحه وتختار واحدة من 3 جوايز: ⚡ XP ×2 لمدة ساعة، 🛡️ حماية الستريك (تسامحك يوم واحد في فتح الصندوق)، 💡 تلميح مجاني (في سؤال الدكتور يشيل إجابة غلط)، أو 📖 كلمة علمية بمعناها. الـXP بتاخده على كل إجابة صح (10 للدكتور والكويز، 5 للتسميع) وبيظهر جوّه صندوق اليوم لمّا تفتحه."},
- {go:"subj:ct",sel:".subj",text:"صفحة المحاضرات: كل محاضرة متضافة بتظهر بمحتواها. دوس على المحاضرة تفتحها."},
- {go:"subj:ct",sel:".subj.locked",text:"المحاضرات بتتفتح بالترتيب في كل مادة: المحاضرة 1 مفتوحة، والباقي عليه 🔒 لحد ما تخلّص امتحان (Doctor) المحاضرة اللي قبلها بـ 85% أو أكتر وكمان تعدّي البوس 👹 بتاعها (تاب بوس: اشرحها بدماغك، وبيتفتح بعد الدكتور 85% وبتعدّيه بالدرجة الكاملة بس). كل المحاضرات بدأت من الأول بالنظام دا. اللي خلصتها بتاخد 🔥 ستريك بتكبر مع كل محاضرة جديدة تخلصها (دوس على النار تشوف الستريك) وبتفضل مفتوحة. ولو كان عندك ستريك وطلعت من امتحان المحاضرة بأقل من 85% الدكتور يعمل للشعلة جنازة 🪦 وروست حداد (رمزي، المحاضرات المفتوحة بتفضل مفتوحة). لو دست على مقفولة هتظهر رسالة بتقولك إيه المطلوب."},
- {go:"subj:ct",sel:".rcbadge",text:"بادج 🔁 «فيه ريكول للمحاضرة دي»: بتظهر جنب اسم المحاضرة لمّا يجي ميعاد مراجعتها (بعد 3 أيام من أول مذاكرة، وبعدها 7 و14 و30 يوم). دوس عليها تفتحلك تبويب Recall، وأول ما تخلّص التسميع للآخر بتختفي لحد الميعاد الجاي. من غير إشعارات ولا صوت."},
+ {go:"subj:ct",sel:".subj",text:"صفحة المحاضرات: كل محاضرة متضافة بتظهر بمحتواها. دوس/ي على المحاضرة تفتحها."},
+ {go:"subj:ct",sel:".subj.locked",text:"المحاضرات بتتفتح بالترتيب في كل مادة: المحاضرة 1 مفتوحة، والباقي عليه 🔒 لحد ما تخلّص امتحان (Doctor) المحاضرة اللي قبلها بـ 85% أو أكتر وكمان تعدّي البوس 👹 بتاعها (تاب بوس: اشرحها بدماغك، وبيتفتح بعد الدكتور 85% وبتعدّيه بالدرجة الكاملة بس). كل المحاضرات بدأت من الأول بالنظام دا. اللي خلصتها بتاخد 🔥 ستريك بتكبر مع كل محاضرة جديدة تخلصها (دوس/ي على النار تشوف/ي الستريك) وبتفضل مفتوحة. ولو كان عندك ستريك وطلعت من امتحان المحاضرة بأقل من 85% الدكتور يعمل للشعلة جنازة 🪦 وروست حداد (رمزي، المحاضرات المفتوحة بتفضل مفتوحة). لو دست على مقفولة هتظهر رسالة بتقولك إيه المطلوب."},
+ {go:"subj:ct",sel:".rcbadge",text:"بادج 🔁 «فيه ريكول للمحاضرة دي»: بتظهر جنب اسم المحاضرة لمّا يجي ميعاد مراجعتها (بعد 3 أيام من أول مذاكرة، وبعدها 7 و14 و30 يوم). دوس/ي عليها تفتحلك تبويب Recall، وأول ما تخلّص التسميع للآخر بتختفي لحد الميعاد الجاي. من غير إشعارات ولا صوت."},
  {go:["ct1","learn"],sel:".tabs",text:"التبويبات السبعة جوّه كل محاضرة: Learn للشرح، Notes لمراجعة سريعة، Doctor للاختبار (بدل الكويز)، Recall للتسميع، Mistake للعبة امسك الغلطة، بوس 👹 (اشرحها بدماغك) هوّ البوس اللي لازم تعدّيه عشان المحاضرة الجاية تتفتح، Progress لمتابعة مستواك."},
  {go:["ct1","learn"],sel:".langbtn",text:"سويتش اللغة: حرّكه لناحية ع يظهر الترجمة العربية تحت كل فقرة إنجليزي في السكشن دا بس، وارجعه EN يرجع إنجليزي بس."},
- {go:["ct1","learn"],sel:".chip",text:"المصطلحات المهمة آخر كل سكشن: دوس على المصطلح يظهر تعريفه إنجليزي وعربي."},
+ {go:["ct1","learn"],sel:".chip",text:"المصطلحات المهمة آخر كل سكشن: دوس/ي على المصطلح يظهر تعريفه إنجليزي وعربي."},
  {go:["ct1","learn"],sel:".svgfig",text:"الرسومات دي 2D مسطّحة بتشرح الخلية والأنسجة والمخ والجانتري. الأرقام الصفرا على الرسمة بتفسرها القايمة تحتها."},
- {go:["ct1","learn"],sel:".svgfig",text:"الرسومات التوضيحية (2D) كمان: دوس على الرسمة أو زرار «⤢ Zoom» تفتح على الشاشة كلها بحجم كبير، حرّكها بإصبعك وكبّرها بزراري + و −."},
- {go:["ct1","learn"],sel:".pic",text:"صور من سلايدات المحاضرة: أشعة وصور أجهزة ورسومات حقيقية من السلايدات نفسها وسط السكاشن (مش كل محاضرة فيها صور). دوس على الصورة تفتح بالحجم الكبير، حرّكها بإصبعك وكبّرها بزراري + و −."},
- {go:["ct1","notes"],sel:".nlist",text:"تبويب Notes (قبل الكويز): مراجعة سريعة، بيطلّعلك لوحده أهم نقاط المحاضرة مترتبة بالأهمية (★ الأهم الأول)، من غير ما تكتب حاجة. زرار «الأهم بس» يعرضلك أهم النقاط بس، ولو دوست «عرض الكل» تشوف الباقي والمصطلحات الأساسية."},
+ {go:["ct1","learn"],sel:".svgfig",text:"الرسومات التوضيحية (2D) كمان: دوس/ي على الرسمة أو زرار «⤢ Zoom» تفتح على الشاشة كلها بحجم كبير، حرّكها بإصبعك وكبّرها بزراري + و −."},
+ {go:["ct1","learn"],sel:".pic",text:"صور من سلايدات المحاضرة: أشعة وصور أجهزة ورسومات حقيقية من السلايدات نفسها وسط السكاشن (مش كل محاضرة فيها صور). دوس/ي على الصورة تفتح بالحجم الكبير، حرّكها بإصبعك وكبّرها بزراري + و −."},
+ {go:["ct1","notes"],sel:".nlist",text:"تبويب Notes (قبل الكويز): مراجعة سريعة، بيطلّعلك لوحده أهم نقاط المحاضرة مترتبة بالأهمية (★ الأهم الأول)، من غير ما تكتب حاجة. زرار «الأهم بس» يعرضلك أهم النقاط بس، ولو دوست/ي «عرض الكل» تشوف/ي الباقي والمصطلحات الأساسية."},
  {go:["ct1","quiz"],sel:".card",text:"تبويب Doctor (كان الكويز): أسئلة المحاضرة دي اختيار من متعدد، الدكتور يحكم على كل إجابة ويرد بروست، وبعد كل إجابة الشرح بالعربي. في الآخر درجتك وأفضل نتيجة وعدد المحاولات للمحاضرة دي لوحدها، وقايمة الأسئلة اللي غلطت فيها. وفيه نفس رد الدكتور: بيتجنن على كل صح وبيفرح ويتريّق على كل غلط."},
- {go:["ct1","recall"],sel:".card",text:"التسميع: جاوب من دماغك الأول، وبعدين اعرض الإجابة النموذجية وقارن وقيّم نفسك."},
+ {go:["ct1","recall"],sel:".card",text:"التسميع: جاوب/ي من دماغك الأول، وبعدين اعرض/ي الإجابة النموذجية وقارن وقيّم نفسك."},
  {go:["ct1","err"],sel:".card",text:"تبويب Mistake (امسك الغلطة): معلومة من المحاضرة دي، ساعات بيتغير فيها رقم عمدًا. جول صح أو فيها غلط، ولو في غلطة بتشوف الرقم الأصلي. لو غلطت بيتريق عليك بجملة مختلفة كل مرة، ولو صح بيحترمك على مضض. الأقسام اللي معلوماتها من غير أرقام مش بتظهر هِنا."},
- {go:["ct1","tb"],sel:".card",text:"تبويب بوس 👹 (اشرحها بدماغك): البوس بتاع المحاضرة (بيتقفل لحد ما تعدّي امتحان الدكتور 85%). 8 مفاهيم من المحاضرة، كل واحد تحته 3 شروحات: واحد صح من السلايد والتانيين فيهم غلطة (رقم أو كلمة اتغيّرت أو شرح مصطلح شبهه). دوس على الصح من غير كتابة، وبعد الاختيار بيقولك ليه الباقيين غلط. لازم الدرجة الكاملة 100% (8 من 8، ولو غلطت في واحد بتعيد بأسئلة جديدة). بعد ما تعدّي البوس بالكامل وامتحان الدكتور 85% المحاضرة اللي بعدها تتفتح 🔓."},
+ {go:["ct1","tb"],sel:".card",text:"تبويب بوس 👹 (اشرحها بدماغك): البوس بتاع المحاضرة (بيتقفل لحد ما تعدّي امتحان الدكتور 85%). 8 مفاهيم من المحاضرة، كل واحد تحته 3 شروحات: واحد صح من السلايد والتانيين فيهم غلطة (رقم أو كلمة اتغيّرت أو شرح مصطلح شبهه). دوس/ي على الصح من غير كتابة، وبعد الاختيار بيقولك ليه الباقيين غلط. لازم الدرجة الكاملة 100% (8 من 8، ولو غلطت في واحد بتعيد بأسئلة جديدة). بعد ما تعدّي البوس بالكامل وامتحان الدكتور 85% المحاضرة اللي بعدها تتفتح 🔓."},
  {go:["ct1","prog"],sel:".card",text:"صفحة التقدم: كام سؤال خلصت في كل جزء من المحاضرة دي، وأفضل درجة كويز، وعدد المحاولات. التقدم بيتسجل على جهازك دا بس."},
- {go:"plan",sel:".card",text:"جدول المذاكرة: خطة مقترحة جاهزة لكل المواد الخمسة (حوالي 10 محاضرات في الأسبوع من السبت للخميس والجمعة مراجعة)، علامة «اليوم» بتتحرك لوحدها حسب التاريخ، وتقدر تضيف وتمسح وتعلّم الجلسة لمّا تخلصها. والمحاضرات الموجودة في التطبيق ليها زرار (افتح) يوديك عليها على طول."},
+ {go:"plan",sel:".card",text:"جدول المذاكرة: خطة مقترحة جاهزة لكل المواد الخمسة (حوالي 10 محاضرات في الأسبوع من السبت للخميس والجمعة مراجعة)، علامة «اليوم» بتتحرك لوحدها حسب التاريخ، وتقدر تضيف وتمسح وتعلّم الجلسة لمّا تخلصها. والمحاضرات الموجودة في التطبيق ليها زرار (افتح/ي) يوديك عليها على طول."},
  {go:"plan",sel:".sess.late",text:"المحاضرات المتأخرة: لو أسبوع خلص وفي محاضرة مش متعلّم عليها «تم»، بتظهر الأسبوع اللي بعده في نفس يوم محاضرة نفس المادة، بعلامة حمرا «متأخرة» ومكتوب منين جت. علّمها «تم» وتختفي. ولو المادة مفيهاش محاضرات تانية، بتظهر في أقرب يوم باقي."},
  {go:"plan",sel:".editday",text:"زرار «تعديل اليوم»: غيّر عدد محاضرات اليوم دا وإختار أنهي محاضرات بالظبط. وفي يوم الجمعة، المراجعة بتتبني من المحاضرات اللي علّمت عليها «تم» الأسبوع دا، وتقدر تعدّلها بإيدك."},
-  {go:"home",sel:".labcard",text:"زرار My 3go (الدايرة الزرقا تحت في النص): بوابة أدوات المذاكرة التجريبية في النسخة دي بس: مراجعة ذكية، إنقاذ ليلة الامتحان، تحدي 60 ثانية، وضع الطوارئ، خريطة الأخطاء، وعدّاد الامتحان. دوس عليها تفتح المعمل."},
+  {go:"home",sel:".labcard",text:"زرار My 3go (الدايرة الزرقا تحت في النص): بوابة أدوات المذاكرة التجريبية في النسخة دي بس: مراجعة ذكية، إنقاذ ليلة الامتحان، تحدي 60 ثانية، وضع الطوارئ، خريطة الأخطاء، وعدّاد الامتحان. دوس/ي عليها تفتح المعمل."},
  {go:"lab",sel:".lab-srs",text:"مراجعة النهاردة (Spaced repetition): أي سؤال بتجاوبه في الكويز أو التسميع بيتسجل. الغلط بيرجعلك بسرعة والصح بيتباعد (يوم، 2، 4، 8، 16). الزرار بيفتحلك الأسئلة المستحقة النهاردة، ولو مفيش بيدّيك 10 أسئلة جديدة."},
- {go:"lab",sel:".lab-rescue",text:"إنقاذ ليلة الامتحان: اختار المادة وتبدأ جلسة 10 دقايق بالظبط على نقط ضعفك (الأسئلة اللي غلطت فيها الأول). العدّاد فوق، ولما يخلص بتشوف نتيجتك والأسئلة اللي تراجعها."},
+ {go:"lab",sel:".lab-rescue",text:"إنقاذ ليلة الامتحان: اختار/ي المادة وتبدأ جلسة 10 دقايق بالظبط على نقط ضعفك (الأسئلة اللي غلطت فيها الأول). العدّاد فوق، ولما يخلص بتشوف نتيجتك والأسئلة اللي تراجعها."},
  {go:"lab",sel:".lab-trap",text:"بنك الفخاخ: أي سؤال اختيار من متعدد غلطت فيه (في الدكتور أو المراجعة أو غيرهم) بيتسجل كفخ باختيارك الغلط، ويرجعلك بعد يوم ثم 3 ثم 7 ثم 14. لمّا يرجع بيتعلّم 🪤، وبعد ما تحله بيبيّنلك الفخ اللي وقعت فيه. 4 مرات صح ورا بعض والفخ بيتشال."},
- {go:"lab",sel:".lab-blitz",text:"تحدي الـ60 ثانية: اختار المادة وجاوب أكبر عدد صح في دقيقة. الإجابة بتتحسب وتنتقل للسؤال اللي بعده لوحدها، وأفضل رقم ليك بيتحفظ لكل مادة."},
- {go:"lab",sel:".lab-emerg",text:"وضع الطوارئ: اختار المادة تظهرلك أهم 20 نقطة فيها (من الـNotes، الأهم أولاً حسب ظهورها في الكويز والتسميع). دوس على أي نقطة تظهر إجابتها."},
+ {go:"lab",sel:".lab-blitz",text:"تحدي الـ60 ثانية: اختار/ي المادة وجاوب أكبر عدد صح في دقيقة. الإجابة بتتحسب وتنتقل للسؤال اللي بعده لوحدها، وأفضل رقم ليك بيتحفظ لكل مادة."},
+ {go:"lab",sel:".lab-emerg",text:"وضع الطوارئ: اختار/ي المادة تظهرلك أهم 20 نقطة فيها (من الـNotes، الأهم أولاً حسب ظهورها في الكويز والتسميع). دوس/ي على أي نقطة تظهر إجابتها."},
  {go:"lab:map",sel:".labmap",text:"خريطة الأخطاء: لكل مادة أضعف 3 محاضرات حسب إجاباتك (عدد الغلط والدقة)، وتحت كل واحدة زرار «تمرّن على أخطائها» يفتحلك الأسئلة اللي غلطت فيها بس."},
- {go:"lab:exam",sel:".labexam",text:"عدّاد الامتحان: دخّل تاريخ امتحان كل مادة (التطبيق مش بيخمّن تواريخ). بعدها بتظهر الأيام الباقية وخطة النهاردة: كام محاضرة تذاكرها من كل مادة، مرتبة حسب أقرب امتحان وأقل تقدم، وكل محاضرة ليها زرار «افتح»."},
+ {go:"lab:exam",sel:".labexam",text:"عدّاد الامتحان: دخّل/ي تاريخ امتحان كل مادة (التطبيق مش بيخمّن تواريخ). بعدها بتظهر الأيام الباقية وخطة النهاردة: كام محاضرة تذاكرها من كل مادة، مرتبة حسب أقرب امتحان وأقل تقدم، وكل محاضرة ليها زرار «افتح/ي»."},
  {go:"lab",sel:".lab-lvl",text:"مستواك وأوسمتك: لقب بيتغير مع نقطك (من «طالب مستجد» لحد «عفريت الأشعة»، 10 مستويات) وتحته تريقة على مستواك، ونقط من إجاباتك الصح ونقط الألعاب، ومستوى السرعة من أفضل تحدي 60 ثانية. الأوسمة الرمادي لسّا مقفولة وتحت كل واحد شرطه."},
- {go:"lab",sel:".lab-doc",text:"الدكتور الغاضب: اختار المادة وهيسألك 8 أسئلة اختيار من متعدد من بنك الكويز، ويحكم على كل إجابة فورًا ويرد عليك بروست، ومزاجه بيتغير حسب أدائك. لو جاوبت صح بيتجنن وكل صح ورا بعض بيزود هيستيريا، ولو غلطت بيفرح بغلطتك ويتريّق عليك ويهزقك. وكل غلطة ورا بعض بتزود عصبيته."},
+ {go:"lab",sel:".lab-doc",text:"الدكتور الغاضب: اختار/ي المادة وهيسألك 8 أسئلة اختيار من متعدد من بنك الكويز، ويحكم على كل إجابة فورًا ويرد عليك بروست، ومزاجه بيتغير حسب أدائك. لو جاوبت صح بيتجنن وكل صح ورا بعض بيزود هيستيريا، ولو غلطت بيفرح بغلطتك ويتريّق عليك ويهزقك. وكل غلطة ورا بعض بتزود عصبيته."},
  {go:"lab",sel:".lab-mock",text:"امتحان تجريبي لكل مادة: أسئلة المادة دي بس بتايمر، وتقدر تغير العدد والمدة. في الآخر درجتك وتحليل كل محاضرة والأسئلة اللي غلطت فيها."},
  {go:"lab",sel:".lab-err",text:"مناظرة امسك الغلطة: معلومة من المحاضرة، ساعات بيتغير فيها رقم عمدًا. جول صح أو فيها غلط، ولو في غلطة بتشوف الرقم الأصلي."},
- {go:"lab",sel:".lab-off",text:"جاهز أوفلاين: زرار «افحص» يتأكد إن ملفات التطبيق متخزنة على موبايلك، و«حدّث التخزين» يعيد تحميلها (محتاج نت)."},
+ {go:"lab",sel:".lab-off",text:"جاهز أوفلاين: زرار «افحص/ي» يتأكد إن ملفات التطبيق متخزنة على موبايلك، و«حدّث/ي التخزين» يعيد تحميلها (محتاج نت)."},
  {go:["ct1","learn"],sel:".jitem",text:"النكت: لو القسم فيه نكتة أو تفكيرة مصرية، بتلاقيها تحت القسم دا بالذات (تحت السلايد اللي مربوطة بيه) ومعاها المعلومة الأصلية. الأقسام اللي مالهاش نكتة مفيهاش حاجة."},
- {go:"home",sel:null,text:"خلصت الجولة! تجدر تعيدها في أي وقت من زرار (؟ جولة) فوق. بالتوفيق في المذاكرة يا جينو يا بيه، وربنا يفتحها في وشك 💪"},
+ {go:"home",sel:null,text:"خلصت الجولة! تقدر/ي تعيدها في أي وقت من زرار (؟ جولة) فوق. بالتوفيق في المذاكرة 💪"},
 ];
 let tourI=0;
 function tourStart(){tourI=0;showTourStep()}
@@ -1182,19 +1182,19 @@ function runView(){
  if(!R)return `<div class="card center">مفيش جلسة شغالة.</div>`;
  if(R.done||R.k>=R.keys.length){
   const p=pct(R.score,R.n);
-  let h=`<div class="card center"><div class="score-big">${R.score}/${R.n}</div><p><b>${p}%</b> · ${R.n?(p>=80?"جامد جوي 🔥":p>=60?"كويس، كمّل 👌":"محتاج مراجعة، بس هتظبط 💪"):"لساته ما جاوبتش حاجة"}</p>`;
+  let h=`<div class="card center"><div class="score-big">${R.score}/${R.n}</div><p><b>${p}%</b> · ${R.n?(p>=80?"جامد جوي 🔥":p>=60?"كويس، كمّل/ي 👌":"محتاج مراجعة، بس هتظبط 💪"):"لساته ما جاوبتش حاجة"}</p>`;
   if(R.mode==="blitz")h+=`<p>${R.newBest?"🏆 رقم قياسي جديد!":"أفضل رقم ليك"}: <b>${LB().best60[R.sj]||0}</b> إجابة صح في 60 ثانية</p>`;
   h+=`<button class="btn" onclick="labAgain()">كمان مرة</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`;
-  if(R.wrong.length){h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+R.wrong.map(it=>`<div class="missed"><b>${it.q}</b><br>${it.o?"Correct: "+it.o[it.a]:it.ans}${it.w?`<span class="ar" style="display:block;direction:rtl;text-align:right">${it.w}</span>`:""}</div>`).join("")+`</div>`}
+  if(R.wrong.length){h+=`<div class="card"><b>راجع/ي الأسئلة دي:</b>`+R.wrong.map(it=>`<div class="missed"><b>${it.q}</b><br>${it.o?"Correct: "+it.o[it.a]:it.ans}${it.w?`<span class="ar" style="display:block;direction:rtl;text-align:right">${it.w}</span>`:""}</div>`).join("")+`</div>`}
   return h}
  const it=itemOf(R.keys[R.k]);
  let h=`<div class="card">`+cardTop()+`<div class="small">${DATA[it.lid].name} · ${DATA[it.lid].lec}</div><div class="q">${it.q}</div>`;
- {const tp=(LB().traps||{})[R.keys[R.k]];if(tp&&!R.lock)h+=`<div class="small" dir="rtl" style="margin:4px 0;color:#b45309">🪤 سؤال فخ: وقعت فيه قبل إكده. ركّز!</div>`;if(tp&&R.lock&&it.o&&tp.p!==it.a&&R.sel!==tp.p)h+=`<div class="small" dir="rtl" style="color:#b45309">الفخ كان: «${it.o[tp.p]}»</div>`}
+ {const tp=(LB().traps||{})[R.keys[R.k]];if(tp&&!R.lock)h+=`<div class="small" dir="rtl" style="margin:4px 0;color:#b45309">🪤 سؤال فخ: وقعت فيه قبل إكده. ركّز/ي!</div>`;if(tp&&R.lock&&it.o&&tp.p!==it.a&&R.sel!==tp.p)h+=`<div class="small" dir="rtl" style="color:#b45309">الفخ كان: «${it.o[tp.p]}»</div>`}
  if(it.t==="q"){
   it.o.forEach((op,i)=>{let c="opt";if(R.lock){if(i===it.a)c+=" ok";else if(i===R.sel)c+=" bad"}h+=`<button class="${c}" ${R.lock?"disabled":""} onclick="labAns(${i})">${op}</button>`});
   if(R.lock){const right=R.sel===it.a;h+=`<div class="fb ${right?"ok":"bad"}">${right?"✅ Correct":"❌ Not quite"}<span class="ar">${it.w||""}</span></div>${right?"":`<div class="small" dir="rtl" style="color:#b45309;margin-top:4px">🪤 اتسجل في بنك الفخاخ، هيرجعلك بعد يوم.</div>`}`;if(R.mode!=="blitz")h+=`<button class="btn" onclick="labNext()">التالي</button>`}
  }else{
-  if(!R.show)h+=`<button class="btn" onclick="labShow()">اعرض الإجابة</button>`;
+  if(!R.show)h+=`<button class="btn" onclick="labShow()">اعرض/ي الإجابة</button>`;
   else h+=`<div class="fb ok" style="direction:ltr;text-align:left">${it.ans}${it.w?`<span class="ar">${it.w}</span>`:""}</div><div class="tn2"><button class="btn" onclick="labGrade(1)">عرفتها ✅</button><button class="btn ghost" onclick="labGrade(0)">ماعرفتهاش ❌</button></div>`;
  }
  return h+`</div>`}
@@ -1220,19 +1220,19 @@ window.goLabTo=function(x){cur=x;render();window.scrollTo(0,0)};
 function sbtn(fn,all){return `<div class="lgrid">`+(all?`<button class="lbtn" onclick="${fn}('all')">كل المواد</button>`:"")+SUBJ.map(s=>`<button class="lbtn" onclick="${fn}('${s}')">${SUBJECTS[s].short}</button>`).join("")+`</div>`}
 function hub(){
  const due=dueKeys("all").length,tot=Object.keys(LB().srs).length;
- let h=`<div class="card lab-srs"><h3 style="margin-top:0">🔁 مراجعة النهاردة <span class="small">Spaced repetition</span></h3><p class="small" dir="rtl">الأسئلة اللي غلطت فيها بترجع بسرعة، واللي بتجاوبها صح بتتباعد (يوم، 2، 4، 8، 16). مستحق النهاردة: <b>${due}</b> من ${tot} سؤال متسجل.</p><button class="btn" onclick="labGo('srs','all')">${due?"ابدأ المراجعة":"ابدأ 10 أسئلة جديدة"}</button></div>`;
- h+=`<div class="card lab-rescue"><h3 style="margin-top:0">🚨 إنقاذ ليلة الامتحان · 10 دقايق</h3><p class="small" dir="rtl">10 دقايق بالظبط على نقط ضعفك (الأسئلة اللي غلطت فيها الأول). اختار المادة:</p>${sbtn("labRescue",true)}</div>`;
- {const tn=trapKeys("all",false).length,td=trapKeys("all",true).length;h+=`<div class="card lab-trap"><h3 style="margin-top:0">🪤 بنك الفخاخ</h3><p class="small" dir="rtl">أي سؤال اتخدعت فيه بتختار إجابة غلط بيتسجل هِنا ويرجعلك بعد يوم، 3، 7، 14. 4 مرات صح ورا بعض والفخ بيتشال. في البنك: <b>${tn}</b> فخ · مستحق: <b>${td}</b>.</p><button class="btn" onclick="labGo('trap','all')">${tn?"افتح الفخاخ":"لساته مفيش فخاخ"}</button></div>`}
- h+=`<div class="card lab-blitz"><h3 style="margin-top:0">⚡ تحدي الـ60 ثانية</h3><p class="small" dir="rtl">أكبر عدد إجابات صح في دقيقة. اختار المادة:</p>${sbtn("labBlitz",true)}<div class="small" style="margin-top:6px">أفضل أرقامك: ${Object.keys(LB().best60).map(s=>sname(s)+" "+LB().best60[s]).join(" · ")||"لساته ما لعبتش"}</div></div>`;
+ let h=`<div class="card lab-srs"><h3 style="margin-top:0">🔁 مراجعة النهاردة <span class="small">Spaced repetition</span></h3><p class="small" dir="rtl">الأسئلة اللي غلطت فيها بترجع بسرعة، واللي بتجاوبها صح بتتباعد (يوم، 2، 4، 8، 16). مستحق النهاردة: <b>${due}</b> من ${tot} سؤال متسجل.</p><button class="btn" onclick="labGo('srs','all')">${due?"ابدأ/ي المراجعة":"ابدأ/ي 10 أسئلة جديدة"}</button></div>`;
+ h+=`<div class="card lab-rescue"><h3 style="margin-top:0">🚨 إنقاذ ليلة الامتحان · 10 دقايق</h3><p class="small" dir="rtl">10 دقايق بالظبط على نقط ضعفك (الأسئلة اللي غلطت فيها الأول). اختار/ي المادة:</p>${sbtn("labRescue",true)}</div>`;
+ {const tn=trapKeys("all",false).length,td=trapKeys("all",true).length;h+=`<div class="card lab-trap"><h3 style="margin-top:0">🪤 بنك الفخاخ</h3><p class="small" dir="rtl">أي سؤال اتخدعت فيه بتختار إجابة غلط بيتسجل هِنا ويرجعلك بعد يوم، 3، 7، 14. 4 مرات صح ورا بعض والفخ بيتشال. في البنك: <b>${tn}</b> فخ · مستحق: <b>${td}</b>.</p><button class="btn" onclick="labGo('trap','all')">${tn?"افتح/ي الفخاخ":"لساته مفيش فخاخ"}</button></div>`}
+ h+=`<div class="card lab-blitz"><h3 style="margin-top:0">⚡ تحدي الـ60 ثانية</h3><p class="small" dir="rtl">أكبر عدد إجابات صح في دقيقة. اختار/ي المادة:</p>${sbtn("labBlitz",true)}<div class="small" style="margin-top:6px">أفضل أرقامك: ${Object.keys(LB().best60).map(s=>sname(s)+" "+LB().best60[s]).join(" · ")||"لساته ما لعبتش"}</div></div>`;
  h+=`<div class="card lab-emerg"><h3 style="margin-top:0">🆘 وضع الطوارئ · أهم 20 نقطة</h3><p class="small" dir="rtl">أهم 20 نقطة في المادة (من الـNotes، مترتبة بالأهمية) في صفحة واحدة تقراها قبل الامتحان بدقايق.</p>${sbtn("labEmerg",false)}</div>`;
  h+=`<button class="card labrow lab-map" onclick="goLab('lab:map')"><b>🗺️ خريطة الأخطاء</b><span class="small">أضعف 3 محاضرات في كل مادة</span></button>`;
- h+=`<button class="card labrow lab-exam" onclick="goLab('lab:exam')"><b>⏳ عدّاد الامتحان وخطة اليوم</b><span class="small">دخّل تاريخ كل مادة والخطة تتحسب لوحدها</span></button>`;
+ h+=`<button class="card labrow lab-exam" onclick="goLab('lab:exam')"><b>⏳ عدّاد الامتحان وخطة اليوم</b><span class="small">دخّل/ي تاريخ كل مادة والخطة تتحسب لوحدها</span></button>`;
  return h}
 window.labRescue=function(s){labGo("rescue",s)};window.labBlitz=function(s){labGo("blitz",s)};window.labEmerg=function(s){goLab("lab:emerg:"+s)};
 function emergView(sj){
  let all=[];lecs(sj).forEach(l=>{try{noteData(l).cards.forEach(c=>all.push({l:l,f:c.f,b:c.b,t:c.tier,h:c.hits||0}))}catch(e){}});
  all.sort((a,b)=>(a.t-b.t)||(b.h-a.h));const top=all.slice(0,20);
- let h=`<div class="card"><h3 style="margin-top:0">🆘 أهم ${top.length} نقطة · ${SUBJECTS[sj].name}</h3><p class="small" dir="rtl">مترتبة من الأهم (★) حسب بيظهر قد إيه في الكويز والتسميع. دوس على أي نقطة تظهرلك إجابتها.</p></div>`;
+ let h=`<div class="card"><h3 style="margin-top:0">🆘 أهم ${top.length} نقطة · ${SUBJECTS[sj].name}</h3><p class="small" dir="rtl">مترتبة من الأهم (★) حسب بيظهر قد إيه في الكويز والتسميع. دوس/ي على أي نقطة تظهرلك إجابتها.</p></div>`;
  top.forEach((c,i)=>{h+=`<div class="card emn" onclick="this.classList.toggle('open')"><div class="nq"><span class="nn">${i+1}</span>${c.f}</div><div class="na emb">${c.b}</div><div class="small">${DATA[c.l].lec}</div></div>`});
  return h}
 function mapView(){
@@ -1241,7 +1241,7 @@ function mapView(){
   const st2={};Object.keys(L.srs).forEach(k=>{const l=k.split("|")[0];if(subjOf(l)!==s)return;const e=L.srs[k];(st2[l]=st2[l]||{a:0,w:0});st2[l].a+=e.a;st2[l].w+=e.w});
   const rows=Object.keys(st2).filter(l=>st2[l].w>0).sort((a,b)=>(st2[b].w/st2[b].a-st2[a].w/st2[a].a)||(st2[b].w-st2[a].w)).slice(0,3);
   h+=`<div class="card"><b>${SUBJECTS[s].name}</b>`;
-  if(!Object.keys(st2).length)h+=`<div class="small">لسّا مفيش إجابات متسجلة. حل كويز وتعالى.</div>`;
+  if(!Object.keys(st2).length)h+=`<div class="small">لسّا مفيش إجابات متسجلة. حل/ي كويز وتعالى.</div>`;
   else if(!rows.length)h+=`<div class="small">✅ مفيش أخطاء متسجلة لحد دلوك.</div>`;
   rows.forEach(l=>{const e=st2[l],acc=pct(e.a-e.w,e.a);h+=`<div class="mrow"><div dir="ltr" style="text-align:left"><b>${DATA[l].lec}</b><div class="small">${e.w} غلط من ${e.a} · دقة ${acc}%</div></div><div class="bar"><div style="width:${acc}%;background:#ef4444"></div></div><button class="btn ghost" onclick="labMist('${l}')">تمرّن على أخطائها</button></div>`});
   h+=`</div>`}
@@ -1266,16 +1266,16 @@ window.jokesUnder=jokesUnder;
 function daysTo(s){if(!s)return null;const a=new Date(dkey()+"T00:00:00"),b=new Date(s+"T00:00:00");return Math.round((b-a)/864e5)}
 window.labExam=function(s,v){LB().exam[s]=v||"";save();render()};
 function examView(){
- const E=LB().exam;let h=`<div class="card labexam"><h3 style="margin-top:0">⏳ عدّاد الامتحان</h3><p class="small" dir="rtl">دخّل تاريخ امتحان كل مادة (لو لساته مش معروف سيبه فاضي، التطبيق مش بيخمّن). الخطة بتوزع المحاضرات اللي لساته ماخلصتهاش على الأيام اللي فاضلة.</p>`;
+ const E=LB().exam;let h=`<div class="card labexam"><h3 style="margin-top:0">⏳ عدّاد الامتحان</h3><p class="small" dir="rtl">دخّل/ي تاريخ امتحان كل مادة (لو لساته مش معروف سيبه فاضي، التطبيق مش بيخمّن). الخطة بتوزع المحاضرات اللي لساته ماخلصتهاش على الأيام اللي فاضلة.</p>`;
  for(const s of SUBJ){const d=daysTo(E[s]);h+=`<div class="erow"><b>${SUBJECTS[s].short}</b><input type="date" value="${E[s]||""}" onchange="labExam('${s}',this.value)"><span class="small">${E[s]?(d>0?"فاضل "+d+" يوم":d===0?"الامتحان النهاردة!":"عدّى"):"حدد التاريخ"}</span></div>`}
  h+=`</div>`;
  const act=SUBJ.filter(s=>E[s]&&daysTo(E[s])>=0).sort((a,b)=>daysTo(E[a])-daysTo(E[b]));
- if(!act.length){return h+`<div class="card center small" dir="rtl">دخّل تاريخ مادة واحدة على الأقل عشان تظهرلك خطة النهاردة.</div>`}
+ if(!act.length){return h+`<div class="card center small" dir="rtl">دخّل/ي تاريخ مادة واحدة على الأقل عشان تظهرلك خطة النهاردة.</div>`}
  h+=`<div class="card"><h3 style="margin-top:0">📋 خطة النهاردة</h3>`;
  for(const s of act){const d=daysTo(E[s]),left=builtLecs(s).filter(l=>lecProgress(l)<100).sort((a,b)=>lecProgress(a)-lecProgress(b));
   const per=left.length?Math.ceil(left.length/Math.max(1,d)):0,today=left.slice(0,per);
   h+=`<div class="prow2"><b>${SUBJECTS[s].name}</b> <span class="small">· فاضل ${d} يوم · ${left.length} محاضرة لسّا · النهاردة ${today.length}</span>`;
-  h+=today.map(l=>`<div class="prow3"><span dir="ltr">${DATA[l].lec}</span><button class="btn ghost" onclick="goLec('${l}','learn')">افتح</button></div>`).join("")||`<div class="small">✅ كل محاضرات المادة خلصت.</div>`;
+  h+=today.map(l=>`<div class="prow3"><span dir="ltr">${DATA[l].lec}</span><button class="btn ghost" onclick="goLec('${l}','learn')">افتح/ي</button></div>`).join("")||`<div class="small">✅ كل محاضرات المادة خلصت.</div>`;
   h+=`</div>`}
  return h+`</div>`}
 /* ---------- render ---------- */
@@ -1311,29 +1311,29 @@ function gen(cat,O,C,E,fill){
  return o+" "+c+sep+E[k]}
 const D={
  next:[["السؤال اللي بعده.", "يالا بينا،", "هدّي أعصابك،", "جاهز؟", "دورك تاني،", "طيب،", "نكمل؟", "وبعدين،", "ركّز،", "بص،", "سؤال جديد،", "استعد،"],
-["ورّيني هتعمل إيه المرة دي", "شد حيلك وافتح مخك", "مش هرحمك في اللي جاي", "الأسئلة مش هتخلص لوحدها", "كل سؤال فرصة تفضحنا أو تفرّحنا", "ماتبصش في السقف، الإجابة مش هناك", "قلمك معاك ومخك لساته برا", "الجاي دا من السلايد بالظبط", "خد نفس وفكّر قبل ما تدوس", "أنا بقرا في عينك إنك مش متأكد", "الدكتور واقف وراك", "عدّى اللي فات وركّز في اللي جاي", "الوقت بيجري والأسئلة مستنياك", "متفتكرش إن دا أسهل من اللي فات"],
-["ركّز المرة دي.", "وماتغلطش بجى.", "وأنا هنا بتفرج.", "بلاش تخمين.", "هنشوف.", "وإياك تضحك عليا.", "ماتخذلنيش.", "استعن بالله.", "وعيني عليك.", "يا رب تعدّي."]],
+["ورّيني هتعمل إيه المرة دي", "شد حيلك وافتح مخك", "مش هرحمك في اللي جاي", "الأسئلة مش هتخلص لوحدها", "كل سؤال فرصة تفضحنا أو تفرّحنا", "ماتبصش في السقف، الإجابة مش هناك", "قلمك معاك ومخك لساته برا", "الجاي دا من السلايد بالظبط", "خد/ي نفس وفكّر قبل ما تدوس", "أنا بقرا في عينك إنك مش متأكد", "الدكتور واقف وراك", "عدّى اللي فات وركّز في اللي جاي", "الوقت بيجري والأسئلة مستنياك", "متفتكرش إن دا أسهل من اللي فات"],
+["ركّز/ي المرة دي.", "وماتغلطش بجى.", "وأنا هنا بتفرج.", "بلاش تخمين.", "هنشوف.", "وإياك تضحك عليا.", "ماتخذلنيش.", "استعن بالله.", "وعيني عليك.", "يا رب تعدّي."]],
  nextm:[["لساته فيه سؤال؟!", "إيه دا كمان سؤال؟!", "استنى استنى،", "لا لا لا مش كمان!", "يا ساتر يا رب،", "مش قادر،", "كمان؟!", "أنا بدوخ،", "ااااه،", "هوّ لسّا فيه؟!"],
 ["أنا مش قادر أكمل", "قلبي مش مستحمل", "دماغي بتلف", "خلاص أعصابي باظت", "أنا محتاج أقعد", "ركبي بتخبط في بعض", "إنت خلّتني أفقد السيطرة", "أنا بتصبب عرق", "حد يلحقني", "مش مصدق إنك لسّا واقف", "الجو سخن عليا", "أنا بحلم ولا إيه", "دا مش معقول", "أنا اتلخبطت خالص"],
 ["حد يديني مية!", "حد يجيبلي كرسي!", "اطلبوا الإسعاف!", "سيبوني أتنفس!", "هاتولي مروحة!", "اسندوني!", "فين الكوباية دي؟", "ماتسيبنيش دلوأتي!", "ادعيلي!", "شدّوني من هِنا!"]],
  open:[["اجلس.", "اجعد يا واد،", "يالا،", "أهلاً بيك في اللجنة،", "صباح الخير ع المصيبة،", "تعالى،", "قدّام،", "اتفضل،"],
-["هسألك واختار صح", "الامتحان بدأ ومفيش هروب", "أنا هِنا علشان أفضحك", "هسألك أسئلة من السلايدات بس", "هتجاوب وأنا هحكم", "الجولة دي هتوريني مستواك الحقيقي", "أنا جاهز بالروست من الأول", "هبدأ بالسهل وأنت اللي هتصعّبه", "مافيش مجاملات النهاردة", "خد راحتك، أنا هتسلى"],
-["وماتحاولش تضحك عليا.", "وعيني عليك.", "وإياك تخمّن.", "ابدأ وربنا يستر.", "ماتخذلنيش.", "هنشوف مين فينا اللي هيزعل.", "وحاول تبقى جامد.", "استعن بالله."]],
+["هسألك واختار صح", "الامتحان بدأ ومفيش هروب", "أنا هِنا علشان أفضحك", "هسألك أسئلة من السلايدات بس", "هتجاوب وأنا هحكم", "الجولة دي هتوريني مستواك الحقيقي", "أنا جاهز بالروست من الأول", "هبدأ بالسهل وأنت اللي هتصعّبه", "مافيش مجاملات النهاردة", "خد/ي راحتك، أنا هتسلى"],
+["وماتحاولش تضحك عليا.", "وعيني عليك.", "وإياك تخمّن.", "ابدأ/ي وربنا يستر.", "ماتخذلنيش.", "هنشوف مين فينا اللي هيزعل.", "وحاول تبقى جامد.", "استعن بالله."]],
  fun:[["🪦 تعالوا نودّع الشعلة...", "🕯️ الشعلة انطفت يا ناس.", "⚰️ البقاء لله في ستريك {n}.", "😭 ستريك {n} مات النهاردة.", "🔥➡️🪦 الله يرحمها.", "🕯️ دقيقة حداد على الشعلة."],
 ["عاشت {n} محاضرات وماتت بسبب إجابة واحدة غلط", "كانت شعلة مجتهدة ومحدّش قدّر يحميها منك", "خسرناها وهي لساته في عز شبابها", "اللي قتلها مش الامتحان، اللي قتلها قلة المذاكرة", "ماتت وفي إيديها سلايدات مقروءة نص قراءة", "وصّت قبل ما تموت إنك تذاكر الأول", "جنازتها هتبقى بعد الامتحان الجاي بإذن الله", "دفنّاها جنب ملخصات محدّش فتحها", "الدكتور بيعيّط على كتف سكشن الأشعة", "آخر كلامها كان: كنت لساته هبقى كبيرة"],
-["الشعلة هترجع لو جبت 85%.", "والمحاضرات اللي فاتت لساته مفتوحة، ماتخافش يا خوي.", "ذاكر وهنولّعها تاني.", "العزاء بعد المذاكرة مش قبلها.", "وماتنساش تذاكر قبل ما تعمل كمان محاولة.", "هنعمل لها ثلاثين بعد 85%."]],
+["الشعلة هترجع لو جبت 85%.", "والمحاضرات اللي فاتت لساته مفتوحة، ماتخافش يا خوي.", "ذاكر/ي وهنولّعها تاني.", "العزاء بعد المذاكرة مش قبلها.", "وماتنساش تذاكر قبل ما تعمل كمان محاولة.", "هنعمل لها ثلاثين بعد 85%."]],
 right:[["صح.","أيوه.","تمام.","ماشي.","جامد.","عدّت.","بص بجى،","هو إيه دا يا واد؟","احا،","لا لا لا،","مممم،","طيب،","صح 😳","أيوه إكده!","تمام التمام.","شاطر.","ماشي يا دكتور،","أحسنت،","مظبوط.","يا سلام،"],
-["الإجابة دي صح وأنا مش مبسوط","إنت جاوبت صح وده بيقلقني","السلايد كان معاك المرة دي","دا المستوى اللي أنا عايزه","معلومتك سليمة بالظبط","ماكنتش متوقع منك دا","جبتها من أول مرة من غير دوشة","الإجابة كاملة ومظبوطة","أنا شايف مجهود حقيقي هنا","المعلومة دي في السلايد فعلاً","الاختيار دا بتاع واحد مذاكر","إنت دلوك بتفكر مش بتخمّن","ولا غلطة في الجملة دي","مخك اشتغل على غير عادته","الإجابة دي سليمة ولا غلطة فيها","جبتها زي فيلم أشعة نضيف","إنت دلوأتي فاهم مش حافظ","المعلومة دي طالعة من مخك مش من الحظ","إكده بتبقى زي الـ detector بتلقط الصح","اختيارك دا بتاع واحد مركّز","شكلك قاعد على السلايد بقالك ساعة","دا رد طالب مش بيضيّع وقت","الإجابة دي بتتقدم في معرض الصح 🖼️","إنت لساته بتفاجئني بالمستوى دا","الصح جه من أول مرة وبدون مجاملة","نص الأسئلة كدا وهتبقى استشاري","دا شغل رجّالة يا خوي، كمّل","إجابة زي الفل وإنت لساته بتسخّن يا معلم","عاش يا ولدي، دا مخ بيشتغل مش بيتكيّف","إجابة زي الدهب يا ريّس، من غير غش","ماشي يا واد، بس بلاش تفتكر إنك بقيت الدكتور","الصح جه منك إنت المرة دي مش من الحظ يا بيه","دا مخ بيذاكر على الجمر مش بيخمّن","كفو يا معلم، الحركة دي مش من الحظ 🤌","فلّة جوي، كمّل يا ريّس","دا شغل مش NPC يا خوي","سيجما بجد، بس بعد الغدا 😂","أورا زيادة يا بيه، الإجابة صح ✅","الحكم بيراجع... والإجابة صح، كمّل يا واد"],
-["بس ماتتغرّش","كمّل قبل ما تغلط","لسّا فاضل أسئلة","مش هقولك برافو","وعيني عليك","ماتفتكرش إني نسيت غلطاتك","اهدى مفيش جايزة","استمر بجى","خلّي الحظ يكمل","دا مش آخر امتحان","بس ماتفتكرش إن الأصعب خلص","وده مش معناه إني بحبك","مستني الغلطة الجاية بفارغ الصبر","مش هتاخد جايزة، خد بس نقطة","فاضل ولسه 😏","ماتخليش الحماس يضيّع التركيز","هسجّلها وأكمّل بحذر","كدة كويس، كدة كويس","لساته بدري على الاحتفال","قبل ما تفرح السؤال الجاي أمكر"]],
+["الإجابة دي صح وأنا مش مبسوط","إنت جاوبت صح وده بيقلقني","السلايد كان معاك المرة دي","دا المستوى اللي أنا عايزه","معلومتك سليمة بالظبط","ماكنتش متوقع منك دا","جبتها من أول مرة من غير دوشة","الإجابة كاملة ومظبوطة","أنا شايف مجهود حقيقي هنا","المعلومة دي في السلايد فعلاً","الاختيار دا بتاع واحد مذاكر","إنت دلوك بتفكر مش بتخمّن","ولا غلطة في الجملة دي","مخك اشتغل على غير عادته","الإجابة دي سليمة ولا غلطة فيها","جبتها زي فيلم أشعة نضيف","إنت دلوأتي فاهم مش حافظ","المعلومة دي طالعة من مخك مش من الحظ","إكده بتبقى زي الـ detector بتلقط الصح","اختيارك دا بتاع واحد مركّز","شكلك قاعد على السلايد بقالك ساعة","دا رد طالب مش بيضيّع وقت","الإجابة دي بتتقدم في معرض الصح 🖼️","إنت لساته بتفاجئني بالمستوى دا","الصح جه من أول مرة وبدون مجاملة","نص الأسئلة كدا وهتبقى استشاري","دا شغل رجّالة يا خوي، كمّل/ي","إجابة زي الفل وإنت لساته بتسخّن يا معلم","عاش يا ولدي، دا مخ بيشتغل مش بيتكيّف","إجابة زي الدهب يا ريّس، من غير غش","ماشي يا واد، بس بلاش تفتكر إنك بقيت الدكتور","الصح جه منك إنت المرة دي مش من الحظ يا بيه","دا مخ بيذاكر على الجمر مش بيخمّن","كفو يا معلم، الحركة دي مش من الحظ 🤌","فلّة جوي، كمّل/ي يا ريّس","دا شغل مش NPC يا خوي","سيجما بجد، بس بعد الغدا 😂","أورا زيادة يا بيه، الإجابة صح ✅","الحكم بيراجع... والإجابة صح، كمّل/ي يا واد"],
+["بس ماتتغرّش","كمّل/ي قبل ما تغلط","لسّا فاضل أسئلة","مش هقولك برافو","وعيني عليك","ماتفتكرش إني نسيت غلطاتك","اهدى مفيش جايزة","استمر بجى","خلّي الحظ يكمل","دا مش آخر امتحان","بس ماتفتكرش إن الأصعب خلص","وده مش معناه إني بحبك","مستني الغلطة الجاية بفارغ الصبر","مش هتاخد جايزة، خد/ي بس نقطة","فاضل ولسه 😏","ماتخليش الحماس يضيّع التركيز","هسجّلها وأكمّل بحذر","كدة كويس، كدة كويس","لساته بدري على الاحتفال","قبل ما تفرح السؤال الجاي أمكر"]],
 wrong:[["لا لا لا.","احا!","يا نهار.","اشخر على الإجابة دي.","استنى بس.","ياااه.","بص.","هوّ إيه دا يا ريّس؟","يا خبر.","لأ لأ.","أستغفر الله.","اااه.","يا لهوي!","غلط 😬","اهدا بس يا واد.","هاه؟!","ما شاء الله!","لا يا بيه،","كدة كمان؟","طيب إزاي؟"],
-["الاختيار دا ما لوش علاقة بالسلايد","إنت دوست وإنت نايم ولا إيه","في سلايد كامل بيجول عكس كدا","دا مش غلط، دا اختراع جديد في الأشعة","الإجابة دي كانت هتعمل اجتماع طارئ في اللجنة","إنت اخترت أبعد إجابة عن الحقيقة","دا تخمين من غير ولا ذرة مذاكرة","الورقة دي كانت هتتصحح بالقلم الأحمر كله","إجابتك مش في الكتاب ولا في السلايد ولا في الحلم","دا نوع من الأشعة لساته ما اتكشفش","المعلومة دي اتعرضت تلات مرات وإنت فاتتك","الإجابة دي تنفع في فيلم كوميدي مش في امتحان","إنت متأكد إنك حاضر المحاضرة دي","عينك زاغت على الاختيارات الغلط","السؤال كان سهل والإجابة جت أصعب","دي مش إجابة، دي محاولة هروب","إجابتك دي خارج الـ field تماماً","دا اختيار واحد مش واخد باله من السلايد","لو دا الـ AP يبقى الـ lateral هيبقى كارثة","إنت عملت exposure من غير ما تظبط الـ kVp","الإجابة دي فيها motion artifact واضح","دا الغلط اللي بيرجّع التصوير من الأول 🔁","اختيارك بعيد عن الصح بعد القاهرة عن أسوان","الصح كان جدام عينك واخترت أصعب طريق","كأنك سألت الحيطة وصدّقتها","الإجابة دي تتحط في متحف الأخطاء 🖼️","دي إجابة بتوجع الـ cortex 🧠","إنت متأكد إنك فتحت الشرح قبل السؤال؟","المحاضرة اتشرحت بالتفصيل وإنت لسّا مصمم","فيه فرق بين تخمين وانتحار علمي","الاختيار دا كان هيعدّي لو الامتحان كوميدي","دا مش غلطة، دا موقف ثابت 😤","يا بوي على الغلط! حتى الحيطة كانت هتجاوب أحسن منك","إجابتك دي جابتلي ضغط يا ولدي، ارجع للسلايد","دا غلط على الطريقة البحرية: بيغرق بس بيضحّك","يا خوي السلايد جدامك، إنت بتبص فين؟","اختيارك دا يتحط في كتاب أخطاء المنوفية","يا معلم، إجابتك رايحة في اتجاه والصح في اتجاه تاني ومفيش ميعاد يتقابلوا","دا غلط ما يتعملش حتى في الأفراح يا ريّس","الحكم بيراجع... والإجابة غلط ❌","أوفسايد بمللي يا خوي، بس لأ الإجابة غلط","إنت بقيت delulu يا واد، السلايد جدامك","دا Red Flag في إجابتك يا معلم 🚩","كبّر دماغك وارجع للسلايد يا ريّس","هتذاكر من بكرة صح؟ لأ يا ولدي من دلوك","مطنّش السلايد ليه يا بيه؟"],
-["ارجع للسلايد","راجع قبل ما نكمّل","كمّل بس ركّز","دا درس مجاني","هسامحك المرة دي","ماتعملهاش تاني","شغّل عقلك","ومع ذلك أنا بحبك","هنعدّيها وبعدين نتكلم","وعد مني هتفتكرها","رجّع السلايد من أوله","خد نفس وارجع للتفصيلة","الدرس دا مجاني المرة دي","ماتكررهاش وإلا هتحاسب","دا تحذير أخير. تقريباً.","قوم اغسل وشك وارجع","ركّز في الكلمات المفتاحية","هنعدّيها بس والله بقيت أراقبك","سجّلها في ورقة وماتنسهاش","ذاكر وارجع أقولك برافو"]],
+["الاختيار دا ما لوش علاقة بالسلايد","إنت دوست وإنت نايم ولا إيه","في سلايد كامل بيجول عكس كدا","دا مش غلط، دا اختراع جديد في الأشعة","الإجابة دي كانت هتعمل اجتماع طارئ في اللجنة","إنت اخترت أبعد إجابة عن الحقيقة","دا تخمين من غير ولا ذرة مذاكرة","الورقة دي كانت هتتصحح بالقلم الأحمر كله","إجابتك مش في الكتاب ولا في السلايد ولا في الحلم","دا نوع من الأشعة لساته ما اتكشفش","المعلومة دي اتعرضت تلات مرات وإنت فاتتك","الإجابة دي تنفع في فيلم كوميدي مش في امتحان","إنت متأكد إنك حاضر المحاضرة دي","عينك زاغت على الاختيارات الغلط","السؤال كان سهل والإجابة جت أصعب","دي مش إجابة، دي محاولة هروب","إجابتك دي خارج الـ field تماماً","دا اختيار واحد مش واخد باله من السلايد","لو دا الـ AP يبقى الـ lateral هيبقى كارثة","إنت عملت exposure من غير ما تظبط الـ kVp","الإجابة دي فيها motion artifact واضح","دا الغلط اللي بيرجّع التصوير من الأول 🔁","اختيارك بعيد عن الصح بعد القاهرة عن أسوان","الصح كان جدام عينك واخترت أصعب طريق","كأنك سألت الحيطة وصدّقتها","الإجابة دي تتحط في متحف الأخطاء 🖼️","دي إجابة بتوجع الـ cortex 🧠","إنت متأكد إنك فتحت الشرح قبل السؤال؟","المحاضرة اتشرحت بالتفصيل وإنت لسّا مصمم","فيه فرق بين تخمين وانتحار علمي","الاختيار دا كان هيعدّي لو الامتحان كوميدي","دا مش غلطة، دا موقف ثابت 😤","يا بوي على الغلط! حتى الحيطة كانت هتجاوب أحسن منك","إجابتك دي جابتلي ضغط يا ولدي، ارجع/ي للسلايد","دا غلط على الطريقة البحرية: بيغرق بس بيضحّك","يا خوي السلايد جدامك، إنت بتبص فين؟","اختيارك دا يتحط في كتاب أخطاء المنوفية","يا معلم، إجابتك رايحة في اتجاه والصح في اتجاه تاني ومفيش ميعاد يتقابلوا","دا غلط ما يتعملش حتى في الأفراح يا ريّس","الحكم بيراجع... والإجابة غلط ❌","أوفسايد بمللي يا خوي، بس لأ الإجابة غلط","إنت بقيت delulu يا واد، السلايد جدامك","دا Red Flag في إجابتك يا معلم 🚩","كبّر دماغك وارجع للسلايد يا ريّس","هتذاكر من بكرة صح؟ لأ يا ولدي من دلوك","مطنّش السلايد ليه يا بيه؟"],
+["ارجع/ي للسلايد","راجع/ي قبل ما نكمّل","كمّل/ي بس ركّز/ي","دا درس مجاني","هسامحك المرة دي","ماتعملهاش تاني","شغّل عقلك","ومع ذلك أنا بحبك","هنعدّيها وبعدين نتكلم","وعد مني هتفتكرها","رجّع/ي السلايد من أوله","خد/ي نفس وارجع للتفصيلة","الدرس دا مجاني المرة دي","ماتكررهاش وإلا هتحاسب","دا تحذير أخير. تقريباً.","قوم اغسل وشك وارجع","ركّز/ي في الكلمات المفتاحية","هنعدّيها بس والله بقيت أراقبك","سجّلها في ورقة وماتنسهاش","ذاكر/ي وارجع أقولك برافو"]],
 glee:[["ههههه 😂","يا سلام يا سلام!","أيوه! غلطت!","هاها، وقعت!","كنت مستني اللحظة دي 😈","أخيراً غلطة!","الله الله!","يا فرحتي!","بالظبط اللي كنت عايزه 🤣","ايوه كدة فرّحني!"],
 ["غلطة بالجودة العالية دي تتعلّق في برواز","إنت اخترت أبعد إجابة عن الحقيقة بالمسطرة","السلايد كان قدامك ومع إكده روحت في الاتجاه المعاكس","دا مستوى مذاكرة بالنية بس","إجابة زي صورة أشعة مقلوبة ومتحركة","فيه ناس بتغلط، وفيه إنت بتبدع في الغلط","دا الغلط اللي بيتدرّس في كلية الغلط","دي إجابة تتحط تحت مجهر الضحك","اللجنة هتعمل لك بروفايل على الغلطة دي","الدكتور اتبسط وانت اتفضحت","أنا هحكيها في كل محاضرة بعد كدا","إجابتك دي تستاهل تصفيق حاد 👏","بتغلط بثقة غريبة، أنا معجب","الصح كان جنبك وإنت قفلت عليه الباب","إنت لساته فاكر إن دا اختيار معقول؟"],
-["ذاكر بجى يا خوي","ماتزعلش، أنا بتسلى","ارجع للسلايد وبطّل هزار","وده الروست بتاعك المجاني 🔥","هتفتكرها لحد الامتحان","دا درس مدفوع الأجر من حسابي","دلوك تعيّط ولا نكمل؟","كمّل بس بلاش تفرّحني تاني","مش هنسيها ليك أبداً","وده لسّا أول الغيث"]],
+["ذاكر/ي بجى يا خوي","ماتزعلش، أنا بتسلى","ارجع/ي للسلايد وبطّل هزار","وده الروست بتاعك المجاني 🔥","هتفتكرها لحد الامتحان","دا درس مدفوع الأجر من حسابي","دلوك تعيّط ولا نكمل؟","كمّل/ي بس بلاش تفرّحني تاني","مش هنسيها ليك أبداً","وده لسّا أول الغيث"]],
 calm:[["هههههه!","ايوه كدا!","كنت عارف!","شفت؟","وقعت أخيراً!","هاها!","استريح بجى.","دا اللي كنت مستنيه،","أيوه رجعنا،","الله!","هههههه 😂","أيوه كدا رجعنا!","وقعت!","كنت متأكد!","شفت؟","الله الله،","هاها 😏","أخيراً،"],
-["المعجزة خلصت يا معلم","كنت واثق إن الحظ مش هيكمل معاك","الغش ما بيكملش","ارجع لمستواك الحقيقي","كل دا تمثيل وبعدين تفضحنا بغلطة","السلسلة اللي بنيتها انهارت في ثانية","شايف؟ الصح كان بالصدفة","النار انطفت","مكنتش مصدّق إنك هتكمل أصلاً","سيبتك تحلم وخلاص صحيت","خلص السحر وانتهت الأسطورة","السلسلة دي كانت بالحظ وبس","كل دا كان إحماء قبل الغلطة","الغش المنظّم بيفتضح","المعجزة لقت نهايتها","كنت صابر عليك لحد ما تقع","الحظ سابك في الأمتار الأخيرة","رجعت لحجمك الطبيعي يا خوي","التمثيلية خلصت والستار نزل","كان لازم تقع وقعت"],
-["تعالى هزّقك بجى","وبعدين هنبدأ من الأول","استعد للروست","أنا هِنا كنت مستني","ماتزعلش دا الطبيعي","خلّينا نرجع للواقع","شد حيلك","الجولة الجاية على حسابي","دلوك نبدأ الروست بجد","استعد لجولة جديدة","ماتزعلش، أنا اللي بفرح","الخطوة الجاية على حسابك","رجعنا لحياتنا الطبيعية","خد نفس وتعالى","الشغل الحقيقي لسّا بيبدأ","خلّينا نرجع للمذاكرة"]]};
+["المعجزة خلصت يا معلم","كنت واثق إن الحظ مش هيكمل معاك","الغش ما بيكملش","ارجع/ي لمستواك الحقيقي","كل دا تمثيل وبعدين تفضحنا بغلطة","السلسلة اللي بنيتها انهارت في ثانية","شايف؟ الصح كان بالصدفة","النار انطفت","مكنتش مصدّق إنك هتكمل أصلاً","سيبتك تحلم وخلاص صحيت","خلص السحر وانتهت الأسطورة","السلسلة دي كانت بالحظ وبس","كل دا كان إحماء قبل الغلطة","الغش المنظّم بيفتضح","المعجزة لقت نهايتها","كنت صابر عليك لحد ما تقع","الحظ سابك في الأمتار الأخيرة","رجعت لحجمك الطبيعي يا خوي","التمثيلية خلصت والستار نزل","كان لازم تقع وقعت"],
+["تعالى هزّقك بجى","وبعدين هنبدأ من الأول","استعد للروست","أنا هِنا كنت مستني","ماتزعلش دا الطبيعي","خلّينا نرجع للواقع","شد حيلك","الجولة الجاية على حسابي","دلوك نبدأ الروست بجد","استعد لجولة جديدة","ماتزعلش، أنا اللي بفرح","الخطوة الجاية على حسابك","رجعنا لحياتنا الطبيعية","خد/ي نفس وتعالى","الشغل الحقيقي لسّا بيبدأ","خلّينا نرجع للمذاكرة"]]};
 const MO=["استنى... {n} صح ورا بعض؟","{n} إجابة صح ورا بعض!","إيه دا يا ولدي؟ {n} على التوالي!","{n}؟! إنت بتعمل إيه؟","واضح إن {n} إجابات صح مش صدفة.","هوّ دا الرقم {n} صح ورا بعض؟","أنا بعدّ... {n} صح!","استوووب. {n} صح.","{n} صح ورا بعض؟ اتأكد إنك مش بتغش.","يا نهار! {n} إجابة صح مرة واحدة!","إيه دا يا ولدي؟ {n} صح من غير ولا غلطة!","{n}... فين اللي كان بيغلط؟","أنا اتفاجئت: {n} صح ورا بعض.","مين دا؟ {n} على التوالي!","{n} صح ورا بعض؟ دا أورا يا معلم","{n} على التوالي، إنت مش NPC يا خوي","الحركة دي! {n} صح ورا بعض 🤌"];
 const MC=[
 ["أنا بدأت أشك فيك","في حاجة غريبة بتحصل هنا","مش عارف أصدق ولا أكدّب","دا فوق المتوقع بصراحة","عينك بقت حادة فجأة","إنت بتذاكر في السر؟","مين اللي ساعدك؟","واضح إن في حاجة غريبة 🤨","أنا ببدأ أحترمك بس بحذر","مش بالصدفة دا","بقيت أراقبك بعين مفتوحة"],
@@ -1344,17 +1344,17 @@ const MC=[
 ["دا مش طالب دا جوجل بيتنفس","إنت ذكاء اصطناعي متنكر","إنت أينشتاين جاي من المستقبل","السلايدات بتتكلم معاك مباشرة؟","إنت خريج قبل ما تبدأ","مخك دا يتباع في الصيدلية","إنت بتقرا أفكاري؟","إنت مخلوق من المستقبل","أكيد إنت متصل بالإنترنت جوا مخك","إنت موسوعة ماشية على رجلين","إنت أسطورة الأشعة 😮"],
 ["أنا بعيّط... أمي كانت عندها حق","دموعي نزلت على لوحة المفاتيح","أنا مش قادر أوقف ضحك وعياط","بقيت أتكلم مع الحيطة","أنا بكلم الشاشة وبصرخ","ركبي سابتني وقعدت على الأرض","أنا فقدت النطق","دموعي نزلت من غير ما أحس","أنا فقدت الكلام والإحساس","أنا بعيّط ومش عارف ليه","أنا خلاص اتحولت لمشاعر"],
 ["أنا اتجننت رسمي، سلّموني للمستشفى","قولوا للجنة النجاح للطالب دا فوراً","ضعوني في الحجز، الأمور خرجت عن السيطرة","خلاص أنا بقيت بقول كلام من غير معنى","فين رقم الطوارئ؟ أنا بتحول","أنا مش أنا، أنا دلوأتي علبة مناديل","الكون كله انهار على إجابة واحدة","خلاص أنا بقيت مجنون رسمي","اللجنة تتجمع حالاً","كل الأوراق تتسلّم للمستقبل","أنا هعمل احتفال وطني 🎉"]];
-const ME=[["ركّز معايا","هنشوف هتكمل ولا لأ","ماتفرحش جوي","أنا بتابعك","استمر بس بحذر","في حاجة مش مظبوطة","ركّز معايا شوية","لساته بدري عليك","هنشوف النهاية فين"],["اسندني","مش قادر أكمل","عاوز أقعد","أنا لساته مش مصدق","تعالى نتصالح","دا كتير عليا","مش قادر أنطق","اسند ضهري","دا فوق احتمالي"],["بس كمّل يا واد","أنا استسلمت","دا الاستسلام بعينه","شوف مين اللي بيحكم دلوك","أنا بقيت من جمهورك","ارحمني بجى","أنا من جمهورك","حد يصفّق له 👏","دا بجى تاريخ"]];
+const ME=[["ركّز/ي معايا","هنشوف هتكمل ولا لأ","ماتفرحش جوي","أنا بتابعك","استمر بس بحذر","في حاجة مش مظبوطة","ركّز/ي معايا شوية","لساته بدري عليك","هنشوف النهاية فين"],["اسندني","مش قادر أكمل","عاوز أقعد","أنا لساته مش مصدق","تعالى نتصالح","دا كتير عليا","مش قادر أنطق","اسند ضهري","دا فوق احتمالي"],["بس كمّل/ي يا واد","أنا استسلمت","دا الاستسلام بعينه","شوف/ي مين اللي بيحكم دلوك","أنا بقيت من جمهورك","ارحمني بجى","أنا من جمهورك","حد يصفّق له 👏","دا بجى تاريخ"]];
 const R={
 r:[["عين صقر!","شاطر!","مسكتها!","كشفتها!","بالظبط!","ممتاز يا مفتش،","يا سلام،","شغل نضيف،","صح عليك،","تمام التمام،","عين النسر 🦅","شاطر!","مسكتها!","كشفتك!","يا سلام،","جامد يا مفتش،","بالظبط،","ممتاز،"],
 ["الغلطة ما قدرتش تستخبى منك","عينك لقطت التفصيلة الصغيرة","دا تركيز محترف","الرقم دا كان فخ وإنت عدّيت منه","فرّقت بين الأصلي والمزوّر","معلومة سليمة وإنت عارفها","اختياراتك النهارده بتتكلم","ولا حاجة بتعدّي من تحت إيدك","السلايد اتحط في دماغك صح","حاسّتك السادسة شغالة","الغلطة المزروعة ما قدرتش تستخبى منك","عينك لقطت اللي معظم الناس بتفوّته","دا تركيز طالب أشعة بجد","فرّقت بين الأصلي والمقلّد بسهولة","التفصيلة الصغيرة دي كانت فخ ونجوت","معلومة سليمة وإنت اتأكدت منها","دا حس مفتش جودة 🔍","السلايد محفور في دماغك صح","ولا رقم بيعدّي من قدامك","مخك لقط الاختلاف في ثانية","عين صقر يا خوي، الغلطة ما فلتتش منك","مفتش جدع، بتشم الغلطة من بعيد يا معلم","دا حس واحد بيدوّر على إبرة في كوم قش وجابها","كفو يا مفتش، عينك فلّة","الحكم بيراجع... والغلطة اتمسكت ✅","أورا مفتش جودة يا معلم 😎"],
-["كمّل وماتبطّلش","الجاي أصعب","استريح ثانية وكمّل","احتفظ بالمستوى دا","هنشوف هتفضل كدة ولا لأ","دي نقطة ليك","خد نفس وكمّل","ماتنساش تفتخر بنفسك شوية","الجاي أصعب بكتير","ماتبطّلش دلوك","كمّل بنفس المستوى","دي نقطة ليك","استريح ثانية وكمّل","هنشوف هتفضل كدا","ماتخليش الغرور يدخل","خد نفس وكمّل 😎"]],
+["كمّل/ي وماتبطّلش","الجاي أصعب","استريح ثانية وكمّل","احتفظ بالمستوى دا","هنشوف هتفضل كدة ولا لأ","دي نقطة ليك","خد/ي نفس وكمّل","ماتنساش تفتخر بنفسك شوية","الجاي أصعب بكتير","ماتبطّلش دلوك","كمّل/ي بنفس المستوى","دي نقطة ليك","استريح ثانية وكمّل","هنشوف هتفضل كدا","ماتخليش الغرور يدخل","خد/ي نفس وكمّل 😎"]],
 m:[["إيه دا يا خوي؟!","فاتتك!","يا بوي!","أوبا،","استنى بس،","هاه؟!","للأسف،","مممم،","يا عيني،","فين عينك؟","أوبا!","ياااه،","فاتتك إكده؟","آه يا عيني،","للأسف،","استنى،","في إيه؟","أوه،"],
-["التفصيلة اتغيرت جدام عينك وعدّيت عليها","الرقم المزوّر عدّى بسلام بسببك","المجرم هرب من تحت إيدك","في كلمة اتبدّلت وإنت مش واخد بالك","المعلومة دي اتلعب فيها وإنت صدّقتها","وقعت في الفخ بكل براءة","النص دا مش زي السلايد وإنت قلت تمام","الغلطة كانت واضحة زي الشمس","إنت بصّيت عليها وماشفتهاش","اتخدعت بسهولة","مراجعة السلايد كانت هتنقذك","الغلطة دي كانت متنكرة بس مش جوي","الغلطة دي كانت قدامك زي الشمس","اتلعب في الرقم وإنت ماحستش","الفخ دا نجح معاك بالكامل","وقعت في المصيدة ببراءة","كلمة واحدة اتبدلت وفاتتك","المزوّر هرب من جدام عينك","السلايد بيجول حاجة تانية ومحدّش ركّز","إنت بصّيت وما شفتش 🙈","الأرقام كانت بتصرخ وإنت ما سمعتش","المعلومة دي اتغيّرت بذكاء","كنت محتاج تبص مرتين","الغلطة دي كانت لابسة تنكر وعدّت"],
-["ركّز في الأرقام","قارن بالأصل","جرّب تاني","بالمرة الجاية هتلحقها","اقرا الجملة بالراحة","ماتصدّقش أي حاجة","شكّ في كل حاجة","اتعلم من الفخ","قارن بالأصل بالراحة","ركّز في الأرقام والوحدات","المرة الجاية تلقطها","ماتصدّقش أي حاجة بسهولة","اقرا بالراحة","دي قصة هتفتكرها","جرّب تاني وبعدين نتكلم","اتعلم من الفخ"]],
+["التفصيلة اتغيرت جدام عينك وعدّيت عليها","الرقم المزوّر عدّى بسلام بسببك","المجرم هرب من تحت إيدك","في كلمة اتبدّلت وإنت مش واخد بالك","المعلومة دي اتلعب فيها وإنت صدّقتها","وقعت في الفخ بكل براءة","النص دا مش زي السلايد وإنت قلت تمام","الغلطة كانت واضحة زي الشمس","إنت بصّيت عليها وماشفتهاش","اتخدعت بسهولة","مراجعة السلايد كانت هتنقذك","الغلطة دي كانت متنكرة بس مش جوي","الغلطة دي كانت قدامك زي الشمس","اتلعب في الرقم وإنت ماحستش","الفخ دا نجح معاك بالكامل","وقعت في المصيدة ببراءة","كلمة واحدة اتبدلت وفاتتك","المزوّر هرب من جدام عينك","السلايد بيجول حاجة تانية ومحدّش ركّز/ي","إنت بصّيت وما شفتش 🙈","الأرقام كانت بتصرخ وإنت ما سمعتش","المعلومة دي اتغيّرت بذكاء","كنت محتاج تبص مرتين","الغلطة دي كانت لابسة تنكر وعدّت"],
+["ركّز/ي في الأرقام","قارن/ي بالأصل","جرّب/ي تاني","بالمرة الجاية هتلحقها","اقرا/ي الجملة بالراحة","ماتصدّقش أي حاجة","شكّ في كل حاجة","اتعلم من الفخ","قارن/ي بالأصل بالراحة","ركّز/ي في الأرقام والوحدات","المرة الجاية تلقطها","ماتصدّقش أي حاجة بسهولة","اقرا/ي بالراحة","دي قصة هتفتكرها","جرّب/ي تاني وبعدين نتكلم","اتعلم من الفخ"]],
 f:[["إنذار كاذب!","هدّي اللعب،","لا يا خوي،","فين الغلطة بالظبط؟","بتشوف أشباح!","هو إيه اللي شكّك؟","بس بس بس،","اتسرّعت،","دي سليمة!","استنى يا مفتش،","إنذار كاذب 🚨","اهدى يا مفتش،","لا يا معلم،","هوّ فين الغلطة؟","بتشوف أشباح 👻","استنى بس،","ماكانش في داعي،","طيب إزاي؟"],
 ["المعلومة دي صح وإنت اتهمتها ظلم","ماكانش فيه أي غلطة هِنا","إنت اتهمت بريء","السلايد بيجول نفس الكلام بالظبط","الجملة دي أصلية مية في المية","شكّك زيادة عن اللزوم","اللي اتغيّر هو مزاجك مش المعلومة","بتخترع غلطات من دماغك","ثقتك في المحاضرة تحت الصفر","شفت غلطة مش موجودة","دي من السلايد حرفياً","إنت بتدوّر على مشكلة في مكان مفيش فيه","المعلومة دي صح وإنت اتهمتها ظلم","مفيش غلطة هنا أصلاً","السلايد بيجول نفس الكلام حرفياً","شككت في بريء","الجملة دي أصلية","اللي اتغير مزاجك مش المعلومة","ثقتك في المحاضرة محتاجة تتصلّح","شايف عدو في كل رقم","دا مش فخ، دا كلام سليم","إنت متوتر وشايف مشاكل مش موجودة","الرقم زي ما هوّ في المحاضرة","اتسرعت في الحكم"],
-["ثق في اللي ذاكرته","راجع الأصل","ماتدخلش في ظنون","هتبقى أحسن","خد نفس","قول: أنا اتسرعت","كمّل وماتشكش","الدرس الجاي: الثقة","ثق في اللي ذاكرته","راجع الأصل قبل ما تشك","مش كل حاجة فخ","خد نفس وكمّل","قول: أنا اتسرعت","الدرس الجاي: الثقة","ماتبقاش تشكاك","وبعدين هتتعود"]]};
+["ثق في اللي ذاكرته","راجع/ي الأصل","ماتدخلش في ظنون","هتبقى أحسن","خد/ي نفس","قول/ي: أنا اتسرعت","كمّل/ي وماتشكش","الدرس الجاي: الثقة","ثق في اللي ذاكرته","راجع/ي الأصل قبل ما تشك","مش كل حاجة فخ","خد/ي نفس وكمّل","قول/ي: أنا اتسرعت","الدرس الجاي: الثقة","ماتبقاش تشكاك","وبعدين هتتعود"]]};
 return{
  doc:function(cat){const b=D[cat];return gen("d_"+cat,b[0],b[1],b[2])},
  fun:function(n){const b=D.fun;return gen("d_fun",b[0],b[1],b[2],function(o){return o.replace(/\{n\}/g,n)}).replace(/\{n\}/g,n)},
@@ -1369,7 +1369,7 @@ return{
 
 /* ---------- doctor voice (Fenrir clips) ---------- */
 window.VX=(function(){
-const T={"G01": "هههههه! يا سلام يا سلام!", "G02": "أخيراً غلطة!", "G03": "كنت مستني اللحظة دي.", "G04": "هاها، وقعت!", "G05": "أيوه! غلطت!", "G06": "الله الله! بالظبط اللي كنت عايزه!", "G07": "يا فرحتي! غلطة بجودة عالية!", "G08": "ايوه كدة فرّحني!", "G09": "هههه! شفت؟ شفت؟", "G10": "دا أنا مبسوط جوي دلوك!", "A01": "غلطتين ورا بعض؟ أنا بدأت أتعصب!", "A02": "تلاتة غلط ورا بعض! أنا هتجنن!", "A03": "أربعة؟! مفيش فايدة فيك!", "A04": "كل غلطة بتقصّر عمري!", "A05": "اشخر على الإجابة دي!", "A06": "أنا مش مصدق! ازاي؟!", "M3a": "استنى... تلاتة صح ورا بعض؟", "M3b": "إيه دا يا ولدي؟ دا مش بالصدفة!", "M4a": "أنا بدأت أشك فيك... إنت بتذاكر في السر؟", "M4b": "مين اللي ساعدك؟ جول الحقيقة!", "M5a": "إنت غشيت! أنا شايفك!", "M5b": "ورّيني إيدك الأول!", "M6a": "أنا مش مصدق عيني! حد يطلبلي الإسعاف!", "M6b": "جلبي وقف ثانية!", "M7a": "خلاص أنا هسيب المهنة وأفتح كشك فول!", "M7b": "أنا هقدّم استقالتي حالاً!", "M8a": "دا مش طالب! دا جوجل بيتنفس!", "M8b": "إنت أينشتاين جاي من المستقبل!", "M9a": "أنا بعيّط... أمي كانت عندها حق!", "M9b": "أنا مش قادر أوقف ضحك وعياط!", "M10a": "أنا اتجننت رسمي! سلّموني للمستشفى!", "M10b": "قولوا للجنة النجاح للطالب دا فوراً!", "R01": "صح... ماتتعودش على المدح دا.", "R02": "تمام. دا المستوى اللي أنا عايزه.", "R03": "عدّت. كمّل قبل ما تغلط.", "R04": "ماشي ماشي، ولا غلطة. المرة دي بس.", "R05": "حلو. اهدى بجى مفيش داعي تتفاخر.", "R06": "صح... بس لسّا مش مبسوط.", "C01": "هههههه! كنت عارف إنك هتقع!", "C02": "المعجزة خلصت يا معلم!", "C03": "هاها! الغش ما بيكملش!", "C04": "أيوه إكده رجعنا للطبيعي.", "F01": "عدّيت بتفوق. أنا مبسوط على غير العادة!", "F02": "نتيجة ممتازة! هبقى مضطر أغيّر رأيي فيك.", "F03": "عدّيت... بالعافية.", "F04": "على الحافة. خطوة غلط كمان كنت هتقع.", "F05": "رسبت. روح ذاكر وارجع.", "F06": "النتيجة دي محتاجة مراجعة جدية، مش دعاء.", "F07": "صفر؟! دي مش نتيجة، دي بيان صحفي!", "F08": "دا مش امتحان، دا تمرين على الغلط بالظبط!"};
+const T={"G01": "هههههه! يا سلام يا سلام!", "G02": "أخيراً غلطة!", "G03": "كنت مستني اللحظة دي.", "G04": "هاها، وقعت!", "G05": "أيوه! غلطت!", "G06": "الله الله! بالظبط اللي كنت عايزه!", "G07": "يا فرحتي! غلطة بجودة عالية!", "G08": "ايوه كدة فرّحني!", "G09": "هههه! شفت؟ شفت؟", "G10": "دا أنا مبسوط جوي دلوك!", "A01": "غلطتين ورا بعض؟ أنا بدأت أتعصب!", "A02": "تلاتة غلط ورا بعض! أنا هتجنن!", "A03": "أربعة؟! مفيش فايدة فيك!", "A04": "كل غلطة بتقصّر عمري!", "A05": "اشخر على الإجابة دي!", "A06": "أنا مش مصدق! ازاي؟!", "M3a": "استنى... تلاتة صح ورا بعض؟", "M3b": "إيه دا يا ولدي؟ دا مش بالصدفة!", "M4a": "أنا بدأت أشك فيك... إنت بتذاكر في السر؟", "M4b": "مين اللي ساعدك؟ جول الحقيقة!", "M5a": "إنت غشيت! أنا شايفك!", "M5b": "ورّيني إيدك الأول!", "M6a": "أنا مش مصدق عيني! حد يطلبلي الإسعاف!", "M6b": "جلبي وقف ثانية!", "M7a": "خلاص أنا هسيب المهنة وأفتح كشك فول!", "M7b": "أنا هقدّم استقالتي حالاً!", "M8a": "دا مش طالب! دا جوجل بيتنفس!", "M8b": "إنت أينشتاين جاي من المستقبل!", "M9a": "أنا بعيّط... أمي كانت عندها حق!", "M9b": "أنا مش قادر أوقف ضحك وعياط!", "M10a": "أنا اتجننت رسمي! سلّموني للمستشفى!", "M10b": "قولوا للجنة النجاح للطالب دا فوراً!", "R01": "صح... ماتتعودش على المدح دا.", "R02": "تمام. دا المستوى اللي أنا عايزه.", "R03": "عدّت. كمّل/ي قبل ما تغلط.", "R04": "ماشي ماشي، ولا غلطة. المرة دي بس.", "R05": "حلو. اهدى بجى مفيش داعي تتفاخر.", "R06": "صح... بس لسّا مش مبسوط.", "C01": "هههههه! كنت عارف إنك هتقع!", "C02": "المعجزة خلصت يا معلم!", "C03": "هاها! الغش ما بيكملش!", "C04": "أيوه إكده رجعنا للطبيعي.", "F01": "عدّيت بتفوق. أنا مبسوط على غير العادة!", "F02": "نتيجة ممتازة! هبقى مضطر أغيّر رأيي فيك.", "F03": "عدّيت... بالعافية.", "F04": "على الحافة. خطوة غلط كمان كنت هتقع.", "F05": "رسبت. روح ذاكر/ي وارجع.", "F06": "النتيجة دي محتاجة مراجعة جدية، مش دعاء.", "F07": "صفر؟! دي مش نتيجة، دي بيان صحفي!", "F08": "دا مش امتحان، دا تمرين على الغلط بالظبط!"};
 
 const muted=false;
 const last={};
@@ -1402,7 +1402,7 @@ function totals(){const L=S.lab||{},srs=L.srs||{};let c=0;const subs={};Object.k
 const BADGES=[
  ["أول 10 صح","10 إجابات صح",t=>t.c>=10],["100 إجابة صح","100 إجابة صح",t=>t.c>=100],["500 إجابة صح","500 إجابة صح",t=>t.c>=500],
  ["⚡ 10 في دقيقة","10 صح في تحدي الـ60 ثانية",t=>t.best>=10],["🚀 20 في دقيقة","20 صح في تحدي الـ60 ثانية",t=>t.best>=20],
- ["كل المواد","جاوب في المواد الخمسة",t=>t.subs>=5],
+ ["كل المواد","جاوب/ي في المواد الخمسة",t=>t.subs>=5],
  ["📝 خلصت امتحان","امتحان تجريبي كامل",t=>Z2().ach.mock>=1],["🎯 امتحان 80%+","درجة 80% أو أكتر في امتحان تجريبي",t=>Z2().ach.mock80>=1],
  ["🕵️ مناظرة نضيفة","10/10 في مناظرة الغلطة",t=>Z2().ach.errPerfect>=1],["👨‍⚕️ عدّيت الدكتور","عدّيت امتحان الدكتور الغاضب",t=>Z2().ach.docPass>=1]];
 function lvlCard(){
@@ -1496,10 +1496,10 @@ function lecDocDone(){const r=DR.pts/DR.q.length,cat=r>=0.85?"top":r>=0.6?"pass"
  if(DR.pts===DR.q.length)DR.fm="جامد جوي يا جينو 🔥 درجة كاملة!";else if(!DR.fm)DR.fm=msg;
  if(DR.fun===undefined){DR.fun=null;try{const L=builtLecs(DR.lid.replace(/\d+$/,"")),i=L.indexOf(DR.lid);let n=0;for(let k=i-1;k>=0&&(st(L[k]).quizBest||0)>=85;k--)n++;if(r<0.85&&(s.quizBest||0)<85&&n>=1)DR.fun={n:n,t:LG.fun(n)}}catch(e){}}
  let h=`<div class="card center"><div style="font-size:54px">${pass?"😤➡️🙂":"😡"}</div><div class="score-big">${DR.pts}/${DR.q.length}</div><img class="stk-react" src="${DR.fin=DR.fin||(pass?stkPick(true):stkAny())}" alt=""><p><b>${pct(DR.pts,DR.q.length)}%</b> · Best score: ${s.quizBest}% · attempts: ${s.quizAtt}</p>${DR.fun?`<div class="card center" style="background:#1f1d2b;color:#fff;margin:10px 0"><div style="font-size:44px">🪦</div><div class="small" style="color:#fbbf24">ستريك ${DR.fun.n} 🔥 ماتت</div><img class="stk-react" src="${DR.funS=DR.funS||stkAny()}" alt=""></div>`:""}<button class="btn" onclick="labLecDocNew()">كمان مرة</button></div>`;
- if(DR.miss.length)h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+DR.miss.map(m=>`<div class="missed"><b>${DR.lid&&m.lid!==DR.lid?"["+DATA[m.lid].lec+"] ":""}${m.q}</b><br>Correct: ${m.o[m.a]}<span class="ar" style="display:block;direction:rtl;text-align:right;color:#57534e">${m.w||""}</span></div>`).join("")+`</div>`;
+ if(DR.miss.length)h+=`<div class="card"><b>راجع/ي الأسئلة دي:</b>`+DR.miss.map(m=>`<div class="missed"><b>${DR.lid&&m.lid!==DR.lid?"["+DATA[m.lid].lec+"] ":""}${m.q}</b><br>Correct: ${m.o[m.a]}<span class="ar" style="display:block;direction:rtl;text-align:right;color:#57534e">${m.w||""}</span></div>`).join("")+`</div>`;
  return h}
 window.labLecErr=function(lid){if(!ER||ER.lid!==lid){const cards=[];DATA[lid].flash.forEach(c=>{if(/\d/.test(c.b)&&c.b.length<260)cards.push({lid:lid,f:c.f,b:c.b})});
- if(cards.length<2)return `<div class="card center" dir="rtl">المحاضرة دي مفيهاش معلومات فيها أرقام كفاية للعبة دي. جرّب لعبة «امسك الغلطة» في المعمل لمادة كاملة.</div>`;
+ if(cards.length<2)return `<div class="card center" dir="rtl">المحاضرة دي مفيهاش معلومات فيها أرقام كفاية للعبة دي. جرّب/ي لعبة «امسك الغلطة» في المعمل لمادة كاملة.</div>`;
  const pick=shuf(cards).slice(0,10).map((c,i)=>({c:c,pl:i%2===0?plant(c.b):null}));
  ER={sj:null,lid:lid,it:shuf(pick),k:0,score:0,ans:null,done:false}}
  return errView()};
@@ -1514,16 +1514,16 @@ window.labMockCfg=function(){const n=+document.getElementById("mkn").value,m=+do
 function mockPick(sj,n){const per={};qpool(sj).forEach(q=>{(per[q.lid]=per[q.lid]||[]).push(q)});Object.keys(per).forEach(k=>per[k]=shuf(per[k]));const lids=shuf(Object.keys(per)),out=[];let i=0;while(out.length<n&&lids.some(l=>per[l].length)){const l=lids[i%lids.length];i++;if(per[l].length)out.push(per[l].shift())}return shuf(out)}
 function labMockStart(){MK.qs=mockPick(MK.sj,MK.n);MK.ans={};MK.k=0;MK.phase="run";MK.end=Date.now()+MK.min*60000;render();window.scrollTo(0,0);stopT();TM2=setInterval(function(){if(!MK||MK.phase!=="run"){stopT();return}const left=Math.max(0,Math.ceil((MK.end-Date.now())/1000)),el=document.getElementById("mktime");if(el){el.textContent=pad2(Math.floor(left/60))+":"+pad2(left%60);if(left<=60)el.classList.add("hot")}if(left<=0)labMockSubmit()},500)}
 function mockView(){
- if(!MK)return `<div class="card center">اختار مادة الأول.</div>`;
+ if(!MK)return `<div class="card center">اختار/ي مادة الأول.</div>`;
  if(MK.phase==="setup"){const mx=qpool(MK.sj).length;
-  return `<div class="card"><h3 style="margin-top:0">📝 امتحان تجريبي · ${sname(MK.sj)}</h3><p class="small" dir="rtl">أسئلة من المادة دي بس، متوزعة على كل محاضراتها، وتتصحح في الآخر مع تحليل لكل محاضرة. معنديش مدة الامتحان الحقيقي ولا عدد أسئلته، فخليت الافتراضي 30 سؤال في 45 دقيقة وتقدر تغيّرهم لحد ما تعرف الصح.</p><div class="erow"><b>عدد الأسئلة</b><select id="mkn" class="chin">${[10,20,30,40,50,60].filter(x=>x<=mx).concat(mx<60&&[10,20,30,40,50,60].indexOf(mx)<0?[mx]:[]).map(x=>`<option ${x===MK.n?"selected":""}>${x}</option>`).join("")}</select></div><div class="erow"><b>المدة (دقيقة)</b><select id="mkm" class="chin">${[15,30,45,60,90,120].map(x=>`<option ${x===MK.min?"selected":""}>${x}</option>`).join("")}</select></div><button class="btn" onclick="labMockCfg()">ابدأ الامتحان</button></div>`}
+  return `<div class="card"><h3 style="margin-top:0">📝 امتحان تجريبي · ${sname(MK.sj)}</h3><p class="small" dir="rtl">أسئلة من المادة دي بس، متوزعة على كل محاضراتها، وتتصحح في الآخر مع تحليل لكل محاضرة. معنديش مدة الامتحان الحقيقي ولا عدد أسئلته، فخليت الافتراضي 30 سؤال في 45 دقيقة وتقدر تغيّرهم لحد ما تعرف الصح.</p><div class="erow"><b>عدد الأسئلة</b><select id="mkn" class="chin">${[10,20,30,40,50,60].filter(x=>x<=mx).concat(mx<60&&[10,20,30,40,50,60].indexOf(mx)<0?[mx]:[]).map(x=>`<option ${x===MK.n?"selected":""}>${x}</option>`).join("")}</select></div><div class="erow"><b>المدة (دقيقة)</b><select id="mkm" class="chin">${[15,30,45,60,90,120].map(x=>`<option ${x===MK.min?"selected":""}>${x}</option>`).join("")}</select></div><button class="btn" onclick="labMockCfg()">ابدأ/ي الامتحان</button></div>`}
  if(MK.phase==="run"){const q=MK.qs[MK.k],left=Math.max(0,Math.ceil((MK.end-Date.now())/1000));
   let h=`<div class="card"><div class="ltop"><b>امتحان ${SUBJECTS[MK.sj].short}</b><span id="mktime" class="ltime">${pad2(Math.floor(left/60))+":"+pad2(left%60)}</span></div><div class="small">سؤال ${MK.k+1}/${MK.qs.length} · اتجاوب ${Object.keys(MK.ans).length}</div><div class="q">${q.q}</div>`;
   q.o.forEach((op,i)=>{h+=`<button class="opt ${MK.ans[MK.k]===i?"pk2":""}" onclick="labMockAns(${i})">${op}</button>`});
-  h+=`<div class="tn2"><button class="btn ghost" ${MK.k?"":"disabled"} onclick="labMockGo(-1)">السابق</button>${MK.k<MK.qs.length-1?`<button class="btn" onclick="labMockGo(1)">التالي</button>`:`<button class="btn" onclick="labMockSubmit()">سلّم الامتحان</button>`}</div><div class="qgrid">`+MK.qs.map((_,j)=>`<button class="qn ${MK.ans[j]!==undefined?"dn":""} ${j===MK.k?"on":""}" onclick="labMockJump(${j})">${j+1}</button>`).join("")+`</div><button class="btn ghost" onclick="if(confirm('تسلّم الامتحان دلوأتي؟'))labMockSubmit()">سلّم دلوك</button></div>`;return h}
+  h+=`<div class="tn2"><button class="btn ghost" ${MK.k?"":"disabled"} onclick="labMockGo(-1)">السابق</button>${MK.k<MK.qs.length-1?`<button class="btn" onclick="labMockGo(1)">التالي</button>`:`<button class="btn" onclick="labMockSubmit()">سلّم/ي الامتحان</button>`}</div><div class="qgrid">`+MK.qs.map((_,j)=>`<button class="qn ${MK.ans[j]!==undefined?"dn":""} ${j===MK.k?"on":""}" onclick="labMockJump(${j})">${j+1}</button>`).join("")+`</div><button class="btn ghost" onclick="if(confirm('تسلّم الامتحان دلوأتي؟'))labMockSubmit()">سلّم/ي دلوك</button></div>`;return h}
  const R=MK.res;let h=`<div class="card center"><div class="score-big">${R.c}/${R.n}</div><p><b>${R.p}%</b> · ${R.p>=80?"ممتاز 🔥":R.p>=60?"ناجح 👌":"محتاج مراجعة 💪"}</p><p class="small" dir="rtl">حد النجاح 60% افتراضي مني، مش من الكلية. وقت الحل: ${R.mins} دقيقة. ${R.un?`سؤال من غير إجابة: ${R.un}.`:""}</p><button class="btn" onclick="labMockSetup('${MK.sj}')">امتحان جديد</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`;
  h+=`<div class="card"><b>تحليل المحاضرات:</b>`+R.per.map(o=>`<div class="mrow"><div dir="ltr" style="text-align:left"><b>${DATA[o.l].lec}</b><div class="small">${o.c}/${o.n} صح</div></div><div class="bar"><div style="width:${pct(o.c,o.n)}%;background:${pct(o.c,o.n)>=60?"#22c55e":"#ef4444"}"></div></div></div>`).join("")+`</div>`;
- if(R.wrong.length)h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+R.wrong.map(it=>`<div class="missed"><b>${it.q.q}</b><br>${it.pick===undefined?"<i>من غير إجابة</i>":"إجابتك: "+it.q.o[it.pick]}<br>Correct: ${it.q.o[it.q.a]}${it.q.w?`<span class="ar" style="display:block;direction:rtl;text-align:right">${it.q.w}</span>`:""}</div>`).join("")+`</div>`;
+ if(R.wrong.length)h+=`<div class="card"><b>راجع/ي الأسئلة دي:</b>`+R.wrong.map(it=>`<div class="missed"><b>${it.q.q}</b><br>${it.pick===undefined?"<i>من غير إجابة</i>":"إجابتك: "+it.q.o[it.pick]}<br>Correct: ${it.q.o[it.q.a]}${it.q.w?`<span class="ar" style="display:block;direction:rtl;text-align:right">${it.q.w}</span>`:""}</div>`).join("")+`</div>`;
  return h}
 window.labMockAns=function(i){MK.ans[MK.k]=i;render()};
 window.labMockGo=function(d){MK.k=Math.max(0,Math.min(MK.qs.length-1,MK.k+d));render();window.scrollTo(0,0)};
@@ -1542,7 +1542,7 @@ window.labErr=function(sj){const cards=[];lecsOf(sj).forEach(l=>DATA[l].flash.fo
  const items=shuf(pick.map((o,i)=>(i%2===0&&!o.pl)?{c:o.c,pl:null}:o));
  ER={sj:sj,it:items,k:0,score:0,ans:null,done:false};goLabTo("lab2:err")};
 function errView(){
- if(!ER)return `<div class="card center">اختار مادة.</div>`;
+ if(!ER)return `<div class="card center">اختار/ي مادة.</div>`;
  if(ER.done&&ER.lid)return `<div class="card center"><div class="score-big">${ER.score}/${ER.it.length}</div><p><b>${ER.score===ER.it.length?"عينك ما بتفوتهاش حاجة 🕵️":ER.score>=7?"عين حلوة 👌":"محتاج تركّز أكتر في الأرقام 💪"}</b></p><p class="small" dir="rtl">الأخطاء المزروعة أرقام متغيرة بس في معلومات من المحاضرة دي.</p><button class="btn" onclick="labLecErrNew()">كمان مرة</button></div>`;
  if(ER.done)return `<div class="card center"><div class="score-big">${ER.score}/${ER.it.length}</div><p><b>${ER.score===ER.it.length?"عينك ما بتفوتهاش حاجة 🕵️":ER.score>=7?"عين حلوة 👌":"محتاج تركّز أكتر في الأرقام 💪"}</b></p><p class="small" dir="rtl">الأخطاء المزروعة هنا أرقام متغيرة بس (التطبيق بيبدّل رقم في معلومة من المحاضرة)، فدي بتدرّبك على حفظ الأرقام.</p><button class="btn" onclick="labErr('${ER.sj}')">كمان مرة</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`;
  const o=ER.it[ER.k];
@@ -1612,18 +1612,18 @@ window.labLecTb=function(lid){
  const L=builtLecs(lid.replace(/\d+$/,"")),nx=L[L.indexOf(lid)+1];
  const n=Math.min(TB_N,tbSubjPool(lid.replace(/\d+$/,"")).filter(c=>c.lid===lid).length);
  return `<div class="card center" dir="rtl"><div style="font-size:48px">👹</div><h3 style="margin:6px 0">البوس: اشرحها بدماغك</h3>
- <p class="small">${n} مفاهيم من المحاضرة دي. كل مفهوم تحته 3 شروحات: واحد صح من السلايد والتانيين فيهم غلطة صغيرة (رقم أو كلمة اتغيّرت، أو شرح مصطلح شبهه). اختار الصح. محتاج <b>${tbNeed(n)} من ${n}</b> (${TB_NEED}%).</p>
+ <p class="small">${n} مفاهيم من المحاضرة دي. كل مفهوم تحته 3 شروحات: واحد صح من السلايد والتانيين فيهم غلطة صغيرة (رقم أو كلمة اتغيّرت، أو شرح مصطلح شبهه). اختار/ي الصح. محتاج <b>${tbNeed(n)} من ${n}</b> (${TB_NEED}%).</p>
  <p class="small">${nx?"البوس بيتفتح بعد ما تعدّي امتحان الدكتور "+TB_OPEN+"%، وبعدها لازم تعدّيه بالدرجة الكاملة ("+TB_NEED+"%، يعني كل الأسئلة صح) علشان المحاضرة اللي بعدها تتفتح.":"محاضرة أخيرة في المادة: بعد الدكتور 85% عدّيه بالدرجة الكاملة عشان تتحسب مكتملة."}</p>
  ${forgot?`<p class="small">🧠 البوس فاكر ${forgot} مفهوم غلطت فيهم قبل كده، وهيرجعهملك الأول.</p>`:""}
  <p><b>${got?"✅ عدّيت البوس":old?"✅ البوس محسوب (كنت مخلّص المحاضرة قبل التحديث)":"❌ لسّا ما عدّيتوش"}</b> · امتحان الدكتور: <b>${q}%</b></p>
- ${q<TB_OPEN?`<div class="fb bad" dir="rtl">🔒 عدّي الدكتور ${TB_OPEN}% الأول (دلوقتي ${q}%) وبعدها البوس يتفتح.</div><button class="btn" disabled style="opacity:.5">ابدأ البوس 👹 (مقفول)</button>`:(old&&!got?"":`<button class="btn" onclick="labTbBoss('${lid}')">${got?"العب تاني":"ابدأ البوس 👹"}</button>`)}</div>`};
+ ${q<TB_OPEN?`<div class="fb bad" dir="rtl">🔒 عدّي الدكتور ${TB_OPEN}% الأول (دلوقتي ${q}%) وبعدها البوس يتفتح.</div><button class="btn" disabled style="opacity:.5">ابدأ/ي البوس 👹 (مقفول)</button>`:(old&&!got?"":`<button class="btn" onclick="labTbBoss('${lid}')">${got?"العب تاني":"ابدأ/ي البوس 👹"}</button>`)}</div>`};
 function tbView(){
  if(!TB||!TB.it.length)return `<div class="card center" dir="rtl">مافيش شروحات كفاية في المحاضرة دي.</div>`;
  if(TB.done){const n=TB.it.length,p=Math.round(TB.score*100/n),pass=p>=TB_NEED,L=builtLecs(TB.lid.replace(/\d+$/,"")),nx=L[L.indexOf(TB.lid)+1];
   const qOk=(st(TB.lid).quizBest||0)>=85;
-  return `<div class="card center" dir="rtl"><div style="font-size:54px">${pass?"🏆":"👹"}</div><div class="score-big">${TB.score}/${n}</div><p><b>${p}%</b></p><p>${pass?"قتلت البوس! 🎉":"البوس كسبك المرة دي. المطلوب "+tbNeed(n)+" من "+n+". جرّب تاني بأسئلة جديدة."}</p>
+  return `<div class="card center" dir="rtl"><div style="font-size:54px">${pass?"🏆":"👹"}</div><div class="score-big">${TB.score}/${n}</div><p><b>${p}%</b></p><p>${pass?"قتلت البوس! 🎉":"البوس كسبك المرة دي. المطلوب "+tbNeed(n)+" من "+n+". جرّب/ي تاني بأسئلة جديدة."}</p>
   ${pass?(nx?(qOk?`<p class="small">🔓 المحاضرة اللي بعدها اتفتحت.</p>`:`<p class="small">لسّا محتاج امتحان الدكتور ${TB_NEED}% عشان المحاضرة اللي بعدها تتفتح.</p>`):""):""}
-  ${pass?"":`<button class="btn" onclick="labTbBoss('${TB.lid}')">جرّب تاني 👹</button>`}<button class="btn ghost" onclick="TB=null;setTab('learn')">رجوع للمحاضرة</button></div>`}
+  ${pass?"":`<button class="btn" onclick="labTbBoss('${TB.lid}')">جرّب/ي تاني 👹</button>`}<button class="btn ghost" onclick="TB=null;setTab('learn')">رجوع للمحاضرة</button></div>`}
  const o=TB.it[TB.k];
  let h=`<div class="card"><div class="ltop"><b>👹 البوس</b><span class="small">${TB.k+1}/${TB.it.length}</span></div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b></div><p class="small" dir="rtl">أنهي شرح من التلاتة هو الصح؟</p>`;
  o.opts.forEach((p,i)=>{let cls="btn ghost";if(TB.ans!==null){if(p.ok)cls="btn tb-ok";else if(i===TB.ans)cls="btn tb-bad"}
@@ -1639,11 +1639,11 @@ var _stTB=setTab;setTab=function(t){if(t!=="tb"&&TB&&TB.boss)TB=null;_stTB(t)};
 const ASSETS=["./","index.html","manifest.webmanifest","figs.js","stickers.js","stickers-all-1.js","stickers-all-2.js","icon-192.svg","icon-512.svg","icon-maskable-512.svg","icon-quiz-192.png"];
 async function cname(){const ks=await caches.keys();return ks.filter(k=>k.indexOf("my3go")===0)[0]}
 window.labOffCheck=async function(){const o=document.getElementById("offres");o.innerHTML="بفحص...";
- try{if(!("caches" in window))throw new Error("المتصفح مش بيدعم التخزين الأوفلاين");const n=await cname();if(!n){o.innerHTML=`<div class="small" style="color:#dc2626" dir="rtl">لساته مفيش نسخة متخزنة. افتح التطبيق مرة وهو أونلاين وسيبه ثواني، وبعدين افحص تاني.</div>`;return}
+ try{if(!("caches" in window))throw new Error("المتصفح مش بيدعم التخزين الأوفلاين");const n=await cname();if(!n){o.innerHTML=`<div class="small" style="color:#dc2626" dir="rtl">لساته مفيش نسخة متخزنة. افتح/ي التطبيق مرة وهو أونلاين وسيبه ثواني، وبعدين افحص/ي تاني.</div>`;return}
   const c=await caches.open(n);let ok=0,miss=[];for(const a of ASSETS){const r=await c.match(a);if(r)ok++;else miss.push(a)}
   let est="";try{const e=await navigator.storage.estimate();est=" · المساحة المستخدمة حوالي "+Math.round(e.usage/1048576*10)/10+" ميجا"}catch(e){}
   let per="";try{if(navigator.storage.persisted)per=(await navigator.storage.persisted())?" · التخزين دائم ✅":" · التخزين مش مثبّت (ممكن المتصفح يمسحه لو المساحة قلّت)"}catch(e){}
-  o.innerHTML=`<div class="small" dir="rtl">${ok===ASSETS.length?"✅ كل الملفات ("+ok+"/"+ASSETS.length+") متخزنة. التطبيق هيشتغل من غير نت بكل المحاضرات والصور (الصور جوّه ملف figs.js).":"⚠️ متخزن "+ok+" من "+ASSETS.length+". الناقص: "+miss.join(", ")+". دوس «حدّث» وانت أونلاين."}${est}${per}<br>نسخة الكاش: ${n}</div>`}catch(e){o.innerHTML=`<div class="small" style="color:#dc2626" dir="rtl">مقدرتش أفحص: ${e.message}</div>`}};
+  o.innerHTML=`<div class="small" dir="rtl">${ok===ASSETS.length?"✅ كل الملفات ("+ok+"/"+ASSETS.length+") متخزنة. التطبيق هيشتغل من غير نت بكل المحاضرات والصور (الصور جوّه ملف figs.js).":"⚠️ متخزن "+ok+" من "+ASSETS.length+". الناقص: "+miss.join(", ")+". دوس/ي «حدّث/ي» وانت أونلاين."}${est}${per}<br>نسخة الكاش: ${n}</div>`}catch(e){o.innerHTML=`<div class="small" style="color:#dc2626" dir="rtl">مقدرتش أفحص: ${e.message}</div>`}};
 window.labOffRefresh=async function(){const o=document.getElementById("offres");o.innerHTML="بحمّل...";
  try{const n=await cname()||"my3go-manual";const c=await caches.open(n);for(const a of ASSETS){const r=await fetch(new Request(a,{cache:"reload"}));if(r.ok)await c.put(a,r)}
   let p="";try{if(navigator.storage.persist)p=(await navigator.storage.persist())?" وطلبت تخزين دائم وانقبل.":" وطلبت تخزين دائم والمتصفح مارضيش."}catch(e){}
@@ -1651,10 +1651,10 @@ window.labOffRefresh=async function(){const o=document.getElementById("offres");
 window.__s2=function(){return{CH:CH,MK:MK,DR:DR,ER:ER,ST:ST}};
 /* ===== hub additions + router ===== */
 function hub2(){
- let h=`<div class="card lab-doc"><h3 style="margin-top:0">👨‍⚕️ الدكتور الغاضب · امتحان شفهي</h3><p class="small" dir="rtl">دكتور عصبي بيسألك 8 أسئلة تسميع من المادة. اكتب إجابتك والدكتور هوّ اللي يصحح (بالكلمات المفتاحية) ويرد عليك بروست، ومزاجه بيتغير حسب أدائك.</p>${subjBtns("labDoc")}</div>`;
- h+=`<div class="card lab-mock"><h3 style="margin-top:0">📝 امتحان تجريبي لكل مادة</h3><p class="small" dir="rtl">امتحان مؤقت من أسئلة المادة بس، وتحليل لكل محاضرة في الآخر. اختار المادة:</p>${subjBtns("labMockSetup")}</div>`;
- h+=`<div class="card lab-err"><h3 style="margin-top:0">🕵️ مناظرة: امسك الغلطة</h3><p class="small" dir="rtl">معلومة من السلايدات، ساعات بتتغير فيها رقم عمدًا. قول صح ولا فيها غلط.</p>${subjBtns("labErr")}</div>`;
-  h+=`<div class="card lab-off"><h3 style="margin-top:0">📴 جاهز أوفلاين؟</h3><p class="small" dir="rtl">افحص إن التطبيق متخزن على موبايلك ويشتغل من غير نت. التحديث بيحتاج نت.</p><div class="tn2"><button class="btn" onclick="labOffCheck()">افحص</button><button class="btn ghost" onclick="labOffRefresh()">حدّث التخزين</button></div><div id="offres"></div></div>`;
+ let h=`<div class="card lab-doc"><h3 style="margin-top:0">👨‍⚕️ الدكتور الغاضب · امتحان شفهي</h3><p class="small" dir="rtl">دكتور عصبي بيسألك 8 أسئلة تسميع من المادة. اكتب/ي إجابتك والدكتور هوّ اللي يصحح (بالكلمات المفتاحية) ويرد عليك بروست، ومزاجه بيتغير حسب أدائك.</p>${subjBtns("labDoc")}</div>`;
+ h+=`<div class="card lab-mock"><h3 style="margin-top:0">📝 امتحان تجريبي لكل مادة</h3><p class="small" dir="rtl">امتحان مؤقت من أسئلة المادة بس، وتحليل لكل محاضرة في الآخر. اختار/ي المادة:</p>${subjBtns("labMockSetup")}</div>`;
+ h+=`<div class="card lab-err"><h3 style="margin-top:0">🕵️ مناظرة: امسك الغلطة</h3><p class="small" dir="rtl">معلومة من السلايدات، ساعات بتتغير فيها رقم عمدًا. قول/ي صح ولا فيها غلط.</p>${subjBtns("labErr")}</div>`;
+  h+=`<div class="card lab-off"><h3 style="margin-top:0">📴 جاهز أوفلاين؟</h3><p class="small" dir="rtl">افحص/ي إن التطبيق متخزن على موبايلك ويشتغل من غير نت. التحديث بيحتاج نت.</p><div class="tn2"><button class="btn" onclick="labOffCheck()">افحص/ي</button><button class="btn ghost" onclick="labOffRefresh()">حدّث/ي التخزين</button></div><div id="offres"></div></div>`;
  return h}
 function s2hdr(t){hdr.innerHTML=`<button class="back" onclick="goLab()">&#8592; المعمل</button><div class="hrow"><h1>${t}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p></p>`}
 function s2render(){const c=cur;
@@ -1697,7 +1697,7 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
  const PR={
   xp2:{e:"⚡",t:"XP ×2 لمدة ساعة",d:"كل XP بتاخده في الساعة الجاية بيتضاعف (إجابة صح في الدكتور أو الكويز أو التسميع)."},
   prot:{e:"🛡️",t:"حماية الستريك",d:"لو فاتك يوم واحد في فتح الصندوق، الستريك مش هيتصفر مرة واحدة."},
-  hint:{e:"💡",t:"تلميح مجاني",d:"في سؤال الدكتور، دوس 💡 يشيل إجابة غلط واحدة. واحد لكل سؤال."},
+  hint:{e:"💡",t:"تلميح مجاني",d:"في سؤال الدكتور، دوس/ي 💡 يشيل إجابة غلط واحدة. واحد لكل سؤال."},
   word:{e:"📖",t:"كلمة علمية",d:"كلمة من قاموس محاضراتك بمعناها."}
  };
  function roll(){const c=C();let ids=["xp2","prot","hint","word"];if(c.prot>=1)ids=ids.filter(x=>x!=="prot");if(c.hint>=3)ids=ids.filter(x=>x!=="hint");
@@ -1715,9 +1715,9 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   if(c.last===t&&!c.pick&&c.today&&GLOS[c.today])c.pick={id:"word",w:c.today};
   if(c.last===t&&c.pick){done(c.pick,false);return}
   const o=window.__chOpts=roll();
-  ovOpen("chestov",`<h3>🎁 صندوق النهارده</h3><div style="color:var(--muted);margin-bottom:10px">اختار واحدة من التلاتة</div>${o.map((p,i)=>`<button class="chpick" onclick="chestClaim(${i})"><span class="big" style="font-size:34px">${p.id==="word"?"📖":PR[p.id].e}</span><b>${PR[p.id].t}</b></button>`).join("")}${foot()}<button class="fb" onclick="ovClose('chestov')">بعدين</button>`)};
+  ovOpen("chestov",`<h3>🎁 صندوق النهارده</h3><div style="color:var(--muted);margin-bottom:10px">اختار/ي واحدة من التلاتة</div>${o.map((p,i)=>`<button class="chpick" onclick="chestClaim(${i})"><span class="big" style="font-size:34px">${p.id==="word"?"📖":PR[p.id].e}</span><b>${PR[p.id].t}</b></button>`).join("")}${foot()}<button class="fb" onclick="ovClose('chestov')">بعدين</button>`)};
  HTB.push(function(){const c=C(),open=c.last!==dkey();
-  return `<button class="chest${open?" pulse":""}" onclick="chestOpen()"><span class="em">🎁</span>صندوق اليوم<small>${open?"جاهز · اختار جايزة":"اتفتح ✓ · "+c.streak+" يوم"} · ⭐ ${c.xp}${x2()?" ×2":""}</small></button>`});
+  return `<button class="chest${open?" pulse":""}" onclick="chestOpen()"><span class="em">🎁</span>صندوق اليوم<small>${open?"جاهز · اختار/ي جايزة":"اتفتح ✓ · "+c.streak+" يوم"} · ⭐ ${c.xp}${x2()?" ×2":""}</small></button>`});
  /* XP hooks */
  (function(){
   const oa=window.ans;if(oa)window.ans=function(sid,i){const q=DATA[sid].quiz[qi],was=qlock;oa(sid,i);if(!was&&q&&i===q.a)addXP(10)};
@@ -1807,7 +1807,7 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
    d.titles.forEach(function(t,i){const lid=sj+(i+1);if(!DATA[lid]){cells+=`<span class="hcell" style="background:#f1f5f9;opacity:.5">${i+1}</span>`;return}
     const s=stat(lid);if(window.lecLocked(lid)){cells+=`<span class="hcell" style="background:#e2e8f0;opacity:.6">🔒</span>`;return}cells+=`<button class="hcell" style="background:${col(s)}" onclick="ovClose('heatov');goLec('${lid}')" aria-label="${d.short} ${i+1}">${i+1}</button>`});
    rows+=`<div class="hrow2"><b>${d.short||sj}</b><div class="hcells">${cells}</div></div>`});
-  ovOpen("heatov",`<h3>🌡️ خريطة قوتك</h3><div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">اللون من إجاباتك المسجلة في الدكتور والأسئلة: أخضر = بتجاوب صح، أحمر = بتغلط، رمادي = لسّا مافيش إجابات. دوس على رقم يفتح المحاضرة.</div>${rows}<div style="display:flex;gap:8px;justify-content:center;font-size:11.5px;margin-top:10px"><span class="hcell sm" style="background:#e2e8f0"></span>مفيش <span class="hcell sm" style="background:hsl(0,70%,66%)"></span>ضعيف <span class="hcell sm" style="background:hsl(60,70%,66%)"></span>نص نص <span class="hcell sm" style="background:hsl(120,70%,62%)"></span>جوي</div><button class="fb" onclick="ovClose('heatov')">قفل</button>`)};
+  ovOpen("heatov",`<h3>🌡️ خريطة قوتك</h3><div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">اللون من إجاباتك المسجلة في الدكتور والأسئلة: أخضر = بتجاوب صح، أحمر = بتغلط، رمادي = لسّا مافيش إجابات. دوس/ي على رقم يفتح المحاضرة.</div>${rows}<div style="display:flex;gap:8px;justify-content:center;font-size:11.5px;margin-top:10px"><span class="hcell sm" style="background:#e2e8f0"></span>مفيش <span class="hcell sm" style="background:hsl(0,70%,66%)"></span>ضعيف <span class="hcell sm" style="background:hsl(60,70%,66%)"></span>نص نص <span class="hcell sm" style="background:hsl(120,70%,62%)"></span>جوي</div><button class="fb" onclick="ovClose('heatov')">قفل</button>`)};
  HTB.push(function(){return `<button class="heatbtn" onclick="heatOpen()"><span class="em">🌡️</span>خريطة قوتك<small>لون لكل محاضرة</small></button>`});
 })();
 /*END*/
@@ -1909,17 +1909,17 @@ function paint(){
  if(!open)return;
  if(!st){
    p.innerHTML='<h3>🍅 بومودورو <button class="pm-x" onclick="pomoOpen()">✕</button></h3>'
-   +'<div class="pm-time">25:00</div><div class="pm-sub">جاهز؟ ابدأ أول جولة تركيز وخلي الموبايل بعيد عنك 💪</div>'
+   +'<div class="pm-time">25:00</div><div class="pm-sub">جاهز؟ ابدأ/ي أول جولة تركيز وخلي الموبايل بعيد عنك 💪</div>'
    +'<div class="pm-rounds"><i></i><i></i><i></i><i></i></div>'
-   +'<div class="pm-btns"><button class="pm-main" id="pm-start">ابدأ التركيز</button></div>'
+   +'<div class="pm-btns"><button class="pm-main" id="pm-start">ابدأ/ي التركيز</button></div>'
    +'<div class="pm-note">25 دقيقة تركيز + 5 راحة · بعد 4 جولات راحة طويلة 15 دقيقة · الجولات بتكمل لوحدها لحد ما توقفها</div>';
    p.querySelector("#pm-start").onclick=function(){start(lecTitle())};
    return;
  }
  var brk=st.mode!=="focus";
  var dots="";for(var i=1;i<=ROUNDS;i++)dots+='<i class="'+(i<=st.round?"on":"")+'"></i>';
- var sub=st.mode==="focus"?(st.paused?"متوقف مؤقتًا ⏸️":"وقت تركيز — الموبايل بعيد عنك دلوقتي 💪"):(st.mode==="short"?"راحة — خد نفسك ☕ بعد الراحة بتبدأ جولة جديدة لوحدها":"راحة طويلة — استحقيتها 🌟");
- var mainBtn=brk?'<button class="pm-main brk" id="pm-now">ابدأ الجولة دلوقتي</button>':'<button class="pm-main" id="pm-pause">'+(st.paused?"متابعة":"إيقاف مؤقت")+"</button>";
+ var sub=st.mode==="focus"?(st.paused?"متوقف مؤقتًا ⏸️":"وقت تركيز — الموبايل بعيد عنك دلوقتي 💪"):(st.mode==="short"?"راحة — خد/ي نفسك ☕ بعد الراحة بتبدأ جولة جديدة لوحدها":"راحة طويلة — استحقيتها 🌟");
+ var mainBtn=brk?'<button class="pm-main brk" id="pm-now">ابدأ/ي الجولة دلوقتي</button>':'<button class="pm-main" id="pm-pause">'+(st.paused?"متابعة":"إيقاف مؤقت")+"</button>";
  p.innerHTML='<h3>🍅 بومودورو <span class="pm-lec">'+(st.lec||"")+'</span><button class="pm-x" onclick="pomoOpen()">✕</button></h3>'
  +'<div class="pm-time'+(brk?" brk":"")+'">'+mmss(left())+'</div>'
  +'<div class="pm-sub">'+sub+'</div>'
@@ -1933,7 +1933,7 @@ function paint(){
  if(b=p.querySelector("#pm-skip"))b.onclick=function(){advance(true,true);paint()};
  if(b=p.querySelector("#pm-stop"))b.onclick=stopAll;
 }
-function offer(){if(st)return;if(!ensureDom())return;var pill=$("pm-pill");pill.style.display="flex";pill.className="offer";pill.textContent="🍅 ابدأ جولة تركيز"}
+function offer(){if(st)return;if(!ensureDom())return;var pill=$("pm-pill");pill.style.display="flex";pill.className="offer";pill.textContent="🍅 ابدأ/ي جولة تركيز"}
 function unoffer(){if(st)return;if(!ensureDom())return;$("pm-pill").style.display="none"}
 window.pomoOffer=offer;window.pomoUnoffer=unoffer;
 var ivId=0,lastTick=Date.now();
@@ -2066,7 +2066,7 @@ function play(text,btn){speak(text,btn)}
 function saveItem(it){var l=jget(SK,[]);if(!l.some(function(x){return x.t.toLowerCase()===it.t.toLowerCase()}))l.unshift(it);jset(SK,l.slice(0,300))}
 function errHtml(e){
  var off=!("onLine" in navigator)||!navigator.onLine;
- var m=(e&&e.k==="net")?(off?"مفيش ترجمة أوفلاين للكلمة دي، ومفيش نت دلوقتي.":"محتاج نت عشان الترجمة (أول مرة بس لكل كلمة، وبعدها بتتحفظ للأوفلاين)."):(e&&e.k==="rate"?"الخدمة مشغولة دلوقتي. جرب تاني بعد شوية.":(off?"مفيش ترجمة أوفلاين للكلمة دي، ومفيش نت دلوقتي.":"حصلت مشكلة في الترجمة. جرب تاني."));
+ var m=(e&&e.k==="net")?(off?"مفيش ترجمة أوفلاين للكلمة دي، ومفيش نت دلوقتي.":"محتاج نت عشان الترجمة (أول مرة بس لكل كلمة، وبعدها بتتحفظ للأوفلاين)."):(e&&e.k==="rate"?"الخدمة مشغولة دلوقتي. جرب/ي تاني بعد شوية.":(off?"مفيش ترجمة أوفلاين للكلمة دي، ومفيش نت دلوقتي.":"حصلت مشكلة في الترجمة. جرب/ي تاني."));
  return '<div class="msg">'+m+'</div>'+(e&&e.d?'<div class="src" style="font-size:11px;opacity:.7">'+esc(e.d)+'</div>':'');
 }
 function shell(inner){sh.innerHTML='<div class="grab"></div>'+inner}
@@ -2363,7 +2363,7 @@ function srchBind(subj){
 function srchPaint(subj,q){
  var box=document.getElementById("srchres");if(!box)return;
  var toks=srchTokens(q);
- if(!toks.length){box.innerHTML=q?'<div class="srchmeta">اكتب كلمة من حرفين على الأقل.</div>':"";return}
+ if(!toks.length){box.innerHTML=q?'<div class="srchmeta">اكتب/ي كلمة من حرفين على الأقل.</div>':"";return}
  var res=srchFind(subj,q);
  if(!res.rows.length&&!res.locked){box.innerHTML='<div class="srchmeta">مفيش نتايج لـ «'+srchEsc(q)+'» في المادة دي.</div>';return}
  var h='<div class="srchmeta">'+res.total+' نتيجة'+(res.total>60?" (أول 60)":"")+(res.locked?" · و"+res.locked+" في محاضرات لسّا مقفولة":"")+'</div>';
@@ -2439,7 +2439,7 @@ function rdStop(){
  if(RD.on){try{window.speechSynthesis.cancel()}catch(e){}}
  rdMark(RD.btn,false);
  var lb=document.getElementById("rdlec");
- if(lb)lb.textContent="🔊 اسمع المحاضرة";
+ if(lb)lb.textContent="🔊 اسمع/ي المحاضرة";
  RD={on:false,btn:null,key:null,i:0,q:[]};
 }
 window.rdStop=rdStop;
