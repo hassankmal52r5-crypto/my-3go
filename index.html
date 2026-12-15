@@ -995,9 +995,15 @@ window.goLab=function(x){cur=x||"lab";render();window.scrollTo(0,0)};
 window.goLabTo=function(x){cur=x;render();window.scrollTo(0,0)};
 /* ---------- views ---------- */
 function sbtn(fn,all){return `<div class="lgrid">`+(all?`<button class="lbtn" onclick="${fn}('all')">كل المواد</button>`:"")+SUBJ.map(s=>`<button class="lbtn" onclick="${fn}('${s}')">${SUBJECTS[s].short}</button>`).join("")+`</div>`}
+/* "افتح كل المحاضرات": a switch the user turns on and off himself. While it is on every lecture in
+   every subject opens regardless of the sequential unlock. Nothing is marked done and no progress is
+   written, so turning it off puts the locks back exactly where they were. */
+window.unlockToggle=function(){S.unlockAll=!S.unlockAll;save();render()};
 function hub(){
  const due=dueKeys("all").length,tot=Object.keys(LB().srs).length;
- let h=`<div class="card lab-srs"><h3 style="margin-top:0">🔁 مراجعة النهاردة <span class="small">Spaced repetition</span></h3><p class="small" dir="rtl">الأسئلة اللي غلطت فيها بترجع بسرعة، واللي بتجاوبها صح بتتباعد (يوم، 2، 4، 8، 16). مستحق النهاردة: <b>${due}</b> من ${tot} سؤال متسجل.</p><button class="btn" onclick="labGo('srs','all')">${due?"ابدأ المراجعة":"ابدأ 10 أسئلة جديدة"}</button></div>`;
+ const unl=!!S.unlockAll;
+ let h=`<div class="card lab-unlock"><h3 style="margin-top:0">🔓 افتح كل المحاضرات</h3><p class="small" dir="rtl" style="text-align:right;margin-top:0">يفتح كل المحاضرات في كل المواد مؤقتًا. اقفله ويرجع القفل زي ما كان بالظبط، ومفيش تقدم بيضيع.</p><button class="btn ${unl?"":"ghost"}" style="width:100%" onclick="unlockToggle()">${unl?"مفتوح دلوقتي · اقفل":"مقفول · افتح"}</button><p class="small" style="margin:8px 0 0">${unl?"All lectures are open. Turn it off to restore the lock.":"Lectures follow the normal unlock order."}</p></div>`;
+ h+=`<div class="card lab-srs"><h3 style="margin-top:0">🔁 مراجعة النهاردة <span class="small">Spaced repetition</span></h3><p class="small" dir="rtl">الأسئلة اللي غلطت فيها بترجع بسرعة، واللي بتجاوبها صح بتتباعد (يوم، 2، 4، 8، 16). مستحق النهاردة: <b>${due}</b> من ${tot} سؤال متسجل.</p><button class="btn" onclick="labGo('srs','all')">${due?"ابدأ المراجعة":"ابدأ 10 أسئلة جديدة"}</button></div>`;
  {const bs=bossStat();
   h+=`<div class="card lab-boss"><h3 style="margin-top:0">👹 البوس <span class="small">أخطاء كل المواد</span></h3><p class="small" dir="rtl">${bs.n?`عندك <b>${bs.n}</b> غلطة من <b>${bs.lec}</b> محاضرة في <b>${bs.sub}</b> ${bossSubTxt(bs.sub)}.`:"مافيش غلطات متسجلة لسه. أي سؤال تغلط فيه بيدخل هنا لوحده."}</p><button class="btn" onclick="goLabTo('lab:boss')">افتح البوس</button></div>`}
  h+=`<div class="card lab-rescue"><h3 style="margin-top:0">🚨 إنقاذ ليلة الامتحان · 10 دقايق</h3><p class="small" dir="rtl">10 دقايق بالظبط على نقط ضعفك (الأسئلة اللي غلطت فيها الأول). اختار المادة:</p>${sbtn("labRescue",true)}</div>`;
@@ -1740,7 +1746,7 @@ const _r2=render;render=function(){if(!(cur&&cur.indexOf("lab2:")===0))stopT();i
  function doneL(l){return !!(DATA[l]&&(st(l).quizBest||0)>=NEED&&(window.__bossOK?window.__bossOK(l):true))}
  function seq(l){const m=/^([a-z]+)\d+$/.exec(l);return m?builtLecs(m[1]):[]}
  window.lecDone=doneL;
- window.lecLocked=function(l){const L=seq(l),i=L.indexOf(l);return i>0&&!doneL(L[i-1])};
+ window.lecLocked=function(l){if(S.unlockAll)return false;const L=seq(l),i=L.indexOf(l);return i>0&&!doneL(L[i-1])};
  let tt=0;function toast(msg){let b=document.getElementById("lktoast");if(!b){b=document.createElement("div");b.id="lktoast";document.body.appendChild(b)}b.textContent=msg;b.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>b.classList.remove("on"),3800)}
  window.__lkt=toast;const og=window.goLec;window.goLec=function(l,t){if(!window.__tg&&l&&DATA[l]&&window.lecLocked(l)){const L=seq(l),pv=L[L.indexOf(l)-1];toast("🔒 المحاضرة دي مقفولة. "+(function(){const q=st(pv).quizBest||0,n=DATA[pv].lec.replace(/^Lecture /,"محاضرة ");return q>=85?"عدّي البوس 👹 بتاع "+n+" بالدرجة الكاملة (تاب بوس) علشان تتفتح.":"خلّص امتحان "+n+" بـ 85% أو أكتر وعدّي البوس 👹 بتاعها بالدرجة الكاملة (تاب بوس) عشان تتفتح."})());return}og(l,t)};
  const ost=window.showTourStep||showTourStep;showTourStep=function(){window.__tg=1;try{ost()}finally{window.__tg=0}};
