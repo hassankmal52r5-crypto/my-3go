@@ -652,3 +652,9 @@
 (window.__BOSSDEF)["clark13|When is a prone invertogram done?"]={w:[ {t:"After 24 hours of life, head-down for 15 minutes.",was:"10-15","now":"15"}, {t:"After 28 hours of life, head-down 10-15 minutes.",was:"24","now":"28"}]};
 
 (window.__BOSSDEF)["clark8|What does OM show?"]={w:[ {t:"Zygomatic arches and lateral maxillary walls, baseline 45\u00b0.",was:"Facial bones, orbits and maxillary sinuses","now":"Zygomatic arches and lateral maxillary walls"}, {t:"Facial bones, orbits and maxillary sinuses, baseline 35\u00b0.",was:"45\u00b0","now":"35\u00b0"}]};
+
+(window.__BOSSDEF)["clark10|Smallest free gas volume detectable on horizontal beam?"]={w:[ {t:"About 5 ml.",was:"2",now:"5"}]};
+
+(window.__BOSSDEF)["clark12|How far from the tube is the controlled area in theatre?"]={w:[ {t:"5 metres, and it exists as soon as the equipment is switched on.",was:"2",now:"5"}]};
+
+(window.__BOSSDEF)["clark11|Controlled area distance during mobile exposure?"]={w:[ {t:"About 5 metres away.",was:"2 metres",now:"5 metres away"}]};
