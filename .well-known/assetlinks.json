@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hassankmal52r5crypto.my3go",
+      "sha256_cert_fingerprints": [
+        "FA:BF:B5:32:7D:EF:6B:EA:43:E0:69:9D:E6:4F:A0:3B:3A:F6:0B:2D:75:36:4F:14:91:02:D2:3D:BA:6C:FF:68"
+      ]
+    }
+  }
+]

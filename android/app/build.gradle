@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+def signingProps = new Properties()
+file('../keystore/signing.properties').withInputStream { signingProps.load(it) }
+
+android {
+    namespace 'com.hassankmal52r5crypto.my3go'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.hassankmal52r5crypto.my3go'
+        minSdk 21
+        targetSdk 34
+        versionCode (project.findProperty('versionCode') ?: '1').toInteger()
+        versionName (project.findProperty('versionName') ?: '1.0.0')
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('../keystore/' + signingProps['storeFile'])
+            storeType 'PKCS12'
+            storePassword signingProps['storePassword']
+            keyAlias signingProps['keyAlias']
+            keyPassword signingProps['keyPassword']
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.browser:browser:1.8.0'
+}
