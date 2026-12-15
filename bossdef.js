@@ -658,3 +658,20 @@
 (window.__BOSSDEF)["clark12|How far from the tube is the controlled area in theatre?"]={w:[ {t:"5 metres, and it exists as soon as the equipment is switched on.",was:"2",now:"5"}]};
 
 (window.__BOSSDEF)["clark11|Controlled area distance during mobile exposure?"]={w:[ {t:"About 5 metres away.",was:"2 metres",now:"5 metres away"}]};
+
+(window.__BOSSDEF)["clark8|Why avoid lateral nasal bones?"]={w:[ {t:"High skin dose and little clinical value.",was:"eye dose",now:"high skin dose"}, {t:"Eye dose and good clinical value.",was:"little",now:"good"} ]};
+
+(window.__BOSSDEF)["clark11|First-line test for NG tube placement?"]={w:[ {t:"X-ray of the chest.",was:"pH of gastric aspirate",now:"X-ray of the chest"}, {t:"pH of the gastric feed.",was:"aspirate",now:"feed"} ]};
+
+(window.__BOSSDEF)["clark11|Why is PA chest preferred to AP?"]={w:[ {t:"Less heart magnification, scapulae clear, higher breast/thyroid dose.",was:"lower",now:"higher"}, {t:"More heart magnification, scapulae clear, lower breast/thyroid dose.",was:"less",now:"more"} ]};
+
+(window.__BOSSDEF)["clark14|Trauma planning tip for several exams?"]={w:[ {t:"All laterals together then the chest.",was:"APs",now:"the chest"}, {t:"All APs together then all laterals.",was:"laterals",now:"APs"} ]};
+
+(window.__BOSSDEF)["clark10|Transpyloric plane level?"]={w:[ {t:"L1, midway between xiphisternum and the symphysis pubis.",was:"suprasternal notch",now:"xiphisternum"}, {t:"L1, midway between suprasternal notch and the iliac crest.",was:"symphysis pubis",now:"the iliac crest"} ]};
+
+(window.__BOSSDEF)["clark12|When must the C-arm be covered with sterile drapes?"]={w:[ {t:"In every procedure where the equipment is used.",was:"invasive",now:"every"}, {t:"Only after the skin is pierced.",was:"where skin is pierced",now:"after the skin is pierced"} ]};
+
+(window.__BOSSDEF)["clark14|Larger exposure angle gives?"]={w:[ {t:"A thick layer.",was:"thinner",now:"thick"}, {t:"A thicker slice.",was:"thinner",now:"thicker"} ]};
+(window.__BOSSDEF)["clark13|What is the first step in radiation protection?"]={w:[ {t:"Using a grid.",was:"justification",now:"using a grid"}, {t:"A very long FRD.",was:"justification",now:"a very long FRD"} ]};
+
+(window.__BOSSDEF)["clark11|PA chest centring level?"]={w:[ {t:"C7 spinous process.",was:"T7",now:"C7"}, {t:"L1 spinous process.",was:"T7",now:"L1"} ]};
