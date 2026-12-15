@@ -664,9 +664,9 @@ window.__LEC_MANIFEST={
    "title": "Image artifacts",
    "slides": 39,
    "secs": 4,
-   "quiz": 16,
+   "quiz": 20,
    "recall": 8,
-   "bytes": 14468,
+   "bytes": 23790,
    "h": "dcdc16"
   },
   {
@@ -677,10 +677,10 @@ window.__LEC_MANIFEST={
    "title": "Chest anatomy",
    "slides": 45,
    "secs": 6,
-   "quiz": 18,
+   "quiz": 23,
    "recall": 9,
-   "bytes": 19624,
-   "h": "35394a"
+   "bytes": 32670,
+   "h": "1b1eba"
   },
   {
    "id": "tech11",
@@ -690,10 +690,10 @@ window.__LEC_MANIFEST={
    "title": "Chest anatomy and technique",
    "slides": 29,
    "secs": 7,
-   "quiz": 17,
+   "quiz": 15,
    "recall": 8,
-   "bytes": 19301,
-   "h": "e1509a"
+   "bytes": 27027,
+   "h": "232e5f"
   },
   {
    "id": "tech12",
@@ -703,10 +703,10 @@ window.__LEC_MANIFEST={
    "title": "Chest general review",
    "slides": 30,
    "secs": 3,
-   "quiz": 16,
+   "quiz": 15,
    "recall": 8,
-   "bytes": 9463,
-   "h": "cfb0ba"
+   "bytes": 15700,
+   "h": "bef7a1"
   },
   {
    "id": "tech13",
@@ -716,10 +716,10 @@ window.__LEC_MANIFEST={
    "title": "Skull anatomy",
    "slides": 42,
    "secs": 6,
-   "quiz": 16,
+   "quiz": 21,
    "recall": 8,
-   "bytes": 18924,
-   "h": "45be51"
+   "bytes": 30151,
+   "h": "f5dc6a"
   },
   {
    "id": "tech14",
@@ -729,9 +729,9 @@ window.__LEC_MANIFEST={
    "title": "Skull positioning 1",
    "slides": 47,
    "secs": 6,
-   "quiz": 17,
+   "quiz": 24,
    "recall": 8,
-   "bytes": 20753,
+   "bytes": 32005,
    "h": "3f1384"
   },
   {
@@ -742,10 +742,10 @@ window.__LEC_MANIFEST={
    "title": "Paranasal sinuses and temporal bones",
    "slides": 16,
    "secs": 5,
-   "quiz": 16,
+   "quiz": 10,
    "recall": 8,
-   "bytes": 19759,
-   "h": "b7b06c"
+   "bytes": 24250,
+   "h": "04a6c2"
   },
   {
    "id": "tech16",
@@ -755,10 +755,10 @@ window.__LEC_MANIFEST={
    "title": "Skull positioning 2",
    "slides": 36,
    "secs": 4,
-   "quiz": 16,
+   "quiz": 18,
    "recall": 8,
-   "bytes": 16682,
-   "h": "496060"
+   "bytes": 25582,
+   "h": "f5a38b"
   },
   {
    "id": "tech17",
@@ -768,10 +768,10 @@ window.__LEC_MANIFEST={
    "title": "Vertebral column anatomy",
    "slides": 26,
    "secs": 4,
-   "quiz": 16,
+   "quiz": 13,
    "recall": 8,
-   "bytes": 19289,
-   "h": "ba5311"
+   "bytes": 26834,
+   "h": "cf1989"
   },
   {
    "id": "tech18",
@@ -781,10 +781,10 @@ window.__LEC_MANIFEST={
    "title": "Vertebral column techniques 1",
    "slides": 38,
    "secs": 4,
-   "quiz": 16,
+   "quiz": 19,
    "recall": 8,
-   "bytes": 18610,
-   "h": "517cab"
+   "bytes": 29741,
+   "h": "327246"
   },
   {
    "id": "tech19",
