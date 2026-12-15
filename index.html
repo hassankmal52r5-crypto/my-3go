@@ -1611,7 +1611,7 @@ window.labMockSubmit=function(){if(!MK||MK.phase!=="run")return;stopT();let c=0,
  const z=Z2(),best=z.mock[MK.sj]||0;if(p>best)z.mock[MK.sj]=p;ach("mock");if(p>=80)ach("mock80");save();render();window.scrollTo(0,0)};
 /* ===== spot the planted error (#24) ===== */
 let ER=null;
-function plant(b){const m=[...b.matchAll(/\d+(\.\d+)?/g)];if(!m.length)return null;const t=m[Math.floor(Math.random()*m.length)],v=parseFloat(t[0]);let c=[v+1,v-1,v*2,v+5,Math.round(v/2),v+10].filter(x=>x>=0&&x!==v);if(!c.length)return null;const nv=c[Math.floor(Math.random()*c.length)],ns=String(Number.isInteger(nv)?nv:Math.round(nv*10)/10);
+function plant(b){const m=[...b.matchAll(/(?<![A-Za-z])\d+(\.\d+)?(?!\s*(st|nd|rd|th)\b)/g)];if(!m.length)return null;const t=m[Math.floor(Math.random()*m.length)],v=parseFloat(t[0]);let c=[v+1,v-1,v*2,v+5,Math.round(v/2),v+10].filter(x=>x>=0&&x!==v);if(!c.length)return null;const nv=c[Math.floor(Math.random()*c.length)],ns=String(Number.isInteger(nv)?nv:Math.round(nv*10)/10);
  return{html:b.slice(0,t.index)+"<mark>"+ns+"</mark>"+b.slice(t.index+t[0].length),was:t[0],now:ns}}
 window.labErr=function(sj){const cards=[];lecsOf(sj).forEach(l=>DATA[l].flash.forEach((c,i)=>{if(/\d/.test(c.b)&&c.b.length<260)cards.push({lid:l,f:c.f,b:c.b})}));
  const pick=shuf(cards).slice(0,10).map((c,i)=>{const pl=i%2===0?plant(c.b):null;const p=shuf([1,0]);return{c:c,pl:pl}});
@@ -1665,7 +1665,7 @@ function tbFuncAns(a){const t=String(a||""),w=t.split(/[\s,.;:]/)[0]||"";
    chain, and an answer is only a chain when the arrows are the answer's own structure. */
 function tbShape(c){
  const a=tbTop(c.b),f=String(c.f||"");
- const hasNum=/\d/.test(a.replace(/[A-Za-z]+\d+[A-Za-z0-9]*/g," "));
+ const hasNum=/\d/.test(a.replace(/[A-Za-z]+\d+[A-Za-z0-9]*/g," ").replace(/\b\d+(st|nd|rd|th)\b/gi," "));
  const commas=(a.match(/,/g)||[]).length;
  const plus=/[A-Za-z]{3,}[^+]{0,60}\+[^+]{0,60}[A-Za-z]{3,}/.test(a);
  const list=commas>=2||(commas>=1&&/\band\b/i.test(a))||plus;
@@ -1701,6 +1701,34 @@ function tbQK(f){
    a two-word substance name. */
 const TB_FORMV=/\b(?:is|are|was|were|has|have|contain\w*|caus\w*|giv\w*|mak\w*|us\w*|remov\w*|clear\w*|stop\w*|fix\w*|harden\w*|neutralis\w*|neutraliz\w*|resist\w*|prevent\w*|reduc\w*|increas\w*|dissolv\w*|kill\w*|protect\w*|allow\w*|set\w*|determin\w*|govern\w*|control\w*|shap\w*|reject\w*|flatten\w*|lower\w*|absorb\w*|scatter\w*|stor\w*|transport\w*|synthesi\w*|secret\w*|digest\w*|produc\w*|convert\w*|block\w*|bind\w*|carr\w*|deliver\w*|suppl\w*|maintain\w*|regulat\w*|limit\w*|measur\w*|record\w*|display\w*|rotat\w*|spin\w*|align\w*|repair\w*|transform\w*|lack\w*)\b/i;
 function tbForm(s){const t=String(s||"");if(/[:;]/.test(t))return "clause";if(t.split(/\s+/).length>=6)return "clause";if(TB_FORMV.test(t))return "clause";return "label"}
+/* Two multi-part answers are only interchangeable when they are about the same thing: a list of the
+   limits of projection radiography cannot be answered by a list of CT features. Relatedness is the same
+   kind of enumeration (order, type, factor, limit, value, part, use, formula, symptom) or a shared
+   content word between the two questions. */
+function tbEKind(f){
+ const s=String(f||"").toLowerCase();
+ if(/\b(order|stages?|phases?|sequence|steps?|chain|levels?|cycle)\b/.test(s))return "order";
+ if(/\b(types?|kinds?|groups?|classes?|categor\w+)\b/.test(s))return "type";
+ if(/\b(factors?)\b/.test(s))return "factor";
+ if(/\b(limits?|limitations?|drawbacks?|disadvantages?)\b/.test(s))return "limit";
+ if(/\b(values?|numbers?|ranges?|readings?)\b/.test(s))return "value";
+ if(/\b(components?|parts?|subsystems?|units?|elements?)\b/.test(s))return "part";
+ if(/\b(advantages?|benefits?)\b/.test(s))return "pro";
+ if(/\b(uses?|applications?|roles?|purposes?)\b/.test(s))return "use";
+ if(/\b(formula|equation)\b/.test(s))return "formula";
+ if(/\b(symptoms?|signs?)\b/.test(s))return "symptom";
+ return "";
+}
+const TB_TSTOP={the:1,a:1,an:1,of:1,in:1,on:1,at:1,to:1,for:1,from:1,by:1,with:1,and:1,or:1,is:1,are:1,was:1,were:1,what:1,which:1,who:1,why:1,how:1,when:1,where:1,that:1,this:1,these:1,those:1,its:1,their:1,does:1,do:1,name:1,list:1,main:1,most:1,give:1,gives:1,
+ one:1,two:1,three:1,four:1,five:1,six:1,seven:1,eight:1,nine:1,ten:1,first:1,second:1,third:1,fourth:1,fifth:1,sixth:1,seventh:1,eighth:1,ninth:1,tenth:1,many:1,much:1,often:1,long:1,large:1,small:1,
+ values:1,value:1,numbers:1,number:1,types:1,type:1,kinds:1,kind:1,groups:1,group:1,classes:1,class:1,factors:1,factor:1,limits:1,limit:1,limitations:1,limitation:1,components:1,component:1,parts:1,part:1,subsystems:1,subsystem:1,units:1,unit:1,elements:1,element:1,uses:1,use:1,applications:1,application:1,roles:1,role:1,purposes:1,purpose:1,functions:1,function:1,advantages:1,advantage:1,benefits:1,benefit:1,symptoms:1,symptom:1,signs:1,sign:1,stages:1,stage:1,steps:1,step:1,levels:1,level:1,phases:1,phase:1,order:1,sequence:1,chain:1,cycle:1,primary:1,basic:1,general:1,total:1,correct:1,true:1,term:1,terms:1,mean:1,means:1,stand:1,stands:1,abbreviation:1};
+function tbTopicWords(f){const out={};String(f||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).forEach(function(w){if(w.length>3&&!TB_TSTOP[w]&&!/^\d+$/.test(w))out[w]=1});return out}
+function tbRelated(a,b){
+ const ka=tbEKind(a),kb=tbEKind(b);
+ if(ka&&kb&&ka===kb)return true;
+ const A=tbTopicWords(a),B=tbTopicWords(b);
+ for(const w in A)if(B[w])return true;
+ return false}
 function tbFamily(s){return (s==="num"||s==="numlist")?"num":((s==="list"||s==="seq")?"list":"text")}
 /* Distractor order, cheapest first: the lecture's own answer of the same shape (and the same kind of
    question) beats the same shape from the subject's other lectures, which beats the lecture's own
@@ -1722,8 +1750,17 @@ function tbCands(c,pool,shape){
     is a description, a list where the answer is a sentence). If the subject has nothing of the same
     family, the question gets fewer options or is dropped rather than padded. */
  const famOk=arr.filter(function(x){return tbFamily(tbShape(x.o))===fam});
- const formOk=famOk.filter(function(x){return tbForm(x.o.b)===tbForm(c.b)});
- const pick=(tbForm(c.b)==="clause"&&formOk.length)?formOk:famOk;
+ /* Every option must be about the same thing as the question: a number about a photon is not an
+    option for a proton mass, a list of decay types is not an option for a list of CT subsystems. If
+    nothing related is left, the question gets no option from the pool and is dropped. */
+ const relOk=famOk.filter(function(x){
+  if(tbRelated(c.f,x.o.f))return true;
+  /* Prose from the same lecture on the same kind of question stays usable: it is the same lecture's
+     own wording and asks for the same kind of answer. Multi-part shapes never take this route. */
+  return fam==="text"&&x.o.lid===c.lid&&tbQK(x.o.f)===tbQK(c.f);});
+ if(!relOk.length)return [];
+ const formOk=relOk.filter(function(x){return tbForm(x.o.b)===tbForm(c.b)});
+ const pick=(tbForm(c.b)==="clause"&&formOk.length)?formOk:relOk;
  pick.sort(function(x,y){if(x.s!==y.s)return x.s-y.s;if(x.t!==y.t)return y.t-x.t;return x.a-y.a});
  return pick.map(function(x){return x.o});
 }
@@ -1731,7 +1768,7 @@ function tbMake(c,pool){
  const shape=tbShape(c),wrongs=[];
  const addW=function(w){if(w&&wrongs.length<2)wrongs.push(w)};
  const cur=(window.__BOSSDEF||{})[tbKey(c.lid,c)];
- if(cur&&cur.w&&(shape==="term"||shape==="desc")){
+ if(cur&&cur.w){
   cur.w.forEach(function(g){addW({html:g.t,k:"def",was:g.was,now:g.now})});
  }
  {

@@ -233,3 +233,6 @@
 (window.__BOSSDEF)["np4|Carrier-free"]={w:[
  {t:"Radionuclide mixed with stable isotopes of the same element.",was:"no stable isotopes",now:"stable isotopes"},
  {t:"Stable isotope with no radionuclide mixed in.",was:"Radionuclide",now:"Stable isotope"}]};
+(window.__BOSSDEF)["np1|Proton mass relative to electron"]={w:[
+ {t:"About 1836 times the neutron mass.",was:"the electron",now:"the neutron"},
+ {t:"About 1836 times the atom mass.",was:"the electron",now:"the atom"}]};
