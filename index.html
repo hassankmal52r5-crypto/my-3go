@@ -308,7 +308,7 @@ function headerSubj(sid){ const d=DATA[sid]; const subj=sid.replace(/\d+$/,''); 
 
 window.__BUILD=window.__BUILD||null;
 (function(){
-  function paint(){var e=document.getElementById("buildstamp");if(e)e.textContent="build "+(window.__BUILD||"\u2026");}
+  function paint(){var b=window.__BUILD||document.documentElement.getAttribute("data-build");if(b)window.__BUILD=b;var e=document.getElementById("buildstamp");if(e)e.textContent="build "+(b||"\u2026");}
   function ask(){try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage("build");}catch(e){}}
   window.__paintBuild=paint;
   if("serviceWorker" in navigator){
