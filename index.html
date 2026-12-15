@@ -154,6 +154,25 @@ header p{margin:4px 0 0;opacity:.85;font-size:13px}
 .stat-grid .s span{font-size:11px;color:var(--muted)}
 .small{font-size:12px;color:var(--muted)}
 .footer-note{text-align:center;font-size:11px;color:var(--muted);margin-top:22px;line-height:1.7}
+/* plan */
+.weekrow{display:flex;gap:5px;overflow-x:auto;margin:10px 0 4px;padding-bottom:2px}
+.weekrow button{flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;font-size:12px;font-weight:800;color:var(--muted);cursor:pointer}
+.weekrow button.on{border-color:var(--purple);color:var(--purple);background:#f5f3ff}
+.daycol{background:#fbfbff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:9px 0}
+.daycol .dh{display:flex;align-items:center;justify-content:space-between}
+.daycol .dh b{font-size:14px}
+.daycol .dh .today{font-size:10.5px;background:var(--grad);color:#fff;border-radius:99px;padding:3px 9px;font-weight:800}
+.sess{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 10px;margin:8px 0}
+.sess .dot{width:9px;height:9px;border-radius:50%;background:var(--grad);flex-shrink:0}
+.sess .si{flex:1;font-size:13px;line-height:1.4}
+.sess .si small{display:block;color:var(--muted);font-size:11px}
+.sess.done .si{text-decoration:line-through;opacity:.55}
+.sess button{border:0;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:800;cursor:pointer}
+.sess .chk{background:#dcfce7;color:var(--ok)}
+.sess.done .chk{background:#e5e7eb;color:var(--muted)}
+.sess .del{background:#fee2e2;color:var(--bad)}
+.addbox{background:#f5f3ff;border:1.5px dashed #c7d2fe;border-radius:12px;padding:10px;margin:8px 0}
+.addbox select{width:100%;padding:9px;border-radius:9px;border:1.5px solid #c7d2fe;font:inherit;font-size:13.5px;margin:5px 0;background:#fff}
 /* tour */
 #tourbg{position:fixed;inset:0;background:rgba(15,10,40,.72);z-index:80;display:none}
 #tourhl{position:fixed;z-index:81;border:3px solid #fbbf24;border-radius:14px;box-shadow:0 0 0 4000px rgba(15,10,40,.55),0 0 24px #fbbf24;display:none;pointer-events:none}
@@ -175,6 +194,7 @@ header p{margin:4px 0 0;opacity:.85;font-size:13px}
 .note .nn{display:inline-block;background:#4f46e5;color:#fff;border-radius:9px;font-size:11px;font-weight:800;padding:1px 7px;margin-right:6px}
 .note .ntag{display:inline-block;font-size:10.5px;color:#92400e;background:#fef3c7;border-radius:8px;padding:1px 7px;margin-top:6px}
 .nterm{padding:7px 2px;border-bottom:1px solid #e5e7eb;font-size:13.5px}.nterm b{color:#3730a3}.nterm .ar{display:block;direction:rtl;text-align:right;color:#57534e;font-size:12.5px}
+.sess.late{border-color:#fca5a5;background:#fef2f2}.sess .ltag{display:inline-block;background:#dc2626;color:#fff;border-radius:8px;font-size:10.5px;font-weight:800;padding:1px 7px;margin-right:6px}.sess .lnote{display:block;color:#b91c1c;font-size:11px}
 
 .dockbg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));width:min(350px,97vw);height:80px;border-radius:40px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(76,29,149,.25);z-index:40;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;box-sizing:border-box}
 .dockbg button{flex:0 0 58px;width:58px;height:58px;border-radius:50%;border:0;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.25);font-family:inherit;font-size:8.5px;font-weight:800;line-height:1.1;text-align:center;overflow:hidden;white-space:nowrap}
@@ -312,6 +332,7 @@ const PICS = {"photo1": [["photo1_12.webp", 12, 17346], ["photo1_8.webp", 8, 403
 const STORE_KEY="my3go_v1";
 let S={};
 try{S=JSON.parse(localStorage.getItem(STORE_KEY)||"{}")}catch(e){S={}}
+if(S.planNew){if(!S.plan){S.plan=S.planNew.plan;S.planV=S.planNew.planV;S.planStart=S.planNew.planStart}delete S.planNew}
 function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(S))}catch(e){}}
 function st(sid){ if(!S[sid])S[sid]={read:[],flash:{},quizBest:0,quizAtt:0,recall:{}}; return S[sid]; }
 // migrate pilot single-lecture progress to per-lecture keys
@@ -381,6 +402,12 @@ function home(){
     <h2>${d.name}</h2><div class="lec">${nB===nT?nT+" lectures":nB+" of "+nT+" lectures in the app"}</div>
   </button>`;
  }
+ const pl=planStats();
+ h+=`<button class="card subj" onclick="goPlan()">
+   <h2>Study plan - جدول المذاكرة</h2><div class="lec">${pl.state==="before"?"Plan starts Sat "+fmtD(pl.start):(pl.state==="after"?"Plan finished · ":"")+(pl.state==="in"||pl.state==="after"?(pl.today>0?pl.today+(pl.today===1?" session today":" sessions today"):'No sessions today')+" · week "+pl.week+" of "+PLAN_WEEKS:"")}</div>
+   <div class="bar"><div style="width:${pl.pct}%"></div></div>
+   <div class="pct">${pl.done}/${pl.total} sessions done (${pl.pct}%)</div>
+ </button>`;
  h+=`<div class="footer-note">Content from your lecture slides only. Figures are original redrawn illustrations, not the slide images.<br>Progress is saved on this device.</div>`;
  app.innerHTML=h;
 }
@@ -392,6 +419,35 @@ function rbDue(lid){const r=rbSt()[lid];if(!r||r.n>=RB_IV.length)return false;re
 function rbDone(lid){const r=rbSt()[lid];if(!r||!rbDue(lid))return;r.n++;while(r.n<RB_IV.length&&Date.now()>=r.a+RB_IV[r.n]*864e5)r.n++;save()}
 function rbGo(lid,ev){ev.stopPropagation();goLec(lid,"recall")}
 window.rbGo=rbGo;
+/* ===== share my plan: text only, nothing is sent anywhere ===== */
+function shPlanText(){
+ const p=planState();const st=planStats();const d0=new Date();const ds=d0.getFullYear()+"-"+String(d0.getMonth()+1).padStart(2,"0")+"-"+String(d0.getDate()).padStart(2,"0");
+ const L=["My 3go study plan - "+ds,(st.state==="after"?"Plan finished":"Week "+st.week+" of "+PLAN_WEEKS)+" · "+st.done+"/"+st.total+" sessions done ("+st.pct+"%)"];
+ for(let w=1;w<=PLAN_WEEKS;w++){
+  const wp=p[w]||{};let wd=0,wt=0;const rows=[];
+  for(const [jsd,ar,en] of DAYS){
+   const list=wp[jsd]||[];if(!list.length)continue;
+   const parts=list.map(x=>{wt++;if(x.done)wd++;return (x.s==="rev"?"مراجعة":SUBJECTS[x.s].name+" L"+(x.l+1))+(x.done?" ✓":"")});
+   rows.push("  "+en+": "+parts.join(" · "));
+  }
+  L.push("");L.push("Week "+w+" ("+wd+"/"+wt+" done):");rows.forEach(x=>L.push(x));
+ }
+ return L.join("\n");
+}
+function shPlanOpen(){
+ const t=shPlanText();const o=document.createElement("div");o.id="shov";o.className="shov";
+ o.innerHTML='<div class="shbox" dir="ltr"><h3>شارك خطتي 📤</h3><pre id="shpre"></pre><div class="shrow"><button class="btn" id="shcopy">نسخ · Copy</button><button class="btn" id="shshare">مشاركة · Share</button></div><p class="small" dir="rtl">النص دا بس بيتنسخ على جهازك. مفيش حاجة بتتبعت لوحدها.</p></div>';
+ document.body.appendChild(o);o.querySelector("#shpre").textContent=t;
+ o.onclick=e=>{if(e.target===o)o.remove()};
+ const cb=o.querySelector("#shcopy");
+ cb.onclick=()=>{const ok=()=>{cb.textContent="اتنسخ ✓ Copied"};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>{shFb(t);ok()})}else{shFb(t);ok()}};
+ const sb=o.querySelector("#shshare");
+ if(!navigator.share)sb.style.display="none";
+ sb.onclick=()=>{try{navigator.share({text:t}).catch(()=>{})}catch(e){}};
+}
+window.shPlanOpen=shPlanOpen;
+function shFb(t){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}
 function picker(subj){
  const d=SUBJECTS[subj];
  hdr.innerHTML=`<button class="back" onclick="goHome()">&#8592; All subjects</button><div class="hrow"><h1>${d.name}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p>اختار المحاضرة · pick a lecture</p>`;
@@ -753,6 +809,238 @@ function initViewers(){
 }
 
 
+/* ---------- study plan ---------- */
+const PLAN_WEEKS=7;
+const DAYS=[[6,"السبت","Sat"],[0,"الأحد","Sun"],[1,"الاتنين","Mon"],[2,"التلات","Tue"],[3,"الأربع","Wed"],[4,"الخميس","Thu"],[5,"الجمعة","Fri"]];
+let planWeek=1, planFormDay=null, planEdit=null;
+function planState(){
+ if(!S.plan||(S.planV!==2&&S.planV!==5)){
+  // plan v2: all subjects, interleaved so every subject finishes by week 7; Friday = weekly review
+  const keys=Object.keys(SUBJECTS), tot={}, ptr={};
+  let N=0; keys.forEach(k=>{tot[k]=LECTURES[k].length;ptr[k]=0;N+=tot[k]});
+  const queue=[];
+  for(let n=0;n<N;n++){
+   let best=null,bv=-1;
+   keys.forEach(k=>{ if(ptr[k]<tot[k]){const v=(tot[k]-ptr[k])/tot[k]; if(v>bv+1e-9){bv=v;best=k}} });
+   queue.push({s:best,l:ptr[best]});ptr[best]++;
+  }
+  const order=[6,0,1,2,3,4];
+  S.plan={};
+  for(let w=1;w<=PLAN_WEEKS;w++){
+   S.plan[w]={6:[],0:[],1:[],2:[],3:[],4:[],5:[]};
+   const items=queue.slice(Math.floor(N*(w-1)/PLAN_WEEKS),Math.floor(N*w/PLAN_WEEKS));
+   {let at=0;order.forEach((dd,di)=>{const c=Math.floor(items.length/6)+(di<items.length%6?1:0);for(let z=0;z<c;z++){const it=items[at++];S.plan[w][dd].push({s:it.s,l:it.l,done:false})}})}
+   const by={};items.forEach(it=>{(by[it.s]=by[it.s]||[]).push(it.l+1)});
+   const parts=keys.filter(k=>by[k]).map(k=>{const a=by[k];return SUBJECTS[k].short+" "+(a.length>1?a[0]+"-"+a[a.length-1]:a[0])});
+   if(parts.length)S.plan[w][5].push({s:"rev",l:-1,done:false,label:"مراجعة الأسبوع: "+parts.join(" + ")+" (كويز + تسميع)"});
+  }
+  S.planV=2;
+  save();
+ }
+ // migration (no reset): start date, auto-built Friday reviews
+ if(!S.planStartFix){S.planStartFix=1;if(S.planStart==="2026-11-28")S.planStart="2026-11-21";save()}
+ if(!S.planStart){const t=new Date();const add=-((t.getDay()+1)%7);const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+add);S.planStart=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");save()}
+
+ if(!S.planFix3){S.planFix3=1;
+  if(S.planStart!=="2026-11-28"){
+   const keep=[],pend=[];
+   for(let w=1;w<=PLAN_WEEKS;w++){const pw=S.plan[w]||{};[6,0,1,2,3,4,5].forEach(dd=>{(pw[dd]||[]).forEach(it=>{
+    if(it.done)keep.push(it); else if(it.s!=="rev")pend.push(it)})})}
+   const keys=Object.keys(SUBJECTS),order=[6,0,1,2,3,4],P=pend.length,np={};
+   for(let w=1;w<=PLAN_WEEKS;w++){
+    np[w]={6:[],0:[],1:[],2:[],3:[],4:[],5:[]};
+    const items=pend.slice(Math.floor(P*(w-1)/PLAN_WEEKS),Math.floor(P*w/PLAN_WEEKS));
+    let at=0;order.forEach((dd,di)=>{const c=Math.floor(items.length/6)+(di<items.length%6?1:0);for(let z=0;z<c;z++)np[w][dd].push(items[at++])});
+    const by={};items.forEach(it=>{(by[it.s]=by[it.s]||[]).push(it.l+1)});
+    const parts=keys.filter(k=>by[k]).map(k=>{const a=by[k].sort((x,y)=>x-y);return SUBJECTS[k].short+" "+(a.length>1?a[0]+"-"+a[a.length-1]:a[0])});
+    if(parts.length)np[w][5].push({s:"rev",l:-1,done:false,auto:true,label:"مراجعة الأسبوع: "+parts.join(" + ")+" (كويز + تسميع)"});
+   }
+   keep.forEach(it=>{(it.s==="rev"?np[1][5]:np[1][6]).push(it)});
+   S.plan=np;S.planStart="2026-11-28";
+  }
+  save()}
+ for(let w=1;w<=PLAN_WEEKS;w++){(S.plan[w][5]||[]).forEach(it=>{if(it.s==="rev"&&!it.lecs&&!it.custom&&typeof it.label==="string"&&it.label.indexOf("مراجعة الأسبوع")===0&&!it.auto)it.auto=true})}
+ return S.plan;
+}
+function pad2(n){return String(n).padStart(2,"0")}
+function planStartDate(){const a=(S.planStart||"").split("-").map(Number);return new Date(a[0],a[1]-1,a[2])}
+function dayDate(w,jsd){const o=DAYS.findIndex(d=>d[0]===jsd);const b=planStartDate();return new Date(b.getFullYear(),b.getMonth(),b.getDate()+(w-1)*7+o)}
+function fmtD(d){return pad2(d.getDate())+"/"+pad2(d.getMonth()+1)}
+function dateInfo(){
+ planState();
+ const t=new Date(),td=new Date(t.getFullYear(),t.getMonth(),t.getDate()),b=planStartDate();
+ const days=Math.round((td-b)/86400000);
+ if(days<0)return {state:"before",week:1,jsd:td.getDay(),days};
+ const wk=Math.floor(days/7)+1;
+ if(wk>PLAN_WEEKS)return {state:"after",week:PLAN_WEEKS,jsd:td.getDay(),days};
+ return {state:"in",week:wk,jsd:td.getDay(),days};
+}
+function revLecs(w,it){
+ if(it.lecs&&it.lecs.length)return it.lecs;
+ const out=[];const p=S.plan[w];
+ DAYS.forEach(([d])=>{if(d===5)return;(p[d]||[]).forEach(x=>{if(x.s!=="rev"&&x.done&&!out.some(o=>o.s===x.s&&o.l===x.l))out.push({s:x.s,l:x.l})})});
+ return out;
+}
+function revText(lecs){
+ const keys=Object.keys(SUBJECTS),by={};
+ lecs.forEach(x=>{(by[x.s]=by[x.s]||[]).push(x.l+1)});
+ return keys.filter(k=>by[k]).map(k=>SUBJECTS[k].short+" "+by[k].sort((a,b)=>a-b).join(","));
+}
+function revLabel(w,it){
+ if(it.label&&!it.auto&&!it.lecs)return it.label;
+ const l=revLecs(w,it);
+ if(!l.length)return "مراجعة الأسبوع: لساته مفيش محاضرات متعلّم عليها «تم» (أو اختار المحاضرات من تعديل اليوم)";
+ return "مراجعة الأسبوع: "+revText(l).join(" + ")+" · "+l.length+(l.length===1?" lecture":" lectures")+" (كويز + تسميع)";
+}
+function planStats(){
+ const p=planState();
+ let done=0,total=0;
+ for(const w of Object.values(p))for(const d of Object.values(w))for(const s of d){total++;if(s.done)done++}
+ const di=dateInfo();
+ const wk=di.week;
+ let today=(di.state==="in"&&p[wk]&&p[wk][di.jsd])?p[wk][di.jsd].filter(s=>!s.done).length:0;
+ if(di.state==="in"){const L=lateInfo().at[wk+"|"+di.jsd];if(L)today+=L.length}
+ return {done,total,pct:pct(done,total),week:wk,today,state:di.state,start:planStartDate()};
+}
+function goPlan(){cur="plan";planWeek=planStats().week;planFormDay=null;planEdit=null;render();window.scrollTo(0,0)}
+window.goPlan=goPlan;
+function setWeek(w){planWeek=w;planFormDay=null;planEdit=null;render()}
+window.setWeek=setWeek;
+
+/* ---------- late lectures carry over (computed live, plan data untouched) ---------- */
+function lateInfo(){
+ const p=planState(),di=dateInfo(),at={},from={};
+ if(di.state==="before")return {at:at,from:from};
+ const curW=di.state==="after"?PLAN_WEEKS+1:di.week;
+ const todayI=di.state==="after"?9999:(di.days%7);
+ const slots=[];
+ for(let w=1;w<=PLAN_WEEKS;w++)DAYS.forEach(([jd],o)=>{if(jd!==5)slots.push({w:w,jd:jd,o:o,idx:(w-1)*7+o})});
+ const nowIdx=di.state==="after"?9999:di.days;
+ for(let w0=1;w0<curW&&w0<=PLAN_WEEKS;w0++){
+  DAYS.forEach(([jd0])=>{(p[w0][jd0]||[]).forEach((it,i)=>{
+   if(it.s==="rev"||it.done)return;
+   const rest=slots.filter(x=>x.w>w0&&x.idx>=nowIdx);
+   let tg=rest.find(x=>(p[x.w][x.jd]||[]).some(y=>y.s===it.s));
+   if(!tg)tg=rest[0];
+   if(!tg)tg=slots[slots.length-1];
+   const k=tg.w+"|"+tg.jd;
+   (at[k]=at[k]||[]).push({w:w0,jd:jd0,i:i,it:it});
+   from[w0+"|"+jd0+"|"+i]=tg;
+  })});
+ }
+ return {at:at,from:from};
+}
+function planToggleLate(w,jsd,i){const p=planState();p[w][jsd][i].done=!p[w][jsd][i].done;save();render()}
+window.planToggleLate=planToggleLate;
+function planView(){
+ const p=planState();
+ const di=dateInfo();
+ const stats=planStats();
+ const jsDay=di.jsd;
+ let h=`<div class="card"><h3 style="margin-top:0">جدول المذاكرة · Study plan</h3>
+  <p class="small" dir="rtl" style="margin-top:0;text-align:right">خطة مقترحة لكل المواد الخمسة: حوالي 10 محاضرات في الأسبوع من السبت للخميس (بتتوزع على المواد مع بعض)، والجمعة مراجعة الأسبوع. عدّلها زي ما يناسبك: زرار «تعديل اليوم» تحت كل يوم تغيّر بيه عدد المحاضرات وتختار أنهي محاضرات، ومراجعة الجمعة بتتبني من المحاضرات اللي علّمت عليها «تم» (وتقدر تعدّلها). الأسبوع 1 بيبدأ يوم السبت ${fmtD(planStartDate())}، وعلامة «اليوم» بتتحرك لوحدها حسب تاريخ النهارده. والمحاضرة اللي الأسبوع يخلص وانت لسّا مذاكرتهاش بتظهر في الأسبوع اللي بعده جنب محاضرة نفس المادة وعليها علامة «متأخرة» لحد ما تعلّمها «تم».</p>
+  <div class="bar" style="margin:8px 0"><div style="width:${stats.pct}%"></div></div>
+  <div class="pct">${stats.done}/${stats.total} sessions done</div>
+  <button class="btn shplanbtn" style="margin-top:8px;width:100%" onclick="shPlanOpen()">📤 شارك خطتي · Share my plan</button></div>
+  <div class="card" style="padding:12px"><div class="weekrow">`;
+ for(let w=1;w<=PLAN_WEEKS;w++)h+=`<button class="${w===planWeek?'on':''}" onclick="setWeek(${w})">أسبوع ${w}</button>`;
+ h+=`</div>`;
+ const wp=p[planWeek];
+ const LI=lateInfo();
+ for(const [jsd,arName,enName] of DAYS){
+  const list=wp[jsd]||[];
+  const isToday=(di.state==="in"&&planWeek===di.week&&jsd===jsDay);
+  h+=`<div class="daycol"><div class="dh"><b>${arName} · ${enName} <small style="font-weight:600;color:#6b7280">${fmtD(dayDate(planWeek,jsd))}</small></b>${isToday?'<span class="today">اليوم</span>':''}<span style="display:flex;gap:6px"><button class="chk editday" style="background:#fef3c7;color:#92400e;border:0;border-radius:8px;padding:5px 10px;font-weight:800;cursor:pointer" onclick="planEditOpen(${jsd})">تعديل اليوم</button><button class="chk" style="background:#eef2ff;color:#3730a3;border:0;border-radius:8px;padding:5px 10px;font-weight:800;cursor:pointer" onclick="planForm(${jsd})">+ إضافة</button></span></div>`;
+  if(planEdit&&planEdit.jsd===jsd)h+=planEditorHTML(jsd);
+  if(planFormDay===jsd){
+   h+=`<div class="addbox"><select id="pf-subj" onchange="planLecOpts()"><option value="ct">Basic CT Radiography</option><option value="bio">Radiobiology</option><option value="np">Nuclear Medicine Physics</option><option value="photo">Radiographic Photography</option><option value="tech">Radiographic Technique II</option><option value="rev">مراجعة / Review</option></select>
+    <select id="pf-lec"></select>
+    <button class="btn" style="margin-top:6px;padding:10px" onclick="planAdd(${jsd})">أضف لليوم دا</button></div>`;
+  }
+  const lateL=LI.at[planWeek+"|"+jsd]||[];
+  lateL.forEach(x=>{
+   const s=x.it,lid=s.s+(s.l+1),inApp=!!DATA[lid];
+   h+=`<div class="sess late"><div class="dot" style="background:#dc2626"></div><div class="si"><span class="ltag">متأخرة</span>${SUBJECTS[s.s].name} - Lec ${s.l+1}: ${LECTURES[s.s][s.l]}<small>من أسبوع ${x.w} · ${DAYS.find(d=>d[0]===x.jd)[1]}</small></div>
+    ${inApp?`<button class="chk" style="background:var(--grad);color:#fff;border:0" onclick="goLec('${lid}')">افتح</button>`:''}
+    <button class="chk" onclick="planToggleLate(${x.w},${x.jd},${x.i})">تم</button></div>`;
+  });
+  if(!list.length&&!lateL.length)h+=`<div class="small" style="margin:8px 0">مفيش جلسات - راحة 😌</div>`;
+  list.forEach((s,i)=>{
+   const label=s.s==="rev"?revLabel(planWeek,s):(SUBJECTS[s.s].name+" - Lec "+(s.l+1)+": "+LECTURES[s.s][s.l]);
+   const lid=s.s+(s.l+1);
+   const inApp=(s.s!=="rev"&&DATA[lid]);
+   h+=`<div class="sess ${s.done?'done':''}"><div class="dot"></div><div class="si">${label}<small>${s.s==="rev"?"مراجعة أسبوعية":(inApp?"موجودة في التطبيق ✅":"")}</small>${(LI.from[planWeek+"|"+jsd+"|"+i]&&!s.done)?`<small class="lnote">متأخرة ← ظاهرة في أسبوع ${LI.from[planWeek+"|"+jsd+"|"+i].w} يوم ${DAYS.find(d=>d[0]===LI.from[planWeek+"|"+jsd+"|"+i].jd)[1]}</small>`:""}</div>
+    ${inApp?`<button class="chk" style="background:var(--grad);color:#fff;border:0" onclick="goLec('${lid}')">افتح</button>`:''}
+    <button class="chk" onclick="planToggle(${jsd},${i})">${s.done?'✓':'تم'}</button>
+    <button class="del" onclick="planDel(${jsd},${i})">حذف</button></div>`;
+  });
+  h+=`</div>`;
+ }
+ h+=`</div>`;
+ return h;
+}
+function planForm(jsd){planEdit=null;planFormDay=(planFormDay===jsd?null:jsd);render();if(planFormDay!==null)planLecOpts()}
+window.planForm=planForm;
+function planLecOpts(){
+ const subj=document.getElementById("pf-subj").value;
+ const sel=document.getElementById("pf-lec");
+ let o="";
+ if(subj==="rev")o=`<option value="-1">مراجعة عامة</option>`;
+ else LECTURES[subj].forEach((l,i)=>{o+=`<option value="${i}">Lec ${i+1}: ${l}</option>`});
+ sel.innerHTML=o;
+}
+window.planLecOpts=planLecOpts;
+function planAdd(jsd){
+ const subj=document.getElementById("pf-subj").value;
+ const lec=parseInt(document.getElementById("pf-lec").value,10);
+ const p=planState();
+ p[planWeek][jsd].push(subj==="rev"?{s:"rev",l:-1,done:false,label:"مراجعة عامة"}:{s:subj,l:lec,done:false});
+ save();planFormDay=null;render();
+}
+window.planAdd=planAdd;
+function subjOpts(sel){return Object.keys(SUBJECTS).map(k=>`<option value="${k}"${k===sel?' selected':''}>${SUBJECTS[k].name}</option>`).join("")}
+function planEditorHTML(jsd){
+ const e=planEdit,fri=(jsd===5);
+ let h=`<div class="addbox" style="border:2px solid #fbbf24"><div class="small" dir="rtl" style="text-align:right;margin-bottom:6px">${fri?"مراجعة الجمعة: اختار المحاضرات اللي عاوز تراجعها (الافتراضي: اللي علّمت عليها «تم» الأسبوع ده).":"اختار عدد المحاضرات واللي هتذاكرها اليوم دا. احذف صف أو ضيف صف."}</div>`;
+ e.rows.forEach((r,i)=>{
+  h+=`<div style="display:flex;gap:6px;margin:6px 0;align-items:center"><select style="flex:1;min-width:0" onchange="planEditSet(${i},'s',this.value)">${subjOpts(r.s)}</select><select style="flex:1.4;min-width:0" onchange="planEditSet(${i},'l',this.value)">${LECTURES[r.s].map((l,j)=>`<option value="${j}"${j===r.l?' selected':''}>Lec ${j+1}: ${l}</option>`).join("")}</select><button class="del" onclick="planEditDel(${i})">حذف</button></div>`;
+ });
+ if(!e.rows.length)h+=`<div class="small" style="margin:6px 0">${fri?"مفيش محاضرات مختارة، هتتبني تلقائي من اللي علّمت عليه «تم».":"اليوم دا هيبقى راحة."}</div>`;
+ h+=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="chk" onclick="planEditAdd()">+ محاضرة</button>${fri?`<button class="chk" onclick="planEditAuto()">رجّع تلقائي</button>`:''}<button class="btn" style="flex:1;padding:8px" onclick="planEditSave()">حفظ</button><button class="chk" onclick="planEditCancel()">إلغاء</button></div></div>`;
+ return h;
+}
+function planEditOpen(jsd){
+ if(planEdit&&planEdit.jsd===jsd){planEdit=null;render();return}
+ const p=planState(),list=p[planWeek][jsd]||[];planFormDay=null;
+ let rows;
+ if(jsd===5){const it=list.find(x=>x.s==="rev");rows=it?revLecs(planWeek,it).map(x=>({s:x.s,l:x.l})):[]}
+ else rows=list.filter(x=>x.s!=="rev").map(x=>({s:x.s,l:x.l}));
+ planEdit={jsd,rows};render();
+}
+window.planEditOpen=planEditOpen;
+function planEditSet(i,k,v){const r=planEdit.rows[i];if(k==="s"){r.s=v;r.l=0}else r.l=parseInt(v,10);render()}
+function planEditDel(i){planEdit.rows.splice(i,1);render()}
+function planEditAdd(){const r=planEdit.rows,last=r[r.length-1];r.push(last?{s:last.s,l:Math.min(last.l+1,LECTURES[last.s].length-1)}:{s:"ct",l:0});render()}
+function planEditAuto(){planEdit.rows=[];planEditSave()}
+function planEditCancel(){planEdit=null;render()}
+function planEditSave(){
+ const p=planState(),j=planEdit.jsd,old=p[planWeek][j]||[];
+ if(j===5){
+  const it=old.find(x=>x.s==="rev");
+  const lecs=planEdit.rows.map(r=>({s:r.s,l:r.l}));
+  if(it){if(lecs.length){it.lecs=lecs;it.auto=false}else{delete it.lecs;it.auto=true;delete it.custom}}
+  else p[planWeek][5].push({s:"rev",l:-1,done:false,auto:!lecs.length,lecs:lecs.length?lecs:undefined});
+ }else{
+  const nl=planEdit.rows.map(r=>{const o=old.find(x=>x.s===r.s&&x.l===r.l);return {s:r.s,l:r.l,done:o?!!o.done:false}});
+  p[planWeek][j]=nl.concat(old.filter(x=>x.s==="rev"));
+ }
+ planEdit=null;save();render();
+}
+window.planEditSet=planEditSet;window.planEditDel=planEditDel;window.planEditAdd=planEditAdd;window.planEditAuto=planEditAuto;window.planEditCancel=planEditCancel;window.planEditSave=planEditSave;
+function planToggle(jsd,i){const p=planState();p[planWeek][jsd][i].done=!p[planWeek][jsd][i].done;save();render()}
+window.planToggle=planToggle;
+function planDel(jsd,i){const p=planState();p[planWeek][jsd].splice(i,1);save();render()}
+window.planDel=planDel;
 
 /* ---------- guided tour ---------- */
 const TOUR=[
@@ -761,6 +1049,7 @@ const TOUR=[
  {go:"home",sel:".dockbg .heatbtn",text:"خريطة قوتك 🌡️ (دايرة تحت): صف لكل مادة وخانة لكل محاضرة بلون من إجاباتك المسجلة: أخضر بتجاوب صح، أحمر بتغلط، رمادي لسّا مافيش إجابات. دوس على رقم يفتح المحاضرة. الألوان بتتحدث مع كل إجابة في الدكتور والأسئلة."},
  {go:"home",sel:".dockbg .weakbtn",text:"أضعف 10 ⏱️ (دايرة تحت جنب My 3go): 10 أسئلة من أكتر الأسئلة اللي بتغلط فيها (من تسجيل إجاباتك)، وعندك 60 ثانية. لو لسّا معندكش أسئلة ضعيفة كفاية بيكمل بأسئلة عشوائية وبيقولك. كل إجابة صح بتديك XP، وفي الآخر بتشوف الغلط والإجابة الصح."},
  {go:"home",sel:".dockbg .dexbtn",text:"Radi-dex 🧬 (دايرة تحت): كارت لكل محاضرة. الكارت بيتفتح لما تخلّص المحاضرة (🔒 قبلها). دوس على كارت مفتوح تشوف أهم كلماته العلمية ومعناها بالعربي. الكلمات اتاخدت من نص المحاضرة نفسه."},
+ {go:"plan",sel:".shplanbtn",text:"📤 شارك خطتي: الزرار دا في صفحة جدول المذاكرة بيطلعلك ملخص نصي للخطة: إنت في الأسبوع الكام من 7، كام جلسة خلصت من كام، وجلسات كل أسبوع بالأيام وعلامة ✓ على اللي خلص. دوس نسخ وبعدين Paste في الشات. النص بيتنسخ على جهازك بس ومفيش حاجة بتتبعت لوحدها. دوس برا الصندوق يقفل."},
  {go:"home",sel:".dockbg .chest",text:"صندوق اليوم 🎁 (دايرة تحت): مرة كل يوم تفتحه وتختار واحدة من 3 جوايز: ⚡ XP ×2 لمدة ساعة، 🛡️ حماية الستريك (تسامحك يوم واحد في فتح الصندوق)، 💡 تلميح مجاني (في سؤال الدكتور يشيل إجابة غلط)، أو 📖 كلمة علمية بمعناها. الـXP بتاخده على كل إجابة صح (10 للدكتور والكويز، 5 للتسميع) وبيظهر جوّه صندوق اليوم لمّا تفتحه."},
  {go:"subj:ct",sel:".subj",text:"صفحة المحاضرات: كل محاضرة متضافة بتظهر بمحتواها. دوس على المحاضرة تفتحها."},
  {go:"subj:ct",sel:".subj.locked",text:"المحاضرات بتتفتح بالترتيب في كل مادة: المحاضرة 1 مفتوحة، والباقي عليه 🔒 لحد ما تخلّص امتحان (Doctor) المحاضرة اللي قبلها بـ 85% أو أكتر وكمان تعدّي البوس 👹 بتاعها (تاب بوس: اشرحها بدماغك، وبيتفتح بعد الدكتور 85% وبتعدّيه بالدرجة الكاملة بس). كل المحاضرات بدأت من الأول بالنظام دا. اللي خلصتها بتاخد 🔥 ستريك بتكبر مع كل محاضرة جديدة تخلصها (دوس على النار تشوف الستريك) وبتفضل مفتوحة. ولو كان عندك ستريك وطلعت من امتحان المحاضرة بأقل من 85% الدكتور يعمل للشعلة جنازة 🪦 وروست حداد (رمزي، المحاضرات المفتوحة بتفضل مفتوحة). لو دست على مقفولة هتظهر رسالة بتقولك إيه المطلوب."},
@@ -777,6 +1066,9 @@ const TOUR=[
  {go:["ct1","err"],sel:".card",text:"تبويب Mistake (امسك الغلطة): معلومة من المحاضرة دي، ساعات بيتغير فيها رقم عمدًا. جول صح أو فيها غلط، ولو في غلطة بتشوف الرقم الأصلي. لو غلطت بيتريق عليك بجملة مختلفة كل مرة، ولو صح بيحترمك على مضض. الأقسام اللي معلوماتها من غير أرقام مش بتظهر هِنا."},
  {go:["ct1","tb"],sel:".card",text:"تبويب بوس 👹 (اشرحها بدماغك): البوس بتاع المحاضرة (بيتقفل لحد ما تعدّي امتحان الدكتور 85%). 8 مفاهيم من المحاضرة، كل واحد تحته 3 شروحات: واحد صح من السلايد والتانيين فيهم غلطة (رقم أو كلمة اتغيّرت أو شرح مصطلح شبهه). دوس على الصح من غير كتابة، وبعد الاختيار بيقولك ليه الباقيين غلط. لازم الدرجة الكاملة 100% (8 من 8، ولو غلطت في واحد بتعيد بأسئلة جديدة). بعد ما تعدّي البوس بالكامل وامتحان الدكتور 85% المحاضرة اللي بعدها تتفتح 🔓."},
  {go:["ct1","prog"],sel:".card",text:"صفحة التقدم: كام سؤال خلصت في كل جزء من المحاضرة دي، وأفضل درجة كويز، وعدد المحاولات. التقدم بيتسجل على جهازك دا بس."},
+ {go:"plan",sel:".card",text:"جدول المذاكرة: خطة مقترحة جاهزة لكل المواد الخمسة (حوالي 10 محاضرات في الأسبوع من السبت للخميس والجمعة مراجعة)، علامة «اليوم» بتتحرك لوحدها حسب التاريخ، وتقدر تضيف وتمسح وتعلّم الجلسة لمّا تخلصها. والمحاضرات الموجودة في التطبيق ليها زرار (افتح) يوديك عليها على طول."},
+ {go:"plan",sel:".sess.late",text:"المحاضرات المتأخرة: لو أسبوع خلص وفي محاضرة مش متعلّم عليها «تم»، بتظهر الأسبوع اللي بعده في نفس يوم محاضرة نفس المادة، بعلامة حمرا «متأخرة» ومكتوب منين جت. علّمها «تم» وتختفي. ولو المادة مفيهاش محاضرات تانية، بتظهر في أقرب يوم باقي."},
+ {go:"plan",sel:".editday",text:"زرار «تعديل اليوم»: غيّر عدد محاضرات اليوم دا وإختار أنهي محاضرات بالظبط. وفي يوم الجمعة، المراجعة بتتبني من المحاضرات اللي علّمت عليها «تم» الأسبوع دا، وتقدر تعدّلها بإيدك."},
   {go:"home",sel:".labcard",text:"زرار My 3go (الدايرة الزرقا تحت في النص): بوابة أدوات المذاكرة التجريبية في النسخة دي بس: مراجعة ذكية، إنقاذ ليلة الامتحان، تحدي 60 ثانية، وضع الطوارئ، خريطة الأخطاء، وعدّاد الامتحان. دوس عليها تفتح المعمل."},
  {go:"lab",sel:".lab-srs",text:"مراجعة النهاردة (Spaced repetition): أي سؤال بتجاوبه في الكويز أو التسميع بيتسجل. الغلط بيرجعلك بسرعة والصح بيتباعد (يوم، 2، 4، 8، 16). الزرار بيفتحلك الأسئلة المستحقة النهاردة، ولو مفيش بيدّيك 10 أسئلة جديدة."},
  {go:"lab",sel:".lab-rescue",text:"إنقاذ ليلة الامتحان: اختار المادة وتبدأ جلسة 10 دقايق بالظبط على نقط ضعفك (الأسئلة اللي غلطت فيها الأول). العدّاد فوق، ولما يخلص بتشوف نتيجتك والأسئلة اللي تراجعها."},
@@ -798,7 +1090,7 @@ function tourStart(){tourI=0;showTourStep()}
 window.tourStart=tourStart;
 function showTourStep(){
  const s=TOUR[tourI];
- if(s.go){if(s.go==="home"){if(cur)goHome()}else if(typeof s.go==="string"&&s.go.indexOf("lab")===0){if(cur!==s.go)goLabTo(s.go)}else if(typeof s.go==="string"){if(cur!==s.go)goSubj(s.go.slice(5))}else if(cur!==s.go[0]||tab!==s.go[1])goLec(s.go[0],s.go[1]);}
+ if(s.go){if(s.go==="home"){if(cur)goHome()}else if(s.go==="plan"){if(cur!=="plan")goPlan()}else if(typeof s.go==="string"&&s.go.indexOf("lab")===0){if(cur!==s.go)goLabTo(s.go)}else if(typeof s.go==="string"){if(cur!==s.go)goSubj(s.go.slice(5))}else if(cur!==s.go[0]||tab!==s.go[1])goLec(s.go[0],s.go[1]);}
  setTimeout(()=>{
   $("#tourbg").style.display="block";
   const card=$("#tourcard");
@@ -834,6 +1126,11 @@ window.tourEnd=tourEnd;
 function render(){
  if(!cur){home();return}
  if(cur.startsWith("subj:")){picker(cur.slice(5));return}
+ if(cur==="plan"){
+  hdr.innerHTML=`<button class="back" onclick="goHome()">&#8592; All subjects</button><div class="hrow"><h1>Study plan</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p>جدول المذاكرة الأسبوعي</p>`;
+  app.innerHTML=planView();
+  return;
+ }
  headerSubj(cur);
  if(tab==="cards")tab="learn";let body="";
  if(tab==="learn")body=learn(cur);
@@ -847,7 +1144,6 @@ function render(){
  initViewers();
 }
 /* ---------- fun pack: streak, boss, wrapped ---------- */
-function pad2(n){return String(n).padStart(2,"0")}
 function dkey(d){d=d||new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
 function dback(n){const d=new Date();d.setDate(d.getDate()-n);return dkey(d)}
 function actDay(){if(!S.act)S.act={};const k=dkey();if(!S.act[k])S.act[k]={q:0,c:0,f:0,r:0,b:0,l:{}};return S.act[k]}
@@ -2489,7 +2785,7 @@ function srchGoto(sec,b,n){
 
 render();
 if(!S.tourDone){setTimeout(tourStart,700)}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!cur)render()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!planEdit&&(cur==="plan"||!cur))render()});
 if("serviceWorker" in navigator&&location.protocol==="https:"){(function(){
  var tries=1;
  /* Never call update() while a worker is installing or waiting, and never tear the registration
@@ -2527,4 +2823,4 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
 </body>
 </html>
 
-<script src="figs2.js?v=74" defer></script><script src="figs3_np.js?v=74" defer></script><script src="figs3_photo.js?v=74" defer></script><script src="figs3_tech.js?v=74" defer></script><script src="extra.js?v=75" defer></script><script src="clark.js?v=74" defer></script><script src="clark_figs.js?v=76" defer></script><script src="figs_gen1.js?v=1" defer></script><script src="figs_gen2.js?v=1" defer></script><script src="figs_gen3.js?v=1" defer></script><script src="figs_gen4.js?v=1" defer></script><script src="figs_gen5.js?v=1" defer></script><script src="figs_gen6.js?v=1" defer></script><script src="figs_gen7.js?v=1" defer></script><script src="figs_gen8.js?v=1" defer></script><script src="figs_gen9.js?v=1" defer></script><script src="figs_gen10.js?v=1" defer></script><script src="figs_gen11.js?v=1" defer></script><script src="figs_gen12.js?v=1" defer></script><script src="figs_gen13.js?v=1" defer></script><script src="figs_gen14.js?v=1" defer></script><script src="figs_gen15.js?v=1" defer></script><script src="figs_gen16.js?v=1" defer></script><script src="figs_gen17.js?v=1" defer></script><script src="figs_gen18.js?v=1" defer></script><script src="figs_gen19.js?v=1" defer></script><script src="figs_gen20.js?v=1" defer></script><script src="figs_gen21.js?v=1" defer></script><script src="figs_gen22.js?v=1" defer></script><script src="figs_gen23.js?v=1" defer></script><script src="figs_gen24.js?v=1" defer></script><script src="figs_gen25.js?v=1" defer></script><script src="figs_gen26.js?v=1" defer></script><script src="figs_gen27.js?v=1" defer></script><script src="figs_gen28.js?v=1" defer></script><script src="figs_gen29.js?v=1" defer></script><script src="figs_gen30.js?v=1" defer></script><script src="figs_gen31.js?v=1" defer></script><script src="figs_gen32.js?v=1" defer></script><script src="figs_gen33.js?v=4" defer></script><script src="tables.js?v=2" defer></script><script src="tapfig.js?v=3" defer></script><script src="tap.js?v=1" defer></script><script src="figgen.js?v=1" defer></script><script src="notes-unified.js?v=33" defer></script><script src="appextras.js?v=9" defer></script><script src="export-progress.js?v=1" defer></script><script src="sim.js" defer></script>
+<script src="figs2.js?v=74" defer></script><script src="figs3_np.js?v=74" defer></script><script src="figs3_photo.js?v=74" defer></script><script src="figs3_tech.js?v=74" defer></script><script src="extra.js?v=75" defer></script><script src="clark.js?v=74" defer></script><script src="clark_figs.js?v=76" defer></script><script src="figs_gen1.js?v=1" defer></script><script src="figs_gen2.js?v=1" defer></script><script src="figs_gen3.js?v=1" defer></script><script src="figs_gen4.js?v=1" defer></script><script src="figs_gen5.js?v=1" defer></script><script src="figs_gen6.js?v=1" defer></script><script src="figs_gen7.js?v=1" defer></script><script src="figs_gen8.js?v=1" defer></script><script src="figs_gen9.js?v=1" defer></script><script src="figs_gen10.js?v=1" defer></script><script src="figs_gen11.js?v=1" defer></script><script src="figs_gen12.js?v=1" defer></script><script src="figs_gen13.js?v=1" defer></script><script src="figs_gen14.js?v=1" defer></script><script src="figs_gen15.js?v=1" defer></script><script src="figs_gen16.js?v=1" defer></script><script src="figs_gen17.js?v=1" defer></script><script src="figs_gen18.js?v=1" defer></script><script src="figs_gen19.js?v=1" defer></script><script src="figs_gen20.js?v=1" defer></script><script src="figs_gen21.js?v=1" defer></script><script src="figs_gen22.js?v=1" defer></script><script src="figs_gen23.js?v=1" defer></script><script src="figs_gen24.js?v=1" defer></script><script src="figs_gen25.js?v=1" defer></script><script src="figs_gen26.js?v=1" defer></script><script src="figs_gen27.js?v=1" defer></script><script src="figs_gen28.js?v=1" defer></script><script src="figs_gen29.js?v=1" defer></script><script src="figs_gen30.js?v=1" defer></script><script src="figs_gen31.js?v=1" defer></script><script src="figs_gen32.js?v=1" defer></script><script src="figs_gen33.js?v=4" defer></script><script src="tables.js?v=2" defer></script><script src="tapfig.js?v=3" defer></script><script src="tap.js?v=1" defer></script><script src="figgen.js?v=1" defer></script><script src="notes-unified.js?v=33" defer></script><script src="appextras.js?v=9" defer></script><script src="export-progress.js?v=1" defer></script><script src="planfix.js?v=7" defer></script><script src="planv5.js?v=3" defer></script><script src="sim.js" defer></script>

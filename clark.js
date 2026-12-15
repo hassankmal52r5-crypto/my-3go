@@ -15,9 +15,8 @@
           if (!d || !d.titles) return;
           var nB = builtLecs("clark").length, nT = d.titles.length;
           var card = '<button class="card subj" onclick="goSubj(\'clark\')"><h2>' + d.name + '</h2><div class="lec">' + (nB === nT ? nT + " lectures" : nB + " of " + nT + " lectures in the app") + '</div></button>';
-          /* the study plan card is gone: put Clark's card after the subject cards, before the footer note */
-          var note = app.querySelector(".footer-note");
-          if (note) note.insertAdjacentHTML("beforebegin", card); else app.insertAdjacentHTML("beforeend", card);
+          var pb = app.querySelector('button.card.subj[onclick="goPlan()"]');
+          if (pb) pb.insertAdjacentHTML("beforebegin", card);
         } catch (e2) {}
       };
     }
