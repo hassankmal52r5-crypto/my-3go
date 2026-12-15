@@ -145,6 +145,16 @@
     var t = e.target;
     var btn = closest(t, '.fhp');
     if (btn) { e.stopPropagation(); e.preventDefault(); figTap(btn); return; }
+    if (closest(t, '.fhx')) {
+      e.stopPropagation();
+      var fl = closest(t, '.fhline');
+      if (fl) {
+        var bx = fl.previousElementSibling;
+        if (bx) { var hs = bx.querySelectorAll('.fhp'); for (var i = 0; i < hs.length; i++) hs[i].className = 'fhp'; }
+        fl.className = 'fhline'; fl.innerHTML = '';
+      }
+      return;
+    }
     var line = closest(t, '.fhline');
     if (line) { e.stopPropagation(); return; }
     if (closest(t, '.whyx')) {
