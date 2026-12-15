@@ -116,9 +116,6 @@
 (window.__BOSSDEF)["ct4|What is pitch equal to 1?"]={w:[
  {t:"The table advances exactly one beam width per rotation, so slices are stretched.",was:"slices are contiguous",now:"slices are stretched"},
  {t:"The table advances two beam widths per rotation, so slices are contiguous.",was:"one beam width",now:"two beam widths"}]};
-(window.__BOSSDEF)["ct4|Why does effective slice thickness grow with pitch?"]={w:[
- {t:"Because of overranging: the slice sensitivity profile widens.",was:"z-axis interpolation",now:"overranging"},
- {t:"Because of overbeaming: the slice sensitivity profile widens.",was:"z-axis interpolation",now:"overbeaming"}]};
 (window.__BOSSDEF)["ct4|Difference between fixed and adaptive arrays?"]={w:[
  {t:"Fixed: inner rows narrow, outer rows wider. Adaptive: all rows equal width.",was:"Fixed: all rows equal width. Adaptive: inner rows narrow, outer rows wider",now:"the two definitions swapped"},
  {t:"Fixed: all rows equal width. Adaptive: inner rows wider, outer rows narrow.",was:"inner rows narrow, outer rows wider",now:"inner rows wider, outer rows narrow"}]};
@@ -194,9 +191,6 @@
 (window.__BOSSDEF)["np3|Dose to organ"]={w:[
  {t:"D = cumulated activity / S.",was:"cumulated activity x S",now:"cumulated activity / S"},
  {t:"D = absorbed dose x S.",was:"cumulated activity",now:"absorbed dose"}]};
-(window.__BOSSDEF)["np3|Self-dose"]={w:[
- {t:"Dose to an organ from activity in the source organ.",was:"within it",now:"in the source organ"},
- {t:"Dose to the whole body from activity within one organ.",was:"Dose to an organ",now:"Dose to the whole body"}]};
 (window.__BOSSDEF)["np3|Target vs source organ"]={w:[
  {t:"Target holds the activity; source receives dose.",was:"Target receives dose; source holds the activity",now:"Target holds the activity; source receives dose"},
  {t:"Target holds the activity; source receives dose and activity.",was:"Target receives dose; source holds the activity",now:"Target holds the activity; source receives dose and activity"}]};
@@ -355,7 +349,6 @@
 (window.__BOSSDEF)['np7|Non-imaging NM studies']={w:[ {t:"Thyroid uptake, renography, cardiac output, SPECT, blood volume.",was:"GFR",now:"SPECT"}, {t:"Thyroid uptake, renography, dynamic, GFR, Schilling test, blood volume.",was:"cardiac output",now:"dynamic"}]};
 (window.__BOSSDEF)['np7|RIA']={w:[ {t:"Radioimmunoassay: hormones, drugs, red cell volume.",was:"vitamins",now:"red cell volume"}, {t:"Radioimmunoassay: hormones, drugs, bone metastases.",was:"vitamins",now:"bone metastases"}]};
 (window.__BOSSDEF)['np7|Imaging methods']={w:[ {t:"Static, whole body, dynamic, renography, PET.",was:"SPECT",now:"renography"}, {t:"Static, whole body, dynamic, SPECT, thyroid uptake.",was:"PET",now:"thyroid uptake"}]};
-(window.__BOSSDEF)['np7|Tomography in NM']={w:[ {t:"Static and whole body.",was:"SPECT and PET",now:"Static and whole body"}, {t:"Scintillation camera and single detector.",was:"SPECT and PET",now:"Scintillation camera and single detector"}]};
 (window.__BOSSDEF)['np7|Tc-99m']={w:[ {t:"IT, 6 h, 140 keV, cyclotron.",was:"generator",now:"cyclotron"}, {t:"IT, 13 h, 159 keV, generator.",was:"6 h, 140 keV",now:"13 h, 159 keV"}]};
 (window.__BOSSDEF)['np7|I-123']={w:[ {t:"EC, 13 h, 159 keV, generator.",was:"cyclotron",now:"generator"}, {t:"IT, 6 h, 140 keV, cyclotron.",was:"EC, 13 h, 159 keV",now:"IT, 6 h, 140 keV"}]};
 (window.__BOSSDEF)['np7|I-131']={w:[ {t:"Beta minus, 8 d, 364 keV, cyclotron.",was:"reactor",now:"cyclotron"}, {t:"EC, 73 h, 69-83 keV, reactor.",was:"Beta minus, 8 d, 364 keV",now:"EC, 73 h, 69-83 keV"}]};
@@ -363,7 +356,6 @@
 (window.__BOSSDEF)['np7|Xe-133']={w:[ {t:"Beta minus, 5.2 d, 81 keV, cyclotron.",was:"reactor",now:"cyclotron"}, {t:"Beta minus, 8 d, 364 keV, reactor.",was:"5.2 d, 81 keV",now:"8 d, 364 keV"}]};
 (window.__BOSSDEF)["np8|Position circuit outputs"]={w:[ {t:"Only +X and +Y signals.",was:"+X, -X, +Y, -Y",now:"Only +X and +Y"}, {t:"+X, -X, +Y, -Y and the Z-pulse.",was:"four signals",now:"and the Z-pulse"}]};
 (window.__BOSSDEF)["np8|Collimator variables"]={w:[ {t:"Hole diameter, hole depth, crystal thickness.",was:"septum thickness",now:"crystal thickness"}, {t:"Hole diameter, hole depth, number of PM tubes.",was:"septum thickness",now:"number of PM tubes"}]};
-(window.__BOSSDEF)["np8|Sensitivity vs resolution"]={w:[ {t:"Good resolution means high sensitivity.",was:"low sensitivity",now:"high sensitivity"}, {t:"They are not inversely related.",was:"inversely related",now:"not inversely related"}]};
 (window.__BOSSDEF)["np9|Reconstruction"]={w:[ {t:"Tomographic algorithm turns projections into a 2-D dataset.",was:"3-D dataset",now:"2-D dataset"}, {t:"Tomographic algorithm turns a 3-D dataset into projections.",was:"projections into a 3-D dataset",now:"a 3-D dataset into projections"}]};
 (window.__BOSSDEF)["np9|Radiopharmaceuticals for SPECT"]={w:[ {t:"Different from planar gamma camera imaging.",was:"Same as",now:"Different from"}, {t:"Used only in dual-head cameras.",was:"Same as planar gamma camera imaging",now:"only in dual-head cameras"}]};
 (window.__BOSSDEF)["np9|Rotation"]={w:[ {t:"Usually full 180 degrees.",was:"360 degrees",now:"180 degrees"}, {t:"Usually full 120 degrees.",was:"360 degrees",now:"120 degrees"}]};
@@ -466,7 +458,6 @@
 (window.__BOSSDEF)["tech2|Density factors"]={w:[ {t:"kV, mA, sharpness.",was:"exposure time","now":"sharpness"}, {t:"kV, distortion, exposure time.",was:"mA","now":"distortion"}]};
 (window.__BOSSDEF)["tech2|Geometric characteristics"]={w:[ {t:"Sharpness, magnification, density.",was:"distortion",now:"density"}, {t:"Sharpness, magnification, distortion and kV.",was:"and density","now":"and kV"}]};
 (window.__BOSSDEF)["tech2|Bitewing"]={w:[ {t:"Crown, root and surrounding bone of premolars and molars.",was:"Crowns and alveolar crest","now":"Crown, root and surrounding bone"}, {t:"Root and alveolar crest of premolars and molars.",was:"Crowns","now":"Root"}]};
-(window.__BOSSDEF)["tech2|Periapical"]={w:[ {t:"Crown, root and surrounding crestal bone.",was:"bone",now:"crestal bone"}, {t:"Crown and alveolar crest of premolars and molars.",was:"root and surrounding bone",now:"premolars and molars"}]};
 (window.__BOSSDEF)["tech2|Cephalometry"]={w:[ {t:"Standardised facial bone films for orthodontics and bitewings.",was:"and implants","now":"and bitewings"}, {t:"Standardised tooth films for orthodontics and implants.",was:"facial bone",now:"tooth"}]};
 (window.__BOSSDEF)["tech2|Radiopaque examples"]={w:[ {t:"Enamel, dentin, air.",was:"bone",now:"air"}, {t:"Air, dentin, bone.",was:"Enamel",now:"Air"}]};
 (window.__BOSSDEF)["tech2|Film dot"]={w:[ {t:"Raised dot, convex white side toward the film, rostral.",was:"toward beam","now":"toward the film"}, {t:"Raised dot, convex black side toward beam, rostral.",was:"white",now:"black"}]};
@@ -511,7 +502,6 @@
 (window.__BOSSDEF)["bio5|LD50/60"]={w:[ {t:"The lethal dose for marrow death in humans, written 30 because human deaths run to 60 days; in mice the same figure is LD50/60.",was:"written 60",now:"written 30"}, {t:"The lethal dose for marrow death in humans, written 60 because human deaths run to 30 days; in mice the same figure is LD50/30.",was:"run to 60 days",now:"run to 30 days"}]};
 (window.__BOSSDEF)["bio5|The manifest illness at three weeks"]={w:[ {t:"Chills, fatigue, petechial haemorrhages in the skin and ulceration of the mouth, with erythema at the same time; death follows unless the marrow regenerates in time.",was:"epilation",now:"erythema"}, {t:"Chills, fatigue, petechial haemorrhages in the skin and ulceration of the mouth, with epilation at the same time; death follows unless the marrow is sterilised in time.",was:"regenerates",now:"is sterilised"}]};
 (window.__BOSSDEF)["bio5|The Litvinenko case"]={w:[ {t:"Alexander Litvinenko was killed by a massive dose of polonium-210, probably added to his food: ill on 1 November 1945, died on 23 November with hair loss, erythema and loss of circulating blood elements.",was:"2006","now":"1945"}, {t:"Alexander Litvinenko was killed by a massive dose of polonium-210, probably added to his food: ill on 23 November 2006, died on 1 November with hair loss, erythema and loss of circulating blood elements.",was:"ill on 1 November 2006, died on 23 November",now:"ill on 23 November 2006, died on 1 November"}]};
-(window.__BOSSDEF)["bio5|What the early granulocyte rise means"]={w:[ {t:"It is a trap: the early rise means the marrow is intact, and the granulocytes then fall to zero.",was:"does not mean",now:"means"}, {t:"The early rise shows the marrow is intact, and the granulocytes then fall to zero.",was:"It is a trap: the early rise does not mean the marrow is intact",now:"The early rise shows the marrow is intact"}]};
 (window.__BOSSDEF)["bio5|Why the A-bomb survivors showed no lung deaths"]={w:[ {t:"Anyone exposed to 2.5 Gy died of marrow failure within 30 to 60 days, so nobody lived long enough for lung complications to appear.",was:"8 Gy",now:"2.5 Gy"}, {t:"Anyone exposed to 8 Gy died of marrow failure within 130 days, so nobody lived long enough for lung complications to appear.",was:"30 to 60 days",now:"130 days"}]};
 (window.__BOSSDEF)["bio5|How a radiation burn differs from a thermal burn"]={w:[ {t:"No delay between exposure and effect, and its tendency to break down again even after a scar has formed.",was:"The delay",now:"No delay"}, {t:"The delay between exposure and effect, and its tendency to break down after a scar has formed.",was:"break down again",now:"heal"}]};
 
@@ -523,7 +513,6 @@
 (window.__BOSSDEF)["tech9|Pi lines"]={w:[ {t:"Spaced at the guide-shoe marks.",was:"roller circumference","now":"the guide-shoe marks"}, {t:"Spaced at film travel direction.",was:"roller circumference",now:"film travel direction"}]};
 (window.__BOSSDEF)["tech9|Wet-pressure sensitization"]={w:[ {t:"Wet entrance film.",was:"roller","now":"film"}, {t:"Dry entrance roller.",was:"Wet",now:"Dry"}]};
 (window.__BOSSDEF)["tech9|Brown dichroic stain"]={w:[ {t:"Oxidised fixer or hypo retention.",was:"developer",now:"fixer"}, {t:"Oxidised developer or incomplete fixation.",was:"hypo retention",now:"incomplete fixation"}]};
-(window.__BOSSDEF)["tech9|Greenish-yellow stain"]={w:[ {t:"Greenish-yellow stain from incomplete washing of the film.",was:"fixation","now":"washing"}, {t:"Greenish-yellow stain from incomplete development of the film.",was:"fixation","now":"development"}]};
 (window.__BOSSDEF)["tech9|Hyporetention"]={w:[ {t:"White powdery residue from incomplete fixation.",was:"washing",now:"fixation"}, {t:"Dark powdery residue from incomplete washing.",was:"White",now:"Dark"}]};
 (window.__BOSSDEF)["tech9|Chemical fog"]={w:[ {t:"Overdevelopment; high base + density.",was:"fog","now":"density"}, {t:"Overdevelopment; high base + reticulation.",was:"fog",now:"reticulation"}]};
 (window.__BOSSDEF)["tech9|Streaking"]={w:[ {t:"Uneven development from failure to wash or dry.",was:"agitate or circulate",now:"wash or dry"}, {t:"Uneven fixation from failure to agitate or circulate.",was:"development",now:"fixation"}]};
@@ -541,7 +530,6 @@
 (window.__BOSSDEF)["tech11|Mediastinal compartments"]={w:[ {t:"Anterior, lateral, posterior.",was:"middle",now:"lateral"}, {t:"Anterior, middle, superior.",was:"posterior",now:"superior"}]};
 (window.__BOSSDEF)["tech11|Trachea extent"]={w:[ {t:"C4 to T7, C-shaped rings.",was:"C6",now:"C4"}, {t:"C6 to T5, C-shaped rings.",was:"T7",now:"T5"}]};
 (window.__BOSSDEF)["tech11|Phrenic nerve"]={w:[ {t:"Supplies the trachea.",was:"diaphragm","now":"the trachea"}, {t:"Supplies the diaphragm and the heart.",was:"diaphragm",now:"diaphragm and the heart"}]};
-(window.__BOSSDEF)["tech12|Chest FFD"]={w:[ {t:"180 cm, avoids rotation.",was:"heart magnification","now":"rotation"}, {t:"180 cm, scapulae on lungs.",was:"avoids heart magnification","now":"scapulae on lungs"}]};
 (window.__BOSSDEF)["tech12|Full inspiration"]={w:[ {t:"10 anterior, 6 posterior ribs.",was:"posterior",now:"anterior"}, {t:"10 posterior, 6 anterior ribs, in expiration.",was:"inspiration","now":"expiration"}]};
 (window.__BOSSDEF)["tech12|Respiratory tract order"]={w:[ {t:"Nasal cavity, larynx, pharynx, trachea, bronchi, lungs.",was:"pharynx, larynx",now:"larynx, pharynx"}, {t:"Nasal cavity, pharynx, larynx, trachea, lungs, bronchi.",was:"bronchi, lungs",now:"lungs, bronchi"}]};
 
@@ -675,3 +663,21 @@
 (window.__BOSSDEF)["clark13|What is the first step in radiation protection?"]={w:[ {t:"Using a grid.",was:"justification",now:"using a grid"}, {t:"A very long FRD.",was:"justification",now:"a very long FRD"} ]};
 
 (window.__BOSSDEF)["clark11|PA chest centring level?"]={w:[ {t:"C7 spinous process.",was:"T7",now:"C7"}, {t:"L1 spinous process.",was:"T7",now:"L1"} ]};
+
+(window.__BOSSDEF)["tech9|Greenish-yellow stain"]={w:[ {t:"Incomplete development.",was:"fixation",now:"development"}, {t:"Greenish-yellow stain from incomplete washing of the film.",was:"fixation",now:"washing"} ]};
+
+(window.__BOSSDEF)["photo1|Roentgen's Nobel Prize"]={w:[ {t:"Physics, 1895.",was:"1901",now:"1895"}, {t:"Physics, Nobel Prize 1936.",was:"1901",now:"1936"} ]};
+
+(window.__BOSSDEF)["np8|Sensitivity vs resolution"]={w:[ {t:"Not related at all.",was:"inversely",now:"not related at all"}, {t:"Good resolution means high sensitivity.",was:"inversely related",now:"good resolution means high sensitivity"} ]};
+
+(window.__BOSSDEF)["tech12|Chest FFD"]={w:[ {t:"180 cm, avoids rotation of the chest.",was:"magnification",now:"rotation"}, {t:"180 cm, scapulae on lungs.",was:"avoids",now:"scapulae on lungs"} ]};
+
+(window.__BOSSDEF)["np3|Self-dose"]={w:[ {t:"Dose to an organ from activity in the source.",was:"within it",now:"in the source"}, {t:"Dose to the whole body from activity within one organ.",was:"an organ",now:"the whole body"} ]};
+
+(window.__BOSSDEF)["tech2|Periapical"]={w:[ {t:"Crown, root and crestal bone.",was:"surrounding bone",now:"crestal bone"}, {t:"Crown, root and surrounding crestal bone.",was:"surrounding bone",now:"crestal bone"} ]};
+
+(window.__BOSSDEF)["np7|Tomography in NM"]={w:[ {t:"SPECT and CT.",was:"PET",now:"CT"}, {t:"Static and whole body.",was:"SPECT",now:"static"} ]};
+
+(window.__BOSSDEF)["ct4|Why does effective slice thickness grow with pitch?"]={w:[ {t:"Because of overranging: the slice sensitivity profile widens with pitch.",was:"interpolation",now:"overranging"}, {t:"Because of overbeaming: the slice sensitivity profile widens.",was:"interpolation",now:"overbeaming"} ]};
+
+(window.__BOSSDEF)["bio5|What the early granulocyte rise means"]={w:[ {t:"The early rise shows the marrow is intact, and the granulocytes then fall to zero.",was:"does not mean",now:"shows"}, {t:"It is a trap: the early rise means the marrow is intact, and the granulocytes then fall to zero again.",was:"does not mean",now:"means"} ]};
