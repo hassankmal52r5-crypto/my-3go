@@ -24,7 +24,18 @@
     '.naold>summary::-webkit-details-marker{display:none}',
     '.naold>summary::after{content:"+";color:var(--purple);font-weight:800;font-size:16px}',
     '.naold[open]>summary::after{content:"\\2013"}',
-    '.naold[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}'
+    '.naold[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}',
+    '.nu{padding:12px 16px 14px}',
+    '.nu .nuh{font-size:15px;font-weight:800;color:#4f46e5;margin:0 0 6px}',
+    '.nu .nus{font-size:15px;line-height:1.95;color:#1f2937;margin:0 0 10px;padding:10px 12px;background:#f8f7ff;border-radius:12px;border-inline-start:3px solid #7c3aed}',
+    '.nu .nub{margin:0 0 12px;padding-inline-start:18px}',
+    '.nu .nub li{font-size:14.5px;line-height:1.85;color:#243044;margin:0 0 7px}',
+    '.nu .nub li b{color:#111827}',
+    '.nu .nunh{font-size:14px;font-weight:800;color:#6d28d9;margin:4px 0 8px}',
+    '.nu .nun{display:flex;flex-direction:column;gap:6px}',
+    '.nu .nuc{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border:1px solid #e9e3ff;border-radius:10px;background:#fff}',
+    '.nu .nuc b{flex:0 0 auto;min-width:78px;color:#5b21b6;font-size:14px}',
+    '.nu .nuc span{font-size:13.5px;line-height:1.7;color:#374151}'
   ].join('');
   var st = document.createElement('style');
   st.id = 'na-css';
@@ -123,9 +134,49 @@
     return null;
   }
 
+  /* ---------- unified notes: summary, ordered bullets, numbers to memorise ---------- */
+  var NULOADED = {}, NUFAIL = {};
+  /* groups that actually ship a nu-<group>.js file; others must not be requested, or every
+     Notes tab would log a 404 for a file that is not meant to exist. */
+  var NU_GROUPS = { bio: 1 };
+  function loadNU(g, cb) {
+    if (!g || !NU_GROUPS[g] || NULOADED[g] || NUFAIL[g]) { try { cb && cb(); } catch (e) {} return; }
+    NULOADED[g] = 1;
+    var s = document.createElement('script');
+    s.src = 'nu-' + g + '.js?v=1';
+    s.async = true;
+    s.onload = function () { try { cb && cb(); } catch (e) {} };
+    s.onerror = function () { NUFAIL[g] = 1; delete NULOADED[g]; };
+    document.head.appendChild(s);
+  }
+
+  function uni(sid) {
+    var U = (window.NU || {})[sid];
+    if (!U) return '';
+    var h = '<div class="card nu" dir="rtl" lang="ar">';
+    h += '<div class="nuh">ملخص المحاضرة</div>';
+    h += '<p class="nus">' + esc(U.s) + '</p>';
+    if (U.b && U.b.length) h += '<ul class="nub">' + U.b.map(function (x) { return '<li>' + refs(x) + '</li>'; }).join('') + '</ul>';
+    if (U.n && U.n.length) {
+      h += '<div class="nunh">الأرقام اللي لازم تحفظها</div><div class="nun">';
+      h += U.n.map(function (x) { return '<div class="nuc"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('');
+      h += '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
   window.notes = function (sid) {
+    var g0 = groupOf(sid);
+    loadNU(g0, function () {
+      try { if (typeof cur !== 'undefined' && cur === sid && typeof tab !== 'undefined' && tab === 'notes' && typeof render === 'function') render(); } catch (e) {}
+    });
     var ready = prose(sid);
-    if (ready) return ready;
+    if (ready) {
+      var u = uni(sid);
+      if (!u) return ready;
+      return u + '<details class="naold"><summary><span>الشرح الكامل من الشرائح</span></summary>' + ready + '</details>';
+    }
     var g = groupOf(sid);
     if (!g || FAILED[g]) return oldNotes(sid);
     loadGroup(g, function (ok) {
