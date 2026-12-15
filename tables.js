@@ -225,6 +225,9 @@
     + 'table.slidetbl:not(.wide) thead th{font-size:10.5px;white-space:normal}'
     + '}'
     + '.tblcap{font-size:12px;color:#8a86a0;margin:6px 2px 0;text-align:center;line-height:1.5}'
+    /* tap.js marks table rows tappable and draws a dot in the first cell; a converted table row has
+       nothing to reveal, so the dot must not appear there */
+    + '.tblcard tbody tr td:first-child::after,.tblcard tbody tr td:first-child::before{content:none!important}'
     /* the row itself is the tap target: a small violet dot after the label is the only cue */
     + 'table.slidetbl tbody tr.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}'
     + 'table.slidetbl tbody tr.tap td:first-child{position:relative;padding-right:17px}table.slidetbl tbody tr.tap td:first-child::after{content:"";position:absolute;right:6px;top:50%;width:5px;height:5px;margin-top:-2px;border-radius:50%;background:#a78bfa;opacity:.6}'
