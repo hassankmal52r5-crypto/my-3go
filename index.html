@@ -1613,6 +1613,21 @@ window.labMockSubmit=function(){if(!MK||MK.phase!=="run")return;stopT();let c=0,
 let ER=null;
 function plant(b){const m=[...b.matchAll(/(?<![A-Za-z])\d+(\.\d+)?(?!\s*(st|nd|rd|th)\b)/g)];if(!m.length)return null;const t=m[Math.floor(Math.random()*m.length)],v=parseFloat(t[0]);let c=[v+1,v-1,v*2,v+5,Math.round(v/2),v+10].filter(x=>x>=0&&x!==v);if(!c.length)return null;const nv=c[Math.floor(Math.random()*c.length)],ns=String(Number.isInteger(nv)?nv:Math.round(nv*10)/10);
  return{html:b.slice(0,t.index)+"<mark>"+ns+"</mark>"+b.slice(t.index+t[0].length),was:t[0],now:ns}}
+/* Two independent numeral swaps from one answer, so a question with two numbers can be built
+   entirely from the answer's own text: same topic, same shape and same length by construction. */
+function plant2(b){
+ const m=[...b.matchAll(/(?<![A-Za-z])\d+(\.\d+)?(?!\s*(st|nd|rd|th)\b)/g)];
+ if(m.length<2)return null;
+ const seen={};const out=[];
+ for(const t of m){
+  if(seen[t[0]])continue;seen[t[0]]=1;
+  const v=parseFloat(t[0]);
+  const c=[v+1,v-1,v*2,v+5,v+10].filter(x=>x>=0&&x!==v).map(x=>String(Number.isInteger(x)?x:Math.round(x*10)/10)).filter(x=>x!==t[0]&&b.indexOf(x)<0);
+  if(!c.length)continue;
+  const ns=c[Math.floor(Math.random()*c.length)];
+  out.push({html:b.slice(0,t.index)+"<mark>"+ns+"</mark>"+b.slice(t.index+t[0].length),was:t[0],now:ns});
+  if(out.length===2)break}
+ return out.length===2?out:null}
 window.labErr=function(sj){const cards=[];lecsOf(sj).forEach(l=>DATA[l].flash.forEach((c,i)=>{if(/\d/.test(c.b)&&c.b.length<260)cards.push({lid:l,f:c.f,b:c.b})}));
  const pick=shuf(cards).slice(0,10).map((c,i)=>{const pl=i%2===0?plant(c.b):null;const p=shuf([1,0]);return{c:c,pl:pl}});
  const items=shuf(pick.map((o,i)=>(i%2===0&&!o.pl)?{c:o.c,pl:null}:o));
@@ -1811,7 +1826,9 @@ function tbMake(c,pool){
      half saying the old thing, so the option contradicts itself inside one line. Those cards build
      only from a curated entry, where both halves are authored together. */
   const bil=/[\u0600-\u06FF]/.test(c.b);
-  const tryP=(!bil&&/\d/.test(c.b))?plant(c.b):null;
+  const twoP=(!bil)?plant2(c.b):null;
+  if(twoP){twoP.forEach(function(pl){addW({html:pl.html,k:"num",was:pl.was,now:pl.now})})}
+  const tryP=(!bil&&!twoP&&/\d/.test(c.b))?plant(c.b):null;
   if(tryP)addW({html:tryP.html,k:"num",was:tryP.was,now:tryP.now});
   const sw=bil?null:tbSwap(c.b);if(sw)addW({html:sw.html,k:"word",was:sw.was,now:sw.now});
  }
