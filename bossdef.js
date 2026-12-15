@@ -446,3 +446,11 @@
 (window.__BOSSDEF)["np11|Cancer risk 0.5-4 Gy"]={w:[
  {t:"Approximately linear with severity.",was:"with dose","now":"with severity"},
  {t:"Approximately proportional with severity.",was:"linear with dose","now":"proportional with severity"}]};
+
+(window.__BOSSDEF)["ct1|What do the parts of the word 'tomography' mean?"]={w:[ {t:"Tomo = to write/draw/record; graphy = slice/cut/section.",was:"Tomo = slice/cut/section; graphy = to write/draw/record",now:"Tomo = to write/draw/record; graphy = slice/cut/section"}, {t:"Tomo = slice/cut/section; graphy = to slice/cut/section.",was:"to write/draw/record",now:"to slice/cut/section"}]};
+(window.__BOSSDEF)["ct1|What contrast can CT detect vs radiography?"]={w:[ {t:"0.25-0.5%, about 5-10% better than radiography.",was:"10-20×",now:"5-10%"}, {t:"5-10%, about 10-20× better than radiography.",was:"0.25-0.5%",now:"5-10%"}]};
+(window.__BOSSDEF)["ct1|When and where was the first clinical CT scan?"]={w:[ {t:"1 October 1971, Atkinson Morley's Hospital, London (ACTA scanner).",was:"EMI Mark I",now:"ACTA scanner"}, {t:"1 October 1967, Atkinson Morley's Hospital, London (EMI Mark I).",was:"1971",now:"1967"}]};
+(window.__BOSSDEF)["ct1|Who built the first whole-body CT?"]={w:[ {t:"Godfrey Hounsfield - the ACTA scanner, 1974.",was:"Robert Ledley",now:"Godfrey Hounsfield"}, {t:"Robert Ledley - the EMI Mark I, 1974.",was:"ACTA scanner",now:"EMI Mark I"}]};
+(window.__BOSSDEF)["ct1|What did Kalender introduce in 1989?"]={w:[ {t:"Helical/spiral CT: slip-ring gantry + shorter scan time.",was:"continuous table movement",now:"shorter scan time"}, {t:"Electron beam CT: slip-ring gantry + continuous table movement.",was:"Helical/spiral CT",now:"Electron beam CT"}]};
+(window.__BOSSDEF)["ct1|What causes a ring artifact, and in which generation?"]={w:[ {t:"One faulty detector, in 4th generation rotate-stationary.",was:"3rd generation rotate-rotate",now:"4th generation rotate-stationary"}, {t:"One faulty detector, in 5th generation electron beam CT.",was:"3rd generation rotate-rotate",now:"5th generation electron beam CT"}]};
+(window.__BOSSDEF)["ct1|What is the 5th generation scanner?"]={w:[ {t:"EBCT: electron beam on tungsten rings, 33-50 ms/slice, head scans.",was:"cardiac",now:"head scans"}, {t:"EBCT: slip-ring gantry on tungsten rings, 33-50 ms/slice, cardiac.",was:"electron beam",now:"slip-ring gantry"}]};

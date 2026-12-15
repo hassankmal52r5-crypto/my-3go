@@ -1800,7 +1800,7 @@ function tbMake(c,pool){
   return {html:w.html,ok:false,w:w,sh:w.osh};
  });
  return{c:c,shape:shape,opts:shuf([{html:c.b,ok:true,sh:shape}].concat(opts))}}
-const TB_N=8,TB_NEED=100,TB_OPEN=85;
+const TB_N=8,TB_NEED=100,TB_OPEN=85,TB_MIN=6;
 function tbNeed(n){let k=n;while(Math.round(k*100/n)>=TB_NEED&&k>0)k--;return k+1}
 /* The Boss remembers. Every concept he got wrong in a Boss round weighs more next time, and a concept he
    has now got right twice in a row mostly steps aside, so the round differs each attempt instead of
@@ -1829,9 +1829,29 @@ function tbPickW(list,n){const pool=list.slice(),out=[];
   for(;i<pool.length-1;i++){r-=pool[i].w;if(r<=0)break}
   out.push(pool[i].c);pool.splice(i,1)}
  return out}
-window.labTbBoss=function(lid){if((st(lid).quizBest||0)<TB_OPEN)return;const sj=lid.replace(/\d+$/,"");const pool=tbSubjPool(sj);const mine=tbPickW(tbW(lid,pool),TB_N);
- const items=mine.map(c=>tbMake(c,pool)).filter(Boolean);
- TB={boss:1,lid:lid,it:items,k:0,score:0,ans:null,done:false};render();window.scrollTo(0,0)};
+/* Which of a lecture's own cards can actually build a Boss question, memoised per lecture so the
+   lab card and the round builder never pay for it twice. */
+function tbBdv(){let n=0;const d=window.__BOSSDEF||{};for(const k in d)n++;return n}
+function tbBuildable(lid,pool){
+ const key=lid+"|"+tbBdv();
+ tbBuildable.m=tbBuildable.m||{};
+ if(tbBuildable.m[key])return tbBuildable.m[key];
+ const out=pool.filter(function(c){return c.lid===lid&&tbMake(c,pool)});
+ tbBuildable.m[key]=out;return out}
+/* A round must open with at least TB_MIN questions. If a lecture cannot fill that from its own cards
+   after the drop rules, it borrows buildable questions from other lectures of the same subject that
+   share a topic word with it. Below TB_MIN the round says so instead of pretending to be a Boss. */
+window.labTbBoss=function(lid){if((st(lid).quizBest||0)<TB_OPEN)return;const sj=lid.replace(/\d+$/,"");const pool=tbSubjPool(sj);
+ let mine=tbBuildable(lid,pool).slice();
+ if(mine.length<TB_MIN){
+  const lw={};mine.forEach(function(c){const W=tbTopicWords(c.f+" "+c.b);for(const w in W)lw[w]=1});
+  const share=function(c){const W=tbTopicWords(c.f+" "+c.b);for(const w in W)if(lw[w])return true;return false};
+  const others=pool.filter(function(c){return c.lid!==lid&&share(c)}).slice(0,60).filter(function(c){return tbMake(c,pool)});
+  mine=mine.concat(others);
+ }
+ const picked=tbPickW(mine.map(function(c){return {c:c,w:1}}),TB_N).map(function(c){return c});
+ const items=picked.map(c=>tbMake(c,pool)).filter(Boolean);
+ TB={boss:1,lid:lid,it:items,k:0,score:0,ans:null,done:false,short:items.length<TB_MIN};render();window.scrollTo(0,0)};
 function tbZ(){const z=Z2();if(!z.tbp)z.tbp={};if(!z.tbg)z.tbg={};return z}
 function tbAct(l){const s=st(l);return !!(s.quizAtt>0||(s.read&&s.read.length)||Object.keys(s.flash||{}).length||Object.keys(s.recall||{}).length)}
 function tbMig(){const z=tbZ();if(z.rst1&&!z.rst2){z.rst2=1;z.tbpOld=z.tbp||{};z.tbp={};save();return}if(z.rst1)return;z.rst2=1;z.rst1=1;z.tbg={};z.tbp={};
@@ -1843,7 +1863,11 @@ window.labLecTb=function(lid){
  const z=tbZ();window.__bossOK(lid);const s=st(lid),q=s.quizBest||0,got=!!z.tbp[lid],old=false;
  const forgot=Object.keys(z.tbw||{}).filter(k=>k.split("|")[0]===lid&&z.tbw[k]>0).length;
  const L=builtLecs(lid.replace(/\d+$/,"")),nx=L[L.indexOf(lid)+1];
- const n=Math.min(TB_N,tbSubjPool(lid.replace(/\d+$/,"")).filter(c=>c.lid===lid).length);
+ const _pool=tbSubjPool(lid.replace(/\d+$/,""));
+ const n=Math.min(TB_N,_pool.filter(c=>c.lid===lid).length);
+ const nb=tbBuildable(lid,_pool).length;
+ if(nb<3)return `<div class="card center" dir="rtl"><div style="font-size:48px">👹</div><h3 style="margin:6px 0">البوس: اشرحها بدماغك</h3>
+ <div class="fb bad" dir="rtl">البوس مش جاهز للمحاضرة دي: مافيش غير ${nb} سؤال ممكن يتبني من غير شرح غلط. مش هنفتح جولة ناقصة.</div></div>`;
  return `<div class="card center" dir="rtl"><div style="font-size:48px">👹</div><h3 style="margin:6px 0">البوس: اشرحها بدماغك</h3>
  <p class="small">${n} مفاهيم من المحاضرة دي. كل مفهوم تحته 3 شروحات: واحد صح من السلايد والتانيين فيهم غلطة صغيرة (رقم أو كلمة اتغيّرت، أو شرح مصطلح شبهه). اختار الصح. محتاج <b>${tbNeed(n)} من ${n}</b> (${TB_NEED}%).</p>
  <p class="small">${nx?"البوس بيتفتح بعد ما تعدّي امتحان الدكتور "+TB_OPEN+"%، وبعدها لازم تعدّيه بالدرجة الكاملة ("+TB_NEED+"%، يعني كل الأسئلة صح) علشان المحاضرة اللي بعدها تتفتح.":"محاضرة أخيرة في المادة: بعد الدكتور 85% عدّيه بالدرجة الكاملة عشان تتحسب مكتملة."}</p>
