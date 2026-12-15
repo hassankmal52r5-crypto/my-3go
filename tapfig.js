@@ -1555,5 +1555,26 @@ window.TAPPARTS = {
     { n: "Metaphase", j: "The chromosomes shorten and thicken further, sister chromatids stay joined at the centromeres, and they line up side by side on the equatorial plane, attached to spindle fibres.", r: [28, 12, 22, 58] },
     { n: "Anaphase", j: "Contraction and relaxation of the spindle breaks the centromeres, and the sister chromatids separate and move to opposite poles.", r: [53, 12, 22, 58] },
     { n: "Telophase", j: "The chromosomes become chromatin again, the spindle fibres disappear, the nucleolus and nuclear membrane return, RNA and protein synthesis restart, then cytokinesis finishes the division.", r: [77, 12, 21, 58] }
+  ] },
+  /* MRI Physics, lecture 1: the three drawn figures, worded from that lecture */
+  "mri1g_water.webp": { parts: [
+    { n: "Water molecule", j: "Water is two hydrogen atoms and one oxygen atom.", r: [6, 26, 58, 56] },
+    { n: "Hydrogen atom", j: "The hydrogen is the part that matters for MRI.", r: [8, 33, 12, 16] },
+    { n: "Hydrogen atom", j: "The hydrogen is the part that matters for MRI.", r: [47, 32, 12, 16] },
+    { n: "Oxygen atom", j: "Water is two hydrogen atoms and one oxygen atom.", r: [22, 47, 23, 30] },
+    { n: "Hydrogen proton", j: "The hydrogen nucleus is a single proton with one positive charge, spinning on its axis, and a spinning charge acts like a tiny magnet.", r: [73, 13, 10, 13] }
+  ] },
+  "mri1g_align.webp": { parts: [
+    { n: "B0 field", j: "The scanner's main magnetic field, which the protons' axes realign with.", r: [5, 16, 90, 9] },
+    { n: "Parallel alignment", j: "Some protons align up, parallel to the field, while still spinning on their own axes.", r: [5, 31, 88, 7] },
+    { n: "Anti-parallel alignment", j: "Slightly fewer align down, anti-parallel, while still spinning on their own axes.", r: [30, 63, 38, 8] },
+    { n: "More spins parallel", j: "The figure marks the parallel state low energy, and it is the state more spins are in.", r: [38, 39, 32, 15] },
+    { n: "Fewer spins anti-parallel", j: "The figure marks the anti-parallel state higher energy, and it holds fewer spins.", r: [33, 71, 36, 15] }
+  ] },
+  "mri1g_precess.webp": { parts: [
+    { n: "B0 field", j: "The scanner's main magnetic field, the arrow on the left.", r: [10, 12, 10, 60] },
+    { n: "Axis of the proton", j: "The dashed line is the proton's own axis, the line it spins about.", r: [48, 8, 3, 84] },
+    { n: "Proton", j: "The hydrogen nucleus: a single proton with one positive charge, spinning on its axis.", r: [45, 49, 11, 12] },
+    { n: "Precession", j: "The proton's axis turns around B0, and the rate at which the protons spin is the precessional frequency, which depends on the strength of the field.", r: [31, 17, 38, 14] }
   ] }
 };

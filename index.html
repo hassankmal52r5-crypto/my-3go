@@ -496,7 +496,14 @@ function toggleTerm(el){ const n=el.nextElementSibling; n.style.display=n.style.
 window.toggleTerm=toggleTerm;
 
 function picsFor(sid,i){
- const ps=PICS[sid]||[],n=DATA[sid].sections.length;let h="";
+ const d=DATA[sid]||{},n=(d.sections&&d.sections.length)?d.sections.length:1;
+ /* The picture list can be missing for a lecture in a long session; the pictures themselves are
+    still in FIGDATA, so fall back to them instead of dropping every figure on the page. */
+ let ps=PICS[sid];
+ if(!ps||!ps.length){ps=[];const pre=[sid+"_",sid+"n_",sid+"g_"];const seen={};
+  Object.keys(window.FIGDATA||{}).forEach(function(k){if(seen[k])return;
+   for(var t=0;t<pre.length;t++)if(k.indexOf(pre[t])===0){seen[k]=1;ps.push([k,ps.length+1]);break}});}
+ if(!ps.length)return "";let h="";
  ps.forEach((p,j)=>{if(Math.min(n-1,Math.floor((j+0.5)*n/ps.length))===i)h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">⤢ Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}"><div class="figcap">Slide image · slide ${p[1]} · tap to zoom</div></div>`});
  return h}
 function openPic(src){
@@ -508,8 +515,11 @@ function openPic(src){
 }
 function picZ(d){if(!fullV)return;fullV.z=Math.max(1,Math.min(3,fullV.z+d*0.5));fullV.o.querySelector(".svgin").style.width=(fullV.z*92)+"vw"}
 window.openPic=openPic;
-function hydrate(){document.querySelectorAll('img[data-f]:not([src])').forEach(i=>{const v=window.FIGDATA&&FIGDATA[i.dataset.f];if(v)i.src=v})}
+function hydrate(){document.querySelectorAll('img[data-f]').forEach(i=>{if(i.getAttribute('src'))return;const v=window.FIGDATA&&FIGDATA[i.dataset.f];if(v)i.src=v})}
 window.hydrate=hydrate;
+/* a picture that arrived late, or a page that came back from the background, gets its image again */
+window.addEventListener('pageshow',function(){try{hydrate()}catch(e){}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){try{hydrate()}catch(e){}}});
 new MutationObserver(hydrate).observe(document.documentElement,{childList:true,subtree:true});
 function learn(sid){
  const d=DATA[sid], s=st(sid);
