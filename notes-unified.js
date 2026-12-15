@@ -35,7 +35,7 @@
     '.nu .nun{display:flex;flex-direction:column;gap:6px}',
     '.nu .nuc{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border:1px solid #e9e3ff;border-radius:10px;background:#fff}',
     '.nu .nuc b{flex:0 0 auto;min-width:78px;color:#5b21b6;font-size:14px}',
-    '.nu .nuc span{font-size:13.5px;line-height:1.7;color:#374151}'
+    '.nu .nuc span{font-size:13.5px;line-height:1.7;color:#374151;text-align:start}'
   ].join('');
   var st = document.createElement('style');
   st.id = 'na-css';
@@ -138,7 +138,7 @@
   var NULOADED = {}, NUFAIL = {};
   /* groups that actually ship an unotes-<group>.js file; others must not be requested, or every
      Notes tab would log a 404 for a file that is not meant to exist. */
-  var NU_GROUPS = { bio: 1, np: 1 };
+  var NU_GROUPS = { bio: 1, np: 1, ct: 1 };
   function loadNU(g, cb) {
     if (!g || !NU_GROUPS[g] || NULOADED[g] || NUFAIL[g]) { try { cb && cb(); } catch (e) {} return; }
     NULOADED[g] = 1;
