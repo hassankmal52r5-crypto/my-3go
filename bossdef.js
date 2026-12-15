@@ -65,9 +65,6 @@
 (window.__BOSSDEF)["bio4|What are the two symptom groups of the prodromal syndrome?"]={w:[
  {t:"Gastrointestinal (fatigability, apathy, sweating, fever, headache, hypotension) and neuromuscular (anorexia, nausea, vomiting, diarrhea, cramps, salivation, dehydration).",was:"the two lists",now:"the two lists swapped"},
  {t:"Gastrointestinal (anorexia, nausea, vomiting, diarrhea) and hematopoietic (fatigability, apathy, sweating, fever, headache).",was:"neuromuscular",now:"hematopoietic"}]};
-(window.__BOSSDEF)["bio4|What does absence of a latent phase mean?"]={w:[
- {t:"That the dose was probably very high and the latent stage long.",was:"latent phase absent",now:"latent stage long"},
- {t:"That the dose was probably very high and the manifest illness short.",was:"absent latent phase",now:"short manifest illness"}]};
 (window.__BOSSDEF)["ct1|Which reconstruction algorithms are used in CT?"]={w:[
  {t:"MPR (multiplanar reconstruction) and IR (iterative reconstruction).",was:"FBP (filtered back projection)",now:"MPR (multiplanar reconstruction)"},
  {t:"FBP (filtered back projection) and 3D imaging.",was:"IR (iterative reconstruction)",now:"3D imaging"}]};
@@ -158,9 +155,6 @@
 (window.__BOSSDEF)["np2|Signature of EC"]={w:[
  {t:"Characteristic gamma ray from filling the K vacancy.",was:"Characteristic X-ray",now:"Characteristic gamma ray"},
  {t:"No X-ray is emitted after electron capture.",was:"Characteristic X-ray from filling the K vacancy",now:"No X-ray is emitted"}]};
-(window.__BOSSDEF)["np2|Gamma vs X-ray"]={w:[
- {t:"Gamma from the electron cloud; X-ray from the nucleus.",was:"Gamma from nucleus; X-ray from electron cloud",now:"Gamma from the electron cloud; X-ray from the nucleus"},
- {t:"Different radiation; gamma comes from the nucleus, X-ray from the electron cloud.",was:"Same radiation",now:"Different radiation"}]};
 (window.__BOSSDEF)["np2|Nuclear isomer"]={w:[
  {t:"Nucleus that stays in the ground state.",was:"excited state",now:"ground state"},
  {t:"Electron that stays in an excited state.",was:"Nucleus",now:"Electron"}]};
@@ -248,9 +242,6 @@
 (window.__BOSSDEF)["np5|Generator limit"]={w:[
  {t:"Half-life of the daughter.",was:"of the parent",now:"of the daughter"},
  {t:"Chemistry of the parent.",was:"Half-life",now:"Chemistry"}]};
-(window.__BOSSDEF)["np5|Ideal generator output"]={w:[
- {t:"Sterile and eluted with violent chemical reactions.",was:"pyrogen-free",now:"eluted with violent chemical reactions"},
- {t:"Pyrogen-free and eluted with violent chemical reactions.",was:"Sterile",now:"Pyrogen-free"}]};
 (window.__BOSSDEF)["np5|Ideal generator daughter"]={w:[
  {t:"Long-lived gamma emitter with different chemistry from parent.",was:"Short-lived",now:"Long-lived"},
  {t:"Short-lived gamma emitter with the chemistry of the parent.",was:"different chemistry",now:"the chemistry of the parent"}]};
@@ -272,9 +263,6 @@
 (window.__BOSSDEF)["np6|Cyclotron products are"]={w:[
  {t:"Neutron-deficient: decay by EC only.",was:"decay by β+ or EC",now:"decay by EC only"},
  {t:"Neutron-deficient: decay by α emission.",was:"decay by β+ or EC",now:"decay by α emission"}]};
-(window.__BOSSDEF)["np6|Why gamma group easy to transport"]={w:[
- {t:"Reasonably long half-lives and easily transported targets.",was:"Reasonably long half-lives",now:"Reasonably long half-lives and easily transported targets"},
- {t:"Reasonably long half-lives and high-energy protons.",was:"Reasonably long half-lives",now:"Reasonably long half-lives and high-energy protons"}]};
 (window.__BOSSDEF)["np1|Mass number A"]={w:[
  {t:"Protons + electrons.",was:"neutrons",now:"electrons"},
  {t:"Neutrons + electrons.",was:"Protons",now:"Neutrons"}]};
@@ -526,7 +514,6 @@
 (window.__BOSSDEF)["tech11|Ribs"]={w:[ {t:"12 pairs: 7 true, 2 false, 3 floating.",was:"3 false, 2 floating",now:"2 false, 3 floating"}, {t:"12 pairs: 7 true, 3 false, 2 fixed.",was:"floating",now:"fixed"}]};
 (window.__BOSSDEF)["tech11|Adequate inspiration"]={w:[ {t:"6 posterior or 10 anterior ribs.",was:"anterior",now:"posterior"}, {t:"6 anterior or 12 posterior ribs.",was:"10","now":"12"}]};
 (window.__BOSSDEF)["tech11|Poor inspiration effects"]={w:[ {t:"Apparent cardiomegaly, black lung.",was:"white",now:"black"}, {t:"Apparent cardiomegaly, white lung and rotation.",was:"white lung","now":"white lung and rotation"}]};
-(window.__BOSSDEF)["tech11|Costophrenic angles"]={w:[ {t:"Should be sharp; the left is 1-1.5 cm higher.",was:"the right","now":"the left"}, {t:"Should be sharp and concave.",was:"sharp","now":"concave"}]};
 (window.__BOSSDEF)["tech11|Mediastinal compartments"]={w:[ {t:"Anterior, lateral, posterior.",was:"middle",now:"lateral"}, {t:"Anterior, middle, superior.",was:"posterior",now:"superior"}]};
 (window.__BOSSDEF)["tech11|Trachea extent"]={w:[ {t:"C4 to T7, C-shaped rings.",was:"C6",now:"C4"}, {t:"C6 to T5, C-shaped rings.",was:"T7",now:"T5"}]};
 (window.__BOSSDEF)["tech11|Phrenic nerve"]={w:[ {t:"Supplies the trachea.",was:"diaphragm","now":"the trachea"}, {t:"Supplies the diaphragm and the heart.",was:"diaphragm",now:"diaphragm and the heart"}]};
@@ -681,3 +668,17 @@
 (window.__BOSSDEF)["ct4|Why does effective slice thickness grow with pitch?"]={w:[ {t:"Because of overranging: the slice sensitivity profile widens with pitch.",was:"interpolation",now:"overranging"}, {t:"Because of overbeaming: the slice sensitivity profile widens.",was:"interpolation",now:"overbeaming"} ]};
 
 (window.__BOSSDEF)["bio5|What the early granulocyte rise means"]={w:[ {t:"The early rise shows the marrow is intact, and the granulocytes then fall to zero.",was:"does not mean",now:"shows"}, {t:"It is a trap: the early rise means the marrow is intact, and the granulocytes then fall to zero again.",was:"does not mean",now:"means"} ]};
+
+(window.__BOSSDEF)["bio4|What does absence of a latent phase mean?"]={w:[ {t:"That the dose was probably low.",was:"very high",now:"low"}, {t:"That the dose was probably very high and the manifest illness short.",was:"the latent stage",now:"the manifest illness"} ]};
+
+(window.__BOSSDEF)["np2|Gamma vs X-ray"]={w:[ {t:"Gamma from the cloud; X-ray from the nucleus.",was:"nucleus",now:"the cloud"}, {t:"Different radiation; gamma comes from the nucleus, X-ray from the electron cloud.",was:"same",now:"different"} ]};
+
+(window.__BOSSDEF)["np6|Why gamma group easy to transport"]={w:[
+ {t:"Reasonably long half-lives and easily transported targets.",was:"Reasonably long half-lives",now:"Reasonably long half-lives and easily transported targets"},
+ {t:"Reasonably long half-lives and high-energy protons.",was:"Reasonably long half-lives",now:"Reasonably long half-lives and high-energy protons"}]};
+
+(window.__BOSSDEF)["np5|Ideal generator output"]={w:[
+ {t:"Sterile and eluted with violent chemical reactions.",was:"pyrogen-free",now:"eluted with violent chemical reactions"},
+ {t:"Pyrogen-free and eluted with violent chemical reactions.",was:"Sterile",now:"Pyrogen-free"}]};
+
+(window.__BOSSDEF)["tech11|Costophrenic angles"]={w:[ {t:"Should be sharp; the left is 1-1.5 cm higher.",was:"the right","now":"the left"}, {t:"Should be sharp and concave.",was:"sharp","now":"concave"}]};
