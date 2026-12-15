@@ -1436,91 +1436,91 @@ window.TAPPARTS = {
     { n: "Patient", j: "The patient lies still, because movement spoils the image.", r: [38, 29, 42, 15] }
   ] },
   "np7g_marking.webp": { parts: [
-    { n: "العلامة الجلدية", j: "علامة على الجلد بتحدد مكان حاجة معينة، زي كتلة محسوسة أو نقطة مؤلمة.", r: [44, 27, 18, 9] },
-    { n: "علامة الرصاص", j: "علامة رصاص صغيرة بتعمل ظل واضح في الصورة، فتربط العلامة الجلدية بالصورة.", r: [19, 29, 17, 9] },
-    { n: "رأس الكاميرا", j: "رأس الكاميرا فوق المكان اللي بيتصوّر.", r: [24, 3, 42, 11] },
-    { n: "الدراع", j: "العضو اللي بيتصوّر، والعلامتين بيتحطوا على سطحه.", r: [14, 39, 72, 30] }
+    { n: "Skin marker", j: "A mark on the skin showing where something is, such as a palpable lump or a painful point.", r: [44, 27, 18, 9] },
+    { n: "Lead marker", j: "A small lead marker that makes a clear shadow on the image, tying the skin mark to the picture.", r: [19, 29, 17, 9] },
+    { n: "Camera head", j: "The camera head sits over the area being imaged.", r: [24, 3, 42, 11] },
+    { n: "Arm", j: "The limb being imaged, with both markers placed on its surface.", r: [14, 39, 72, 30] }
   ] },
   "np7g_injection.webp": { parts: [
-    { n: "الحقنة", j: "المتتبع الإشعاعي بيتحقن في الوريد.", r: [54, 11, 21, 31] },
-    { n: "الوريد", j: "الحقن وريدي، وبعدين بنستنى من دقايق لساعات حسب الفحص لحد ما يتجمّع في العضو.", r: [28, 44, 47, 11] },
-    { n: "الفايل", j: "الفايل فيه المستحضر الإشعاعي، ولازم يبقى معقّم.", r: [77, 63, 22, 32] }
+    { n: "Injection", j: "The radiotracer is injected into a vein.", r: [54, 11, 21, 31] },
+    { n: "Vein", j: "The route is intravenous, then a wait of minutes to hours depending on the study until it collects in the organ.", r: [28, 44, 47, 11] },
+    { n: "Vial", j: "The vial holds the radioactive preparation, and it must be sterile.", r: [77, 63, 22, 32] }
   ] },
   "np8_3.webp": { parts: [
-    { n: "المخ", j: "المخ: ⁹⁹ᵐTc-Ceretec، وده المتتبع المثال للعضو في الجدول.", r: [3, 10, 94, 11] },
-    { n: "الغدة الدرقية", j: "الغدة الدرقية: Na⁹⁹ᵐTcO₄، وهو المتتبع اللي بيتقاس في فحص امتصاص الغدة.", r: [3, 21, 94, 11] },
-    { n: "الرئة (تهوية)", j: "الرئة: ¹³³Xe غاز، وده اللي بيقيس التهوية.", r: [3, 32, 94, 11] },
-    { n: "الرئة (تروية)", j: "الرئة: ⁹⁹ᵐTc-MAA، وده اللي بيقيس التروية (وصول الدم).", r: [3, 43, 94, 11] },
-    { n: "الكبد", j: "الكبد: ⁹⁹ᵐTc-Tin Colloid، والكولويد بيتجمع في الكبد بعد الحقن الوريدي.", r: [3, 54, 94, 11] },
-    { n: "الطحال", j: "الطحال: ⁹⁹ᵐTc-Damaged Red Blood Cells، خلايا حمراء متضررة بتتجمع في الطحال.", r: [3, 65, 94, 11] },
-    { n: "البنكرياس", j: "البنكرياس: ⁷⁵Se-Selenomethionine، وده المتتبع المثال للعضو.", r: [3, 76, 94, 11] },
-    { n: "الكلى", j: "الكلى: ⁹⁹ᵐTc-DMSA، وده المتتبع المثال للعضو.", r: [3, 87, 94, 11] }
+    { n: "Brain", j: "Brain: technetium-99m Ceretec, the example tracer for this organ in the table.", r: [3, 10, 94, 11] },
+    { n: "Thyroid", j: "Thyroid: pertechnetate, the tracer measured in a thyroid uptake study.", r: [3, 21, 94, 11] },
+    { n: "Lung (ventilation)", j: "Lung: xenon-133 gas, which measures ventilation.", r: [3, 32, 94, 11] },
+    { n: "Lung (perfusion)", j: "Lung: technetium-99m MAA, which measures perfusion, the blood reaching the lung.", r: [3, 43, 94, 11] },
+    { n: "Liver", j: "Liver: technetium-99m tin colloid, which collects in the liver after intravenous injection.", r: [3, 54, 94, 11] },
+    { n: "Spleen", j: "Spleen: technetium-99m damaged red cells, which gather in the spleen.", r: [3, 65, 94, 11] },
+    { n: "Pancreas", j: "Pancreas: selenium-75 selenomethionine, the example tracer for this organ.", r: [3, 76, 94, 11] },
+    { n: "Kidney", j: "Kidney: technetium-99m DMSA, the example tracer for this organ.", r: [3, 87, 94, 11] }
   ] },
   "np8g_panels.webp": { parts: [
-    { n: "رأس واحد", j: "كاميرا برأس واحد بتلف حوالين المريض تجمع الإسقاطات.", r: [4, 6, 42, 34] },
-    { n: "بلورة NaI", j: "بلورة يوديد الصوديوم المنشّطة بالثاليوم: قطرها 25–40 سم وسُمكها حوالي 1 سم.", r: [54, 6, 42, 34] },
-    { n: "الأوسيلوسكوب", j: "الشاشة بتعرض وميض عند النقطة اللي حصل فيها التفاعل في البلورة.", r: [4, 52, 42, 36] },
-    { n: "رأسين", j: "نسخة برأسين بتاخد إسقاطين في نفس الوقت، فالمسح يبقى أسرع.", r: [54, 52, 42, 36] }
+    { n: "Single head", j: "A single-head camera rotates around the patient collecting projections.", r: [4, 6, 42, 34] },
+    { n: "NaI crystal", j: "Thallium-activated sodium iodide crystal, 25-40 cm across and about 1 cm thick.", r: [54, 6, 42, 34] },
+    { n: "Oscilloscope", j: "The screen shows a flash at the point in the crystal where the interaction happened.", r: [4, 52, 42, 36] },
+    { n: "Two heads", j: "The two-head version takes two projections at once, so the scan is faster.", r: [54, 52, 42, 36] }
   ] },
   "np9g_gantry.webp": { parts: [
-    { n: "الحامل", j: "الحامل بيشيل الرؤوس وبيخليها تلف حوالين المريض.", r: [28, 9, 47, 72] },
-    { n: "الرأس العلوي", j: "كل رأس فيه بلورة وأنابيب مضاعف ضوئي وموازي، وبياخد إسقاط من زاوية واحدة.", r: [37, 24, 36, 12] },
-    { n: "الرأس السفلي", j: "الرأس التاني بيكمّل الزاوية المقابلة.", r: [37, 44, 36, 12] },
-    { n: "الترابيزة", j: "الترابيزة بتدخل المريض في فتحة الحامل.", r: [55, 34, 40, 13] }
+    { n: "Gantry", j: "The gantry carries the heads and rotates them around the patient.", r: [28, 9, 47, 72] },
+    { n: "Upper head", j: "Each head has a crystal, photomultiplier tubes and a collimator, and takes one projection from one angle.", r: [37, 24, 36, 12] },
+    { n: "Lower head", j: "The second head takes the opposite angle.", r: [37, 44, 36, 12] },
+    { n: "Table", j: "The table moves the patient into the gantry opening.", r: [55, 34, 40, 13] }
   ] },
   "np9g_console.webp": { parts: [
-    { n: "الكاميرا", j: "الكاميرا (الحامل والرؤوس) هي اللي بتجمع الإسقاطات من كل زاوية.", r: [8, 8, 37, 62] },
-    { n: "وحدة التشغيل", j: "الكونسول بياخد الإسقاطات ويعيد بناء المقاطع ويعرضها.", r: [54, 14, 44, 52] },
-    { n: "الشاشة", j: "على الشاشة المقطع بعد إعادة البناء.", r: [59, 19, 21, 19] }
+    { n: "Camera", j: "The camera, gantry and heads, collects the projections from every angle.", r: [8, 8, 37, 62] },
+    { n: "Console", j: "The console takes the projections, reconstructs the slices and displays them.", r: [54, 14, 44, 52] },
+    { n: "Screen", j: "The screen shows the slice after reconstruction.", r: [59, 19, 21, 19] }
   ] },
   "np9_15.webp": { parts: [
-    { n: "المحور الطولي الرأسي", j: "مقطع على المحور الطولي الرأسي للقلب، والألوان بتوضح تركيز المتتبع.", r: [55, 4, 42, 20] },
-    { n: "المحور الطولي الأفقي", j: "مقطع على المحور الطولي الأفقي لنفس المسح.", r: [55, 36, 42, 20] },
-    { n: "المحور القصير", j: "مقطع قصير، وهو اللي بيتقارن بيه الجدار في مسح الميوبي ستريس.", r: [55, 68, 42, 20] },
-    { n: "منطقة باردة", j: "المحاضرة بتقول إن المناطق اللي مش بتتروى بتظهر أبرد في مسح الميوبي ستريس.", r: [14, 12, 20, 22] }
+    { n: "Vertical long axis", j: "A slice along the vertical long axis of the heart, with colour showing tracer concentration.", r: [55, 4, 42, 20] },
+    { n: "Horizontal long axis", j: "A slice along the horizontal long axis of the same scan.", r: [55, 36, 42, 20] },
+    { n: "Short axis", j: "A short-axis slice, the one used to compare the wall in a myocardial perfusion scan.", r: [55, 68, 42, 20] },
+    { n: "Cold area", j: "The lecture says areas that are not perfused appear colder on a myocardial perfusion scan.", r: [14, 12, 20, 22] }
   ] },
   "np9g_brainscan.webp": { parts: [
-    { n: "المقطع", j: "مقطع مخ بعد إعادة البناء؛ المناطق الساخنة تركيز المتتبع فيها أعلى.", r: [10, 9, 68, 82] },
-    { n: "مقياس الألوان", j: "المقياس بيربط اللون بمقدار التركيز عشان تقرا الصورة.", r: [82, 14, 13, 62] }
+    { n: "Slice", j: "A reconstructed brain slice; hot areas are where tracer concentration is highest.", r: [10, 9, 68, 82] },
+    { n: "Colour scale", j: "The scale ties colour to concentration so the image can be read.", r: [82, 14, 13, 62] }
   ] },
   "np9_17.webp": { parts: [
-    { n: "ثلاث مقاطع", j: "ثلاث مقاطع مخ من نفس المسح، كل واحد مستوى مختلف.", r: [3, 6, 94, 88] },
-    { n: "منطقة ساخنة", j: "منطقة ساخنة في المنطقة الخلفية، زي ما المحاضرة بتقول في مقطع المخ.", r: [66, 14, 30, 46] }
+    { n: "Three slices", j: "Three brain slices from the same scan, each at a different level.", r: [3, 6, 94, 88] },
+    { n: "Hot area", j: "A hot area in the posterior region, as the lecture shows on the brain slice.", r: [66, 14, 30, 46] }
   ] },
   "np9_18.webp": { parts: [
-    { n: "المنظر الأمامي", j: "مسح عظمي للجسم كله من الأمام؛ المناطق الداكنة تراكم متتبع أعلى.", r: [8, 4, 42, 92] },
-    { n: "المنظر الخلفي", j: "نفس المسح من الخلف، وبيتكامل مع الأمامي.", r: [50, 4, 44, 92] },
-    { n: "مناطق التراكم", j: "المحاضرة بتقول إن مسح العظم بيقيّم نمو العظم، وأورام العظم بتظهر كمناطق داكنة.", r: [26, 20, 30, 22] }
+    { n: "Anterior view", j: "A whole-body bone scan from the front; dark areas are higher tracer accumulation.", r: [8, 4, 42, 92] },
+    { n: "Posterior view", j: "The same scan from behind, complementing the anterior view.", r: [50, 4, 44, 92] },
+    { n: "Areas of uptake", j: "The lecture says a bone scan assesses bone growth, and bone tumours show as dark areas.", r: [26, 20, 30, 22] }
   ] },
   "np10g_room.webp": { parts: [
-    { n: "الماسح", j: "جهاز PET: حلقة كواشف حوالين المريض، والدرع جنبه.", r: [8, 13, 47, 57] },
-    { n: "ترابيزة المريض", j: "الترابيزة بتدخل المريض جوّه الحلقة.", r: [33, 54, 42, 22] },
-    { n: "الكونسول", j: "الكونسول بيبني الصورة ثلاثية الأبعاد من الفوتونات المتزامنة.", r: [63, 19, 32, 32] }
+    { n: "Scanner", j: "A PET scanner: a detector ring around the patient, with shielding beside it.", r: [8, 13, 47, 57] },
+    { n: "Patient table", j: "The table moves the patient into the ring.", r: [33, 54, 42, 22] },
+    { n: "Console", j: "The console builds the three-dimensional image from the coincidence photons.", r: [63, 19, 32, 32] }
   ] },
   "np10_10.webp": { parts: [
-    { n: "أ", j: "البوزيترون بيتقذف من نواة غنية بالبروتونات، وبيقطع مسافة قصيرة في النسيج قبل الفناء.", r: [2, 2, 30, 32] },
-    { n: "ب", j: "الفناء بينتج فوتونين 511 keV في اتجاهين متعاكسين، والكشف المتزامن بيسجلهم.", r: [33, 2, 33, 32] },
-    { n: "ج", j: "FDG: جلوكوز معلّم بالفلور-18.", r: [69, 2, 29, 32] },
-    { n: "د", j: "حلقة الكواشف حوالين المريض.", r: [2, 39, 30, 32] },
-    { n: "هـ", j: "السينوجرام: البيانات الخام مرسومة على محورين.", r: [33, 39, 33, 32] },
-    { n: "و", j: "الصورة النهائية بعد إعادة البناء.", r: [69, 39, 29, 32] }
+    { n: "a", j: "The positron is emitted from a proton-rich nucleus and travels a short distance in tissue before annihilation.", r: [2, 2, 30, 32] },
+    { n: "b", j: "Annihilation produces two 511 keV photons in opposite directions, and coincidence detection records them.", r: [33, 2, 33, 32] },
+    { n: "c", j: "FDG: glucose labelled with fluorine-18.", r: [69, 2, 29, 32] },
+    { n: "d", j: "The detector ring around the patient.", r: [2, 39, 30, 32] },
+    { n: "e", j: "The sinogram: the raw data plotted on two axes.", r: [33, 39, 33, 32] },
+    { n: "f", j: "The final image after reconstruction.", r: [69, 39, 29, 32] }
   ] },
   "np12_18.webp": { parts: [
-    { n: "التعرض الخارجي", j: "المصدر برّه الجسم، والجسم بياخد جرعة بس طول ما المصدر قادر يوصل له.", r: [1, 9, 49, 15] },
-    { n: "التعرض الداخلي", j: "المصدر بيدخل الجسم بالتنفس أو الأكل أو الشرب أو الجرح، وبيستمر لحد ما يتحلل أو يتطرد.", r: [50, 9, 49, 15] },
-    { n: "الشخص", j: "نفس الشخص في الحالتين، والفرق هو مكان المصدر.", r: [33, 27, 34, 45] },
-    { n: "المصدر الخارجي", j: "مصدر برّه الجسم بيبعت إشعاع ناحيته.", r: [24, 40, 16, 14] }
+    { n: "External exposure", j: "The source is outside the body, and the body receives dose only while the source can reach it.", r: [1, 9, 49, 15] },
+    { n: "Internal exposure", j: "The source enters by breathing, eating, drinking or a wound, and continues until it decays or is cleared.", r: [50, 9, 49, 15] },
+    { n: "Person", j: "The same person in both cases; the difference is where the source is.", r: [33, 27, 34, 45] },
+    { n: "External source", j: "A source outside the body sending radiation towards the person.", r: [24, 40, 16, 14] }
   ] },
   "np12g_bench.webp": { parts: [
-    { n: "الإناء الرصاصي", j: "الإناء الرصاصي بيشيل المصدر وبيحجب إشعاعه.", r: [22, 12, 20, 25] },
-    { n: "الفايلات", j: "الفايلات متحطة في حامل، وبره الإناء الرصاصي وقت الاستخدام بس.", r: [50, 21, 20, 17] },
-    { n: "الترابيزة", j: "الترابيزة مخصصة للمواد المشعة ومعلّمة بورقة RADIOACTIVE.", r: [3, 45, 94, 22] },
-    { n: "علامة النشاط", j: "العلامة على الترابيزة بتقول إن المكان فيه مادة مشعة.", r: [38, 60, 24, 8] }
+    { n: "Lead pot", j: "The lead pot holds the source and shields its radiation.", r: [22, 12, 20, 25] },
+    { n: "Vials", j: "The vials sit in a rack, out of the lead pot only while in use.", r: [50, 21, 20, 17] },
+    { n: "Bench", j: "The bench is reserved for radioactive material and marked with a RADIOACTIVE sheet.", r: [3, 45, 94, 22] },
+    { n: "Activity label", j: "The label on the bench says radioactive material is present there.", r: [38, 60, 24, 8] }
   ] },
   "np12g_pig.webp": { parts: [
-    { n: "الإناء الرصاصي", j: "الإناء الرصاصي: بيحجب الإشعاع وقت نقل المادة.", r: [34, 22, 26, 35] },
-    { n: "الفايل", j: "الفايل الصغير اللي بتتنقل فيه الجرعة.", r: [48, 12, 13, 18] },
-    { n: "أدوات المناولة", j: "المناولة بأدوات مش بالإيد مباشرة، وده جزء من قواعد الزمن والمسافة والتدريع.", r: [10, 2, 40, 22] }
+    { n: "Lead pot", j: "The lead pot shields the radiation while the material is moved.", r: [34, 22, 26, 35] },
+    { n: "Vial", j: "The small vial the dose is carried in.", r: [48, 12, 13, 18] },
+    { n: "Handling tools", j: "Handling is done with tools, not bare hands, which is part of the time, distance and shielding rule.", r: [10, 2, 40, 22] }
   ] },
   "ct1n_01.webp": { parts: [
     { n: "الحامل الدوار", j: "الحامل: إطار دائري فيه الأنبوبة والكواشف، والفتحة في وسطه.", r: [22, 10, 42, 62] },
