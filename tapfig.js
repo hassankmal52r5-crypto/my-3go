@@ -238,46 +238,46 @@ window.TAPPARTS = {
     { n: "Radiofrequency oscillator", j: "Feeds the dees with a high-frequency alternating voltage so the particles gain energy each turn.", r: [35, 87, 26, 11] }
   ] },
   "np6_7.webp": { parts: [
-    { n: "القطب الشمالي", j: "قطب مغناطيسي فوق الديزين.", r: [3, 3, 80, 28] },
-    { n: "القطب الجنوبي", j: "القطب المقابل تحت الديزين؛ المجال بينهم هو اللي بيحكم المسار.", r: [3, 67, 80, 29] },
-    { n: "الديزان", j: "قرصين مجوفين بينهم فجوة التسارع.", r: [8, 39, 71, 24] },
-    { n: "مصدر الأيونات", j: "بيغذي السيكلوترون بالجسيمات المشحونة من المركز.", r: [41, 47, 6, 5] }
+    { n: "North pole", j: "The magnetic pole above the dees.", r: [3, 3, 80, 28] },
+    { n: "South pole", j: "The opposite pole below the dees; the field between them controls the path.", r: [3, 67, 80, 29] },
+    { n: "The two dees", j: "Two hollow discs with the accelerating gap between them.", r: [8, 39, 71, 24] },
+    { n: "Ion source", j: "Feeds charged particles into the cyclotron from the centre.", r: [41, 47, 6, 5] }
   ] },
   "np7_16.webp": { parts: [
-    { n: "الكوليماتور", j: "صفيحة رصاص بفتحات صغيرة: بتمرر بس الأشعة العمودية على البلورة.", r: [14, 37, 50, 13] },
-    { n: "بلورة يوديد الصوديوم", j: "بتحول جاما لضوء، وسُمكها متعاير على جاما 140 keV بتاع التكنيشيوم.", r: [14, 30, 50, 8] },
-    { n: "أنابيب المضاعف الضوئي", j: "بتحول الضوء لنبضة كهربائية وتكبر الإشارة.", r: [15, 16, 48, 13] },
-    { n: "الإلكترونيات", j: "دوائر الموضع (X و Y) ومحلل ارتفاع النبضة اللي بيفلتر النبضات بره قمة الطاقة.", r: [13, 6, 51, 10] },
-    { n: "الكمبيوتر", j: "بيبني الصورة من إشارات الموضع ويعالجها ويعرضها.", r: [78, 14, 21, 30] },
-    { n: "المريض", j: "المتتبع الإشعاعي اللي اتحقن فيه بيطلع جاما من العضو المستهدف.", r: [3, 70, 93, 23] },
-    { n: "أشعة جاما", j: "اللي طالعة عمودية بتعدي الكوليماتور، والمائلة بتمتص في الرصاص.", r: [29, 51, 21, 17] }
+    { n: "Collimator", j: "A lead plate with small holes that passes only rays travelling straight at the crystal.", r: [14, 37, 50, 13] },
+    { n: "Sodium iodide crystal", j: "Turns gamma into light, and its thickness is matched to the 140 keV gamma of technetium.", r: [14, 30, 50, 8] },
+    { n: "Photomultiplier tubes", j: "Turn the light into an electrical pulse and amplify the signal.", r: [15, 16, 48, 13] },
+    { n: "Electronics", j: "The position circuits for X and Y and the pulse height analyser, which rejects pulses outside the energy peak.", r: [13, 6, 51, 10] },
+    { n: "Computer", j: "Builds the image from the position signals, processes it and displays it.", r: [78, 14, 21, 30] },
+    { n: "Patient", j: "The injected tracer emits gamma from the target organ.", r: [3, 70, 93, 23] },
+    { n: "Gamma rays", j: "Rays leaving straight pass the collimator, while oblique ones are absorbed in the lead.", r: [29, 51, 21, 17] }
   ] },
   "np7_38.webp": { parts: [
-    { n: "رمز الإشعاع", j: "التريفويل: العلامة الدولية اللي بتحذر من مصدر إشعاع أو منطقة مراقبة.", r: [11, 8, 78, 70] },
-    { n: "كلمة التحذير", j: "اللافتة بتتحط عند مدخل المنطقة عشان تنبه قبل الدخول، مش بعد ما تدخل.", r: [15, 82, 71, 11] }
+    { n: "Radiation symbol", j: "The trefoil, the international sign warning of a radiation source or a controlled area.", r: [11, 8, 78, 70] },
+    { n: "Warning wording", j: "The sign is placed at the entrance to the area so it warns before entry, not after.", r: [15, 82, 71, 11] }
   ] },
   "np8_6.webp": { parts: [
-    { n: "البلورة وأنابيب المضاعف", j: "جاما بتتحول لضوء في البلورة، والأنابيب بتحوله لنبضة كهربائية.", r: [2, 2, 75, 13] },
-    { n: "إشارات الموضع", j: "‎+X ‎−X ‎+Y ‎−Y بتحدد مكان الوميض في البلورة.", r: [2, 23, 74, 13] },
-    { n: "دائرة الجمع", j: "بتجمع الأربع إشارات وتطلع نبضة Z اللي بتمثل شدة الوميض.", r: [3, 45, 73, 13] },
-    { n: "محلل ارتفاع النبضة", j: "بيعدي بس النبضات جوه قمة الطاقة، فبيشيل التشتت والضوضاء.", r: [10, 67, 59, 12] },
-    { n: "نبضة Z (unblank)", j: "بتفتح شاشة العرض للحظة الوميض عشان النقطة تترسم.", r: [77, 56, 20, 20] },
-    { n: "العرض", j: "مكان النقطة = مكان الوميض، وشدتها = شدة النبضة.", r: [10, 87, 59, 12] }
+    { n: "Crystal and photomultiplier", j: "Gamma becomes light in the crystal, and the tubes turn it into an electrical pulse.", r: [2, 2, 75, 13] },
+    { n: "Position signals", j: "+X, -X, +Y and -Y locate the flash within the crystal.", r: [2, 23, 74, 13] },
+    { n: "Summing circuit", j: "Adds the four signals and produces the Z pulse, which carries the brightness of the flash.", r: [3, 45, 73, 13] },
+    { n: "Pulse height analyser", j: "Passes only pulses inside the energy peak, removing scatter and noise.", r: [10, 67, 59, 12] },
+    { n: "Z pulse (unblank)", j: "Opens the display for the moment of the flash so the dot is drawn.", r: [77, 56, 20, 20] },
+    { n: "Display", j: "Dot position is flash position, and dot brightness is pulse height.", r: [10, 87, 59, 12] }
   ] },
   "np8_19.webp": { parts: [
-    { n: "بلورة يوديد الصوديوم", j: "الصورة بتتكون عليها، ومقلوبة.", r: [2, 12, 57, 10] },
-    { n: "صورة مقلوبة", j: "الأشعة بتعدي من ثقب صغير وبتتقاطع بعده، فالصورة بتطلع مقلوبة.", r: [27, 4, 8, 17] },
-    { n: "فتحة الثقب", j: "بتعمل زي عدسة: كل نقطة في الجسم بتبعت شعاع ضيق من الثقب.", r: [28, 49, 6, 7] },
-    { n: "كوليماتور الرصاص", j: "مخروط رصاص بيحجب كل الأشعة ما عدا اللي عدت من الثقب.", r: [12, 52, 37, 21] },
-    { n: "مصدر نقطي", j: "التكبير بيعتمد على نسبة مسافة المصدر للثقب لمسافة الثقب للبلورة.", r: [26, 91, 9, 8] }
+    { n: "Sodium iodide crystal", j: "The image forms on it, and it is inverted.", r: [2, 12, 57, 10] },
+    { n: "Inverted image", j: "Rays pass a small hole and cross beyond it, so the image comes out inverted.", r: [27, 4, 8, 17] },
+    { n: "Pinhole aperture", j: "Acts like a lens: each point in the body sends a narrow beam through the hole.", r: [28, 49, 6, 7] },
+    { n: "Lead collimator", j: "A lead cone that blocks every ray except those through the hole.", r: [12, 52, 37, 21] },
+    { n: "Point source", j: "Magnification depends on the ratio of source-to-hole distance to hole-to-crystal distance.", r: [26, 91, 9, 8] }
   ] },
   "np9_8.webp": { parts: [
-    { n: "أنبوب المضاعف الضوئي", j: "بياخد وميض البلورة ويحوله لنبضة كهربائية.", r: [31, 2, 30, 33] },
-    { n: "بلورة التلألؤ", j: "بتمتص جاما وتطلع وميض ضوء بعدد فوتونات بيتناسب مع الطاقة.", r: [26, 32, 40, 16] },
-    { n: "ومضات الضوء", j: "الوميض هو اللي بيوصّل الطاقة من البلورة للأنابيب.", r: [31, 38, 27, 9] },
-    { n: "أشعة جاما", j: "جاما الطالعة من العضو هي اللي بتوصل للبلورة.", r: [35, 49, 20, 21] },
-    { n: "المتتبع الإشعاعي", j: "الحقنة: المتتبع بيمشي في الدم وبيتركز في العضو، وجاما بتطلع منه.", r: [18, 71, 17, 9] },
-    { n: "الحيوان", j: "العضو اللي فيه المتتبع هو اللي بيشع، والباقي خلفية.", r: [26, 73, 47, 26] }
+    { n: "Photomultiplier tube", j: "Takes the crystal flash and converts it into an electrical pulse.", r: [31, 2, 30, 33] },
+    { n: "Scintillation crystal", j: "Absorbs gamma and gives a light flash with a photon count proportional to the energy.", r: [26, 32, 40, 16] },
+    { n: "Light flashes", j: "The flash is what carries the energy from the crystal to the tubes.", r: [31, 38, 27, 9] },
+    { n: "Gamma rays", j: "The gamma leaving the organ is what reaches the crystal.", r: [35, 49, 20, 21] },
+    { n: "Radiotracer", j: "The injection: the tracer circulates in the blood and concentrates in the organ, which then emits gamma.", r: [18, 71, 17, 9] },
+    { n: "Animal", j: "The organ holding the tracer is what emits; the rest is background.", r: [26, 73, 47, 26] }
   ] },
   "np10_4.webp": { parts: [
     { n: "عناصر البلورة", j: "بلورة مقسمة لمربعات صغيرة، كل مربع بيحدد مكان الفوتون بدقة أعلى.", r: [20, 4, 37, 82] },
