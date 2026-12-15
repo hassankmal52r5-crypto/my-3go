@@ -586,59 +586,59 @@ window.TAPPARTS = {
     { n: "Unexposed grain", j: "This one is still white because it was not exposed, and fixing removes it so it leaves no mark.", r: [44, 80, 16, 12] }
   ] },
   "photo5_22.webp": { parts: [
-    { n: "بعد التثبيت", j: "اللي اتعرّض بقى فضة معدنية سوداء، واللي ما اتعرّضتش اتشالت في التثبيت — دي الصورة النهائية.", r: [2, 2, 96, 96] }
+    { n: "After fixing", j: "What was exposed is now black metallic silver, and what was not exposed has been removed by fixing: this is the finished image.", r: [2, 2, 96, 96] }
   ] },
   "photo6_5.webp": { parts: [
-    { n: "مقياس pH", j: "من 0 (حمض قوي) لـ14 (قلوي قوي)، و7 متعادل.", r: [33, 3, 10, 93] },
-    { n: "المظهر", j: "المظهر قلوي: pH بين 9.5 و10.7 — القلوية بتفوّق الجيلاتين وتخلي عامل الاختزال يشتغل.", r: [46, 64, 52, 9] },
-    { n: "المثبت", j: "المثبت حمضي ضعيف: pH بين 4 و5.", r: [46, 28, 40, 9] },
-    { n: "الدم", j: "الدم 7.4، قريب من المتعادل — نقطة مقارنة بس.", r: [46, 48, 40, 8] }
+    { n: "pH scale", j: "From 0, a strong acid, to 14, a strong alkali, with 7 neutral.", r: [33, 3, 10, 93] },
+    { n: "The developer", j: "The developer is alkaline, pH 9.5 to 10.7; the alkali swells the gelatin and lets the reducing agent work.", r: [46, 64, 52, 9] },
+    { n: "The fixer", j: "The fixer is a weak acid, pH 4 to 5.", r: [46, 28, 40, 9] },
+    { n: "Blood", j: "Blood is 7.4, close to neutral, and given only as a comparison.", r: [46, 48, 40, 8] }
   ] },
   "photo6_8.webp": { parts: [
-    { n: "حبيبة فاضية", j: "حبيبة بروميد فضة ما اتعرّضتش.", r: [2, 2, 47, 31] },
-    { n: "مصيدة الإلكترون", j: "مكان المصيدة اللي الإلكترون بيتحبس فيه.", r: [2, 33, 47, 31] },
-    { n: "الصورة الكامنة", j: "عنقود صغير من ذرات الفضة عند المصيدة — مش باين بالعين.", r: [51, 2, 47, 31] },
-    { n: "بعد التظهير", j: "التظهير بيكبّر العنقود ملايين المرات لحد ما الحبيبة كلها تبقى فضة سوداء.", r: [51, 64, 47, 33] }
+    { n: "Empty grain", j: "A silver bromide grain that was not exposed.", r: [2, 2, 47, 31] },
+    { n: "Electron trap", j: "The site of the trap where the electron is caught.", r: [2, 33, 47, 31] },
+    { n: "Latent image", j: "A small cluster of silver atoms at the trap, invisible to the eye.", r: [51, 2, 47, 31] },
+    { n: "After development", j: "Development magnifies the cluster millions of times until the whole grain is black silver.", r: [51, 64, 47, 33] }
   ] },
   "photo6_9.webp": { parts: [
-    { n: "تظهير ناقص", j: "تظهير ناقص: صورة باهتة وتباين ضعيف.", r: [2, 3, 48, 94] },
-    { n: "تظهير مظبوط", j: "تظهير كامل: أقصى تباين والتفاصيل باينة.", r: [50, 3, 48, 94] }
+    { n: "Underdevelopment", j: "Underdevelopment gives a dull image with poor contrast.", r: [2, 3, 48, 94] },
+    { n: "Correct development", j: "Full development gives maximum contrast with the detail visible.", r: [50, 3, 48, 94] }
   ] },
   "photo7_15.webp": { parts: [
-    { n: "بقايا المثبت", j: "الاصفرار البني من بقايا الثيوكبريتات: بتتحلل لحمض يهاجم الفضة ويحوّلها لفضة كبريتية.", r: [3, 4, 94, 10] },
-    { n: "حافة الفيلم", j: "الأطراف هي أول ما يتأثر، والاصفرار بيمنع الأرشفة الطويلة.", r: [3, 15, 10, 70] },
-    { n: "الصورة", j: "الصورة نفسها لسه باينة، بس الغسيل الكامل هو اللي بيمنع الاصفرار ده.", r: [30, 22, 40, 58] }
+    { n: "Fixer residue", j: "The brown yellowing comes from thiosulphate left behind: it breaks down to an acid that attacks the silver and turns it to silver sulphide.", r: [3, 4, 94, 10] },
+    { n: "Film edge", j: "The edges suffer first, and the yellowing rules out long-term archiving.", r: [3, 15, 10, 70] },
+    { n: "The image", j: "The image is still visible, and full washing is what prevents this yellowing.", r: [30, 22, 40, 58] }
   ] },
   "photo7_17.webp": { parts: [
-    { n: "الكيماويات", j: "كيماويات التحميض بتتخزن وتتخلط حسب تعليمات الشركة المصنعة.", r: [2, 8, 96, 72] },
-    { n: "عبوة المسحوق", j: "الكيماويات بتيجي مسحوق بيتحل في ماء بنسب محددة.", r: [2, 16, 24, 74] },
-    { n: "أكياس المظهر والمثبت", j: "كل محلول بيتحل في وعاء نضيف من غير تلوث.", r: [26, 18, 70, 72] }
+    { n: "The chemicals", j: "Processing chemicals are stored and mixed according to the manufacturer's instructions.", r: [2, 8, 96, 72] },
+    { n: "Powder pack", j: "The chemicals come as a powder to be dissolved in water in set proportions.", r: [2, 16, 24, 74] },
+    { n: "Developer and fixer sachets", j: "Each solution is mixed in a clean container with no contamination.", r: [26, 18, 70, 72] }
   ] },
   "photo7_18.webp": { parts: [
-    { n: "المظهر", j: "محلول قلوي بيحوّل الصورة الكامنة لفضة معدنية سوداء.", r: [15, 20, 28, 75] },
-    { n: "المثبت", j: "بيشيل بروميد الفضة اللي ما اتظهّرش ويثبّت الصورة عشان تفضل سنين.", r: [47, 28, 16, 62] },
-    { n: "الماء", j: "الماء هو المذيب، وبيستخدم كمان في الغسيل.", r: [65, 28, 18, 62] }
+    { n: "Developer", j: "An alkaline solution that turns the latent image into black metallic silver.", r: [15, 20, 28, 75] },
+    { n: "Fixer", j: "Removes the silver bromide that was not developed and fixes the image so it lasts for years.", r: [47, 28, 16, 62] },
+    { n: "Water", j: "Water is the solvent, and it is also used for washing.", r: [65, 28, 18, 62] }
   ] },
   "photo8_2.webp": { parts: [
-    { n: "صينية الدخول", j: "الفيلم بيدخل من هنا على رولات الدخول.", r: [2, 24, 24, 16] },
-    { n: "حوض المظهر", j: "أول حوض في المسار: المظهر.", r: [26, 32, 15, 40] },
-    { n: "حوض المثبت", j: "بعد المظهر على طول — مافيش حوض شطف منفصل في الأوتوماتيك.", r: [44, 32, 15, 40] },
-    { n: "حوض الغسيل", j: "الغسيل بيشيل بقايا المثبت من المستحلب.", r: [60, 32, 15, 40] },
-    { n: "غرفة التجفيف", j: "هوا سخن بيمر على الفيلم لحد ما ينشف.", r: [78, 11, 16, 68] },
-    { n: "المعوّضات", j: "عبوات تعويض تحت الأحواض بتمد المظهر والمثبت عشان النشاط ما يقلّش.", r: [26, 76, 26, 22] },
-    { n: "صينية الاستلام", j: "الفيلم الناشف بيقع هنا.", r: [81, 81, 17, 16] }
+    { n: "Feed tray", j: "The film enters here onto the entry rollers.", r: [2, 24, 24, 16] },
+    { n: "Developer tank", j: "The first tank on the path: the developer.", r: [26, 32, 15, 40] },
+    { n: "Fixer tank", j: "Straight after the developer, with no separate rinse tank in an automatic processor.", r: [44, 32, 15, 40] },
+    { n: "Wash tank", j: "The wash removes fixer residue from the emulsion.", r: [60, 32, 15, 40] },
+    { n: "Drying chamber", j: "Warm air passes over the film until it is dry.", r: [78, 11, 16, 68] },
+    { n: "Replenishers", j: "Replenisher bottles under the tanks feed developer and fixer so activity does not fall.", r: [26, 76, 26, 22] },
+    { n: "Receiving bin", j: "The dry film drops out here.", r: [81, 81, 17, 16] }
   ] },
   "photo8_3.webp": { parts: [
-    { n: "الفيلم", j: "الفيلم بيتحرك على الترابيزة ناحية الرولات.", r: [2, 40, 45, 20] },
-    { n: "رولات العصر", j: "الرولات بتعصر المحلول عن الفيلم — ودي اللي بتغني عن حوض الشطف.", r: [62, 20, 26, 70] }
+    { n: "Film", j: "The film moves along the table towards the rollers.", r: [2, 40, 45, 20] },
+    { n: "Squeegee rollers", j: "The rollers squeeze solution off the film, and that is what replaces the rinse tank.", r: [62, 20, 26, 70] }
   ] },
   "photo8_5.webp": { parts: [
-    { n: "صينية الدخول", j: "الفيلم بيدخل من هنا.", r: [2, 10, 26, 18] },
-    { n: "حوض المظهر", j: "أول حوض في المسار.", r: [22, 25, 20, 55] },
-    { n: "حوض المثبت", j: "تاني حوض، ومن غير شطف بينهم.", r: [43, 25, 20, 55] },
-    { n: "غرفة التجفيف", j: "سخانات ومروحة بتدفع هوا سخن على الفيلم.", r: [60, 20, 28, 50] },
-    { n: "المروحة", j: "بتسحب الهوا السخن وتوزعه على الفيلم.", r: [65, 76, 10, 16] },
-    { n: "صينية الاستلام", j: "الفيلم الناشف بيطلع منها.", r: [86, 62, 13, 28] }
+    { n: "Feed tray", j: "The film enters here.", r: [2, 10, 26, 18] },
+    { n: "Developer tank", j: "The first tank on the path.", r: [22, 25, 20, 55] },
+    { n: "Fixer tank", j: "The second tank, with no rinse between them.", r: [43, 25, 20, 55] },
+    { n: "Drying chamber", j: "Heaters and a fan drive warm air onto the film.", r: [60, 20, 28, 50] },
+    { n: "Fan", j: "Draws the warm air and distributes it over the film.", r: [65, 76, 10, 16] },
+    { n: "Receiving bin", j: "The dry film comes out here.", r: [86, 62, 13, 28] }
   ] },
   "photo8_6.webp": { parts: [
     { n: "التجفيف", j: "غرفة التجفيف بهوا سخن ورولات بتعدّي الفيلم.", r: [2, 8, 16, 72] },
