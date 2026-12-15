@@ -5,11 +5,4 @@
     <string name="update_downloading">جارٍ تنزيل نسخة جديدة…</string>
     <string name="update_downloading_pct">جارٍ تنزيل نسخة جديدة… %1$d%%</string>
     <string name="update_ready">نسخة جديدة جاهزة — اضغط للتحديث</string>
-    <string name="restore_title">استعادة التقدم</string>
-    <string name="restore_body">إن كان تقدّمك على الموقع، افتح الموقع في Chrome واضغط «تصدير التقدم»، ثم اختر الملف هنا ليُستعاد داخل التطبيق.</string>
-    <string name="restore_pick">اختيار ملف التقدم</string>
-    <string name="restore_later">لاحقاً</string>
-    <string name="restore_done">تم</string>
-    <string name="restore_failed">لم أتمكن من قراءة هذا الملف. اختر ملف my3go-progress-….json الذي يصدّره الموقع.</string>
-    <string name="restore_result">تمت استعادة التقدم: %1$d محاضرة مفتوحة</string>
 </resources>
