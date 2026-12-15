@@ -341,45 +341,45 @@ window.TAPPARTS = {
     { n: "5 - Hypocycloidal", j: "A movement combining two paths at once, listed as the fifth type of tube movement.", r: [51, 62, 38, 28] }
   ] },
   "ct2n_01.webp": { parts: [
-    { n: "البكسل", j: "مربع في المصفوفة شايل قيمة سطوع واحدة — بعدين اتنين بس.", r: [4, 35, 42, 34] },
-    { n: "بكسل واحد", j: "البكسل الواحد مالوش سُمك، هو مساحة على الصورة بس.", r: [20, 47, 5, 5] },
-    { n: "الفوكسل", j: "مساحة البكسل مضروبة في سُمك الشريحة: مكعب أنسجة 3D، وده اللي البكسل بيقيسه فعلاً.", r: [51, 31, 42, 38] },
-    { n: "محور العمق", j: "البُعد التالت اللي جاي من سُمك الشريحة، وهو الفرق الوحيد بين البكسل والفوكسل.", r: [92, 37, 4, 26] }
+    { n: "The pixel", j: "A square in the matrix carrying one brightness value, and here only two of them are drawn.", r: [4, 35, 42, 34] },
+    { n: "A single pixel", j: "A pixel has no thickness: it is an area on the image only.", r: [20, 47, 5, 5] },
+    { n: "The voxel", j: "The pixel area multiplied by slice thickness: a three-dimensional block of tissue, which is what the pixel actually measures.", r: [51, 31, 42, 38] },
+    { n: "Depth axis", j: "The third dimension that comes from slice thickness, and the only difference between a pixel and a voxel.", r: [92, 37, 4, 26] }
   ] },
   "ct2n_02.webp": { parts: [
-    { n: "الشريحة المقطعية", j: "مقطع رقيق من المخ، واللي فوقه وتحته مش داخل في الصورة.", r: [25, 2, 73, 56] },
-    { n: "عمود الفوكسلات", j: "نفس المكان في شرايح متتالية بيعمل عمود من الفوكسلات، وطوله = سُمك الشريحة.", r: [41, 3, 7, 56] },
-    { n: "الفوكسل", j: "مساحة البكسل × سُمك الشريحة: الوحدة اللي كل قيمة HU بتتحسب لها.", r: [15, 60, 32, 28] },
-    { n: "سُمك الشريحة", j: "البُعد التالت في الفوكسل، والكوليماتور هو اللي بيحدده على محور z.", r: [11, 63, 19, 19] },
-    { n: "البكسل", j: "وش الفوكسل اللي بيتعرض على الشاشة: مربع بقيمة سطوع واحدة.", r: [15, 82, 14, 6] }
+    { n: "The slice", j: "A thin section of brain, with what lies above and below left out of the image.", r: [25, 2, 73, 56] },
+    { n: "Column of voxels", j: "The same position in successive slices forms a column of voxels whose length is the slice thickness.", r: [41, 3, 7, 56] },
+    { n: "The voxel", j: "Pixel area times slice thickness: the unit every HU value is calculated for.", r: [15, 60, 32, 28] },
+    { n: "Slice thickness", j: "The third dimension of the voxel, set along the z-axis by the collimator.", r: [11, 63, 19, 19] },
+    { n: "The pixel", j: "The face of the voxel shown on screen: a square with one brightness value.", r: [15, 82, 14, 6] }
   ] },
   "ct2n_03.webp": { parts: [
-    { n: "مصفوفة أ: 4×4", j: "16 بكسل بس في نفس مجال الرؤية، فالبكسل كبير والتفاصيل أقل.", r: [9, 32, 32, 58] },
-    { n: "حساب أ", j: "4×4 = 16 بكسل، والـFOV 4 مم، يعني البكسل = 4 ÷ 4 = 1 مم.", r: [9, 14, 32, 15] },
-    { n: "مصفوفة ب: 8×8", j: "64 بكسل في نفس الـFOV، فالبكسل أصغر: دقة مكانية أحسن، بس ضوضاء أكتر وحساب أطول.", r: [59, 32, 32, 58] },
-    { n: "حساب ب", j: "8×8 = 64 بكسل، والـFOV 4 مم، يعني البكسل = 4 ÷ 8 = 0.5 مم.", r: [59, 14, 33, 15] }
+    { n: "Matrix A: 4 by 4", j: "Only 16 pixels across the same field of view, so the pixel is large and detail is poor.", r: [9, 32, 32, 58] },
+    { n: "Sum for A", j: "4 by 4 gives 16 pixels, and with a 4 mm field of view the pixel is 4 divided by 4, which is 1 mm.", r: [9, 14, 32, 15] },
+    { n: "Matrix B: 8 by 8", j: "64 pixels across the same field of view, so the pixel is smaller: better spatial resolution, but more noise and longer computation.", r: [59, 32, 32, 58] },
+    { n: "Sum for B", j: "8 by 8 gives 64 pixels, and with a 4 mm field of view the pixel is 4 divided by 8, which is 0.5 mm.", r: [59, 14, 33, 15] }
   ] },
   "ct2n_04.webp": { parts: [
-    { n: "مقياس HU", j: "من +1000 (أبيض) لـ-1000 (أسود)؛ العين بتفرّق 30-40 درجة رمادي بس من 4096 قيمة.", r: [16, 4, 8, 88] },
-    { n: "WL = +300", j: "لما نرفع المستوى، الأنسجة قليلة القيمة (الدهون والهوا) بتغمق والأنسجة الكثيفة هي اللي بتبان.", r: [49, 2, 23, 28] },
-    { n: "WL = 0", j: "المستوى على المية: الوسط بين الأسود والأبيض، والأنسجة الرخوة بتتقسم على الرمادي.", r: [49, 33, 23, 29] },
-    { n: "WL = -300", j: "لما ننزّل المستوى الصورة بتبقى أفتح والأنسجة الرخوة بتبان أوضح؛ والعرض (WW) هو اللي بيحدد التباين.", r: [49, 65, 23, 28] }
+    { n: "HU scale", j: "From +1000 in white to -1000 in black; the eye separates only 30-40 shades of grey out of 4096 values.", r: [16, 4, 8, 88] },
+    { n: "WL = +300", j: "Raising the level darkens low-value tissue such as fat and air and shows the dense tissue instead.", r: [49, 2, 23, 28] },
+    { n: "WL = 0", j: "The level sits at water: the middle of black to white, with soft tissue spread across the greys.", r: [49, 33, 23, 29] },
+    { n: "WL = -300", j: "Lowering the level makes the image whiter and soft tissue clearer; the width sets the contrast.", r: [49, 65, 23, 28] }
   ] },
   "ct2n_06.webp": { parts: [
-    { n: "1 — تجميع البيانات", j: "شعاع مكوليم بيعدي الشريحة، الكواشف بتقيس النافذ، والـDAS بيحوّل الإشارة لرقمية.", r: [2, 16, 21, 65] },
-    { n: "2 — تكوين مساحة 3D", j: "إسقاطات كل الزوايا بتتحول لمصفوفة فوكسلات: FBP أو إعادة بناء تكرارية بتدي كل بكسل قيمة توهين.", r: [25, 16, 21, 65] },
-    { n: "3 — تجهيز العرض", j: "قيم HU بتتحول لدرجات رمادي بالنافذة، والبيانات الحجمية بتسمح بـMPR وعرض ثلاثي الأبعاد.", r: [48, 16, 21, 65] },
-    { n: "صور الإسقاط MIP/MinIP", j: "MIP بيعرض أعلى توهين على مسار الشعاع (للأوعية)، وMinIP أقل توهين (للهوا في الشعب).", r: [74.5, 7, 23, 19] },
-    { n: "عرض السطح المظلل", j: "بيرسم الحدود الخارجية للعضم أو العضو من عتبة HU بتختارها.", r: [74.5, 28.5, 23, 20] },
-    { n: "عرض الحجم", j: "منحنيات عتامة ولون بتوري الجسم كله بعمق وشفافية.", r: [74.5, 50, 23, 19] },
-    { n: "صور الواقع الافتراضي", j: "نفس البيانات الحجمية بمنظور غامر، من تطبيقات المسح الحجمي في المحاضرة.", r: [74.5, 71, 23, 19] }
+    { n: "1 - Data acquisition", j: "A collimated beam crosses the slice, detectors measure what is transmitted, and the DAS digitizes the signal.", r: [2, 16, 21, 65] },
+    { n: "2 - Building the 3D space", j: "Projections from every angle become a voxel matrix, with FBP or iterative reconstruction giving each pixel an attenuation value.", r: [25, 16, 21, 65] },
+    { n: "3 - Display preparation", j: "HU values are mapped to grey shades by windowing, and the volume data allow MPR and 3D rendering.", r: [48, 16, 21, 65] },
+    { n: "MIP and MinIP projections", j: "MIP shows the highest attenuation along each ray for vessels, and MinIP the lowest for air in the airways.", r: [74.5, 7, 23, 19] },
+    { n: "Shaded surface display", j: "Draws the outer contour of bone or organ from a threshold HU you choose.", r: [74.5, 28.5, 23, 20] },
+    { n: "Volume rendering", j: "Opacity and colour curves show the whole volume with depth and transparency.", r: [74.5, 50, 23, 19] },
+    { n: "Virtual reality images", j: "The same volume data in an immersive view, one of the volume scanning applications in the lecture.", r: [74.5, 71, 23, 19] }
   ] },
   "ct3n_02.webp": { parts: [
-    { n: "مصدر الأشعة", j: "الأنبوبة فوق، والشعاع واسع على الجسم.", r: [46, 4, 6, 4] },
-    { n: "مرشّح ربطة العنق", j: "أسمك عند الحواف وأرقع في النص، عشان يسوّي شدة الفوتونات على الكواشف ويقلل جرعة الجلد عند الأطراف.", r: [35, 14, 29, 8] },
-    { n: "الجسم", j: "من غير لف، الناحية القريبة من الأنبوبة بتاخد جرعة أعلى (أحمر) والبعيدة أقل (أزرق).", r: [33, 28, 33, 26] },
-    { n: "مقياس الجرعة", j: "من أزرق (جرعة قليلة) لأحمر (جرعة عالية).", r: [79, 24, 6, 29] },
-    { n: "جرعة متساوية", j: "باللف 360 درجة الجرعة بتتوزع بانتظام حوالين الجسم بدل ما تتركز في ناحية.", r: [32, 69, 36, 25] }
+    { n: "Radiation source", j: "The tube above, with a wide beam across the body.", r: [46, 4, 6, 4] },
+    { n: "Bowtie filter", j: "Thicker at the edges and thinner in the middle, to even out photon intensity across the detectors and lower skin dose at the periphery.", r: [35, 14, 29, 8] },
+    { n: "The body", j: "Without rotation the side nearest the tube takes a higher dose (red) and the far side a lower one (blue).", r: [33, 28, 33, 26] },
+    { n: "Dose scale", j: "From blue, low dose, to red, high dose.", r: [79, 24, 6, 29] },
+    { n: "Even dose", j: "With 360 degree rotation the dose spreads evenly around the body instead of concentrating on one side.", r: [32, 69, 36, 25] }
   ] },
   "ct3n_03.webp": { parts: [
     { n: "أ: شعاع مروحي", j: "مروحة رقيقة في مستوى واحد، والكاشف صف واحد: شريحة واحدة كل لفة.", r: [11, 9, 35, 32] },
