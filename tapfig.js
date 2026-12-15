@@ -767,650 +767,650 @@ window.TAPPARTS = {
     { n: "Grain dimensions", j: "The grain itself is about a micrometre, and the spacing in the lattice about 0.1 micrometre.", r: [2, 52, 96, 45] }
   ] },
   "tech1_20.webp": { parts: [
-    { n: "الوجه الدهليزي", j: "الوجه الدهليزي (البوكال) هو اللي ناحية الخد والشفتين.", r: [58, 20, 40, 22] },
-    { n: "السطح الإطباقي", j: "السطح الإطباقي هو سطح المضغ اللي بيقابل السن المقابل.", r: [58, 42, 40, 20] },
-    { n: "الوجه اللساني", j: "الوجه اللساني ناحية اللسان، وفي الفك العلوي يسمى بالاتال.", r: [58, 62, 40, 20] }
+    { n: "The vestibular surface", j: "The vestibular (buccal) surface is the one toward the cheek and the lips.", r: [58, 20, 40, 22] },
+    { n: "The occlusal surface", j: "The occlusal surface is the chewing surface, the one that meets the opposing tooth.", r: [58, 42, 40, 20] },
+    { n: "The lingual surface", j: "The lingual surface faces the tongue; in the upper jaw it is called the palatal surface.", r: [58, 62, 40, 20] }
   ] },
   "tech1_16.webp": { parts: [
-    { n: "التاج", j: "التاج: الجزء الظاهر فوق اللثة، ومغطى بالمينا.", r: [6, 6, 44, 46] },
-    { n: "الجذر", j: "الجذر: الجزء تحت خط اللثة، بيثبت السن في العظم ومغطى بالأسمنت.", r: [10, 56, 40, 40] },
-    { n: "المينا", j: "المينا: الطبقة الخارجية الواقية، وأصلب نسيج في الجسم.", r: [10, 12, 22, 12] },
-    { n: "العاج", j: "العاج تحت المينا على طول التاج والجذر.", r: [22, 22, 16, 22] },
-    { n: "اللب", j: "اللب: الطبقة الداخلية فيها الأعصاب والأوعية الدموية.", r: [24, 34, 12, 14] },
-    { n: "الأسمنت", j: "الأسمنت بيغطي الجذر.", r: [14, 62, 12, 12] }
+    { n: "The crown", j: "The crown: the part that shows above the gum, covered with enamel.", r: [6, 6, 44, 46] },
+    { n: "The root", j: "The root: the part below the gum line; it fixes the tooth in the bone and is covered with cementum.", r: [10, 56, 40, 40] },
+    { n: "The enamel", j: "The enamel: the outer protective layer, and the hardest tissue in the body.", r: [10, 12, 22, 12] },
+    { n: "The dentin", j: "The dentin lies under the enamel along both the crown and the root.", r: [22, 22, 16, 22] },
+    { n: "The pulp", j: "The pulp: the inner layer, which holds the nerves and blood vessels.", r: [24, 34, 12, 14] },
+    { n: "The cementum", j: "The cementum covers the root.", r: [14, 62, 12, 12] }
   ] },
   "tech1_8.webp": { parts: [
-    { n: "الفك العلوي", j: "الفك العلوي بأسنانه في البانوراما.", r: [10, 16, 80, 30] },
-    { n: "الفك السفلي", j: "الفك السفلي بأسنانه.", r: [10, 48, 80, 32] },
-    { n: "المفصل الفكي", j: "المفصل الصدغي الفكي، بيبان على طرفي البانوراما.", r: [2, 18, 8, 16] }
+    { n: "The maxilla", j: "The maxilla with its teeth in the panoramic view.", r: [10, 16, 80, 30] },
+    { n: "The mandible", j: "The mandible with its teeth.", r: [10, 48, 80, 32] },
+    { n: "The temporomandibular joint", j: "The temporomandibular joint, seen at both ends of the panoramic view.", r: [2, 18, 8, 16] }
   ] },
   "tech1_18.webp": { parts: [
-    { n: "دهليزي", j: "الوجه الدهليزي ناحية الخد.", r: [38, 8, 24, 16] },
-    { n: "لساني", j: "الوجه اللساني ناحية اللسان.", r: [56, 8, 22, 16] },
-    { n: "أنسي", j: "الأنسي هو الوجه اللي ناحية خط منتصف الفم.", r: [2, 26, 26, 14] },
-    { n: "بعيد", j: "البعيد هو الوجه اللي بعيد عن خط المنتصف.", r: [70, 34, 28, 14] }
+    { n: "Vestibular", j: "The vestibular surface faces the cheek.", r: [38, 8, 24, 16] },
+    { n: "Lingual", j: "The lingual surface faces the tongue.", r: [56, 8, 22, 16] },
+    { n: "Mesial", j: "The mesial surface is the one toward the midline of the mouth.", r: [2, 26, 26, 14] },
+    { n: "Distal", j: "The distal surface is the one away from the midline.", r: [70, 34, 28, 14] }
   ] },
   "tech1_19.webp": { parts: [
-    { n: "شفتي", j: "الوجه الشفتي (لابيال) ناحية الشفة.", r: [10, 12, 28, 16] },
-    { n: "حنكي", j: "الوجه الحنكي (بالاتال) ناحية سقف الحلق.", r: [62, 16, 28, 16] },
-    { n: "إطباقي", j: "السطح الإطباقي سطح المضغ.", r: [2, 64, 26, 16] },
-    { n: "قطعي", j: "السطح القطعي هو حافة القطع في الأسنان الأمامية.", r: [72, 70, 26, 16] }
+    { n: "Labial", j: "The labial surface faces the lip.", r: [10, 12, 28, 16] },
+    { n: "Palatal", j: "The palatal surface faces the roof of the mouth.", r: [62, 16, 28, 16] },
+    { n: "Occlusal", j: "The occlusal surface is the chewing surface.", r: [2, 64, 26, 16] },
+    { n: "Incisal", j: "The incisal surface is the cutting edge of the front teeth.", r: [72, 70, 26, 16] }
   ] },
   "tech1_26.webp": { parts: [
-    { n: "الفك العلوي", j: "الفك العلوي: 10 أسنان لبنية، و20 في الفم كله.", r: [8, 18, 84, 30] },
-    { n: "الفك السفلي", j: "الفك السفلي: 10 أسنان لبنية كمان.", r: [8, 50, 84, 28] },
-    { n: "الترقيم بالحروف", j: "الأسنان اللبنية بتترقم بحروف: a وb للقواطع، c للناب، d وe للأضراس.", r: [4, 22, 32, 22] },
-    { n: "المفتاح", j: "في كل نصف فك: قاطع (2)، ناب (1)، ضرس (2).", r: [4, 86, 92, 12] }
+    { n: "The maxilla", j: "The maxilla: 10 deciduous teeth, and 20 in the whole mouth.", r: [8, 18, 84, 30] },
+    { n: "The mandible", j: "The mandible: 10 deciduous teeth as well.", r: [8, 50, 84, 28] },
+    { n: "Letter notation", j: "Deciduous teeth are numbered with letters: a and b for the incisors, c for the canine, d and e for the molars.", r: [4, 22, 32, 22] },
+    { n: "The key", j: "In each half of the jaw: incisors (2), canine (1), molars (2).", r: [4, 86, 92, 12] }
   ] },
   "tech1_27.webp": { parts: [
-    { n: "الفك العلوي", j: "الفك العلوي: 16 سن دائم.", r: [8, 14, 84, 30] },
-    { n: "الفك السفلي", j: "الفك السفلي: 16 سن دائم.", r: [8, 58, 84, 28] },
-    { n: "الترقيم 1-8", j: "كل ربع بيتنمر من 1 (القاطع المركزي) لـ8 (ضرس العقل).", r: [4, 16, 30, 24] },
-    { n: "المفتاح", j: "في كل ربع: قاطع (2)، ناب (1)، ضرس (3).", r: [4, 86, 92, 12] }
+    { n: "The maxilla", j: "The maxilla: 16 permanent teeth.", r: [8, 14, 84, 30] },
+    { n: "The mandible", j: "The mandible: 16 permanent teeth.", r: [8, 58, 84, 28] },
+    { n: "Numbering 1 to 8", j: "Each quadrant is numbered from 1 (the central incisor) to 8 (the wisdom tooth).", r: [4, 16, 30, 24] },
+    { n: "The key", j: "In each quadrant: incisors (2), canine (1), molars (3).", r: [4, 86, 92, 12] }
   ] },
   "tech2_9.webp": { parts: [
-    { n: "الغلاف الخارجي", j: "الغلاف البلاستيك/الورق الخارجي بيحمي الفيلم من الريق.", r: [2, 4, 50, 18] },
-    { n: "الورق الأسود", j: "الورق الأسود بيحمي المستحلب من الضوء.", r: [8, 20, 42, 16] },
-    { n: "الفيلم", j: "الفيلم نفسه، وهو الجزء الحساس.", r: [12, 32, 36, 12] },
-    { n: "رقاقة الرصاص", j: "رقاقة الرصاص بتمنع الشعاع المرتد اللي بيعمل ضباب.", r: [8, 48, 44, 18] },
-    { n: "الغلاف من تحت", j: "نفس الغلاف من الناحية التانية.", r: [8, 68, 44, 20] }
+    { n: "The outer wrapper", j: "The outer plastic or paper wrapper protects the film from saliva.", r: [2, 4, 50, 18] },
+    { n: "The black paper", j: "The black paper protects the emulsion from light.", r: [8, 20, 42, 16] },
+    { n: "The film", j: "The film itself, the part that is sensitive.", r: [12, 32, 36, 12] },
+    { n: "The lead foil", j: "The lead foil stops the backscattered radiation that would fog the film.", r: [8, 48, 44, 18] },
+    { n: "The wrapper from behind", j: "The same wrapper seen from the other side.", r: [8, 68, 44, 20] }
   ] },
   "tech2_5.webp": { parts: [
-    { n: "رأس الأنبوبة", j: "رأس الأنبوبة بيطلع الشعاع وبيتوجه على السن.", r: [40, 26, 24, 20] },
-    { n: "الذراع المفصلي", j: "الذراع المفصلي بيسمح بتحريك الرأس في كل الاتجاهات.", r: [56, 8, 40, 40] },
-    { n: "المريضة", j: "المريض قاعد، والفم قريب من رأس الأنبوبة.", r: [6, 20, 32, 60] }
+    { n: "The tube head", j: "The tube head produces the beam and aims it at the tooth.", r: [40, 26, 24, 20] },
+    { n: "The articulated arm", j: "The articulated arm lets the head be moved in every direction.", r: [56, 8, 40, 40] },
+    { n: "The patient", j: "The patient is seated, with the mouth close to the tube head.", r: [6, 20, 32, 60] }
   ] },
   "tech2_11.webp": { parts: [
-    { n: "مقاسات الفيلم", j: "المقاسات: 0 للأطفال الصغار والقواطع، 1 للقواطع والبايتوينج للأطفال، 2 للكبار، 4 للأوكلوزال.", r: [0, 0, 100, 100] }
+    { n: "Film sizes", j: "The sizes: 0 for small children and the incisors, 1 for the incisors and children's bitewings, 2 for adults, 4 for occlusal.", r: [0, 0, 100, 100] }
   ] },
   "tech3_19.webp": { parts: [
-    { n: "محور السن", j: "محور السن الطويل.", r: [68, 22, 32, 32] },
-    { n: "الفيلم", j: "الفيلم مايل، مش موازي للسن.", r: [2, 50, 36, 48] },
-    { n: "الشعاع المركزي", j: "الشعاع بيتوجه عمودي على المنصّف بين محور السن والفيلم.", r: [12, 2, 62, 28] },
-    { n: "الزاوية", j: "الزاوية بتتقاس بالعين، وده اللي بيخلي الصورة مش مضمونة.", r: [20, 60, 22, 20] }
+    { n: "The long axis of the tooth", j: "The long axis of the tooth.", r: [68, 22, 32, 32] },
+    { n: "The film", j: "The film is tilted, not parallel to the tooth.", r: [2, 50, 36, 48] },
+    { n: "The central ray", j: "The beam is aimed perpendicular to the bisector between the tooth axis and the film.", r: [12, 2, 62, 28] },
+    { n: "The angle", j: "The angle is estimated by eye, and that is what makes the image uncertain.", r: [20, 60, 22, 20] }
   ] },
   "tech3_20.webp": { parts: [
-    { n: "A محور السن", j: "A: محور السن الطويل.", r: [36, 2, 16, 24] },
-    { n: "B الفيلم", j: "B: الفيلم، ومايل عن السن.", r: [2, 54, 30, 36] },
-    { n: "C زاوية المنصّف", j: "C: الزاوية بين محور السن والفيلم، والشعاع بياخد نصها.", r: [10, 16, 18, 28] },
-    { n: "D الشعاع المركزي", j: "D: الشعاع عمودي على المنصّف، وبيعدّي من قمة الجذر.", r: [52, 30, 26, 14] },
-    { n: "رأس الأنبوبة", j: "رأس الأنبوبة هو اللي بيحدد اتجاه الشعاع.", r: [64, 6, 36, 34] }
+    { n: "A: the long axis of the tooth", j: "A: the long axis of the tooth.", r: [36, 2, 16, 24] },
+    { n: "B: the film", j: "B: the film, tilted away from the tooth.", r: [2, 54, 30, 36] },
+    { n: "C: the bisector angle", j: "C: the angle between the tooth axis and the film, of which the beam takes half.", r: [10, 16, 18, 28] },
+    { n: "D: the central ray", j: "D: the beam is perpendicular to the bisector and passes through the root apex.", r: [52, 30, 26, 14] },
+    { n: "The tube head", j: "The tube head is what sets the direction of the beam.", r: [64, 6, 36, 34] }
   ] },
   "tech3_8.webp": { parts: [
-    { n: "كتلة العض", j: "كتلة العض: المريض بيعض عليها فبتثبت الفيلم.", r: [2, 2, 26, 34] },
-    { n: "الذراع", j: "الذراع بيوصل الكتلة بالحلقة وبيحدد الزاوية.", r: [10, 26, 44, 16] },
-    { n: "الحلقة", j: "الحلقة بتتلامس مع وش المريض، فبتحدد مسافة الشعاع.", r: [2, 36, 44, 32] },
-    { n: "أطقم مختلفة", j: "أطقم بألوان ومقاسات للقواطع والأضراس، وكلها بتتعرّض للحرارة قبل الاستخدام.", r: [50, 0, 50, 100] }
+    { n: "The bite block", j: "The bite block: the patient bites on it, and it holds the film.", r: [2, 2, 26, 34] },
+    { n: "The arm", j: "The arm joins the block to the ring and sets the angle.", r: [10, 26, 44, 16] },
+    { n: "The aiming ring", j: "The ring touches the patient's face, so it sets the beam distance.", r: [2, 36, 44, 32] },
+    { n: "Different sets", j: "Sets in colours and sizes for incisors and molars, and all of them are heat-sterilised before use.", r: [50, 0, 50, 100] }
   ] },
   "tech3_28.webp": { parts: [
-    { n: "رأس الأنبوبة", j: "رأس الأنبوبة فوق، والشعاع جاي عمودي.", r: [6, 2, 88, 10] },
-    { n: "الشعاع", j: "الشعاع عمودي على الأسنان والفيلم، فبيبان التاج والكريستال بون.", r: [12, 12, 76, 46] },
-    { n: "الأسنان", j: "الأسنان: البايتوينج بيصوّر تيجان الضواحك والأضراس العلوية والسفلية.", r: [10, 58, 80, 30] },
-    { n: "الفيلم", j: "الفيلم قريب وموازي للأسنان، ومركوز ورا الأسنان المطلوبة.", r: [6, 88, 90, 10] }
+    { n: "The tube head", j: "The tube head is above, and the beam comes down perpendicular.", r: [6, 2, 88, 10] },
+    { n: "The beam", j: "The beam is perpendicular to the teeth and the film, so the crown and the crestal bone show.", r: [12, 12, 76, 46] },
+    { n: "The teeth", j: "The teeth: the bitewing shows the crowns of the upper and lower premolars and molars.", r: [10, 58, 80, 30] },
+    { n: "The film", j: "The film is close and parallel to the teeth, and centred behind the teeth being examined.", r: [6, 88, 90, 10] }
   ] },
   "tech3_30.webp": { parts: [
-    { n: "زاوية موجبة", j: "الزاوية الموجبة: الأنبوبة بتشاور لتحت (للأسنان العلوية).", r: [64, 8, 36, 32] },
-    { n: "زاوية سالبة", j: "الزاوية السالبة: الأنبوبة بتشاور لفوق (للأسنان السفلية).", r: [64, 60, 36, 34] },
-    { n: "دوران الرأس", j: "بتحرك مؤشر الموضع (PID) فبتغيّر الزاوية الرأسية.", r: [84, 34, 14, 26] },
-    { n: "المريض", j: "المريض ثابت، اللي بيتحرك هو رأس الأنبوبة.", r: [2, 10, 34, 72] }
+    { n: "Positive angle", j: "Positive angle: the tube points downwards, for the upper teeth.", r: [64, 8, 36, 32] },
+    { n: "Negative angle", j: "Negative angle: the tube points upwards, for the lower teeth.", r: [64, 60, 36, 34] },
+    { n: "Rotating the head", j: "It moves the position indicating device (PID), which changes the vertical angle.", r: [84, 34, 14, 26] },
+    { n: "The patient", j: "The patient stays still; what moves is the tube head.", r: [2, 10, 34, 72] }
   ] },
   "tech4_22.webp": { parts: [
-    { n: "الوضع على المريض", j: "الفيلم في حامل، والحلقة بتتلامس مع الوش.", r: [0, 0, 52, 52] },
-    { n: "وضع الفيلم", j: "الفيلم في سقف الحنك، موازي للسن وبعيد عن السطح اللساني.", r: [0, 50, 50, 50] },
-    { n: "صورة الأشعة", j: "اللاندماركس: العظم التربيقي، الصفيحة الصلبة، مسافة الرباط اللبي، والقناة اللبية.", r: [52, 52, 48, 48] }
+    { n: "Placement on the patient", j: "The film is in a holder, and the ring touches the face.", r: [0, 0, 52, 52] },
+    { n: "Position of the film", j: "The film is in the roof of the palate, parallel to the tooth and away from the lingual surface.", r: [0, 50, 50, 50] },
+    { n: "The radiograph", j: "The landmarks: trabecular bone, the lamina dura, the periodontal ligament space, and the root canal.", r: [52, 52, 48, 48] }
   ] },
   "tech4_23.webp": { parts: [
-    { n: "الوضع على المريض", j: "نفس التقنية للفك السفلي، والفيلم في أرضية الفم.", r: [0, 0, 52, 50] },
-    { n: "وضع الفيلم", j: "الفيلم موازي للسن، والكتلة بتخلي السن والفيلم متوازيين.", r: [0, 50, 50, 50] },
-    { n: "صورة الأشعة", j: "اللاندماركس: أرضية الجيب الأنفي، الحاجز بين الأسنان، غرف اللب، والحشوات المعدنية.", r: [52, 55, 48, 45] }
+    { n: "Placement on the patient", j: "The same technique for the mandible, with the film in the floor of the mouth.", r: [0, 0, 52, 50] },
+    { n: "Position of the film", j: "The film is parallel to the tooth, and the block makes the tooth and the film parallel.", r: [0, 50, 50, 50] },
+    { n: "The radiograph", j: "The landmarks: the floor of the maxillary sinus, the interdental septum, the pulp chambers, and the metallic restorations.", r: [52, 55, 48, 45] }
   ] },
   "tech4_4.webp": { parts: [
-    { n: "الحلقة", j: "الحلقة بتتلامس مع الوش، فبتحدد مسافة الشعاع والزاوية.", r: [0, 2, 54, 42] },
-    { n: "كتل العض", j: "كتل العض بألوان للقواطع والضواحك والأضراس.", r: [58, 2, 42, 50] },
-    { n: "الأذرع", j: "الأذرع بتوصل الحلقة بالكتلة وتحافظ على الزاوية ثابتة.", r: [0, 48, 100, 50] }
+    { n: "The aiming ring", j: "The ring touches the face, so it sets the beam distance and the angle.", r: [0, 2, 54, 42] },
+    { n: "The bite blocks", j: "Bite blocks in colours for incisors, premolars and molars.", r: [58, 2, 42, 50] },
+    { n: "The arms", j: "The arms join the ring to the block and keep the angle fixed.", r: [0, 48, 100, 50] }
   ] },
   "tech4_26.webp": { parts: [
-    { n: "الفيلم", j: "الفيلم عمودي على الشعاع وموازي لمحور السن.", r: [20, 6, 10, 84] },
-    { n: "السن", j: "السن موازي للفيلم، وده اللي بيقلل التشوه.", r: [26, 22, 16, 66] },
-    { n: "الحامل", j: "الحامل بيمسك الفيلم ويبعد السطح اللساني عن الفيلم.", r: [2, 8, 24, 90] },
-    { n: "مسافة الشعاع", j: "المسافة الطويلة بين البؤرة والفيلم بتقلل التكبير.", r: [36, 22, 30, 16] },
-    { n: "رأس الأنبوبة", j: "رأس الأنبوبة في نهاية المؤشر، والشعاع عمودي على الفيلم.", r: [62, 8, 38, 84] }
+    { n: "The film", j: "The film is perpendicular to the beam and parallel to the tooth axis.", r: [20, 6, 10, 84] },
+    { n: "The tooth", j: "The tooth is parallel to the film, and that is what reduces distortion.", r: [26, 22, 16, 66] },
+    { n: "The holder", j: "The holder holds the film and keeps the lingual surface away from it.", r: [2, 8, 24, 90] },
+    { n: "The beam distance", j: "The long distance between the focal spot and the film reduces magnification.", r: [36, 22, 30, 16] },
+    { n: "The tube head", j: "The tube head is at the end of the indicator, and the beam is perpendicular to the film.", r: [62, 8, 38, 84] }
   ] },
   "tech4_27.webp": { parts: [
-    { n: "كتلة العض", j: "المريض بيعض على الكتلة، فبتثبت الفيلم في مكانه.", r: [42, 40, 12, 16] },
-    { n: "الحلقة", j: "الحلقة بتلمس الوش، وده اللي بيحدد مسافة الشعاع والزاوية.", r: [56, 26, 20, 36] },
-    { n: "الذراع", j: "الذراع بيوصل الحلقة بالأنبوبة.", r: [74, 42, 26, 10] },
-    { n: "مسند الرأس", j: "راس المريض مسنود على الكرسي.", r: [2, 20, 34, 70] }
+    { n: "The bite block", j: "The patient bites on the block, which holds the film in place.", r: [42, 40, 12, 16] },
+    { n: "The aiming ring", j: "The ring touches the face, and that is what sets the beam distance and the angle.", r: [56, 26, 20, 36] },
+    { n: "The arm", j: "The arm joins the ring to the tube.", r: [74, 42, 26, 10] },
+    { n: "The headrest", j: "The patient's head is supported on the chair.", r: [2, 20, 34, 70] }
   ] },
   "tech4_38.webp": { parts: [
-    { n: "الفك العلوي", j: "بيري-أبيكال للفك العلوي: 8 أفلام.", r: [2, 4, 94, 28] },
-    { n: "البايتوينج", j: "4 بايتوينج في النص بيصوّروا تيجان الضواحك والأضراس.", r: [6, 32, 90, 26] },
-    { n: "الفك السفلي", j: "8 بيري-أبيكال للفك السفلي.", r: [4, 60, 92, 34] }
+    { n: "The maxilla", j: "Periapicals of the maxilla: 8 films.", r: [2, 4, 94, 28] },
+    { n: "The bitewings", j: "4 bitewings in the middle, which show the crowns of the premolars and molars.", r: [6, 32, 90, 26] },
+    { n: "The mandible", j: "8 periapicals of the mandible.", r: [4, 60, 92, 34] }
   ] },
   "tech5_35.webp": { parts: [
-    { n: "أمعاء متوسّعة", j: "حلقات أمعاء دقيقة متوسّعة بالغاز، علامة انسداد أو شلل معوي.", r: [20, 8, 66, 74] },
-    { n: "الحوض", j: "الفيلم بيشمل لحد الارتفاق.", r: [30, 78, 40, 20] }
+    { n: "The packet", j: "The packet: a film inside a plastic wrapper, black paper and lead foil.", r: [20, 8, 66, 74] },
+    { n: "The enamel", j: "The enamel: the hardest tissue in the body, and the part that shows white on the film.", r: [30, 78, 40, 20] }
   ] },
   "tech5_34.webp": { parts: [
-    { n: "الكلية اليمين", j: "الكليتين باينتين على جنبين العمود الفقري.", r: [22, 14, 16, 22] },
-    { n: "الكلية الشمال", j: "الكليتين باينتين على جنبين العمود الفقري.", r: [60, 12, 18, 24] },
-    { n: "العمود القطني", j: "العمود القطني في نص الصورة.", r: [42, 2, 16, 66] },
-    { n: "الحوض", j: "الحوض والارتفاق، وده حد الفيلم السفلي.", r: [8, 66, 84, 32] }
+    { n: "The dentin", j: "The dentin lies under the enamel and is less dense than it.", r: [22, 14, 16, 22] },
+    { n: "The pulp", j: "The pulp: nerves and blood vessels in the middle of the tooth.", r: [60, 12, 18, 24] },
+    { n: "The root", j: "The root, with the root canal inside it.", r: [42, 2, 16, 66] },
+    { n: "The dot", j: "A raised dot in the corner of the packet: it is found by touch, and the convex side faces the beam.", r: [8, 66, 84, 32] }
   ] },
   "tech5_20.webp": { parts: [
-    { n: "حصوة", j: "تكلس صغير في الكلية: حصوة، والكيه-يو-بي هو اللي بيبيّنها.", r: [60, 36, 12, 12] },
-    { n: "العمود القطني", j: "العمود القطني.", r: [42, 2, 16, 64] },
-    { n: "الحوض", j: "الحوض والوركين.", r: [12, 66, 78, 32] }
+    { n: "The finger", j: "The finger feels the dot before the packet goes into the mouth.", r: [60, 36, 12, 12] },
+    { n: "The packet", j: "The packet, without being bent, and the edge that carries the dot.", r: [42, 2, 16, 64] },
+    { n: "The crowns", j: "The crowns of the lower front teeth.", r: [12, 66, 78, 32] }
   ] },
   "tech5_25.webp": { parts: [
-    { n: "بطن عادي", j: "بطن عادي: غاز في القولون بس، مش متوسّع.", r: [2, 2, 46, 96] },
-    { n: "بطن متوسّع", j: "نفس البطن بحلقات متوسّعة بالغاز: انسداد.", r: [52, 2, 46, 96] }
+    { n: "The roots", j: "The roots and the root canal are visible in the periapical.", r: [2, 2, 46, 96] },
+    { n: "The alveolar bone", j: "The bone around the roots, and its density is lower than the tooth's.", r: [52, 2, 46, 96] }
   ] },
   "tech5_29.webp": { parts: [
-    { n: "المريض واقف", j: "المريض واقف وظهره على الباكي الرأسي.", r: [10, 10, 32, 80] },
-    { n: "الباكي الرأسي", j: "الباكي الرأسي شايل الفيلم.", r: [14, 4, 14, 84] },
-    { n: "الأنبوبة الأفقية", j: "الشعاع أفقي، فبيبان مستويات الهواء والسائل.", r: [56, 22, 26, 22] },
-    { n: "الحامل", j: "الأنبوبة على حامل بيتحرك في الارتفاع.", r: [78, 2, 20, 92] }
+    { n: "The orbitomeatal line", j: "An imaginary line from the outer corner of the eye to the ear canal (OML).", r: [10, 10, 32, 80] },
+    { n: "The outer corner of the eye", j: "The starting point of the line.", r: [14, 4, 14, 84] },
+    { n: "The ear canal", j: "The end point of the line, at the opening of the ear.", r: [56, 22, 26, 22] },
+    { n: "The film", j: "The packet is in the holder, parallel to the tooth in the paralleling technique.", r: [78, 2, 20, 92] }
   ] },
   "tech5_33.webp": { parts: [
-    { n: "الرئتين", j: "الرئتين.", r: [14, 8, 28, 52] },
-    { n: "القلب", j: "القلب.", r: [46, 34, 14, 30] },
-    { n: "الحجاب الحاجز", j: "الفيلم الصدري الواقف أحسن إسقاط لهواء تحت الحجاب.", r: [14, 58, 74, 10] },
-    { n: "تحت الحجاب", j: "تحت الحجاب: هنا بيبان الهواء الحر لو فيه ثقب.", r: [24, 66, 52, 18] }
+    { n: "The tooth", j: "The tooth axis is parallel to the film.", r: [14, 8, 28, 52] },
+    { n: "The X-ray tube", j: "The tube is perpendicular to the tooth and the film together.", r: [46, 34, 14, 30] },
+    { n: "The holder", j: "The film holder with a handle outside the mouth fixes the position and prevents cone cutting.", r: [14, 58, 74, 10] },
+    { n: "Dilated bowel", j: "Loops of small bowel dilated with gas: a sign of obstruction or ileus.", r: [24, 66, 52, 18] }
   ] },
   "tech6_3.webp": { parts: [
-    { n: "العمود القطني", j: "العمود القطني.", r: [42, 2, 16, 58] },
-    { n: "غاز الأمعاء", j: "غاز جوّه الأمعاء، وده طبيعي لو مش متوسّع.", r: [16, 20, 28, 32] },
-    { n: "الحوض", j: "الحوض والارتفاق، وده حد الفيلم السفلي.", r: [10, 60, 80, 36] }
+    { n: "The pelvis", j: "The film reaches down to the symphysis.", r: [42, 2, 16, 58] },
+    { n: "The right kidney", j: "Both kidneys are seen on either side of the spine.", r: [16, 20, 28, 32] },
+    { n: "The left kidney", j: "Both kidneys are seen on either side of the spine.", r: [10, 60, 80, 36] }
   ] },
   "tech6_2.webp": { parts: [
-    { n: "جودة الصورة", j: "جودة الصورة بتنقسم لحاجتين: الوضوح والحدّة.", r: [33, 22, 34, 10] },
-    { n: "الوضوح", j: "الوضوح = الكثافة + التباين.", r: [26, 42, 20, 10] },
-    { n: "الكثافة", j: "الكثافة: من الفاتح للغامق.", r: [21, 62, 15, 10] },
-    { n: "التباين", j: "التباين: الفرق الظاهر بين الكثافات.", r: [38, 62, 17, 10] },
-    { n: "الحدّة", j: "الحدّة = التفاصيل + التشويه.", r: [57, 42, 22, 10] },
-    { n: "التفاصيل", j: "التفاصيل: أصغر حاجة باينة في الصورة.", r: [50, 62, 16, 10] },
-    { n: "التشويه", j: "التشويه: تغيّر في الحجم أو الشكل.", r: [66, 62, 16, 10] },
-    { n: "الحجم والشكل", j: "نوعين: تشويه حجم (تكبير) وتشويه شكل (طول أو قصر).", r: [58, 82, 32, 10] }
+    { n: "The lumbar spine", j: "The lumbar spine in the middle of the image.", r: [33, 22, 34, 10] },
+    { n: "The pelvis", j: "The pelvis and the symphysis, which is the lower edge of the film.", r: [26, 42, 20, 10] },
+    { n: "A calculus", j: "A small calcification in the kidney: a stone, and the KUB is what shows it.", r: [21, 62, 15, 10] },
+    { n: "The lumbar spine", j: "The lumbar spine.", r: [38, 62, 17, 10] },
+    { n: "The pelvis", j: "The pelvis and the hips.", r: [57, 42, 22, 10] },
+    { n: "A normal abdomen", j: "A normal abdomen: gas in the colon only, not dilated.", r: [50, 62, 16, 10] },
+    { n: "A dilated abdomen", j: "The same abdomen with gas-dilated loops: obstruction.", r: [66, 62, 16, 10] },
+    { n: "The patient standing", j: "The patient stands with his back to the vertical Bucky.", r: [58, 82, 32, 10] }
   ] },
   "tech6_10.webp": { parts: [
-    { n: "مستويات هواء وسائل", j: "مستويات هواء وسائل متعددة: علامة انسداد أمعاء.", r: [10, 12, 80, 50] },
-    { n: "الحوض", j: "الفيلم الواقف بيشمل الحوض والارتفاق.", r: [10, 66, 80, 30] }
+    { n: "The vertical Bucky", j: "The vertical Bucky carries the film.", r: [10, 12, 80, 50] },
+    { n: "The horizontal tube", j: "The beam is horizontal, so air-fluid levels show.", r: [10, 66, 80, 30] }
   ] },
   "tech6_15.webp": { parts: [
-    { n: "مستويات الهواء والسائل", j: "في الوضع الواقف المعدة دايماً فيها مستوى، والقولون ممكن يبان فيه واحد أو اتنين.", r: [10, 8, 80, 45] },
-    { n: "العمود القطني", j: "العمود القطني.", r: [44, 2, 14, 55] },
-    { n: "الحوض", j: "الحوض.", r: [12, 66, 76, 30] }
+    { n: "The stand", j: "The tube is on a stand that moves up and down.", r: [10, 8, 80, 45] },
+    { n: "The lungs", j: "The lungs.", r: [44, 2, 14, 55] },
+    { n: "The heart", j: "The heart.", r: [12, 66, 76, 30] }
   ] },
   "tech6_22.webp": { parts: [
-    { n: "تكلسات متفرقة", j: "تكلسات صغيرة متفرقة: حصوات أو أجسام غريبة، والكيه-يو-بي بيحدد مكانها.", r: [20, 10, 60, 50] },
-    { n: "العمود القطني", j: "العمود القطني.", r: [44, 2, 14, 55] },
-    { n: "الحوض", j: "الحوض.", r: [12, 66, 76, 30] }
+    { n: "The diaphragm", j: "The standing chest film is the best projection for air under the diaphragm.", r: [20, 10, 60, 50] },
+    { n: "Under the diaphragm", j: "Under the diaphragm: free air shows here if there is a perforation.", r: [44, 2, 14, 55] },
+    { n: "The lumbar spine", j: "The lumbar spine.", r: [12, 66, 76, 30] }
   ] },
   "tech6_26.webp": { parts: [
-    { n: "تكلس في الحوض", j: "تكلس دايرة في الحوض: حصوة مثانة أو تكلس ورم دموي.", r: [44, 60, 16, 14] },
-    { n: "الوركين", j: "مفاصل الورك.", r: [8, 4, 84, 32] },
-    { n: "الارتفاق", j: "ارتفاق العانة، وده حد الفيلم السفلي.", r: [44, 74, 12, 18] }
+    { n: "Bowel gas", j: "Gas inside the bowel, which is normal as long as it is not dilated.", r: [44, 60, 16, 14] },
+    { n: "The pelvis", j: "The pelvis and the symphysis, which is the lower edge of the film.", r: [8, 4, 84, 32] },
+    { n: "Image quality", j: "Image quality splits into two things: visibility and sharpness.", r: [44, 74, 12, 18] }
   ] },
   "tech7_2.webp": { parts: [
-    { n: "الفيلم", j: "فيلم صدري، والطبيب بيقارن الكثافات الخمسة فيه.", r: [52, 4, 38, 44] },
-    { n: "الطبيب", j: "الطبيب بيقرأ الصورة، والترتيب من الأسطع للاغمق: معدن، عظم، نسيج رخو، دهن، غاز.", r: [10, 20, 50, 78] }
+    { n: "Visibility", j: "Visibility = density + contrast.", r: [52, 4, 38, 44] },
+    { n: "Density", j: "Density: from light to dark.", r: [10, 20, 50, 78] }
   ] },
   "tech7_11.webp": { parts: [
-    { n: "الغاز", j: "الغاز أغمق كثافة، زي غاز القولون.", r: [30, 4, 40, 20] },
-    { n: "العظم", j: "العظم أقل سطوعاً من المعدن وأكتر من الأنسجة الرخوة.", r: [10, 36, 80, 32] },
-    { n: "الأنسجة الرخوة", j: "الأنسجة الرخوة (ماء) في النص بين العظم والدهن.", r: [20, 70, 60, 26] }
+    { n: "Contrast", j: "Contrast: the visible difference between densities.", r: [30, 4, 40, 20] },
+    { n: "Sharpness", j: "Sharpness = detail + distortion.", r: [10, 36, 80, 32] },
+    { n: "Detail", j: "Detail: the smallest thing that shows in the image.", r: [20, 70, 60, 26] }
   ] },
   "tech7_13.webp": { parts: [
-    { n: "الأشعة البسيطة", j: "أشعة بسيطة: شعاع عريض مؤيّن، والصورة حسب كثافة الجسم.", r: [2, 4, 18, 92] },
-    { n: "السي تي", j: "سي تي: مقاطع بالمحور.", r: [20, 4, 20, 92] },
-    { n: "الرنين المغناطيسي", j: "إم آر آي: بدون أشعة مؤيّنة.", r: [42, 2, 20, 94] },
-    { n: "السونار", j: "السونار: موجات صوتية، من غير أشعة.", r: [64, 4, 18, 92] },
-    { n: "الأشعة التداخلية", j: "أشعة تداخلية: قسطرة وتصوير الأوعية.", r: [84, 2, 14, 94] }
+    { n: "Distortion", j: "Distortion: a change in size or shape.", r: [2, 4, 18, 92] },
+    { n: "Size and shape", j: "Two kinds: size distortion (magnification) and shape distortion (elongation or shortening).", r: [20, 4, 20, 92] },
+    { n: "Air-fluid levels", j: "Multiple air-fluid levels: a sign of bowel obstruction.", r: [42, 2, 20, 94] },
+    { n: "The pelvis", j: "The standing film includes the pelvis and the symphysis.", r: [64, 4, 18, 92] },
+    { n: "Air-fluid levels", j: "Standing, the stomach always holds a level, and the colon may show one or two.", r: [84, 2, 14, 94] }
   ] },
   "tech8_3.webp": { parts: [
-    { n: "الرئتين", j: "الرئتين: المنطقة السوداء = غاز.", r: [12, 8, 30, 50] },
-    { n: "القلب", j: "القلب: كثافة نسيج رخو.", r: [44, 36, 16, 30] },
-    { n: "الأضلاع", j: "الأضلاع: كثافة عظم.", r: [10, 10, 80, 46] },
-    { n: "الحجاب الحاجز", j: "الحجاب الحاجز.", r: [12, 58, 76, 10] }
+    { n: "The lumbar spine", j: "The lumbar spine.", r: [12, 8, 30, 50] },
+    { n: "The pelvis", j: "The pelvis.", r: [44, 36, 16, 30] },
+    { n: "Scattered calcifications", j: "Small scattered calcifications: stones or foreign bodies, and the KUB locates them.", r: [10, 10, 80, 46] },
+    { n: "The lumbar spine", j: "The lumbar spine.", r: [12, 58, 76, 10] }
   ] },
   "tech8_6.webp": { parts: [
-    { n: "المعدة", j: "فقاعة الهواء في المعدة تحت الحجاب.", r: [56, 66, 22, 18] },
-    { n: "الرئتين", j: "الرئتين.", r: [12, 8, 30, 50] },
-    { n: "القلب", j: "القلب.", r: [44, 36, 16, 30] }
+    { n: "The pelvis", j: "The pelvis.", r: [56, 66, 22, 18] },
+    { n: "Calcification in the pelvis", j: "A round calcification in the pelvis: a bladder stone or calcification of a haematoma.", r: [12, 8, 30, 50] },
+    { n: "The hips", j: "The hip joints.", r: [44, 36, 16, 30] }
   ] },
   "tech8_11.webp": { parts: [
-    { n: "البؤرة", j: "البؤرة (الفوكال سبوت) في القمة.", r: [44, 0, 12, 10] },
-    { n: "الجسم", j: "الجسم اللي بيتصور.", r: [24, 42, 52, 10] },
-    { n: "الظل", j: "ظل الجسم على الفيلم أوسع من الجسم: ده الـ unsharpness الهندسي.", r: [14, 52, 72, 36] },
-    { n: "الفيلم", j: "الفيلم في القاعدة.", r: [2, 88, 96, 12] }
+    { n: "The symphysis", j: "The pubic symphysis, which is the lower edge of the film.", r: [44, 0, 12, 10] },
+    { n: "The film", j: "A chest film, and the doctor compares the five densities in it.", r: [24, 42, 52, 10] },
+    { n: "The doctor", j: "The doctor reads the image, and the order from lightest to darkest is: metal, bone, soft tissue, fat, gas.", r: [14, 52, 72, 36] },
+    { n: "Gas", j: "Gas is the darkest density, like colonic gas.", r: [2, 88, 96, 12] }
   ] },
   "tech9_17.webp": { parts: [
-    { n: "خطوط سايلة", j: "خطوط كأنها محلول سايل: مطوّر على رولرات الكروس أوفر.", r: [50, 4, 50, 58] },
-    { n: "خطوط أفقية", j: "الخطوط الأفقية = hesitation marks، لما الفيلم يقف لحظة في البروسيسور.", r: [50, 30, 50, 30] },
-    { n: "الكابشن", j: "بيشرح سببين: محلول نازل على الفيلم، والفيلم وقف في البروسيسور.", r: [0, 62, 100, 38] }
+    { n: "Bone", j: "Bone is less bright than metal and more than soft tissue.", r: [50, 4, 50, 58] },
+    { n: "Soft tissue", j: "Soft tissue (water) sits in the middle, between bone and fat.", r: [50, 30, 50, 30] },
+    { n: "Plain radiography", j: "Plain radiography: a broad ionising beam, and the image follows the density of the body.", r: [0, 62, 100, 38] }
   ] },
   "tech9_11.webp": { parts: [
-    { n: "بقع الأرتيفاكت", j: "بقع ورشّ من المعالجة الكيميائية بتمنع رؤية التشريح.", r: [0, 0, 26, 60] },
-    { n: "العمود القطني", j: "التشريح لسه باين في النص، لكن البقع بتداري التفاصيل.", r: [42, 4, 16, 56] },
-    { n: "بقع يمين", j: "نفس البقع على الناحية التانية.", r: [74, 0, 26, 60] }
+    { n: "CT", j: "CT: axial sections.", r: [0, 0, 26, 60] },
+    { n: "MRI", j: "MRI: no ionising radiation.", r: [42, 4, 16, 56] },
+    { n: "Ultrasound", j: "Ultrasound: sound waves, with no radiation.", r: [74, 0, 26, 60] }
   ] },
   "tech9_12.webp": { parts: [
-    { n: "خطوط أفقية", j: "خطوط أفقية = hesitation marks من وقفة الفيلم.", r: [0, 58, 100, 20] },
-    { n: "مفصل صناعي", j: "مفصل ورك صناعي، والخطوط باينة على طول الفيلم.", r: [62, 26, 20, 60] }
+    { n: "Interventional radiology", j: "Interventional radiology: catheters and angiography.", r: [0, 58, 100, 20] },
+    { n: "The lungs", j: "The lungs: the black area = gas.", r: [62, 26, 20, 60] }
   ] },
   "tech9_28.webp": { parts: [
-    { n: "علامات على الفيلم", j: "الأسهم بتشاور على عيوب: خطوط وبقع على الفيلم نفسه.", r: [30, 20, 52, 60] },
-    { n: "الأصابع", j: "صورة أصابع، والعيوب باينة على طول العظام.", r: [2, 20, 96, 70] }
+    { n: "The heart", j: "The heart: soft-tissue density.", r: [30, 20, 52, 60] },
+    { n: "The ribs", j: "The ribs: bone density.", r: [2, 20, 96, 70] }
   ] },
   "tech9_31.webp": { parts: [
-    { n: "لون بني", j: "اللون البني = dichroic stain من ثيوسلفات فاضلة (hypo retention).", r: [2, 2, 96, 20] },
-    { n: "الرئتين", j: "الرئتين، والعيوب بتمنع التقييم الكامل.", r: [12, 20, 32, 50] }
+    { n: "The diaphragm", j: "The diaphragm.", r: [2, 2, 96, 20] },
+    { n: "The stomach", j: "The air bubble in the stomach, under the diaphragm.", r: [12, 20, 32, 50] }
   ] },
   "tech9_32.webp": { parts: [
-    { n: "السهم", j: "السهم بيشاور على علامة صغيرة على حافة عظمة الكعب، من أمثلة الأرتيفاكتس.", r: [60, 78, 40, 22] },
-    { n: "الكعب", j: "عظمة الكعب، والعلامة اللي السهم عليها هي العيب في الفيلم.", r: [18, 20, 50, 62] }
+    { n: "The lungs", j: "The lungs.", r: [60, 78, 40, 22] },
+    { n: "The heart", j: "The heart.", r: [18, 20, 50, 62] }
   ] },
   "tech10_37.webp": { parts: [
-    { n: "قمة الرئة", j: "قمة الرئة أعلى القفص، تحت الترقوة.", r: [20, 4, 30, 10] },
-    { n: "القصبة الهوائية", j: "القصبة في النص، وميلها البسيط لليمين طبيعي.", r: [44, 4, 12, 18] },
-    { n: "الحد الأيمن", j: "الحد الأيمن للقلب: الوريد الأجوف العلوي فوق والأذين الأيمن تحت.", r: [34, 28, 14, 16] },
-    { n: "القوس الأبهري", j: "القوس الأبهري بيعمل نتوء على الناحية الشمال.", r: [50, 20, 16, 8] },
-    { n: "القلب", j: "القلب: الحد الشمال للبطين الأيسر، والقمة تحت.", r: [46, 40, 22, 18] },
-    { n: "الحجاب الأيمن", j: "الحجاب الأيمن أعلى من الشمال بـ 1-1.5 سم.", r: [16, 64, 32, 10] },
-    { n: "الزاوية الضلعية", j: "الزاوية الضلعية الحجابية لازم تكون حادة.", r: [16, 72, 22, 10] },
-    { n: "غاز المعدة", j: "فقاعة غاز تحت الحجاب الشمال.", r: [50, 82, 22, 8] }
+    { n: "The focal spot", j: "The focal spot at the top.", r: [20, 4, 30, 10] },
+    { n: "The object", j: "The object being imaged.", r: [44, 4, 12, 18] },
+    { n: "The shadow", j: "The shadow of the object on the film is wider than the object: that is geometric unsharpness.", r: [34, 28, 14, 16] },
+    { n: "The film", j: "The film at the base.", r: [50, 20, 16, 8] },
+    { n: "Drip lines", j: "Lines that look like a run of solution: developer on the crossover rollers.", r: [46, 40, 22, 18] },
+    { n: "Horizontal lines", j: "Horizontal lines = hesitation marks, when the film stops for a moment in the processor.", r: [16, 64, 32, 10] },
+    { n: "The caption", j: "It gives two causes: solution running down the film, and the film stopping in the processor.", r: [16, 72, 22, 10] },
+    { n: "Artifact marks", j: "Spots and splashes from chemical processing that block out the anatomy.", r: [50, 82, 22, 8] }
   ] },
   "tech10_43.webp": { parts: [
-    { n: "قمة الرئة", j: "قمة الرئة أعلى الفيلم الجانبي.", r: [28, 6, 32, 10] },
-    { n: "القص", j: "القص في المقدمة.", r: [64, 22, 16, 14] },
-    { n: "الفقارات", j: "الفقارات الصدرية ورا، والكثافة بتقل من فوق لتحت.", r: [14, 40, 24, 22] },
-    { n: "منطقة الهيلر", j: "الدايرة المتقطعة على الهيلر: الجذع الرئوي والقصبات.", r: [38, 28, 22, 16] },
-    { n: "القلب", j: "القلب في المقدمة تحت القص.", r: [60, 44, 20, 18] },
-    { n: "الحجاب", j: "الحجاب: اليمين بيكمل لحد الصدر قدام، والشمال بيقف عند حد القلب.", r: [18, 72, 32, 10] },
-    { n: "الزوايا", j: "الزوايا الضلعية الحجابية ورا.", r: [16, 84, 32, 10] }
+    { n: "The lumbar spine", j: "The anatomy still shows in the middle, but the marks hide the detail.", r: [28, 6, 32, 10] },
+    { n: "Marks on the right", j: "The same marks on the other side.", r: [64, 22, 16, 14] },
+    { n: "Horizontal lines", j: "Horizontal lines = hesitation marks from the film stopping.", r: [14, 40, 24, 22] },
+    { n: "A prosthetic joint", j: "A hip prosthesis, and the lines run along the whole film.", r: [38, 28, 22, 16] },
+    { n: "Marks on the film", j: "The arrows point to faults: lines and spots on the film itself.", r: [60, 44, 20, 18] },
+    { n: "The fingers", j: "An image of fingers, and the faults run along the bones.", r: [18, 72, 32, 10] },
+    { n: "A brown tone", j: "The brown tone = dichroic stain from retained thiosulphate (hypo retention).", r: [16, 84, 32, 10] }
   ] },
   "tech10_12.webp": { parts: [
-    { n: "فيلم فاتح", j: "قليل الفوتونات: أجسام الفقرات مش باينة من ورا القلب.", r: [0, 0, 34, 62] },
-    { n: "فيلم وسط", j: "الفقرات بتبان بالعافية.", r: [26, 10, 32, 66] },
-    { n: "فيلم مناسب", j: "الاختراق الكافي: أجسام الفقرات بتبان من ورا القلب.", r: [48, 22, 52, 78] }
+    { n: "The lungs", j: "The lungs, and the faults prevent full assessment.", r: [0, 0, 34, 62] },
+    { n: "The arrow", j: "The arrow points to a small mark on the edge of the calcaneus, one of the examples of artefacts.", r: [26, 10, 32, 66] },
+    { n: "The calcaneus", j: "The calcaneus, and the mark the arrow points at is the fault in the film.", r: [48, 22, 52, 78] }
   ] },
   "tech10_28.webp": { parts: [
-    { n: "الوريد الأجوف العلوي", j: "الحد الأيمن فوق = الوريد الأجوف العلوي.", r: [34, 10, 14, 22] },
-    { n: "الأذين الأيمن", j: "الحد الأيمن تحت = الأذين الأيمن.", r: [18, 46, 18, 18] },
-    { n: "البطين الأيمن", j: "البطين الأيمن في المقدمة، ومش بيعمل حد في الصورة الأمامية.", r: [34, 50, 28, 28] },
-    { n: "الحد الشمال", j: "الحد الشمال = البطين الأيسر.", r: [60, 46, 14, 22] },
-    { n: "القوس الأبهري", j: "القوس الأبهري أعلى الحد الشمال.", r: [52, 16, 20, 10] },
-    { n: "الجذع الرئوي", j: "الجذع الرئوي تحت القوس.", r: [52, 26, 20, 8] },
-    { n: "الزائدة الأذينية", j: "الزائدة الأذينية الشمال تحت الجذع الرئوي.", r: [52, 34, 20, 8] },
-    { n: "قمة القلب", j: "قمة القلب = البطين الأيسر.", r: [56, 64, 24, 10] }
+    { n: "The lung apex", j: "The lung apex at the top of the cage, under the clavicle.", r: [34, 10, 14, 22] },
+    { n: "The trachea", j: "The trachea in the middle, and its slight tilt to the right is normal.", r: [18, 46, 18, 18] },
+    { n: "The right border", j: "The right border of the heart: the superior vena cava above and the right atrium below.", r: [34, 50, 28, 28] },
+    { n: "The aortic arch", j: "The aortic arch makes a knob on the left side.", r: [60, 46, 14, 22] },
+    { n: "The heart", j: "The heart: the left border of the left ventricle, and the apex below.", r: [52, 16, 20, 10] },
+    { n: "The right hemidiaphragm", j: "The right hemidiaphragm is 1 to 1.5 cm higher than the left.", r: [52, 26, 20, 8] },
+    { n: "The costophrenic angle", j: "The costophrenic angle must be sharp.", r: [52, 34, 20, 8] },
+    { n: "Gastric gas", j: "A bubble of gas under the left hemidiaphragm.", r: [56, 64, 24, 10] }
   ] },
   "tech10_30.webp": { parts: [
-    { n: "النهايات الإنسية", j: "النهاية الإنسية للترقوة يمين وشمال، والمسافة للشوكة لازم تكون متساوية.", r: [4, 26, 22, 28] },
-    { n: "الخط", j: "الخط بين النهايتين بيبين المسافتين.", r: [20, 28, 60, 20] },
-    { n: "الشوكة", j: "الشوكة في النص؛ لو قرّبت من ترقوة يبقى فيه دوران والرئة في الناحية دي تبان أغمق.", r: [42, 18, 16, 62] }
+    { n: "The lung apex", j: "The lung apex at the top of the lateral film.", r: [4, 26, 22, 28] },
+    { n: "The sternum", j: "The sternum in front.", r: [20, 28, 60, 20] },
+    { n: "The vertebrae", j: "The thoracic vertebrae behind, and the density falls from top to bottom.", r: [42, 18, 16, 62] }
   ] },
   "tech11_27.webp": { parts: [
-    { n: "التجويف الأنفي", j: "التجويف الأنفي فوق، بيسخّن ويرطّب الهوا.", r: [20, 8, 22, 12] },
-    { n: "البلعوم", j: "البلعوم أنبوبة عضلية مشتركة بين التنفس والهضم.", r: [40, 16, 18, 14] },
-    { n: "الحنجرة", j: "الحنجرة من C4 لـ C6، صندوق الصوت.", r: [40, 28, 18, 10] },
-    { n: "القصبة", j: "القصبة حلقات غضروفية على شكل C من C6 لحد الكارينا.", r: [40, 34, 16, 16] },
-    { n: "الرئة اليمين", j: "الرئة اليمين 3 فصوص.", r: [16, 44, 22, 26] },
-    { n: "الفص الأوسط", j: "الفص الأوسط موجود في اليمين بس.", r: [16, 64, 22, 10] },
-    { n: "الرئة الشمال", j: "الشمال فصين بس.", r: [60, 44, 22, 26] },
-    { n: "القلب", j: "القلب في المنصف الأوسط.", r: [44, 64, 20, 14] }
+    { n: "The hilar region", j: "The dotted circle on the hilum: the pulmonary trunk and the bronchi.", r: [20, 8, 22, 12] },
+    { n: "The heart", j: "The heart in front, under the sternum.", r: [40, 16, 18, 14] },
+    { n: "The diaphragm", j: "The diaphragm: the right continues to the front of the chest, and the left stops at the border of the heart.", r: [40, 28, 18, 10] },
+    { n: "The angles", j: "The costophrenic angles behind.", r: [40, 34, 16, 16] },
+    { n: "A light film", j: "Too few photons: the vertebral bodies do not show through the heart.", r: [16, 44, 22, 26] },
+    { n: "A middling film", j: "The vertebrae barely show.", r: [16, 64, 22, 10] },
+    { n: "An adequate film", j: "Enough penetration: the vertebral bodies show through the heart.", r: [60, 44, 22, 26] },
+    { n: "The superior vena cava", j: "The right border above = the superior vena cava.", r: [44, 64, 20, 14] }
   ] },
   "tech11_4.webp": { parts: [
-    { n: "التجويف الأنفي", j: "الجزء العلوي: الأنف والتجويف الأنفي.", r: [40, 6, 20, 12] },
-    { n: "الحنجرة", j: "الحنجرة بين البلعوم والقصبة.", r: [44, 26, 12, 8] },
-    { n: "القصبة", j: "القصبة بحلقات C، وبتنقسم لشعبتين.", r: [44, 32, 12, 18] },
-    { n: "الشجرة الشعبية", j: "الشجرة الشعبية جوه الرئة.", r: [40, 46, 20, 22] },
-    { n: "الرئة", j: "الرئتين: تبادل الأكسجين وثاني أكسيد الكربون.", r: [22, 44, 22, 26] },
-    { n: "الحجاب الحاجز", j: "الحجاب بيفصل الصدر عن البطن، وبينقبض في الشهيق.", r: [26, 78, 46, 16] }
+    { n: "The right atrium", j: "The right border below = the right atrium.", r: [40, 6, 20, 12] },
+    { n: "The right ventricle", j: "The right ventricle lies in front and forms no border on the frontal image.", r: [44, 26, 12, 8] },
+    { n: "The left border", j: "The left border = the left ventricle.", r: [44, 32, 12, 18] },
+    { n: "The aortic arch", j: "The aortic arch at the top of the left border.", r: [40, 46, 20, 22] },
+    { n: "The pulmonary trunk", j: "The pulmonary trunk under the arch.", r: [22, 44, 22, 26] },
+    { n: "The atrial appendage", j: "The left atrial appendage under the pulmonary trunk.", r: [26, 78, 46, 16] }
   ] },
   "tech11_11.webp": { parts: [
-    { n: "التجويف الأنفي", j: "البلعوم الأنفي: هوا بس.", r: [10, 8, 50, 20] },
-    { n: "سقف الحلق", j: "سقف الحلق بيفصل الأنف عن الفم.", r: [28, 30, 34, 10] },
-    { n: "الفم واللسان", j: "البلعوم الفموي: هوا وأكل.", r: [14, 40, 40, 26] },
-    { n: "لسان المزمار", j: "لسان المزمار بيقفل الحنجرة وقت البلع.", r: [40, 54, 14, 10] },
-    { n: "الحنجرة", j: "الحنجرة C4-C6.", r: [44, 62, 16, 14] },
-    { n: "القصبة", j: "حلقات القصبة تحت الحنجرة.", r: [50, 76, 16, 20] },
-    { n: "الفقارات", j: "الفقارات العنقية ورا.", r: [78, 8, 18, 84] }
+    { n: "The cardiac apex", j: "The cardiac apex = the left ventricle.", r: [10, 8, 50, 20] },
+    { n: "The medial ends", j: "The medial end of each clavicle, right and left, and the distance to the spinous process must be equal.", r: [28, 30, 34, 10] },
+    { n: "The line", j: "The line between the two ends shows the two distances.", r: [14, 40, 40, 26] },
+    { n: "The spinous process", j: "The spinous process in the middle; if it comes close to one clavicle there is rotation, and the lung on that side shows darker.", r: [40, 54, 14, 10] },
+    { n: "The nasal cavity", j: "The nasal cavity above, which warms and moistens the air.", r: [44, 62, 16, 14] },
+    { n: "The pharynx", j: "The pharynx, a muscular tube shared by breathing and digestion.", r: [50, 76, 16, 20] },
+    { n: "The larynx", j: "The larynx from C4 to C6, the voice box.", r: [78, 8, 18, 84] }
   ] },
   "tech11_24.webp": { parts: [
-    { n: "شهيق", j: "الشهيق: الحجاب بينقبض وينزل، الصدر يتوسع والهوا يدخل.", r: [0, 0, 50, 14] },
-    { n: "زفير", j: "الزفير: الحجاب يرتخي ويطلع، والهوا يخرج.", r: [52, 0, 48, 14] },
-    { n: "الحجاب في الشهيق", j: "الحجاب نزل واتسطح.", r: [8, 70, 34, 16] },
-    { n: "الحجاب في الزفير", j: "الحجاب طلع لشكله المقوّس.", r: [58, 70, 34, 14] },
-    { n: "الضلوع", j: "الضلوع بتتحرك مع التنفس.", r: [0, 20, 12, 50] }
+    { n: "The trachea", j: "The trachea, C-shaped cartilage rings from C6 to the carina.", r: [0, 0, 50, 14] },
+    { n: "The right lung", j: "The right lung has 3 lobes.", r: [52, 0, 48, 14] },
+    { n: "The middle lobe", j: "The middle lobe exists in the right lung only.", r: [8, 70, 34, 16] },
+    { n: "The left lung", j: "The left has two lobes only.", r: [58, 70, 34, 14] },
+    { n: "The heart", j: "The heart in the middle mediastinum.", r: [0, 20, 12, 50] }
   ] },
   "tech12_20.webp": { parts: [
-    { n: "الخط المركزي", j: "الخط المركزي لازم يعدي في نص المسافة بين الترقوتين.", r: [46, 8, 10, 52] },
-    { n: "النهاية الإنسية", j: "المسافة بين النهاية الإنسية للترقوة والخط المركزي مش متساوية = دوران.", r: [22, 14, 24, 16] },
-    { n: "الكابشن", j: "الكابشن: الفيلم مش متمركز والمسافات غير متساوية.", r: [24, 80, 52, 12] }
+    { n: "The nasal cavity", j: "The upper part: the nose and the nasal cavity.", r: [46, 8, 10, 52] },
+    { n: "The larynx", j: "The larynx between the pharynx and the trachea.", r: [22, 14, 24, 16] },
+    { n: "The trachea", j: "The trachea with C rings, and it divides into two bronchi.", r: [24, 80, 52, 12] }
   ] },
   "tech12_17.webp": { parts: [
-    { n: "الضلوع الخلفية", j: "الضلوع الخلفية: لازم 10 باينة في الشهيق الكامل.", r: [4, 16, 30, 66] },
-    { n: "الضلوع الأمامية", j: "الضلوع الأمامية: 6 كفاية للشهيق الكامل.", r: [58, 22, 28, 58] },
-    { n: "العدّ", j: "الأرقام هي عدّ الضلوع على الفيلم.", r: [6, 6, 24, 20] }
+    { n: "The bronchial tree", j: "The bronchial tree inside the lung.", r: [4, 16, 30, 66] },
+    { n: "The lung", j: "The lungs: exchange of oxygen and carbon dioxide.", r: [58, 22, 28, 58] },
+    { n: "The diaphragm", j: "The diaphragm separates the chest from the abdomen, and it contracts on inspiration.", r: [6, 6, 24, 20] }
   ] },
   "tech12_4.webp": { parts: [
-    { n: "التجويف الأنفي", j: "التجويف الأنفي أول الطريق.", r: [40, 6, 20, 12] },
-    { n: "التجويف الفموي", j: "التجويف الفموي تحت الأنف.", r: [40, 20, 18, 10] },
-    { n: "الحنجرة", j: "الحنجرة بين البلعوم والقصبة.", r: [44, 26, 12, 8] },
-    { n: "القصبة", j: "القصبة وبتنقسم لشعبتين.", r: [44, 32, 12, 18] },
-    { n: "الرئتين", j: "الرئتين، وحواليهم الغشاء الجنبي.", r: [22, 44, 22, 26] },
-    { n: "الحجاب الحاجز", j: "الحجاب الحاجز تحت الرئتين.", r: [26, 78, 46, 16] }
+    { n: "The nasal cavity", j: "The nasopharynx: air only.", r: [40, 6, 20, 12] },
+    { n: "The palate", j: "The palate separates the nose from the mouth.", r: [40, 20, 18, 10] },
+    { n: "The mouth and tongue", j: "The oropharynx: air and food.", r: [44, 26, 12, 8] },
+    { n: "The epiglottis", j: "The epiglottis closes the larynx during swallowing.", r: [44, 32, 12, 18] },
+    { n: "The larynx", j: "The larynx, C4 to C6.", r: [22, 44, 22, 26] },
+    { n: "The trachea", j: "The tracheal rings below the larynx.", r: [26, 78, 46, 16] }
   ] },
   "tech12_14.webp": { parts: [
-    { n: "الرئة اليمين", j: "التفاصيل في الرئة ضعيفة، فالتقييم صعب.", r: [6, 14, 40, 52] },
-    { n: "منطقة فاتحة", j: "منطقة فاتحة من غير تفاصيل تشريحية، بتمنع تقييم الجزء ده.", r: [0, 66, 42, 34] }
+    { n: "The vertebrae", j: "The cervical vertebrae behind.", r: [6, 14, 40, 52] },
+    { n: "Inspiration", j: "Inspiration: the diaphragm contracts and descends, the chest expands and air enters.", r: [0, 66, 42, 34] }
   ] },
   "tech12_22.webp": { parts: [
-    { n: "فقدان حد القلب", j: "فقدان حد القلب الأيمن = علامة على كونسوليديشين ملاصق للقلب.", r: [44, 66, 32, 10] },
-    { n: "الكونسوليديشين", j: "منطقة بيضا في الفص الأوسط الأيمن.", r: [28, 78, 32, 10] },
-    { n: "الرئة الشمال", j: "الرئة الشمال للمقارنة.", r: [58, 28, 26, 32] }
+    { n: "Expiration", j: "Expiration: the diaphragm relaxes and rises, and air leaves.", r: [44, 66, 32, 10] },
+    { n: "The diaphragm on inspiration", j: "The diaphragm has descended and flattened.", r: [28, 78, 32, 10] },
+    { n: "The diaphragm on expiration", j: "The diaphragm has risen back to its domed shape.", r: [58, 28, 26, 32] }
   ] },
   "tech12_23.webp": { parts: [
-    { n: "لوح الكتف", j: "لوح الكتف لازم يتزحزح برا الرئة؛ لو غطيها يبقى خطأ وضعية.", r: [2, 24, 26, 16] },
-    { n: "الترقوة", j: "الترقوة، والمفروض الترقوتين في مستوى واحد.", r: [56, 12, 28, 12] },
-    { n: "الضلع", j: "الضلوع.", r: [60, 32, 26, 12] },
-    { n: "الفقارة", j: "الفقارات الصدرية لازم تبان من ورا القلب.", r: [38, 48, 26, 14] }
+    { n: "The ribs", j: "The ribs move with breathing.", r: [2, 24, 26, 16] },
+    { n: "The midline", j: "The midline must pass through the middle of the distance between the two clavicles.", r: [56, 12, 28, 12] },
+    { n: "The medial end", j: "The distance between the medial end of the clavicle and the midline is unequal = rotation.", r: [60, 32, 26, 12] },
+    { n: "The caption", j: "The caption: the film is not centred and the distances are unequal.", r: [38, 48, 26, 14] }
   ] },
   "tech13_29.webp": { parts: [
-    { n: "المعالم من الجانب", j: "من الجانب: صماخ الأذن، الزاوية، الجلابيلا.", r: [2, 20, 46, 56] },
-    { n: "المعالم من قدام", j: "من قدام: الجلابيلا والنازيون والحجاج.", r: [50, 20, 44, 56] },
-    { n: "القائمة", j: "سبعة معالم أساسية لوضعية الجمجمة.", r: [2, 72, 44, 26] }
+    { n: "The posterior ribs", j: "The posterior ribs: 10 must show on full inspiration.", r: [2, 20, 46, 56] },
+    { n: "The anterior ribs", j: "The anterior ribs: 6 is enough for full inspiration.", r: [50, 20, 44, 56] },
+    { n: "The count", j: "The numbers are the count of the ribs on the film.", r: [2, 72, 44, 26] }
   ] },
   "tech13_30.webp": { parts: [
-    { n: "الرسم الجانبي", j: "جانبي: القمة، الإينيون، صماخ الأذن، الزاوية الخارجية للعين.", r: [4, 10, 44, 50] },
-    { n: "الرسم الأمامي", j: "أمامي: تحت الحجاج، النازيون، الجلابيلا.", r: [50, 10, 44, 50] },
-    { n: "المفتاح", j: "المفتاح بيسمّي كل رقم.", r: [4, 66, 46, 30] }
+    { n: "The nasal cavity", j: "The nasal cavity is the first of the airway.", r: [4, 10, 44, 50] },
+    { n: "The oral cavity", j: "The oral cavity below the nose.", r: [50, 10, 44, 50] },
+    { n: "The larynx", j: "The larynx between the pharynx and the trachea.", r: [4, 66, 46, 30] }
   ] },
   "tech13_36.webp": { parts: [
-    { n: "خط الجلابيلا", j: "GML: من الجلابيلا لصماخ الأذن.", r: [8, 18, 46, 10] },
-    { n: "خط الحجاج الصماخي", j: "OML: من الزاوية الخارجية للعين لمركز صماخ الأذن، وهو خط الأساس الأصلي.", r: [8, 32, 46, 8] },
-    { n: "خط ريد", j: "IOML = خط ريد القديم: من الحد السفلي للحجاج لصماخ الأذن.", r: [6, 42, 44, 10] },
-    { n: "صماخ الأذن", j: "EAM: النقطة اللي الخطوط بتتجمع عندها.", r: [58, 42, 26, 12] },
-    { n: "الإينيون", j: "الإينيون: البروز القذالي الخارجي.", r: [84, 38, 14, 12] }
+    { n: "The trachea", j: "The trachea, which divides into two bronchi.", r: [8, 18, 46, 10] },
+    { n: "The lungs", j: "The lungs, with the pleura around them.", r: [8, 32, 46, 8] },
+    { n: "The diaphragm", j: "The diaphragm below the lungs.", r: [6, 42, 44, 10] },
+    { n: "The right lung", j: "The detail in the lung is poor, so assessment is difficult.", r: [58, 42, 26, 12] },
+    { n: "A light area", j: "A light area with no anatomical detail, which prevents assessment of this part.", r: [84, 38, 14, 12] }
   ] },
   "tech13_39.webp": { parts: [
-    { n: "من غير وسادة", j: "من غير وسادة الرقبة مش مفرودة كفاية.", r: [2, 8, 46, 62] },
-    { n: "بوسادة", j: "بالوسادة الراس بيتعدل وخط الأساس يستقيم.", r: [52, 8, 46, 62] },
-    { n: "الخط الأحمر", j: "الخط الأحمر = خط الأساس، لازم يبقى عمودي على الفيلم.", r: [14, 18, 32, 22] }
+    { n: "Loss of the heart border", j: "Loss of the right heart border = a sign of consolidation next to the heart.", r: [2, 8, 46, 62] },
+    { n: "The consolidation", j: "A white area in the right middle lobe.", r: [52, 8, 46, 62] },
+    { n: "The left lung", j: "The left lung for comparison.", r: [14, 18, 32, 22] }
   ] },
   "tech13_40.webp": { parts: [
-    { n: "من غير سند", j: "الخط بين العينين مايل، يبقى الراس مش مستوي.", r: [2, 6, 46, 72] },
-    { n: "بسند", j: "بسند صغير تحت الراس الخط بقى عمودي على الفيلم.", r: [52, 6, 46, 72] },
-    { n: "الخط الأحمر", j: "الخط الأحمر = خط ما بين العينين.", r: [16, 20, 28, 24] }
+    { n: "The scapula", j: "The scapula must be moved out of the lung; if it covers it, that is a positioning fault.", r: [2, 6, 46, 72] },
+    { n: "The clavicle", j: "The clavicle, and the two clavicles should be at one level.", r: [52, 6, 46, 72] },
+    { n: "The rib", j: "The ribs.", r: [16, 20, 28, 24] }
   ] },
   "tech13_41.webp": { parts: [
-    { n: "من غير وسادة", j: "الرقبة مش مفرودة كفاية فالخط مايل.", r: [2, 4, 46, 74] },
-    { n: "بوسادة تحت الرقبة", j: "الوسادة بتفرش الرقبة والخط يستقيم.", r: [52, 4, 46, 74] },
-    { n: "الخط الأحمر", j: "الخط الأحمر = اتجاه الشعاع بالنسبة لخط الأساس.", r: [10, 2, 26, 18] }
+    { n: "The vertebra", j: "The thoracic vertebrae must show through the heart.", r: [2, 4, 46, 74] },
+    { n: "Landmarks from the side", j: "From the side: the ear canal, the angle, the glabella.", r: [52, 4, 46, 74] },
+    { n: "Landmarks from the front", j: "From the front: the glabella, the nasion and the orbit.", r: [10, 2, 26, 18] }
   ] },
   "tech13_42.webp": { parts: [
-    { n: "على مسند", j: "الراس على مسند، والخط بين العينين عمودي.", r: [2, 4, 44, 84] },
-    { n: "على الترابيزة", j: "الراس على الترابيزة مباشرة.", r: [52, 4, 46, 84] },
-    { n: "الخط الأحمر", j: "خط ما بين العينين لازم يبقى عمودي على الفيلم.", r: [26, 18, 14, 32] }
+    { n: "The list", j: "Seven basic landmarks for skull positioning.", r: [2, 4, 44, 84] },
+    { n: "The lateral diagram", j: "Lateral: the vertex, the inion, the ear canal, the outer canthus.", r: [52, 4, 46, 84] },
+    { n: "The frontal diagram", j: "Frontal: the infraorbital point, the nasion, the glabella.", r: [26, 18, 14, 32] }
   ] },
   "tech14_4.webp": { parts: [
-    { n: "الوضع", j: "الوضع: الراس لاترال حقيقي، والشعاع بيتظبط على مستوى خط الأساس.", r: [0, 6, 34, 88] },
-    { n: "الفيلم", j: "الفيلم اللاترال: الجمجمة كلها من غير ميل أو دوران.", r: [36, 4, 62, 86] },
-    { n: "الكابشن", j: "الكابشن بيوصف حالة: استئصال جراحي للعظم الجبهي.", r: [36, 88, 62, 10] }
+    { n: "The key", j: "The key names each number.", r: [0, 6, 34, 88] },
+    { n: "The glabellomeatal line", j: "GML: from the glabella to the ear canal.", r: [36, 4, 62, 86] },
+    { n: "The orbitomeatal line", j: "OML: from the outer canthus to the centre of the ear canal, and it is the original baseline.", r: [36, 88, 62, 10] }
   ] },
   "tech14_11.webp": { parts: [
-    { n: "الثقبة العظمى", j: "الثقبة العظمى في النص = دليل على وضعية سليمة.", r: [38, 54, 26, 12] },
-    { n: "الهرم الصخري", j: "الهرم الصخري للعظم الصدغي.", r: [20, 50, 28, 12] },
-    { n: "ظهر السرج", j: "ظهر السرج التركي بيتسقط جوه الثقبة العظمى في التاون.", r: [42, 64, 28, 10] },
-    { n: "العظم القذالي", j: "العظم القذالي.", r: [10, 28, 30, 12] },
-    { n: "العظم الجداري", j: "العظم الجداري.", r: [52, 18, 28, 12] }
+    { n: "Reid's line", j: "IOML = the old Reid's line: from the lower orbital margin to the ear canal.", r: [38, 54, 26, 12] },
+    { n: "The ear canal", j: "EAM: the point where the lines meet.", r: [20, 50, 28, 12] },
+    { n: "The inion", j: "The inion: the external occipital protuberance.", r: [42, 64, 28, 10] },
+    { n: "Without a pad", j: "Without a pad the neck is not extended enough.", r: [10, 28, 30, 12] },
+    { n: "With a pad", j: "With the pad the head is set right and the baseline straightens.", r: [52, 18, 28, 12] }
   ] },
   "tech14_16.webp": { parts: [
-    { n: "الحاجز الأنفي", j: "الحاجز الأنفي في النص.", r: [26, 12, 20, 10] },
-    { n: "الجيب الوتدي", j: "الجيب الوتدي في النص.", r: [40, 34, 18, 10] },
-    { n: "الثقبة البيضية", j: "الثقبة البيضية والمدورة.", r: [22, 32, 20, 10] },
-    { n: "الهرم الصخري", j: "الهرم الصخري.", r: [22, 50, 22, 10] },
-    { n: "الثقبة العظمى", j: "الثقبة العظمى في النص تحت.", r: [40, 60, 24, 10] },
-    { n: "النتوء الخشائي", j: "النتوء الخشائي.", r: [12, 64, 22, 10] },
-    { n: "الفك السفلي", j: "الفك السفلي.", r: [58, 30, 26, 10] },
-    { n: "الكابشن", j: "SMV: الشعاع عمودي على خط IOML.", r: [20, 88, 60, 10] }
+    { n: "The red line", j: "The red line = the baseline, which must be perpendicular to the film.", r: [26, 12, 20, 10] },
+    { n: "Without support", j: "The interpupillary line is tilted, so the head is not level.", r: [40, 34, 18, 10] },
+    { n: "With support", j: "With a small support under the head the line is now perpendicular to the film.", r: [22, 32, 20, 10] },
+    { n: "The red line", j: "The red line = the interpupillary line.", r: [22, 50, 22, 10] },
+    { n: "Without a pad", j: "The neck is not extended enough, so the line is tilted.", r: [40, 60, 24, 10] },
+    { n: "With a pad under the neck", j: "The pad extends the neck and the line straightens.", r: [12, 64, 22, 10] },
+    { n: "The red line", j: "The red line = the direction of the beam relative to the baseline.", r: [58, 30, 26, 10] },
+    { n: "On a support", j: "The head is on a support, and the interpupillary line is perpendicular.", r: [20, 88, 60, 10] }
   ] },
   "tech14_20.webp": { parts: [
-    { n: "فيلم أول", j: "SMV سليم: المسافة من حد الجمجمة للمفصل الفكي متساوية.", r: [0, 4, 48, 92] },
-    { n: "فيلم تاني", j: "SMV مايل: المسافات مش متساوية = tilt.", r: [52, 4, 48, 92] }
+    { n: "On the table", j: "The head lies directly on the table.", r: [0, 4, 48, 92] },
+    { n: "The red line", j: "The interpupillary line must be perpendicular to the film.", r: [52, 4, 48, 92] }
   ] },
   "tech14_21.webp": { parts: [
-    { n: "فيلم أول", j: "SMV بتمدد أقل للرقبة.", r: [0, 6, 46, 88] },
-    { n: "فيلم تاني", j: "SMV بتمدد أكتر، فالقاعدة بتفتح.", r: [52, 6, 48, 88] }
+    { n: "Positioning", j: "Positioning: the head in a true lateral, and the beam is set at the level of the baseline.", r: [0, 6, 46, 88] },
+    { n: "The film", j: "The lateral film: the whole skull, with no tilt or rotation.", r: [52, 6, 48, 88] }
   ] },
   "tech14_37.webp": { parts: [
-    { n: "الجيب الجبهي", j: "الجيب الجبهي فوق.", r: [40, 14, 30, 10] },
-    { n: "الخلايا الغربالية", j: "الخلايا الغربالية في النص.", r: [16, 24, 26, 10] },
-    { n: "الجيب الفكي", j: "الجيب الفكي: أكبر جيب، وحدوده لازم تبان.", r: [52, 42, 30, 12] },
-    { n: "الوجنة", j: "عظم الوجنة.", r: [6, 46, 24, 12] },
-    { n: "الهرم الصخري", j: "الهرم الصخري: لازم يبان تحت الجيب الفكي في الووترز.", r: [56, 62, 28, 10] },
-    { n: "الكابشن", j: "ووترز: OML بزاوية 37 درجة مع الفيلم.", r: [14, 88, 72, 10] }
+    { n: "The caption", j: "The caption describes a case: surgical excision of the frontal bone.", r: [40, 14, 30, 10] },
+    { n: "The foramen magnum", j: "The foramen magnum in the middle = proof of correct positioning.", r: [16, 24, 26, 10] },
+    { n: "The petrous pyramid", j: "The petrous pyramid of the temporal bone.", r: [52, 42, 30, 12] },
+    { n: "The dorsum sellae", j: "The dorsum sellae is projected inside the foramen magnum in the Towne view.", r: [6, 46, 24, 12] },
+    { n: "The occipital bone", j: "The occipital bone.", r: [56, 62, 28, 10] },
+    { n: "The parietal bone", j: "The parietal bone.", r: [14, 88, 72, 10] }
   ] },
   "tech14_40.webp": { parts: [
-    { n: "الحاجز الأنفي", j: "الحاجز الأنفي العظمي في النص.", r: [44, 10, 16, 34] },
-    { n: "الجيب الفكي", j: "الجيب الفكي من الناحية.", r: [68, 24, 28, 12] },
-    { n: "الجيب الوتدي", j: "الجيب الوتدي في النص.", r: [10, 44, 30, 12] },
-    { n: "القوس الوجنية", j: "القوس الوجنية.", r: [4, 52, 24, 12] },
-    { n: "الفك السفلي", j: "الفك السفلي.", r: [68, 38, 28, 12] }
+    { n: "The nasal septum", j: "The nasal septum in the middle.", r: [44, 10, 16, 34] },
+    { n: "The sphenoid sinus", j: "The sphenoid sinus in the middle.", r: [68, 24, 28, 12] },
+    { n: "The foramen ovale", j: "The foramen ovale and the foramen rotundum.", r: [10, 44, 30, 12] },
+    { n: "The petrous pyramid", j: "The petrous pyramid.", r: [4, 52, 24, 12] },
+    { n: "The foramen magnum", j: "The foramen magnum in the middle, below.", r: [68, 38, 28, 12] }
   ] },
   "tech15_4.webp": { parts: [
-    { n: "الجيب الجبهي", j: "الجيب الجبهي فوق الحجاج، في العظم الجبهي.", r: [39, 9, 12, 14] },
-    { n: "الخلايا الغربالية", j: "الخلايا الغربالية خلايا صغيرة كتير بين العين والأنف.", r: [45, 19, 15, 15] },
-    { n: "الجيب الوتدي", j: "الجيب الوتدي جوّه جسم العظم الوتدي، وراء الغربالية.", r: [54, 24, 13, 14] },
-    { n: "الجيب الفكي", j: "الجيب الفكي أكبر الجيوب، تحت العين وفوق الأسنان.", r: [40, 41, 16, 12] },
-    { n: "الكيس الدمعي", j: "الكيس الدمعي جانب الأنف، مش جيب هوائي.", r: [40, 23, 6, 8] },
-    { n: "القرينة العلوية", j: "القرينة العلوية: لفة عظمية في سقف الأنف.", r: [45, 33, 14, 7] },
-    { n: "القرينة الوسطى", j: "القرينة الوسطى، تحتها بيفتح الجيب الفكي والغربالية.", r: [45, 40, 14, 7] },
-    { n: "القرينة السفلية", j: "القرينة السفلية أكبر قرينة، عظمة لوحدها.", r: [44, 46, 14, 7] },
-    { n: "التجويف الفموي", j: "التجويف الفموي، وسقفه الحنك الصلب.", r: [30, 58, 16, 14] }
+    { n: "The mastoid process", j: "The mastoid process.", r: [39, 9, 12, 14] },
+    { n: "The mandible", j: "The mandible.", r: [45, 19, 15, 15] },
+    { n: "The caption", j: "SMV: the beam is perpendicular to the IOML.", r: [54, 24, 13, 14] },
+    { n: "The first film", j: "A correct SMV: the distance from the skull edge to the temporomandibular joint is equal on both sides.", r: [40, 41, 16, 12] },
+    { n: "The second film", j: "A tilted SMV: the distances are unequal = tilt.", r: [40, 23, 6, 8] },
+    { n: "The first film", j: "SMV with less neck extension.", r: [45, 33, 14, 7] },
+    { n: "The second film", j: "SMV with more extension, so the base of the skull opens out.", r: [45, 40, 14, 7] },
+    { n: "The frontal sinus", j: "The frontal sinus above.", r: [44, 46, 14, 7] },
+    { n: "The ethmoid air cells", j: "The ethmoid air cells in the middle.", r: [30, 58, 16, 14] }
   ] },
   "tech15_7.webp": { parts: [
-    { n: "الجيب الجبهي", j: "الجيب الجبهي: أكبر الجيوب اختلافًا من واحد للتاني.", r: [1, 13, 40, 11] },
-    { n: "الاختلاف", j: "شكله وحجمه مختلف في كل إنسان، زي البصمة.", r: [2, 29, 86, 11] },
-    { n: "بيغيب في 5%", j: "بيغيب خالص في 5% من الناس.", r: [2, 54, 80, 9] },
-    { n: "شكل L", j: "شكله تقريبًا زي حرف L.", r: [2, 66, 55, 9] }
+    { n: "The maxillary sinus", j: "The maxillary sinus: the largest sinus, and its borders must show.", r: [1, 13, 40, 11] },
+    { n: "The zygoma", j: "The zygomatic bone.", r: [2, 29, 86, 11] },
+    { n: "The petrous pyramid", j: "The petrous pyramid: it must show under the maxillary sinus in the Waters view.", r: [2, 54, 80, 9] },
+    { n: "The caption", j: "Waters: the OML at 37 degrees to the film.", r: [2, 66, 55, 9] }
   ] },
   "tech15_9.webp": { parts: [
-    { n: "الوضع", j: "الراس لاترال، والجنب المهتم قريب من الفيلم.", r: [59, 20, 34, 28] },
-    { n: "الفيلم", j: "الفيلم: الجيوب متراكبة، والوتدي باين لوحده.", r: [59, 53, 34, 42] },
-    { n: "الـ CP", j: "الـ CP على الوجنة، في نص المسافة بين الزاوية الخارجية للعين وصماخ الأذن.", r: [1, 80, 56, 9] }
+    { n: "The nasal septum", j: "The bony nasal septum in the middle.", r: [59, 20, 34, 28] },
+    { n: "The maxillary sinus", j: "The maxillary sinus from the side.", r: [59, 53, 34, 42] },
+    { n: "The sphenoid sinus", j: "The sphenoid sinus in the middle.", r: [1, 80, 56, 9] }
   ] },
   "tech15_12.webp": { parts: [
-    { n: "الوضع", j: "الأنف والجبهة على الترابيزة والذقن مرفوع لفوق.", r: [59, 20, 34, 29] },
-    { n: "الفيلم", j: "كالدويل: الجيب الجبهي والخلايا الغربالية الأمامية.", r: [56, 53, 40, 42] },
-    { n: "الـ CP", j: "الـ CP بيخرج من النازيون.", r: [1, 80, 56, 9] }
+    { n: "The zygomatic arch", j: "The zygomatic arch.", r: [59, 20, 34, 29] },
+    { n: "The mandible", j: "The mandible.", r: [56, 53, 40, 42] },
+    { n: "The frontal sinus", j: "The frontal sinus above the orbit, in the frontal bone.", r: [1, 80, 56, 9] }
   ] },
   "tech15_14.webp": { parts: [
-    { n: "الوضع", j: "الرقبة مفرودة والراس مستندة على قمتها.", r: [52, 20, 44, 31] },
-    { n: "الفيلم", j: "الهرم الصخري والقناة السمعية الداخلية من الناحيتين.", r: [62, 53, 32, 42] },
-    { n: "الـ CP", j: "الـ CP في نص المسافة بين زاويتي الفك، 4 سم تحت الارتفاق.", r: [1, 84, 56, 9] }
+    { n: "The ethmoid air cells", j: "The ethmoid air cells are many small cells between the eye and the nose.", r: [52, 20, 44, 31] },
+    { n: "The sphenoid sinus", j: "The sphenoid sinus inside the body of the sphenoid bone, behind the ethmoids.", r: [62, 53, 32, 42] },
+    { n: "The maxillary sinus", j: "The maxillary sinus is the largest sinus, under the eye and above the teeth.", r: [1, 84, 56, 9] }
   ] },
   "tech16_27.webp": { parts: [
-    { n: "الإسقاط", j: "إسقاط PA للجمجمة، الشعاع عمودي 0 درجة.", r: [8, 5, 42, 12] },
-    { n: "الفيلم", j: "القحف كله باين، والأهرامات الصخرية مالية الحجاج = مفيش دوران.", r: [1, 13, 45, 75] },
-    { n: "الوضع واقف", j: "الجبهة والأنف لمسين الفيلم، والـ OML عمودي عليه.", r: [50, 3, 48, 54] },
-    { n: "من ناحية تانية", j: "نفس الوضع: الذقن مضموم والـ MSP على نص الباكي.", r: [50, 61, 48, 35] }
+    { n: "The lacrimal sac", j: "The lacrimal sac beside the nose; it is not an air sinus.", r: [8, 5, 42, 12] },
+    { n: "The superior concha", j: "The superior concha: a bony scroll in the roof of the nose.", r: [1, 13, 45, 75] },
+    { n: "The middle concha", j: "The middle concha, under which the maxillary and ethmoid sinuses open.", r: [50, 3, 48, 54] },
+    { n: "The inferior concha", j: "The inferior concha is the largest concha and a bone of its own.", r: [50, 61, 48, 35] }
   ] },
   "tech16_8.webp": { parts: [
-    { n: "العظم الجبهي", j: "العظم الجبهي قدام، وبيشيل الجيب الجبهي.", r: [10, 8, 22, 18] },
-    { n: "العظم الجداري", j: "العظم الجداري: أكبر عظمين في القحف.", r: [45, 5, 26, 20] },
-    { n: "العظم الوتدي", j: "الجناح الكبير للعظم الوتدي.", r: [32, 38, 11, 14] },
-    { n: "العظم الصدغي", j: "العظم الصدغي: فيه صماخ الأذن والناتئ الخشائي.", r: [57, 48, 17, 22] },
-    { n: "العظم القذالي", j: "العظم القذالي وراء، وفيه الثقبة العظمى.", r: [81, 45, 15, 22] },
-    { n: "الدرز الإكليلي", j: "الدرز الإكليلي بين الجبهي والجداري.", r: [41, 12, 9, 26] },
-    { n: "الناتئ الخشائي", j: "الناتئ الخشائي وراء الأذن.", r: [61, 71, 12, 10] },
-    { n: "الناتئ الإبري", j: "الناتئ الإبري رفيع ونازل من الصدغي.", r: [54, 79, 11, 10] }
+    { n: "The oral cavity", j: "The oral cavity, whose roof is the hard palate.", r: [10, 8, 22, 18] },
+    { n: "The frontal sinus", j: "The frontal sinus: the sinus that varies most from one person to another.", r: [45, 5, 26, 20] },
+    { n: "The variation", j: "Its shape and size differ in every person, like a fingerprint.", r: [32, 38, 11, 14] },
+    { n: "Absent in 5%", j: "It is absent altogether in 5% of people.", r: [57, 48, 17, 22] },
+    { n: "The L shape", j: "Its shape is roughly like the letter L.", r: [81, 45, 15, 22] },
+    { n: "Positioning", j: "The head is lateral, and the side of interest is close to the film.", r: [41, 12, 9, 26] },
+    { n: "The film", j: "The film: the sinuses overlap, and the sphenoid shows on its own.", r: [61, 71, 12, 10] },
+    { n: "The central ray", j: "The central ray on the zygoma, at the midpoint between the outer canthus and the ear canal.", r: [54, 79, 11, 10] }
   ] },
   "tech16_4.webp": { parts: [
-    { n: "عظام القحف", j: "8 عظام قحفية بتعمل صندوق بيحمي المخ.", r: [24, 14, 32, 26] },
-    { n: "عظام الوش", j: "14 عظمة وش: بتدي الشكل وتحمي بداية التنفس والهضم.", r: [18, 58, 28, 28] },
-    { n: "الفك السفلي", j: "الفك السفلي: العظمة الوحيدة المتحركة في الوش.", r: [20, 78, 18, 14] }
+    { n: "Positioning", j: "The nose and forehead are on the table and the chin is raised.", r: [24, 14, 32, 26] },
+    { n: "The film", j: "Caldwell: the frontal sinus and the anterior ethmoid cells.", r: [18, 58, 28, 28] },
+    { n: "The central ray", j: "The central ray exits at the nasion.", r: [20, 78, 18, 14] }
   ] },
   "tech16_11.webp": { parts: [
-    { n: "الغلابيلا", j: "الغلابيلا: النتوء الناعم بين الحاجبين.", r: [72, 33, 20, 10] },
-    { n: "الأخدود فوق الحجاج", j: "الأخدود فوق الحجاج، فوق العين.", r: [3, 33, 32, 14] },
-    { n: "الأكانثيون", j: "الأكانثيون: قاعدة الحاجز الأنفي، والـ CR بيخرج منه في ووترز.", r: [74, 58, 20, 10] },
-    { n: "نقطة الذقن", j: "نقطة الذقن: أعلى نقطة في منتصف الذقن.", r: [74, 75, 22, 10] }
+    { n: "Positioning", j: "The neck is extended and the head rests on its vertex.", r: [72, 33, 20, 10] },
+    { n: "The film", j: "The petrous pyramid and the internal auditory canal on both sides.", r: [3, 33, 32, 14] },
+    { n: "The central ray", j: "The central ray at the midpoint between the angles of the jaw, 4 cm below the symphysis.", r: [74, 58, 20, 10] },
+    { n: "The projection", j: "A PA projection of the skull, the beam perpendicular at 0 degrees.", r: [74, 75, 22, 10] }
   ] },
   "tech16_12.webp": { parts: [
-    { n: "القمة", j: "القمة: أعلى نقطة في القحف.", r: [78, 4, 18, 10] },
-    { n: "النازيون", j: "النازيون: التقاطع بين العظم الأنفي والجبهي.", r: [22, 35, 22, 10] },
-    { n: "الغلابيلا", j: "الغلابيلا: النتوء بين الحاجبين.", r: [3, 35, 20, 9] },
-    { n: "الأكانثيون", j: "الأكانثيون: قاعدة الأنف فوق الشفة.", r: [3, 55, 24, 9] },
-    { n: "الإنيون", j: "الإنيون: النتوء القذالي الخارجي.", r: [74, 60, 22, 10] },
-    { n: "الغونيون", j: "الغونيون: زاوية الفك السفلي، بتتلمس بسهولة.", r: [70, 70, 26, 10] },
-    { n: "نقطة الذقن", j: "نقطة الذقن: أعلى نتوء الذقن.", r: [3, 70, 24, 9] }
+    { n: "The film", j: "The whole vault shows, and the petrous pyramids fill the orbits = no rotation.", r: [78, 4, 18, 10] },
+    { n: "Standing position", j: "The forehead and nose touch the film, and the OML is perpendicular to it.", r: [22, 35, 22, 10] },
+    { n: "From the other side", j: "The same position: the chin tucked in and the MSP on the middle of the Bucky.", r: [3, 35, 20, 9] },
+    { n: "The frontal bone", j: "The frontal bone in front, and it carries the frontal sinus.", r: [3, 55, 24, 9] },
+    { n: "The parietal bone", j: "The parietal bone: the two largest bones of the vault.", r: [74, 60, 22, 10] },
+    { n: "The sphenoid bone", j: "The greater wing of the sphenoid bone.", r: [70, 70, 26, 10] },
+    { n: "The temporal bone", j: "The temporal bone: it holds the ear canal and the mastoid process.", r: [3, 70, 24, 9] }
   ] },
   "tech16_14.webp": { parts: [
-    { n: "المستوى الناصف", j: "المستوى الناصف لازم يبقى عمودي على منتصف الباكي.", r: [28, 3, 30, 10] },
-    { n: "خط ما بين الحدقتين", j: "خط ما بين الحدقتين: بيوازي الفيلم عشان مفيش ميل للراس.", r: [6, 44, 28, 10] }
+    { n: "The occipital bone", j: "The occipital bone behind, and it holds the foramen magnum.", r: [28, 3, 30, 10] },
+    { n: "The coronal suture", j: "The coronal suture between the frontal and parietal bones.", r: [6, 44, 28, 10] }
   ] },
   "tech17_7.webp": { parts: [
-    { n: "الانحناء العنقي", j: "العنقي مقعّر (لوردوز)، بيتكوّن لما الطفل يشيل راسه ويقعد.", r: [1, 14, 24, 12] },
-    { n: "الانحناء الصدري", j: "الصدري محدّب للخلف (كايفوز)، موجود من الولادة.", r: [1, 36, 24, 12] },
-    { n: "الانحناء القطني", j: "القطني مقعّر، بيتكوّن لما الطفل يمشي.", r: [1, 55, 24, 12] },
-    { n: "الانحناء العجزي", j: "العجزي محدّب، من الولادة.", r: [1, 78, 24, 12] },
-    { n: "الكايفوز", j: "الكايفوز: تحدّب صدري زايد.", r: [30, 49, 26, 10] },
-    { n: "اللوردوز", j: "اللوردوز: تقعّر قطني زايد.", r: [30, 71, 26, 10] }
+    { n: "The mastoid process", j: "The mastoid process behind the ear.", r: [1, 14, 24, 12] },
+    { n: "The styloid process", j: "The styloid process is slender and hangs down from the temporal bone.", r: [1, 36, 24, 12] },
+    { n: "The bones of the vault", j: "8 cranial bones make the box that protects the brain.", r: [1, 55, 24, 12] },
+    { n: "The bones of the face", j: "14 facial bones: they give the shape and protect the start of breathing and digestion.", r: [1, 78, 24, 12] },
+    { n: "The mandible", j: "The mandible: the only movable bone of the face.", r: [30, 49, 26, 10] },
+    { n: "The glabella", j: "The glabella: the smooth prominence between the eyebrows.", r: [30, 71, 26, 10] }
   ] },
   "tech17_9.webp": { parts: [
-    { n: "عمود طبيعي", j: "العمود الطبيعي بانحناءاته.", r: [18, 50, 20, 14] },
-    { n: "كايفوز", j: "الكايفوز: تحدّب زايد في الصدري.", r: [52, 50, 20, 14] },
-    { n: "لوردوز", j: "اللوردوز: تقعّر قطني زايد، بيبان في الحمل والسمنة.", r: [82, 40, 16, 22] }
+    { n: "The supraorbital notch", j: "The supraorbital notch, above the eye.", r: [18, 50, 20, 14] },
+    { n: "The acanthion", j: "The acanthion: the base of the nasal septum, and the central ray exits here in the Waters view.", r: [52, 50, 20, 14] },
+    { n: "The menton", j: "The menton: the highest point in the middle of the chin.", r: [82, 40, 16, 22] }
   ] },
   "tech17_4.webp": { parts: [
-    { n: "العنقية (7)", j: "7 فقرات عنقية، أولها الأطلس والمحور.", r: [2, 17, 24, 10] },
-    { n: "الصدرية (12)", j: "12 فقرة صدرية، كل واحدة ليها زوج ضلوع.", r: [2, 40, 24, 10] },
-    { n: "القطنية (5)", j: "5 فقرات قطنية، أجسامها أكبر وأتخن.", r: [2, 68, 24, 10] },
-    { n: "العجز", j: "العجز: 5 فقرات ملتحمة، جدار الحوض الخلفي.", r: [3, 85, 20, 8] },
-    { n: "العصعص", j: "العصعص: 3 لـ 5 فقرات ملتحمة، بقية الذيل.", r: [3, 92, 20, 7] },
-    { n: "الأقراص", j: "الأقراص: غضروف ليفي بين الفقرات بيستقبل الضغط.", r: [50, 46, 20, 10] },
-    { n: "الانحناء الصدري", j: "الصدري محدّب للخلف.", r: [84, 38, 14, 10] },
-    { n: "الانحناء القطني", j: "القطني مقعّر.", r: [84, 67, 14, 10] }
+    { n: "The vertex", j: "The vertex: the highest point of the vault.", r: [2, 17, 24, 10] },
+    { n: "The nasion", j: "The nasion: the junction between the nasal and frontal bones.", r: [2, 40, 24, 10] },
+    { n: "The glabella", j: "The glabella: the prominence between the eyebrows.", r: [2, 68, 24, 10] },
+    { n: "The acanthion", j: "The acanthion: the base of the nose, above the lip.", r: [3, 85, 20, 8] },
+    { n: "The inion", j: "The inion: the external occipital protuberance.", r: [3, 92, 20, 7] },
+    { n: "The gonion", j: "The gonion: the angle of the mandible, easily felt.", r: [50, 46, 20, 10] },
+    { n: "The menton", j: "The menton: the highest prominence of the chin.", r: [84, 38, 14, 10] },
+    { n: "The midsagittal plane", j: "The midsagittal plane must be perpendicular to the middle of the Bucky.", r: [84, 67, 14, 10] }
   ] },
   "tech17_16.webp": { parts: [
-    { n: "الأطلس C1", j: "الأطلس: من غير جسم، قوسين بس.", r: [28, 6, 44, 12] },
-    { n: "السن", j: "السن بتاع C2 هو محور دوران الراس.", r: [36, 15, 26, 9] },
-    { n: "الأقراص", j: "أقراص غضروفية بين كل فقرتين.", r: [8, 40, 26, 16] },
-    { n: "الناتئ الشوكي", j: "الناتئ الشوكي للخلف، وبيتلمس في الرقبة.", r: [58, 46, 34, 16] }
+    { n: "The interpupillary line", j: "The interpupillary line is parallel to the film so the head is not tilted.", r: [28, 6, 44, 12] },
+    { n: "The cervical curve", j: "The cervical curve is concave (lordosis); it forms when the child lifts the head and sits up.", r: [36, 15, 26, 9] },
+    { n: "The thoracic curve", j: "The thoracic curve is convex backwards (kyphosis), and is present from birth.", r: [8, 40, 26, 16] },
+    { n: "The lumbar curve", j: "The lumbar curve is concave, and forms when the child walks.", r: [58, 46, 34, 16] }
   ] },
   "tech17_17.webp": { parts: [
-    { n: "القوس الأمامي", j: "القوس الأمامي لـ C1.", r: [38, 8, 24, 13] },
-    { n: "السن", j: "السن بتاع C2 واقف في النص، بيثبته الرباط المستعرض.", r: [42, 14, 16, 17] },
-    { n: "الوجهان العلويان", j: "الوجهان العلويان الكبيران بيستقبلوا اللقمتين القذاليتين.", r: [21, 18, 19, 22] },
-    { n: "النتوء العرضي", j: "النتوء العرضي فيه ثقبة عرضية للشريان الفقري.", r: [2, 38, 16, 12] },
-    { n: "النتوء الخلفي", j: "النتوء الخلفي: بقية الناتئ الشوكي.", r: [38, 84, 24, 11] }
+    { n: "The sacral curve", j: "The sacral curve is convex, from birth.", r: [38, 8, 24, 13] },
+    { n: "Kyphosis", j: "Kyphosis: an increased thoracic convexity.", r: [42, 14, 16, 17] },
+    { n: "Lordosis", j: "Lordosis: an increased lumbar concavity.", r: [21, 18, 19, 22] },
+    { n: "A normal spine", j: "The normal spine with its curves.", r: [2, 38, 16, 12] },
+    { n: "Kyphosis", j: "Kyphosis: increased convexity in the thoracic region.", r: [38, 84, 24, 11] }
   ] },
   "tech17_19.webp": { parts: [
-    { n: "الكتلة الجانبية", j: "الكتلة الجانبية لـ C1 على الجنبين.", r: [14, 24, 20, 22] },
-    { n: "السن وجسم C2", j: "السن وجسم C2 باينين في نص الفم المفتوح.", r: [36, 22, 28, 26] }
+    { n: "Lordosis", j: "Lordosis: increased lumbar concavity, which shows in pregnancy and obesity.", r: [14, 24, 20, 22] },
+    { n: "Cervical (7)", j: "7 cervical vertebrae, the first of them the atlas and the axis.", r: [36, 22, 28, 26] }
   ] },
   "tech17_21.webp": { parts: [
-    { n: "المفصل الضلعي المستعرض", j: "المفصل الضلعي المستعرض: الضلع مع الناتئ المستعرض.", r: [8, 8, 24, 9] },
-    { n: "المفصل الضلعي الفقري", j: "المفصل الضلعي الفقري: راس الضلع مع جسم الفقرة.", r: [55, 3, 26, 9] },
-    { n: "T1-T4", j: "T1 لـ T4 بتشبه الفقرات العنقية.", r: [78, 20, 20, 9] },
-    { n: "T5-T8", j: "T5 لـ T8 هي الفقرات الصدرية النموذجية.", r: [80, 49, 18, 9] },
-    { n: "T9-T12", j: "T9 لـ T12 بتشبه القطنية.", r: [80, 71, 18, 9] },
-    { n: "T11-T12", j: "T11 وT12 مفيش عندهم مفصل ضلعي مستعرض.", r: [3, 87, 28, 9] }
+    { n: "Thoracic (12)", j: "12 thoracic vertebrae, each with a pair of ribs.", r: [8, 8, 24, 9] },
+    { n: "Lumbar (5)", j: "5 lumbar vertebrae, with the largest and thickest bodies.", r: [55, 3, 26, 9] },
+    { n: "The sacrum", j: "The sacrum: 5 fused vertebrae, the back wall of the pelvis.", r: [78, 20, 20, 9] },
+    { n: "The coccyx", j: "The coccyx: 3 to 5 fused vertebrae, the remains of the tail.", r: [80, 49, 18, 9] },
+    { n: "The discs", j: "The discs: fibrocartilage between the vertebrae that takes the pressure.", r: [80, 71, 18, 9] },
+    { n: "The thoracic curve", j: "The thoracic curve is convex backwards.", r: [3, 87, 28, 9] }
   ] },
   "tech18_27.webp": { parts: [
-    { n: "السن", j: "السن بتاع C2، هو العلامة اللي بتتأكد منها في اللاترال.", r: [26, 15, 22, 7] },
-    { n: "الثقوب العصبية", j: "الثقب العصبي: بيخرج منه العصب الشوكي.", r: [5, 32, 26, 9] },
-    { n: "المفاصل المفصلية", j: "المفاصل المفصلية بين النواتئ المفصلية العلوية والسفلية.", r: [56, 31, 34, 11] },
-    { n: "النواتئ الشوكية", j: "النواتئ الشوكية للخلف.", r: [62, 42, 30, 10] },
-    { n: "الضلع الأول", j: "الضلع الأول يمين، علامة للمنطقة الصدرية العليا.", r: [8, 83, 28, 9] }
+    { n: "The lumbar curve", j: "The lumbar curve is concave.", r: [26, 15, 22, 7] },
+    { n: "The atlas, C1", j: "The atlas: no body, two arches only.", r: [5, 32, 26, 9] },
+    { n: "The dens", j: "The dens of C2 is the pivot on which the head turns.", r: [56, 31, 34, 11] },
+    { n: "The discs", j: "Cartilaginous discs between every two vertebrae.", r: [62, 42, 30, 10] },
+    { n: "The spinous process", j: "The spinous process behind, and it can be felt in the neck.", r: [8, 83, 28, 9] }
   ] },
   "tech18_5.webp": { parts: [
-    { n: "النتوء القذالي", j: "النتوء القذالي خلف القحف.", r: [62, 5, 30, 7] },
-    { n: "الغضروف الدرقي", j: "الغضروف الدرقي قدام C5.", r: [8, 19, 28, 7] },
-    { n: "الشوكة القصية", j: "الشوكة القصية قدام T4-T5.", r: [8, 28, 28, 7] },
-    { n: "الحافة الضلعية السفلية", j: "الحافة الضلعية السفلية قدام L2-L3.", r: [8, 51, 30, 7] },
-    { n: "الحرف الحرقفي", j: "الحرف الحرقفي قدام L4-L5.", r: [8, 66, 28, 7] },
-    { n: "الشوكة الحرقفية الأمامية", j: "ASIS قدام S1-S2.", r: [3, 72, 32, 7] }
+    { n: "The anterior arch", j: "The anterior arch of C1.", r: [62, 5, 30, 7] },
+    { n: "The dens", j: "The dens of C2 stands in the middle, held by the transverse ligament.", r: [8, 19, 28, 7] },
+    { n: "The two superior facets", j: "The two large superior facets receive the occipital condyles.", r: [8, 28, 28, 7] },
+    { n: "The transverse process", j: "The transverse process holds a transverse foramen for the vertebral artery.", r: [8, 51, 30, 7] },
+    { n: "The posterior tubercle", j: "The posterior tubercle: the remains of the spinous process.", r: [8, 66, 28, 7] },
+    { n: "The lateral mass", j: "The lateral mass of C1 on both sides.", r: [3, 72, 32, 7] }
   ] },
   "tech18_4.webp": { parts: [
-    { n: "اللقمتان القذاليتان", j: "اللقمتان القذاليتان على الوجهين العلويين لـ C1.", r: [28, 9, 44, 11] },
-    { n: "الكتلة الجانبية", j: "الكتلة الجانبية لـ C1.", r: [16, 25, 22, 15] },
-    { n: "السن", j: "السن في النص بين الكتلتين.", r: [41, 25, 18, 13] },
-    { n: "جسم C2", j: "جسم C2 تحت السن.", r: [39, 43, 22, 11] },
-    { n: "الناتئ الشوكي", j: "الناتئ الشوكي لـ C2 وC3 في آخر الفيلم.", r: [38, 70, 24, 12] }
+    { n: "The dens and the body of C2", j: "The dens and the body of C2 show in the middle of the open mouth.", r: [28, 9, 44, 11] },
+    { n: "The costotransverse joint", j: "The costotransverse joint: the rib with the transverse process.", r: [16, 25, 22, 15] },
+    { n: "The costovertebral joint", j: "The costovertebral joint: the head of the rib with the body of the vertebra.", r: [41, 25, 18, 13] },
+    { n: "T1 to T4", j: "T1 to T4 resemble the cervical vertebrae.", r: [39, 43, 22, 11] },
+    { n: "T5 to T8", j: "T5 to T8 are the typical thoracic vertebrae.", r: [38, 70, 24, 12] }
   ] },
   "tech18_14.webp": { parts: [
-    { n: "اللقمتان القذاليتان", j: "اللقمتان القذاليتان على الوجهين العلويين لـ C1.", r: [28, 9, 44, 11] },
-    { n: "الكتلة الجانبية", j: "الكتلة الجانبية لـ C1.", r: [16, 25, 22, 15] },
-    { n: "السن", j: "السن في النص بين الكتلتين.", r: [41, 25, 18, 13] },
-    { n: "جسم C2", j: "جسم C2 تحت السن.", r: [39, 43, 22, 11] },
-    { n: "الناتئ الشوكي", j: "الناتئ الشوكي لـ C2 وC3 في آخر الفيلم.", r: [38, 70, 24, 12] }
+    { n: "T9 to T12", j: "T9 to T12 resemble the lumbar vertebrae.", r: [28, 9, 44, 11] },
+    { n: "T11 and T12", j: "T11 and T12 have no costotransverse joint.", r: [16, 25, 22, 15] },
+    { n: "The dens", j: "The dens of C2, the landmark you check in the lateral view.", r: [41, 25, 18, 13] },
+    { n: "The intervertebral foramina", j: "The intervertebral foramen: the spinal nerve leaves through it.", r: [39, 43, 22, 11] },
+    { n: "The facet joints", j: "The facet joints between the superior and inferior articular processes.", r: [38, 70, 24, 12] }
   ] },
   "tech18_26.webp": { parts: [
-    { n: "القوس الأمامي لـ C1", j: "القوس الأمامي لـ C1.", r: [60, 8, 34, 8] },
-    { n: "السن", j: "السن: محور دوران الراس بين C1 وC2.", r: [52, 14, 26, 8] },
-    { n: "القوس الخلفي لـ C1", j: "القوس الخلفي لـ C1.", r: [16, 13, 34, 8] },
-    { n: "الثقوب العصبية", j: "الثقوب العصبية بتبان في الأوبليك، مش في اللاترال الحقيقي.", r: [8, 26, 32, 20] },
-    { n: "الضلع الأول", j: "الضلع الأول، علامة للانتقال للصدرية.", r: [70, 78, 28, 9] }
+    { n: "The spinous processes", j: "The spinous processes behind.", r: [60, 8, 34, 8] },
+    { n: "The first rib", j: "The first rib on the right, a landmark for the upper thoracic region.", r: [52, 14, 26, 8] },
+    { n: "The occipital protuberance", j: "The occipital protuberance at the back of the skull.", r: [16, 13, 34, 8] },
+    { n: "The thyroid cartilage", j: "The thyroid cartilage in front of C5.", r: [8, 26, 32, 20] },
+    { n: "The sternal angle", j: "The sternal angle in front of T4-T5.", r: [70, 78, 28, 9] }
   ] },
   "tech19_5.webp": { parts: [
-    { n: "العنقية", j: "العنقية: 7 فقرات، أصغرهم وأكترهم حركة.", r: [8, 4, 14, 13] },
-    { n: "الصدرية", j: "الصدرية: 12 فقرة، كل واحدة ليها زوج ضلوع.", r: [9, 19, 13, 26] },
-    { n: "القطنية", j: "القطنية: 5 فقرات، أجسامها الأكبر.", r: [9, 52, 13, 14] },
-    { n: "العجز", j: "العجز بين عظمتي الحوض، وبيكمّل القناة الفقرية.", r: [8, 69, 22, 15] },
-    { n: "الأقراص", j: "الأقراص: غضروف ليفي بين كل فقرتين.", r: [40, 30, 16, 22] }
+    { n: "The lower costal margin", j: "The lower costal margin in front of L2-L3.", r: [8, 4, 14, 13] },
+    { n: "The iliac crest", j: "The iliac crest in front of L4-L5.", r: [9, 19, 13, 26] },
+    { n: "The anterior superior iliac spine", j: "The ASIS in front of S1-S2.", r: [9, 52, 13, 14] },
+    { n: "The occipital condyles", j: "The occipital condyles sit on the two superior facets of C1.", r: [8, 69, 22, 15] },
+    { n: "The lateral mass", j: "The lateral mass of C1.", r: [40, 30, 16, 22] }
   ] },
   "tech19_6.webp": { parts: [
-    { n: "النتوء القذالي", j: "النتوء القذالي خلف القحف.", r: [62, 5, 30, 7] },
-    { n: "الغضروف الدرقي", j: "الغضروف الدرقي قدام C5.", r: [8, 19, 28, 7] },
-    { n: "الشوكة القصية", j: "الشوكة القصية قدام T4-T5.", r: [8, 28, 28, 7] },
-    { n: "الحافة الضلعية السفلية", j: "الحافة الضلعية السفلية قدام L2-L3.", r: [8, 51, 30, 7] },
-    { n: "الحرف الحرقفي", j: "الحرف الحرقفي قدام L4-L5.", r: [8, 66, 28, 7] },
-    { n: "الشوكة الحرقفية الأمامية", j: "ASIS قدام S1-S2.", r: [3, 72, 32, 7] }
+    { n: "The dens", j: "The dens in the middle between the two masses.", r: [62, 5, 30, 7] },
+    { n: "The body of C2", j: "The body of C2 below the dens.", r: [8, 19, 28, 7] },
+    { n: "The spinous process", j: "The spinous process of C2 and C3 at the end of the film.", r: [8, 28, 28, 7] },
+    { n: "The occipital condyles", j: "The occipital condyles sit on the two superior facets of C1.", r: [8, 51, 30, 7] },
+    { n: "The lateral mass", j: "The lateral mass of C1.", r: [8, 66, 28, 7] },
+    { n: "The dens", j: "The dens in the middle between the two masses.", r: [3, 72, 32, 7] }
   ] },
   "tech19_21.webp": { parts: [
-    { n: "الجنف", j: "جنف: انحناء جانبي زايد، بيتصوّر PA واقف.", r: [38, 38, 30, 30] },
-    { n: "العمود", j: "PA واقف بيوريك الانحناء كله من غير تشويه.", r: [43, 12, 22, 55] }
+    { n: "The body of C2", j: "The body of C2 below the dens.", r: [38, 38, 30, 30] },
+    { n: "The spinous process", j: "The spinous process of C2 and C3 at the end of the film.", r: [43, 12, 22, 55] }
   ] },
   "tech19_32.webp": { parts: [
-    { n: "جسم الفقرة", j: "جسم الفقرة قدام، وهو اللي بيشيل الوزن.", r: [66, 59, 28, 8] },
-    { n: "مسافة القرص", j: "مسافة القرص بين كل جسمين.", r: [50, 51, 32, 8] },
-    { n: "الناتئ الشوكي", j: "الناتئ الشوكي للخلف.", r: [3, 49, 26, 8] },
-    { n: "الناتئ المستعرض", j: "الناتئ المستعرض على الجنب.", r: [66, 70, 28, 8] },
-    { n: "العنيقة", j: "العنيقة بين الجسم والناتئ المستعرض.", r: [56, 74, 24, 8] }
+    { n: "The anterior arch of C1", j: "The anterior arch of C1.", r: [66, 59, 28, 8] },
+    { n: "The dens", j: "The dens: the pivot of the head between C1 and C2.", r: [50, 51, 32, 8] },
+    { n: "The posterior arch of C1", j: "The posterior arch of C1.", r: [3, 49, 26, 8] },
+    { n: "The intervertebral foramina", j: "The intervertebral foramina show in the oblique, not in a true lateral.", r: [66, 70, 28, 8] },
+    { n: "The first rib", j: "The first rib, a landmark for the change to the thoracic spine.", r: [56, 74, 24, 8] }
   ] },
   "tech19_46.webp": { parts: [
-    { n: "العجز والعصعص", j: "العجز والعصعص لاترال: 90 kV و50 mAs، والـ CR عمودي 4 بوصة وراء الـ ASIS.", r: [14, 35, 50, 50] }
+    { n: "Cervical", j: "Cervical: 7 vertebrae, the smallest and the most mobile.", r: [14, 35, 50, 50] }
   ] },
   "tech2_13.webp": { parts: [
-    { n: "الباكيت", j: "الباكيت: فيلم داخل غلاف بلاستيك وورق أسود ورقاقة رصاص.", r: [24, 7, 26, 32] },
-    { n: "المينا", j: "المينا: أصلب نسيج في الجسم، وهي اللي بتبان بيضا في الفيلم.", r: [61, 13, 32, 10] },
-    { n: "العاج", j: "العاج تحت المينا، أقل كثافة منها.", r: [64, 26, 28, 16] },
-    { n: "اللب", j: "اللب: أعصاب وأوعية دموية في نص السن.", r: [67, 24, 16, 34] },
-    { n: "الجذر", j: "الجذر والقناة اللبية جوّاه.", r: [62, 62, 26, 30] }
+    { n: "Thoracic", j: "Thoracic: 12 vertebrae, each with a pair of ribs.", r: [24, 7, 26, 32] },
+    { n: "Lumbar", j: "Lumbar: 5 vertebrae, with the largest bodies.", r: [61, 13, 32, 10] },
+    { n: "The sacrum", j: "The sacrum sits between the two hip bones and completes the vertebral canal.", r: [64, 26, 28, 16] },
+    { n: "The discs", j: "The discs: fibrocartilage between every two vertebrae.", r: [67, 24, 16, 34] },
+    { n: "The occipital protuberance", j: "The occipital protuberance at the back of the skull.", r: [62, 62, 26, 30] }
   ] },
   "tech2_14.webp": { parts: [
-    { n: "النقطة", j: "نقطة بارزة في كورنر الباكيت: بتتحدد باللمس، والوش المحدّب ناحية الشعاع.", r: [42, 28, 14, 14] },
-    { n: "الإصبع", j: "الإصبع بيحس بالنقطة قبل ما الباكيت يدخل الفم.", r: [56, 30, 42, 60] },
-    { n: "الباكيت", j: "الباكيت من غير ما ينثني، والحافة اللي فيها النقطة.", r: [2, 10, 52, 80] }
+    { n: "The thyroid cartilage", j: "The thyroid cartilage in front of C5.", r: [42, 28, 14, 14] },
+    { n: "The sternal angle", j: "The sternal angle in front of T4-T5.", r: [56, 30, 42, 60] },
+    { n: "The lower costal margin", j: "The lower costal margin in front of L2-L3.", r: [2, 10, 52, 80] }
   ] },
   "tech2_21.webp": { parts: [
-    { n: "التاج", j: "تيجان الأسنان القدامية السفلى.", r: [18, 10, 62, 30] },
-    { n: "الجذور", j: "الجذور والقناة اللبية باينة في البريابيكال.", r: [24, 38, 52, 32] },
-    { n: "العظم السنخي", j: "العظم حوالين الجذور، وكثافته أقل من السن.", r: [8, 58, 84, 32] }
+    { n: "The iliac crest", j: "The iliac crest in front of L4-L5.", r: [18, 10, 62, 30] },
+    { n: "The anterior superior iliac spine", j: "The ASIS in front of S1-S2.", r: [24, 38, 52, 32] },
+    { n: "Scoliosis", j: "Scoliosis: increased lateral curvature, imaged PA standing.", r: [8, 58, 84, 32] }
   ] },
   "tech3_32.webp": { parts: [
-    { n: "الخط الوجني الأذني", j: "خط وهمي من الزاوية الخارجية للعين لصماخ الأذن (OML).", r: [8, 53, 50, 8] },
-    { n: "الزاوية الخارجية للعين", j: "نقطة بداية الخط.", r: [6, 50, 10, 12] },
-    { n: "صماخ الأذن", j: "نقطة نهاية الخط عند فتحة الأذن.", r: [52, 50, 9, 13] }
+    { n: "The spine", j: "A standing PA shows the whole curve without distortion.", r: [8, 53, 50, 8] },
+    { n: "The vertebral body", j: "The vertebral body in front, and it is what carries the weight.", r: [6, 50, 10, 12] },
+    { n: "The disc space", j: "The disc space between every two bodies.", r: [52, 50, 9, 13] }
   ] },
   "tech4_24.webp": { parts: [
-    { n: "الفيلم", j: "الباكيت في الحامل، موازي للسن في تقنية الباراليلينج.", r: [20, 8, 12, 62] },
-    { n: "السن", j: "محور السن موازي للفيلم.", r: [29, 25, 13, 42] },
-    { n: "أنبوب الأشعة", j: "الأنبوب عمودي على السن والفيلم مع بعض.", r: [64, 18, 34, 58] },
-    { n: "الحامل", j: "حامل الفيلم بمقبض بره الفم بيثبّت الوضع ويمنع القطع المخروطي.", r: [1, 45, 25, 50] }
+    { n: "The spinous process", j: "The spinous process behind.", r: [20, 8, 12, 62] },
+    { n: "The transverse process", j: "The transverse process at the side.", r: [29, 25, 13, 42] },
+    { n: "The pedicle", j: "The pedicle between the body and the transverse process.", r: [64, 18, 34, 58] },
+    { n: "The sacrum and coccyx", j: "Sacrum and coccyx lateral: 90 kV and 50 mAs, and the central ray perpendicular 4 inches behind the ASIS.", r: [1, 45, 25, 50] }
   ] },
   "np7g_imaging.webp": { parts: [
     { n: "Camera head", j: "The head holds a NaI(Tl) crystal and photomultiplier tubes, and moves over the patient.", r: [15, 5, 38, 15] },
