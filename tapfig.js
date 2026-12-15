@@ -195,47 +195,47 @@ window.TAPPARTS = {
     { n: "Characteristic X-ray", j: "The energy difference between the shells leaves as a characteristic X-ray, the signature of electron capture.", r: [79, 35, 20, 16] }
   ] },
   "np3_22.webp": { parts: [
-    { n: "الجسم", j: "الجرعة للعضو الهدف بتيجي من النشاط المتراكم في عضو تاني جوه نفس الجسم.", r: [23, 2, 53, 95] },
-    { n: "العضو المصدر", j: "العضو اللي فيه النشاط المتراكم، زي كبد فيه كبريت كولويد تكنيشيوم-99m.", r: [37, 30, 17, 11] },
-    { n: "مسار الإشعاع", j: "الإشعاع بيمشي من المصدر للهدف؛ الجرعة بتعتمد على المسافة والامتصاص.", r: [44, 35, 13, 9] },
-    { n: "العضو الهدف", j: "بياخد الجرعة من المصدر: D = النشاط المتراكم × معامل S.", r: [53, 38, 9, 9] }
+    { n: "The body", j: "The dose to the target organ comes from activity accumulated in another organ inside the same body.", r: [23, 2, 53, 95] },
+    { n: "Source organ", j: "The organ holding the accumulated activity, such as liver loaded with technetium-99m sulphur colloid.", r: [37, 30, 17, 11] },
+    { n: "Radiation path", j: "The radiation travels from source to target, and the dose depends on distance and absorption.", r: [44, 35, 13, 9] },
+    { n: "Target organ", j: "It receives dose from the source: D = accumulated activity times the S factor.", r: [53, 38, 9, 9] }
   ] },
   "np4_6.webp": { parts: [
-    { n: "كل الذرات مشعة", j: "في الأول مفيش ذرة اضمحلت، فالنشاط في أقصاه.", r: [1, 29, 18, 47] },
-    { n: "جزء اضمحل", j: "مع الوقت جزء من الذرات اضمحل وتحول للنظير المستقر (الرمادي).", r: [23, 29, 17, 47] },
-    { n: "الأغلبية اضمحلت", j: "العملية عشوائية وبتكمل، بس الأنوية الباقية بتقل بالتدريج.", r: [44, 29, 17, 47] },
-    { n: "منحنى النشاط", j: "النشاط بيقل أُسّيًا مع الوقت، وبيتقرب من الصفر من غير ما يوصله.", r: [66, 11, 25, 73] },
-    { n: "المحور الرأسي", j: "النشاط: عدد الاضمحلالات في الثانية.", r: [58, 25, 8, 55] },
-    { n: "المحور الأفقي", j: "الزمن.", r: [74, 82, 12, 11] }
+    { n: "All atoms radioactive", j: "At the start nothing has decayed, so activity is at its maximum.", r: [1, 29, 18, 47] },
+    { n: "Some have decayed", j: "With time some atoms decay into the stable isotope, shown in grey.", r: [23, 29, 17, 47] },
+    { n: "Most have decayed", j: "The process is random and continues, but the remaining nuclei steadily fall.", r: [44, 29, 17, 47] },
+    { n: "Activity curve", j: "Activity falls exponentially with time and approaches zero without reaching it.", r: [66, 11, 25, 73] },
+    { n: "Vertical axis", j: "Activity: the number of decays per second.", r: [58, 25, 8, 55] },
+    { n: "Horizontal axis", j: "Time.", r: [74, 82, 12, 11] }
   ] },
   "np5_8.webp": { parts: [
-    { n: "درع الرصاص", j: "بيحجب إشعاع الموليبدنوم والتكنيشيوم عن اللي بيشتغل على المولد.", r: [5, 23, 43, 55] },
-    { n: "محلول ملحي (شاطف)", j: "الشاطف بيعدي على العمود فبيشيل التكنيشيوم الابنة معاه.", r: [15, 2, 26, 17] },
-    { n: "عمود الألومينا", j: "ألومينا حمضية (Al₂O₃) والموليبدنوم-99 متثبت عليها كيميائيًا.", r: [25, 34, 14, 36] },
-    { n: "الابنة المسحوبة", j: "تكنيشيوم-99m جاهز للحقن؛ الاختلاف في الكيمياء هو اللي بيفصل الابنة عن الأب.", r: [14, 83, 26, 16] }
+    { n: "Lead shield", j: "Blocks molybdenum and technetium radiation from the person working the generator.", r: [5, 23, 43, 55] },
+    { n: "Saline eluent", j: "The eluent passes through the column and carries the daughter technetium with it.", r: [15, 2, 26, 17] },
+    { n: "Alumina column", j: "Acidic alumina (Al2O3) with the molybdenum-99 chemically bound to it.", r: [25, 34, 14, 36] },
+    { n: "Eluted daughter", j: "Technetium-99m ready for injection; the chemical difference is what separates daughter from parent.", r: [14, 83, 26, 16] }
   ] },
   "np5_16.webp": { parts: [
-    { n: "موليبدنوم-99", j: "الأب: عمر نصفه 67 ساعة، وهو اللي بيحدد عمر المولد كله.", r: [1, 9, 31, 7] },
-    { n: "اضمحلال بيتا", j: "الموليبدنوم بيتحول لتكنيشيوم-99m وهو في الحالة المستثارة.", r: [28, 11, 22, 34] },
-    { n: "تكنيشيوم-99m", j: "الحالة شبه المستقرة: عمر نصفها 6 ساعات — طويلة كفاية للتحضير وقصيرة كفاية للمريض.", r: [47, 41, 31, 7] },
-    { n: "جاما 140 keV", j: "الطاقة اللي الكاميرا بتصوّر بيها؛ حوالي 90% من اضمحلالات التكنيشيوم بتطلعها.", r: [60, 43, 9, 41] },
-    { n: "تكنيشيوم-99", j: "الحالة الأرضية، شبه مستقرة وطويلة العمر، فمش بتدي جاما مفيدة للتصوير.", r: [47, 87, 31, 7] }
+    { n: "Molybdenum-99", j: "The parent: half-life 67 hours, and it sets the useful life of the whole generator.", r: [1, 9, 31, 7] },
+    { n: "Beta decay", j: "Molybdenum becomes technetium-99m in its excited state.", r: [28, 11, 22, 34] },
+    { n: "Technetium-99m", j: "The metastable state: half-life 6 hours, long enough to prepare and short enough for the patient.", r: [47, 41, 31, 7] },
+    { n: "140 keV gamma", j: "The energy the camera images with, emitted in about 90% of technetium decays.", r: [60, 43, 9, 41] },
+    { n: "Technetium-99", j: "The ground state, nearly stable and long-lived, so it gives no useful gamma for imaging.", r: [47, 87, 31, 7] }
   ] },
   "np6_2.webp": { parts: [
-    { n: "قطب المغناطيس (فوق)", j: "مجال مغناطيسي قوي بيلف مسار الجسيم في دايرة.", r: [11, 3, 65, 22] },
-    { n: "قطب المغناطيس (تحت)", j: "القطب التاني بيكمل المجال بين الاتنين.", r: [11, 71, 65, 23] },
-    { n: "الديز", j: "نص دايرة مجوفة؛ بين الديزين فرق جهد متردد بيزود طاقة الجسيم كل لفة.", r: [14, 29, 30, 38] },
-    { n: "الديز التانية", j: "الجسيم بيعدي الفجوة بين الديزين فيتسارع كل مرة.", r: [50, 29, 27, 38] },
-    { n: "المسار الحلزوني", j: "نص القطر بيكبر مع كل لفة لأن السرعة بتزيد والمجال ثابت.", r: [28, 34, 41, 31] },
-    { n: "مصدر الأيونات", j: "البروتونات أو الديتيرونات بتبدأ من هنا في مركز السيكلوترون.", r: [41, 43, 8, 7] }
+    { n: "Magnet pole (top)", j: "A strong magnetic field that bends the particle path into a circle.", r: [11, 3, 65, 22] },
+    { n: "Magnet pole (bottom)", j: "The second pole completes the field between them.", r: [11, 71, 65, 23] },
+    { n: "Dee", j: "A hollow half circle; an alternating voltage between the two dees adds energy on each turn.", r: [14, 29, 30, 38] },
+    { n: "Second dee", j: "The particle crosses the gap between the dees and is accelerated each time.", r: [50, 29, 27, 38] },
+    { n: "Spiral path", j: "The radius grows with each turn because the speed rises while the field stays fixed.", r: [28, 34, 41, 31] },
+    { n: "Ion source", j: "Protons or deuterons start here at the centre of the cyclotron.", r: [41, 43, 8, 7] }
   ] },
   "np6_6.webp": { parts: [
-    { n: "ديز", j: "نص دايرة مجوفة موصلة؛ الجسيم بيتسارع في الفجوة بين الديزين.", r: [15, 15, 30, 58] },
-    { n: "ديز تانية", j: "الديز المقابلة؛ التردد الراديوي بيقلب الجهد بينهم كل لفة.", r: [51, 15, 29, 58] },
-    { n: "المسار الحلزوني", j: "دايرة بتكبر مع كل لفة؛ المجال المغناطيسي هو اللي بيلفها.", r: [21, 20, 55, 35] },
-    { n: "مصدر الأيونات", j: "نقطة البداية في المركز اللي الجسيمات المشحونة بتطلع منها.", r: [45, 44, 6, 6] },
-    { n: "المجال المغناطيسي", j: "الرمز × معناه المجال داخل الصفحة، واتجاهه عمودي على مستوى الحركة.", r: [80, 3, 11, 10] },
-    { n: "مذبذب التردد الراديوي", j: "بيغذي الديزين بجهد متردد عالي التردد عشان يزود طاقتهم كل لفة.", r: [35, 87, 26, 11] }
+    { n: "Dee", j: "A hollow conducting half circle; the particle is accelerated in the gap between the dees.", r: [15, 15, 30, 58] },
+    { n: "Second dee", j: "The opposite dee; the radiofrequency voltage flips between them on each turn.", r: [51, 15, 29, 58] },
+    { n: "Spiral path", j: "The circle grows with each turn, and the magnetic field is what bends it.", r: [21, 20, 55, 35] },
+    { n: "Ion source", j: "The starting point at the centre where charged particles come from.", r: [45, 44, 6, 6] },
+    { n: "Magnetic field", j: "The cross symbol means the field points into the page, perpendicular to the plane of motion.", r: [80, 3, 11, 10] },
+    { n: "Radiofrequency oscillator", j: "Feeds the dees with a high-frequency alternating voltage so the particles gain energy each turn.", r: [35, 87, 26, 11] }
   ] },
   "np6_7.webp": { parts: [
     { n: "القطب الشمالي", j: "قطب مغناطيسي فوق الديزين.", r: [3, 3, 80, 28] },
