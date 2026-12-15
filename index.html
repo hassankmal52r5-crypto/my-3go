@@ -1204,7 +1204,7 @@ function dueKeys(sj){const L=LB(),t=dkey(),ls=new Set(lecs(sj));return Object.ke
 function weakKeys(sj){const L=LB(),ls=new Set(lecs(sj));return Object.keys(L.srs).filter(k=>ls.has(k.split("|")[0])&&(L.srs[k].w>0||L.srs[k].b<=1)).sort((a,b)=>(L.srs[b].w-L.srs[a].w)||(L.srs[a].b-L.srs[b].b))}
 /* ---------- runner ---------- */
 let R=null,TM=0,AT=0;
-const MODEN={trap:"بنك الفخاخ",srs:"مراجعة النهاردة",rescue:"إنقاذ ليلة الامتحان",blitz:"تحدي الـ60 ثانية",mist:"تمرين على أخطائك"};
+const MODEN={trap:"بنك الفخاخ",srs:"مراجعة النهاردة",rescue:"إنقاذ ليلة الامتحان",blitz:"تحدي الـ60 ثانية",mist:"تمرين على أخطائك",boss:"البوس"};
 function start(mode,sj,keys,secs){keys=keys.filter(k=>itemOf(k));R={mode:mode,sj:sj,keys:keys,k:0,score:0,n:0,lock:false,sel:null,show:false,secs:secs||0,end:secs?Date.now()+secs*1000:0,done:false,wrong:[]};cur="lab:run";render();window.scrollTo(0,0);
  if(secs){clearInterval(TM);TM=setInterval(tick,250)}}
 function tick(){if(!R||R.done||!R.end){clearInterval(TM);TM=0;return}
@@ -1226,7 +1226,9 @@ function runView(){
   if(R.wrong.length){h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+R.wrong.map(it=>`<div class="missed"><b>${it.q}</b><br>${it.o?"Correct: "+it.o[it.a]:it.ans}${it.w?`<span class="ar" style="display:block;direction:rtl;text-align:right">${it.w}</span>`:""}</div>`).join("")+`</div>`}
   return h}
  const it=itemOf(R.keys[R.k]);
- let h=`<div class="card">`+cardTop()+`<div class="small">${DATA[it.lid].name} · ${DATA[it.lid].lec}</div><div class="q">${it.q}</div>`;
+ const _bp=R.mode==="boss"?R.keys[R.k].split("|"):null;
+ const _pos=_bp?` · سؤال ${(+_bp[2])+1} من ${DATA[it.lid].quiz.length}`:"";
+ let h=`<div class="card">`+cardTop()+`<div class="small">${DATA[it.lid].name} · ${DATA[it.lid].lec}${_pos}</div><div class="q">${it.q}</div>`;
  {const tp=(LB().traps||{})[R.keys[R.k]];if(tp&&!R.lock)h+=`<div class="small" dir="rtl" style="margin:4px 0;color:#b45309">🪤 سؤال فخ: وقعت فيه قبل إكده. ركّز!</div>`;if(tp&&R.lock&&it.o&&tp.p!==it.a&&R.sel!==tp.p)h+=`<div class="small" dir="rtl" style="color:#b45309">الفخ كان: «${it.o[tp.p]}»</div>`}
  if(it.t==="q"){
   it.o.forEach((op,i)=>{let c="opt";if(R.lock){if(i===it.a)c+=" ok";else if(i===R.sel)c+=" bad"}h+=`<button class="${c}" ${R.lock?"disabled":""} onclick="labAns(${i})">${op}</button>`});
@@ -1243,8 +1245,41 @@ window.labNext=function(){advance()};
 window.labShow=function(){R.show=true;render()};
 window.labGrade=function(ok){const it=itemOf(R.keys[R.k]);R.n++;if(ok)R.score++;else R.wrong.push(it);rec(it.k,!!ok);logAct(it.t==="f"?"f":"r",!!ok,it.lid);advance()};
 window.labAgain=function(){if(R)labGo(R.mode,R.sj)};
+/* ---------- البوس: الأخطاء من كل المواد ---------- */
+/* A mistake is a recorded question (S.lab.srs, the store "تمرين على أخطائك" reads) with w>0 that has
+   not been answered right twice since: rec() drops b to 0 on a wrong answer and raises it by one on a
+   correct one, so b>=2 means two correct in a row and the entry leaves the pool. */
+function bossKeys(){const L=LB(),out=[];
+ Object.keys(L.srs).forEach(function(k){const p=k.split("|");if(p[1]!=="q")return;const e=L.srs[k];
+  if(!e||!(e.w>0)||(e.b||0)>=2)return;if(!itemOf(k))return;out.push(k)});
+ return out}
+function bossStat(){const ks=bossKeys(),lec={},sub={};
+ ks.forEach(function(k){const lid=k.split("|")[0];lec[lid]=1;sub[subjOf(lid)]=1});
+ return {n:ks.length,lec:Object.keys(lec).length,sub:Object.keys(sub).length}}
+function bossMix(ks){const L=LB(),g={};
+ ks.forEach(function(k){const s=subjOf(k.split("|")[0]);(g[s]=g[s]||[]).push(k)});
+ const gs=Object.keys(g).map(function(s){return shuf(g[s]).sort(function(a,b){return (L.srs[b].w||0)-(L.srs[a].w||0)})});
+ const out=[];let more=true;
+ while(more){more=false;gs.forEach(function(a){if(a.length){out.push(a.shift());more=true}})}
+ return out}
+function bossSubTxt(n){return n===1?"مادة واحدة":n===2?"مادتين":"مواد"}
+window.bossStart=function(){const k=bossMix(bossKeys());if(!k.length)return;start("boss","all",k)};
+window.bossStat=bossStat;
+function bossView(){
+ const s=bossStat();
+ let h=`<div class="card center"><div style="font-size:54px">👹</div><h2 style="margin:6px 0">البوس</h2>`;
+ if(s.n){
+  h+=`<p dir="rtl">عندك <b>${s.n}</b> غلطة من <b>${s.lec}</b> محاضرة في <b>${s.sub}</b> ${bossSubTxt(s.sub)}.</p>`;
+  h+=`<p class="small" dir="rtl">أسئلة من كل المواد مختلطة، وكل سؤال مكتوب جنبه مادته ومحاضرته ورقمه في المحاضرة. الغلطة بتفضل هنا لحد ما تجاوبها صح مرتين ورا بعض، وبعدها بتطلع لوحدها.</p>`;
+  h+=`<button class="btn" onclick="bossStart()">ابدأ البوس</button>`;
+ }else{
+  h+=`<p dir="rtl">مافيش غلطات متسجلة لسه.</p>`;
+  h+=`<p class="small" dir="rtl">أي سؤال تغلط فيه في كويز المحاضرة أو في التسميع بيدخل هنا لوحده، وأول ما تجاوبه صح مرتين بيطلع.</p>`;
+ }
+ return h+`</div>`}
 /* ---------- starters ---------- */
 function labGo(mode,sj){
+ if(mode==="boss"){window.bossStart();return}
  if(mode==="srs"){let k=dueKeys(sj);if(!k.length){const L=LB();k=shuf(allQKeys(sj).filter(x=>!L.srs[x])).slice(0,10)}start("srs",sj,k.slice(0,20));return}
  if(mode==="trap"){let k=trapKeys(sj,true);if(!k.length)k=trapKeys(sj,false);start("trap",sj,k.slice(0,15));return}
  if(mode==="rescue"){let k=weakKeys(sj);const L=LB();const rest=shuf(allQKeys(sj).filter(x=>k.indexOf(x)<0&&!(L.srs[x]&&L.srs[x].b>=3)));k=k.concat(rest).slice(0,60);start("rescue",sj,k,600);return}
@@ -1259,6 +1294,8 @@ function sbtn(fn,all){return `<div class="lgrid">`+(all?`<button class="lbtn" on
 function hub(){
  const due=dueKeys("all").length,tot=Object.keys(LB().srs).length;
  let h=`<div class="card lab-srs"><h3 style="margin-top:0">🔁 مراجعة النهاردة <span class="small">Spaced repetition</span></h3><p class="small" dir="rtl">الأسئلة اللي غلطت فيها بترجع بسرعة، واللي بتجاوبها صح بتتباعد (يوم، 2، 4، 8، 16). مستحق النهاردة: <b>${due}</b> من ${tot} سؤال متسجل.</p><button class="btn" onclick="labGo('srs','all')">${due?"ابدأ المراجعة":"ابدأ 10 أسئلة جديدة"}</button></div>`;
+ {const bs=bossStat();
+  h+=`<div class="card lab-boss"><h3 style="margin-top:0">👹 البوس <span class="small">أخطاء كل المواد</span></h3><p class="small" dir="rtl">${bs.n?`عندك <b>${bs.n}</b> غلطة من <b>${bs.lec}</b> محاضرة في <b>${bs.sub}</b> ${bossSubTxt(bs.sub)}.`:"مافيش غلطات متسجلة لسه. أي سؤال تغلط فيه بيدخل هنا لوحده."}</p><button class="btn" onclick="goLabTo('lab:boss')">افتح البوس</button></div>`}
  h+=`<div class="card lab-rescue"><h3 style="margin-top:0">🚨 إنقاذ ليلة الامتحان · 10 دقايق</h3><p class="small" dir="rtl">10 دقايق بالظبط على نقط ضعفك (الأسئلة اللي غلطت فيها الأول). اختار المادة:</p>${sbtn("labRescue",true)}</div>`;
  {const tn=trapKeys("all",false).length,td=trapKeys("all",true).length;h+=`<div class="card lab-trap"><h3 style="margin-top:0">🪤 بنك الفخاخ</h3><p class="small" dir="rtl">أي سؤال اتخدعت فيه بتختار إجابة غلط بيتسجل هِنا ويرجعلك بعد يوم، 3، 7، 14. 4 مرات صح ورا بعض والفخ بيتشال. في البنك: <b>${tn}</b> فخ · مستحق: <b>${td}</b>.</p><button class="btn" onclick="labGo('trap','all')">${tn?"افتح الفخاخ":"لساته مفيش فخاخ"}</button></div>`}
  h+=`<div class="card lab-blitz"><h3 style="margin-top:0">⚡ تحدي الـ60 ثانية</h3><p class="small" dir="rtl">أكبر عدد إجابات صح في دقيقة. اختار المادة:</p>${sbtn("labBlitz",true)}<div class="small" style="margin-top:6px">أفضل أرقامك: ${Object.keys(LB().best60).map(s=>sname(s)+" "+LB().best60[s]).join(" · ")||"لساته ما لعبتش"}</div></div>`;
@@ -1324,6 +1361,7 @@ function labRender(){
  else if(c==="lab:run"){labHdr("جلسة","");app.innerHTML=runView()}
  else if(c==="lab:map"){labHdr("خريطة الأخطاء","");app.innerHTML=mapView()}
  else if(c==="lab:exam"){labHdr("عدّاد الامتحان","");app.innerHTML=examView()}
+ else if(c==="lab:boss"){labHdr("البوس","الأخطاء من كل المواد");app.innerHTML=bossView()}
  else if(c.indexOf("lab:emerg:")===0){labHdr("وضع الطوارئ","");app.innerHTML=emergView(c.slice(10))}
  else{cur="lab";labRender()}
 }
@@ -1918,6 +1956,8 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
  window.weakStop=function(){clearInterval(tmr);W=null;ovClose("weakov")};
  HTB.push(function(){const srs=(S.lab&&S.lab.srs)||{};let n=0;for(const k in srs)if(srs[k].w>0)n++;
   return `<button class="weakbtn" onclick="weakStart()"><span class="em">⏱️</span>أضعف 10<small>${n?n+" سؤال ضعيف":"عشوائي لحد ما تغلط"}</small></button>`});
+ HTB.push(function(){const b=window.bossStat?window.bossStat():{n:0,lec:0,sub:0};
+  return `<button class="weakbtn" onclick="goLabTo('lab:boss')"><span class="em">👹</span>البوس<small>${b.n?b.n+" غلطة من "+b.lec+" محاضرة":"مافيش غلطات لسه"}</small></button>`});
 })();
 /*END*/
 
