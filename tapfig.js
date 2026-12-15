@@ -280,26 +280,26 @@ window.TAPPARTS = {
     { n: "Animal", j: "The organ holding the tracer is what emits; the rest is background.", r: [26, 73, 47, 26] }
   ] },
   "np10_4.webp": { parts: [
-    { n: "عناصر البلورة", j: "بلورة مقسمة لمربعات صغيرة، كل مربع بيحدد مكان الفوتون بدقة أعلى.", r: [20, 4, 37, 82] },
-    { n: "أنابيب المضاعف الضوئي", j: "أنابيب قليلة بتشوف البلورة كلها؛ الموضع بيتحسب من توزيع الضوء بينها.", r: [58, 8, 36, 81] },
-    { n: "أشعة جاما", j: "الفوتون بيدخل البلورة ويعمل وميض في المربع اللي بيقابله.", r: [2, 21, 16, 36] }
+    { n: "Crystal elements", j: "The crystal is cut into small squares, and each square locates the photon more precisely.", r: [20, 4, 37, 82] },
+    { n: "Photomultiplier tubes", j: "A few tubes see the whole crystal, and the position is worked out from how the light is shared between them.", r: [58, 8, 36, 81] },
+    { n: "Gamma rays", j: "The photon enters the crystal and makes a flash in the square it meets.", r: [2, 21, 16, 36] }
   ] },
   "np10_7.webp": { parts: [
-    { n: "حلقة الكواشف", j: "حلقة كواشف حوالين المريض بترصد الفوتونين المتبادلين في نفس اللحظة.", r: [22, 13, 21, 80] },
-    { n: "المريض", j: "المتتبع الباعث للبوزيترونات في الجسم، والفناء بيحصل جوه الأنسجة.", r: [2, 48, 21, 38] },
-    { n: "معالجة التزامن", j: "الدائرة بتقبل بس النبضتين اللي وصلوا في نفس الوقت (coincidence) عشان تحدد خط الفناء.", r: [48, 41, 14, 26] },
-    { n: "السينوجرام", j: "تجميع الإسقاطات من كل الزوايا قبل إعادة البناء.", r: [65, 43, 11, 23] },
-    { n: "إعادة بناء الصورة", j: "الكمبيوتر بيرجع يبني الصورة المقطعية من السينوجرام.", r: [80, 27, 18, 54] }
+    { n: "Detector ring", j: "A ring of detectors around the patient catches the two back-to-back photons at the same instant.", r: [22, 13, 21, 80] },
+    { n: "Patient", j: "The positron-emitting tracer is in the body, and annihilation happens inside the tissue.", r: [2, 48, 21, 38] },
+    { n: "Coincidence processing", j: "The circuit accepts only the two pulses that arrive together, which defines the line of annihilation.", r: [48, 41, 14, 26] },
+    { n: "Sinogram", j: "The projections from every angle collected before reconstruction.", r: [65, 43, 11, 23] },
+    { n: "Image reconstruction", j: "The computer rebuilds the tomographic image from the sinogram.", r: [80, 27, 18, 54] }
   ] },
   "np12_3.webp": { parts: [
-    { n: "ألفا", j: "ثقيل ومشحون، فبيتوقف عند ورقة أو الجلد — مداه أقصر من أي حاجة تانية.", r: [3, 10, 12, 22] },
-    { n: "بيتا", j: "مداه في الأنسجة ملليمترات، فبيتوقف عند البلاستيك أو الأكريليك.", r: [5, 37, 9, 16] },
-    { n: "جاما وأشعة إكس", j: "فوتونات بلا شحنة، فبتحتاج رصاص أو خرسانة عشان تضعف.", r: [2, 60, 20, 13] },
-    { n: "نيوترونات", j: "متعادلة، بتحتاج مادة فيها هيدروجين زي الخرسانة عشان تهدّيها.", r: [5, 82, 9, 15] },
-    { n: "ورق", j: "بيمتص ألفا بس.", r: [34, 2, 12, 95] },
-    { n: "بلاستيك", j: "بيمتص بيتا (واللي بعده بيكمل).", r: [48, 2, 11, 95] },
-    { n: "رصاص", j: "بيمتص جاما وأشعة إكس، وألفا وبيتا بيتوقفوا قبله.", r: [64, 2, 9, 95] },
-    { n: "خرسانة", j: "بتمتص النيوترونات، وبتحتاج سُمك كبير لجاما.", r: [77, 2, 22, 95] }
+    { n: "Alpha", j: "Heavy and charged, so it stops at paper or skin; its range is the shortest of all.", r: [3, 10, 12, 22] },
+    { n: "Beta", j: "Its range in tissue is millimetres, so it stops at plastic or acrylic.", r: [5, 37, 9, 16] },
+    { n: "Gamma and X-rays", j: "Photons with no charge, so they need lead or concrete to attenuate them.", r: [2, 60, 20, 13] },
+    { n: "Neutrons", j: "Neutral, so they need a hydrogen-rich material such as concrete to slow them down.", r: [5, 82, 9, 15] },
+    { n: "Paper", j: "Absorbs alpha only.", r: [34, 2, 12, 95] },
+    { n: "Plastic", j: "Absorbs beta, and what is left carries on to the next layer.", r: [48, 2, 11, 95] },
+    { n: "Lead", j: "Absorbs gamma and X-rays, while alpha and beta have already stopped before it.", r: [64, 2, 9, 95] },
+    { n: "Concrete", j: "Absorbs neutrons, and needs a good thickness for gamma.", r: [77, 2, 22, 95] }
   ] },
   "ct1n_02.webp": { parts: [
     { n: "أنبوبة أشعة إكس", j: "مصدر الأشعة بره المريض، والشعاع بيعدي على الجسم كله في خط واحد.", r: [33, 2, 13, 10] },
@@ -1413,27 +1413,27 @@ window.TAPPARTS = {
     { n: "الحامل", j: "حامل الفيلم بمقبض بره الفم بيثبّت الوضع ويمنع القطع المخروطي.", r: [1, 45, 25, 50] }
   ] },
   "np7g_imaging.webp": { parts: [
-    { n: "رأس الكاميرا", j: "رأس الكاميرا فيه بلورة NaI(Tl) وأنابيب مضاعف ضوئي، وبيتحرك فوق المريض.", r: [15, 5, 38, 15] },
-    { n: "المريض", j: "المريض مستلقي، والمتتبع اللي اتحقن بيه هو اللي بيطلع أشعة جاما.", r: [8, 19, 30, 18] },
-    { n: "الشاشة", j: "الصورة وظيفية: توزيع المتتبع في العضو، هنا دراسة رئة.", r: [72, 11, 27, 27] },
-    { n: "الترابيزة", j: "الترابيزة بتثبت المريض تحت الرأس.", r: [18, 34, 62, 20] }
+    { n: "Camera head", j: "The head holds a NaI(Tl) crystal and photomultiplier tubes, and moves over the patient.", r: [15, 5, 38, 15] },
+    { n: "Patient", j: "The patient lies still, and the injected tracer is what emits gamma.", r: [8, 19, 30, 18] },
+    { n: "Screen", j: "The image is functional: the distribution of tracer in the organ, here a lung study.", r: [72, 11, 27, 27] },
+    { n: "Table", j: "The table holds the patient under the head.", r: [18, 34, 62, 20] }
   ] },
   "np7g_hybrid.webp": { parts: [
-    { n: "الجهاز الهجين", j: "SPECT/CT: كاميرا جاما والـ CT في جهاز واحد، فبتشوف الوظيفة والتشريح مع بعض.", r: [16, 7, 62, 62] },
-    { n: "كاميرا جاما", j: "كاميرا جاما بتصوّر توزيع المتتبع، وهي الجزء الملوّن.", r: [26, 17, 26, 27] },
-    { n: "الـ CT", j: "الـ CT بيدي الخريطة التشريحية اللي بتتراكب عليها الصورة الوظيفية.", r: [30, 12, 34, 11] },
-    { n: "المريض", j: "المريض على الترابيزة، والترابيزة بتدخله جوّه الجهاز.", r: [15, 25, 35, 13] }
+    { n: "Hybrid scanner", j: "SPECT/CT: a gamma camera and a CT in one machine, so function and anatomy are seen together.", r: [16, 7, 62, 62] },
+    { n: "Gamma camera", j: "The gamma camera images the tracer distribution, and it is the coloured part.", r: [26, 17, 26, 27] },
+    { n: "CT", j: "The CT gives the anatomical map the functional image is laid over.", r: [30, 12, 34, 11] },
+    { n: "Patient", j: "The patient lies on the table, which moves them into the scanner.", r: [15, 25, 35, 13] }
   ] },
   "np7g_dualhead.webp": { parts: [
-    { n: "الرأس العلوي", j: "الرأسين متقابلين 180 درجة، فبياخدوا إسقاطين في نفس الوقت.", r: [28, 8, 42, 13] },
-    { n: "الرأس السفلي", j: "الرأس السفلي بيكمّل الإسقاط المعاكس، والمسح بيبقى أسرع من رأس واحد.", r: [28, 48, 42, 13] },
-    { n: "الدوران", j: "الكاميرا بتلف حوالين المريض وتجمع إسقاطات من زوايا مختلفة.", r: [70, 33, 27, 17] },
-    { n: "المريض", j: "المريض بين الرأسين، والمسافة بينهم مضبوطة.", r: [18, 28, 42, 13] }
+    { n: "Upper head", j: "The two heads face each other at 180 degrees, so they collect two projections at once.", r: [28, 8, 42, 13] },
+    { n: "Lower head", j: "The lower head takes the opposite projection, and the scan is faster than with one head.", r: [28, 48, 42, 13] },
+    { n: "Rotation", j: "The camera rotates around the patient collecting projections from different angles.", r: [70, 33, 27, 17] },
+    { n: "Patient", j: "The patient lies between the heads, with the distance between them set.", r: [18, 28, 42, 13] }
   ] },
   "np7g_positioning.webp": { parts: [
-    { n: "الفني", j: "الفني بيظبط رأس الكاميرا فوق العضو المطلوب.", r: [9, 7, 26, 42] },
-    { n: "رأس الكاميرا", j: "الرأس بيتحرك ويتميل لحد ما يبقى فوق العضو المراد تصويره.", r: [30, 3, 42, 16] },
-    { n: "المريض", j: "المريض مستلقي وثابت، لأن الحركة بتفسد الصورة.", r: [38, 29, 42, 15] }
+    { n: "Technologist", j: "The technologist sets the camera head over the organ to be imaged.", r: [9, 7, 26, 42] },
+    { n: "Camera head", j: "The head moves and tilts until it is over the organ being imaged.", r: [30, 3, 42, 16] },
+    { n: "Patient", j: "The patient lies still, because movement spoils the image.", r: [38, 29, 42, 15] }
   ] },
   "np7g_marking.webp": { parts: [
     { n: "العلامة الجلدية", j: "علامة على الجلد بتحدد مكان حاجة معينة، زي كتلة محسوسة أو نقطة مؤلمة.", r: [44, 27, 18, 9] },
