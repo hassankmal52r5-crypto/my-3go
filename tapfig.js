@@ -161,38 +161,38 @@ window.TAPPARTS = {
     { n: "Horizontal axis", j: "The number of half-lives elapsed.", r: [45, 91, 16, 7] }
   ] },
   "np2_6.webp": { parts: [
-    { n: "النواة الأم", j: "نواة ثقيلة كتلتها وعددها الذري كبيرين.", r: [2, 3, 37, 80] },
-    { n: "جسيم ألفا", j: "٢ بروتون + ٢ نيوترون (نواة هيليوم)؛ ثقيل ومشحون فمداه في الأنسجة قصير جدًا.", r: [45, 35, 10, 17] },
-    { n: "النواة الابنة", j: "الكتلة بتنزل 4 والعدد الذري 2، زي يورانيوم-238 → ثوريوم-234.", r: [69, 5, 30, 78] }
+    { n: "Parent nucleus", j: "A heavy nucleus with a large mass and atomic number.", r: [2, 3, 37, 80] },
+    { n: "Alpha particle", j: "Two protons plus two neutrons, a helium nucleus; heavy and charged, so its range in tissue is very short.", r: [45, 35, 10, 17] },
+    { n: "Daughter nucleus", j: "Mass falls by 4 and atomic number by 2, as uranium-238 goes to thorium-234.", r: [69, 5, 30, 78] }
   ] },
   "np2_11.webp": { parts: [
-    { n: "النواة الأم", j: "نواة فيها زيادة نيوترونات عن اللي تحتاجه للاستقرار.", r: [2, 2, 35, 79] },
-    { n: "جسيم بيتا", j: "نيوترون بيتحول لبروتون وبينطلق إلكترون ونيوترينو مضاد؛ الطاقة بتتوزع بينهم.", r: [38, 33, 17, 28] },
-    { n: "النواة الابنة", j: "الكتلة A ثابتة والعدد الذري بيزيد 1 (Z+1)، يعني عنصر جديد.", r: [66, 2, 33, 79] }
+    { n: "Parent nucleus", j: "A nucleus with more neutrons than it needs for stability.", r: [2, 2, 35, 79] },
+    { n: "Beta particle", j: "A neutron turns into a proton and an electron plus an antineutrino are emitted; the energy is shared between them.", r: [38, 33, 17, 28] },
+    { n: "Daughter nucleus", j: "Mass number A stays the same and the atomic number rises by 1 (Z+1), so the element changes.", r: [66, 2, 33, 79] }
   ] },
   "np2_23.webp": { parts: [
-    { n: "فوتون 511 keV (فوق)", j: "طاقة سكون الإلكترون 0.511 MeV؛ كل فوتون بياخد نص طاقة الفناء.", r: [15, 4, 30, 37] },
-    { n: "فوتون 511 keV (تحت)", j: "الفوتون التاني بنفس الطاقة وفي الاتجاه المضاد؛ كشف الاتنين مع بعض هو الـ coincidence.", r: [52, 54, 36, 45] },
-    { n: "البوزيترون", j: "إلكترون موجب، بينطلق من نواة فيها زيادة بروتونات.", r: [2, 42, 19, 11] },
-    { n: "الإلكترون", j: "إلكترون عادي في النسيج؛ البوزيترون بيفقد طاقته وبيصطدم بيه.", r: [77, 42, 22, 11] },
-    { n: "نقطة الفناء", j: "كتلة الجسيمين بتتحول لطاقة على شكل فوتونين.", r: [43, 42, 10, 15] },
-    { n: "زاوية 180°", j: "الفوتونين بيطلعوا في اتجاهين متضادين تقريبًا — ودي بصمة PET.", r: [45, 33, 13, 14] }
+    { n: "511 keV photon (top)", j: "The electron rest energy is 0.511 MeV, and each photon takes half the annihilation energy.", r: [15, 4, 30, 37] },
+    { n: "511 keV photon (bottom)", j: "The second photon has the same energy and travels the opposite way; detecting both together is the coincidence.", r: [52, 54, 36, 45] },
+    { n: "Positron", j: "A positive electron, emitted by a nucleus with excess protons.", r: [2, 42, 19, 11] },
+    { n: "Electron", j: "An ordinary electron in tissue; the positron loses energy and meets it.", r: [77, 42, 22, 11] },
+    { n: "Annihilation point", j: "The mass of the two particles becomes energy in the form of two photons.", r: [43, 42, 10, 15] },
+    { n: "180 degree angle", j: "The two photons leave in almost opposite directions, and that is the signature of PET.", r: [45, 33, 13, 14] }
   ] },
   "np2_33.webp": { parts: [
-    { n: "يورانيوم-238", j: "بداية السلسلة، عمر نصفه 4.5 مليار سنة، بيضمحل ألفا.", r: [1, 5, 21, 30] },
-    { n: "ثوريوم-234", j: "ابنة ألفا: الكتلة نزلت 4 والعدد الذري 2.", r: [27, 5, 20, 30] },
-    { n: "بروتاكتينيوم-234", j: "من اضمحلال بيتا: نفس الكتلة والعدد الذري زاد 1.", r: [53, 5, 20, 30] },
-    { n: "يورانيوم-234", j: "بعد بيتا تانية، والسلسلة لسه مكملة.", r: [79, 5, 20, 30] },
-    { n: "ثوريوم-230", j: "كل اضمحلال ألفا بينزل الكتلة 4 والعدد الذري 2.", r: [79, 63, 20, 30] },
-    { n: "راديوم-226", j: "عمر نصفه حوالي 1600 سنة، وبيضمحل ألفا لرادون.", r: [53, 63, 20, 30] },
-    { n: "رادون-222", j: "غاز نبيل، خطره إنه بيتنفس، وده مصدر كبير للجرعة الطبيعية.", r: [27, 63, 20, 30] },
-    { n: "رصاص-206", j: "نهاية السلسلة: نظير مستقر، الاضمحلال بيقف هنا.", r: [1, 63, 21, 30] }
+    { n: "Uranium-238", j: "The start of the series, half-life 4.5 billion years, decaying by alpha.", r: [1, 5, 21, 30] },
+    { n: "Thorium-234", j: "The alpha daughter: mass down by 4 and atomic number down by 2.", r: [27, 5, 20, 30] },
+    { n: "Protactinium-234", j: "From beta decay: same mass, atomic number up by 1.", r: [53, 5, 20, 30] },
+    { n: "Uranium-234", j: "After another beta, and the series continues.", r: [79, 5, 20, 30] },
+    { n: "Thorium-230", j: "Every alpha decay drops the mass by 4 and the atomic number by 2.", r: [79, 63, 20, 30] },
+    { n: "Radium-226", j: "Half-life about 1600 years, decaying by alpha to radon.", r: [53, 63, 20, 30] },
+    { n: "Radon-222", j: "A noble gas, dangerous because it is breathed in, and a large source of natural dose.", r: [27, 63, 20, 30] },
+    { n: "Lead-206", j: "The end of the series: a stable isotope, and decay stops here.", r: [1, 63, 21, 30] }
   ] },
   "np2_35.webp": { parts: [
-    { n: "غلاف K", j: "النواة بتأسر إلكترون من الغلاف K (K-capture) لما طاقة الاضمحلال أقل من 1022 keV.", r: [1, 6, 33, 85] },
-    { n: "الإلكترون المطرود", j: "إلكترون أوجيه: بيطلع بالطاقة الزيادة بدل ما تطلع أشعة سينية.", r: [24, 8, 7, 12] },
-    { n: "غلاف L", j: "إلكترون من الغلاف L بينزل ياخد مكان الفراغ في K.", r: [35, 30, 21, 58] },
-    { n: "أشعة سينية مميزة", j: "فرق الطاقة بين الغلافين بيطلع أشعة سينية مميزة — ودي بصمة الأسر الإلكتروني.", r: [79, 35, 20, 16] }
+    { n: "K shell", j: "The nucleus captures an electron from the K shell when the decay energy is below 1022 keV.", r: [1, 6, 33, 85] },
+    { n: "Ejected electron", j: "An Auger electron, which carries the excess energy instead of an X-ray.", r: [24, 8, 7, 12] },
+    { n: "L shell", j: "An electron from the L shell drops down to fill the vacancy in K.", r: [35, 30, 21, 58] },
+    { n: "Characteristic X-ray", j: "The energy difference between the shells leaves as a characteristic X-ray, the signature of electron capture.", r: [79, 35, 20, 16] }
   ] },
   "np3_22.webp": { parts: [
     { n: "الجسم", j: "الجرعة للعضو الهدف بتيجي من النشاط المتراكم في عضو تاني جوه نفس الجسم.", r: [23, 2, 53, 95] },
