@@ -294,6 +294,9 @@
       style();
       if (typeof window.picsFor !== 'function') return;
       if (window.picsFor.__tbl) return;
+      /* tapfig.js keeps its own wrapper outermost; ours runs inside it, so do not wrap on top of it
+         (two wrappers re-wrapping each other on a timer would grow a chain that never settles) */
+      if (window.picsFor.__fixfigs) return;
       var orig = window.picsFor;
       var wrapped = function (sid, i) {
         var h = orig(sid, i) || '';
