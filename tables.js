@@ -123,6 +123,78 @@
     ]
   };
 
+  /* Why each number is what it is - one short Arabic line per row, in row order.
+     Written from the lecture's own text: LET grows with charge and falls with velocity, WR/quality
+     compares biological effect, WT splits effective dose across organs, Bergonie-Tribondeau sorts
+     radiosensitivity by division and differentiation. Where the lecture does not give a reason the
+     line says what the value means and where it comes from instead of inventing one. */
+  var WHY = {
+    "bio3n_01.webp": [
+      "أشعة إكس 250 كيلوفولت: طاقة أقل وسرعة أقل، فالجسيم بيبطّأ بسرعة وبيسيب أيونات كتير على مسار قصير، فـ LET = 3.",
+      "3 ميجافولت: كل ما الطاقة زادت السرعة زادت، فالأيونات بتتباعد على المسار والقيمة تنزل لـ 0.3.",
+      "الكوبالت-60 بيطلع فوتونات طاقة عالية (1.17 و1.33 MeV) فسرعتها عالية زي 3 MV، فـ LET = 0.3.",
+      "بيتا 10 كيلوفولت: إلكترون طاقته صغيرة فسرعته أقل، فبيأين بكثافة أعلى من بيتا 1 MV، فالقيمة 2.3.",
+      "بيتا 1 ميجافولت: إلكترون أسرع بكتير، فكثافة الأيونات على المسار أقل، فالقيمة 0.25.",
+      "نيوترون 2.5 ميجافولت: متعادل الشحنة لكنه بيضرب أنوية الهيدروجين فيطلع بروتونات كثيفة التأين، فالـ LET عالي = 20.",
+      "نفس النيوترون بطاقة 19 ميجافولت: سرعة الارتدادات أكبر فالكثافة الأيونية تقل، فنزل من 20 لـ 7.",
+      "بروتون 2 ميجافولت: شحنته +1 وكتلته كبيرة، فمساره قصير وبيفرّغ طاقته بكثافة، فـ LET = 16.",
+      "ألفا 5 ميجافولت: جسيم ثقيل مشحون +2 وبطيء، أعلى كثافة أيونية على المسار، فـ LET = 100 keV/ميكرومتر."
+    ],
+    "bio3n_02.webp": [
+      "الفوتونات (جاما وأشعة إكس) LET منخفض، فهي المرجع اللي بيتقاس عليه: معامل ترجيح = 1.",
+      "الإلكترون والبيتا نفس المرجع، لأن LET بتاعهم منخفض زي الفوتونات، فالمعامل 1.",
+      "نيوترون أقل من 10 كيلوإلكترون فولت: بطيء جدًا فأقل ضرر من النيوترونات المتوسطة، فالمعامل 5.",
+      "10–100 كيلوفولت: الطاقة المتوسطة بتطلع أنوية ارتداد أكثر تأينًا، فالمعامل بيزيد لـ 10.",
+      "100 كيلوفولت–2 ميجافولت: دي الطاقة اللي كثافة التأين فيها أعلى ما تكون للنيوترون، فالمعامل 20.",
+      "2–20 ميجافولت: طاقة أعلى = ارتدادات أسرع وتأين أقل كثافة، فالمعامل يرجع 10.",
+      "فوق 20 ميجافولت: النيوترون بقى شبه السريع جدًا، فالمعامل 5 زي الفوتونات المتشددة.",
+      "بروتون فوق 20 ميجافولت: بطاقة عالية بيسلك زي النيوترون عالي الطاقة، فالمعامل 5.",
+      "الألفا والأنوية الثقيلة أعلى LET، فمعاملها 20: نفس الجراي بيبقى 20 سيفرت، لأن نفس الجرعة بتعمل ضرر أكبر."
+    ],
+    "bio3n_03.webp": [
+      "المناسل أعلى وزن (0.20) لأن الضرر فيها بينتقل للأجيال اللي بعدها، مش بس للمريض نفسه.",
+      "الرئة ونقي العظم والمعدة والقولون: أعضاء كبيرة بتتعرّض بسرعة وخلاياها بتنقسم، فاحتمال السرطان فيها عالي، فكل واحد 0.12.",
+      "الغدة الدرقية والكبد والمريء والثدي والمثانة: حساسية أقل من المجموعة اللي فوق، فالوزن نصّه (0.05).",
+      "سطح العظم: خلاياه بتتجدد ببطء ومعدل السرطان الناتج قليل، فالوزن 0.01.",
+      "الجلد بيتعرّض كتير لكن سرطان الجلد الإشعاعي نادر نسبيًا، فالوزن 0.01.",
+      "بقية الأعضاء بتتقسم عليهم نسبة صغيرة (0.05) عشان المجموع يقفل على 1.",
+      "المجموع لازم يساوي 1، عشان الجرعة الفعالة تفضل بنفس مقياس الجرعة المكافئة (سيفرت)."
+    ],
+    "bio3n_06.webp": [
+      "أعلى حساسية: خلايا غير متخصصة وبتنقسم باستمرار (ليمفاويات، نقي عظم، ظهارة الأمعاء، حيوانات منوية، جريبات المبيض) — قانون برجوني وتريبوندو.",
+      "حساسة: ظهارات بتتجدد بسرعة (مثانة، مريء، معدة، جلد، عدسة العين)، فالضرر بيظهر فيها أسرع من الأنسجة البطيئة.",
+      "متوسطة الحساسية: خلايا بتتقسم عند الحاجة (بطانة الأوعية، عظم نامي، ليفي، دبقي، غدد)، فاستجابتها متوسطة وبتتأخر.",
+      "أقل حساسية: خلايا متخصصة مش بتنقسم (كرية دم ناضجة، عضلة، نسيج ضام وعظم ناضج، عصبونات)، والضرر الأساسي فيها بيجي من الأوعية الدموية حولها."
+    ],
+    "np1_13.webp": [
+      "البروتون: شحنة +1 وكتلة 1.007276 u يعني 938.272 MeV، أي 1836 ضعف الإلكترون — عشان كده أغلب كتلة الذرة في النواة.",
+      "النيوترون: متعادل الشحنة، كتلته 1.008665 u (939.573 MeV) أكبر شوية من البروتون، ونسبته للإلكترون 1839.",
+      "الإلكترون: شحنة -1 وكتلة 0.000548 u بس (0.511 MeV)، فهو المرجع اللي الباقي بيتقاس عليه = 1."
+    ],
+    "np3_18.webp": [
+      "البيكريل = تفكك واحد في الثانية. الكوري أكبر منه بكتير (1 Ci = 3.7×10¹⁰ Bq)، فالبيكريل بيساوي 2.7×10⁻¹¹ كوري.",
+      "الجراي = جول لكل كيلوجرام، والراد = 100 إرج/جرام؛ فـ 1 Gy = 100 rad، والجراي هو وحدة الجرعة الممتصة في النظام الدولي.",
+      "الرونتجن بيقيس التأين في الهوا بالفوتونات بس: 1 R = 2.58×10⁻⁴ C/kg، ومقلوبها 1 C/kg = 3.9×10³ R.",
+      "السيفرت = جراي × معامل الجودة، والريم = راد × Q؛ فـ 1 Sv = 100 rem، والسيفرت هو اللي بيوصف الضرر البيولوجي."
+    ],
+    "np5_6.webp": [
+      "أشهر مولد: الموليبدنوم-99 عمره النصفي 2.78 يوم (حوالي 67 ساعة) والتكنيشيوم 6 ساعات، فبينمو تاني بعد كل سحب؛ جاما 140 keV هي اللي بتتصور بيها.",
+      "الروبديوم-81 عمره 4.7 ساعة والكريبتون-81m 13 ثانية بس، فالسحب والتصوير لازم يحصلوا فورًا لأن الابنة بتختفي في ثواني.",
+      "القصدير-113 عمره طويل (115 يوم) فالمولد يعيش شهور، والابنة الإنديوم-113m دقايق — مناسب للتصوير اللي محتاج تكرار.",
+      "الجاليوم-68 بوزيتروني (بيتصور بيه PET) وعمره 68 دقيقة؛ الأب جرمانيوم-68 عمره 280 يوم، فالمولد بيعيش حوالي 9 شهور.",
+      "النحاس-62 ابنة عمرها 9.8 دقيقة، والأب زنك-62 عمره 9.3 ساعة — توازن مناسب للسحب المتكرر في نفس اليوم.",
+      "الروبديوم-82 أسرع ابنة في الجدول (1.3 دقيقة) والأب سترونشيوم-82 عمره 25 يوم، فالمولد بيفضل يشتغل شهور بس السحب والتصوير لحظيين."
+    ],
+    "np11_5.webp": [
+      "1 جراي على المخ في الأسبوع 8–15 بعد التلقيح بيطلع التخلف العقلي الجدي من 0.8% لـ 40% — أعلى خطر في الجدول، والعلاقة خطية مع الجرعة.",
+      "نفس الجرعة بتفقد الطفل 25–30 نقطة ذكاء، لأن فترة 8–15 أسبوع هي اللي فيها الهجرة العصبية وبناء القشرة.",
+      "الضرر بيبان في التحصيل الدراسي: الطفل اللي كان في المئين 50 ينزل للمئين 10.",
+      "التشنجات من غير تخلف عقلي جدي بتزيد 25 ضعف من عمر سنتين وطالع، لأن الجرعة بتأثر على القشرة بدرجة أخف."
+    ]
+  };
+
+  var TAPWHY = (window.TAPWHY = window.TAPWHY || {});
+
   var CSS = ''
     + '.tblcard{margin:12px 0 4px;border:1px solid #e5e0f5;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(76,29,149,.05)}'
     + '.tblcard .tblttl{padding:10px 12px 9px;font-size:13px;font-weight:700;color:#3b2a6b;background:#f7f5ff;border-bottom:1px solid #ece9f8;line-height:1.45}'
@@ -130,7 +202,7 @@
     + 'table.slidetbl{border-collapse:collapse;width:100%;min-width:100%;font-size:13px;line-height:1.42;color:#1f2937;background:#fff;direction:ltr;text-align:left}'
     + 'table.slidetbl thead th{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.2px;padding:9px 10px;text-align:left;vertical-align:bottom;white-space:nowrap}'
     + 'table.slidetbl tbody td{padding:8px 10px;border-top:1px solid #ece9f8;vertical-align:top}'
-    + 'table.slidetbl tbody tr:nth-child(even) td{background:#f8f6ff}'
+    + 'table.slidetbl tbody tr.alt td{background:#f8f6ff}'
     + 'table.slidetbl tbody td:first-child{font-weight:600;color:#3b2a6b}'
     + 'table.slidetbl tbody td+td{font-variant-numeric:tabular-nums}'
     + '.tblcard .tblnotes{padding:8px 12px 10px;font-size:11.5px;color:#6b7280;line-height:1.6;border-top:1px solid #ece9f8;background:#fcfbff}'
@@ -141,7 +213,7 @@
     + 'table.slidetbl.wide tbody{display:block}'
     + 'table.slidetbl.wide tr{display:block;padding:10px 12px;border-top:1px solid #ece9f8}'
     + 'table.slidetbl.wide tr:first-child{border-top:0}'
-    + 'table.slidetbl.wide tr:nth-child(even){background:#f8f6ff}'
+    + 'table.slidetbl.wide tr.alt{background:#f8f6ff}'
     + 'table.slidetbl.wide td{display:block;border:0;padding:1px 0;font-size:12.5px;line-height:1.5}'
     + 'table.slidetbl.wide td:first-child{font-size:13.5px;margin-bottom:4px}'
     + 'table.slidetbl.wide td[data-l]:before{content:attr(data-l);display:block;font-size:10px;letter-spacing:.4px;text-transform:uppercase;color:#9a94b3;font-weight:700;margin-top:4px}'
@@ -152,7 +224,17 @@
     + 'table.slidetbl:not(.wide) th,table.slidetbl:not(.wide) td{padding:6px 8px}'
     + 'table.slidetbl:not(.wide) thead th{font-size:10.5px;white-space:normal}'
     + '}'
-    + '.tblcap{font-size:12px;color:#8a86a0;margin:6px 2px 0;text-align:center;line-height:1.5}';
+    + '.tblcap{font-size:12px;color:#8a86a0;margin:6px 2px 0;text-align:center;line-height:1.5}'
+    /* the row itself is the tap target: a small violet dot after the label is the only cue */
+    + 'table.slidetbl tbody tr.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}'
+    + 'table.slidetbl tbody tr.tap td:first-child::after{content:"";float:right;width:5px;height:5px;margin:6px 0 0 6px;border-radius:50%;background:#a78bfa;opacity:.6}'
+    + 'table.slidetbl tbody tr.tap:active td{background:#f1ecff!important}'
+    + 'table.slidetbl tbody tr.tap.on td{background:#efe9ff!important}'
+    + 'table.slidetbl tbody tr.tap.on td:first-child::after{background:#6d28d9;opacity:1}'
+    + 'table.slidetbl tbody tr.twhy td{padding:0!important;border-top:0!important;background:#faf8ff!important}'
+    + 'table.slidetbl tbody tr.twhy .whyin{display:flex;gap:8px;align-items:flex-start;padding:9px 12px;border-inline-start:3px solid #a78bfa;background:#faf8ff;font-size:12.5px;line-height:1.6;color:#3f3a5c;direction:rtl;text-align:right}'
+    + 'table.slidetbl tbody tr.twhy .whyx{flex:0 0 auto;order:2;margin-inline-start:auto;border:0;background:#ede9fe;color:#6d28d9;width:22px;height:22px;border-radius:50%;font:700 13px/1 inherit;font-family:inherit;cursor:pointer}'
+    + 'table.slidetbl tbody tr.twhy .whys{order:1}';
 
   function style() {
     try {
@@ -173,7 +255,10 @@
     for (var i = 0; i < e.head.length; i++) h += '<th>' + e.head[i] + '</th>';
     h += '</tr></thead><tbody>';
     for (var r = 0; r < e.rows.length; r++) {
-      h += '<tr>';
+      var why = WHY[e.f] && WHY[e.f][r];
+      var wid = e.f + ':' + r;
+      if (why) TAPWHY[wid] = why;
+      h += '<tr class="trow' + (r % 2 ? ' alt' : '') + (why ? ' tap' : '') + '"' + (why ? ' data-why="' + wid + '" role="button" tabindex="0" aria-expanded="false"' : '') + '>';
       for (var c = 0; c < e.rows[r].length; c++) h += '<td' + (c && labels[c] ? ' data-l="' + labels[c] + '"' : '') + '>' + e.rows[r][c] + '</td>';
       h += '</tr>';
     }

@@ -17,11 +17,11 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-15T1215";
+const BUILD = "2026-12-15T1130";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
-const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "sim.js", "stickers.js", "stickers-all-1.js", "stickers-all-2.js", "extra.js?v=75", "planfix.js?v=7", "figs2.js", "figs3_np.js", "figs3_photo.js", "figs3_tech.js", "clark.js", "clark_figs.js", "summ.js", "notes-ar.js?v=31", "appextras.js", "export-progress.js", "ne-mri.js", "figs_gen1.js", "figs_gen2.js", "figs_gen3.js", "figs_gen4.js", "figs_gen5.js", "figs_gen6.js", "figs_gen7.js", "figs_gen8.js", "figs_gen9.js", "figs_gen10.js", "figs_gen11.js", "figs_gen12.js", "figs_gen13.js", "figs_gen14.js", "figs_gen15.js", "figs_gen16.js", "figs_gen17.js", "figs_gen18.js", "figs_gen19.js", "figs_gen20.js", "figs_gen21.js", "figs_gen22.js", "figs_gen23.js", "figs_gen24.js", "figs_gen25.js", "figs_gen26.js", "figs_gen27.js", "figs_gen28.js", "figs_gen29.js", "figs_gen30.js", "figs_gen31.js", "figs_gen32.js", "figs_gen33.js", "tables.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
+const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "sim.js", "stickers.js", "stickers-all-1.js", "stickers-all-2.js", "extra.js?v=75", "planfix.js?v=7", "figs2.js", "figs3_np.js", "figs3_photo.js", "figs3_tech.js", "clark.js", "clark_figs.js", "summ.js", "notes-ar.js?v=31", "appextras.js", "export-progress.js", "ne-mri.js", "figs_gen1.js", "figs_gen2.js", "figs_gen3.js", "figs_gen4.js", "figs_gen5.js", "figs_gen6.js", "figs_gen7.js", "figs_gen8.js", "figs_gen9.js", "figs_gen10.js", "figs_gen11.js", "figs_gen12.js", "figs_gen13.js", "figs_gen14.js", "figs_gen15.js", "figs_gen16.js", "figs_gen17.js", "figs_gen18.js", "figs_gen19.js", "figs_gen20.js", "figs_gen21.js", "figs_gen22.js", "figs_gen23.js", "figs_gen24.js", "figs_gen25.js", "figs_gen26.js", "figs_gen27.js", "figs_gen28.js", "figs_gen29.js", "figs_gen30.js", "figs_gen31.js", "figs_gen32.js", "figs_gen33.js", "tables.js", "tapfig.js", "tap.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
 // Cache each file on its own. addAll() is all-or-nothing: one failed fetch (a phone on a
 // flaky connection, a 26 MB app) killed the whole install and the new worker never activated,
 // so the old build kept being served. A miss now costs one file, never the install.
@@ -124,6 +124,7 @@ self.addEventListener("activate", (e) => {
 const CREDIT = '<div id="hk-credit" style="position:fixed;bottom:3px;left:0;right:0;text-align:center;font-size:10px;font-family:system-ui,sans-serif;opacity:.45;pointer-events:none;z-index:99999;direction:ltr;line-height:1.4">Designed by R.t:Hassan kmal</div>';
 const TAG = '<script src="figs2.js" defer></' + 'script><script src="figs3_np.js" defer></' + 'script><script src="figs3_photo.js" defer></' + 'script><script src="figs3_tech.js" defer></' + 'script><script src="extra.js" defer></' + 'script><script src="clark.js" defer></' + 'script><script src="clark_figs.js" defer></' + 'script><script src="summ.js" defer></' + 'script>';
 const GENTAG = '<script src="figs_gen1.js" defer></' + 'script><script src="figs_gen2.js" defer></' + 'script><script src="figs_gen3.js" defer></' + 'script><script src="figs_gen4.js" defer></' + 'script><script src="figs_gen5.js" defer></' + 'script><script src="figs_gen6.js" defer></' + 'script><script src="figs_gen7.js" defer></' + 'script><script src="figs_gen8.js" defer></' + 'script><script src="figs_gen9.js" defer></' + 'script><script src="figs_gen10.js" defer></' + 'script><script src="figs_gen11.js" defer></' + 'script><script src="figs_gen12.js" defer></' + 'script>' + '<script src="figs_gen13.js" defer></' + 'script><script src="figs_gen14.js" defer></' + 'script><script src="figs_gen15.js" defer></' + 'script><script src="figs_gen16.js" defer></' + 'script><script src="figs_gen17.js" defer></' + 'script><script src="figs_gen18.js" defer></' + 'script><script src="figs_gen19.js" defer></' + 'script><script src="figs_gen20.js" defer></' + 'script><script src="figs_gen21.js" defer></' + 'script><script src="figs_gen22.js" defer></' + 'script><script src="figs_gen23.js" defer></' + 'script><script src="figs_gen24.js" defer></' + 'script><script src="figs_gen25.js" defer></' + 'script><script src="figs_gen26.js" defer></' + 'script><script src="figs_gen27.js" defer></' + 'script><script src="figs_gen28.js" defer></' + 'script><script src="figs_gen29.js" defer></' + 'script><script src="figs_gen30.js" defer></' + 'script><script src="figs_gen31.js" defer></' + 'script><script src="figs_gen32.js" defer></' + 'script><script src="figs_gen33.js" defer></' + 'script>' + '<script src="tables.js?v=2" defer></' + 'script>';
+const TAPTAG = '<script src="tapfig.js?v=1" defer></' + 'script><script src="tap.js?v=1" defer></' + 'script>';
 const SWFIX = '<script>(function(){'
   + 'if(!("serviceWorker" in navigator)||location.protocol!=="https:")return;'
   + 'var CUR="' + BUILD + '";'
@@ -187,9 +188,13 @@ function inject(res, req) {
         (out4.includes("</body>") ? out4.replace("</body>", FIXSTYLE + GENTAG + "</body>") : out4 + FIXSTYLE + GENTAG));
     const outT = (out5.includes("tables.js") || !out5.includes("figs_gen33.js")) ? out5 :
       out5.replace(/(<script src="figs_gen33\.js[^"]*" defer><\/script>)/, "$1" + '<script src="tables.js?v=2" defer></' + 'script>');
-    const out6 = outT.includes("updateViaCache") ? outT : (outT.includes("</body>") ? outT.replace("</body>", SWFIX + "</body>") : outT + SWFIX);
+    // tap.js: the tables and the drawn figures become touchable (figures data first)
+    const outT2 = outT.includes("tap.js") ? outT :
+      (outT.includes("tables.js") ? outT.replace(/(<script src="tables\.js[^"]*" defer><\/script>)/, "$1" + TAPTAG) :
+        (outT.includes("</body>") ? outT.replace("</body>", TAPTAG + "</body>") : outT + TAPTAG));
+    const out6 = outT2.includes("updateViaCache") ? outT2 : (outT2.includes("</body>") ? outT2.replace("</body>", SWFIX + "</body>") : outT2 + SWFIX);
     const NATAG = '<script src="notes-ar.js?v=31" defer></' + 'script><script src="appextras.js?v=9" defer></' + 'script><script src="export-progress.js?v=1" defer></' + 'script><script src="planfix.js?v=7" defer></' + 'script><script src="planv5.js?v=3" defer></' + 'script>';
-    const out7 = outT.includes("notes-ar.js?v=31") ? outT : (outT.includes("</body>") ? outT.replace("</body>", NATAG + "</body>") : outT + NATAG);
+    const out7 = outT2.includes("notes-ar.js?v=31") ? out6 : (out6.includes("</body>") ? out6.replace("</body>", NATAG + "</body>") : out6 + NATAG);
     return new Response(out7, { status: res.status, statusText: res.statusText, headers: h });
   });
 }
