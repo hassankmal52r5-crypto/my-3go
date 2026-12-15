@@ -227,7 +227,7 @@
     + '.tblcap{font-size:12px;color:#8a86a0;margin:6px 2px 0;text-align:center;line-height:1.5}'
     /* the row itself is the tap target: a small violet dot after the label is the only cue */
     + 'table.slidetbl tbody tr.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}'
-    + 'table.slidetbl tbody tr.tap td:first-child::after{content:"";float:right;width:5px;height:5px;margin:6px 0 0 6px;border-radius:50%;background:#a78bfa;opacity:.6}'
+    + 'table.slidetbl tbody tr.tap td:first-child{position:relative;padding-right:17px}table.slidetbl tbody tr.tap td:first-child::after{content:"";position:absolute;right:6px;top:50%;width:5px;height:5px;margin-top:-2px;border-radius:50%;background:#a78bfa;opacity:.6}'
     + 'table.slidetbl tbody tr.tap:active td{background:#f1ecff!important}'
     + 'table.slidetbl tbody tr.tap.on td{background:#efe9ff!important}'
     + 'table.slidetbl tbody tr.tap.on td:first-child::after{background:#6d28d9;opacity:1}'
