@@ -551,39 +551,39 @@ window.TAPPARTS = {
     { n: "Table", j: "The cassette goes under the table.", r: [8, 80, 84, 18] }
   ] },
   "photo4_15.webp": { parts: [
-    { n: "علبة الفيلم", j: "الفيلم بيتشال من العلبة في الضلمة أو تحت الضوء الآمن بس.", r: [2, 20, 40, 45] },
-    { n: "الفيلم", j: "ماينفعش تزحلق الفيلم وهو داخل — دخّله كامل عشان مايتخربش.", r: [38, 22, 26, 42] },
-    { n: "الكاسيت المفتوح", j: "الكاسيت مفتوح ومستني الفيلم بين الشاشتين.", r: [63, 4, 35, 62] }
+    { n: "Film packet", j: "The film is taken out of its packet only in the dark or under a safelight.", r: [2, 20, 40, 45] },
+    { n: "Film", j: "Never slide the film in while loading; push it fully in so it is not scratched.", r: [38, 22, 26, 42] },
+    { n: "Open cassette", j: "The cassette is open, waiting for the film to go between the screens.", r: [63, 4, 35, 62] }
   ] },
   "photo4_30.webp": { parts: [
-    { n: "شبكة ثابتة", j: "كاسيت بشبكة ثابتة في مقدمته — النوع اللي بيستخدم في أجنحة الأشعة.", r: [2, 2, 96, 96] },
-    { n: "شرائح الرصاص", j: "الخطوط دي شرائح رصاص رقيقة بتشيل الأشعة المتناثرة قبل ما توصل للفيلم.", r: [2, 2, 20, 20] }
+    { n: "Fixed grid", j: "A cassette with a fixed grid in front, the type used for radiography on the wards.", r: [2, 2, 96, 96] },
+    { n: "Lead strips", j: "These lines are thin lead strips that absorb scattered radiation before it reaches the film.", r: [2, 2, 20, 20] }
   ] },
   "photo4_32.webp": { parts: [
-    { n: "تلامس كويس", j: "الفيلم لازق في الشاشة: أقل فقدان للتفاصيل.", r: [24, 2, 52, 46] },
-    { n: "تلامس سيء", j: "لو الفيلم مش لازق في الشاشة، الضوء بينتشر والمنطقة تطلع ضبابية.", r: [24, 52, 52, 46] }
+    { n: "Good contact", j: "The film is pressed against the screen, so the least detail is lost.", r: [24, 2, 52, 46] },
+    { n: "Poor contact", j: "If the film is not against the screen, light spreads and that area comes out blurred.", r: [24, 52, 52, 46] }
   ] },
   "photo5_5.webp": { parts: [
-    { n: "شبكة بروميد الفضة", j: "أيونات فضة موجبة وبروميد سالبة مرتبة في شبكة مكعبة، وكل أيون فضة حواليه ستة أيونات هاليد.", r: [3, 2, 94, 72] },
-    { n: "المفتاح", j: "المفتاح تحت الرسم بيحدد نوع كل أيون.", r: [5, 82, 90, 16] }
+    { n: "Silver bromide lattice", j: "Positive silver ions and negative bromide ions in a cubic lattice, with six halide ions around each silver ion.", r: [3, 2, 94, 72] },
+    { n: "The key", j: "The key under the drawing identifies each type of ion.", r: [5, 82, 90, 16] }
   ] },
   "photo5_12.webp": { parts: [
-    { n: "امتصاص الفوتون", j: "فوتون بيتامتص في بلورة بروميد الفضة.", r: [3, 15, 26, 32] },
-    { n: "الإلكترون بيتحبس", j: "الإلكترون بيمشي في البلورة لحد ما يتقبض في المصيدة.", r: [30, 15, 26, 32] },
-    { n: "طرد البروم", j: "أيونات البروم بتسيب البلورة بعد ما الفوتون اتامتص.", r: [60, 12, 27, 36] },
-    { n: "عنقود الفضة", j: "أيونات الفضة بتتعادل عند المصيدة وبتكوّن ذرات فضة — دي الصورة الكامنة.", r: [60, 53, 27, 38] },
-    { n: "بعد التظهير", j: "التظهير بيحوّل الصورة الكامنة لفضة معدنية سوداء باينة.", r: [3, 55, 44, 40] }
+    { n: "Photon absorbed", j: "A photon is absorbed in a silver bromide crystal.", r: [3, 15, 26, 32] },
+    { n: "Electron trapped", j: "The electron travels through the crystal until it is caught in a trap.", r: [30, 15, 26, 32] },
+    { n: "Bromine released", j: "Bromide ions leave the crystal after the photon is absorbed.", r: [60, 12, 27, 36] },
+    { n: "Silver cluster", j: "Silver ions are neutralised at the trap and form silver atoms: this is the latent image.", r: [60, 53, 27, 38] },
+    { n: "After development", j: "Development turns the latent image into visible black metallic silver.", r: [3, 55, 44, 40] }
   ] },
   "photo5_19.webp": { parts: [
-    { n: "حبيبات غير متعرّضة", j: "حبيبات بروميد الفضة قبل التعريض: مافيهاش صورة كامنة ولا فضة معدنية.", r: [2, 2, 96, 96] }
+    { n: "Unexposed grains", j: "Silver bromide grains before exposure: no latent image and no metallic silver.", r: [2, 2, 96, 96] }
   ] },
   "photo5_20.webp": { parts: [
-    { n: "حبيبات متعرّضة", j: "الحبيبات الرمادية هي اللي فيها صورة كامنة — شوية ذرات فضة بس، مش باينة بالعين.", r: [4, 4, 30, 26] },
-    { n: "حبيبات غير متعرّضة", j: "الحبيبات البيضا ما اتعرّضتش، فمفيش فيها فضة معدنية.", r: [76, 36, 20, 20] }
+    { n: "Exposed grains", j: "The grey grains carry a latent image, just a few silver atoms, invisible to the eye.", r: [4, 4, 30, 26] },
+    { n: "Unexposed grains", j: "The white grains were not exposed, so they hold no metallic silver.", r: [76, 36, 20, 20] }
   ] },
   "photo5_21.webp": { parts: [
-    { n: "بعد التظهير", j: "التظهير بيظهر بس الحبيبات اللي اتعرّضت؛ اللي ما اتعرّضتش بتتشال في التثبيت.", r: [2, 2, 96, 96] },
-    { n: "حبيبة ما اتعرّضتش", j: "دي لسه بيضا لأنها ما اتعرّضتش — التثبيت بيشيلها فما تسيبش أثر.", r: [44, 80, 16, 12] }
+    { n: "After development", j: "Development shows only the grains that were exposed; the unexposed ones are removed by fixing.", r: [2, 2, 96, 96] },
+    { n: "Unexposed grain", j: "This one is still white because it was not exposed, and fixing removes it so it leaves no mark.", r: [44, 80, 16, 12] }
   ] },
   "photo5_22.webp": { parts: [
     { n: "بعد التثبيت", j: "اللي اتعرّض بقى فضة معدنية سوداء، واللي ما اتعرّضتش اتشالت في التثبيت — دي الصورة النهائية.", r: [2, 2, 96, 96] }
