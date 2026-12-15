@@ -251,7 +251,7 @@ header p{margin:4px 0 0;opacity:.85;font-size:13px}
 .hcells{display:flex;flex-wrap:wrap;gap:4px;flex:1}
 .hcell{width:30px;height:30px;border-radius:8px;border:0;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;font-family:inherit;color:#1e1b4b}.hcell.sm{width:14px;height:14px;border-radius:4px}
 .tb-opt{display:block;width:100%;margin:8px 0 2px;text-align:left;white-space:normal;line-height:1.45;font-weight:500}.tb-ok{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}.tb-bad{background:#dc2626!important;color:#fff!important;border-color:#dc2626!important}.tb-why{margin:0 0 6px;color:#b91c1c}.tb-opt mark{background:#fde68a;color:#111}
-/* search inside a subject, and read aloud */
+/* search inside a subject */
 .srchcard{margin:0 0 10px}
 .srchbox{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #ddd6fe;border-radius:14px;padding:9px 12px;box-shadow:0 2px 10px rgba(30,27,75,.06)}
 .srchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:600 15px/1.35 inherit;color:var(--ink)}
@@ -267,10 +267,6 @@ header p{margin:4px 0 0;opacity:.85;font-size:13px}
 .srhit .srs{font-size:13px;color:#374151;margin-top:3px;line-height:1.45}
 .srhit mark{background:#fde68a;color:#111;border-radius:4px;padding:0 1px}
 .srchhit{outline:3px solid #f59e0b;outline-offset:2px;border-radius:12px;background:#fffbeb;transition:background .4s}
-.rdcard{display:flex;align-items:center;gap:10px}
-.rdcard .rdt{flex:1;min-width:0}
-.rdbtn{border:0;background:#eef2ff;color:#4338ca;border-radius:99px;font:800 12px/1 inherit;padding:7px 11px;cursor:pointer;flex-shrink:0;margin-inline-start:auto;white-space:nowrap}
-.rdbtn.on{background:#4338ca;color:#fff}
 
 </style>
 </head>
@@ -518,12 +514,12 @@ new MutationObserver(hydrate).observe(document.documentElement,{childList:true,s
 function learn(sid){
  const d=DATA[sid], s=st(sid);
  if(d.lazy&&!(d.sections&&d.sections.length))return `<div class="card center" dir="rtl"><div style="font-size:40px">⏳</div><h3 style="margin:6px 0">المحاضرة بتتحمّل</h3><p class="small" id="lecmsg">نص المحاضرة لسه بيوصل. الصور بتيجي بعد كده وحدها.</p><button class="btn ghost" onclick="lecRetry('${sid}')">حدّث</button></div>`;
- let h=`<div class="card rdcard"><div class="rdt"><b>Read aloud · اسمع</b><div class="small" dir="rtl">بيقرا نص المحاضرة الإنجليزي بصوت الموبايل.</div></div><button class="rdbtn${rdKeyOn('lec:'+sid)?' on':''}" id="rdlec" onclick="rdLec('${sid}')">${rdKeyOn('lec:'+sid)?'⏹ وقف القراءة':'🔊 اسمع المحاضرة'}</button></div>`;
+ let h="";
  let secIdx=0;
  for(const sec of d.sections){
   const arOn=!!S.lang[sec.id];
   h+=`<div class="card sec ${arOn?'show-ar':''}" data-sec="${sec.id}">
-   <div class="sechead"><h3>${sec.title_en}</h3><button class="rdbtn${rdKeyOn(sid+'|'+sec.id)?' on':''}" onclick="rdSec('${sid}','${sec.id}',this)" aria-label="Read this section aloud" title="Read aloud">${rdIcon(sid+'|'+sec.id)}</button><button class="langbtn" ${arOn?'on':''}" role="switch" aria-checked="${arOn?'true':'false'}" aria-label="Arabic translation" onclick="toggleLang(this,'${sec.id}')"><span class="knob">${arOn?'ع':'EN'}</span></button></div>
+   <div class="sechead"><h3>${sec.title_en}</h3><button class="langbtn" ${arOn?'on':''}" role="switch" aria-checked="${arOn?'true':'false'}" aria-label="Arabic translation" onclick="toggleLang(this,'${sec.id}')"><span class="knob">${arOn?'ع':'EN'}</span></button></div>
    <div class="sec-ar-title">${sec.title_ar||""}</div>`;
   sec.blocks.forEach((b,i)=>{
    h+=`<div class="blk" data-bid="${sec.id}-${i}">${b.en}<div class="arb">${b.ar}</div></div>`;
@@ -2434,93 +2430,6 @@ function srchGoto(sec,b,n){
  el.classList.add("srchhit");
  setTimeout(function(){el.classList.remove("srchhit")},5000);
 }
-
-/* ---------- read aloud: the device's own English voice ---------- */
-/* Reads a section or the whole lecture's notes in English with the phone's speech engine. Long text
-   is queued sentence by sentence, because a single long utterance is cut off on Android. One reader
-   at a time: starting another, leaving the lecture, or tapping the button again stops the first. */
-var RD={on:false,btn:null,i:0,q:[]};
-function rdVoice(){
- try{
-  var vs=(window.speechSynthesis.getVoices()||[]).filter(function(v){return /^en([-_]|$)/i.test(v.lang||"")});
-  for(var i=0;i<vs.length;i++){if(/en[-_]US/i.test(vs[i].lang)&&/natural|google|samantha|aria|jenny|zira/i.test(vs[i].name||""))return vs[i]}
-  for(var j=0;j<vs.length;j++){if(/en[-_]US/i.test(vs[j].lang))return vs[j]}
-  for(var k=0;k<vs.length;k++){if(/en[-_]GB/i.test(vs[k].lang))return vs[k]}
-  return vs[0]||null;
- }catch(e){return null}
-}
-function rdChunks(txt){
- var t=String(txt||"").replace(/\s+/g," ").trim();if(!t)return [];
- var parts=t.match(/[^.!?;]+[.!?;]+["')\]]?|\S[^.!?;]*$/g)||[t],out=[];
- parts.forEach(function(p){
-  p=p.trim();if(!p)return;
-  if(p.length<=220){out.push(p);return}
-  var cur="";
-  p.split(/\s+/).forEach(function(w){
-   if(cur&&(cur+" "+w).length>200){out.push(cur);cur=w}else cur=cur?cur+" "+w:w;
-  });
-  if(cur)out.push(cur);
- });
- return out;
-}
-function rdMark(btn,on){if(!btn)return;btn.textContent=on?"⏹":"🔊";btn.classList.toggle("on",!!on)}
-function rdKeyOn(key){return !!(window.RD&&window.RD.on&&window.RD.key===key)}
-function rdIcon(key){return rdKeyOn(key)?"⏹":"🔊"}
-window.rdIcon=rdIcon;
-function rdStop(){
- if(RD.on){try{window.speechSynthesis.cancel()}catch(e){}}
- rdMark(RD.btn,false);
- var lb=document.getElementById("rdlec");
- if(lb)lb.textContent="🔊 اسمع المحاضرة";
- RD={on:false,btn:null,key:null,i:0,q:[]};
-}
-window.rdStop=rdStop;
-function rdNext(){
- if(!RD.on)return;
- if(RD.i>=RD.q.length){rdStop();return}
- var u=new SpeechSynthesisUtterance(RD.q[RD.i++]);
- u.lang="en-US";var v=rdVoice();if(v){u.voice=v;if(v.lang)u.lang=v.lang}
- u.rate=0.95;u.pitch=1;u.volume=1;
- u.onend=function(){if(RD.on)rdNext()};
- u.onerror=function(){if(RD.on)rdNext()};
- RD.u=u;
- try{window.speechSynthesis.speak(u)}catch(e){rdStop()}
-}
-function rdPlay(chunks,btn,key){
- rdStop();
- if(!("speechSynthesis" in window)||!chunks.length){
-  var lb=document.getElementById("rdlec");
-  if(lb)lb.textContent="🔇 الصوت مش متاح";
-  try{if(typeof toast==="function")toast("الموبايل دا مش فيه صوت قراءة إنجليزي.")}catch(e){}
-  return;
- }
- RD={on:true,btn:btn,key:key||null,i:0,q:chunks};
- rdMark(btn,true);
- rdNext();
-}
-window.rdSec=function(sid,secid,btn){
- var key=sid+"|"+secid;
- if(RD.on&&(RD.key===key||RD.btn===btn)){rdStop();return}
- var d=DATA[sid];if(!d)return;
- var sec=null;(d.sections||[]).forEach(function(x){if(x.id===secid)sec=x});
- if(!sec)return;
- var txt=(sec.title_en?sec.title_en+". ":"")+(sec.blocks||[]).map(function(b){return srchTxt(b.en)}).join(" ");
- rdPlay(rdChunks(txt),btn,key);
-};
-window.rdLec=function(sid){
- var lb=document.getElementById("rdlec");
- if(RD.on&&(RD.key===("lec:"+sid)||!RD.btn)){rdStop();return}
- var d=DATA[sid];if(!d)return;
- var txt=(d.sections||[]).map(function(s){return (s.title_en?s.title_en+". ":"")+(s.blocks||[]).map(function(b){return srchTxt(b.en)}).join(" ")}).join(" ");
- rdPlay(rdChunks(txt),null,"lec:"+sid);
- if(RD.on&&lb)lb.textContent="⏹ وقف القراءة";
-};
-/* leaving the lecture stops the voice */
-(function(){
- var s0=window.setTab;window.setTab=function(t){if(t!=="learn")rdStop();s0(t)};
- var g0=window.goLec;window.goLec=function(l,t){rdStop();g0(l,t)};
-})();
-
 
 render();
 if(!S.tourDone){setTimeout(tourStart,700)}
