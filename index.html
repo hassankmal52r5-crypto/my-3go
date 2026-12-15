@@ -2190,7 +2190,7 @@ gWatch();
 render();
 if(!S.tourDone){setTimeout(tourStart,700)}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!planEdit&&(cur==="plan"||!cur))render()});
-if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+if("serviceWorker" in navigator&&location.protocol==="https:"){(function(){var t=1;var go=function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update().catch(function(){})}).catch(function(){if(t<1)return;t--;navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(x){return x.unregister()}))}).then(function(){setTimeout(go,300)}).catch(function(){})})};go()})()}try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}catch(e){}
 function jlNet(){var el=document.getElementById("netstat");if(!el)return;var on=navigator.onLine;el.textContent=on?"online":"offline";el.style.color=on?"#16a34a":"#dc2626"}
 function jlUpdate(){if(!("serviceWorker" in navigator)||!navigator.onLine)return;navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){})}
 window.addEventListener("online",function(){jlNet();jlUpdate()});
