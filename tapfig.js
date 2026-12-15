@@ -1605,10 +1605,12 @@ window.TAPPARTS = {
   if(typeof picHtml==="function")return picHtml(k);
   return '<div class="pic" onclick="openPic(\''+k+'\')"><button class="vexp" type="button">Zoom</button><img alt="slide" data-f="'+k+'"><div class="figcap">Slide image</div></div>';
  }
- var seen={};
+ var seen={}, mine=[];
  function wrap(){
   var o=window.picsFor;
-  if(typeof o!=="function"||o.__fixfigs)return;
+  if(typeof o!=="function")return;
+  if(mine.indexOf(o)>=0)return;
+  if(o.__fixfigs){mine.push(o);return}
   var nf=function(sid,i){
    var h=o.apply(this,arguments); if(typeof h!=="string")h="";
    var all=byLec[sid]; if(!all||!all.length)return h;
@@ -1622,14 +1624,64 @@ window.TAPPARTS = {
    }
    return h;
   };
-  nf.__fixfigs=1; window.picsFor=nf;
+  nf.__fixfigs=1; mine.push(nf); window.picsFor=nf;
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wrap);
  else wrap();
  window.addEventListener("load",wrap);
- setTimeout(wrap,300); setTimeout(wrap,1500);
+ setTimeout(wrap,300); setTimeout(wrap,1500); setInterval(wrap,250);
+ /* Some lectures build their sections without ever calling picsFor, so the wrapper above never
+    sees them. After a lecture has rendered, compare what the page actually drew inside #app with
+    the figure data and add the ones still absent, once, marked so a second pass cannot repeat them. */
+ function inject(lid){
+  var all=byLec[lid]; if(!all||!all.length)return;
+  var app=document.getElementById("app"); if(!app)return;
+  if(app.querySelector('[data-figfix="'+lid+'"]'))return;
+  var secs=app.querySelectorAll('.sec'); if(!secs.length)return;
+  var have={};
+  Array.prototype.forEach.call(app.querySelectorAll('img[data-f]'),function(im){have[im.getAttribute('data-f')]=1});
+  var miss=all.filter(function(k){return !have[k]});
+  if(!miss.length)return;
+  var box=document.createElement('div');
+  box.setAttribute('data-figfix',lid);
+  box.innerHTML=miss.map(ph).join('');
+  secs[secs.length-1].appendChild(box);
+  if(typeof initViewers==="function"){try{initViewers()}catch(e){}}
+ }
+ function hookGo(){
+  if(typeof window.goLec==="function"&&!window.goLec.__fixinject){
+   var g=window.goLec;
+   var ng=function(lid,t){var r=g.apply(this,arguments); setTimeout(function(){inject(lid)},500); return r;};
+   ng.__fixinject=1; window.goLec=ng;
+  }
+  if(typeof window.render==="function"&&!window.render.__fixinject){
+   var rd=window.render;
+   var nr=function(){
+    var r=rd.apply(this,arguments);
+    var lid=(typeof window.cur!=="undefined")?window.cur:null;
+    if(lid&&String(lid).indexOf(":")<0)setTimeout(function(){inject(lid)},300);
+    return r;
+   };
+   nr.__fixinject=1; window.render=nr;
+  }
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hookGo);
+ else hookGo();
+ window.addEventListener("load",hookGo);
+ setTimeout(hookGo,300); setTimeout(hookGo,1500); setInterval(hookGo,700);
 })();
 
 /* Photographs with no labels of their own: one whole-figure hotspot carrying the sentence of the
    section the photo sits in, word for word from that lecture file. Not a caption the lecture lacks. */
 (function(){var T=window.TAPPARTS=window.TAPPARTS||{};var P={"ct1_14.webp":{"parts":[{"n":"From the section: Main components of a CT scanner","j":"Gantry and table: the gantry holds the tube and detectors; the patient lies on the table.","r":[0,0,100,100]}]},"ct1_24.webp":{"parts":[{"n":"From the section: Main components of a CT scanner","j":"Gantry and table: the gantry holds the tube and detectors; the patient lies on the table.","r":[0,0,100,100]}]},"ct2_4.webp":{"parts":[{"n":"From the section: From analog signals to digital data","j":"The challenge: detectors output continuous (analog) currents proportional to the transmitted x-ray intensity, but computers need discrete numbers.","r":[0,0,100,100]}]},"ct4_31.webp":{"parts":[{"n":"From the section: Clinical impact of helical CT","j":"Faster breath-holds mean chest, abdominal and pelvic scans with less respiratory motion and misregistration.","r":[0,0,100,100]}]},"np7_17.webp":{"parts":[{"n":"From the section: Radionuclide imaging, SPECT/PET and hybrids","j":"The image is produced from radioactive decay from an organ , usually as a function of time, giving functional information .","r":[0,0,100,100]}]},"np7_20.webp":{"parts":[{"n":"From the section: Radionuclide imaging, SPECT/PET and hybrids","j":"The image is produced from radioactive decay from an organ , usually as a function of time, giving functional information .","r":[0,0,100,100]}]},"np7_21.webp":{"parts":[{"n":"From the section: Radionuclide imaging, SPECT/PET and hybrids","j":"The image is produced from radioactive decay from an organ , usually as a function of time, giving functional information .","r":[0,0,100,100]}]},"np7_25.webp":{"parts":[{"n":"From the section: Patient preparation, safety, benefits and risks","j":"Preparation is minimal ; most tests need none.","r":[0,0,100,100]}]},"np7_30.webp":{"parts":[{"n":"From the section: Patient preparation, safety, benefits and risks","j":"Preparation is minimal ; most tests need none.","r":[0,0,100,100]}]},"np9_3.webp":{"parts":[{"n":"From the section: Acquisition parameters and multi-head cameras","j":"The camera rotates around the patient .","r":[0,0,100,100]}]},"np9_12.webp":{"parts":[{"n":"From the section: Acquisition parameters and multi-head cameras","j":"The camera rotates around the patient .","r":[0,0,100,100]}]},"np9_16.webp":{"parts":[{"n":"From the section: SPECT applications","j":"A transverse brain SPECT shows hot spots (slide: right posterior region).","r":[0,0,100,100]}]},"np10_2.webp":{"parts":[{"n":"From the section: What is PET?","j":"Positron emission tomography (PET) is a nuclear medicine technique producing a 3D image of functional processes .","r":[0,0,100,100]}]},"np12_25.webp":{"parts":[{"n":"From the section: Facility design, storage, waste and monitoring","j":"Source store : controlled area, protected from environmental conditions, only for radioactive material, enough shielding, fire resistant, secure.","r":[0,0,100,100]}]},"np12_27.webp":{"parts":[{"n":"From the section: Facility design, storage, waste and monitoring","j":"Source store : controlled area, protected from environmental conditions, only for radioactive material, enough shielding, fire resistant, secure.","r":[0,0,100,100]}]}};for(var k in P){T[k]=P[k];}})();
+
+/* np1 decay-types chart: every name and line here comes from np1's own section np1_5
+   ("Generic decay equation and decay types"), which classifies decay by the particle emitted. */
+(function(){var T=window.TAPPARTS=window.TAPPARTS||{};
+T["np1g_decay.webp"]={parts:[
+ {"n":"\u03b1-decay","j":"Types of decay, distinguished by the particle emitted: (1) \u03b1-decay.","r":[2,41,19,37]},
+ {"n":"Negatron (\u03b2-)","j":"(2) \u03b2-decay: negatron (\u03b2-), positron (\u03b2+), electron capture (EC).","r":[22,41,18,37]},
+ {"n":"Positron (\u03b2+)","j":"(2) \u03b2-decay: negatron (\u03b2-), positron (\u03b2+), electron capture (EC).","r":[42,41,17,37]},
+ {"n":"Electron capture (EC)","j":"(2) \u03b2-decay: negatron (\u03b2-), positron (\u03b2+), electron capture (EC).","r":[61,41,17,37]},
+ {"n":"\u03b3-decay","j":"(3) \u03b3-decay.","r":[80,41,18,37]}
+]};})();
