@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-15T2152";
+const BUILD = "2026-12-15T2205";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
@@ -244,29 +244,35 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (e.request.mode === "navigate") {
+    // NETWORK FIRST for the page itself: an online open must always run the newest app code, because
+    // the shell carries the UI logic (timers, tabs, quiz view) and a cached shell kept an old build
+    // running for a whole session after a deploy. The cache still answers instantly offline, and a
+    // slow connection falls back to it after a short wait instead of hanging.
     e.respondWith((async () => {
-      const hit = await lookup("./") || await lookup("index.html");
-      if (hit) {
-        // refresh the shell once per worker lifetime, so a deploy that forgot to bump BUILD still lands
-        if (!shellChecked) {
-          shellChecked = true;
-          fetch("./index.html?b=" + BUILD, { cache: "no-store" }).then((r) => {
-            if (!r || !r.ok) return;
-            caches.open(CACHE).then((c) => { const copy = r.clone(); c.put("./", copy).catch(() => {}); c.put("index.html", r).catch(() => {}); }).catch(() => {});
-          }).catch(() => {});
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => { try { ctrl.abort(); } catch (err) {} }, 3500);
+        let res = null;
+        try {
+          const dir = url.pathname.replace(/[^/]*$/, "");
+          res = await fetch(new Request(url.origin + dir + "index.html?b=" + BUILD + "&t=" + Date.now(), { cache: "no-store", signal: ctrl.signal, credentials: "same-origin" }));
+        } finally { clearTimeout(timer); }
+        if (res && res.ok) {
+          const ct = res.headers.get("content-type") || "";
+          if (ct.includes("text/html")) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => { c.put("./", copy.clone()).catch(() => {}); c.put("index.html", copy).catch(() => {}); }).catch(() => {});
+            return inject(res, e.request);
+          }
         }
-        return inject(hit, e.request);
-      }
+      } catch (err) {}
+      const hit = await lookup("./") || await lookup("index.html");
+      if (hit) return inject(hit, e.request);
       try {
         const res = await fetch(e.request);
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => { c.put("./", copy.clone()).catch(() => {}); c.put("index.html", copy).catch(() => {}); }).catch(() => {});
-        }
         return inject(res, e.request);
       } catch (err) {
-        const shell = await lookup("./");
-        return shell ? inject(shell, e.request) : Response.error();
+        return Response.error();
       }
     })());
     return;
