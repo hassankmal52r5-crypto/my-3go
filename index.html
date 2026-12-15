@@ -1360,14 +1360,18 @@ function plantB(b){
  const ar=/[\u0600-\u06FF]/;
  let ei=-1,ai=-1;
  for(let i=0;i<parts.length;i++){const isAr=ar.test(parts[i]);if(isAr&&ai<0)ai=i;if(!isAr&&ei<0)ei=i}
- if(ei<0||ai<0)return null;
+ /* A card can carry a second half that is the same language (a bilingual line with no Arabic in it);
+    the rule that keeps the two halves in step is the numeral appearing once in each half, not the script. */
+ if(ei<0){ei=0}
+ if(ai<0){ai=parts.length>1?1:0}
+ if(ei===ai)return null;
  const re=/(?<![A-Za-z])\d+(\.\d+)?(?!\s*(st|nd|rd|th)\b)/g;
  const en=[...parts[ei].matchAll(re)];
  const out=[];
  for(const t of en){
   if(parts[ei].split(t[0]).length!==2)continue;
   const esc=t[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-  const arRe=new RegExp("(?<![0-9.])"+esc+"(?![0-9.])");
+  const arRe=new RegExp("(?<![0-9.])"+esc+"(?![0-9])");
   if(parts[ai].split(t[0]).length!==2||!arRe.test(parts[ai]))continue;
   const c=numCands(b,t);
   if(!c.length)continue;
