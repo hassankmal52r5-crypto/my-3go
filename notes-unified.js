@@ -138,7 +138,7 @@
   var NULOADED = {}, NUFAIL = {};
   /* groups that actually ship an unotes-<group>.js file; others must not be requested, or every
      Notes tab would log a 404 for a file that is not meant to exist. */
-  var NU_GROUPS = { bio: 1, np: 1, ct: 1 };
+  var NU_GROUPS = { bio: 1, np: 1, ct: 1, photo: 1 };
   function loadNU(g, cb) {
     if (!g || !NU_GROUPS[g] || NULOADED[g] || NUFAIL[g]) { try { cb && cb(); } catch (e) {} return; }
     NULOADED[g] = 1;
