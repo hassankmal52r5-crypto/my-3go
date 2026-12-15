@@ -797,7 +797,7 @@ window.__LEC_MANIFEST={
    "quiz": 17,
    "recall": 8,
    "bytes": 19025,
-   "h": "72fe6b"
+   "h": "d5a9f2"
   },
   {
    "id": "mri1",
