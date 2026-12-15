@@ -1729,6 +1729,18 @@ function tbRelated(a,b){
  const A=tbTopicWords(a),B=tbTopicWords(b);
  for(const w in A)if(B[w])return true;
  return false}
+/* What a text answer is, beyond being prose: a name or an expansion ("CAT - Computerized Axial
+   Tomography"), a meaning broken into parts ("Tomo = slice"), a mechanism ("Digitizes the detector
+   signals"), or a full definition. A naming question must not be answered by a mechanism. */
+function tbTextKind(b){
+ const t=String(b||"").trim();
+ if(/^[A-Za-z][A-Za-z ]{0,26}\s[-–=]\s/.test(t))return "meaning";
+ const w=t.split(/\s+/);
+ if(/^[A-Za-z]+(s|es|ed|ing)$/.test(w[0]||"")&&w.length>=4)return "mechanism";
+ if(TB_FORMV.test(w[0]||""))return "mechanism";
+ if(w.length<=5)return "name";
+ return "definition";
+}
 function tbFamily(s){return (s==="num"||s==="numlist")?"num":((s==="list"||s==="seq")?"list":"text")}
 /* Distractor order, cheapest first: the lecture's own answer of the same shape (and the same kind of
    question) beats the same shape from the subject's other lectures, which beats the lecture's own
@@ -1757,7 +1769,7 @@ function tbCands(c,pool,shape){
   if(tbRelated(c.f,x.o.f))return true;
   /* Prose from the same lecture on the same kind of question stays usable: it is the same lecture's
      own wording and asks for the same kind of answer. Multi-part shapes never take this route. */
-  return fam==="text"&&x.o.lid===c.lid&&tbQK(x.o.f)===tbQK(c.f);});
+  return fam==="text"&&x.o.lid===c.lid&&tbQK(x.o.f)===tbQK(c.f)&&tbTextKind(x.o.b)===tbTextKind(c.b);});
  if(!relOk.length)return [];
  const formOk=relOk.filter(function(x){return tbForm(x.o.b)===tbForm(c.b)});
  const pick=(tbForm(c.b)==="clause"&&formOk.length)?formOk:relOk;

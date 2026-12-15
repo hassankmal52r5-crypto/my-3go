@@ -334,3 +334,9 @@
 (window.__BOSSDEF)["np6|Half-lives C-11 / N-13 / O-15 / F-18"]={w:[
  {t:"20.4 min / 9.96 min / 110 min / 2.05 min.",was:"2.05 min / 110 min",now:"110 min / 2.05 min"},
  {t:"2.05 min / 9.96 min / 20.4 min / 110 min.",was:"20.4 min / 9.96 min / 2.05 min",now:"2.05 min / 9.96 min / 20.4 min"}]};
+(window.__BOSSDEF)["ct1|What was CT formerly called?"]={w:[
+ {t:"ACTA - the ACTA scanner of Dr Robert Ledley (1974).",was:"Computerized Axial Tomography",now:"the ACTA scanner of Dr Robert Ledley (1974)"},
+ {t:"EMI - the early prototypes (1967-71).",was:"Computerized Axial Tomography",now:"the early prototypes (1967-71)"}]};
+(window.__BOSSDEF)["ct1|What does the DAS do?"]={w:[
+ {t:"Digitizes the digital images of the detector signals.",was:"the detector signals",now:"the digital images of the detector signals"},
+ {t:"Digitizes the reconstructed images in the console.",was:"the detector signals",now:"the reconstructed images in the console"}]};
