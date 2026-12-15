@@ -1611,7 +1611,7 @@ window.labMockSubmit=function(){if(!MK||MK.phase!=="run")return;stopT();let c=0,
  const z=Z2(),best=z.mock[MK.sj]||0;if(p>best)z.mock[MK.sj]=p;ach("mock");if(p>=80)ach("mock80");save();render();window.scrollTo(0,0)};
 /* ===== spot the planted error (#24) ===== */
 let ER=null;
-function plant(b){const m=[...b.matchAll(/(?<![A-Za-z])\d+(\.\d+)?(?!\s*(st|nd|rd|th)\b)/g)];if(!m.length)return null;const t=m[Math.floor(Math.random()*m.length)],v=parseFloat(t[0]);let c=[v+1,v-1,v*2,v+5,Math.round(v/2),v+10].filter(x=>x>=0&&x!==v);if(!c.length)return null;const nv=c[Math.floor(Math.random()*c.length)],ns=String(Number.isInteger(nv)?nv:Math.round(nv*10)/10);
+function plant(b){const m=[...b.matchAll(/(?<![A-Za-z])\d+(\.\d+)?(?!\s*(st|nd|rd|th)\b)/g)];if(!m.length)return null;const t=m[Math.floor(Math.random()*m.length)],v=parseFloat(t[0]);let c=[v+1,v-1,v*2,v+5,Math.round(v/2),v+10].filter(x=>x>=0&&x!==v&&String(x).length===t[0].length);if(!c.length)return null;const nv=c[Math.floor(Math.random()*c.length)],ns=String(Number.isInteger(nv)?nv:Math.round(nv*10)/10);
  return{html:b.slice(0,t.index)+"<mark>"+ns+"</mark>"+b.slice(t.index+t[0].length),was:t[0],now:ns}}
 /* Two independent numeral swaps from one answer, so a question with two numbers can be built
    entirely from the answer's own text: same topic, same shape and same length by construction. */
@@ -1622,12 +1622,41 @@ function plant2(b){
  for(const t of m){
   if(seen[t[0]])continue;seen[t[0]]=1;
   const v=parseFloat(t[0]);
-  const c=[v+1,v-1,v*2,v+5,v+10].filter(x=>x>=0&&x!==v).map(x=>String(Number.isInteger(x)?x:Math.round(x*10)/10)).filter(x=>x!==t[0]&&b.indexOf(x)<0);
+  const c=[v+1,v-1,v*2,v+5,v+10].filter(x=>x>=0&&x!==v).map(x=>String(Number.isInteger(x)?x:Math.round(x*10)/10)).filter(x=>x!==t[0]&&x.length===t[0].length&&b.indexOf(x)<0);
   if(!c.length)continue;
   const ns=c[Math.floor(Math.random()*c.length)];
   out.push({html:b.slice(0,t.index)+"<mark>"+ns+"</mark>"+b.slice(t.index+t[0].length),was:t[0],now:ns});
   if(out.length===2)break}
  return out.length===2?out:null}
+/* The same numeral changed in both halves of a bilingual answer. The Arabic half stays the lecture's
+   own Arabic with its own number changed, and the two halves still agree, so the option never
+   contradicts itself inside one line. Only a numeral that appears exactly once in each half is
+   touched, so the pairing is never a guess. */
+function plantB(b){
+ const parts=String(b).split(" / ");
+ if(parts.length<2)return null;
+ const ar=/[\u0600-\u06FF]/;
+ let ei=-1,ai=-1;
+ for(let i=0;i<parts.length;i++){const isAr=ar.test(parts[i]);if(isAr&&ai<0)ai=i;if(!isAr&&ei<0)ei=i}
+ if(ei<0||ai<0)return null;
+ const re=/(?<![A-Za-z])\d+(\.\d+)?(?!\s*(st|nd|rd|th)\b)/g;
+ const en=[...parts[ei].matchAll(re)];
+ const out=[];
+ for(const t of en){
+  if(parts[ei].split(t[0]).length!==2)continue;
+  const esc=t[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const arRe=new RegExp("(?<![0-9.])"+esc+"(?![0-9.])");
+  if(parts[ai].split(t[0]).length!==2||!arRe.test(parts[ai]))continue;
+  const v=parseFloat(t[0]);
+  const c=[v+1,v-1,v*2,v+5,v+10].filter(x=>x>=0&&x!==v).map(x=>String(Number.isInteger(x)?x:Math.round(x*10)/10)).filter(x=>x!==t[0]&&x.length===t[0].length&&b.indexOf(x)<0);
+  if(!c.length)continue;
+  const ns=c[Math.floor(Math.random()*c.length)];
+  const nh=parts.slice();
+  nh[ei]=parts[ei].replace(t[0],"<mark>"+ns+"</mark>");
+  nh[ai]=parts[ai].replace(t[0],"<mark>"+ns+"</mark>");
+  out.push({html:nh.join(" / "),was:t[0],now:ns});
+  if(out.length===2)break}
+ return out.length?out:null}
 window.labErr=function(sj){const cards=[];lecsOf(sj).forEach(l=>DATA[l].flash.forEach((c,i)=>{if(/\d/.test(c.b)&&c.b.length<260)cards.push({lid:l,f:c.f,b:c.b})}));
  const pick=shuf(cards).slice(0,10).map((c,i)=>{const pl=i%2===0?plant(c.b):null;const p=shuf([1,0]);return{c:c,pl:pl}});
  const items=shuf(pick.map((o,i)=>(i%2===0&&!o.pl)?{c:o.c,pl:null}:o));
@@ -1830,6 +1859,8 @@ function tbMake(c,pool){
   if(twoP){twoP.forEach(function(pl){addW({html:pl.html,k:"num",was:pl.was,now:pl.now})})}
   const tryP=(!bil&&!twoP&&/\d/.test(c.b))?plant(c.b):null;
   if(tryP)addW({html:tryP.html,k:"num",was:tryP.was,now:tryP.now});
+  const bp=bil?plantB(c.b):null;
+  if(bp)bp.forEach(function(pl){addW({html:pl.html,k:"num",was:pl.was,now:pl.now})});
   const sw=bil?null:tbSwap(c.b);if(sw)addW({html:sw.html,k:"word",was:sw.was,now:sw.now});
  }
  const cands=tbCands(c,pool,shape);
