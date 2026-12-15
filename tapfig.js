@@ -1610,6 +1610,7 @@ window.TAPPARTS = {
   var o=window.picsFor;
   if(typeof o!=="function")return;
   if(mine.indexOf(o)>=0)return;
+  if(o.__tbl){mine.push(o);return}
   if(o.__fixfigs){mine.push(o);return}
   var nf=function(sid,i){
    var h=o.apply(this,arguments); if(typeof h!=="string")h="";
