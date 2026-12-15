@@ -1601,6 +1601,41 @@ window.TAPPARTS = {
   var m=k.match(/^(bio|np|ct|photo|tech|mri)(\d+)/); if(!m)return;
   var lid=m[1]+m[2]; (byLec[lid]=byLec[lid]||[]).push(k);
  });
+ /* One visual per slide, and it is the generated one: a raw slide photo is never appended by the
+    two appenders below, and after a lecture renders the cleanup pass removes any raw photo card
+    whose slide already has a generated drawing, plus any card drawn twice for the same key. */
+ function isRawPhoto(h){ return /Slide image|^\s*<div class="pic"[^>]*>.*?صورة سلايد/.test(h) && !/Generated diagram|رسمة توضيحية متولدة/.test(h); }
+ function capOf(c){ var f=c.querySelector('.figcap'); return f?f.textContent:''; }
+ function isGenCard(c){ return /Generated diagram|رسمة توضيحية متولدة/.test(capOf(c)); }
+ function isPhotoCard(c){ return /^\s*Slide image/.test(capOf(c)) || /^\s*صورة سلايد/.test(capOf(c)); }
+ function slideOf(c){
+  var m=/stands in for slide\s*(\d+)/.exec(capOf(c)) || /مكان صورة سلايد\s*(\d+)/.exec(capOf(c)) || /slide\s*(\d+)/.exec(capOf(c));
+  if(m)return +m[1];
+  var im=c.querySelector('img[data-f]'); var k=im?im.getAttribute('data-f'):'';
+  var n=/_([0-9]+)\.(webp|jpe?g|png)$/i.exec(k); return n?+n[1]:0;
+ }
+ function cleanup(){
+  var app=document.getElementById("app"); if(!app)return;
+  var cards=[].slice.call(app.querySelectorAll(".pic"));
+  var genSlides={}, byKey={};
+  cards.forEach(function(c){
+   var im=c.querySelector("img[data-f]"); var k=im?im.getAttribute("data-f"):"";
+   if(isGenCard(c)){ var s=slideOf(c); if(s)genSlides[s]=1; }
+   if(!k)return;
+   var prev=byKey[k];
+   if(prev&&prev.parentNode){
+    if(isGenCard(c)&&!isGenCard(prev)){ prev.parentNode.removeChild(prev); byKey[k]=c; }
+    else if(c.parentNode){ c.parentNode.removeChild(c); }
+    return;
+   }
+   byKey[k]=c;
+  });
+  cards.forEach(function(c){
+   if(!c.parentNode||!isPhotoCard(c))return;
+   var s=slideOf(c); if(s&&genSlides[s]&&c.parentNode) c.parentNode.removeChild(c);
+  });
+ }
+ window.__figcleanup=cleanup;
  function ph(k){
   if(typeof picHtml==="function")return picHtml(k);
   return '<div class="pic" onclick="openPic(\''+k+'\')"><button class="vexp" type="button">Zoom</button><img alt="slide" data-f="'+k+'"><div class="figcap">Slide image</div></div>';
@@ -1621,7 +1656,7 @@ window.TAPPARTS = {
    var n=1;
    try{n=(typeof DATA!=="undefined"&&DATA[sid]&&DATA[sid].sections&&DATA[sid].sections.length)||1}catch(e){n=1}
    if(i>=n-1){
-    all.forEach(function(k){ if(seen[sid][k])return; seen[sid][k]=1; if(window.TBLKEYS&&window.TBLKEYS[k])return; h+=ph(k); });
+    all.forEach(function(k){ if(seen[sid][k])return; seen[sid][k]=1; if(window.TBLKEYS&&window.TBLKEYS[k])return; var hh=ph(k); if(isRawPhoto(hh))return; h+=hh; });
    }
    return h;
   };
@@ -1641,7 +1676,7 @@ window.TAPPARTS = {
   var secs=app.querySelectorAll('.sec'); if(!secs.length)return;
   var have={};
   Array.prototype.forEach.call(app.querySelectorAll('img[data-f]'),function(im){have[im.getAttribute('data-f')]=1});
-  var miss=all.filter(function(k){return !have[k] && !(window.TBLKEYS&&window.TBLKEYS[k])});
+  var miss=all.filter(function(k){ if(have[k]||(window.TBLKEYS&&window.TBLKEYS[k]))return false; return !isRawPhoto(ph(k)); });
   if(!miss.length)return;
   var box=document.createElement('div');
   box.setAttribute('data-figfix',lid);
@@ -1652,7 +1687,7 @@ window.TAPPARTS = {
  function hookGo(){
   if(typeof window.goLec==="function"&&!window.goLec.__fixinject){
    var g=window.goLec;
-   var ng=function(lid,t){var r=g.apply(this,arguments); setTimeout(function(){inject(lid)},500); return r;};
+   var ng=function(lid,t){var r=g.apply(this,arguments); setTimeout(function(){inject(lid)},500); setTimeout(cleanup,700); setTimeout(cleanup,1600); return r;};
    ng.__fixinject=1; window.goLec=ng;
   }
   if(typeof window.render==="function"&&!window.render.__fixinject){
@@ -1660,7 +1695,7 @@ window.TAPPARTS = {
    var nr=function(){
     var r=rd.apply(this,arguments);
     var lid=(typeof window.cur!=="undefined")?window.cur:null;
-    if(lid&&String(lid).indexOf(":")<0)setTimeout(function(){inject(lid)},300);
+    if(lid&&String(lid).indexOf(":")<0){setTimeout(function(){inject(lid)},300);setTimeout(cleanup,700);setTimeout(cleanup,1600);}
     return r;
    };
    nr.__fixinject=1; window.render=nr;
