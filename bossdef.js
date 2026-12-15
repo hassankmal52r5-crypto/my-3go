@@ -236,3 +236,48 @@
 (window.__BOSSDEF)["np1|Proton mass relative to electron"]={w:[
  {t:"About 1836 times the neutron mass.",was:"the electron",now:"the neutron"},
  {t:"About 1836 times the atom mass.",was:"the electron",now:"the atom"}]};
+(window.__BOSSDEF)["np5|Isotopic generator"]={w:[
+ {t:"Self-contained parent/daughter system giving the parent separately from the daughter.",was:"giving daughter separately from parent",now:"giving the parent separately from the daughter"},
+ {t:"A column in which the daughter decays to the parent.",was:"parent decays to the daughter",now:"the daughter decays to the parent"}]};
+(window.__BOSSDEF)["np5|Generator column adsorbent"]={w:[
+ {t:"Glass or plastic column filled with acidic alumina, on which the daughter is fixed.",was:"the parent is fixed",now:"the daughter is fixed"},
+ {t:"Acidic alumina (Al2O3) or hydrated zirconium oxide on which the parent is eluted.",was:"the parent is fixed",now:"the parent is eluted"}]};
+(window.__BOSSDEF)["np5|Elution"]={w:[
+ {t:"Washing the parent off the column with solvent; daughter stays.",was:"the daughter off the column",now:"the parent off the column"},
+ {t:"Washing the daughter off the column with solvent; the daughter stays fixed.",was:"parent stays",now:"the daughter stays fixed"}]};
+(window.__BOSSDEF)["np5|Milking"]={w:[
+ {t:"Parent regrows and is eluted repeatedly.",was:"Daughter regrows",now:"Parent regrows"},
+ {t:"Daughter regrows and the parent is eluted repeatedly.",was:"Daughter regrows and is eluted",now:"Daughter regrows and the parent is eluted"}]};
+(window.__BOSSDEF)["np5|Generator main use"]={w:[
+ {t:"On-site production of long-lived isotopes.",was:"short-lived",now:"long-lived"},
+ {t:"On-site elution of long-lived isotopes.",was:"production of short-lived",now:"elution of long-lived"}]};
+(window.__BOSSDEF)["np5|Generator limit"]={w:[
+ {t:"Half-life of the daughter.",was:"of the parent",now:"of the daughter"},
+ {t:"Chemistry of the parent.",was:"Half-life",now:"Chemistry"}]};
+(window.__BOSSDEF)["np5|Ideal generator output"]={w:[
+ {t:"Sterile and eluted with violent chemical reactions.",was:"pyrogen-free",now:"eluted with violent chemical reactions"},
+ {t:"Pyrogen-free and eluted with violent chemical reactions.",was:"Sterile",now:"Pyrogen-free"}]};
+(window.__BOSSDEF)["np5|Ideal generator daughter"]={w:[
+ {t:"Long-lived gamma emitter with different chemistry from parent.",was:"Short-lived",now:"Long-lived"},
+ {t:"Short-lived gamma emitter with the chemistry of the parent.",was:"different chemistry",now:"the chemistry of the parent"}]};
+(window.__BOSSDEF)["np5|Ideal granddaughter"]={w:[
+ {t:"Very short-lived or stable.",was:"long-lived",now:"short-lived"},
+ {t:"Very long-lived or radioactive.",was:"or stable",now:"or radioactive"}]};
+(window.__BOSSDEF)["np6|Cyclotron principle"]={w:[
+ {t:"Magnetic acceleration on a spiral path.",was:"Resonance",now:"Magnetic"},
+ {t:"Resonance acceleration on a spiral path inside the target.",was:"Resonance acceleration on a spiral path",now:"inside the target"}]};
+(window.__BOSSDEF)["np6|Magnet role"]={w:[
+ {t:"Accelerates the particle across the gap.",was:"Bends the particle path",now:"Accelerates the particle across the gap"},
+ {t:"Bends the particle path and accelerates it.",was:"(control)",now:"and accelerates it"}]};
+(window.__BOSSDEF)["np6|Electric field role"]={w:[
+ {t:"Bends the particle path between dees.",was:"Accelerates across the gap",now:"Bends the particle path"},
+ {t:"Accelerates the particle along the magnet poles.",was:"across the gap between dees",now:"along the magnet poles"}]};
+(window.__BOSSDEF)["np6|Beam leaves via"]={w:[
+ {t:"Deflector and window toward the ion source.",was:"toward the target",now:"toward the ion source"},
+ {t:"Magnet poles toward the target.",was:"Deflector and window",now:"Magnet poles"}]};
+(window.__BOSSDEF)["np6|Cyclotron products are"]={w:[
+ {t:"Neutron-deficient: decay by EC only.",was:"decay by β+ or EC",now:"decay by EC only"},
+ {t:"Neutron-deficient: decay by α emission.",was:"decay by β+ or EC",now:"decay by α emission"}]};
+(window.__BOSSDEF)["np6|Why gamma group easy to transport"]={w:[
+ {t:"Reasonably long half-lives and easily transported targets.",was:"Reasonably long half-lives",now:"Reasonably long half-lives and easily transported targets"},
+ {t:"Reasonably long half-lives and high-energy protons.",was:"Reasonably long half-lives",now:"Reasonably long half-lives and high-energy protons"}]};
