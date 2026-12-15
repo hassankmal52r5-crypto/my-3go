@@ -122,3 +122,114 @@
 (window.__BOSSDEF)["ct4|Difference between fixed and adaptive arrays?"]={w:[
  {t:"Fixed: inner rows narrow, outer rows wider. Adaptive: all rows equal width.",was:"Fixed: all rows equal width. Adaptive: inner rows narrow, outer rows wider",now:"the two definitions swapped"},
  {t:"Fixed: all rows equal width. Adaptive: inner rows wider, outer rows narrow.",was:"inner rows narrow, outer rows wider",now:"inner rows wider, outer rows narrow"}]};
+(window.__BOSSDEF)["np1|E of a photon"]={w:[
+ {t:"E = hλ = hc/ν (h = Planck's constant).",was:"hν = hc/λ",now:"hλ = hc/ν"},
+ {t:"E = hν = hc/λ (h = the speed of light).",was:"Planck's constant",now:"the speed of light"}]};
+(window.__BOSSDEF)["np1|λ × ν"]={w:[
+ {t:"Constant (the electron charge).",was:"speed of light",now:"the electron charge"},
+ {t:"Inverse square (speed of light).",was:"Constant",now:"Inverse square"}]};
+(window.__BOSSDEF)["np1|Intensity falls by"]={w:[
+ {t:"The speed of light and attenuation.",was:"Inverse square law",now:"The speed of light"},
+ {t:"Inverse square law and electron emission.",was:"attenuation",now:"electron emission"}]};
+(window.__BOSSDEF)["np1|Nucleons"]={w:[
+ {t:"Protons and electrons.",was:"neutrons",now:"electrons"},
+ {t:"Neutrons and electrons.",was:"Protons",now:"Neutrons"}]};
+(window.__BOSSDEF)["np1|Neutron discoverer"]={w:[
+ {t:"Rutherford (Chadwick's student).",was:"Chadwick (Rutherford's student)",now:"Rutherford (Chadwick's student)"},
+ {t:"Chadwick (Planck's student).",was:"Rutherford's student",now:"Planck's student"}]};
+(window.__BOSSDEF)["np1|Atomic number Z"]={w:[
+ {t:"Number of neutrons.",was:"protons",now:"neutrons"},
+ {t:"Number of nucleons.",was:"protons",now:"nucleons"}]};
+(window.__BOSSDEF)["np1|Isotopes"]={w:[
+ {t:"Same A, different Z (different neutrons).",was:"Same Z, different A",now:"Same A, different Z"},
+ {t:"Different Z, different A (different protons).",was:"Same Z, different A (different neutrons)",now:"Different Z, different A (different protons)"}]};
+(window.__BOSSDEF)["np1|Heavy water"]={w:[
+ {t:"Water made with deuterium; chemically different, heavier.",was:"chemically similar",now:"chemically different"},
+ {t:"Water made with deuterium; chemically similar, lighter.",was:"heavier",now:"lighter"}]};
+(window.__BOSSDEF)["np1|Unstable isotope reaches stability by"]={w:[
+ {t:"Splitting into fragments, with no emission of particles or energy.",was:"Fission, or emitting particles/energy",now:"Splitting into fragments only"},
+ {t:"Absorbing particles and energy (radioactivity).",was:"emitting",now:"Absorbing"}]};
+(window.__BOSSDEF)["np2|Fission fragments are"]={w:[
+ {t:"Proton-rich, so β+ emitters.",was:"Neutron-rich, so β- emitters",now:"Proton-rich, so β+ emitters"},
+ {t:"Neutron-rich, so β+ emitters.",was:"β- emitters",now:"β+ emitters"}]};
+(window.__BOSSDEF)["np2|β- decay occurs when"]={w:[
+ {t:"Nucleus has excess protons.",was:"excess neutrons",now:"excess protons"},
+ {t:"Nucleus has equal neutrons and protons.",was:"excess neutrons",now:"equal neutrons and protons"}]};
+(window.__BOSSDEF)["np2|β+ decay occurs when"]={w:[
+ {t:"Nucleus has excess neutrons.",was:"excess protons",now:"excess neutrons"},
+ {t:"Nucleus has equal neutrons and protons.",was:"excess protons",now:"equal neutrons and protons"}]};
+(window.__BOSSDEF)["np2|Signature of EC"]={w:[
+ {t:"Characteristic gamma ray from filling the K vacancy.",was:"Characteristic X-ray",now:"Characteristic gamma ray"},
+ {t:"No X-ray is emitted after electron capture.",was:"Characteristic X-ray from filling the K vacancy",now:"No X-ray is emitted"}]};
+(window.__BOSSDEF)["np2|Gamma vs X-ray"]={w:[
+ {t:"Gamma from the electron cloud; X-ray from the nucleus.",was:"Gamma from nucleus; X-ray from electron cloud",now:"Gamma from the electron cloud; X-ray from the nucleus"},
+ {t:"Different radiation; gamma comes from the nucleus, X-ray from the electron cloud.",was:"Same radiation",now:"Different radiation"}]};
+(window.__BOSSDEF)["np2|Nuclear isomer"]={w:[
+ {t:"Nucleus that stays in the ground state.",was:"excited state",now:"ground state"},
+ {t:"Electron that stays in an excited state.",was:"Nucleus",now:"Electron"}]};
+(window.__BOSSDEF)["np2|Internal conversion KE"]={w:[
+ {t:"Gamma energy plus orbital electron binding energy.",was:"minus",now:"plus"},
+ {t:"Gamma energy minus nuclear binding energy.",was:"orbital electron binding energy",now:"nuclear binding energy"}]};
+(window.__BOSSDEF)["np2|Auger electron"]={w:[
+ {t:"Same as X-ray emission after vacancy filling.",was:"Alternative to",now:"Same as"},
+ {t:"A gamma ray emitted by the nucleus after vacancy filling.",was:"Alternative to X-ray emission",now:"A gamma ray emitted by the nucleus"}]};
+(window.__BOSSDEF)["np3|Exposure units"]={w:[
+ {t:"Roentgen (R); SI: C/kg of tissue.",was:"C/kg of air",now:"C/kg of tissue"},
+ {t:"Gray (Gy); SI: C/kg of air.",was:"Roentgen (R)",now:"Gray (Gy)"}]};
+(window.__BOSSDEF)["np3|Absorbed dose"]={w:[
+ {t:"Energy delivered at a point in air; units Gy and rad.",was:"Energy absorbed in tissue",now:"Energy delivered at a point in air"},
+ {t:"Energy absorbed in tissue; units Sv and rem.",was:"Gy and rad",now:"Sv and rem"}]};
+(window.__BOSSDEF)["np3|Equivalent dose"]={w:[
+ {t:"H_T = D / W_R; units Sv and rem.",was:"H_T = W_R x D",now:"H_T = D / W_R"},
+ {t:"H_T = W_R x D; units Gy and rad.",was:"Sv and rem",now:"Gy and rad"}]};
+(window.__BOSSDEF)["np3|High-LET radiation"]={w:[
+ {t:"Beta and gamma: more biological damage per dose.",was:"Alpha, neutrons",now:"Beta and gamma"},
+ {t:"Alpha and neutrons: the same biological damage per dose.",was:"more",now:"the same"}]};
+(window.__BOSSDEF)["np3|Effective dose"]={w:[
+ {t:"E = sum of W_T x W_R; unit Sv.",was:"W_T x H_T",now:"W_T x W_R"},
+ {t:"E = sum of W_T x H_T; unit Gy.",was:"unit Sv",now:"unit Gy"}]};
+(window.__BOSSDEF)["np3|Why tissue weighting"]={w:[
+ {t:"Organs have the same radiosensitivity.",was:"Organs differ in radiosensitivity",now:"Organs have the same radiosensitivity"},
+ {t:"Organs differ in size and density.",was:"radiosensitivity",now:"size and density"}]};
+(window.__BOSSDEF)["np3|Dose to organ"]={w:[
+ {t:"D = cumulated activity / S.",was:"cumulated activity x S",now:"cumulated activity / S"},
+ {t:"D = absorbed dose x S.",was:"cumulated activity",now:"absorbed dose"}]};
+(window.__BOSSDEF)["np3|Self-dose"]={w:[
+ {t:"Dose to an organ from activity in the source organ.",was:"within it",now:"in the source organ"},
+ {t:"Dose to the whole body from activity within one organ.",was:"Dose to an organ",now:"Dose to the whole body"}]};
+(window.__BOSSDEF)["np3|Target vs source organ"]={w:[
+ {t:"Target holds the activity; source receives dose.",was:"Target receives dose; source holds the activity",now:"Target holds the activity; source receives dose"},
+ {t:"Target holds the activity; source receives dose and activity.",was:"Target receives dose; source holds the activity",now:"Target holds the activity; source receives dose and activity"}]};
+(window.__BOSSDEF)["np3|Equivalent dose formula"]={w:[
+ {t:"H = WR / D (Sv = Gy / quality factor).",was:"WR x D (Sv = Gy x quality factor)",now:"WR / D (Sv = Gy / quality factor)"},
+ {t:"H = WR x D (Sv = rad x quality factor).",was:"Gy",now:"rad"}]};
+(window.__BOSSDEF)["np4|Activity equation"]={w:[
+ {t:"dN/dt = λN (activity A = λN).",was:"-λN",now:"λN"},
+ {t:"dN/dt = -λN (activity A = N / λ).",was:"A = λN",now:"A = N / λ"}]};
+(window.__BOSSDEF)["np4|λ"]={w:[
+ {t:"Half-life of the radionuclide.",was:"Disintegration (decay) constant",now:"Half-life of the radionuclide"},
+ {t:"Activity per unit mass.",was:"Disintegration (decay) constant",now:"Activity per unit mass"}]};
+(window.__BOSSDEF)["np4|Decay law"]={w:[
+ {t:"N(t) = N0 e^(λt).",was:"e^(-λt)",now:"e^(λt)"},
+ {t:"N(t) = N0 (1 - λt).",was:"e^(-λt)",now:"(1 - λt)"}]};
+(window.__BOSSDEF)["np4|Activity decay law"]={w:[
+ {t:"A(t) = A0 e^(λt).",was:"e^(-λt)",now:"e^(λt)"},
+ {t:"A(t) = A0 (1 - λt).",was:"e^(-λt)",now:"(1 - λt)"}]};
+(window.__BOSSDEF)["np4|Half-life definition"]={w:[
+ {t:"Time for the original isotope to decay.",was:"half of the original isotope",now:"the original isotope"},
+]};
+(window.__BOSSDEF)["np4|N from mass"]={w:[
+ {t:"N = (m × NA × H) × M.",was:"/ M",now:"× M"},
+ {t:"N = (m × M × H) / NA.",was:"NA",now:"M"}]};
+(window.__BOSSDEF)["np4|Isotopic abundance H"]={w:[
+ {t:"Fraction of stable isotopes in the natural mixture.",was:"the specific radionuclide",now:"stable isotopes"},
+ {t:"Mass of the specific radionuclide in the natural mixture.",was:"Fraction",now:"Mass"}]};
+(window.__BOSSDEF)["np4|Becquerel"]={w:[
+ {t:"One transformation per second per mole.",was:"per second",now:"per second per mole"},
+ {t:"One transformation per curie.",was:"per second",now:"per curie"}]};
+(window.__BOSSDEF)["np4|Specific activity"]={w:[
+ {t:"Activity per unit time (or volume, mole).",was:"per unit mass",now:"per unit time"},
+ {t:"Mass per unit activity (or volume, mole).",was:"Activity per unit mass",now:"Mass per unit activity"}]};
+(window.__BOSSDEF)["np4|Carrier-free"]={w:[
+ {t:"Radionuclide mixed with stable isotopes of the same element.",was:"no stable isotopes",now:"stable isotopes"},
+ {t:"Stable isotope with no radionuclide mixed in.",was:"Radionuclide",now:"Stable isotope"}]};
