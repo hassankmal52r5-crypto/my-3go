@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-15T1810";
+const BUILD = "2026-12-15T1820";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
@@ -99,7 +99,11 @@ async function lookup(key) {
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => fill(c)).catch(() => {}).then(() => {
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (err) {}
-    return Promise.resolve(); /* the new worker WAITS: the page offers the update and the tap activates it */
+    /* first install (no active worker yet): activate at once so the app works offline immediately.
+       An UPDATE leaves the old worker in charge and waits, so the page can offer the new build and the
+       tap is what activates it. */
+    try { if (!self.registration.active) return self.skipWaiting(); } catch (err) { return self.skipWaiting(); }
+    return undefined;
   }).catch(() => {}));
 });
 self.addEventListener("message", (e) => {
