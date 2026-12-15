@@ -1,25 +1,119 @@
-// Bump BUILD on every deploy: it names the cache, so a new deploy installs a new worker,
-// activate() drops the old cache, and the page reloads itself once the new worker takes control.
-const BUILD = "2026-12-15T0748";
+/* My 3go service worker - the app opens offline, cold, with no online-first step.
+
+   Why this version exists:
+   1. The page deleted every my3go cache and unregistered the worker the moment it noticed a newer
+      build, then reloaded. Between that wipe and the new worker finishing its ~30 MB refill the app
+      had nothing cached, so a cold open - or an open after a refill that did not finish on a weak
+      connection - had no offline copy at all and asked to be opened online first.
+   2. The figure scripts and the lecture files were precached under plain names while the page asks
+      for them with a ?v= suffix, so those cached bytes never answered a real request; a lecture
+      that had not been opened during an online session was not available offline at all.
+   3. activate() filled the cache, so a deploy that did not finish activating left the shell only.
+   Now: install fills the whole cache (the shell, every script the page asks for with its exact
+   ?v=, and every lecture the manifest lists), each file on its own so one miss costs one file;
+   the new worker only takes over once that is done; activate drops this app's older caches only,
+   and only once the new cache can serve the shell; fetch is cache first, so a cold offline open
+   renders immediately. BUILD still names the cache, so a new deploy installs a new worker, which
+   fills a new cache and reloads the page once when it takes control.
+
+   Bump BUILD on every deploy. */
+const BUILD = "2026-12-15T1130";
 const CACHE = "my3go-" + BUILD;
+const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
 const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "sim.js", "stickers.js", "stickers-all-1.js", "stickers-all-2.js", "extra.js?v=75", "planfix.js?v=7", "figs2.js", "figs3_np.js", "figs3_photo.js", "figs3_tech.js", "clark.js", "clark_figs.js", "summ.js", "notes-ar.js?v=31", "appextras.js", "export-progress.js", "ne-mri.js", "figs_gen1.js", "figs_gen2.js", "figs_gen3.js", "figs_gen4.js", "figs_gen5.js", "figs_gen6.js", "figs_gen7.js", "figs_gen8.js", "figs_gen9.js", "figs_gen10.js", "figs_gen11.js", "figs_gen12.js", "figs_gen13.js", "figs_gen14.js", "figs_gen15.js", "figs_gen16.js", "figs_gen17.js", "figs_gen18.js", "figs_gen19.js", "figs_gen20.js", "figs_gen21.js", "figs_gen22.js", "figs_gen23.js", "figs_gen24.js", "figs_gen25.js", "figs_gen26.js", "figs_gen27.js", "figs_gen28.js", "figs_gen29.js", "figs_gen30.js", "figs_gen31.js", "figs_gen32.js", "figs_gen33.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
 // Cache each file on its own. addAll() is all-or-nothing: one failed fetch (a phone on a
 // flaky connection, a 26 MB app) killed the whole install and the new worker never activated,
 // so the old build kept being served. A miss now costs one file, never the install.
-function cacheEach(cache, list) {
-  return Promise.all(list.map((a) => fetch(new Request(a, { cache: "reload" }))
-    .then((r) => (r && r.ok ? cache.put(a, r).catch(() => {}) : null))
-    .catch(() => null)));
+function keep(cache, url) {
+  return fetch(new Request(url, { cache: "reload" }))
+    .then((r) => (r && r.ok ? cache.put(url, r).catch(() => {}) : null))
+    .catch(() => null);
+}
+function pool(items, fn) {
+  let i = 0;
+  const run = () => (i >= items.length ? Promise.resolve()
+    : Promise.resolve(fn(items[i++])).catch(() => {}).then(run));
+  const lanes = [];
+  for (let n = 0; n < Math.min(6, items.length); n++) lanes.push(run());
+  return Promise.all(lanes);
+}
+// Everything the app can ask for: the shell (from a URL the CDN cannot have cached), every script
+// and stylesheet the page references with its exact ?v=, and every lecture the manifest lists.
+async function fill(cache) {
+  const urls = CORE.concat(REST);
+  let html = "";
+  try {
+    const r = await fetch("./index.html?b=" + BUILD, { cache: "no-store" });
+    if (r && r.ok) {
+      html = await r.text();
+      const page = new Response(html, { headers: r.headers });
+      await cache.put("./", page.clone()).catch(() => {});
+      await cache.put("index.html", page).catch(() => {});
+      const re = /<(?:script|link)[^>]*(?:src|href)=["']([^"'#]+)["']/gi;
+      let m;
+      while ((m = re.exec(html))) {
+        const u = m[1];
+        if (/^https?:|^\/\//.test(u)) continue;
+        urls.push(u);
+      }
+    }
+  } catch (e) {}
+  // one file per lecture, with the hash the manifest gives it
+  try {
+    const man = await (await fetch("lec/manifest.js?b=" + BUILD, { cache: "no-store" })).text();
+    const re = /"file"\s*:\s*"([^"]+)"[\s\S]*?"h"\s*:\s*"([^"]+)"/g;
+    let m;
+    while ((m = re.exec(man))) urls.push(m[1] + "?v=" + m[2]);
+  } catch (e) {}
+  const seen = new Set(), list = [];
+  for (const u of urls) { if (!seen.has(u)) { seen.add(u); list.push(u); } }
+  await pool(list, (u) => keep(cache, u));
+}
+// current cache first, then any older cache of this app, and the same path with the query ignored
+// (a file cached under one ?v= still answers a request for another)
+async function lookup(key) {
+  try {
+    const cur = await caches.open(CACHE);
+    let hit = await cur.match(key);
+    if (!hit) hit = await cur.match(key, { ignoreSearch: true });
+    if (hit) return hit;
+  } catch (e) {}
+  try {
+    const keys = await caches.keys();
+    for (const k of keys) {
+      if (k === CACHE || !k.startsWith(PREFIX)) continue;
+      const c = await caches.open(k);
+      let h = await c.match(key);
+      if (!h) h = await c.match(key, { ignoreSearch: true });
+      if (h) return h;
+    }
+  } catch (e) {}
+  return null;
 }
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => cacheEach(c, CORE)).catch(() => {}).then(() => self.skipWaiting().catch(() => {})));
+  e.waitUntil(caches.open(CACHE).then((c) => fill(c)).catch(() => {}).then(() => {
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (err) {}
+    return self.skipWaiting().catch(() => {});
+  }).catch(() => {}));
 });
 self.addEventListener("message", (e) => {
   if (e.data === "build" && e.source) e.source.postMessage({ build: BUILD });
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k.startsWith("my3go-")).map((k) => caches.delete(k)))).then(() => self.clients.claim()).then(() => caches.open(CACHE).then((c) => cacheEach(c, REST))).catch(() => {}));
+  e.waitUntil((async () => {
+    try {
+      const c = await caches.open(CACHE);
+      const shell = await c.match("index.html");
+      // Drop this app's older caches only, and only once the new cache can serve the shell: the old
+      // code dropped them first, which left nothing to open offline if the refill did not finish.
+      if (shell) {
+        const keys = await caches.keys();
+        await Promise.all(keys.filter((k) => k !== CACHE && k.startsWith(PREFIX)).map((k) => caches.delete(k)));
+      }
+    } catch (err) {}
+    try { await self.clients.claim(); } catch (err) {}
+  })());
 });
 // inject the extra.js loader into served HTML (no index.html edit needed)
 const CREDIT = '<div id="hk-credit" style="position:fixed;bottom:3px;left:0;right:0;text-align:center;font-size:10px;font-family:system-ui,sans-serif;opacity:.45;pointer-events:none;z-index:99999;direction:ltr;line-height:1.4">Designed by R.t:Hassan kmal</div>';
@@ -30,6 +124,9 @@ const SWFIX = '<script>(function(){'
   + 'var CUR="' + BUILD + '";'
   + 'document.documentElement.setAttribute("data-build",CUR);'
   + 'navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update().catch(function(){})}).catch(function(){});'
+  /* ask the browser to keep this origin's cache: without it the cache can be evicted when the
+     phone is short of space, which is how a few days without opening the app used to empty it */
+  + 'try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});}catch(e){}'
   + 'var RL="my3go.rl";'
   + 'function busy(){try{'
   + 'var ae=document.activeElement;'
@@ -54,10 +151,9 @@ const SWFIX = '<script>(function(){'
   + 'if(!m||m[1]===CUR)return;'
   + 'var guard="my3go.upd";if(sessionStorage.getItem(guard)===m[1])return;'
   + 'sessionStorage.setItem(guard,m[1]);'
-  + 'caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("my3go")===0}).map(function(k){return caches.delete(k)}))})'
-  + '.then(function(){return navigator.serviceWorker.getRegistration()})'
-  + '.then(function(rg){return rg&&rg.unregister()})'
-  + '.then(function(){reloadNow()}).catch(function(){reloadNow()});'
+  /* a newer build exists: let the browser install it. Nothing is deleted here - the new worker
+     fills its own cache first and only then drops the old one, so the offline copy is never gone. */
+  + 'navigator.serviceWorker.getRegistration().then(function(rg){return rg&&rg.update()}).catch(function(){});'
   + '}).catch(function(){});'
   + '}'
   + 'setTimeout(probe,3000);setInterval(probe,30000);'
@@ -90,20 +186,11 @@ function inject(res, req) {
     return new Response(out7, { status: res.status, statusText: res.statusText, headers: h });
   });
 }
-// network first (fresh content when online), cache fallback (works offline)
-// A page load must never be answered from a stale edge or disk copy. GitHub Pages serves HTML
-// through a CDN with a ten-minute TTL, so the navigation is fetched from a URL that carries the
-// build stamp: a new build is a new URL, which the CDN cannot have cached.
-function freshNav() {
-  return fetch("./index.html?b=" + BUILD, { cache: "no-store" }).then((res) => {
-    if (res && res.ok) {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => { c.put("./", copy.clone()); c.put("index.html", copy); }).catch(() => {});
-      return res;
-    }
-    return res;
-  });
-}
+// cache first: a cold open renders from the offline copy with no connection at all; the network is
+// only asked when the file is not in the cache. A new build is still picked up through the worker
+// update - BUILD names the cache, so a deploy installs a new worker, which fills a new cache and
+// reloads the page once when it takes control.
+let shellChecked = false;
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
@@ -117,40 +204,52 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(fetch(url.origin + url.pathname + "?t=" + Date.now(), { cache: "no-store" }).then((res) => {
       if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {}); }
       return res;
-    }).catch(() => caches.match(e.request).then((h) => h || caches.match("lec/manifest.js")).then((r) => r || Response.error())));
+    }).catch(async () => {
+      const hit = await lookup(e.request) || await lookup("lec/manifest.js");
+      return hit || Response.error();
+    }));
     return;
   }
-  const isNav = e.request.mode === "navigate";
-  if (isNav) {
-    e.respondWith(freshNav().then((res) => {
-      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {}); }
-      return inject(res, e.request);
-    }).catch(() => caches.match(e.request).then((hit) => inject(hit, e.request)).then((r) => {
-      if (r) return r;
-      return caches.match("./").then((h) => inject(h, e.request));
-    })));
+  if (e.request.mode === "navigate") {
+    e.respondWith((async () => {
+      const hit = await lookup("./") || await lookup("index.html");
+      if (hit) {
+        // refresh the shell once per worker lifetime, so a deploy that forgot to bump BUILD still lands
+        if (!shellChecked) {
+          shellChecked = true;
+          fetch("./index.html?b=" + BUILD, { cache: "no-store" }).then((r) => {
+            if (!r || !r.ok) return;
+            caches.open(CACHE).then((c) => { const copy = r.clone(); c.put("./", copy).catch(() => {}); c.put("index.html", r).catch(() => {}); }).catch(() => {});
+          }).catch(() => {});
+        }
+        return inject(hit, e.request);
+      }
+      try {
+        const res = await fetch(e.request);
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => { c.put("./", copy.clone()).catch(() => {}); c.put("index.html", copy).catch(() => {}); }).catch(() => {});
+        }
+        return inject(res, e.request);
+      } catch (err) {
+        const shell = await lookup("./");
+        return shell ? inject(shell, e.request) : Response.error();
+      }
+    })());
     return;
   }
-  // Code is network-first: the app shell, the loader, the plan, the notes and the figure scripts
-  // are always asked for over the network (revalidated, so a 304 costs almost nothing) and only
-  // fall back to this build's cache when there is no connection. A stale build can no longer be
-  // pinned as the thing we serve.
-  const isCode = /\.(?:js|mjs|json|webmanifest)$/i.test(url.pathname) || url.pathname === "/" || /\/index\.html$/.test(url.pathname);
-  if (isCode) {
-    e.respondWith(fetch(new Request(e.request, { cache: "no-cache" })).then((res) => {
-      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {}); }
+  e.respondWith((async () => {
+    const hit = await lookup(e.request);
+    if (hit) return hit;
+    try {
+      const res = await fetch(new Request(e.request, { cache: "no-cache" }));
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(e.request, copy).catch(() => {})).catch(() => {});
+      }
       return res;
-    }).catch(() => caches.match(e.request).then((hit) => hit || Response.error())));
-    return;
-  }
-  // Heavy immutable assets (figures, icons, fonts) stay cache-first so the app opens instantly
-  // offline and does not re-download them on every launch. They are refreshed in the background.
-  e.respondWith(caches.match(e.request).then((hit) => {
-    const refresh = fetch(e.request, { cache: "reload" }).then((res) => {
-      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {}); }
-      return res;
-    });
-    if (hit) { refresh.catch(() => {}); return hit; }
-    return refresh.catch(() => Response.error());
-  }));
+    } catch (err) {
+      return Response.error();
+    }
+  })());
 });
