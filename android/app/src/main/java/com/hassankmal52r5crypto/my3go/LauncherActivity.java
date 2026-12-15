@@ -10,7 +10,7 @@ import androidx.browser.customtabs.CustomTabsCallback;
 import androidx.browser.customtabs.CustomTabsClient;
 import androidx.browser.customtabs.CustomTabsServiceConnection;
 import androidx.browser.customtabs.CustomTabsSession;
-import androidx.browser.customtabs.TrustedWebActivityIntentBuilder;
+import androidx.browser.trusted.TrustedWebActivityIntentBuilder;
 
 /**
  * Opens the my-3go PWA in a Trusted Web Activity.
@@ -75,11 +75,12 @@ public final class LauncherActivity extends Activity {
         launched = true;
         Uri uri = Uri.parse(APP_URL);
         try {
-            new TrustedWebActivityIntentBuilder(uri)
+            Intent intent = new TrustedWebActivityIntentBuilder(uri)
                     .setToolbarColor(TOOLBAR_COLOR)
                     .setNavigationBarColor(TOOLBAR_COLOR)
                     .build(session)
-                    .launchUrl(this);
+                    .getIntent();
+            startActivity(intent);
         } catch (Throwable t) {
             startActivity(new Intent(Intent.ACTION_VIEW, uri));
         }

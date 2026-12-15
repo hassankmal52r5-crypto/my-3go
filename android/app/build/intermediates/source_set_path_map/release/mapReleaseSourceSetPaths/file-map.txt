@@ -1,0 +1,10 @@
+com.hassankmal52r5crypto.my3go.app-core-1.1.0-0 /home/sandbox/.gradle/caches/transforms-4/78fde55e5a0e9d2c0c2f9f07cc5a3201/transformed/core-1.1.0/res
+com.hassankmal52r5crypto.my3go.app-browser-1.8.0-1 /home/sandbox/.gradle/caches/transforms-4/8b681e2cff8da022842c625bbaf788be/transformed/browser-1.8.0/res
+com.hassankmal52r5crypto.my3go.app-annotation-experimental-1.4.0-2 /home/sandbox/.gradle/caches/transforms-4/bc6b5a887c45e0d6553f5cf94c3fe4e4/transformed/annotation-experimental-1.4.0/res
+com.hassankmal52r5crypto.my3go.app-pngs-3 /tmp/my3go/android/app/build/generated/res/pngs/release
+com.hassankmal52r5crypto.my3go.app-resValues-4 /tmp/my3go/android/app/build/generated/res/resValues/release
+com.hassankmal52r5crypto.my3go.app-packageReleaseResources-5 /tmp/my3go/android/app/build/intermediates/incremental/release/packageReleaseResources/merged.dir
+com.hassankmal52r5crypto.my3go.app-packageReleaseResources-6 /tmp/my3go/android/app/build/intermediates/incremental/release/packageReleaseResources/stripped.dir
+com.hassankmal52r5crypto.my3go.app-release-7 /tmp/my3go/android/app/build/intermediates/merged_res/release/mergeReleaseResources
+com.hassankmal52r5crypto.my3go.app-main-8 /tmp/my3go/android/app/src/main/res
+com.hassankmal52r5crypto.my3go.app-release-9 /tmp/my3go/android/app/src/release/res

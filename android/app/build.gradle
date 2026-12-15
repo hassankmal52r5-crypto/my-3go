@@ -3,7 +3,13 @@ plugins {
 }
 
 def signingProps = new Properties()
-file('../keystore/signing.properties').withInputStream { signingProps.load(it) }
+def signingPropsFile = rootProject.file('keystore/signing.properties')
+if (signingPropsFile.exists()) {
+    signingPropsFile.withInputStream { signingProps.load(it) }
+}
+
+def appVersionCode = (findProperty('vcode') ?: '1').toString().toInteger()
+def appVersionName = (findProperty('vname') ?: '1.0.0').toString()
 
 android {
     namespace 'com.hassankmal52r5crypto.my3go'
@@ -13,17 +19,17 @@ android {
         applicationId 'com.hassankmal52r5crypto.my3go'
         minSdk 21
         targetSdk 34
-        versionCode (project.findProperty('versionCode') ?: '1').toInteger()
-        versionName (project.findProperty('versionName') ?: '1.0.0')
+        versionCode appVersionCode
+        versionName appVersionName
     }
 
     signingConfigs {
         release {
-            storeFile file('../keystore/' + signingProps['storeFile'])
+            storeFile rootProject.file('keystore/' + signingProps.getProperty('storeFile'))
             storeType 'PKCS12'
-            storePassword signingProps['storePassword']
-            keyAlias signingProps['keyAlias']
-            keyPassword signingProps['keyPassword']
+            storePassword signingProps.getProperty('storePassword')
+            keyAlias signingProps.getProperty('keyAlias')
+            keyPassword signingProps.getProperty('keyPassword')
         }
     }
 
