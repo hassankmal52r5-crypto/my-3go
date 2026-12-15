@@ -20,7 +20,7 @@ window.__LECLOAD=Promise.all(out);}
 /* An older service worker answers lecture requests from its cache with the query ignored, so a
    rebuilt question bank could come back stale. When the shell itself changes, drop the cached
    lecture files first and download them fresh; they are re-cached on the same open. */
-var B="2026-12-15T2315",k="my3go.shell",prev=null;
+var B="2026-12-15T2345",k="my3go.shell",prev=null;
 try{prev=localStorage.getItem(k)}catch(e){}
 if(prev===B||!navigator.onLine||!window.caches){try{localStorage.setItem(k,B)}catch(e){}start();return}
 caches.keys().then(function(ks){return Promise.all(ks.map(function(n){return caches.open(n).then(function(c){
@@ -245,6 +245,27 @@ header p{margin:4px 0 0;opacity:.85;font-size:13px}
 .hcells{display:flex;flex-wrap:wrap;gap:4px;flex:1}
 .hcell{width:30px;height:30px;border-radius:8px;border:0;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;font-family:inherit;color:#1e1b4b}.hcell.sm{width:14px;height:14px;border-radius:4px}
 .tb-opt{display:block;width:100%;margin:8px 0 2px;text-align:left;white-space:normal;line-height:1.45;font-weight:500}.tb-ok{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}.tb-bad{background:#dc2626!important;color:#fff!important;border-color:#dc2626!important}.tb-why{margin:0 0 6px;color:#b91c1c}.tb-opt mark{background:#fde68a;color:#111}
+/* search inside a subject, and read aloud */
+.srchcard{margin:0 0 10px}
+.srchbox{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #ddd6fe;border-radius:14px;padding:9px 12px;box-shadow:0 2px 10px rgba(30,27,75,.06)}
+.srchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:600 15px/1.35 inherit;color:var(--ink)}
+.srchbox .sic{font-size:15px;opacity:.65}
+.srchbox input::-webkit-search-cancel-button,.srchbox input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.srchclr{border:0;background:#eef2ff;color:#4338ca;border-radius:10px;font:800 14px/1 inherit;width:28px;height:28px;cursor:pointer;flex-shrink:0}
+.srchmeta{font-size:12px;color:var(--muted);margin:9px 2px 6px}
+.srhit{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:9px 11px;margin:0 0 7px;font-family:inherit;cursor:pointer;box-shadow:0 1px 4px rgba(30,27,75,.05)}
+.srhit:active{background:#f5f3ff}
+.srhit .srk{float:right;font-size:10px;font-weight:800;color:#6b7280;background:#f3f4f6;border-radius:8px;padding:1px 6px;margin-left:6px}
+.srhit .srl{font-size:11.5px;font-weight:800;color:#4338ca;line-height:1.35;padding-right:44px}
+.srhit .srl b{color:#7c3aed;font-weight:800}
+.srhit .srs{font-size:13px;color:#374151;margin-top:3px;line-height:1.45}
+.srhit mark{background:#fde68a;color:#111;border-radius:4px;padding:0 1px}
+.srchhit{outline:3px solid #f59e0b;outline-offset:2px;border-radius:12px;background:#fffbeb;transition:background .4s}
+.rdcard{display:flex;align-items:center;gap:10px}
+.rdcard .rdt{flex:1;min-width:0}
+.rdbtn{border:0;background:#eef2ff;color:#4338ca;border-radius:99px;font:800 12px/1 inherit;padding:7px 11px;cursor:pointer;flex-shrink:0;margin-inline-start:auto;white-space:nowrap}
+.rdbtn.on{background:#4338ca;color:#fff}
+
 </style>
 </head>
 <body>
@@ -402,7 +423,7 @@ function shFb(t){const a=document.createElement("textarea");a.value=t;a.style.cs
 function picker(subj){
  const d=SUBJECTS[subj];
  hdr.innerHTML=`<button class="back" onclick="goHome()">&#8592; All subjects</button><div class="hrow"><h1>${d.name}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p>اختار المحاضرة · pick a lecture</p>`;
- let h="",stk=0;
+ let h=srchCard(subj),stk=0;
  d.titles.forEach((t,i)=>{
   const lid=subj+(i+1), built=!!DATA[lid];
   if(built){
@@ -419,7 +440,7 @@ function picker(subj){
    </div>`;
   }
  });
- app.innerHTML=h;
+ app.innerHTML=h;srchBind(subj);
 }
 
 function tabsHtml(sid){
@@ -465,11 +486,12 @@ new MutationObserver(hydrate).observe(document.documentElement,{childList:true,s
 function learn(sid){
  const d=DATA[sid], s=st(sid);
  if(d.lazy&&!(d.sections&&d.sections.length))return `<div class="card center" dir="rtl"><div style="font-size:40px">⏳</div><h3 style="margin:6px 0">المحاضرة بتتحمّل</h3><p class="small">نص المحاضرة لسه بيوصل. الصور بتيجي بعد كده وحدها.</p><button class="btn ghost" onclick="render()">حدّث</button></div>`;
- let h="";let secIdx=0;
+ let h=`<div class="card rdcard"><div class="rdt"><b>Read aloud · اسمع</b><div class="small" dir="rtl">بيقرا نص المحاضرة الإنجليزي بصوت الموبايل.</div></div><button class="rdbtn${rdKeyOn('lec:'+sid)?' on':''}" id="rdlec" onclick="rdLec('${sid}')">${rdKeyOn('lec:'+sid)?'⏹ وقف القراءة':'🔊 اسمع المحاضرة'}</button></div>`;
+ let secIdx=0;
  for(const sec of d.sections){
   const arOn=!!S.lang[sec.id];
   h+=`<div class="card sec ${arOn?'show-ar':''}" data-sec="${sec.id}">
-   <div class="sechead"><h3>${sec.title_en}</h3><button class="langbtn ${arOn?'on':''}" role="switch" aria-checked="${arOn?'true':'false'}" aria-label="Arabic translation" onclick="toggleLang(this,'${sec.id}')"><span class="knob">${arOn?'ع':'EN'}</span></button></div>
+   <div class="sechead"><h3>${sec.title_en}</h3><button class="rdbtn${rdKeyOn(sid+'|'+sec.id)?' on':''}" onclick="rdSec('${sid}','${sec.id}',this)" aria-label="Read this section aloud" title="Read aloud">${rdIcon(sid+'|'+sec.id)}</button><button class="langbtn" ${arOn?'on':''}" role="switch" aria-checked="${arOn?'true':'false'}" aria-label="Arabic translation" onclick="toggleLang(this,'${sec.id}')"><span class="knob">${arOn?'ع':'EN'}</span></button></div>
    <div class="sec-ar-title">${sec.title_ar||""}</div>`;
   sec.blocks.forEach((b,i)=>{
    h+=`<div class="blk" data-bid="${sec.id}-${i}">${b.en}<div class="arb">${b.ar}</div></div>`;
@@ -1411,13 +1433,13 @@ const ANGRY=["😏","😈","🤬","👹","💀"];const FREAK=["😳","🤨"];
 const ANGRY_L=["غلطتين ورا بعض؟ أنا بدأت أتعصب! 😤","تلاتة غلط ورا بعض!! أنا هتجنن 🤬","أربعة؟! مافيش فايدة فيك!!! 👹","كل غلطة بتقصّر عمري 💀"];
 const MOOD=["😡","😠","😐","🙂","😊"];
 let DR=null;window.__DR=function(){return DR};
-window.labDoc=function(sj){const p=shuf(qpool(sj)).slice(0,8);if(!p.length){alert("مفيش أسئلة للمادة دي");return}DR={sj:sj,q:p,k:0,mood:1,pts:0,sel:null,lock:false,say:LG.open(),done:false,last:{}};goLabTo("lab2:doc")};
+window.labDoc=function(sj){const p=shuf(qpool(sj)).slice(0,8).map(shufQ);if(!p.length){alert("مفيش أسئلة للمادة دي");return}DR={sj:sj,q:p,k:0,mood:1,pts:0,sel:null,lock:false,say:LG.open(),done:false,last:{}};goLabTo("lab2:doc")};
 function docView(){
  if(!DR)return `<div class="card center">مفيش جلسة.</div>`;
  if(DR.done){if(DR.lid)return lecDocDone();const r=DR.pts/DR.q.length,cat=r>=0.85?"top":r>=0.6?"pass":r>=0.3?"low":"zero",msg=VX.vv(DR,cat,bagPick("fin_"+cat,FINAL[cat])),pass=r>=0.6;
   return `<div class="card center"><div style="font-size:54px">${pass?"😤➡️🙂":"😡"}</div><div class="score-big">${DR.pts}/${DR.q.length}</div><img class="stk-react" src="${DR.fin=DR.fin||(pass?stkPick(true):stkAny())}" alt=""><button class="btn" onclick="labDoc('${DR.sj}')">كمان مرة</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`}
  const it=DR.q[DR.k];
- let h=`<div class="card"><div class="docrow"><div class="docface${DR.melt?" melt":""}${DR.glee?" glee":""}">${DR.face||MOOD[DR.mood]}</div><div class="docbub" style="text-align:center"><img class="stk-react" style="margin:0 auto" src="${DR.rs=DR.rs||stkAny()}" alt=""></div></div><div class="small">سؤال ${DR.k+1}/${DR.q.length}${DR.lid?"":" · "+DATA[it.lid].lec} <span class="qtime" id="dqtime">${DR.lock?"":fmtLeft(DR)}</span></div><div class="q" style="margin-top:8px">${it.q}</div>`;
+ let h=`<div class="card"><div class="docrow"><div class="docface${DR.melt?" melt":""}${DR.glee?" glee":""}">${DR.face||MOOD[DR.mood]}</div><div class="docbub" style="text-align:center"><img class="stk-react" style="margin:0 auto" src="${DR.rs=DR.rs||stkAny()}" alt=""></div></div><div class="small">سؤال ${DR.k+1}/${DR.q.length}${(DR.lid&&it.lid===DR.lid)?"":" · "+DATA[it.lid].lec} <span class="qtime" id="dqtime">${DR.lock?"":fmtLeft(DR)}</span></div><div class="q" style="margin-top:8px">${it.q}</div>`;
  it.o.forEach((op,i)=>{let c="opt";if(DR.lock){if(i===it.a)c+=" ok";else if(i===DR.sel)c+=" bad"}h+=`<button class="${c}" ${DR.lock?"disabled":""} onclick="labDocAns(${i})">${op}</button>`});
  if(DR.lock){const ok=DR.sel===it.a;const wx=Array.isArray(it.wx)?it.wx:null;const cln=s=>String(s||"").replace(/^\s*(correct|right|wrong|not quite)\s*:\s*/i,"");const pick=(s)=>{const t=cln(s);return t&&t.replace(/[.\s]/g,"").length>10?t:(it.w||t)};const my=wx&&DR.sel>=0?pick(wx[DR.sel]):"";const ry=wx?pick(wx[it.a]):(it.w||"");
   h+=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"✅ Correct":(DR.sel<0?"⏱ Time up":"❌ Not quite")}</b>`;
@@ -1436,24 +1458,45 @@ window.docTick=function(){if(!DR||DR.lock||!DR.tend){if(DQ){clearInterval(DQ);DQ
 window.labDocTimeout=function(){if(!DR||DR.lock)return;const it=DR.q[DR.k];DR.lock=true;DR.sel=-1;DR.miss=DR.miss||[];DR.miss.push(it);if(window.labRec)labRec(it.k,false);if(window.__trapRec)window.__trapRec(it.k,-1,false);logAct("q",false,it.lid);DR.say=LG.doc("wrong");DR.rs=stkAny();if(DQ){clearInterval(DQ);DQ=null}render()};
 var DQ=null;
 function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-window.labDocAns=function(i){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=i===it.a;DR.lock=true;DR.sel=i;DR.stk=ok?stkPick(true):stkAny();if(!ok&&DR.miss)DR.miss.push(it);if(window.labRec)labRec(it.k,ok);if(window.__trapRec)window.__trapRec(it.k,i,ok);logAct("q",ok,it.lid);
- const was=DR.streak||0;if(ok){DR.pts++;DR.mood=Math.min(4,DR.mood+1);DR.streak=was+1;DR.wrun=0}else{DR.mood=Math.max(0,DR.mood-1);DR.streak=0;DR.wrun=(DR.wrun||0)+1}DR.say=LG.doc(ok?"right":"wrong");DR.face=null;DR.melt=false;DR.glee=false;
+window.labDocAns=function(i){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=i===it.a;DR.lock=true;DR.sel=i;DR.stk=ok?stkPick(true):stkAny();if(!ok&&DR.miss)DR.miss.push(it);if(window.labRec)labRec(it.k,ok);if(window.__trapRec)window.__trapRec(it.k,it.orig?it.orig[i]:i,ok);logAct("q",ok,it.lid);
+ const was=DR.streak||0;if(ok){DR.pts++;if(DR.lid&&it.lid===DR.lid)DR.ownPts=(DR.ownPts||0)+1;DR.mood=Math.min(4,DR.mood+1);DR.streak=was+1;DR.wrun=0}else{DR.mood=Math.max(0,DR.mood-1);DR.streak=0;DR.wrun=(DR.wrun||0)+1}DR.say=LG.doc(ok?"right":"wrong");DR.face=null;DR.melt=false;DR.glee=false;
  if(ok&&DR.streak>=3){const m=Math.min(DR.streak-3,7);DR.say=LG.melt(m,DR.streak);DR.face=MELTF[m];DR.melt=true}
  else if(!ok){const w=Math.min(DR.wrun,5);DR.face=ANGRY[w-1];DR.glee=true;DR.say=(was>=3?LG.calm()+" ":"")+LG.glee()+" "+LG.doc("wrong");if(w>=2)DR.say=ANGRY_L[Math.min(w-2,3)]+" "+LG.glee()}
 
  {let c=null;const V=window.VX;if(V){if(ok&&DR.streak>=3)c=V.pick(V.melt(DR.streak),"melt"+DR.streak);else if(ok){if(Math.random()<.5)c=V.pick(V.ids(/^R/),"right")}else{const w=DR.wrun;if(w>=2)c=V.pick(V.angry(w),"ang"+w);else if(was>=3&&Math.random()<.5)c=V.pick(V.ids(/^C/),"gotcha");else c=V.pick(V.ids(/^G/),"glee")}}
  if(c){DR.say=c.t+((ok&&DR.streak>=3)||(ok)?"":" "+LG.doc("wrong"));c.play()}}
  DR.rs=ok?stkPick(true):stkAny();render()};
-window.labDocNext=function(){DR.k++;DR.lock=false;DR.sel=null;DR.stk=null;docStartQ();if(DR.k>=DR.q.length){DR.done=true;if(DR.pts/DR.q.length>=0.6)ach("docPass");if(DR.lid){const s=st(DR.lid),p=pct(DR.pts,DR.q.length);if(p>s.quizBest)s.quizBest=p;s.quizAtt++}save()}else{DR.rs=(DR.wrun||0)>0?stkAny():stkPick(true);DR.say=LG.next((DR.streak||0)>=3);if((DR.streak||0)<3){DR.face=null;DR.melt=false;DR.glee=false}}render();window.scrollTo(0,0)};
+window.labDocNext=function(){DR.k++;DR.lock=false;DR.sel=null;DR.stk=null;docStartQ();if(DR.k>=DR.q.length){DR.done=true;if(DR.pts/DR.q.length>=0.6)ach("docPass");if(DR.lid){const s=st(DR.lid),p=DR.ownN?Math.round((DR.ownPts||0)*100/DR.ownN):pct(DR.pts,DR.q.length);if(p>s.quizBest)s.quizBest=p;s.quizAtt++}save()}else{DR.rs=(DR.wrun||0)>0?stkAny():stkPick(true);DR.say=LG.next((DR.streak||0)>=3);if((DR.streak||0)<3){DR.face=null;DR.melt=false;DR.glee=false}}render();window.scrollTo(0,0)};
+/* one Doctor round: the question order and the option order change every attempt, so a repeat cannot be
+   answered from memory of "the right one was the second". Once he has passed this lecture (85%), up to
+   four questions from the earlier lectures of the same subject join the round: harder, and a different
+   set each time. Every option keeps its own explanation (wx) through the shuffle. */
+function docQ(lid,i){const q=DATA[lid].quiz[i];return {lid:lid,i:i,q:q.q,o:q.o,a:q.a,w:q.w,wx:q.wx,t:q.t,k:lid+"|q|"+i}}
+function shufQ(src){const m=shuf(src.o.map(function(_,i){return i}));const o={lid:src.lid,i:src.i,q:src.q,a:m.indexOf(src.a),w:src.w,t:src.t,k:src.k,orig:m};
+ o.o=m.map(function(i){return src.o[i]});
+ if(Array.isArray(src.wx))o.wx=m.map(function(i){return src.wx[i]});
+ return o}
+function docRound(lid){
+ const own=shuf(DATA[lid].quiz.map(function(_,i){return i})).map(function(i){return shufQ(docQ(lid,i))});
+ let extra=[];
+ try{
+  if((st(lid).quizBest||0)>=85){
+   const L=builtLecs(lid.replace(/\d+$/,"")),at=L.indexOf(lid),prev=at>0?L.slice(0,at):[],bag=[];
+   prev.forEach(function(l){DATA[l].quiz.forEach(function(_,i){bag.push(docQ(l,i))})});
+   extra=shuf(bag).slice(0,4).map(shufQ);
+  }
+ }catch(e){}
+ return {q:shuf(own.concat(extra)),ownN:own.length};
+}
 window.labLecDoc=function(lid){const Q=DATA[lid].quiz;if(!Q.length)return `<div class="card center">مفيش أسئلة للمحاضرة دي.</div>`;
- if(!DR||DR.lid!==lid||DR.fresh){const p=shuf(Q.map((q,i)=>({lid:lid,i:i,q:q.q,o:q.o,a:q.a,w:q.w,wx:q.wx,t:q.t,k:lid+"|q|"+i})));DR={sj:null,lid:lid,q:p,k:0,mood:1,pts:0,sel:null,lock:false,say:LG.open(),done:false,last:{},miss:[]};docStartQ()}
+ if(!DR||DR.lid!==lid||DR.fresh){const r=docRound(lid);DR={sj:null,lid:lid,q:r.q,ownN:r.ownN,ownPts:0,k:0,mood:1,pts:0,sel:null,lock:false,say:LG.open(),done:false,last:{},miss:[]};docStartQ()}
  return docView()};
 window.labLecDocNew=function(){const l=DR.lid;DR=null;render();window.scrollTo(0,0)};
 function lecDocDone(){const r=DR.pts/DR.q.length,cat=r>=0.85?"top":r>=0.6?"pass":r>=0.3?"low":"zero",msg=VX.vv(DR,cat,bagPick("fin_"+cat,FINAL[cat])),pass=r>=0.6,s=st(DR.lid);
  if(DR.pts===DR.q.length)DR.fm="جامد جوي يا جينو 🔥 درجة كاملة!";else if(!DR.fm)DR.fm=msg;
  if(DR.fun===undefined){DR.fun=null;try{const L=builtLecs(DR.lid.replace(/\d+$/,"")),i=L.indexOf(DR.lid);let n=0;for(let k=i-1;k>=0&&(st(L[k]).quizBest||0)>=85;k--)n++;if(r<0.85&&(s.quizBest||0)<85&&n>=1)DR.fun={n:n,t:LG.fun(n)}}catch(e){}}
  let h=`<div class="card center"><div style="font-size:54px">${pass?"😤➡️🙂":"😡"}</div><div class="score-big">${DR.pts}/${DR.q.length}</div><img class="stk-react" src="${DR.fin=DR.fin||(pass?stkPick(true):stkAny())}" alt=""><p><b>${pct(DR.pts,DR.q.length)}%</b> · Best score: ${s.quizBest}% · attempts: ${s.quizAtt}</p>${DR.fun?`<div class="card center" style="background:#1f1d2b;color:#fff;margin:10px 0"><div style="font-size:44px">🪦</div><div class="small" style="color:#fbbf24">ستريك ${DR.fun.n} 🔥 ماتت</div><img class="stk-react" src="${DR.funS=DR.funS||stkAny()}" alt=""></div>`:""}<button class="btn" onclick="labLecDocNew()">كمان مرة</button></div>`;
- if(DR.miss.length)h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+DR.miss.map(m=>`<div class="missed"><b>${m.q}</b><br>Correct: ${m.o[m.a]}<span class="ar" style="display:block;direction:rtl;text-align:right;color:#57534e">${m.w||""}</span></div>`).join("")+`</div>`;
+ if(DR.miss.length)h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+DR.miss.map(m=>`<div class="missed"><b>${DR.lid&&m.lid!==DR.lid?"["+DATA[m.lid].lec+"] ":""}${m.q}</b><br>Correct: ${m.o[m.a]}<span class="ar" style="display:block;direction:rtl;text-align:right;color:#57534e">${m.w||""}</span></div>`).join("")+`</div>`;
  return h}
 window.labLecErr=function(lid){if(!ER||ER.lid!==lid){const cards=[];DATA[lid].flash.forEach(c=>{if(/\d/.test(c.b)&&c.b.length<260)cards.push({lid:lid,f:c.f,b:c.b})});
  if(cards.length<2)return `<div class="card center" dir="rtl">المحاضرة دي مفيهاش معلومات فيها أرقام كفاية للعبة دي. جرّب لعبة «امسك الغلطة» في المعمل لمادة كاملة.</div>`;
@@ -1526,7 +1569,34 @@ function tbMake(c,pool){const wrongs=[];const tryP=/\d/.test(c.b)?plant(c.b):nul
  return{c:c,opts:shuf([{html:c.b,ok:true}].concat(wrongs.slice(0,2).map(w=>({html:w.html,ok:false,w:w}))))}}
 const TB_N=8,TB_NEED=100,TB_OPEN=85;
 function tbNeed(n){let k=n;while(Math.round(k*100/n)>=TB_NEED&&k>0)k--;return k+1}
-window.labTbBoss=function(lid){if((st(lid).quizBest||0)<TB_OPEN)return;const sj=lid.replace(/\d+$/,"");const pool=tbSubjPool(sj);const mine=shuf(pool.filter(c=>c.lid===lid)).slice(0,TB_N);
+/* The Boss remembers. Every concept he got wrong in a Boss round weighs more next time, and a concept he
+   has now got right twice in a row mostly steps aside, so the round differs each attempt instead of
+   repeating. Concepts whose lecture questions he keeps missing get extra weight too (the Doctor's
+   mistake record, matched to the flash card whose wording is closest). */
+function tbKey(lid,c){return lid+"|"+c.f}
+function tbW(lid,pool){
+ const z=tbZ(),bw=z.tbw||{},okz=z.tbok||{},srs=(S.lab&&S.lab.srs)||{};
+ const missed=[];
+ Object.keys(srs).forEach(function(k){
+  const p=k.split("|");if(p[0]!==lid||p[1]!=="q")return;
+  const e=srs[k];if(!e||!(e.w>0))return;
+  const q=DATA[lid].quiz[+p[2]];if(!q)return;
+  missed.push({t:q.q+" "+(q.o&&q.o[q.a]!=null?q.o[q.a]:"")+" "+(q.w||""),w:Math.min(3,e.w)});
+ });
+ const top=missed.length?Math.max.apply(null,missed.map(function(m){return m.w})):0;
+ return pool.filter(function(c){return c.lid===lid}).map(function(c){
+  const k=tbKey(lid,c);let w=1+3*(bw[k]||0);
+  if(missed.length){let best=0;missed.forEach(function(m){const sm=tbSim(m.t,c.f+" "+c.b);if(sm>best)best=sm});if(best>=.25)w+=2*top*best}
+  if((okz[k]||0)>=2)w*=.3;
+  return {c:c,w:w};
+ });
+}
+function tbPickW(list,n){const pool=list.slice(),out=[];
+ while(out.length<n&&pool.length){let tot=0;pool.forEach(function(x){tot+=x.w});let r=Math.random()*tot,i=0;
+  for(;i<pool.length-1;i++){r-=pool[i].w;if(r<=0)break}
+  out.push(pool[i].c);pool.splice(i,1)}
+ return out}
+window.labTbBoss=function(lid){if((st(lid).quizBest||0)<TB_OPEN)return;const sj=lid.replace(/\d+$/,"");const pool=tbSubjPool(sj);const mine=tbPickW(tbW(lid,pool),TB_N);
  const items=mine.map(c=>tbMake(c,pool)).filter(Boolean);
  TB={boss:1,lid:lid,it:items,k:0,score:0,ans:null,done:false};render();window.scrollTo(0,0)};
 function tbZ(){const z=Z2();if(!z.tbp)z.tbp={};if(!z.tbg)z.tbg={};return z}
@@ -1538,11 +1608,13 @@ try{tbMig()}catch(e){}
 window.labLecTb=function(lid){
  if(TB&&TB.boss&&TB.lid===lid)return tbView();
  const z=tbZ();window.__bossOK(lid);const s=st(lid),q=s.quizBest||0,got=!!z.tbp[lid],old=false;
+ const forgot=Object.keys(z.tbw||{}).filter(k=>k.split("|")[0]===lid&&z.tbw[k]>0).length;
  const L=builtLecs(lid.replace(/\d+$/,"")),nx=L[L.indexOf(lid)+1];
  const n=Math.min(TB_N,tbSubjPool(lid.replace(/\d+$/,"")).filter(c=>c.lid===lid).length);
  return `<div class="card center" dir="rtl"><div style="font-size:48px">👹</div><h3 style="margin:6px 0">البوس: اشرحها بدماغك</h3>
  <p class="small">${n} مفاهيم من المحاضرة دي. كل مفهوم تحته 3 شروحات: واحد صح من السلايد والتانيين فيهم غلطة صغيرة (رقم أو كلمة اتغيّرت، أو شرح مصطلح شبهه). اختار الصح. محتاج <b>${tbNeed(n)} من ${n}</b> (${TB_NEED}%).</p>
  <p class="small">${nx?"البوس بيتفتح بعد ما تعدّي امتحان الدكتور "+TB_OPEN+"%، وبعدها لازم تعدّيه بالدرجة الكاملة ("+TB_NEED+"%، يعني كل الأسئلة صح) علشان المحاضرة اللي بعدها تتفتح.":"محاضرة أخيرة في المادة: بعد الدكتور 85% عدّيه بالدرجة الكاملة عشان تتحسب مكتملة."}</p>
+ ${forgot?`<p class="small">🧠 البوس فاكر ${forgot} مفهوم غلطت فيهم قبل كده، وهيرجعهملك الأول.</p>`:""}
  <p><b>${got?"✅ عدّيت البوس":old?"✅ البوس محسوب (كنت مخلّص المحاضرة قبل التحديث)":"❌ لسّا ما عدّيتوش"}</b> · امتحان الدكتور: <b>${q}%</b></p>
  ${q<TB_OPEN?`<div class="fb bad" dir="rtl">🔒 عدّي الدكتور ${TB_OPEN}% الأول (دلوقتي ${q}%) وبعدها البوس يتفتح.</div><button class="btn" disabled style="opacity:.5">ابدأ البوس 👹 (مقفول)</button>`:(old&&!got?"":`<button class="btn" onclick="labTbBoss('${lid}')">${got?"العب تاني":"ابدأ البوس 👹"}</button>`)}</div>`};
 function tbView(){
@@ -1559,7 +1631,7 @@ function tbView(){
   if(TB.ans!==null&&!p.ok){const w=p.w;h+=`<div class="small tb-why" dir="rtl">${w.k==="other"?"دا شرح «"+w.of+"» مش «"+o.c.f+"».":(w.k==="num"?"الرقم اتغيّر من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.":"الكلمة اتغيّرت من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.")}</div>`}});
  if(TB.ans!==null){const ok=o.opts[TB.ans].ok;h+=`<div class="fb ${ok?"ok":"bad"}" dir="rtl">${ok?"✅ صح، دا الشرح اللي في السلايد.":"❌ غلط، الصح هو الأخضر."}</div><button class="btn" onclick="labTbNext()">${TB.k>=TB.it.length-1?"النتيجة":"التالي"}</button>`}
  return h+`</div>`}
-window.labTbAns=function(i){if(!TB||TB.ans!==null)return;const o=TB.it[TB.k];TB.ans=i;const ok=o.opts[i].ok;if(ok){TB.score++;addXP(1)}logAct("f",ok,o.c.lid);render()};
+window.labTbAns=function(i){if(!TB||TB.ans!==null)return;const o=TB.it[TB.k];TB.ans=i;const ok=o.opts[i].ok;const z=tbZ(),k=tbKey(o.c.lid,o.c);z.tbok=z.tbok||{};if(ok){TB.score++;addXP(1);z.tbok[k]=(z.tbok[k]||0)+1}else{z.tbw=z.tbw||{};z.tbw[k]=(z.tbw[k]||0)+1;z.tbok[k]=0}save();logAct("f",ok,o.c.lid);render()};
 window.labTbNext=function(){TB.k++;TB.ans=null;if(TB.k>=TB.it.length){TB.done=true;const p=Math.round(TB.score*100/TB.it.length);if(p>=TB_NEED){const z=tbZ();z.tbp[TB.lid]=1;ach("tbBoss");if(p===100)ach("tbPerfect")}save()}render();window.scrollTo(0,0)};
 window.__tb={pool:tbSubjPool,make:tbMake,st:function(){return TB}};
 var _stTB=setTab;setTab=function(t){if(t!=="tb"&&TB&&TB.boss)TB=null;_stTB(t)};
@@ -2215,6 +2287,208 @@ function gWatch(){
 }
 gWatch();
 })();
+
+/* ---------- search inside one subject's lectures ---------- */
+/* One index per subject: the lecture notes (every block, in English and in Arabic), the terms, the
+   Doctor questions and the recall questions. Built on the first search, rebuilt when the lecture
+   files have finished loading. A hit opens the lecture where it lives: the notes scroll to the exact
+   block and flash it, a question opens the Doctor on that question, a recall item opens the recall
+   deck on it. Lectures still locked by the order rule are counted but not opened. */
+var SRCH={subj:null,q:""},SRCHC={};
+function srchEsc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function srchRe(x){return String(x).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+function srchTxt(x){return String(x==null?"":x).replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\s+/g," ").trim()}
+function srchRows(subj){
+ var stamp=window.__LEC_STATE?window.__LEC_STATE.loaded:-1;
+ var c=SRCHC[subj];
+ if(c&&c.stamp===stamp)return c.rows;
+ var rows=[];
+ builtLecs(subj).forEach(function(lid,li){
+  var d=DATA[lid];if(!d)return;
+  (d.sections||[]).forEach(function(sec){
+   (sec.blocks||[]).forEach(function(b,bi){
+    var en=srchTxt(b.en);
+    if(en)rows.push({lid:lid,li:li,k:"learn",sec:sec.id,b:bi,qi:-1,t:en,ar:srchTxt(b.ar),head:srchTxt(sec.title_en)||"Section",lab:"Notes"});
+   });
+   (sec.terms||[]).forEach(function(t){
+    rows.push({lid:lid,li:li,k:"learn",sec:sec.id,b:-1,qi:-1,t:srchTxt(t[0])+" - "+srchTxt(t[1]),ar:srchTxt(t[2]),head:srchTxt(sec.title_en)||"Section",lab:"Term"});
+   });
+  });
+  (d.quiz||[]).forEach(function(q,i){
+   rows.push({lid:lid,li:li,k:"quiz",sec:"",b:-1,qi:i,t:srchTxt(q.q)+" · "+srchTxt((q.o||[]).join(" · "))+" · "+srchTxt(q.w),ar:"",head:"Question "+(i+1),lab:"Doctor"});
+  });
+  (d.recall||[]).forEach(function(q,i){
+   rows.push({lid:lid,li:li,k:"recall",sec:"",b:-1,qi:i,t:srchTxt(q.q)+" · "+srchTxt(q.a),ar:"",head:"Recall "+(i+1),lab:"Recall"});
+  });
+ });
+ SRCHC[subj]={stamp:stamp,rows:rows};
+ return rows;
+}
+function srchTokens(q){return String(q||"").toLowerCase().split(/\s+/).filter(function(w){return w.length>=2})}
+function srchFind(subj,q){
+ var toks=srchTokens(q);if(!toks.length)return {rows:[],total:0,locked:0};
+ var out=[],locked=0;
+ srchRows(subj).forEach(function(r){
+  var hay=(r.t+" "+r.ar+" "+r.head).toLowerCase();
+  for(var i=0;i<toks.length;i++){if(hay.indexOf(toks[i])<0)return}
+  if(window.lecLocked&&window.lecLocked(r.lid)){locked++;return}
+  var at=r.t.toLowerCase().indexOf(toks[0]);if(at<0)at=0;
+  var s0=Math.max(0,at-50);
+  out.push({r:r,snip:(s0>0?"…":"")+r.t.slice(s0,s0+150)+(r.t.length>s0+150?"…":"")});
+ });
+ return {rows:out.slice(0,60),total:out.length,locked:locked};
+}
+function srchMark(snip,toks){
+ var re=new RegExp("("+toks.map(srchRe).join("|")+")","ig"),h="";
+ snip.split(re).forEach(function(p,i){h+=i%2?"<mark>"+srchEsc(p)+"</mark>":srchEsc(p)});
+ return h;
+}
+function srchCard(subj){
+ var on=SRCH.subj===subj;
+ return '<div class="srchcard"><div class="srchbox"><span class="sic">🔎</span><input id="srchq" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search notes &amp; questions · دوّر في المادة" value="'+(on?srchEsc(SRCH.q):"")+'" aria-label="Search this subject"><button class="srchclr" type="button" onclick="srchClear(\''+subj+'\')" aria-label="Clear">✕</button></div><div id="srchres"></div></div>';
+}
+window.srchClear=function(subj){
+ SRCH={subj:subj,q:""};
+ var i=document.getElementById("srchq");if(i){i.value="";i.focus()}
+ var r=document.getElementById("srchres");if(r)r.innerHTML="";
+};
+function srchBind(subj){
+ var i=document.getElementById("srchq");if(!i)return;
+ var tmr=0;
+ function run(){SRCH={subj:subj,q:i.value};srchPaint(subj,i.value)}
+ i.addEventListener("input",function(){clearTimeout(tmr);tmr=setTimeout(run,160)});
+ i.addEventListener("keydown",function(e){if(e.key==="Enter"){clearTimeout(tmr);run();i.blur()}});
+ if(SRCH.subj===subj&&SRCH.q)srchPaint(subj,SRCH.q);
+}
+function srchPaint(subj,q){
+ var box=document.getElementById("srchres");if(!box)return;
+ var toks=srchTokens(q);
+ if(!toks.length){box.innerHTML=q?'<div class="srchmeta">اكتب كلمة من حرفين على الأقل.</div>':"";return}
+ var res=srchFind(subj,q);
+ if(!res.rows.length&&!res.locked){box.innerHTML='<div class="srchmeta">مفيش نتايج لـ «'+srchEsc(q)+'» في المادة دي.</div>';return}
+ var h='<div class="srchmeta">'+res.total+' نتيجة'+(res.total>60?" (أول 60)":"")+(res.locked?" · و"+res.locked+" في محاضرات لسّا مقفولة":"")+'</div>';
+ res.rows.forEach(function(x){
+  var r=x.r,d=DATA[r.lid]||{};
+  h+='<button class="srhit" onclick="srchOpen(\''+r.lid+'\',\''+r.k+'\',\''+r.sec+'\','+r.b+','+r.qi+')"><span class="srk">'+r.lab+'</span><div class="srl">'+srchEsc(d.lec||d.name||r.lid)+' · <b>'+srchEsc(r.head)+'</b></div><div class="srs">'+srchMark(x.snip,toks)+'</div></button>';
+ });
+ box.innerHTML=h;
+}
+window.srchOpen=function(lid,kind,sec,b,qi){
+ var go=window.goLec||goLec;
+ if(kind==="quiz"){
+  go(lid,"quiz");
+  setTimeout(function(){
+   var dr=window.__DR?window.__DR():null;
+   if(dr&&dr.lid===lid){
+    var j=-1;dr.q.forEach(function(x,i){if(x.lid===lid&&x.i===qi)j=i});
+    if(j>=0){dr.k=j;dr.done=false;dr.lock=false;dr.sel=null;dr.ans=null;if(window.docStartQ)window.docStartQ();render()}
+   }
+   window.scrollTo(0,0);
+  },40);
+  return;
+ }
+ if(kind==="recall"){
+  go(lid,"recall");
+  setTimeout(function(){rdeck=null;ri=qi;rshown=false;render();window.scrollTo(0,0)},40);
+  return;
+ }
+ go(lid,"learn");
+ srchGoto(sec,b,0);
+};
+function srchGoto(sec,b,n){
+ var el=b>=0?document.querySelector('[data-bid="'+sec+'-'+b+'"]'):document.querySelector('[data-sec="'+sec+'"]');
+ if(!el){if(n<24)setTimeout(function(){srchGoto(sec,b,n+1)},250);return}
+ try{el.scrollIntoView({block:"center"})}catch(e){el.scrollIntoView()}
+ el.classList.add("srchhit");
+ setTimeout(function(){el.classList.remove("srchhit")},5000);
+}
+
+/* ---------- read aloud: the device's own English voice ---------- */
+/* Reads a section or the whole lecture's notes in English with the phone's speech engine. Long text
+   is queued sentence by sentence, because a single long utterance is cut off on Android. One reader
+   at a time: starting another, leaving the lecture, or tapping the button again stops the first. */
+var RD={on:false,btn:null,i:0,q:[]};
+function rdVoice(){
+ try{
+  var vs=(window.speechSynthesis.getVoices()||[]).filter(function(v){return /^en([-_]|$)/i.test(v.lang||"")});
+  for(var i=0;i<vs.length;i++){if(/en[-_]US/i.test(vs[i].lang)&&/natural|google|samantha|aria|jenny|zira/i.test(vs[i].name||""))return vs[i]}
+  for(var j=0;j<vs.length;j++){if(/en[-_]US/i.test(vs[j].lang))return vs[j]}
+  for(var k=0;k<vs.length;k++){if(/en[-_]GB/i.test(vs[k].lang))return vs[k]}
+  return vs[0]||null;
+ }catch(e){return null}
+}
+function rdChunks(txt){
+ var t=String(txt||"").replace(/\s+/g," ").trim();if(!t)return [];
+ var parts=t.match(/[^.!?;]+[.!?;]+["')\]]?|\S[^.!?;]*$/g)||[t],out=[];
+ parts.forEach(function(p){
+  p=p.trim();if(!p)return;
+  if(p.length<=220){out.push(p);return}
+  var cur="";
+  p.split(/\s+/).forEach(function(w){
+   if(cur&&(cur+" "+w).length>200){out.push(cur);cur=w}else cur=cur?cur+" "+w:w;
+  });
+  if(cur)out.push(cur);
+ });
+ return out;
+}
+function rdMark(btn,on){if(!btn)return;btn.textContent=on?"⏹":"🔊";btn.classList.toggle("on",!!on)}
+function rdKeyOn(key){return !!(window.RD&&window.RD.on&&window.RD.key===key)}
+function rdIcon(key){return rdKeyOn(key)?"⏹":"🔊"}
+window.rdIcon=rdIcon;
+function rdStop(){
+ if(RD.on){try{window.speechSynthesis.cancel()}catch(e){}}
+ rdMark(RD.btn,false);
+ var lb=document.getElementById("rdlec");
+ if(lb)lb.textContent="🔊 اسمع المحاضرة";
+ RD={on:false,btn:null,key:null,i:0,q:[]};
+}
+window.rdStop=rdStop;
+function rdNext(){
+ if(!RD.on)return;
+ if(RD.i>=RD.q.length){rdStop();return}
+ var u=new SpeechSynthesisUtterance(RD.q[RD.i++]);
+ u.lang="en-US";var v=rdVoice();if(v){u.voice=v;if(v.lang)u.lang=v.lang}
+ u.rate=0.95;u.pitch=1;u.volume=1;
+ u.onend=function(){if(RD.on)rdNext()};
+ u.onerror=function(){if(RD.on)rdNext()};
+ RD.u=u;
+ try{window.speechSynthesis.speak(u)}catch(e){rdStop()}
+}
+function rdPlay(chunks,btn,key){
+ rdStop();
+ if(!("speechSynthesis" in window)||!chunks.length){
+  var lb=document.getElementById("rdlec");
+  if(lb)lb.textContent="🔇 الصوت مش متاح";
+  try{if(typeof toast==="function")toast("الموبايل دا مش فيه صوت قراءة إنجليزي.")}catch(e){}
+  return;
+ }
+ RD={on:true,btn:btn,key:key||null,i:0,q:chunks};
+ rdMark(btn,true);
+ rdNext();
+}
+window.rdSec=function(sid,secid,btn){
+ var key=sid+"|"+secid;
+ if(RD.on&&(RD.key===key||RD.btn===btn)){rdStop();return}
+ var d=DATA[sid];if(!d)return;
+ var sec=null;(d.sections||[]).forEach(function(x){if(x.id===secid)sec=x});
+ if(!sec)return;
+ var txt=(sec.title_en?sec.title_en+". ":"")+(sec.blocks||[]).map(function(b){return srchTxt(b.en)}).join(" ");
+ rdPlay(rdChunks(txt),btn,key);
+};
+window.rdLec=function(sid){
+ var lb=document.getElementById("rdlec");
+ if(RD.on&&(RD.key===("lec:"+sid)||!RD.btn)){rdStop();return}
+ var d=DATA[sid];if(!d)return;
+ var txt=(d.sections||[]).map(function(s){return (s.title_en?s.title_en+". ":"")+(s.blocks||[]).map(function(b){return srchTxt(b.en)}).join(" ")}).join(" ");
+ rdPlay(rdChunks(txt),null,"lec:"+sid);
+ if(RD.on&&lb)lb.textContent="⏹ وقف القراءة";
+};
+/* leaving the lecture stops the voice */
+(function(){
+ var s0=window.setTab;window.setTab=function(t){if(t!=="learn")rdStop();s0(t)};
+ var g0=window.goLec;window.goLec=function(l,t){rdStop();g0(l,t)};
+})();
+
 
 render();
 if(!S.tourDone){setTimeout(tourStart,700)}
