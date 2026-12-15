@@ -703,68 +703,68 @@ window.TAPPARTS = {
     { n: "Small processor", j: "A smaller unit for the same work.", r: [58, 50, 40, 46] }
   ] },
   "photo10_10.webp": { parts: [
-    { n: "الإضاءة البيضاء", j: "لمبة بيضاء حوالي 60 وات للسطح، بتستخدم في التنضيف والإصلاح.", r: [4, 2, 18, 10] },
-    { n: "السيف لايت", j: "سيف لايت أحمر فوق منطقة الشغل، حوالي 25 وات.", r: [42, 2, 16, 10] },
-    { n: "المنشر", j: "الأفلام بتتعلق على حبل بالكلبسات لحد ما تنشف.", r: [32, 18, 40, 32] },
-    { n: "الناحية الناشفة", j: "الناحية الناشفة: ترتيب وتغليف الأفلام.", r: [2, 42, 44, 30] },
-    { n: "أحواض المعالجة", j: "الناحية المبلولة: أحواض المحاليل.", r: [58, 48, 40, 22] },
-    { n: "المحاليل", j: "زجاجات المظهر والمثبت.", r: [74, 72, 24, 24] }
+    { n: "White light", j: "A white lamp of about 60 W over the bench, used for cleaning and repairs.", r: [4, 2, 18, 10] },
+    { n: "Safelight", j: "A red safelight about 25 W above the working area.", r: [42, 2, 16, 10] },
+    { n: "Drying line", j: "Films hang on a line with clips until they dry.", r: [32, 18, 40, 32] },
+    { n: "Dry side", j: "The dry side: sorting and packing films.", r: [2, 42, 44, 30] },
+    { n: "Processing tanks", j: "The wet side: the solution tanks.", r: [58, 48, 40, 22] },
+    { n: "The solutions", j: "Bottles of developer and fixer.", r: [74, 72, 24, 24] }
   ] },
   "photo10_13.webp": { parts: [
-    { n: "علبة الفيلم", j: "العلبة المقفولة بتحمي الفيلم من الضوء.", r: [8, 8, 84, 88] },
-    { n: "الفيلم", j: "الفيلم بيتشال من العلبة في الضوء الأحمر بس.", r: [22, 38, 40, 40] }
+    { n: "Film box", j: "The closed box protects the film from light.", r: [8, 8, 84, 88] },
+    { n: "Film", j: "The film comes out of the box only under the red light.", r: [22, 38, 40, 40] }
   ] },
   "photo10_35.webp": { parts: [
-    { n: "باب واحد", j: "باب واحد: بيمنع حد يدخل وانت شغال، ومشكلة لو حصل طارئ.", r: [12, 40, 24, 58] },
-    { n: "لايتراب", j: "متاهة: أكتر من واحد يقدر يدخل في أي وقت، بس بتاخد مساحة أكبر.", r: [58, 40, 36, 58] }
+    { n: "Single door", j: "A single door stops anyone entering while you work, and is a problem if there is an emergency.", r: [12, 40, 24, 58] },
+    { n: "Light trap", j: "A labyrinth lets more than one person come and go at any time, but takes more floor space.", r: [58, 40, 36, 58] }
   ] },
   "photo11_10.webp": { parts: [
-    { n: "خطوط باي", j: "خطوط رأسية منتظمة على مسافات متساوية، كل خط بيرجع لخدش أو اتساخ على محيط رول — فالخط بيتكرر مع كل لفة.", r: [0, 0, 100, 100] }
+    { n: "Pi lines", j: "Regular vertical lines at equal spacing, each one from a scratch or dirt on a roller circumference, so the line repeats every revolution.", r: [0, 0, 100, 100] }
   ] },
   "photo11_11.webp": { parts: [
-    { n: "علامات التردد", j: "خطوط أفقية بكثافة أقل، بتحصل لما المعالج يقف أو الكهرباء تنقطع والفيلم لسه في المظهر.", r: [0, 0, 100, 100] }
+    { n: "Hesitation marks", j: "Horizontal lines of lower density, which happen when the processor stops or the power fails while the film is still in the developer.", r: [0, 0, 100, 100] }
   ] },
   "photo11_12.webp": { parts: [
-    { n: "بقع المظهر", j: "نقط محلول لمست الفيلم قبل المعالجة، فزادت الكثافة في الأماكن دي.", r: [0, 0, 100, 100] }
+    { n: "Developer spots", j: "Drops of solution that touched the film before processing, raising density at those points.", r: [0, 0, 100, 100] }
   ] },
   "photo11_13.webp": { parts: [
-    { n: "شبكة تجاعيد", j: "رتيكيوليشن: فرق حرارة بين المحاليل بيعمل تمدد وانكماش للمستحلب، فبتطلع شبكة تجاعيد دقيقة.", r: [0, 0, 100, 100] }
+    { n: "Reticulation network", j: "Reticulation: a temperature difference between solutions makes the emulsion swell and shrink, leaving a fine network of creases.", r: [0, 0, 100, 100] }
   ] },
   "photo11_14.webp": { parts: [
-    { n: "بقايا مثبت", j: "هيبو ريتنشن: مثبت ما اتغسلش، بيسيب بودرة بيضا على الفيلم ومع السنين يبقى بني.", r: [0, 0, 100, 100] }
+    { n: "Fixer residue", j: "Hyporetention: fixer that was not washed out leaves a white powder on the film, which turns brown with the years.", r: [0, 0, 100, 100] }
   ] },
   "photo11_21.webp": { parts: [
-    { n: "خطوط الرولات", j: "أشرطة داكنة عرضية مكان ما رول فضل لامس الفيلم — من نفس عيلة علامات التردد.", r: [0, 0, 100, 100] }
+    { n: "Roller marks", j: "Dark transverse bands where a roller stayed in contact with the film, from the same family as hesitation marks.", r: [0, 0, 100, 100] }
   ] },
   "photo12_10.webp": { parts: [
-    { n: "فيلم فيه صورة", j: "فيلم اتعرض وعليه صورة عادية.", r: [12, 4, 36, 88] },
-    { n: "فيلم متضبب", j: "فيلم ما اتعرضش من نفس العلبة وطلع رمادي — يعني الكثافة أغلبها ضباب في الفيلم نفسه.", r: [50, 4, 36, 88] }
+    { n: "Exposed film", j: "A film that was exposed, carrying a normal image.", r: [12, 4, 36, 88] },
+    { n: "Fogged film", j: "An unexposed film from the same box that came out grey, meaning most of the density is fog in the film itself.", r: [50, 4, 36, 88] }
   ] },
   "photo12_17.webp": { parts: [
-    { n: "أجسام غريبة", j: "حُلي وكلبسات وشعر على المريض — لازم تتشال قبل التصوير.", r: [0, 0, 100, 100] }
+    { n: "Foreign objects", j: "Jewellery, clips and hair on the patient, and they must be removed before the exposure.", r: [0, 0, 100, 100] }
   ] },
   "photo12_26.webp": { parts: [
-    { n: "قطع الجريد", j: "كثافة أقل في الطرف — من علامات قطع الجريد لما الجريد يبقى مقلوب أو مش متوازي مع الشعاع.", r: [68, 0, 32, 100] }
+    { n: "Grid cutoff", j: "Lower density at the edge, a sign of grid cutoff when the grid is upside down or not aligned with the beam.", r: [68, 0, 32, 100] }
   ] },
   "photo12_27.webp": { parts: [
-    { n: "تعريض ناقص", j: "الصورة باهتة والكونتراست ضعيف، فالتفاصيل مش باينة — تعريض أقل من اللازم.", r: [0, 0, 100, 100] }
+    { n: "Underexposure", j: "A pale image with poor contrast, so the detail cannot be seen: underexposure.", r: [0, 0, 100, 100] }
   ] },
   "photo12_36.webp": { parts: [
-    { n: "كهرباء ساكنة", j: "تفريغ كهرباء ساكنة بيسيب علامة سودا زي الشجرة — بتحصل لما الرطوبة في المعمل تقل.", r: [14, 6, 22, 32] }
+    { n: "Static electricity", j: "A static discharge leaves a black tree-like mark, and it happens when the humidity in the room falls.", r: [14, 6, 22, 32] }
   ] },
   "photo12_37.webp": { parts: [
-    { n: "قطع الجريد", j: "كثافة أقل في الطرف — نفس قطع الجريد.", r: [62, 0, 38, 100] }
+    { n: "Grid cutoff", j: "Lower density at the edge, the same grid cutoff.", r: [62, 0, 38, 100] }
   ] },
   "photo12_43.webp": { parts: [
-    { n: "خدوش", j: "خطوط رقيقة على الصورة من خدش في المستحلب أو في السكرين.", r: [66, 20, 32, 20] }
+    { n: "Scratches", j: "Fine lines on the image from a scratch in the emulsion or in the screen.", r: [66, 20, 32, 20] }
   ] },
   "photo_extra_16.webp": { parts: [
-    { n: "حبيبات تقليدية", j: "هاليد فضة تقليدي: الحبيبات أحجامها مش منتظمة.", r: [2, 2, 46, 96] },
-    { n: "حبيبات مسطحة", j: "حبيبات مسطحة (تابيولار): بتزود السرعة من غير ما تخسر التفاصيل.", r: [52, 2, 46, 96] }
+    { n: "Conventional grains", j: "Conventional silver halide: the grains are irregular in size.", r: [2, 2, 46, 96] },
+    { n: "Flat grains", j: "Tabular grains raise speed without losing detail.", r: [52, 2, 46, 96] }
   ] },
   "photo_extra_13.webp": { parts: [
-    { n: "شبكة البلورة", j: "شبكة أيونات الفضة والبروم (واليود) جوه حبيبة الهاليد.", r: [20, 2, 72, 44] },
-    { n: "أبعاد الحبيبة", j: "الحبيبة نفسها حوالي ميكرومتر، والمسافة في الشبكة حوالي 0.1 ميكرومتر.", r: [2, 52, 96, 45] }
+    { n: "Crystal lattice", j: "The lattice of silver, bromide and iodide ions inside a halide grain.", r: [20, 2, 72, 44] },
+    { n: "Grain dimensions", j: "The grain itself is about a micrometre, and the spacing in the lattice about 0.1 micrometre.", r: [2, 52, 96, 45] }
   ] },
   "tech1_20.webp": { parts: [
     { n: "الوجه الدهليزي", j: "الوجه الدهليزي (البوكال) هو اللي ناحية الخد والشفتين.", r: [58, 20, 40, 22] },
