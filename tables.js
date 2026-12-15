@@ -163,7 +163,7 @@
     } catch (e) {}
   }
 
-  function strip(s) { return String(s).replace(/<[^>]+>/g, ''); }
+  function strip(s) { return String(s).replace(/<sup[\s\S]*?<\/sup>/gi, '').replace(/<[^>]+>/g, '').trim(); }
 
   function card(e) {
     var h = '<div class="tblcard" dir="ltr">';
