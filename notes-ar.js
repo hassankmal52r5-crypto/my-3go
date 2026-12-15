@@ -178,13 +178,16 @@
       return u + '<details class="naold"><summary><span>الشرح الكامل من الشرائح</span></summary>' + ready + '</details>';
     }
     var g = groupOf(sid);
-    if (!g || FAILED[g]) return oldNotes(sid);
+    var u2 = uni(sid);
+    if (!g || FAILED[g]) return (u2 || '') + oldNotes(sid);
     loadGroup(g, function (ok) {
       if (!ok) return;
       try {
         if (typeof cur !== 'undefined' && cur === sid && typeof tab !== 'undefined' && tab === 'notes' && typeof render === 'function') render();
       } catch (e) {}
     });
+    /* a lecture with no long-form prose (bio5 is one) still gets its summary, bullets and numbers */
+    if (u2) return u2 + '<details class="naold"><summary><span>نقاط المحاضرة</span></summary>' + oldNotes(sid) + '</details>';
     return '<div class="card"><div class="naload">بيت حمّل ملاحظات المحاضرة…</div></div>' + oldNotes(sid);
   };
 })();
