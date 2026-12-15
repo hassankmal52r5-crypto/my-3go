@@ -3,7 +3,12 @@
 <head><meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="sc.js" defer></script>
-<style id="jl-mask-css">html.jl-loading body{visibility:hidden!important}html.jl-loading::before{content:"";position:fixed;inset:0;background:#f7f9fc;z-index:2147483000}html.jl-loading::after{content:"Preparing your lectures...";position:fixed;top:45%;left:0;right:0;text-align:center;font:600 17px/1.5 system-ui,-apple-system,sans-serif;color:#334155;z-index:2147483001;animation:jlpulse 1.3s ease-in-out infinite}@keyframes jlpulse{0%,100%{opacity:.35}50%{opacity:1}}</style><script id="jl-mask-boot">(function(){var d=document.documentElement;d.className+=" jl-loading";var done=false;window.jlReady=function(){if(done)return;done=true;d.className=d.className.replace(/\s*jl-loading/g,"")};window.addEventListener("load",function(){setTimeout(window.jlReady,400)});setTimeout(window.jlReady,15000)})();</script>
+<style id="jl-mask-css">html.jl-loading body{visibility:hidden!important}html.jl-loading::before{content:"";position:fixed;inset:0;background:#f7f9fc;z-index:2147483000}html.jl-loading::after{content:"Preparing your lectures...";position:fixed;top:45%;left:0;right:0;text-align:center;font:600 17px/1.5 system-ui,-apple-system,sans-serif;color:#334155;z-index:2147483001;animation:jlpulse 1.3s ease-in-out infinite}@keyframes jlpulse{0%,100%{opacity:.35}50%{opacity:1}}.qtime{display:inline-block;margin-inline-start:8px;padding:1px 8px;border-radius:999px;background:#eef2ff;color:#4338ca;font-weight:800;font-size:11.5px;font-variant-numeric:tabular-nums}
+.qtime.hot{background:#fee2e2;color:#b91c1c}
+.fbr{font-size:13px;line-height:1.6;margin-top:5px;text-align:start}
+.fbr.ok2{color:#065f46}
+.fbl{display:inline-block;font-weight:800;font-size:11px;letter-spacing:.03em;text-transform:uppercase;color:#6b7280;margin-inline-end:6px}
+</style><script id="jl-mask-boot">(function(){var d=document.documentElement;d.className+=" jl-loading";var done=false;window.jlReady=function(){if(done)return;done=true;d.className=d.className.replace(/\s*jl-loading/g,"")};window.addEventListener("load",function(){setTimeout(window.jlReady,400)});setTimeout(window.jlReady,15000)})();</script>
 <script src="lec/manifest.js"></script>
 <script>/* Start the lecture files downloading before the app's ~26 MB of figures are asked for, so a
  lecture has its text the moment it is opened. lec/loader.js awaits this and fills DATA. */
@@ -1402,11 +1407,24 @@ function docView(){
  if(DR.done){if(DR.lid)return lecDocDone();const r=DR.pts/DR.q.length,cat=r>=0.85?"top":r>=0.6?"pass":r>=0.3?"low":"zero",msg=VX.vv(DR,cat,bagPick("fin_"+cat,FINAL[cat])),pass=r>=0.6;
   return `<div class="card center"><div style="font-size:54px">${pass?"😤➡️🙂":"😡"}</div><div class="score-big">${DR.pts}/${DR.q.length}</div><img class="stk-react" src="${DR.fin=DR.fin||(pass?stkPick(true):stkAny())}" alt=""><button class="btn" onclick="labDoc('${DR.sj}')">كمان مرة</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`}
  const it=DR.q[DR.k];
- let h=`<div class="card"><div class="docrow"><div class="docface${DR.melt?" melt":""}${DR.glee?" glee":""}">${DR.face||MOOD[DR.mood]}</div><div class="docbub" style="text-align:center"><img class="stk-react" style="margin:0 auto" src="${DR.rs=DR.rs||stkAny()}" alt=""></div></div><div class="small">سؤال ${DR.k+1}/${DR.q.length}${DR.lid?"":" · "+DATA[it.lid].lec}</div><div class="q" style="margin-top:8px">${it.q}</div>`;
+ let h=`<div class="card"><div class="docrow"><div class="docface${DR.melt?" melt":""}${DR.glee?" glee":""}">${DR.face||MOOD[DR.mood]}</div><div class="docbub" style="text-align:center"><img class="stk-react" style="margin:0 auto" src="${DR.rs=DR.rs||stkAny()}" alt=""></div></div><div class="small">سؤال ${DR.k+1}/${DR.q.length}${DR.lid?"":" · "+DATA[it.lid].lec} <span class="qtime" id="dqtime">${DR.lock?"":fmtLeft(DR)}</span></div><div class="q" style="margin-top:8px">${it.q}</div>`;
  it.o.forEach((op,i)=>{let c="opt";if(DR.lock){if(i===it.a)c+=" ok";else if(i===DR.sel)c+=" bad"}h+=`<button class="${c}" ${DR.lock?"disabled":""} onclick="labDocAns(${i})">${op}</button>`});
- if(DR.lock){const ok=DR.sel===it.a;h+=`<div class="fb ${ok?"ok":"bad"}">${ok?"✅ Correct":"❌ Not quite"}<span class="ar">${it.w||""}</span></div><button class="btn" onclick="labDocNext()">${DR.k>=DR.q.length-1?"النتيجة":"التالي"}</button>`}
+ if(DR.lock){const ok=DR.sel===it.a;const wx=Array.isArray(it.wx)?it.wx:null;const my=wx&&DR.sel>=0?wx[DR.sel]:"";const ry=wx?wx[it.a]:(it.w||"");
+  h+=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"✅ Correct":(DR.sel<0?"⏱ Time up":"❌ Not quite")}</b>`;
+  if(!ok&&my)h+=`<div class="fbr"><span class="fbl">Your answer</span> ${esc(it.o[DR.sel]||"")} — ${my}</div>`;
+  if(!ok)h+=`<div class="fbr ok2"><span class="fbl">Correct</span> ${esc(it.o[it.a])} — ${ry}</div>`;
+  else h+=`<div class="fbr ok2"><span class="fbl">Why</span> ${ry}</div>`;
+  if(it.w&&!ok&&!wx)h+=`<div class="fbr">${it.w}</div>`;
+  h+=`</div><button class="btn" onclick="labDocNext()">${DR.k>=DR.q.length-1?"النتيجة":"التالي"}</button>`}
  return h+`</div>`}
 
+/* per-question timer: visible while answering, and running out locks the question as a miss */
+window.docStartQ=function(){if(!DR)return;const it=DR.q[DR.k];DR.tq=(it&&it.t)||75;DR.tend=Date.now()+DR.tq*1000;docTick();if(DQ)clearInterval(DQ);DQ=setInterval(docTick,500)};
+window.fmtLeft=function(d){if(!d||d.lock||!d.tend)return "";const s=Math.max(0,Math.ceil((d.tend-Date.now())/1000));return pad2(Math.floor(s/60))+":"+pad2(s%60)};
+window.docTick=function(){if(!DR||DR.lock||!DR.tend){if(DQ){clearInterval(DQ);DQ=null}return}const el=document.getElementById("dqtime");const s=Math.max(0,Math.ceil((DR.tend-Date.now())/1000));if(el){el.textContent=pad2(Math.floor(s/60))+":"+pad2(s%60);el.classList.toggle("hot",s<=10)}if(s<=0)labDocTimeout()};
+window.labDocTimeout=function(){if(!DR||DR.lock)return;const it=DR.q[DR.k];DR.lock=true;DR.sel=-1;DR.miss=DR.miss||[];DR.miss.push(it);if(window.labRec)labRec(it.k,false);if(window.__trapRec)window.__trapRec(it.k,-1,false);logAct("q",false,it.lid);DR.say=LG.doc("wrong");DR.rs=stkAny();if(DQ){clearInterval(DQ);DQ=null}render()};
+var DQ=null;
+function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 window.labDocAns=function(i){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=i===it.a;DR.lock=true;DR.sel=i;DR.stk=ok?stkPick(true):stkAny();if(!ok&&DR.miss)DR.miss.push(it);if(window.labRec)labRec(it.k,ok);if(window.__trapRec)window.__trapRec(it.k,i,ok);logAct("q",ok,it.lid);
  const was=DR.streak||0;if(ok){DR.pts++;DR.mood=Math.min(4,DR.mood+1);DR.streak=was+1;DR.wrun=0}else{DR.mood=Math.max(0,DR.mood-1);DR.streak=0;DR.wrun=(DR.wrun||0)+1}DR.say=LG.doc(ok?"right":"wrong");DR.face=null;DR.melt=false;DR.glee=false;
  if(ok&&DR.streak>=3){const m=Math.min(DR.streak-3,7);DR.say=LG.melt(m,DR.streak);DR.face=MELTF[m];DR.melt=true}
@@ -1415,9 +1433,9 @@ window.labDocAns=function(i){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=i===i
  {let c=null;const V=window.VX;if(V){if(ok&&DR.streak>=3)c=V.pick(V.melt(DR.streak),"melt"+DR.streak);else if(ok){if(Math.random()<.5)c=V.pick(V.ids(/^R/),"right")}else{const w=DR.wrun;if(w>=2)c=V.pick(V.angry(w),"ang"+w);else if(was>=3&&Math.random()<.5)c=V.pick(V.ids(/^C/),"gotcha");else c=V.pick(V.ids(/^G/),"glee")}}
  if(c){DR.say=c.t+((ok&&DR.streak>=3)||(ok)?"":" "+LG.doc("wrong"));c.play()}}
  DR.rs=ok?stkPick(true):stkAny();render()};
-window.labDocNext=function(){DR.k++;DR.lock=false;DR.sel=null;DR.stk=null;if(DR.k>=DR.q.length){DR.done=true;if(DR.pts/DR.q.length>=0.6)ach("docPass");if(DR.lid){const s=st(DR.lid),p=pct(DR.pts,DR.q.length);if(p>s.quizBest)s.quizBest=p;s.quizAtt++}save()}else{DR.rs=(DR.wrun||0)>0?stkAny():stkPick(true);DR.say=LG.next((DR.streak||0)>=3);if((DR.streak||0)<3){DR.face=null;DR.melt=false;DR.glee=false}}render();window.scrollTo(0,0)};
+window.labDocNext=function(){DR.k++;DR.lock=false;DR.sel=null;DR.stk=null;docStartQ();if(DR.k>=DR.q.length){DR.done=true;if(DR.pts/DR.q.length>=0.6)ach("docPass");if(DR.lid){const s=st(DR.lid),p=pct(DR.pts,DR.q.length);if(p>s.quizBest)s.quizBest=p;s.quizAtt++}save()}else{DR.rs=(DR.wrun||0)>0?stkAny():stkPick(true);DR.say=LG.next((DR.streak||0)>=3);if((DR.streak||0)<3){DR.face=null;DR.melt=false;DR.glee=false}}render();window.scrollTo(0,0)};
 window.labLecDoc=function(lid){const Q=DATA[lid].quiz;if(!Q.length)return `<div class="card center">مفيش أسئلة للمحاضرة دي.</div>`;
- if(!DR||DR.lid!==lid||DR.fresh){const p=shuf(Q.map((q,i)=>({lid:lid,i:i,q:q.q,o:q.o,a:q.a,w:q.w,k:lid+"|q|"+i})));DR={sj:null,lid:lid,q:p,k:0,mood:1,pts:0,sel:null,lock:false,say:LG.open(),done:false,last:{},miss:[]}}
+ if(!DR||DR.lid!==lid||DR.fresh){const p=shuf(Q.map((q,i)=>({lid:lid,i:i,q:q.q,o:q.o,a:q.a,w:q.w,k:lid+"|q|"+i})));DR={sj:null,lid:lid,q:p,k:0,mood:1,pts:0,sel:null,lock:false,say:LG.open(),done:false,last:{},miss:[]};docStartQ()}
  return docView()};
 window.labLecDocNew=function(){const l=DR.lid;DR=null;render();window.scrollTo(0,0)};
 function lecDocDone(){const r=DR.pts/DR.q.length,cat=r>=0.85?"top":r>=0.6?"pass":r>=0.3?"low":"zero",msg=VX.vv(DR,cat,bagPick("fin_"+cat,FINAL[cat])),pass=r>=0.6,s=st(DR.lid);
@@ -2201,6 +2219,10 @@ jlNet();jlUpdate();
 </script>
 <script src="figs.js" defer></script>
 <script src="stickers.js" defer></script><script src="stickers-all-1.js" defer></script><script src="stickers-all-2.js" defer></script>
+<script>/* broken or missing images (offline, a stale cache) must never leave a placeholder or alt
+   text sitting on the screen: hide the element instead of showing a broken box. */
+document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"){t.style.display="none";t.setAttribute("data-broke","1")}},true);
+</script>
 </body>
 </html>
 
