@@ -510,45 +510,45 @@ window.TAPPARTS = {
     { n: "With an intensifying screen", j: "The screen emits light in all directions, the light spreads, and the image is less sharp.", r: [50, 18, 46, 62] }
   ] },
   "photo3_36.webp": { parts: [
-    { n: "شاشة تفاصيل", j: "طبقة رقيقة وحبيبات صغيرة: ترابيق العظم الدقيقة باينة.", r: [9, 3, 82, 45] },
-    { n: "شاشة سريعة", j: "طبقة أتخن وحبيبات أكبر: أسرع بكتير، بس الضوء بينتشر والتفاصيل بتبقى أنعم.", r: [9, 52, 82, 45] }
+    { n: "Detail screen", j: "A thin layer with small crystals: the fine bone trabeculae are visible.", r: [9, 3, 82, 45] },
+    { n: "Fast screen", j: "A thicker layer with larger crystals: much faster, but the light spreads and detail is softer.", r: [9, 52, 82, 45] }
   ] },
   "photo3_44.webp": { parts: [
-    { n: "الأشعة الساقطة", j: "الأشعة اللي بتوصل لطبقة الفوسفور.", r: [2, 3, 96, 16] },
-    { n: "سُمك الفوسفور", j: "كل ما طبقة الفوسفور تخن، بتمتص نسبة أكبر من الأشعة — ودي أسهل طريقة لرفع سرعة الشاشة.", r: [2, 24, 96, 60] },
-    { n: "الضوء الخارج", j: "الضوء اللي بيطلع ناحية الفيلم بعد الامتصاص.", r: [2, 88, 96, 10] }
+    { n: "Incident rays", j: "The rays reaching the phosphor layer.", r: [2, 3, 96, 16] },
+    { n: "Phosphor thickness", j: "The thicker the phosphor, the larger the share of rays it absorbs, and that is the easiest way to raise screen speed.", r: [2, 24, 96, 60] },
+    { n: "Light out", j: "The light that leaves towards the film after absorption.", r: [2, 88, 96, 10] }
   ] },
   "photo3_52.webp": { parts: [
-    { n: "المصدر", j: "البؤرة اللي الحزمة بتطلع منها.", r: [30, 2, 40, 12] },
-    { n: "الحزمة", j: "الحزمة بتتسع كل ما بعدنا عن المصدر.", r: [10, 12, 80, 45] },
-    { n: "العينة", j: "القطعة اللي الأشعة بتعدي فيها وبتتصوّر.", r: [2, 55, 96, 25] },
-    { n: "الأثر على الكاشف", j: "المساحة اللي الحزمة بتعمل فيها سواد على الكاشف.", r: [40, 80, 20, 15] }
+    { n: "Source", j: "The focal spot the beam comes from.", r: [30, 2, 40, 12] },
+    { n: "Beam", j: "The beam widens with distance from the source.", r: [10, 12, 80, 45] },
+    { n: "Specimen", j: "The object the rays pass through and image.", r: [2, 55, 96, 25] },
+    { n: "Footprint on the detector", j: "The area the beam blackens on the detector.", r: [40, 80, 20, 15] }
   ] },
   "photo3_55.webp": { parts: [
-    { n: "شاشة عالية السرعة", j: "سُمك 0.45 مم: الضوء بينتشر على مساحة واسعة، فالحدة أقل.", r: [4, 18, 22, 62] },
-    { n: "شاشة par", j: "سُمك 0.35 مم: انتشار أقل، حدة أحسن.", r: [29, 18, 17, 62] },
-    { n: "شاشة بطيئة", j: "سُمك 0.25 مم: انتشار ضيق وتفاصيل أكتر.", r: [52, 18, 13, 62] },
-    { n: "من غير شاشة", j: "الضوء مش بينتشر خالص — أعلى حدة، بس محتاج تعرض كبير.", r: [74, 18, 7, 62] },
-    { n: "الفيلم", j: "كل ما مخروط الضوء أوسع، الحواف على الفيلم تبقى أقل حدة.", r: [2, 85, 96, 8] }
+    { n: "High-speed screen", j: "0.45 mm thick: light spreads over a wide area, so sharpness is lower.", r: [4, 18, 22, 62] },
+    { n: "Par screen", j: "0.35 mm thick: less spread, better sharpness.", r: [29, 18, 17, 62] },
+    { n: "Slow screen", j: "0.25 mm thick: narrow spread and more detail.", r: [52, 18, 13, 62] },
+    { n: "No screen", j: "No light spread at all, so the sharpest image, but it needs a large exposure.", r: [74, 18, 7, 62] },
+    { n: "The film", j: "The wider the cone of light, the less sharp the edges on the film.", r: [2, 85, 96, 8] }
   ] },
   "photo4_2.webp": { parts: [
-    { n: "الشاشة المقوية", j: "الشاشة جوه العلبة بتحوّل الأشعة لضوء بيفضّض الفيلم.", r: [16, 10, 32, 68] },
-    { n: "الشاشة التانية", j: "فيلم مزدوج المستحلب بيتحط بين شاشتين، وكل واحدة بتدي نص الإضاءة.", r: [54, 10, 34, 68] },
-    { n: "المفصلة", j: "المفصلة اللي العلبة بتتفتح عليها — لو باظت بيحصل تسريب نور.", r: [48, 8, 6, 82] }
+    { n: "Intensifying screen", j: "The screen inside the cassette turns rays into light that exposes the film.", r: [16, 10, 32, 68] },
+    { n: "Second screen", j: "A double-emulsion film sits between two screens, each contributing half the light.", r: [54, 10, 34, 68] },
+    { n: "Hinge", j: "The hinge the cassette opens on; if it fails, light leaks in.", r: [48, 8, 6, 82] }
   ] },
   "photo4_10.webp": { parts: [
-    { n: "وش الكاسيت", j: "الوش اللي ناحية الأشعة بيتعمل من مادة بتعديها: بلاستيك أو ألياف كربون.", r: [3, 1, 94, 5] },
-    { n: "وسادة الضغط", j: "إسفنج مضغوط بيدفع الشاشة على الفيلم عشان التلامس يبقى كامل.", r: [3, 7, 94, 10] },
-    { n: "الشاشة العلوية", j: "طبقة الفوسفور — هي اللي بتطلع الضوء.", r: [3, 20, 94, 16] },
-    { n: "الفيلم", j: "الفيلم في النص بين الشاشتين.", r: [3, 36, 94, 23] },
-    { n: "الشاشة السفلية", j: "الشاشة التانية، وبتدي نفس القدر من الضوء.", r: [3, 60, 94, 16] },
-    { n: "وسادة الضغط السفلية", j: "نفس الضغط من الناحية التانية.", r: [3, 78, 94, 9] },
-    { n: "ظهر الكاسيت", j: "الظهر مبطن برصاص عشان يقلل الأشعة المرتدة.", r: [3, 88, 94, 10] }
+    { n: "Cassette front", j: "The side facing the beam is made of a radiolucent material such as plastic or carbon fibre.", r: [3, 1, 94, 5] },
+    { n: "Compression foam", j: "Compressed foam that presses the screen against the film for full contact.", r: [3, 7, 94, 10] },
+    { n: "Upper screen", j: "The phosphor layer, which is what gives off the light.", r: [3, 20, 94, 16] },
+    { n: "Film", j: "The film sits in the middle between the two screens.", r: [3, 36, 94, 23] },
+    { n: "Lower screen", j: "The second screen, contributing the same amount of light.", r: [3, 60, 94, 16] },
+    { n: "Lower foam", j: "The same pressure from the other side.", r: [3, 78, 94, 9] },
+    { n: "Cassette back", j: "The back is lined with lead to reduce back-scatter.", r: [3, 88, 94, 10] }
   ] },
   "photo4_13.webp": { parts: [
-    { n: "رأس الأنبوبة", j: "رأس الأنبوبة: مصدر الأشعة.", r: [22, 8, 62, 32] },
-    { n: "الكوليميتور", j: "بيحدد مساحة الحزمة — دايمًا خلّيها أصغر من الكاسيت.", r: [30, 32, 42, 30] },
-    { n: "الترابيزة", j: "تحت الترابيزة بيتحط الكاسيت.", r: [8, 80, 84, 18] }
+    { n: "Tube head", j: "The tube head: the source of the rays.", r: [22, 8, 62, 32] },
+    { n: "Collimator", j: "Sets the field size, which should always be kept smaller than the cassette.", r: [30, 32, 42, 30] },
+    { n: "Table", j: "The cassette goes under the table.", r: [8, 80, 84, 18] }
   ] },
   "photo4_15.webp": { parts: [
     { n: "علبة الفيلم", j: "الفيلم بيتشال من العلبة في الضلمة أو تحت الضوء الآمن بس.", r: [2, 20, 40, 45] },
