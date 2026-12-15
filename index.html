@@ -1807,7 +1807,18 @@ function tbMake(c,pool){
   if(w.k!=="other")return {html:w.html,ok:false,w:w,sh:shape};
   return {html:w.html,ok:false,w:w,sh:w.osh};
  });
- return{c:c,shape:shape,opts:shuf([{html:c.b,ok:true,sh:shape}].concat(opts))}}
+ /* A question shows all three options with the same number of halves or none of them: an answer that
+    is the only bilingual line in the round gives itself away without any knowledge. When the wrong
+    options cannot all be built in both languages, every line drops to its English half and the full
+    bilingual text stays in the explanation after he answers. */
+ const ar=/[\u0600-\u06FF]/;
+ const all=[{html:c.b,ok:true,sh:shape}].concat(opts);
+ const halves=all.filter(function(o){return ar.test(String(o.html))}).length;
+ if(halves>0&&halves<all.length){
+  const cut=function(h){const t=String(h);return t.indexOf(" / ")>=0?t.split(" / ")[0]:t};
+  all.forEach(function(o){o.html=cut(o.html)});
+ }
+ return{c:c,shape:shape,opts:shuf(all)}}
 const TB_N=8,TB_NEED=100,TB_OPEN=85,TB_MIN=6;
 function tbNeed(n){let k=n;while(Math.round(k*100/n)>=TB_NEED&&k>0)k--;return k+1}
 /* The Boss remembers. Every concept he got wrong in a Boss round weighs more next time, and a concept he
