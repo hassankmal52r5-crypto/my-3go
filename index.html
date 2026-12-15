@@ -1696,6 +1696,11 @@ function tbQK(f){
  if(/^name\b|^list\b|^the \w+|^which\b|^what are\b/i.test(f))return "listq";
  return "what";
 }
+/* The form of an answer inside its own family: a sentence that reads like a definition, or a bare
+   label. A definition question prefers another sentence, so "Define radiobiology" is never answered by
+   a two-word substance name. */
+const TB_FORMV=/\b(?:is|are|was|were|has|have|contain\w*|caus\w*|giv\w*|mak\w*|us\w*|remov\w*|clear\w*|stop\w*|fix\w*|harden\w*|neutralis\w*|neutraliz\w*|resist\w*|prevent\w*|reduc\w*|increas\w*|dissolv\w*|kill\w*|protect\w*|allow\w*|set\w*|determin\w*|govern\w*|control\w*|shap\w*|reject\w*|flatten\w*|lower\w*|absorb\w*|scatter\w*|stor\w*|transport\w*|synthesi\w*|secret\w*|digest\w*|produc\w*|convert\w*|block\w*|bind\w*|carr\w*|deliver\w*|suppl\w*|maintain\w*|regulat\w*|limit\w*|measur\w*|record\w*|display\w*|rotat\w*|spin\w*|align\w*|repair\w*|transform\w*|lack\w*)\b/i;
+function tbForm(s){const t=String(s||"");if(/[:;]/.test(t))return "clause";if(t.split(/\s+/).length>=6)return "clause";if(TB_FORMV.test(t))return "clause";return "label"}
 function tbFamily(s){return (s==="num"||s==="numlist")?"num":((s==="list"||s==="seq")?"list":"text")}
 /* Distractor order, cheapest first: the lecture's own answer of the same shape (and the same kind of
    question) beats the same shape from the subject's other lectures, which beats the lecture's own
@@ -1710,19 +1715,29 @@ function tbCands(c,pool,shape){
   .map(function(o){const osh=tbShape(o);let s=0;
     if(osh!==shape){s+=4;if(tbFamily(osh)!==fam)s+=3}
     if(tbQK(o.f)!==qk)s+=1;
+    if(tbForm(o.b)!==tbForm(c.b))s+=1;
     if(o.lid!==c.lid)s+=2;
     return {o:o,s:s,a:sc(o),t:fs(o)}});
- arr.sort(function(x,y){if(x.s!==y.s)return x.s-y.s;if(x.t!==y.t)return y.t-x.t;return x.a-y.a});
- return arr.map(function(x){return x.o});
+ /* Hard rule: an option may never differ in kind-family from the answer (a number where the answer
+    is a description, a list where the answer is a sentence). If the subject has nothing of the same
+    family, the question gets fewer options or is dropped rather than padded. */
+ const famOk=arr.filter(function(x){return tbFamily(tbShape(x.o))===fam});
+ const formOk=famOk.filter(function(x){return tbForm(x.o.b)===tbForm(c.b)});
+ const pick=(tbForm(c.b)==="clause"&&formOk.length)?formOk:famOk;
+ pick.sort(function(x,y){if(x.s!==y.s)return x.s-y.s;if(x.t!==y.t)return y.t-x.t;return x.a-y.a});
+ return pick.map(function(x){return x.o});
 }
 function tbMake(c,pool){
- const wrongs=[];
- const tryP=/\d/.test(c.b)?plant(c.b):null;
- if(tryP)wrongs.push({html:tryP.html,k:"num",was:tryP.was,now:tryP.now});
- const sw=tbSwap(c.b);if(sw)wrongs.push({html:sw.html,k:"word",was:sw.was,now:sw.now});
- const shape=tbShape(c),cands=tbCands(c,pool,shape);
+ const shape=tbShape(c),wrongs=[];
+ const addW=function(w){if(w&&wrongs.length<2)wrongs.push(w)};
+ {
+  const tryP=/\d/.test(c.b)?plant(c.b):null;
+  if(tryP)addW({html:tryP.html,k:"num",was:tryP.was,now:tryP.now});
+  const sw=tbSwap(c.b);if(sw)addW({html:sw.html,k:"word",was:sw.was,now:sw.now});
+ }
+ const cands=tbCands(c,pool,shape);
  let bi=0;
- while(wrongs.length<2&&bi<cands.length){const o=cands[bi++];wrongs.push({html:o.b,k:"other",of:o.f,ol:o.lid,osh:tbShape(o)})}
+ while(wrongs.length<2&&bi<cands.length){const o=cands[bi++];addW({html:o.b,k:"other",of:o.f,ol:o.lid,osh:tbShape(o)})}
  if(wrongs.length<2)return null;
  const opts=wrongs.slice(0,2).map(function(w){
   if(w.k!=="other")return {html:w.html,ok:false,w:w,sh:shape};
