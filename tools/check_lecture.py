@@ -198,7 +198,7 @@ def main():
             ar = (t[2] or "").strip()
             # a two-character acronym or vertebral level (CR, DP, EI, T7, L4) is a real term; a bare
             # letter, a bare number or a single-letter marker is not
-            short_ok = bool(re.fullmatch(r"[A-Z]{2}|[A-Z]\d{1,2}|\d{1,2}[A-Z]", name))
+            short_ok = bool(re.fullmatch(r"[A-Z]{2}|[A-Z]\d{1,2}|\d{1,2}[A-Z]|[A-Z][\u03b1-\u03c9\u0391-\u03a9]", name))
             if (len(name) < 3 and not short_ok) or re.fullmatch(r"[A-Za-z0-9]", name) or re.fullmatch(r"\d+", name) or re.fullmatch(r"[A-Za-z]\.?", name):
                 badchips.append(("not a term", name))
             elif not ar or len(ar) < 4:
