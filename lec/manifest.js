@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-16T1800",
+ "build": "2026-12-16T1810",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -264,8 +264,8 @@ window.__LEC_MANIFEST={
    "secs": 12,
    "quiz": 8,
    "recall": 11,
-   "bytes": 68933,
-   "h": "b092bd"
+   "bytes": 68971,
+   "h": "922891"
   },
   {
    "id": "np2",
@@ -286,12 +286,12 @@ window.__LEC_MANIFEST={
    "num": 3,
    "file": "lec/np-03.js",
    "title": "Calculation of radiation dose",
-   "slides": 23,
-   "secs": 6,
+   "slides": 21,
+   "secs": 17,
    "quiz": 8,
    "recall": 10,
-   "bytes": 18597,
-   "h": "3e6b6d"
+   "bytes": 154317,
+   "h": "538953"
   },
   {
    "id": "np4",
@@ -394,8 +394,8 @@ window.__LEC_MANIFEST={
    "secs": 6,
    "quiz": 8,
    "recall": 10,
-   "bytes": 21213,
-   "h": "a26bbf"
+   "bytes": 21221,
+   "h": "1aef92"
   },
   {
    "id": "np12",
@@ -836,8 +836,8 @@ window.__LEC_MANIFEST={
    "secs": 9,
    "quiz": 13,
    "recall": 8,
-   "bytes": 46010,
-   "h": "cca7bd"
+   "bytes": 46145,
+   "h": "6090d8"
   },
   {
    "id": "clark2",
