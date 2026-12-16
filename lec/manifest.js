@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-16T0940",
+ "build": "2026-12-15T15:13",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -130,11 +130,11 @@ window.__LEC_MANIFEST={
    "file": "lec/ct-01.js",
    "title": "CT introduction, principles and history",
    "slides": 44,
-   "secs": 39,
-   "quiz": 0,
-   "recall": 0,
-   "bytes": 32476,
-   "h": "46d6d1"
+   "secs": 20,
+   "quiz": 12,
+   "recall": 6,
+   "bytes": 39199,
+   "h": "344529"
   },
   {
    "id": "ct2",
@@ -143,11 +143,11 @@ window.__LEC_MANIFEST={
    "file": "lec/ct-02.js",
    "title": "Digital image processing, reconstruction and system physics",
    "slides": 47,
-   "secs": 44,
-   "quiz": 0,
-   "recall": 0,
-   "bytes": 42551,
-   "h": "355c58"
+   "secs": 23,
+   "quiz": 16,
+   "recall": 6,
+   "bytes": 41332,
+   "h": "72f1b0"
   },
   {
    "id": "ct3",
@@ -156,11 +156,11 @@ window.__LEC_MANIFEST={
    "file": "lec/ct-03.js",
    "title": "CT instrumentation and system components",
    "slides": 41,
-   "secs": 38,
-   "quiz": 0,
-   "recall": 0,
-   "bytes": 44413,
-   "h": "6ee4f2"
+   "secs": 23,
+   "quiz": 20,
+   "recall": 6,
+   "bytes": 44810,
+   "h": "9d9bb0"
   },
   {
    "id": "ct4",
@@ -170,10 +170,10 @@ window.__LEC_MANIFEST={
    "title": "Helical / spiral CT and multislice CT (MSCT)",
    "slides": 36,
    "secs": 30,
-   "quiz": 0,
-   "recall": 0,
-   "bytes": 37800,
-   "h": "378df0"
+   "quiz": 8,
+   "recall": 4,
+   "bytes": 26423,
+   "h": "e2eb21"
   },
   {
    "id": "bio1",
@@ -182,11 +182,11 @@ window.__LEC_MANIFEST={
    "file": "lec/bio-01.js",
    "title": "Radiobiology basics, the human body and the cell",
    "slides": 30,
-   "secs": 26,
-   "quiz": 0,
-   "recall": 0,
-   "bytes": 35324,
-   "h": "f2dace"
+   "secs": 16,
+   "quiz": 20,
+   "recall": 6,
+   "bytes": 35026,
+   "h": "39a332"
   },
   {
    "id": "bio2",
@@ -195,11 +195,11 @@ window.__LEC_MANIFEST={
    "file": "lec/bio-02.js",
    "title": "Types of ionizing radiation, cellular and molecular effects",
    "slides": 32,
-   "secs": 28,
-   "quiz": 16,
+   "secs": 7,
+   "quiz": 17,
    "recall": 6,
-   "bytes": 53070,
-   "h": "5dc4fa"
+   "bytes": 25398,
+   "h": "3d2ab6"
   },
   {
    "id": "bio3",
@@ -208,11 +208,11 @@ window.__LEC_MANIFEST={
    "file": "lec/bio-03.js",
    "title": "Factors modifying radiation effects and tissue radiosensitivity",
    "slides": 29,
-   "secs": 25,
-   "quiz": 15,
+   "secs": 8,
+   "quiz": 18,
    "recall": 6,
-   "bytes": 45864,
-   "h": "e70568"
+   "bytes": 23066,
+   "h": "55f5a3"
   },
   {
    "id": "bio4",
@@ -221,11 +221,11 @@ window.__LEC_MANIFEST={
    "file": "lec/bio-04.js",
    "title": "Acute radiation syndrome, early lethal effects and the prodromal syndrome",
    "slides": 29,
-   "secs": 25,
+   "secs": 15,
    "quiz": 15,
    "recall": 6,
-   "bytes": 49337,
-   "h": "5eb40b"
+   "bytes": 40623,
+   "h": "924067"
   },
   {
    "id": "bio5",
@@ -234,11 +234,11 @@ window.__LEC_MANIFEST={
    "file": "lec/bio-05.js",
    "title": "Haematopoietic, pulmonary and cutaneous syndromes, and late effects",
    "slides": 28,
-   "secs": 24,
-   "quiz": 14,
+   "secs": 27,
+   "quiz": 5,
    "recall": 4,
-   "bytes": 48013,
-   "h": "baf068"
+   "bytes": 17955,
+   "h": "5e4e2b"
   },
   {
    "id": "np1",
@@ -247,11 +247,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-01.js",
    "title": "Introduction to Nuclear Physics",
    "slides": 24,
-   "secs": 19,
-   "quiz": 8,
+   "secs": 6,
+   "quiz": 16,
    "recall": 11,
-   "bytes": 25664,
-   "h": "8b7d13"
+   "bytes": 19001,
+   "h": "aaba9b"
   },
   {
    "id": "np2",
@@ -260,11 +260,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-02.js",
    "title": "Types of radioactive decay",
    "slides": 36,
-   "secs": 31,
-   "quiz": 9,
+   "secs": 6,
+   "quiz": 16,
    "recall": 10,
-   "bytes": 40019,
-   "h": "9a04a9"
+   "bytes": 21948,
+   "h": "4a6325"
   },
   {
    "id": "np3",
@@ -273,11 +273,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-03.js",
    "title": "Calculation of radiation dose",
    "slides": 23,
-   "secs": 18,
-   "quiz": 8,
+   "secs": 6,
+   "quiz": 16,
    "recall": 10,
-   "bytes": 27774,
-   "h": "cba8ff"
+   "bytes": 16666,
+   "h": "af2534"
   },
   {
    "id": "np4",
@@ -286,11 +286,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-04.js",
    "title": "Mathematics of decay law",
    "slides": 14,
-   "secs": 11,
-   "quiz": 8,
+   "secs": 6,
+   "quiz": 16,
    "recall": 10,
-   "bytes": 16699,
-   "h": "2c5416"
+   "bytes": 14590,
+   "h": "4e44f7"
   },
   {
    "id": "np5",
@@ -299,11 +299,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-05.js",
    "title": "Production of radioisotopes",
    "slides": 21,
-   "secs": 14,
-   "quiz": 8,
+   "secs": 5,
+   "quiz": 15,
    "recall": 10,
-   "bytes": 18050,
-   "h": "4d3f37"
+   "bytes": 14650,
+   "h": "5b52e4"
   },
   {
    "id": "np6",
@@ -312,11 +312,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-06.js",
    "title": "Production of radioisotopes (cyclotron)",
    "slides": 17,
-   "secs": 14,
-   "quiz": 8,
+   "secs": 5,
+   "quiz": 15,
    "recall": 10,
-   "bytes": 18216,
-   "h": "20cb45"
+   "bytes": 15006,
+   "h": "e8126e"
   },
   {
    "id": "np7",
@@ -325,11 +325,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-07.js",
    "title": "Nuclear medicine general concepts",
    "slides": 38,
-   "secs": 26,
-   "quiz": 10,
+   "secs": 7,
+   "quiz": 16,
    "recall": 10,
-   "bytes": 30311,
-   "h": "7768e9"
+   "bytes": 23402,
+   "h": "5d6eb9"
   },
   {
    "id": "np8",
@@ -338,11 +338,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-08.js",
    "title": "Nuclear medicine imaging systems",
    "slides": 20,
-   "secs": 14,
-   "quiz": 8,
+   "secs": 6,
+   "quiz": 16,
    "recall": 10,
-   "bytes": 25319,
-   "h": "bba151"
+   "bytes": 18330,
+   "h": "9f1dc2"
   },
   {
    "id": "np9",
@@ -351,11 +351,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-09.js",
    "title": "SPECT",
    "slides": 20,
-   "secs": 13,
-   "quiz": 8,
+   "secs": 5,
+   "quiz": 15,
    "recall": 10,
-   "bytes": 18011,
-   "h": "d4a47e"
+   "bytes": 16102,
+   "h": "37d0cc"
   },
   {
    "id": "np10",
@@ -364,11 +364,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-10.js",
    "title": "PET",
    "slides": 13,
-   "secs": 7,
-   "quiz": 8,
+   "secs": 5,
+   "quiz": 16,
    "recall": 10,
-   "bytes": 18733,
-   "h": "25609f"
+   "bytes": 14493,
+   "h": "64eb2d"
   },
   {
    "id": "np11",
@@ -377,11 +377,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-11.js",
    "title": "Radiation physics and dosimetry (safety)",
    "slides": 16,
-   "secs": 14,
-   "quiz": 8,
+   "secs": 6,
+   "quiz": 16,
    "recall": 10,
-   "bytes": 21171,
-   "h": "929e7d"
+   "bytes": 20029,
+   "h": "187e67"
   },
   {
    "id": "np12",
@@ -390,11 +390,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-12.js",
    "title": "Radiation protection in nuclear medicine",
    "slides": 29,
-   "secs": 25,
-   "quiz": 8,
+   "secs": 6,
+   "quiz": 16,
    "recall": 10,
-   "bytes": 32946,
-   "h": "94ab66"
+   "bytes": 23616,
+   "h": "7d0c41"
   },
   {
    "id": "photo1",
@@ -403,11 +403,11 @@ window.__LEC_MANIFEST={
    "file": "lec/photo-01.js",
    "title": "Introduction and historical background",
    "slides": 26,
-   "secs": 20,
+   "secs": 5,
    "quiz": 13,
    "recall": 8,
-   "bytes": 24177,
-   "h": "6b9bb0"
+   "bytes": 20314,
+   "h": "82dd91"
   },
   {
    "id": "photo2",
@@ -416,11 +416,11 @@ window.__LEC_MANIFEST={
    "file": "lec/photo-02.js",
    "title": "X-ray films",
    "slides": 32,
-   "secs": 26,
+   "secs": 5,
    "quiz": 16,
    "recall": 8,
-   "bytes": 31599,
-   "h": "9e653a"
+   "bytes": 27657,
+   "h": "7189dc"
   },
   {
    "id": "photo3",
@@ -429,11 +429,11 @@ window.__LEC_MANIFEST={
    "file": "lec/photo-03.js",
    "title": "Intensifying screens",
    "slides": 57,
-   "secs": 52,
+   "secs": 7,
    "quiz": 25,
    "recall": 10,
-   "bytes": 56329,
-   "h": "fd0b13"
+   "bytes": 39210,
+   "h": "d7e009"
   },
   {
    "id": "photo4",
@@ -442,11 +442,11 @@ window.__LEC_MANIFEST={
    "file": "lec/photo-04.js",
    "title": "Cassettes",
    "slides": 38,
-   "secs": 30,
+   "secs": 5,
    "quiz": 19,
    "recall": 8,
-   "bytes": 35162,
-   "h": "6fad49"
+   "bytes": 25776,
+   "h": "abe07d"
   },
   {
    "id": "photo5",
