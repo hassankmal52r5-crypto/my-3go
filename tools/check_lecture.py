@@ -81,7 +81,13 @@ def main():
         if n in skip:
             continue
         raw = " ".join(w[4] for w in page.get_text("words"))
-        miss = Counter(words(raw)) - have
+        # the deck's running module strip and the page number are furniture, not slide content
+        lines = [l.strip() for l in page.get_text().split("\n") if l.strip()]
+        hdr = next((l for l in lines if l.lower().startswith("module")), "")
+        furniture = set(words(hdr)) if hdr else set()
+        furniture.add(str(n))
+        page_words = Counter(w for w in words(raw) if w not in furniture)
+        miss = page_words - have
         if miss:
             fails.append("page %d: %d words missing: %s" % (n, sum(miss.values()), list(miss)[:8]))
         # the character invariant is enforced during extraction: see extract_lecture.py
