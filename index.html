@@ -734,6 +734,11 @@ function openPic(src){
 function picZ(d){if(!fullV)return;fullV.z=Math.max(1,Math.min(3,fullV.z+d*0.5));fullV.o.querySelector(".svgin").style.width=(fullV.z*92)+"vw"}
 window.openPic=openPic;
 function hydrate(){document.querySelectorAll('img[data-f]').forEach(i=>{if(i.getAttribute('src'))return;const v=window.FIGDATA&&FIGDATA[i.dataset.f];if(v)i.src=v})}
+/* A figure payload is a few megabytes and lands after the cards are drawn, so a card can be on
+   screen with its picture still missing. Keep asking for a while after load instead of leaving a
+   broken image behind: every payload that arrives fills the pictures that belong to it. */
+(function(){var n=0,t=setInterval(function(){try{hydrate()}catch(e){}if(++n>45)clearInterval(t)},900);})();
+document.querySelectorAll('script[src^="figs"]').forEach(function(sc){sc.addEventListener('load',function(){try{hydrate()}catch(e){}})});
 window.hydrate=hydrate;
 /* a picture that arrived late, or a page that came back from the background, gets its image again */
 window.addEventListener('pageshow',function(){try{hydrate()}catch(e){}});
