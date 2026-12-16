@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-16T0825",
+ "build": "2026-12-16T0905",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -130,11 +130,11 @@ window.__LEC_MANIFEST={
    "file": "lec/ct-01.js",
    "title": "CT introduction, principles and history",
    "slides": 44,
-   "secs": 40,
-   "quiz": 11,
-   "recall": 6,
-   "bytes": 44005,
-   "h": "c1583f"
+   "secs": 39,
+   "quiz": 0,
+   "recall": 0,
+   "bytes": 32476,
+   "h": "46d6d1"
   },
   {
    "id": "ct2",
@@ -144,10 +144,10 @@ window.__LEC_MANIFEST={
    "title": "Digital image processing, reconstruction and system physics",
    "slides": 47,
    "secs": 44,
-   "quiz": 12,
-   "recall": 6,
-   "bytes": 53848,
-   "h": "8c8e8b"
+   "quiz": 0,
+   "recall": 0,
+   "bytes": 42551,
+   "h": "355c58"
   },
   {
    "id": "ct3",
@@ -156,11 +156,11 @@ window.__LEC_MANIFEST={
    "file": "lec/ct-03.js",
    "title": "CT instrumentation and system components",
    "slides": 41,
-   "secs": 39,
-   "quiz": 10,
-   "recall": 6,
-   "bytes": 56082,
-   "h": "5d0538"
+   "secs": 38,
+   "quiz": 0,
+   "recall": 0,
+   "bytes": 44413,
+   "h": "6ee4f2"
   },
   {
    "id": "ct4",
@@ -169,11 +169,11 @@ window.__LEC_MANIFEST={
    "file": "lec/ct-04.js",
    "title": "Helical / spiral CT and multislice CT (MSCT)",
    "slides": 36,
-   "secs": 31,
-   "quiz": 9,
-   "recall": 4,
-   "bytes": 48777,
-   "h": "1b78a0"
+   "secs": 30,
+   "quiz": 0,
+   "recall": 0,
+   "bytes": 37800,
+   "h": "378df0"
   },
   {
    "id": "bio1",
@@ -182,11 +182,11 @@ window.__LEC_MANIFEST={
    "file": "lec/bio-01.js",
    "title": "Radiobiology basics, the human body and the cell",
    "slides": 30,
-   "secs": 16,
-   "quiz": 20,
-   "recall": 6,
-   "bytes": 35026,
-   "h": "39a332"
+   "secs": 26,
+   "quiz": 0,
+   "recall": 0,
+   "bytes": 35324,
+   "h": "f2dace"
   },
   {
    "id": "bio2",
@@ -195,11 +195,11 @@ window.__LEC_MANIFEST={
    "file": "lec/bio-02.js",
    "title": "Types of ionizing radiation, cellular and molecular effects",
    "slides": 32,
-   "secs": 7,
-   "quiz": 17,
+   "secs": 28,
+   "quiz": 16,
    "recall": 6,
-   "bytes": 25398,
-   "h": "3d2ab6"
+   "bytes": 53070,
+   "h": "5dc4fa"
   },
   {
    "id": "bio3",
@@ -208,11 +208,11 @@ window.__LEC_MANIFEST={
    "file": "lec/bio-03.js",
    "title": "Factors modifying radiation effects and tissue radiosensitivity",
    "slides": 29,
-   "secs": 8,
-   "quiz": 18,
+   "secs": 25,
+   "quiz": 15,
    "recall": 6,
-   "bytes": 23066,
-   "h": "55f5a3"
+   "bytes": 45864,
+   "h": "e70568"
   },
   {
    "id": "bio4",
@@ -221,11 +221,11 @@ window.__LEC_MANIFEST={
    "file": "lec/bio-04.js",
    "title": "Acute radiation syndrome, early lethal effects and the prodromal syndrome",
    "slides": 29,
-   "secs": 15,
+   "secs": 25,
    "quiz": 15,
    "recall": 6,
-   "bytes": 40623,
-   "h": "924067"
+   "bytes": 49337,
+   "h": "5eb40b"
   },
   {
    "id": "bio5",
@@ -234,11 +234,11 @@ window.__LEC_MANIFEST={
    "file": "lec/bio-05.js",
    "title": "Haematopoietic, pulmonary and cutaneous syndromes, and late effects",
    "slides": 28,
-   "secs": 27,
-   "quiz": 5,
+   "secs": 24,
+   "quiz": 14,
    "recall": 4,
-   "bytes": 17955,
-   "h": "5e4e2b"
+   "bytes": 48013,
+   "h": "baf068"
   },
   {
    "id": "np1",
