@@ -57,6 +57,7 @@ public final class MainActivity extends Activity {
 
         updates = new UpdateManager(this);
         updates.applyPendingIfAny();
+        updates.purgeCacheIfBuildChanged();
         injector = new HtmlInjector(this);
 
         LinearLayout column = new LinearLayout(this);
@@ -220,9 +221,17 @@ public final class MainActivity extends Activity {
             rel = rel + "index.html";
         }
         boolean document = rel.endsWith(".html");
-        // Lectures and the lecture list come from the site first and are kept on the phone, so a
-        // content push reaches the app without a new APK; the kept copy, then the APK's own file,
-        // answer when there is no connection. Everything else is served from the bundle as before.
+        // A file the updater has already written is the site's own copy: it answers first, before
+        // any cache, so a lecture that arrived with an update can never be shadowed by an older
+        // cached one. Then the network copy (kept for this build only), then the APK's own file.
+        if (!document && overlayHas(rel)) {
+            try {
+                return new WebResourceResponse(mime(rel), null, 200, "OK",
+                        new HashMap<String, String>(), new FileInputStream(new File(getFilesDir(), "www/" + rel)));
+            } catch (Throwable ignored) {
+                // fall through to the network and the bundle
+            }
+        }
         if (rel.startsWith("lec/") && rel.endsWith(".js")) {
             WebResourceResponse live = netOrCache(rel, mime(rel));
             if (live != null) {
@@ -268,7 +277,15 @@ public final class MainActivity extends Activity {
 
     private File cacheFile(String rel) {
         String safe = rel.replace('/', '_').replace("..", "_");
-        return new File(new File(getFilesDir(), "net"), safe);
+        return new File(new File(getFilesDir(), "net"), safe + "-" + updates.build());
+    }
+
+    /** True when the updater has written this file into the copy the app is running from. */
+    private boolean overlayHas(String rel) {
+        if (!"files".equals(updates.activeBase())) {
+            return false;
+        }
+        return new File(getFilesDir(), "www/" + rel).isFile();
     }
 
     private WebResourceResponse netOrCache(String rel, String mime) {

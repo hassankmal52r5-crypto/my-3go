@@ -83,6 +83,26 @@ public final class UpdateManager {
         return prefs.getBoolean("active_files", false) && idx.isFile() ? "files" : "assets";
     }
 
+    /** The build stamp the running copy belongs to. */
+    public String build() {
+        return currentBuild();
+    }
+
+    /**
+     * On the first launch of a new build, throw the whole lecture cache away. Unconditional: every
+     * entry, not only the ones that changed, so a lecture opened once can never come back from an
+     * older build's cache.
+     */
+    public void purgeCacheIfBuildChanged() {
+        String now = currentBuild();
+        String last = prefs.getString("launch_build", "");
+        if (now.equals(last)) {
+            return;
+        }
+        deleteTree(new File(ctx.getFilesDir(), "net"));
+        prefs.edit().putString("launch_build", now).apply();
+    }
+
     /** A finished download that was never merged takes over on the next cold start. */
     public void applyPendingIfAny() {
         if (new File(new File(ctx.getFilesDir(), "www_next"), "MANIFEST.json").isFile()) {
