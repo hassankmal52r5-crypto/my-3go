@@ -495,7 +495,7 @@ window.toggleLang=toggleLang;
 function toggleTerm(el){ const n=el.nextElementSibling; n.style.display=n.style.display==="block"?"none":"block"; }
 window.toggleTerm=toggleTerm;
 
-function picsFor(sid,i){ if(window.__ownFigs&&window.__ownFigs(sid))return "";
+function picsFor(sid,i){
  const d=DATA[sid]||{},n=(d.sections&&d.sections.length)?d.sections.length:1;
  /* The picture list can be missing for a lecture in a long session; the pictures themselves are
     still in FIGDATA, so fall back to them instead of dropping every figure on the page. */
