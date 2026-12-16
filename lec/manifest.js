@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-16T1225",
+ "build": "2026-12-16T1235",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -132,10 +132,10 @@ window.__LEC_MANIFEST={
    "title": "CT introduction, principles and history",
    "slides": 44,
    "secs": 20,
-   "quiz": 12,
+   "quiz": 11,
    "recall": 6,
-   "bytes": 39199,
-   "h": "344529"
+   "bytes": 44255,
+   "h": "819c9d"
   },
   {
    "id": "ct2",
@@ -145,10 +145,10 @@ window.__LEC_MANIFEST={
    "title": "Digital image processing, reconstruction and system physics",
    "slides": 47,
    "secs": 23,
-   "quiz": 16,
+   "quiz": 12,
    "recall": 6,
-   "bytes": 41332,
-   "h": "72f1b0"
+   "bytes": 46413,
+   "h": "ce7141"
   },
   {
    "id": "ct3",
@@ -158,10 +158,10 @@ window.__LEC_MANIFEST={
    "title": "CT instrumentation and system components",
    "slides": 41,
    "secs": 23,
-   "quiz": 20,
+   "quiz": 10,
    "recall": 6,
-   "bytes": 44810,
-   "h": "9d9bb0"
+   "bytes": 47708,
+   "h": "1354d1"
   },
   {
    "id": "ct4",
@@ -171,7 +171,7 @@ window.__LEC_MANIFEST={
    "title": "Helical / spiral CT and multislice CT (MSCT)",
    "slides": 36,
    "secs": 11,
-   "quiz": 8,
+   "quiz": 9,
    "recall": 4,
    "bytes": 31712,
    "h": "786ef8"
@@ -197,10 +197,10 @@ window.__LEC_MANIFEST={
    "title": "Radiobiology basics, the human body and the cell",
    "slides": 30,
    "secs": 16,
-   "quiz": 20,
+   "quiz": 15,
    "recall": 6,
-   "bytes": 35026,
-   "h": "39a332"
+   "bytes": 43366,
+   "h": "d79639"
   },
   {
    "id": "bio2",
@@ -210,10 +210,10 @@ window.__LEC_MANIFEST={
    "title": "Types of ionizing radiation, cellular and molecular effects",
    "slides": 32,
    "secs": 7,
-   "quiz": 17,
+   "quiz": 16,
    "recall": 6,
-   "bytes": 25398,
-   "h": "3d2ab6"
+   "bytes": 35057,
+   "h": "544048"
   },
   {
    "id": "bio3",
@@ -223,10 +223,10 @@ window.__LEC_MANIFEST={
    "title": "Factors modifying radiation effects and tissue radiosensitivity",
    "slides": 29,
    "secs": 8,
-   "quiz": 18,
+   "quiz": 15,
    "recall": 6,
-   "bytes": 23066,
-   "h": "55f5a3"
+   "bytes": 31964,
+   "h": "e5c1f1"
   },
   {
    "id": "bio4",
@@ -238,8 +238,8 @@ window.__LEC_MANIFEST={
    "secs": 15,
    "quiz": 15,
    "recall": 6,
-   "bytes": 40623,
-   "h": "924067"
+   "bytes": 49207,
+   "h": "0330c2"
   },
   {
    "id": "bio5",
@@ -249,10 +249,10 @@ window.__LEC_MANIFEST={
    "title": "Haematopoietic, pulmonary and cutaneous syndromes, and late effects",
    "slides": 28,
    "secs": 27,
-   "quiz": 5,
+   "quiz": 14,
    "recall": 4,
-   "bytes": 17955,
-   "h": "5e4e2b"
+   "bytes": 31426,
+   "h": "f8728c"
   },
   {
    "id": "np1",
@@ -261,11 +261,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-01.js",
    "title": "Introduction to Nuclear Physics",
    "slides": 24,
-   "secs": 6,
-   "quiz": 16,
+   "secs": 12,
+   "quiz": 8,
    "recall": 11,
-   "bytes": 19001,
-   "h": "aaba9b"
+   "bytes": 69524,
+   "h": "c8f723"
   },
   {
    "id": "np2",
@@ -274,11 +274,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-02.js",
    "title": "Types of radioactive decay",
    "slides": 36,
-   "secs": 6,
-   "quiz": 16,
+   "secs": 15,
+   "quiz": 9,
    "recall": 10,
-   "bytes": 21948,
-   "h": "4a6325"
+   "bytes": 43113,
+   "h": "aa56c2"
   },
   {
    "id": "np3",
@@ -288,10 +288,10 @@ window.__LEC_MANIFEST={
    "title": "Calculation of radiation dose",
    "slides": 23,
    "secs": 6,
-   "quiz": 16,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 16666,
-   "h": "af2534"
+   "bytes": 18597,
+   "h": "3e6b6d"
   },
   {
    "id": "np4",
@@ -301,10 +301,10 @@ window.__LEC_MANIFEST={
    "title": "Mathematics of decay law",
    "slides": 14,
    "secs": 6,
-   "quiz": 16,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 14590,
-   "h": "4e44f7"
+   "bytes": 15837,
+   "h": "dd611b"
   },
   {
    "id": "np5",
@@ -314,10 +314,10 @@ window.__LEC_MANIFEST={
    "title": "Production of radioisotopes",
    "slides": 21,
    "secs": 5,
-   "quiz": 15,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 14650,
-   "h": "5b52e4"
+   "bytes": 15698,
+   "h": "470cff"
   },
   {
    "id": "np6",
@@ -327,10 +327,10 @@ window.__LEC_MANIFEST={
    "title": "Production of radioisotopes (cyclotron)",
    "slides": 17,
    "secs": 5,
-   "quiz": 15,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 15006,
-   "h": "e8126e"
+   "bytes": 16085,
+   "h": "80635c"
   },
   {
    "id": "np7",
@@ -340,10 +340,10 @@ window.__LEC_MANIFEST={
    "title": "Nuclear medicine general concepts",
    "slides": 38,
    "secs": 7,
-   "quiz": 16,
+   "quiz": 10,
    "recall": 10,
-   "bytes": 23402,
-   "h": "5d6eb9"
+   "bytes": 26194,
+   "h": "8ec304"
   },
   {
    "id": "np8",
@@ -353,10 +353,10 @@ window.__LEC_MANIFEST={
    "title": "Nuclear medicine imaging systems",
    "slides": 20,
    "secs": 6,
-   "quiz": 16,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 18330,
-   "h": "9f1dc2"
+   "bytes": 19545,
+   "h": "55245b"
   },
   {
    "id": "np9",
@@ -366,10 +366,10 @@ window.__LEC_MANIFEST={
    "title": "SPECT",
    "slides": 20,
    "secs": 5,
-   "quiz": 15,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 16102,
-   "h": "37d0cc"
+   "bytes": 16988,
+   "h": "4c88d5"
   },
   {
    "id": "np10",
@@ -379,10 +379,10 @@ window.__LEC_MANIFEST={
    "title": "PET",
    "slides": 13,
    "secs": 5,
-   "quiz": 16,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 14493,
-   "h": "64eb2d"
+   "bytes": 16082,
+   "h": "c72aa0"
   },
   {
    "id": "np11",
@@ -392,10 +392,10 @@ window.__LEC_MANIFEST={
    "title": "Radiation physics and dosimetry (safety)",
    "slides": 16,
    "secs": 6,
-   "quiz": 16,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 20029,
-   "h": "187e67"
+   "bytes": 21213,
+   "h": "a26bbf"
   },
   {
    "id": "np12",
@@ -405,10 +405,10 @@ window.__LEC_MANIFEST={
    "title": "Radiation protection in nuclear medicine",
    "slides": 29,
    "secs": 6,
-   "quiz": 16,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 23616,
-   "h": "7d0c41"
+   "bytes": 24907,
+   "h": "62f0b5"
   },
   {
    "id": "photo1",
@@ -434,7 +434,7 @@ window.__LEC_MANIFEST={
    "quiz": 16,
    "recall": 8,
    "bytes": 27657,
-   "h": "7189dc"
+   "h": "8c0c8a"
   },
   {
    "id": "photo3",
@@ -447,7 +447,7 @@ window.__LEC_MANIFEST={
    "quiz": 25,
    "recall": 10,
    "bytes": 39210,
-   "h": "d7e009"
+   "h": "73a26f"
   },
   {
    "id": "photo4",
@@ -460,7 +460,7 @@ window.__LEC_MANIFEST={
    "quiz": 19,
    "recall": 8,
    "bytes": 25776,
-   "h": "abe07d"
+   "h": "586ce3"
   },
   {
    "id": "photo5",
@@ -486,7 +486,7 @@ window.__LEC_MANIFEST={
    "quiz": 16,
    "recall": 8,
    "bytes": 28783,
-   "h": "d32dca"
+   "h": "989053"
   },
   {
    "id": "photo7",
@@ -499,7 +499,7 @@ window.__LEC_MANIFEST={
    "quiz": 16,
    "recall": 8,
    "bytes": 25023,
-   "h": "c98b27"
+   "h": "718b54"
   },
   {
    "id": "photo8",
@@ -512,7 +512,7 @@ window.__LEC_MANIFEST={
    "quiz": 10,
    "recall": 8,
    "bytes": 15067,
-   "h": "b8ea9a"
+   "h": "a76d74"
   },
   {
    "id": "photo9",
@@ -525,7 +525,7 @@ window.__LEC_MANIFEST={
    "quiz": 11,
    "recall": 8,
    "bytes": 20850,
-   "h": "39511c"
+   "h": "e0009b"
   },
   {
    "id": "photo10",
@@ -534,11 +534,11 @@ window.__LEC_MANIFEST={
    "file": "lec/photo-10.js",
    "title": "Darkroom",
    "slides": 64,
-   "secs": 4,
+   "secs": 14,
    "quiz": 25,
    "recall": 8,
-   "bytes": 30383,
-   "h": "ff7cfe"
+   "bytes": 44986,
+   "h": "b26650"
   },
   {
    "id": "photo11",
@@ -551,7 +551,7 @@ window.__LEC_MANIFEST={
    "quiz": 13,
    "recall": 8,
    "bytes": 19029,
-   "h": "be4ae7"
+   "h": "9b8885"
   },
   {
    "id": "photo12",
@@ -564,7 +564,7 @@ window.__LEC_MANIFEST={
    "quiz": 23,
    "recall": 8,
    "bytes": 23667,
-   "h": "09897e"
+   "h": "181405"
   },
   {
    "id": "tech1",
@@ -746,7 +746,7 @@ window.__LEC_MANIFEST={
    "quiz": 24,
    "recall": 8,
    "bytes": 35105,
-   "h": "874fff"
+   "h": "737535"
   },
   {
    "id": "tech15",
@@ -759,7 +759,7 @@ window.__LEC_MANIFEST={
    "quiz": 10,
    "recall": 8,
    "bytes": 25975,
-   "h": "8bc0cb"
+   "h": "3cebd0"
   },
   {
    "id": "tech16",
@@ -772,7 +772,7 @@ window.__LEC_MANIFEST={
    "quiz": 18,
    "recall": 8,
    "bytes": 28391,
-   "h": "4c9b98"
+   "h": "8304fa"
   },
   {
    "id": "tech17",
@@ -785,7 +785,7 @@ window.__LEC_MANIFEST={
    "quiz": 13,
    "recall": 8,
    "bytes": 29263,
-   "h": "aa4781"
+   "h": "90428e"
   },
   {
    "id": "tech18",
@@ -798,7 +798,7 @@ window.__LEC_MANIFEST={
    "quiz": 19,
    "recall": 8,
    "bytes": 33247,
-   "h": "936755"
+   "h": "6882cb"
   },
   {
    "id": "tech19",
@@ -811,7 +811,7 @@ window.__LEC_MANIFEST={
    "quiz": 23,
    "recall": 8,
    "bytes": 29314,
-   "h": "d3ae21"
+   "h": "a537cc"
   },
   {
    "id": "mri1",
@@ -824,7 +824,7 @@ window.__LEC_MANIFEST={
    "quiz": 10,
    "recall": 4,
    "bytes": 13034,
-   "h": "309ae4"
+   "h": "e4354d"
   },
   {
    "id": "clark1",
@@ -836,8 +836,8 @@ window.__LEC_MANIFEST={
    "secs": 9,
    "quiz": 13,
    "recall": 8,
-   "bytes": 45789,
-   "h": "c7f509"
+   "bytes": 46010,
+   "h": "cca7bd"
   },
   {
    "id": "clark2",
@@ -849,8 +849,8 @@ window.__LEC_MANIFEST={
    "secs": 8,
    "quiz": 13,
    "recall": 8,
-   "bytes": 46039,
-   "h": "82d898"
+   "bytes": 46216,
+   "h": "d2e47e"
   },
   {
    "id": "clark3",
@@ -862,8 +862,8 @@ window.__LEC_MANIFEST={
    "secs": 11,
    "quiz": 13,
    "recall": 8,
-   "bytes": 51722,
-   "h": "942bec"
+   "bytes": 51897,
+   "h": "5ea11d"
   },
   {
    "id": "clark4",
@@ -875,8 +875,8 @@ window.__LEC_MANIFEST={
    "secs": 11,
    "quiz": 20,
    "recall": 8,
-   "bytes": 61551,
-   "h": "cc03a6"
+   "bytes": 61728,
+   "h": "9e90a8"
   },
   {
    "id": "clark5",
@@ -888,8 +888,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 19,
    "recall": 7,
-   "bytes": 42109,
-   "h": "ae373b"
+   "bytes": 42311,
+   "h": "1fc862"
   },
   {
    "id": "clark6",
@@ -901,8 +901,8 @@ window.__LEC_MANIFEST={
    "secs": 9,
    "quiz": 20,
    "recall": 7,
-   "bytes": 59276,
-   "h": "c50598"
+   "bytes": 59459,
+   "h": "a9c8d6"
   },
   {
    "id": "clark7",
@@ -914,8 +914,8 @@ window.__LEC_MANIFEST={
    "secs": 9,
    "quiz": 20,
    "recall": 7,
-   "bytes": 60184,
-   "h": "dea0b3"
+   "bytes": 60374,
+   "h": "973127"
   },
   {
    "id": "clark8",
@@ -927,8 +927,8 @@ window.__LEC_MANIFEST={
    "secs": 15,
    "quiz": 20,
    "recall": 7,
-   "bytes": 93186,
-   "h": "04be9d"
+   "bytes": 93384,
+   "h": "78d21f"
   },
   {
    "id": "clark9",
@@ -940,8 +940,8 @@ window.__LEC_MANIFEST={
    "secs": 10,
    "quiz": 20,
    "recall": 7,
-   "bytes": 78647,
-   "h": "ec2408"
+   "bytes": 78832,
+   "h": "40b333"
   },
   {
    "id": "clark10",
@@ -950,11 +950,11 @@ window.__LEC_MANIFEST={
    "file": "lec/clark-10.js",
    "title": "Abdomen and pelvic cavity",
    "slides": 25,
-   "secs": 5,
+   "secs": 6,
    "quiz": 20,
    "recall": 7,
-   "bytes": 36963,
-   "h": "8b6484"
+   "bytes": 299908,
+   "h": "112202"
   },
   {
    "id": "clark11",
@@ -963,11 +963,11 @@ window.__LEC_MANIFEST={
    "file": "lec/clark-11.js",
    "title": "Ward radiography",
    "slides": 25,
-   "secs": 6,
+   "secs": 10,
    "quiz": 20,
    "recall": 7,
-   "bytes": 39497,
-   "h": "047c1b"
+   "bytes": 341773,
+   "h": "00eeb6"
   },
   {
    "id": "clark12",
@@ -992,8 +992,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 20,
    "recall": 7,
-   "bytes": 40149,
-   "h": "850d55"
+   "bytes": 40341,
+   "h": "34cd9b"
   },
   {
    "id": "clark14",
@@ -1005,8 +1005,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 20,
    "recall": 7,
-   "bytes": 28931,
-   "h": "e2eca0"
+   "bytes": 29125,
+   "h": "b4468b"
   }
  ]
 };
