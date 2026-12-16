@@ -10,6 +10,9 @@ check_lecture.py compares slide text, so all of these pass it silently:
      (or one bundle can overwrite another)
   3. a figure file whose bytes changed while its ?v= in index.html stayed the same,
      so a phone that already has the old copy keeps showing it
+  4. a generated-illustration file defining a key for a slide that already has a real
+     crop - in a subject bundle or in the page's own PICS list - so a drawing stands
+     in for the picture that exists
 
 usage: python3 tools/check_figs.py [www_dir] [--allow PATH] [--baseline PATH]
                                    [--update-baseline] [--quiet]
@@ -22,6 +25,7 @@ Slides that genuinely share one image go in the allow-list, one entry per line:
 
   alias  tech12_4.webp=tech11_4.webp   # identical embedded image, md5 b5c29dbf...
   share  tech18_5.webp                 # why both files may define it
+  crop   tech18_5.webp                 # why a drawing may stand in for a real crop
 
 Lines starting with # are ignored.
 
@@ -43,9 +47,9 @@ FIG = re.compile(r"^(?:figs|clark_figs)")
 
 
 def load_allow(path):
-    alias, share = set(), set()
+    alias, share, crop = set(), set(), set()
     if not path or not os.path.exists(path):
-        return alias, share
+        return alias, share, crop
     with open(path, encoding="utf-8") as fh:
         for line in fh:
             line = line.split("#", 1)[0].strip()
@@ -58,7 +62,9 @@ def load_allow(path):
                 alias.add((a.strip(), b.strip()))
             elif kind == "share":
                 share.add(rest)
-    return alias, share
+            elif kind == "crop":
+                crop.add(rest.split("=")[0].strip())
+    return alias, share, crop
 
 
 def load_order(www):
@@ -105,7 +111,7 @@ def main(argv):
             www = a
     base_path = base_path or os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                           "figs_busters.json")
-    allow_alias, allow_share = load_allow(allow_path)
+    allow_alias, allow_share, allow_crop = load_allow(allow_path)
 
     order, versions = load_order(www)
     if not order:
@@ -132,6 +138,29 @@ def main(argv):
             files = sorted(files, key=order.index)
             shared.append((key, files, files[-1]))
 
+    # rule 4: a drawing where a real crop exists. The inventory is every key the subject
+    # bundles define, plus the page's own PICS list of slide crops.
+    bundle_keys = set()
+    for name in order:
+        if re.match(r"^figs_gen", os.path.basename(name)) or os.path.basename(name) == "clark_figs.js":
+            continue
+        with open(os.path.join(www, name), encoding="utf-8", errors="replace") as fh:
+            bundle_keys |= set(m.group(2) for m in DEF.finditer(fh.read()))
+    with open(os.path.join(www, "index.html"), encoding="utf-8", errors="replace") as fh:
+        html = fh.read()
+    pics = re.search(r"const PICS\s*=\s*(\{.*?\});\n", html, re.S)
+    if pics:
+        bundle_keys |= set(re.findall(r'"([A-Za-z0-9_]+\.webp)"', pics.group(1)))
+    shadows = []
+    for name in order:
+        if not re.match(r"^figs_gen", os.path.basename(name)):
+            continue
+        with open(os.path.join(www, name), encoding="utf-8", errors="replace") as fh:
+            for m in DEF.finditer(fh.read()):
+                key = m.group(2)
+                if key in bundle_keys and key not in allow_crop:
+                    shadows.append((name, key))
+
     # a changed figure file with an unchanged buster keeps serving the old copy from a phone
     stale = []
     baseline = {}
@@ -149,18 +178,21 @@ def main(argv):
             fh.write("\n")
 
     if not quiet:
-        print("figures: %d alias(es), %d shared-key collision(s), %d unbumped change(s) across %d files"
-              % (len(aliases), len(shared), len(stale), len(order)))
+        print("figures: %d alias(es), %d shared-key collision(s), %d crop-shadow(s), %d unbumped"
+              " change(s) across %d files"
+              % (len(aliases), len(shared), len(shadows), len(stale), len(order)))
         for name, key, target in aliases:
             print("  alias  %s: %s = %s" % (name, key, target))
         for key, files, winner in shared:
             print("  shared %s: %s -> %s wins" % (key, " + ".join(files), winner))
+        for name, key in shadows:
+            print("  shadow %s: %s is drawn although a real crop of that slide exists" % (name, key))
         for name, v in stale:
             print("  unbumped %s: bytes changed, ?v= still %s" % (name, v))
-        if aliases or shared or stale:
+        if aliases or shared or shadows or stale:
             print("  fix the file, bump the ?v= in index.html, or allow-list the slide in"
                   " tools/figs_alias_allow.txt")
-    return 1 if (aliases or shared or stale) else 0
+    return 1 if (aliases or shared or shadows or stale) else 0
 
 
 if __name__ == "__main__":
