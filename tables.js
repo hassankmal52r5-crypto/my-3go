@@ -289,14 +289,8 @@
       for (var n = 0; n < e.notes.length; n++) h += '<div>' + e.notes[n] + '</div>';
       h += '</div>';
     }
-    /* one Arabic box under the table, the same shape as the box under a block: it carries the
-       explanation of the rows, and it is shown or hidden by the same language toggle */
-    var whys = WHY[e.f] || [];
-    if (whys.length) {
-      h += '<div class="arb tblarb" dir="rtl">';
-      for (var w = 0; w < whys.length; w++) h += '<div>' + whys[w] + '</div>';
-      h += '</div>';
-    }
+    /* a table ships as the table and nothing else: no Arabic box beneath it. The row-by-row
+       explanations stay in WHY for the tap-a-row panel, they are just not printed under the table. */
     h += '</div>';
     /* the typeset table is live text, so it cannot zoom; the slide it came from can: the caption
        opens the original crop in the same full-screen viewer the figures use */
