@@ -57,6 +57,13 @@ python3 tools/check_lecture.py bio-04.pdf lec/bio-04.js --skip 1,2,4,32
 7. **badge counts correct** - `slides` is the number of content slides the lecture really has, and
    the header reads `<slides> سلايد · <sections> سكشن` from the data, never hardcoded.
 
+8. **chips are real terms** - a chip is a triple `["term", "English gloss", "Arabic gloss"]`, because
+   the app renders `t[0]`, `t[1]` and `t[2]`. A chip whose term is shorter than three characters, a
+   bare list marker (`a.`, `1-`), a single letter or a number is a hard failure, and so is a chip with
+   no Arabic gloss - drop the chip rather than emit an empty box.
+9. **no running-header blocks and no junk blocks** - the deck's repeated header line must not sit in
+   the content as a block, and neither must a bare page number, letter or mark.
+
 Skippable, and only these, each listed in the file's `skipped` array: title page, prepared-by,
 objectives, contents, references, thank-you / END.
 
