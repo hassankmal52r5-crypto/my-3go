@@ -53,6 +53,14 @@ window.__LECLOAD=start();
 body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
 header{background:var(--grad);color:#fff;padding:18px 16px 22px;border-radius:0 0 24px 24px;box-shadow:0 6px 24px rgba(80,60,220,.25)}
 header h1{margin:0;font-size:22px}
+/* the drawn lock that marks a locked lecture: a purple padlock, never an emoji */
+.ic{width:16px;height:16px;display:inline-block;vertical-align:-.18em;flex:0 0 auto;stroke-width:1.7}
+.ic.big{width:18px;height:18px;vertical-align:-.22em}
+.ic.sm{width:14px;height:14px;vertical-align:-.16em}
+.tourbtn .ic{width:18px;height:18px;vertical-align:-.22em;stroke-width:1.8}
+.tabs .ti .ic{width:16px;height:16px;vertical-align:-.2em;stroke-width:1.7}
+.locksvg{width:1.06em;height:1.06em;vertical-align:-.17em;fill:none;stroke:#6d28d9;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pct .locksvg{width:.95em;height:.95em;vertical-align:-.12em;margin-inline-end:3px}
 .hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 header p{margin:4px 0 0;opacity:.85;font-size:13px}
 .tourbtn{flex-shrink:0;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer;margin-left:6px}
@@ -403,7 +411,7 @@ function verHtml(){var v=verText();if(!v)return '';
  fetch('build.json?r='+Date.now(),{cache:'no-store'}).then(function(r){return r&&r.ok?r.json():null}).then(function(j){
   if(!j)return;var v=(j.versionName||'')+(j.versionCode!==undefined?' · build '+j.versionCode:'');
   if(v){window.__VERCACHE=v;try{if(typeof render==='function')render()}catch(e){}}}).catch(function(){});})();
-function headerHome(){ hdr.innerHTML=`<div class="hrow"><h1>My 3go</h1><span><button class="tourbtn" onclick="pomoOpen()">🍅</button> <button class="tourbtn" onclick="tourStart()">؟ جولة</button></span></div><p>${verHtml()}Semester 1 · Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span></p>`; }
+function headerHome(){ hdr.innerHTML=`<div class="hrow"><h1>My 3go</h1><span><button class="tourbtn" onclick="pomoOpen()" aria-label="pomodoro">${ic("tomato")}</button> <button class="tourbtn" onclick="tourStart()">؟ جولة</button></span></div><p>${verHtml()}Semester 1 · Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span></p>`; }
 function headerSubj(sid){ const d=DATA[sid]; const subj=sid.replace(/\d+$/,''); const nsec=(d.sections||[]).length, nsl=Number(d.slides)>0?Number(d.slides):nsec; hdr.innerHTML=`<button class="back" onclick="goSubj('${subj}')">&#8592; Lectures</button><div class="hrow"><h1>${d.name}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0"><span style="min-width:0;overflow-wrap:anywhere">${d.lec}</span><span dir="rtl" style="flex:0 0 auto;background:#fff;color:#5b3fa8;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:700;white-space:nowrap">${nsl} سلايد · ${nsec} سكشن</span></p>`; }
 
 window.__BUILD=window.__BUILD||null;
@@ -472,7 +480,7 @@ function shPlanText(){
 }
 function shPlanOpen(){
  const t=shPlanText();const o=document.createElement("div");o.id="shov";o.className="shov";
- o.innerHTML='<div class="shbox" dir="ltr"><h3>شارك خطتي 📤</h3><pre id="shpre"></pre><div class="shrow"><button class="btn" id="shcopy">نسخ · Copy</button><button class="btn" id="shshare">مشاركة · Share</button></div><p class="small" dir="rtl">النص دا بس بيتنسخ على جهازك. مفيش حاجة بتتبعت لوحدها.</p></div>';
+ o.innerHTML='<div class="shbox" dir="ltr"><h3>شارك خطتي '+ic('upload')+'</h3><pre id="shpre"></pre><div class="shrow"><button class="btn" id="shcopy">نسخ · Copy</button><button class="btn" id="shshare">مشاركة · Share</button></div><p class="small" dir="rtl">النص دا بس بيتنسخ على جهازك. مفيش حاجة بتتبعت لوحدها.</p></div>';
  document.body.appendChild(o);o.querySelector("#shpre").textContent=t;
  o.onclick=e=>{if(e.target===o)o.remove()};
  const cb=o.querySelector("#shcopy");
@@ -484,6 +492,45 @@ function shPlanOpen(){
 }
 window.shPlanOpen=shPlanOpen;
 function shFb(t){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}
+
+/* ---- drawn UI icons. One language: 24x24 viewBox, stroke 2, round caps and joins, currentColor,
+   so an icon takes the colour and size of the slot it sits in. No emoji stands in for an icon. ---- */
+const ICV=function(inner,extra){return '<svg class="ic '+(extra||'')+'" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg>'};
+const IC={
+ lock:function(){return ICV('<rect x="4.6" y="10.4" width="14.8" height="9.9" rx="2.6"/><path d="M8.1 10.4V7.7a3.9 3.9 0 0 1 7.8 0v2.7"/><circle cx="12" cy="14.6" r="1.35" fill="currentColor" stroke="none"/><path d="M12 15.7v2.1"/>')},
+ unlock:function(){return ICV('<rect x="4.6" y="10.4" width="14.8" height="9.9" rx="2.6"/><path d="M8.1 10.4V7.7a3.9 3.9 0 0 1 7.4-1.6"/><circle cx="12" cy="14.6" r="1.35" fill="currentColor" stroke="none"/><path d="M12 15.7v2.1"/>')},
+ flame:function(){return ICV('<path d="M12 3.2c.6 2.4 1.9 3.4 3.2 4.7A6.6 6.6 0 0 1 17.4 13a5.4 5.4 0 0 1-10.8 0c0-2.1 1-3.4 2.2-4.6.5 1 1 1.5 1.7 1.9-.3-2.4.4-5.3 1.5-7.1z"/>')},
+ pill:function(){return ICV('<rect x="2.6" y="8.4" width="18.8" height="7.2" rx="3.6" transform="rotate(-40 12 12)"/><path d="M9.1 6.6l5.8 10.8"/>')},
+ mistake:function(){return ICV('<circle cx="10.6" cy="10.6" r="6.2"/><path d="M15.2 15.2 20.4 20.4"/><path d="M8.6 8.6l4 4M12.6 8.6l-4 4"/>')},
+ boss:function(){return ICV('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>')},
+ tomato:function(){return ICV('<path d="M12 6.6c3.6 0 6.4 2.6 6.4 6.1S15.6 19.4 12 19.4 5.6 16.2 5.6 12.7 8.4 6.6 12 6.6z"/><path d="M12 6.6V4.4"/><path d="M12 5.4l2.6-1.2M12 5.4 9.4 4.2"/>')},
+ coffee:function(){return ICV('<path d="M4.4 8.6h11v4.9a4.4 4.4 0 0 1-4.4 4.4H8.8a4.4 4.4 0 0 1-4.4-4.4z"/><path d="M15.4 9.6h1.9a2.4 2.4 0 0 1 0 4.8h-1.9"/><path d="M4.4 20.4h12"/>')},
+ rest:function(){return ICV('<path d="M20 14.4A8 8 0 0 1 9.6 4a8.2 8.2 0 1 0 10.4 10.4z"/>')},
+ pause:function(){return ICV('<rect x="7.4" y="5.4" width="3.4" height="13.2" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.2" y="5.4" width="3.4" height="13.2" rx="1.2" fill="currentColor" stroke="none"/>')},
+ check:function(){return ICV('<path d="M4.8 12.6l4.6 4.6L19.2 7.4"/>')},
+ cross:function(){return ICV('<path d="M6.6 6.6l10.8 10.8M17.4 6.6 6.6 17.4"/>')},
+ refresh:function(){return ICV('<path d="M19.6 12a7.6 7.6 0 1 1-2.3-5.4"/><path d="M19.9 4.6v4.2h-4.2"/>')}
+};
+const ic=function(n){try{return IC[n]?IC[n]():""}catch(e){return ""}};
+IC.search=function(){return ICV('<circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.6 15.6 20.4 20.4"/>')};
+IC.zoom=function(){return ICV('<path d="M14.2 4.2h5.6v5.6"/><path d="M19.8 4.2 13.4 10.6"/><path d="M9.8 19.8H4.2v-5.6"/><path d="M4.2 19.8 10.6 13.4"/>')};
+IC.close=function(){return ICV('<path d="M6.6 6.6l10.8 10.8M17.4 6.6 6.6 17.4"/>')};
+IC.star=function(){return ICV('<path d="M12 3.9l2.5 5.1 5.6.8-4 3.9.9 5.5-5-2.6-5 2.6.9-5.5-4-3.9 5.6-.8z"/>')};
+IC.lab=function(){return ICV('<path d="M9.4 3.6h5.2"/><path d="M10.4 3.6v5.1L5.6 17a2.4 2.4 0 0 0 2.1 3.4h8.6a2.4 2.4 0 0 0 2.1-3.4l-4.8-8.3V3.6"/><path d="M7.6 14.4h8.8"/>')};
+IC.gift=function(){return ICV('<rect x="3.6" y="8.6" width="16.8" height="11.8" rx="2"/><path d="M3.6 12.6h16.8"/><path d="M12 8.6v11.8"/><path d="M12 8.6C10.4 5.4 6.2 5.6 6.6 8.6"/><path d="M12 8.6c1.6-3.2 5.8-3 5.4 0"/>')};
+IC.cards=function(){return ICV('<rect x="7.4" y="4.4" width="12.2" height="15.2" rx="2.2"/><path d="M4.4 7.2v11.2a1.8 1.8 0 0 0 1.8 1.8h8.4"/><path d="M11 9.6h5"/><path d="M11 13h5"/>')};
+IC.timer=function(){return ICV('<circle cx="12" cy="13.4" r="7.4"/><path d="M12 9.8v3.6l2.4 1.6"/><path d="M9.6 3.4h4.8"/>')};
+IC.heat=function(){return ICV('<path d="M10.4 13.6V5.4a1.9 1.9 0 0 1 3.8 0v8.2a3.9 3.9 0 1 1-3.8 0z"/><circle cx="12.3" cy="17.2" r="1.7" fill="currentColor" stroke="none"/>')};
+IC.warn=function(){return ICV('<path d="M12 4.4 21 19.6H3z"/><path d="M12 9.6v4.2"/><circle cx="12" cy="16.6" r="1" fill="currentColor" stroke="none"/>')};
+IC.bolt=function(){return ICV('<path d="M13.6 2.8 5.8 13.8h4.9l-1 7.4 7.9-11.2h-4.9z"/>')};
+IC.bulb=function(){return ICV('<path d="M9.4 15.6a5.4 5.4 0 1 1 5.2 0v2.4H9.4z"/><path d="M9.9 20.8h4.2"/>')};
+IC.book=function(){return ICV('<path d="M4.4 5.4h5.6a2.2 2.2 0 0 1 2.2 2.2v11a2.2 2.2 0 0 0-2.2-2.2H4.4z"/><path d="M19.6 5.4H14a2.2 2.2 0 0 0-2.2 2.2v11a2.2 2.2 0 0 1 2.2-2.2h5.6z"/>')};
+IC.target=function(){return ICV('<circle cx="12" cy="12" r="7.6"/><path d="M12 2.4v3.4M12 18.2v3.4M2.4 12h3.4M18.2 12h3.4"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/>')};
+IC.key=function(){return ICV('<circle cx="8.2" cy="15.8" r="3.6"/><path d="M10.8 13.2 20.4 3.6"/><path d="M16.4 7.6l2.4 2.4"/><path d="M13.8 10.2l2.4 2.4"/>')};
+IC.pencil=function(){return ICV('<path d="M4.4 19.6l.9-4.3 9.5-9.5a2.4 2.4 0 0 1 3.4 3.4l-9.5 9.5z"/><path d="M13.4 7.2l3.4 3.4"/>')};
+window.ic=ic;
+
+const LCK=ic('lock');
 function picker(subj){
  const d=SUBJECTS[subj];
  hdr.innerHTML=`<button class="back" onclick="goHome()">&#8592; All subjects</button><div class="hrow"><h1>${d.name}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p>اختار المحاضرة · pick a lecture</p>`;
@@ -492,10 +539,10 @@ function picker(subj){
   const lid=subj+(i+1), built=!!DATA[lid];
   if(built){
    const dd=DATA[lid], p=lecProgress(lid);
-   const lk=window.lecLocked(lid),dn=window.lecDone(lid);if(dn)stk++;if(!lk&&typeof tbAct==='function'&&tbAct(lid))rbAnchor(lid);const rb=!lk&&rbDue(lid)?`<span class="rcbadge" role="button" onclick="rbGo('${lid}',event)">🔁 فيه ريكول للمحاضرة دي</span>`:"";
+   const lk=window.lecLocked(lid),dn=window.lecDone(lid);if(dn)stk++;if(!lk&&typeof tbAct==='function'&&tbAct(lid))rbAnchor(lid);const rb=!lk&&rbDue(lid)?`<span class="rcbadge" role="button" onclick="rbGo('${lid}',event)">${ic("refresh")} فيه ريكول للمحاضرة دي</span>`:"";
    h+=`<button class="card subj${lk?" locked":""}${dn?" done":""}" onclick="goLec('${lid}')">
-     <h2>${lk?"🔒 ":dn?`<span class="flame f${Math.min(5,Math.ceil(stk/2))}" style="font-size:${Math.min(54,20+stk*5)}px" onclick="event.stopPropagation();flameTap(${stk},this)" role="button" aria-label="streak ${stk}">🔥</span> `:""}Lecture ${i+1}</h2><div class="lec">${t}${rb}</div>
-     <div class="pct">${dd.slides?dd.slides+" slides · ":""}${dd.quiz.length} quiz Qs · ${dd.recall.length} recall Qs${dn?" · مكتملة · ستريك "+stk:lk?" · 🔒 مقفولة":""}</div>
+     <h2>${lk?LCK+" ":dn?`<span class="flame f${Math.min(5,Math.ceil(stk/2))}" style="font-size:${Math.min(54,20+stk*5)}px" onclick="event.stopPropagation();flameTap(${stk},this)" role="button" aria-label="streak ${stk}">${ic("flame")}</span> `:""}Lecture ${i+1}</h2><div class="lec">${t}${rb}</div>
+     <div class="pct">${dd.slides?dd.slides+" slides · ":""}${dd.quiz.length} quiz Qs · ${dd.recall.length} recall Qs${dn?" · مكتملة · ستريك "+stk:lk?" · "+LCK+" مقفولة":""}</div>
    </button>`;
   }else{
    h+=`<div class="card subj" style="opacity:.55;cursor:default">
@@ -508,12 +555,12 @@ function picker(subj){
 }
 
 function tabsHtml(sid){
- const t=[["learn","Learn"],["notes","Notes"],["quiz","😡 Doctor"],["recall","Recall"],["err","🕵️ Mistake"],["tb","👹 بوس"],["prog","Progress"]];
+ const t=[["learn","Learn"],["notes","Notes"],["quiz","<span class=\"ti\">"+ic("pill")+"</span> Doctor"],["recall","Recall"],["err","<span class=\"ti\">"+ic("mistake")+"</span> Mistake"],["tb","<span class=\"ti\">"+ic("boss")+"</span> بوس"],["prog","Progress"]];
  return `<div class="tabs">`+t.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="setTab('${k}')">${l}</button>`).join("")+`</div>`;
 }
 
 function figHtml(fid){
- if(SVGS[fid])return `<div class="svgfig" data-svg="${fid}" onclick="openSvg(this.dataset.svg)"><button class="vexp" type="button">⤢ Zoom</button>${SVGS[fid]}</div><div class="figcap">${SVG_CAPS[fid]||""}</div>`;
+ if(SVGS[fid])return `<div class="svgfig" data-svg="${fid}" onclick="openSvg(this.dataset.svg)"><button class="vexp" type="button">${ic('zoom')} Zoom</button>${SVGS[fid]}</div><div class="figcap">${SVG_CAPS[fid]||""}</div>`;
  if(SCENES[fid])return `<div class="viewer" data-scene="${fid}"><div class="vtitle">${SCENES[fid].title}</div><div class="vhint">Drag to rotate · pinch to zoom · tap Zoom for full screen</div></div><div class="figcap">${FIG_META[fid]||""}</div>`;
  return "";
 }
@@ -546,12 +593,12 @@ function picsFor(sid,i){
    Object.keys(window.FIGDATA||{}).forEach(function(k){if(re.test(k))ps.push([k,ps.length+1]);});}
  }
  if(!ps.length)return "";let h="";
- ps.forEach((p,j)=>{if(Math.min(n-1,Math.floor((j+0.5)*n/ps.length))===i)h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">⤢ Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}"><div class="figcap">سلايد ${p[1]} · اضغط للتكبير</div></div>`});
+ ps.forEach((p,j)=>{if(Math.min(n-1,Math.floor((j+0.5)*n/ps.length))===i)h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">${ic('zoom')} Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}"><div class="figcap">سلايد ${p[1]} · اضغط للتكبير</div></div>`});
  return h}
 function openPic(src){
  if(fullV)return;
  const o=document.createElement("div");o.id="vfull";
- o.innerHTML=`<div class="vfh"><div class="vft">Slide</div><button class="vfx" onclick="closeFull()">✕ Close</button></div><div class="svgsc"><div class="svgin"><img src="${(window.FIGDATA||{})[src]||''}" style="width:100%;display:block;border-radius:8px;background:#fff"></div></div><div class="svgz"><button onclick="picZ(-1)">−</button><button onclick="picZ(1)">+</button></div><div class="vfhint">Drag to pan · use + / − to zoom</div>`;
+ o.innerHTML=`<div class="vfh"><div class="vft">Slide</div><button class="vfx" onclick="closeFull()">${ic('close')} Close</button></div><div class="svgsc"><div class="svgin"><img src="${(window.FIGDATA||{})[src]||''}" style="width:100%;display:block;border-radius:8px;background:#fff"></div></div><div class="svgz"><button onclick="picZ(-1)">−</button><button onclick="picZ(1)">+</button></div><div class="vfhint">Drag to pan · use + / − to zoom</div>`;
  document.body.appendChild(o);window.__vfull=1;history.pushState({vfull:1},"");
  fullV={V:null,o:o,z:1};picZ(0);
 }
@@ -634,7 +681,7 @@ function quiz(sid){
  });
  if(qlock){
   const right=q.sel===q.a;
-  h+=`<div class="fb ${right?'ok':'bad'}">${right?'✅ Correct':'❌ Not quite'}<span class="ar">${q.w}</span></div>
+  h+=`<div class="fb ${right?'ok':'bad'}">${right?ic('check')+' Correct':ic('cross')+' Not quite'}<span class="ar">${q.w}</span></div>
    <button class="btn" onclick="nextQ()">${qi+1===Q.length?'See result':'Next'}</button>`;
  }
  return h+`</div>`;
@@ -717,7 +764,7 @@ function noteData(sid){
 }
 function notes(sid){
  const nd=noteData(sid);
- const tiers=[[1,"★ الأهم · Must know"],[2,"مهم · Important"],[3,"تفاصيل · Extra"]];
+ const tiers=[[1,ic("star")+" الأهم · Must know"],[2,"مهم · Important"],[3,"تفاصيل · Extra"]];
  let h=`<div class="card"><div class="nhead"><div dir="rtl" style="text-align:right"><b>Notes · نقاط المحاضرة</b><div class="small">نقاط مجمّعة تلقائياً من المحاضرة ومترتبة حسب الأهمية (الأكتر ظهوراً في الشرح والكويز والتسميع فوق).</div></div><button class="btn ghost" onclick="toggleNotesTop()">${notesTop?"عرض الكل":"الأهم بس"}</button></div></div><div class="nlist">`;
  let k=0;
  for(const [tr,lab] of tiers){
@@ -832,7 +879,7 @@ function initViewer(el){
  if(!SCENES[sid])return;
  const cv=document.createElement("div");cv.className="vcv";el.appendChild(cv);
  const lg=document.createElement("div");lg.className="vleg";el.appendChild(lg);
- const eb=document.createElement("button");eb.className="vexp";eb.textContent="⤢ Zoom";eb.onclick=()=>openFull(sid);el.appendChild(eb);
+ const eb=document.createElement("button");eb.className="vexp";eb.innerHTML=ic("zoom")+" Zoom";eb.onclick=()=>openFull(sid);el.appendChild(eb);
  const V=mkViewer(cv,sid,false);if(!V)return;
  lg.innerHTML=legendHTML(V.labs);
  lg.addEventListener("click",e=>{const b=e.target.closest(".lchip");if(b)V.hot(+b.dataset.i)});
@@ -842,7 +889,7 @@ function openFull(sid){
  if(fullV)return;
  const d=SCENES[sid];
  const o=document.createElement("div");o.id="vfull";
- o.innerHTML=`<div class="vfh"><div class="vft">${d.title}</div><button class="vfx" onclick="closeFull()">✕ Close</button></div><div class="vcv"></div><div class="vfl"></div><div class="vfhint">Drag to rotate · pinch to zoom · tap a number in the list to find it on the model</div>`;
+ o.innerHTML=`<div class="vfh"><div class="vft">${d.title}</div><button class="vfx" onclick="closeFull()">${ic('close')} Close</button></div><div class="vcv"></div><div class="vfl"></div><div class="vfhint">Drag to rotate · pinch to zoom · tap a number in the list to find it on the model</div>`;
  document.body.appendChild(o);window.__vfull=1;
  history.pushState({vfull:1},"");
  const V=mkViewer(o.querySelector(".vcv"),sid,true);
@@ -854,7 +901,7 @@ function closeFull(){if(!fullV)return;if(history.state&&history.state.vfull){his
 function openSvg(fid){
  if(fullV)return;
  const o=document.createElement("div");o.id="vfull";
- o.innerHTML=`<div class="vfh"><div class="vft">Diagram</div><button class="vfx" onclick="closeFull()">✕ Close</button></div><div class="svgsc"><div class="svgin">${SVGS[fid]}</div></div><div class="svgz"><button onclick="svgZ(-1)">−</button><button onclick="svgZ(1)">+</button></div><div class="vfhint">${SVG_CAPS[fid]||""}<br>Drag to pan · use + / − to zoom</div>`;
+ o.innerHTML=`<div class="vfh"><div class="vft">Diagram</div><button class="vfx" onclick="closeFull()">${ic('close')} Close</button></div><div class="svgsc"><div class="svgin">${SVGS[fid]}</div></div><div class="svgz"><button onclick="svgZ(-1)">−</button><button onclick="svgZ(1)">+</button></div><div class="vfhint">${SVG_CAPS[fid]||""}<br>Drag to pan · use + / − to zoom</div>`;
  document.body.appendChild(o);window.__vfull=1;history.pushState({vfull:1},"");
  fullV={V:null,o:o,z:1};svgZ(0);
 }
@@ -1011,7 +1058,7 @@ function planView(){
   <p class="small" dir="rtl" style="margin-top:0;text-align:right">خطة مقترحة لكل المواد الخمسة: حوالي 10 محاضرات في الأسبوع من السبت للخميس (بتتوزع على المواد مع بعض)، والجمعة مراجعة الأسبوع. عدّلها زي ما يناسبك: زرار «تعديل اليوم» تحت كل يوم تغيّر بيه عدد المحاضرات وتختار أنهي محاضرات، ومراجعة الجمعة بتتبني من المحاضرات اللي علّمت عليها «تم» (وتقدر تعدّلها). الأسبوع 1 بيبدأ يوم السبت ${fmtD(planStartDate())}، وعلامة «اليوم» بتتحرك لوحدها حسب تاريخ النهارده. والمحاضرة اللي الأسبوع يخلص وانت لسّا مذاكرتهاش بتظهر في الأسبوع اللي بعده جنب محاضرة نفس المادة وعليها علامة «متأخرة» لحد ما تعلّمها «تم».</p>
   <div class="bar" style="margin:8px 0"><div style="width:${stats.pct}%"></div></div>
   <div class="pct">${stats.done}/${stats.total} sessions done</div>
-  <button class="btn shplanbtn" style="margin-top:8px;width:100%" onclick="shPlanOpen()">📤 شارك خطتي · Share my plan</button></div>
+  <button class="btn shplanbtn" style="margin-top:8px;width:100%" onclick="shPlanOpen()">'+ic('upload')+' شارك خطتي · Share my plan</button></div>
   <div class="card" style="padding:12px"><div class="weekrow">`;
  for(let w=1;w<=PLAN_WEEKS;w++)h+=`<button class="${w===planWeek?'on':''}" onclick="setWeek(${w})">أسبوع ${w}</button>`;
  h+=`</div>`;
@@ -1347,26 +1394,26 @@ window.unlockToggle=function(){S.unlockAll=!S.unlockAll;save();render()};
 function hub(){
  const due=dueKeys("all").length,tot=Object.keys(LB().srs).length;
  const unl=!!S.unlockAll;
- let h=`<div class="card lab-unlock"><h3 style="margin-top:0">🔓 افتح كل المحاضرات</h3><p class="small" dir="rtl" style="text-align:right;margin-top:0">يفتح كل المحاضرات في كل المواد مؤقتًا. اقفله ويرجع القفل زي ما كان بالظبط، ومفيش تقدم بيضيع.</p><button class="btn ${unl?"":"ghost"}" style="width:100%" onclick="unlockToggle()">${unl?"مفتوح دلوقتي · اقفل":"مقفول · افتح"}</button><p class="small" style="margin:8px 0 0">${unl?"All lectures are open. Turn it off to restore the lock.":"Lectures follow the normal unlock order."}</p></div>`;
- h+=`<div class="card lab-srs"><h3 style="margin-top:0">🔁 مراجعة النهاردة <span class="small">Spaced repetition</span></h3><p class="small" dir="rtl">الأسئلة اللي غلطت فيها بترجع بسرعة، واللي بتجاوبها صح بتتباعد (يوم، 2، 4، 8، 16). مستحق النهاردة: <b>${due}</b> من ${tot} سؤال متسجل.</p><button class="btn" onclick="labGo('srs','all')">${due?"ابدأ المراجعة":"ابدأ 10 أسئلة جديدة"}</button></div>`;
+ let h=`<div class="card lab-unlock"><h3 style="margin-top:0">${ic('unlock')} افتح كل المحاضرات</h3><p class="small" dir="rtl" style="text-align:right;margin-top:0">يفتح كل المحاضرات في كل المواد مؤقتًا. اقفله ويرجع القفل زي ما كان بالظبط، ومفيش تقدم بيضيع.</p><button class="btn ${unl?"":"ghost"}" style="width:100%" onclick="unlockToggle()">${unl?"مفتوح دلوقتي · اقفل":"مقفول · افتح"}</button><p class="small" style="margin:8px 0 0">${unl?"All lectures are open. Turn it off to restore the lock.":"Lectures follow the normal unlock order."}</p></div>`;
+ h+=`<div class="card lab-srs"><h3 style="margin-top:0">${ic('refresh')} مراجعة النهاردة <span class="small">Spaced repetition</span></h3><p class="small" dir="rtl">الأسئلة اللي غلطت فيها بترجع بسرعة، واللي بتجاوبها صح بتتباعد (يوم، 2، 4، 8، 16). مستحق النهاردة: <b>${due}</b> من ${tot} سؤال متسجل.</p><button class="btn" onclick="labGo('srs','all')">${due?"ابدأ المراجعة":"ابدأ 10 أسئلة جديدة"}</button></div>`;
  {const bs=bossStat();
-  h+=`<div class="card lab-boss"><h3 style="margin-top:0">👹 البوس <span class="small">أخطاء كل المواد</span></h3><p class="small" dir="rtl">${bs.n?`عندك <b>${bs.n}</b> غلطة من <b>${bs.lec}</b> محاضرة في <b>${bs.sub}</b> ${bossSubTxt(bs.sub)}.`:"مافيش غلطات متسجلة لسه. أي سؤال تغلط فيه بيدخل هنا لوحده."}</p><button class="btn" onclick="goLabTo('lab:boss')">افتح البوس</button></div>`}
- h+=`<div class="card lab-rescue"><h3 style="margin-top:0">🚨 إنقاذ ليلة الامتحان · 10 دقايق</h3><p class="small" dir="rtl">10 دقايق بالظبط على نقط ضعفك (الأسئلة اللي غلطت فيها الأول). اختار المادة:</p>${sbtn("labRescue",true)}</div>`;
- {const tn=trapKeys("all",false).length,td=trapKeys("all",true).length;h+=`<div class="card lab-trap"><h3 style="margin-top:0">🪤 بنك الفخاخ</h3><p class="small" dir="rtl">أي سؤال اتخدعت فيه بتختار إجابة غلط بيتسجل هِنا ويرجعلك بعد يوم، 3، 7، 14. 4 مرات صح ورا بعض والفخ بيتشال. في البنك: <b>${tn}</b> فخ · مستحق: <b>${td}</b>.</p><button class="btn" onclick="labGo('trap','all')">${tn?"افتح الفخاخ":"لساته مفيش فخاخ"}</button></div>`}
- h+=`<div class="card lab-blitz"><h3 style="margin-top:0">⚡ تحدي الـ60 ثانية</h3><p class="small" dir="rtl">أكبر عدد إجابات صح في دقيقة. اختار المادة:</p>${sbtn("labBlitz",true)}<div class="small" style="margin-top:6px">أفضل أرقامك: ${Object.keys(LB().best60).map(s=>sname(s)+" "+LB().best60[s]).join(" · ")||"لساته ما لعبتش"}</div></div>`;
+  h+=`<div class="card lab-boss"><h3 style="margin-top:0">${ic('boss')} البوس <span class="small">أخطاء كل المواد</span></h3><p class="small" dir="rtl">${bs.n?`عندك <b>${bs.n}</b> غلطة من <b>${bs.lec}</b> محاضرة في <b>${bs.sub}</b> ${bossSubTxt(bs.sub)}.`:"مافيش غلطات متسجلة لسه. أي سؤال تغلط فيه بيدخل هنا لوحده."}</p><button class="btn" onclick="goLabTo('lab:boss')">افتح البوس</button></div>`}
+ h+=`<div class="card lab-rescue"><h3 style="margin-top:0">${ic('warn')} إنقاذ ليلة الامتحان · 10 دقايق</h3><p class="small" dir="rtl">10 دقايق بالظبط على نقط ضعفك (الأسئلة اللي غلطت فيها الأول). اختار المادة:</p>${sbtn("labRescue",true)}</div>`;
+ {const tn=trapKeys("all",false).length,td=trapKeys("all",true).length;h+=`<div class="card lab-trap"><h3 style="margin-top:0">${ic('mistake')} بنك الفخاخ</h3><p class="small" dir="rtl">أي سؤال اتخدعت فيه بتختار إجابة غلط بيتسجل هِنا ويرجعلك بعد يوم، 3، 7، 14. 4 مرات صح ورا بعض والفخ بيتشال. في البنك: <b>${tn}</b> فخ · مستحق: <b>${td}</b>.</p><button class="btn" onclick="labGo('trap','all')">${tn?"افتح الفخاخ":"لساته مفيش فخاخ"}</button></div>`}
+ h+=`<div class="card lab-blitz"><h3 style="margin-top:0">${ic('bolt')} تحدي الـ60 ثانية</h3><p class="small" dir="rtl">أكبر عدد إجابات صح في دقيقة. اختار المادة:</p>${sbtn("labBlitz",true)}<div class="small" style="margin-top:6px">أفضل أرقامك: ${Object.keys(LB().best60).map(s=>sname(s)+" "+LB().best60[s]).join(" · ")||"لساته ما لعبتش"}</div></div>`;
  h+=`<div class="card lab-emerg"><h3 style="margin-top:0">🆘 وضع الطوارئ · أهم 20 نقطة</h3><p class="small" dir="rtl">أهم 20 نقطة في المادة (من الـNotes، مترتبة بالأهمية) في صفحة واحدة تقراها قبل الامتحان بدقايق.</p>${sbtn("labEmerg",false)}</div>`;
- h+=`<button class="card labrow lab-map" onclick="goLab('lab:map')"><b>🗺️ خريطة الأخطاء</b><span class="small">أضعف 3 محاضرات في كل مادة</span></button>`;
+ h+=`<button class="card labrow lab-map" onclick="goLab('lab:map')"><b>${ic('map')} خريطة الأخطاء</b><span class="small">أضعف 3 محاضرات في كل مادة</span></button>`;
  h+=`<button class="card labrow lab-exam" onclick="goLab('lab:exam')"><b>⏳ عدّاد الامتحان وخطة اليوم</b><span class="small">دخّل تاريخ كل مادة والخطة تتحسب لوحدها</span></button>`;
  return h}
 window.labRescue=function(s){labGo("rescue",s)};window.labBlitz=function(s){labGo("blitz",s)};window.labEmerg=function(s){goLab("lab:emerg:"+s)};
 function emergView(sj){
  let all=[];lecs(sj).forEach(l=>{try{noteData(l).cards.forEach(c=>all.push({l:l,f:c.f,b:c.b,t:c.tier,h:c.hits||0}))}catch(e){}});
  all.sort((a,b)=>(a.t-b.t)||(b.h-a.h));const top=all.slice(0,20);
- let h=`<div class="card"><h3 style="margin-top:0">🆘 أهم ${top.length} نقطة · ${SUBJECTS[sj].name}</h3><p class="small" dir="rtl">مترتبة من الأهم (★) حسب بيظهر قد إيه في الكويز والتسميع. دوس على أي نقطة تظهرلك إجابتها.</p></div>`;
+ let h=`<div class="card"><h3 style="margin-top:0">🆘 أهم ${top.length} نقطة · ${SUBJECTS[sj].name}</h3><p class="small" dir="rtl">مترتبة من الأهم (\ic("star")+") حسب بيظهر قد إيه في الكويز والتسميع. دوس على أي نقطة تظهرلك إجابتها.</p></div>`;
  top.forEach((c,i)=>{h+=`<div class="card emn" onclick="this.classList.toggle('open')"><div class="nq"><span class="nn">${i+1}</span>${c.f}</div><div class="na emb">${c.b}</div><div class="small">${DATA[c.l].lec}</div></div>`});
  return h}
 function mapView(){
- const L=LB();let h=`<div class="card labmap"><h3 style="margin-top:0">🗺️ خريطة الأخطاء</h3><p class="small" dir="rtl">أضعف 3 محاضرات في كل مادة حسب إجاباتك. الخريطة بتتملي كل ما تحل أسئلة في الكويز أو التسميع.</p></div>`;
+ const L=LB();let h=`<div class="card labmap"><h3 style="margin-top:0">${ic('map')} خريطة الأخطاء</h3><p class="small" dir="rtl">أضعف 3 محاضرات في كل مادة حسب إجاباتك. الخريطة بتتملي كل ما تحل أسئلة في الكويز أو التسميع.</p></div>`;
  for(const s of SUBJ){
   const st2={};Object.keys(L.srs).forEach(k=>{const l=k.split("|")[0];if(subjOf(l)!==s)return;const e=L.srs[k];(st2[l]=st2[l]||{a:0,w:0});st2[l].a+=e.a;st2[l].w+=e.w});
   const rows=Object.keys(st2).filter(l=>st2[l].w>0).sort((a,b)=>(st2[b].w/st2[b].a-st2[a].w/st2[a].a)||(st2[b].w-st2[a].w)).slice(0,3);
@@ -1401,7 +1448,7 @@ function examView(){
  h+=`</div>`;
  const act=SUBJ.filter(s=>E[s]&&daysTo(E[s])>=0).sort((a,b)=>daysTo(E[a])-daysTo(E[b]));
  if(!act.length){return h+`<div class="card center small" dir="rtl">دخّل تاريخ مادة واحدة على الأقل عشان تظهرلك خطة النهاردة.</div>`}
- h+=`<div class="card"><h3 style="margin-top:0">📋 خطة النهاردة</h3>`;
+ h+=`<div class="card"><h3 style="margin-top:0">${ic('clipboard')} خطة النهاردة</h3>`;
  for(const s of act){const d=daysTo(E[s]),left=builtLecs(s).filter(l=>lecProgress(l)<100).sort((a,b)=>lecProgress(a)-lecProgress(b));
   const per=left.length?Math.ceil(left.length/Math.max(1,d)):0,today=left.slice(0,per);
   h+=`<div class="prow2"><b>${SUBJECTS[s].name}</b> <span class="small">· فاضل ${d} يوم · ${left.length} محاضرة لسّا · النهاردة ${today.length}</span>`;
@@ -1421,7 +1468,7 @@ function labRender(){
  else{cur="lab";labRender()}
 }
 const _r=render;render=function(){if(!(cur&&cur.indexOf("lab")===0)&&TM){clearInterval(TM);TM=0}if(cur&&cur.indexOf("lab")===0){labRender();return}_r()};
-const _h=home;home=function(){_h();app.innerHTML=`<div class="dockbg"><button class="dock labcard" onclick="goLab()" aria-label="My 3go"><span class="di">🧪</span><span class="dl">My 3go</span></button></div>`+app.innerHTML};
+const _h=home;home=function(){_h();app.innerHTML=`<div class="dockbg"><button class="dock labcard" onclick="goLab()" aria-label="My 3go"><span class="di">${ic('lab')}</span><span class="dl">My 3go</span></button></div>`+app.innerHTML};
 })();
 /* no-repeat line generator: separate Doctor and Mistake banks, global memory across lectures and retakes */
 const LG=(function(){
@@ -1540,7 +1587,7 @@ function lvlCard(){
  const t=totals();let li=0;LV.forEach((x,i)=>{if(t.xp>=x[0])li=i});
  const cur0=LV[li],nxt=LV[li+1],pc=nxt?Math.round((t.xp-cur0[0])/(nxt[0]-cur0[0])*100):100;
  let si=0;SPD.forEach((x,i)=>{if(t.best>=x[0])si=i});
- let h=`<div class="card lab-lvl"><h3 style="margin-top:0">🏅 مستواك وأوسمتك</h3><div class="lvbig"><b>المستوى ${li+1}</b> · ${cur0[1]}</div><div class="small" dir="rtl" style="margin:2px 0 6px">${cur0[2]}</div><div class="bar"><div style="width:${pc}%"></div></div><div class="small" dir="rtl">${t.xp} نقطة${nxt?" · باقي "+(nxt[0]-t.xp)+" على "+nxt[1]:" · وصلت لآخر مستوى"}</div><div class="small" dir="rtl" style="margin-top:6px">مستوى السرعة: <b>${SPD[si][1]}</b> (أفضل تحدي 60 ثانية: ${t.best})</div><div class="small" dir="rtl" style="margin-top:4px">النقط = إجاباتك الصح + نقط الألعاب. الأوسمة بتتفتح لوحدها.</div><div class="bgrid">`;
+ let h=`<div class="card lab-lvl"><h3 style="margin-top:0">${ic('medal')} مستواك وأوسمتك</h3><div class="lvbig"><b>المستوى ${li+1}</b> · ${cur0[1]}</div><div class="small" dir="rtl" style="margin:2px 0 6px">${cur0[2]}</div><div class="bar"><div style="width:${pc}%"></div></div><div class="small" dir="rtl">${t.xp} نقطة${nxt?" · باقي "+(nxt[0]-t.xp)+" على "+nxt[1]:" · وصلت لآخر مستوى"}</div><div class="small" dir="rtl" style="margin-top:6px">مستوى السرعة: <b>${SPD[si][1]}</b> (أفضل تحدي 60 ثانية: ${t.best})</div><div class="small" dir="rtl" style="margin-top:4px">النقط = إجاباتك الصح + نقط الألعاب. الأوسمة بتتفتح لوحدها.</div><div class="bgrid">`;
  BADGES.forEach(b=>{const on=b[2](t);h+=`<div class="badge ${on?"on":""}" title="${b[1]}"><b>${b[0]}</b><span>${on?"✅":b[1]}</span></div>`});
  return h+`</div></div>`}
 /* ===== angry doctor (#7) ===== */
@@ -1647,7 +1694,7 @@ function labMockStart(){MK.qs=mockPick(MK.sj,MK.n);MK.ans={};MK.k=0;MK.phase="ru
 function mockView(){
  if(!MK)return `<div class="card center">اختار مادة الأول.</div>`;
  if(MK.phase==="setup"){const mx=qpool(MK.sj).length;
-  return `<div class="card"><h3 style="margin-top:0">📝 امتحان تجريبي · ${sname(MK.sj)}</h3><p class="small" dir="rtl">أسئلة من المادة دي بس، متوزعة على كل محاضراتها، وتتصحح في الآخر مع تحليل لكل محاضرة. معنديش مدة الامتحان الحقيقي ولا عدد أسئلته، فخليت الافتراضي 30 سؤال في 45 دقيقة وتقدر تغيّرهم لحد ما تعرف الصح.</p><div class="erow"><b>عدد الأسئلة</b><select id="mkn" class="chin">${[10,20,30,40,50,60].filter(x=>x<=mx).concat(mx<60&&[10,20,30,40,50,60].indexOf(mx)<0?[mx]:[]).map(x=>`<option ${x===MK.n?"selected":""}>${x}</option>`).join("")}</select></div><div class="erow"><b>المدة (دقيقة)</b><select id="mkm" class="chin">${[15,30,45,60,90,120].map(x=>`<option ${x===MK.min?"selected":""}>${x}</option>`).join("")}</select></div><button class="btn" onclick="labMockCfg()">ابدأ الامتحان</button></div>`}
+  return `<div class="card"><h3 style="margin-top:0">${ic('pencil')} امتحان تجريبي · ${sname(MK.sj)}</h3><p class="small" dir="rtl">أسئلة من المادة دي بس، متوزعة على كل محاضراتها، وتتصحح في الآخر مع تحليل لكل محاضرة. معنديش مدة الامتحان الحقيقي ولا عدد أسئلته، فخليت الافتراضي 30 سؤال في 45 دقيقة وتقدر تغيّرهم لحد ما تعرف الصح.</p><div class="erow"><b>عدد الأسئلة</b><select id="mkn" class="chin">${[10,20,30,40,50,60].filter(x=>x<=mx).concat(mx<60&&[10,20,30,40,50,60].indexOf(mx)<0?[mx]:[]).map(x=>`<option ${x===MK.n?"selected":""}>${x}</option>`).join("")}</select></div><div class="erow"><b>المدة (دقيقة)</b><select id="mkm" class="chin">${[15,30,45,60,90,120].map(x=>`<option ${x===MK.min?"selected":""}>${x}</option>`).join("")}</select></div><button class="btn" onclick="labMockCfg()">ابدأ الامتحان</button></div>`}
  if(MK.phase==="run"){const q=MK.qs[MK.k],left=Math.max(0,Math.ceil((MK.end-Date.now())/1000));
   let h=`<div class="card"><div class="ltop"><b>امتحان ${SUBJECTS[MK.sj].short}</b><span id="mktime" class="ltime">${pad2(Math.floor(left/60))+":"+pad2(left%60)}</span></div><div class="small">سؤال ${MK.k+1}/${MK.qs.length} · اتجاوب ${Object.keys(MK.ans).length}</div><div class="q">${q.q}</div>`;
   q.o.forEach((op,i)=>{h+=`<button class="opt ${MK.ans[MK.k]===i?"pk2":""}" onclick="labMockAns(${i})">${op}</button>`});
@@ -1742,8 +1789,8 @@ function errView(){
  if(ER.done&&ER.lid)return `<div class="card center"><div class="score-big">${ER.score}/${ER.it.length}</div><p><b>${ER.score===ER.it.length?"عينك ما بتفوتهاش حاجة 🕵️":ER.score>=7?"عين حلوة 👌":"محتاج تركّز أكتر في الأرقام 💪"}</b></p><p class="small" dir="rtl">الأخطاء المزروعة أرقام متغيرة بس في معلومات من المحاضرة دي.</p><button class="btn" onclick="labLecErrNew()">كمان مرة</button></div>`;
  if(ER.done)return `<div class="card center"><div class="score-big">${ER.score}/${ER.it.length}</div><p><b>${ER.score===ER.it.length?"عينك ما بتفوتهاش حاجة 🕵️":ER.score>=7?"عين حلوة 👌":"محتاج تركّز أكتر في الأرقام 💪"}</b></p><p class="small" dir="rtl">الأخطاء المزروعة هنا أرقام متغيرة بس (التطبيق بيبدّل رقم في معلومة من المحاضرة)، فدي بتدرّبك على حفظ الأرقام.</p><button class="btn" onclick="labErr('${ER.sj}')">كمان مرة</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`;
  const o=ER.it[ER.k];
- let h=`<div class="card">${ER.ans!==null&&ER.rs?`<img class="stk-react" src="${ER.rs}" alt="">`:""}<div class="ltop"><b>🕵️ امسك الغلطة${ER.lid?"":" · "+SUBJECTS[ER.sj].short}</b><span class="small">${ER.k+1}/${ER.it.length}</span></div><div class="small">${ER.lid?"":DATA[o.c.lid].lec}</div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b>: ${ER.ans===null?(o.pl?o.pl.html.replace(/<\/?mark>/g,""):o.c.b):(o.pl?o.pl.html:o.c.b)}</div>`;
- if(ER.ans===null)h+=`<div class="tn2"><button class="btn" onclick="labErrAns(0)">✔ المعلومة صح</button><button class="btn ghost" onclick="labErrAns(1)">🔎 فيها غلط</button></div>`;
+ let h=`<div class="card">${ER.ans!==null&&ER.rs?`<img class="stk-react" src="${ER.rs}" alt="">`:""}<div class="ltop"><b>${ic('mistake')} امسك الغلطة${ER.lid?"":" · "+SUBJECTS[ER.sj].short}</b><span class="small">${ER.k+1}/${ER.it.length}</span></div><div class="small">${ER.lid?"":DATA[o.c.lid].lec}</div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b>: ${ER.ans===null?(o.pl?o.pl.html.replace(/<\/?mark>/g,""):o.c.b):(o.pl?o.pl.html:o.c.b)}</div>`;
+ if(ER.ans===null)h+=`<div class="tn2"><button class="btn" onclick="labErrAns(0)">${ic('check')} المعلومة صح</button><button class="btn ghost" onclick="labErrAns(1)">${ic('mistake')} فيها غلط</button></div>`;
  else{const ok=(ER.ans===1)===!!o.pl;h+=`<div class="fb ${ok?"ok":"bad"}" dir="rtl">${ok?"✅ ":"❌ "}<br>${o.pl?"فيها غلطة مزروعة: الرقم اتغير من <b>"+o.pl.was+"</b> إلى <b>"+o.pl.now+"</b>.":"المعلومة دي سليمة ومتغيرتش."}</div><div class="small" dir="ltr" style="text-align:left;margin:6px 0">الأصل من السلايد: ${o.c.b}</div><button class="btn" onclick="labErrNext()">${ER.k>=ER.it.length-1?"النتيجة":"التالي"}</button>`}
  return h+`</div>`}
 window.labErrAns=function(a){const o=ER.it[ER.k];ER.ans=a;const okk=(a===1)===!!o.pl;ER.say=okk?LG.err("r"):(o.pl?LG.err("m"):LG.err("f"));ER.rs=okk?stkPick(true):stkAny();if(okk){ER.score++;addXP(1)}logAct("f",(a===1)===!!o.pl,o.c.lid);render()};
@@ -2051,7 +2098,7 @@ window.labLecTb=function(lid){
  <p class="small">${nx?"البوس بيتفتح بعد ما تعدّي امتحان الدكتور "+TB_OPEN+"%، وبعدها لازم تعدّيه بالدرجة الكاملة ("+TB_NEED+"%، يعني كل الأسئلة صح) علشان المحاضرة اللي بعدها تتفتح.":"محاضرة أخيرة في المادة: بعد الدكتور 85% عدّيه بالدرجة الكاملة عشان تتحسب مكتملة."}</p>
  ${forgot?`<p class="small">🧠 البوس فاكر ${forgot} مفهوم غلطت فيهم قبل كده، وهيرجعهملك الأول.</p>`:""}
  <p><b>${got?"✅ عدّيت البوس":old?"✅ البوس محسوب (كنت مخلّص المحاضرة قبل التحديث)":"❌ لسّا ما عدّيتوش"}</b> · امتحان الدكتور: <b>${q}%</b></p>
- ${q<TB_OPEN?`<div class="fb bad" dir="rtl">🔒 عدّي الدكتور ${TB_OPEN}% الأول (دلوقتي ${q}%) وبعدها البوس يتفتح.</div><button class="btn" disabled style="opacity:.5">ابدأ البوس 👹 (مقفول)</button>`:(old&&!got?"":`<button class="btn" onclick="labTbBoss('${lid}')">${got?"العب تاني":"ابدأ البوس 👹"}</button>`)}</div>`};
+ ${q<TB_OPEN?`<div class="fb bad" dir="rtl">${ic("lock")} عدّي الدكتور ${TB_OPEN}% الأول (دلوقتي ${q}%) وبعدها البوس يتفتح.</div><button class="btn" disabled style="opacity:.5">ابدأ البوس 👹 (مقفول)</button>`:(old&&!got?"":`<button class="btn" onclick="labTbBoss('${lid}')">${got?"العب تاني":"ابدأ البوس 👹"}</button>`)}</div>`};
 function tbView(){
  if(!TB||!TB.it.length)return `<div class="card center" dir="rtl">مافيش شروحات كفاية في المحاضرة دي.</div>`;
  if(TB.done){const n=TB.it.length,p=Math.round(TB.score*100/n),pass=p>=TB_NEED,L=builtLecs(TB.lid.replace(/\d+$/,"")),nx=L[L.indexOf(TB.lid)+1];
@@ -2060,7 +2107,7 @@ function tbView(){
   ${pass?(nx?(qOk?`<p class="small">🔓 المحاضرة اللي بعدها اتفتحت.</p>`:`<p class="small">لسّا محتاج امتحان الدكتور ${TB_NEED}% عشان المحاضرة اللي بعدها تتفتح.</p>`):""):""}
   ${pass?"":`<button class="btn" onclick="labTbBoss('${TB.lid}')">جرّب تاني 👹</button>`}<button class="btn ghost" onclick="TB=null;setTab('learn')">رجوع للمحاضرة</button></div>`}
  const o=TB.it[TB.k];
- let h=`<div class="card"><div class="ltop"><b>👹 البوس</b><span class="small">${TB.k+1}/${TB.it.length}</span></div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b></div><p class="small" dir="rtl">أنهي شرح من التلاتة هو الصح؟</p>`;
+ let h=`<div class="card"><div class="ltop"><b>${ic('boss')} البوس</b><span class="small">${TB.k+1}/${TB.it.length}</span></div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b></div><p class="small" dir="rtl">أنهي شرح من التلاتة هو الصح؟</p>`;
  o.opts.forEach((p,i)=>{let cls="btn ghost";if(TB.ans!==null){if(p.ok)cls="btn tb-ok";else if(i===TB.ans)cls="btn tb-bad"}
   h+=`<button class="${cls} tb-opt" dir="ltr" ${TB.ans!==null?"disabled":""} onclick="labTbAns(${i})">${TB.ans===null?p.html.replace(/<\/?mark>/g,""):p.html}</button>`;
   /* The revealed answer keeps its full bilingual line: neutral colour, and direction from its own
@@ -2089,10 +2136,10 @@ window.labOffRefresh=async function(){const o=document.getElementById("offres");
 window.__s2=function(){return{CH:CH,MK:MK,DR:DR,ER:ER,ST:ST}};
 /* ===== hub additions + router ===== */
 function hub2(){
- let h=`<div class="card lab-doc"><h3 style="margin-top:0">👨‍⚕️ الدكتور الغاضب · امتحان شفهي</h3><p class="small" dir="rtl">دكتور عصبي بيسألك 8 أسئلة تسميع من المادة. اكتب إجابتك والدكتور هوّ اللي يصحح (بالكلمات المفتاحية) ويرد عليك بروست، ومزاجه بيتغير حسب أدائك.</p>${subjBtns("labDoc")}</div>`;
- h+=`<div class="card lab-mock"><h3 style="margin-top:0">📝 امتحان تجريبي لكل مادة</h3><p class="small" dir="rtl">امتحان مؤقت من أسئلة المادة بس، وتحليل لكل محاضرة في الآخر. اختار المادة:</p>${subjBtns("labMockSetup")}</div>`;
- h+=`<div class="card lab-err"><h3 style="margin-top:0">🕵️ مناظرة: امسك الغلطة</h3><p class="small" dir="rtl">معلومة من السلايدات، ساعات بتتغير فيها رقم عمدًا. قول صح ولا فيها غلط.</p>${subjBtns("labErr")}</div>`;
-  h+=`<div class="card lab-off"><h3 style="margin-top:0">📴 جاهز أوفلاين؟</h3><p class="small" dir="rtl">افحص إن التطبيق متخزن على موبايلك ويشتغل من غير نت. التحديث بيحتاج نت.</p><div class="tn2"><button class="btn" onclick="labOffCheck()">افحص</button><button class="btn ghost" onclick="labOffRefresh()">حدّث التخزين</button></div><div id="offres"></div></div>`;
+ let h=`<div class="card lab-doc"><h3 style="margin-top:0">${ic('pill')} الدكتور الغاضب · امتحان شفهي</h3><p class="small" dir="rtl">دكتور عصبي بيسألك 8 أسئلة تسميع من المادة. اكتب إجابتك والدكتور هوّ اللي يصحح (بالكلمات المفتاحية) ويرد عليك بروست، ومزاجه بيتغير حسب أدائك.</p>${subjBtns("labDoc")}</div>`;
+ h+=`<div class="card lab-mock"><h3 style="margin-top:0">${ic('pencil')} امتحان تجريبي لكل مادة</h3><p class="small" dir="rtl">امتحان مؤقت من أسئلة المادة بس، وتحليل لكل محاضرة في الآخر. اختار المادة:</p>${subjBtns("labMockSetup")}</div>`;
+ h+=`<div class="card lab-err"><h3 style="margin-top:0">${ic('mistake')} مناظرة: امسك الغلطة</h3><p class="small" dir="rtl">معلومة من السلايدات، ساعات بتتغير فيها رقم عمدًا. قول صح ولا فيها غلط.</p>${subjBtns("labErr")}</div>`;
+  h+=`<div class="card lab-off"><h3 style="margin-top:0">${ic('offline')} جاهز أوفلاين؟</h3><p class="small" dir="rtl">افحص إن التطبيق متخزن على موبايلك ويشتغل من غير نت. التحديث بيحتاج نت.</p><div class="tn2"><button class="btn" onclick="labOffCheck()">افحص</button><button class="btn ghost" onclick="labOffRefresh()">حدّث التخزين</button></div><div id="offres"></div></div>`;
  return h}
 function s2hdr(t){hdr.innerHTML=`<button class="back" onclick="goLab()">&#8592; المعمل</button><div class="hrow"><h1>${t}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p></p>`}
 function s2render(){const c=cur;
@@ -2147,7 +2194,7 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   return ids.slice(0,3).map(id=>id==="word"?{id:id,w:pickWord()}:{id:id})}
  function prizeLine(p){const d=PR[p.id];return p.id==="word"&&p.w?`<div style="font-size:19px;font-weight:800;direction:ltr">${p.w}</div><div style="font-size:17px">${GLOS[p.w][0]}</div>${GLOS[p.w][1]?`<div style="color:var(--muted);font-size:13px;direction:ltr">${GLOS[p.w][1]}</div>`:""}`:`<div style="font-size:18px;font-weight:800">${d.t}</div><div style="color:var(--muted);font-size:13px;margin-top:4px">${d.d}</div>`}
  function foot(){const c=C(),have=Object.keys(c.got).filter(x=>GLOS[x]).length;return `<div style="margin-top:12px;font-size:12.5px;color:var(--muted)">⭐ ${c.xp} XP${x2()?" · ×2 شغال":""} · 🛡️ ${c.prot} · 💡 ${c.hint} · 📖 ${have}/${terms().length} · أيام ورا بعض: ${c.streak}</div>`}
- function done(p,fresh){const d=PR[p.id];ovOpen("chestov",`<h3>🎁 صندوق النهارده</h3><div class="big">${d.e}</div>${prizeLine(p)}${fresh?"":`<div style="font-size:12px;color:var(--muted);margin-top:6px">دا اللي اخترته النهارده</div>`}${foot()}<button class="fb" onclick="ovClose('chestov')">تمام</button>`)}
+ function done(p,fresh){const d=PR[p.id];ovOpen("chestov",`<h3>${ic('gift')} صندوق النهارده</h3><div class="big">${d.e}</div>${prizeLine(p)}${fresh?"":`<div style="font-size:12px;color:var(--muted);margin-top:6px">دا اللي اخترته النهارده</div>`}${foot()}<button class="fb" onclick="ovClose('chestov')">تمام</button>`)}
  window.chestClaim=function(i){const c=C(),o=window.__chOpts;if(!o||c.last===dkey())return;const p=o[i],t=dkey(),y=dback(1);
   if(c.last===y)c.streak++;else if(c.last===dback(2)&&c.prot>0){c.prot--;c.streak++}else c.streak=1;
   c.last=t;c.n++;c.pick=p;
@@ -2157,9 +2204,9 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   if(c.last===t&&!c.pick&&c.today&&GLOS[c.today])c.pick={id:"word",w:c.today};
   if(c.last===t&&c.pick){done(c.pick,false);return}
   const o=window.__chOpts=roll();
-  ovOpen("chestov",`<h3>🎁 صندوق النهارده</h3><div style="color:var(--muted);margin-bottom:10px">اختار واحدة من التلاتة</div>${o.map((p,i)=>`<button class="chpick" onclick="chestClaim(${i})"><span class="big" style="font-size:34px">${p.id==="word"?"📖":PR[p.id].e}</span><b>${PR[p.id].t}</b></button>`).join("")}${foot()}<button class="fb" onclick="ovClose('chestov')">بعدين</button>`)};
+  ovOpen("chestov",`<h3>${ic('gift')} صندوق النهارده</h3><div style="color:var(--muted);margin-bottom:10px">اختار واحدة من التلاتة</div>${o.map((p,i)=>`<button class="chpick" onclick="chestClaim(${i})"><span class="big" style="font-size:34px">${p.id==="word"?"📖":PR[p.id].e}</span><b>${PR[p.id].t}</b></button>`).join("")}${foot()}<button class="fb" onclick="ovClose('chestov')">بعدين</button>`)};
  HTB.push(function(){const c=C(),open=c.last!==dkey();
-  return `<button class="chest${open?" pulse":""}" onclick="chestOpen()"><span class="em">🎁</span>صندوق اليوم<small>${open?"جاهز · اختار جايزة":"اتفتح ✓ · "+c.streak+" يوم"} · ⭐ ${c.xp}${x2()?" ×2":""}</small></button>`});
+  return `<button class="chest${open?" pulse":""}" onclick="chestOpen()"><span class="em">${ic('gift')}</span>صندوق اليوم<small>${open?"جاهز · اختار جايزة":"اتفتح ✓ · "+c.streak+" يوم"} · ${ic('star')} ${c.xp}${x2()?" ×2":""}</small></button>`});
  /* XP hooks */
  (function(){
   const oa=window.ans;if(oa)window.ans=function(sid,i){const q=DATA[sid].quiz[qi],was=qlock;oa(sid,i);if(!was&&q&&i===q.a)addXP(10)};
@@ -2194,14 +2241,14 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
  window.dexOpen=function(){
   const L=lids(),T=termsFor();let n=0;
   const cards=L.map(function(lid){const dn=window.lecDone(lid),m=/^([a-z]+)(\d+)$/.exec(lid),sj=SUBJECTS[m[1]]?(SUBJECTS[m[1]].short||m[1]):m[1];if(dn)n++;
-   return `<button class="dxc ${dn?"on":"off"}" ${dn?`onclick="dexCard('${lid}')"`:""}><span class="dxi">${dn?"🧬":"🔒"}</span><b>${sj} ${m[2]}</b><small>${dn?T[lid].length+" كلمات":"خلّص المحاضرة"}</small></button>`}).join("");
+   return `<button class="dxc ${dn?"on":"off"}" ${dn?`onclick="dexCard('${lid}')"`:""}><span class="dxi">${dn?ic("check"):ic("lock")}</span><b>${sj} ${m[2]}</b><small>${dn?T[lid].length+" كلمات":"خلّص المحاضرة"}</small></button>`}).join("");
   const c=S.chest,w=c?Object.keys(c.got).filter(k=>GLOS[k]).length:0;
-  ovOpen("dexov",`<h3>🧬 Radi-dex</h3><div style="font-size:14px;color:var(--muted);margin-bottom:8px">كارت لكل محاضرة بتخلصها · ${n} من ${L.length} · كلمات الصندوق: ${w}</div><div class="dxg">${cards}</div><button class="fb" onclick="ovClose('dexov')">قفل</button>`);
+  ovOpen("dexov",`<h3>${ic('dna')} Radi-dex</h3><div style="font-size:14px;color:var(--muted);margin-bottom:8px">كارت لكل محاضرة بتخلصها · ${n} من ${L.length} · كلمات الصندوق: ${w}</div><div class="dxg">${cards}</div><button class="fb" onclick="ovClose('dexov')">قفل</button>`);
  };
  window.dexCard=function(lid){const T=termsFor()[lid],d=DATA[lid];
-  ovOpen("dexov",`<h3>🧬 ${d.name}</h3><div style="font-size:13px;color:var(--muted);margin-bottom:8px;direction:ltr">${d.lec}</div>${T.map(k=>`<div class="dxt"><b style="direction:ltr;display:block">${k}</b>${GLOS[k][0]}<small style="display:block;direction:ltr;color:var(--muted)">${GLOS[k][1]||""}</small></div>`).join("")||"مافيش كلمات"}<button class="fb" onclick="dexOpen()">رجوع</button>`)};
+  ovOpen("dexov",`<h3>${ic('dna')} ${d.name}</h3><div style="font-size:13px;color:var(--muted);margin-bottom:8px;direction:ltr">${d.lec}</div>${T.map(k=>`<div class="dxt"><b style="direction:ltr;display:block">${k}</b>${GLOS[k][0]}<small style="display:block;direction:ltr;color:var(--muted)">${GLOS[k][1]||""}</small></div>`).join("")||"مافيش كلمات"}<button class="fb" onclick="dexOpen()">رجوع</button>`)};
  HTB.push(function(){const L=lids();let n=0;L.forEach(l=>{if(window.lecDone(l))n++});
-  return `<button class="dexbtn" onclick="dexOpen()"><span class="em">🧬</span>Radi-dex<small>${n} من ${L.length} كارت</small></button>`});
+  return `<button class="dexbtn" onclick="dexOpen()"><span class="em">${ic('cards')}</span>Radi-dex<small>${n} من ${L.length} كارت</small></button>`});
 })();
 /*END*/
 
@@ -2227,7 +2274,7 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   const bs=[...document.querySelectorAll("#weakov .opt")];bs.forEach((b,j)=>{b.disabled=true;if(j===it.a)b.classList.add("ok");else if(j===i)b.classList.add("bad")});
   setTimeout(function(){if(!W)return;W.lock=false;W.k++;show()},ok?550:1300)};
  function fin(){clearInterval(tmr);const w=W;W=null;if(!w)return;const n=w.k;
-  ovOpen("weakov",`<h3>⏱️ خلصت</h3><div class="big">${w.c}/${w.q.length}</div><div style="color:var(--muted);font-size:13px">جاوبت ${n} سؤال${w.c===w.q.length?" · كلهم صح":""}</div>${w.miss.length?`<div style="text-align:right;margin-top:10px;font-weight:700">اللي غلطت فيه:</div>`+w.miss.map(it=>`<div class="dxt" style="direction:ltr;text-align:left">${it.q}<br><b>✔ ${it.o[it.a]}</b></div>`).join(""):""}<button class="fb" onclick="weakStart()">كمان مرة</button> <button class="fb" style="background:#64748b" onclick="ovClose('weakov')">قفل</button>`)}
+  ovOpen("weakov",`<h3>⏱️ خلصت</h3><div class="big">${w.c}/${w.q.length}</div><div style="color:var(--muted);font-size:13px">جاوبت ${n} سؤال${w.c===w.q.length?" · كلهم صح":""}</div>${w.miss.length?`<div style="text-align:right;margin-top:10px;font-weight:700">اللي غلطت فيه:</div>`+w.miss.map(it=>`<div class="dxt" style="direction:ltr;text-align:left">${it.q}<br><b>${ic('check')} ${it.o[it.a]}</b></div>`).join(""):""}<button class="fb" onclick="weakStart()">كمان مرة</button> <button class="fb" style="background:#64748b" onclick="ovClose('weakov')">قفل</button>`)}
  window.weakStart=function(){const p=pick();if(!p.q.length)return;
   W={q:p.q,k:0,c:0,miss:[],lock:false,end:Date.now()+60000};clearInterval(tmr);tmr=setInterval(tick,250);
   const note=p.fill?`<div style="font-size:12.5px;color:var(--muted);margin:8px 0">عندك ${p.weak} سؤال ضعيف متسجل. كملنا ${p.fill} من أسئلة عشوائية.</div>`:`<div style="font-size:12.5px;color:var(--muted);margin:8px 0">10 أسئلة من أضعف أسئلتك.</div>`;
@@ -2235,9 +2282,9 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
  window.__weakGo=function(){if(!W)return;W.end=Date.now()+60000;show()};
  window.weakStop=function(){clearInterval(tmr);W=null;ovClose("weakov")};
  HTB.push(function(){const srs=(S.lab&&S.lab.srs)||{};let n=0;for(const k in srs)if(srs[k].w>0)n++;
-  return `<button class="weakbtn" onclick="weakStart()"><span class="em">⏱️</span>أضعف 10<small>${n?n+" سؤال ضعيف":"عشوائي لحد ما تغلط"}</small></button>`});
+  return `<button class="weakbtn" onclick="weakStart()"><span class="em">${ic('timer')}</span>أضعف 10<small>${n?n+" سؤال ضعيف":"عشوائي لحد ما تغلط"}</small></button>`});
  HTB.push(function(){const b=window.bossStat?window.bossStat():{n:0,lec:0,sub:0};
-  return `<button class="weakbtn" onclick="goLabTo('lab:boss')"><span class="em">👹</span>البوس<small>${b.n?b.n+" غلطة من "+b.lec+" محاضرة":"مافيش غلطات لسه"}</small></button>`});
+  return `<button class="weakbtn" onclick="goLabTo('lab:boss')"><span class="em">${ic('boss')}</span>البوس<small>${b.n?b.n+" غلطة من "+b.lec+" محاضرة":"مافيش غلطات لسه"}</small></button>`});
 })();
 /*END*/
 
@@ -2249,10 +2296,10 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   let rows="";
   ['ct','bio','np','photo','tech'].forEach(function(sj){const d=SUBJECTS[sj];let cells="";
    d.titles.forEach(function(t,i){const lid=sj+(i+1);if(!DATA[lid]){cells+=`<span class="hcell" style="background:#f1f5f9;opacity:.5">${i+1}</span>`;return}
-    const s=stat(lid);if(window.lecLocked(lid)){cells+=`<span class="hcell" style="background:#e2e8f0;opacity:.6">🔒</span>`;return}cells+=`<button class="hcell" style="background:${col(s)}" onclick="ovClose('heatov');goLec('${lid}')" aria-label="${d.short} ${i+1}">${i+1}</button>`});
+    const s=stat(lid);if(window.lecLocked(lid)){cells+=`<span class="hcell" style="background:#e2e8f0;opacity:.6">${ic("lock")}</span>`;return}cells+=`<button class="hcell" style="background:${col(s)}" onclick="ovClose('heatov');goLec('${lid}')" aria-label="${d.short} ${i+1}">${i+1}</button>`});
    rows+=`<div class="hrow2"><b>${d.short||sj}</b><div class="hcells">${cells}</div></div>`});
-  ovOpen("heatov",`<h3>🌡️ خريطة قوتك</h3><div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">اللون من إجاباتك المسجلة في الدكتور والأسئلة: أخضر = بتجاوب صح، أحمر = بتغلط، رمادي = لسّا مافيش إجابات. دوس على رقم يفتح المحاضرة.</div>${rows}<div style="display:flex;gap:8px;justify-content:center;font-size:11.5px;margin-top:10px"><span class="hcell sm" style="background:#e2e8f0"></span>مفيش <span class="hcell sm" style="background:hsl(0,70%,66%)"></span>ضعيف <span class="hcell sm" style="background:hsl(60,70%,66%)"></span>نص نص <span class="hcell sm" style="background:hsl(120,70%,62%)"></span>جوي</div><button class="fb" onclick="ovClose('heatov')">قفل</button>`)};
- HTB.push(function(){return `<button class="heatbtn" onclick="heatOpen()"><span class="em">🌡️</span>خريطة قوتك<small>لون لكل محاضرة</small></button>`});
+  ovOpen("heatov",`<h3>${ic('heat')} خريطة قوتك</h3><div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">اللون من إجاباتك المسجلة في الدكتور والأسئلة: أخضر = بتجاوب صح، أحمر = بتغلط، رمادي = لسّا مافيش إجابات. دوس على رقم يفتح المحاضرة.</div>${rows}<div style="display:flex;gap:8px;justify-content:center;font-size:11.5px;margin-top:10px"><span class="hcell sm" style="background:#e2e8f0"></span>مفيش <span class="hcell sm" style="background:hsl(0,70%,66%)"></span>ضعيف <span class="hcell sm" style="background:hsl(60,70%,66%)"></span>نص نص <span class="hcell sm" style="background:hsl(120,70%,62%)"></span>جوي</div><button class="fb" onclick="ovClose('heatov')">قفل</button>`)};
+ HTB.push(function(){return `<button class="heatbtn" onclick="heatOpen()"><span class="em">${ic('heat')}</span>خريطة قوتك<small>لون لكل محاضرة</small></button>`});
 })();
 /*END*/
 
@@ -2387,9 +2434,9 @@ function ensureDom(){
  var css=document.createElement("style");
  css.textContent="#pm-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;max-width:46vw;height:28px;padding:0 9px;border:0;border-radius:999px;background:#3b2f8f;color:#fff;font:700 11.5px/1 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;vertical-align:middle}#pm-pill.pm-hide{display:none}"+"#pm-pill.pm-bub{position:fixed;width:58px;height:58px;border-radius:50%;padding:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:800 12.5px/1.05 inherit;box-shadow:0 8px 22px rgba(40,20,120,.38);z-index:900;touch-action:none;user-select:none;-webkit-user-select:none}"+"#pm-pill.pm-bub .pm-ic{font-size:15px;line-height:1}"+"#pm-pill.pm-bub .pm-t{font-variant-numeric:tabular-nums;letter-spacing:.2px}"+"#pm-pill.pm-bub.pm-idle{background:#6d5bd0;opacity:.94}"+"#pm-pill.pm-bub.brk{background:#166534}"
  +"#pm-pill.brk{background:#166534}#pm-pill.offer{background:#5b4bc4;animation:pmPulse 2s infinite}@keyframes pmPulse{50%{box-shadow:0 0 0 8px rgba(91,75,196,.18)}}"
- +"#hdr .hrow{flex-wrap:nowrap;align-items:center}"+"#hdr .hrow h1{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"+"#hdr .hrow>span{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-width:0}"+"#pm-panel{position:fixed;bottom:62px;left:50%;transform:translateX(-50%);z-index:991;width:min(330px,92vw);background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(30,10,90,.28);padding:16px 18px;font-family:inherit;direction:rtl;color:#1e293b}"
- +"#pm-panel h3{margin:0 0 2px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}"
- +"#pm-panel .pm-x{border:0;background:none;font-size:18px;color:#94a3b8;cursor:pointer}"
+ +"#hdr .hrow{flex-wrap:nowrap;align-items:center}"+"#hdr .hrow h1{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"+"#hdr .hrow>span{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-width:0}"+"#pm-bd{position:fixed;inset:0;background:rgba(17,12,45,.58);z-index:990;display:none;touch-action:none;-webkit-tap-highlight-color:transparent}"+"#pm-panel{box-shadow:0 18px 60px rgba(20,10,60,.45);border:1px solid #ece8fb}"+"#pm-panel{position:fixed;bottom:62px;left:50%;transform:translateX(-50%);z-index:991;width:min(330px,92vw);background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(30,10,90,.28);padding:16px 18px;font-family:inherit;direction:rtl;color:#1e293b}"
+ +"#pm-panel h3{margin:0 0 6px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid #eef0f6;min-height:26px}"+"#pm-panel h3 .pm-title{display:flex;align-items:center;gap:6px;min-width:0;font-weight:800}"+"#pm-panel h3 .pm-lec{display:none}"
+ +"#pm-panel .pm-x{border:0;background:#f1f5f9;border-radius:50%;width:28px;height:28px;line-height:1;font-size:16px;color:#475569;cursor:pointer;flex:0 0 auto;display:flex;align-items:center;justify-content:center}"
  +"#pm-panel .pm-lec{font-size:12px;color:#94a3b8;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}"
  +"#pm-panel .pm-time{font-size:44px;font-weight:800;text-align:center;color:#5b4bc4;direction:ltr;margin:6px 0 2px;letter-spacing:1px}"
  +"#pm-panel .pm-time.brk{color:#16a34a}"
@@ -2406,6 +2453,11 @@ function ensureDom(){
  document.head.appendChild(css);
  var pill=document.createElement("button");pill.type="button";pill.id="pm-pill";pill.style.display="none";
  pill.onclick=function(){if(pill.classList.contains("pm-bub"))return;togglePanel()};pillEl=pill;pmDrag();pmPlace();
+ var bd=document.createElement("div");bd.id="pm-bd";document.body.appendChild(bd);
+ /* a tap anywhere outside the panel closes it, and that tap is consumed: it never reaches
+    the page underneath, so it cannot scroll, open a card or hit the bubble. */
+ (function(){function away(e){try{if(e){if(e.cancelable)e.preventDefault();e.stopPropagation()}}catch(x){}togglePanel(false)}
+  bd.addEventListener("pointerdown",away);bd.addEventListener("touchstart",away,{passive:false});bd.addEventListener("click",function(e){try{e.preventDefault();e.stopPropagation()}catch(x){}});bd.addEventListener("touchmove",function(e){try{e.preventDefault()}catch(x){}},{passive:false});})();
  var panel=document.createElement("div");panel.id="pm-panel";panel.style.display="none";
  root.appendChild(panel);
  return true;
@@ -2437,9 +2489,13 @@ function togglePause(){
 function stopAll(){st=null;lastKey="";try{localStorage.removeItem(PK)}catch(e){}paint()}
 function togglePanel(forceOpen){
  if(!ensureDom())return;
- var p=$("pm-panel");
- var open=forceOpen===true?true:(p.style.display==="none");
- p.style.display=open?"block":"none";paint();
+ var p=$("pm-panel"),bd=$("pm-bd");
+ var open=forceOpen===true?true:(forceOpen===false?false:(p.style.display==="none"));
+ p.style.display=open?"block":"none";
+ if(bd)bd.style.display=open?"block":"none";
+ /* opening and closing only show or hide: the lecture, its tab and its scroll stay exactly as
+    they were, so closing the panel never moves him */
+ paint();
 }
 window.pomoOpen=togglePanel;
 function lecTitle(){
@@ -2466,21 +2522,21 @@ function paint(){
   if(inLec){
    /* idle inside a lecture: the bubble stays put, showing the length of a focus round */
    pill.className="pm-bub pm-idle";
-   pill.innerHTML='<span class="pm-ic">🍅</span><span class="pm-t">'+mmss(FOCUS)+'</span>';
+   pill.innerHTML='<span class="pm-ic">'+ic('tomato')+'</span><span class="pm-t">'+mmss(FOCUS)+'</span>';
    pill.style.display="flex";pmPlace();
   }else{pill.style.display="none";pill.className="";pmRestoreTomato()}
  }else{
   pill.style.display=inLec?"flex":"inline-flex";
   if(inLec){
-   var ic=st.mode==="focus"?(st.paused?"⏸️":"🍅"):(st.mode==="short"?"☕":"🛋️");
+   var bIc=st.mode==="focus"?(st.paused?ic('pause'):ic('tomato')):(st.mode==="short"?ic('coffee'):ic('rest'));
    pill.className="pm-bub"+(st.mode==="focus"?"":" brk");
-   pill.innerHTML='<span class="pm-ic">'+ic+'</span><span class="pm-t">'+mmss(left())+'</span>';
+   pill.innerHTML='<span class="pm-ic">'+bIc+'</span><span class="pm-t">'+mmss(left())+'</span>';
   }else{pill.className=st.mode==="focus"?"":"brk";pill.textContent=pillTxt()}
   pmPlace();
  }
  if(!open)return;
  if(!st){
-   p.innerHTML='<h3>🍅 بومودورو <button class="pm-x" onclick="pomoOpen()">✕</button></h3>'
+   p.innerHTML='<h3><span class="pm-title">'+ic('tomato')+' بومودورو</span><button class="pm-x" onclick="pomoOpen()" aria-label="close">'+ic('close')+'</button></h3>'
    +'<div class="pm-time">25:00</div><div class="pm-sub">جاهز؟ ابدأ أول جولة تركيز وخلي الموبايل بعيد عنك 💪</div>'
    +'<div class="pm-rounds"><i></i><i></i><i></i><i></i></div>'
    +'<div class="pm-btns"><button class="pm-main" id="pm-start">ابدأ التركيز</button></div>'
@@ -2492,7 +2548,7 @@ function paint(){
  var dots="";for(var i=1;i<=ROUNDS;i++)dots+='<i class="'+(i<=st.round?"on":"")+'"></i>';
  var sub=st.mode==="focus"?(st.paused?"متوقف مؤقتًا ⏸️":"وقت تركيز — الموبايل بعيد عنك دلوقتي 💪"):(st.mode==="short"?"راحة — خد نفسك ☕ بعد الراحة بتبدأ جولة جديدة لوحدها":"راحة طويلة — استحقيتها 🌟");
  var mainBtn=brk?'<button class="pm-main brk" id="pm-now">ابدأ الجولة دلوقتي</button>':'<button class="pm-main" id="pm-pause">'+(st.paused?"متابعة":"إيقاف مؤقت")+"</button>";
- p.innerHTML='<h3>🍅 بومودورو <span class="pm-lec">'+(st.lec||"")+'</span><button class="pm-x" onclick="pomoOpen()">✕</button></h3>'
+ p.innerHTML='<h3><span class="pm-title">'+ic('tomato')+' بومودورو</span><button class="pm-x" onclick="pomoOpen()" aria-label="close">'+ic('close')+'</button></h3>'
  +'<div class="pm-time'+(brk?" brk":"")+'">'+mmss(left())+'</div>'
  +'<div class="pm-sub">'+sub+'</div>'
  +'<div class="pm-rounds">'+dots+'</div>'
@@ -2917,7 +2973,7 @@ function srchMark(snip,toks){
 }
 function srchCard(subj){
  var on=SRCH.subj===subj;
- return '<div class="srchcard"><div class="srchbox"><span class="sic">🔎</span><input id="srchq" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search notes &amp; questions · دوّر في المادة" value="'+(on?srchEsc(SRCH.q):"")+'" aria-label="Search this subject"><button class="srchclr" type="button" onclick="srchClear(\''+subj+'\')" aria-label="Clear">✕</button></div><div id="srchres"></div></div>';
+ return '<div class="srchcard"><div class="srchbox"><span class="sic">'+ic('search')+'</span><input id="srchq" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search notes &amp; questions · دوّر في المادة" value="'+(on?srchEsc(SRCH.q):"")+'" aria-label="Search this subject"><button class="srchclr" type="button" onclick="srchClear(\''+subj+'\')" aria-label="Clear">'+ic('close')+'</button></div><div id="srchres"></div></div>';
 }
 window.srchClear=function(subj){
  SRCH={subj:subj,q:""};

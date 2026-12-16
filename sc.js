@@ -1,3 +1,4 @@
+var ICO=function(n){try{return (window.ic&&window.ic(n))||''}catch(e){return ''}};
 const SC_ABBR={
  np4:[["SA","Specific Activity"]],
  np10:[["PET","Positron Emission Tomography"],["FDG","Fluorodeoxyglucose"]],
@@ -181,24 +182,24 @@ function scData(sid){
 
 function scMne(sid){
  const m=SC_MNE[sid];if(!m||!m.length)return "";
- return `<div class="card"><div class="ntier" style="margin-top:0">🧠 حيل للحفظ · Memory tricks</div>`+m.map((x,i)=>`<div class="note t2"><div class="nq"><span class="nn">${i+1}</span>${x[0]}</div><div dir="ltr" style="text-align:left;margin:4px 0;padding:6px 8px;border-radius:8px;background:rgba(255,200,0,.14);font-weight:700">${x[1]}</div><div class="na">${x[2]}</div></div>`).join("")+`</div>`;
+ return `<div class="card"><div class="ntier" style="margin-top:0">${ICO('bulb')} حيل للحفظ · Memory tricks</div>`+m.map((x,i)=>`<div class="note t2"><div class="nq"><span class="nn">${i+1}</span>${x[0]}</div><div dir="ltr" style="text-align:left;margin:4px 0;padding:6px 8px;border-radius:8px;background:rgba(255,200,0,.14);font-weight:700">${x[1]}</div><div class="na">${x[2]}</div></div>`).join("")+`</div>`;
 }
 
 function shortcuts(sid){
  const r=scData(sid);
- let h=`<div class="card"><div dir="rtl" style="text-align:right"><b>⚡ اختصارات المحاضرة · Shortcuts</b><div class="small">كل اللي محتاجه تراجع بيه بسرعة قبل الامتحان: حيل للحفظ، أرقام وقواعد، اختصارات المصطلحات، وكل الكلمات المفتاحية. كله مجمّع من المحاضرة نفسها.</div></div></div>`;
+ let h=`<div class="card"><div dir="rtl" style="text-align:right"><b>${ICO('bolt')} اختصارات المحاضرة · Shortcuts</b><div class="small">كل اللي محتاجه تراجع بيه بسرعة قبل الامتحان: حيل للحفظ، أرقام وقواعد، اختصارات المصطلحات، وكل الكلمات المفتاحية. كله مجمّع من المحاضرة نفسها.</div></div></div>`;
  h+=scMne(sid);
  if(r.abbr.length){
-  h+=`<div class="card"><div class="ntier" style="margin-top:0">🔤 اختصارات المصطلحات · Abbreviations</div>`+r.abbr.map(x=>`<div class="nterm"><b>${x.a}</b> = ${x.f}</div>`).join("")+`</div>`;
+  h+=`<div class="card"><div class="ntier" style="margin-top:0">${ICO('book')} اختصارات المصطلحات · Abbreviations</div>`+r.abbr.map(x=>`<div class="nterm"><b>${x.a}</b> = ${x.f}</div>`).join("")+`</div>`;
  }
  if(r.facts.length){
-  h+=`<div class="card"><div class="ntier" style="margin-top:0">🎯 أرقام وقواعد سريعة · Quick facts</div>`+r.facts.map((c,i)=>`<div class="note t${c.tier===1?1:2}"><div class="nq"><span class="nn">${i+1}</span>${c.f}</div><div class="na">${c.b}</div></div>`).join("")+`</div>`;
+  h+=`<div class="card"><div class="ntier" style="margin-top:0">${ICO('target')} أرقام وقواعد سريعة · Quick facts</div>`+r.facts.map((c,i)=>`<div class="note t${c.tier===1?1:2}"><div class="nq"><span class="nn">${i+1}</span>${c.f}</div><div class="na">${c.b}</div></div>`).join("")+`</div>`;
  }
  if(r.kw.length){
-  h+=`<div class="card"><div class="ntier" style="margin-top:0">🔑 كلمات مفتاحية · Keywords (${r.kw.length})</div>`+r.kw.map(x=>`<div class="nterm"><b>${x.t}</b> - ${x.e}${x.a?`<span class="ar">${x.a}</span>`:""}</div>`).join("")+`</div>`;
+  h+=`<div class="card"><div class="ntier" style="margin-top:0">${ICO('key')} كلمات مفتاحية · Keywords (${r.kw.length})</div>`+r.kw.map(x=>`<div class="nterm"><b>${x.t}</b> - ${x.e}${x.a?`<span class="ar">${x.a}</span>`:""}</div>`).join("")+`</div>`;
  }
  if(r.focus.length){
-  h+=`<div class="card"><div class="ntier" style="margin-top:0">📝 كلمات بتتكرر في أسئلة المحاضرة · Words the questions keep using</div><div class="chips" style="margin-top:6px">`+r.focus.map(x=>`<span class="chip" style="cursor:default">${x.w} <small>×${x.n}</small></span>`).join("")+`</div></div>`;
+  h+=`<div class="card"><div class="ntier" style="margin-top:0">${ICO('pencil')} كلمات بتتكرر في أسئلة المحاضرة · Words the questions keep using</div><div class="chips" style="margin-top:6px">`+r.focus.map(x=>`<span class="chip" style="cursor:default">${x.w} <small>×${x.n}</small></span>`).join("")+`</div></div>`;
  }
  return h;
 }
@@ -213,7 +214,7 @@ function shortcuts(sid){
   const i=h.indexOf(k);
   if(i<0)return h;
   const e=h.indexOf("</button>",i)+9;
-  return h.slice(0,e)+`<button class="${tab==="sc"?"on":""}" onclick="setTab('sc')">⚡ اختصارات</button>`+h.slice(e);
+  return h.slice(0,e)+`<button class="${tab==="sc"?"on":""}" onclick="setTab('sc')"><span class="ti">${ICO('bolt')}</span> اختصارات</button>`+h.slice(e);
  };
  const _pg=prog;
  prog=function(sid){return tab==="sc"?shortcuts(sid):_pg(sid)};
