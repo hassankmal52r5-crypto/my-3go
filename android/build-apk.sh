@@ -13,12 +13,15 @@ VNAME="${2:-1.2.0}"
 SITE_URL="https://hassankmal52r5-crypto.github.io/my-3go/index.html"
 ZIP_PREFIX="my-3go-main/"
 
+# The update manifest is generated before the copy, so the APK carries the list of its own files.
+node "$(dirname "$0")/make-manifest.js"
 WWW=android/app/src/main/assets/www
 rm -rf "$WWW"; mkdir -p "$WWW"
 # tools/ is the build pipeline (and a 12 MB word list), not app content: it never ships.
 tar -c --exclude=./android --exclude=./.git --exclude=./.github --exclude=./.well-known \
     --exclude=./.gitignore --exclude=./README.md --exclude=./tools --exclude=./apk . | tar -x -C "$WWW"
 node "$(dirname "$0")/make-shell.js"
+cp manifest.json "$WWW/MANIFEST.json"
 # Figures: a key assigned from another key, or a key defined in two files that both load,
 # means a slide renders the wrong picture. Text checks cannot see it, so it fails the build.
 python3 "$(dirname "$0")/../tools/check_figs.py" "$WWW" --allow tools/figs_alias_allow.txt \

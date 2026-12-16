@@ -1,0 +1,42 @@
+#!/usr/bin/env node
+/* make-manifest.js - writes manifest.json at the repo root: every file the app shows, with its
+   sha1 and size, plus the build stamp they belong to.
+   The Android updater reads build.json first, and only when the stamp is newer does it read this
+   manifest and download the files whose sha1 changed - so a fix is a few hundred kilobytes, not
+   the whole app, and it lands in the installed copy with no new APK and no tap. */
+const fs = require("fs"), path = require("path"), crypto = require("crypto");
+
+const root = path.resolve(__dirname, "..");
+const SKIP_DIRS = new Set([".git", ".github", ".well-known", "android", "apk", "tools", "node_modules"]);
+const SKIP_FILES = new Set(["shell.json", "manifest.json", "BUILD.txt", "MANIFEST.json"]);
+const KEEP = new Set([".html", ".js", ".json", ".css", ".webmanifest", ".webp", ".png", ".jpg",
+  ".jpeg", ".svg", ".ico", ".woff2", ".ttf", ".mp3", ".m4a", ".mp4", ".gif"]);
+
+const stamp = (fs.readFileSync(path.join(root, "build.json"), "utf8").match(/"build"\s*:\s*"([^"]+)"/) || [])[1] || "";
+const files = {};
+let bytes = 0;
+
+function walk(dir) {
+  for (const name of fs.readdirSync(dir)) {
+    const abs = path.join(dir, name);
+    const rel = path.relative(root, abs).split(path.sep).join("/");
+    const st = fs.statSync(abs);
+    if (st.isDirectory()) {
+      if (SKIP_DIRS.has(name)) continue;
+      walk(abs);
+      continue;
+    }
+    if (SKIP_FILES.has(name)) continue;
+    if (!KEEP.has(path.extname(name).toLowerCase())) continue;
+    if (st.size === 0) continue;
+    const sha = crypto.createHash("sha1").update(fs.readFileSync(abs)).digest("hex");
+    files[rel] = { sha1: sha, bytes: st.size };
+    bytes += st.size;
+  }
+}
+walk(root);
+
+const out = { build: stamp, total: Object.keys(files).length, bytes, files };
+fs.writeFileSync(path.join(root, "manifest.json"), JSON.stringify(out) + "\n");
+console.log("manifest.json: " + out.total + " files, " + (bytes / 1048576).toFixed(1) + " MB, build " + stamp
+  + ", " + (fs.statSync(path.join(root, "manifest.json")).size / 1024).toFixed(0) + " KB");

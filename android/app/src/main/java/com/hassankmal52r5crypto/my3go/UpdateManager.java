@@ -5,7 +5,6 @@ import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
 
-import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.BufferedInputStream;
@@ -19,23 +18,25 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 /**
- * Finds a newer shell and stages it inside the app, one file at a time.
+ * Brings the app up to date with the site on its own, with no new APK and nothing for the user to do.
  *
- * The shell is the small set of files that make the app itself: the page, the service worker, the
- * lecture list, the build stamp and the code the page loads. That list lives in shell.json at the
- * root of the site, together with the build stamp it belongs to.
+ * One small GET of build.json says which build the site is on. If that stamp is the same as the
+ * copy on the phone, nothing else happens. If it is newer, the manifest is read and only the files
+ * whose sha1 changed are downloaded - a fix to one lecture is that lecture, a fix to the page is
+ * the page, never the whole 56 MB app.
  *
- * The check is one small GET of shell.json, compared against the stamp the running copy was built
- * from. A newer stamp starts a per-file download into www_new: every file on its own, 60 second
- * timeouts, one retry, written to disk and checked for a non-empty body. If any file fails the
- * whole stage is abandoned and the running copy is left untouched - there is never a half-applied
- * shell. Only when every file arrived does the bar offer the switch, and the switch is a rename.
+ * The download goes into www_next beside the running copy, file by file, one retry each, and only
+ * when every changed file has arrived is the copy merged in and the build stamp moved. Any failure
+ * throws the whole stage away: there is never a half-updated app, and a check that fails offline
+ * leaves the phone exactly as it was. The merged copy is what the next open runs, so a fix is in
+ * place the next time he opens the app.
  *
- * Lecture content is not part of this. Lectures keep loading from the network exactly as before,
- * so a failed shell update never costs a lecture.
+ * The whole app is covered, page and code as well as lecture content, so a change to the layout or
+ * the colours travels the same way as a change to a slide.
  */
 public final class UpdateManager {
 
@@ -49,8 +50,9 @@ public final class UpdateManager {
     public static final int STATE_FAILED = 3;
 
     private static final String BASE = "https://hassankmal52r5-crypto.github.io/my-3go/";
-    private static final String SHELL_URL = BASE + "shell.json";
-    private static final String AGENT = "My3goApp/1.2.0 (Android)";
+    private static final String BUILD_URL = BASE + "build.json";
+    private static final String MANIFEST_URL = BASE + "manifest.json";
+    private static final String AGENT = "My3goApp/1.3.0 (Android)";
 
     private static final int CONNECT_TIMEOUT = 20000;
     private static final int READ_TIMEOUT = 60000;
@@ -75,33 +77,41 @@ public final class UpdateManager {
         return state == STATE_FAILED;
     }
 
-    /** "assets" for the copy inside the APK, "files" for a downloaded copy that was applied. */
+    /** "assets" for the copy inside the APK, "files" for a copy that a check has updated. */
     public String activeBase() {
         File idx = new File(ctx.getFilesDir(), "www/index.html");
         return prefs.getBoolean("active_files", false) && idx.isFile() ? "files" : "assets";
     }
 
-    /** A finished stage that was never tapped takes over on the next cold start. */
+    /** A finished download that was never merged takes over on the next cold start. */
     public void applyPendingIfAny() {
-        if (new File(new File(ctx.getFilesDir(), "www_new"), "index.html").isFile()) {
+        if (new File(new File(ctx.getFilesDir(), "www_next"), "MANIFEST.json").isFile()) {
             activate();
         }
     }
 
+    /** Merges the staged files over the running copy: one rename-free copy, then the stage goes. */
     public void activate() {
         File active = new File(ctx.getFilesDir(), "www");
-        File staged = new File(ctx.getFilesDir(), "www_new");
-        if (!new File(staged, "index.html").isFile()) {
+        File staged = new File(ctx.getFilesDir(), "www_next");
+        if (!new File(staged, "MANIFEST.json").isFile()) {
             return;
         }
-        deleteTree(active);
-        if (staged.renameTo(active)) {
-            prefs.edit()
-                    .putBoolean("active_files", true)
-                    .putString("active_build", prefs.getString("pending_build", ""))
-                    .apply();
-            state = STATE_NONE;
+        String build = prefs.getString("pending_build", "");
+        try {
+            mergeInto(staged, active);
+        } catch (Throwable t) {
+            state = STATE_FAILED;
+            return;
         }
+        deleteTree(staged);
+        // lectures kept from the network would otherwise outlive the build that replaced them
+        deleteTree(new File(ctx.getFilesDir(), "net"));
+        if (!build.equals("")) {
+            prefs.edit().putString("active_build", build).apply();
+        }
+        prefs.edit().putBoolean("active_files", true).apply();
+        state = STATE_NONE;
     }
 
     /** Tap on a failed bar: try again. */
@@ -119,29 +129,58 @@ public final class UpdateManager {
             @Override
             public void run() {
                 try {
-                    String json = getText(SHELL_URL);
-                    if (json == null) {
-                        // Offline, or the site did not answer: stay quiet, the app still works.
+                    // 1. which build is the site on
+                    String bjson = getText(BUILD_URL);
+                    if (bjson == null) {
+                        // offline, or the site did not answer: nothing changes
                         state = STATE_NONE;
                         post(listener, STATE_NONE, 0, null);
                         return;
                     }
-                    JSONObject shell = new JSONObject(json);
-                    String remote = shell.optString("build", "");
+                    String remote = new JSONObject(bjson).optString("build", "");
                     if (remote.length() == 0 || remote.equals(currentBuild())) {
                         state = STATE_NONE;
                         post(listener, STATE_NONE, 0, null);
                         return;
                     }
-                    JSONArray files = shell.optJSONArray("files");
-                    if (files == null || files.length() == 0) {
+                    // 2. what does that build contain
+                    String mjson = getText(MANIFEST_URL);
+                    if (mjson == null) {
                         state = STATE_NONE;
                         post(listener, STATE_NONE, 0, null);
                         return;
                     }
+                    JSONObject manifest = new JSONObject(mjson);
+                    JSONObject remoteFiles = manifest.optJSONObject("files");
+                    if (remoteFiles == null || remoteFiles.length() == 0) {
+                        state = STATE_NONE;
+                        post(listener, STATE_NONE, 0, null);
+                        return;
+                    }
+                    // 3. what changed against the copy on the phone
+                    JSONObject localFiles = localFiles();
+                    List<String> changed = new ArrayList<String>();
+                    Iterator<String> keys = remoteFiles.keys();
+                    while (keys.hasNext()) {
+                        String rel = keys.next();
+                        JSONObject entry = remoteFiles.optJSONObject(rel);
+                        String sha = entry == null ? "" : entry.optString("sha1", "");
+                        String have = localFiles.optJSONObject(rel) == null
+                                ? "" : localFiles.optJSONObject(rel).optString("sha1", "");
+                        if (sha.length() == 0 || !sha.equals(have)) {
+                            changed.add(rel);
+                        }
+                    }
+                    if (changed.isEmpty()) {
+                        // same bytes under a new stamp: nothing to fetch
+                        state = STATE_NONE;
+                        post(listener, STATE_NONE, 0, null);
+                        return;
+                    }
+                    // 4. fetch just those, and only switch when every one is here
                     state = STATE_DOWNLOADING;
                     post(listener, STATE_DOWNLOADING, 0, null);
-                    stage(files, listener);
+                    stage(changed, mjson, listener);
                     prefs.edit().putString("pending_build", remote).apply();
                     state = STATE_READY;
                     post(listener, STATE_READY, 100, null);
@@ -155,18 +194,17 @@ public final class UpdateManager {
         }).start();
     }
 
-    /** Downloads every shell file into www_new. Throws on the first file that will not arrive. */
-    private void stage(JSONArray files, Listener listener) throws Exception {
-        File staged = new File(ctx.getFilesDir(), "www_new");
+    /** Downloads the changed files into www_next. Throws on the first one that will not arrive. */
+    private void stage(List<String> files, String manifest, Listener listener) throws Exception {
+        File staged = new File(ctx.getFilesDir(), "www_next");
         deleteTree(staged);
         if (!staged.mkdirs() && !staged.isDirectory()) {
             throw new Exception("no storage");
         }
-        List<String> written = new ArrayList<String>();
-        int total = files.length();
+        int total = files.size();
         try {
             for (int i = 0; i < total; i++) {
-                String rel = files.optString(i, "");
+                String rel = files.get(i);
                 if (rel.length() == 0 || rel.contains("..") || rel.startsWith("/")) {
                     throw new Exception("bad path");
                 }
@@ -190,21 +228,46 @@ public final class UpdateManager {
                 if (!ok) {
                     throw new Exception(rel + ": " + last);
                 }
-                written.add(rel);
                 post(listener, STATE_DOWNLOADING, (i + 1) * 100 / total, null);
             }
-            // nothing is switched unless every file of the shell is here
-            for (String rel : written) {
-                if (!new File(staged, rel).isFile()) {
-                    throw new Exception("missing " + rel);
-                }
-            }
-            if (!new File(staged, "index.html").isFile()) {
-                throw new Exception("no index.html");
-            }
+            // the stage carries the manifest it was fetched against, so the next check diffs cleanly
+            FileOutputStream out = new FileOutputStream(new File(staged, "MANIFEST.json"));
+            out.write(manifest.getBytes("UTF-8"));
+            out.close();
         } catch (Exception e) {
             deleteTree(staged);
             throw e;
+        }
+    }
+
+    /** The manifest that matches the copy on the phone: the updated one, else the APK's own. */
+    private JSONObject localFiles() {
+        JSONObject empty = new JSONObject();
+        String text = readText(new File(new File(ctx.getFilesDir(), "www"), "MANIFEST.json"));
+        if (text == null) {
+            InputStream in = null;
+            try {
+                in = ctx.getAssets().open("www/MANIFEST.json");
+                text = readText(in);
+            } catch (Throwable ignored) {
+                text = null;
+            } finally {
+                if (in != null) {
+                    try {
+                        in.close();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+        }
+        if (text == null) {
+            return empty;
+        }
+        try {
+            JSONObject files = new JSONObject(text).optJSONObject("files");
+            return files == null ? empty : files;
+        } catch (Throwable t) {
+            return empty;
         }
     }
 
@@ -295,6 +358,31 @@ public final class UpdateManager {
         }
     }
 
+    private static String readText(File f) {
+        if (f == null || !f.isFile()) {
+            return null;
+        }
+        try {
+            return readText(new java.io.FileInputStream(f));
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static String readText(InputStream in) {
+        try {
+            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                bos.write(buf, 0, n);
+            }
+            return new String(bos.toByteArray(), "UTF-8");
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     private String getText(String url) {
         HttpURLConnection c = null;
         try {
@@ -308,14 +396,9 @@ public final class UpdateManager {
                 return null;
             }
             InputStream in = c.getInputStream();
-            ByteArrayOutputStream bos = new ByteArrayOutputStream();
-            byte[] buf = new byte[8192];
-            int n;
-            while ((n = in.read(buf)) > 0) {
-                bos.write(buf, 0, n);
-            }
+            String text = readText(in);
             in.close();
-            return new String(bos.toByteArray(), "UTF-8");
+            return text;
         } catch (Throwable t) {
             return null;
         } finally {
@@ -335,6 +418,41 @@ public final class UpdateManager {
                 listener.onState(s, p, reason);
             }
         });
+    }
+
+    /** Copies a staged tree over the running copy, overwriting what it carries and keeping the rest. */
+    private static void mergeInto(File src, File dst) throws Exception {
+        if (src.isDirectory()) {
+            if (!dst.isDirectory() && !dst.mkdirs() && !dst.isDirectory()) {
+                throw new Exception("no storage");
+            }
+            File[] kids = src.listFiles();
+            if (kids != null) {
+                for (File k : kids) {
+                    mergeInto(k, new File(dst, k.getName()));
+                }
+            }
+            return;
+        }
+        InputStream in = new java.io.FileInputStream(src);
+        OutputStream os = new FileOutputStream(dst);
+        try {
+            byte[] buf = new byte[32 * 1024];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                os.write(buf, 0, n);
+            }
+            os.flush();
+        } finally {
+            try {
+                os.close();
+            } catch (Throwable ignored) {
+            }
+            try {
+                in.close();
+            } catch (Throwable ignored) {
+            }
+        }
     }
 
     private static void deleteTree(File f) {
