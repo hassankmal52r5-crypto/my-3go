@@ -144,20 +144,25 @@ def main():
         print("note: %d tokens outside the dictionary (domain terms are expected): %s"
               % (len(set(odd)), sorted(set(odd))[:10]))
 
-    # furniture: a block whose text is the deck's running header, i.e. it sits at the top of
-    # several pages of the PDF. A short heading that merely repeats inside the content is fine.
+    # furniture: a block whose text is the deck's running header, i.e. the same line sits at the
+    # top of several pages of the PDF. Only that top line counts: a figure caption that happens to
+    # share words with the header, and a heading that repeats inside the content, are slide words.
     tops = []
     for page in doc:
         lines = [l.strip() for l in page.get_text().split("\n") if l.strip()]
         if lines:
-            tops.append(re.sub(r"[^a-z0-9 ]", "", " ".join(lines[:2]).lower()))
+            t = re.sub(r"[^a-z0-9 ]", "", lines[0].lower()).strip()
+            if len(t.split()) >= 2:      # a bare page number is not a header line
+                tops.append(t)
+    head_lines = [l for l, n in Counter(tops).items() if n >= 3]
     furn = []
     for sec in secs:
         for b in sec.get("blocks") or []:
             t = re.sub(r"[^a-z0-9 ]", "", re.sub(r"<[^>]+>", " ", b.get("en", "")).lower()).strip()
             if not t or len(t.split()) > 6 or len(t.split()) < 2:
                 continue
-            if sum(1 for tp in tops if t in tp) >= 3 and t not in furn:
+            # the block must be the header itself, or a run of the header's own words
+            if any((" " + t + " ") in (" " + h + " ") for h in head_lines) and t not in furn:
                 furn.append(t)
     if furn:
         fails.append("%d running-header blocks left in the content: %s" % (len(furn), furn[:6]))
