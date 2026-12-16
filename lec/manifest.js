@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-16T1240",
+ "build": "2026-12-16T1245",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -741,12 +741,12 @@ window.__LEC_MANIFEST={
    "num": 14,
    "file": "lec/tech-14.js",
    "title": "Skull positioning 1",
-   "slides": 47,
-   "secs": 6,
+   "slides": 44,
+   "secs": 7,
    "quiz": 24,
    "recall": 8,
-   "bytes": 35105,
-   "h": "737535"
+   "bytes": 54047,
+   "h": "65f6a2"
   },
   {
    "id": "tech15",
@@ -754,12 +754,12 @@ window.__LEC_MANIFEST={
    "num": 15,
    "file": "lec/tech-15.js",
    "title": "Paranasal sinuses and temporal bones",
-   "slides": 16,
+   "slides": 13,
    "secs": 5,
    "quiz": 10,
    "recall": 8,
-   "bytes": 25975,
-   "h": "3cebd0"
+   "bytes": 29992,
+   "h": "7cac80"
   },
   {
    "id": "tech16",
@@ -767,12 +767,12 @@ window.__LEC_MANIFEST={
    "num": 16,
    "file": "lec/tech-16.js",
    "title": "Skull positioning 2",
-   "slides": 36,
-   "secs": 4,
+   "slides": 33,
+   "secs": 5,
    "quiz": 18,
    "recall": 8,
-   "bytes": 28391,
-   "h": "8304fa"
+   "bytes": 35578,
+   "h": "076536"
   },
   {
    "id": "tech17",
@@ -780,12 +780,12 @@ window.__LEC_MANIFEST={
    "num": 17,
    "file": "lec/tech-17.js",
    "title": "Vertebral column anatomy",
-   "slides": 26,
-   "secs": 4,
+   "slides": 23,
+   "secs": 5,
    "quiz": 13,
    "recall": 8,
-   "bytes": 29263,
-   "h": "90428e"
+   "bytes": 41225,
+   "h": "ff5022"
   },
   {
    "id": "tech18",
