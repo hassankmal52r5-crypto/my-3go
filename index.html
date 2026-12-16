@@ -479,7 +479,7 @@ function tabsHtml(sid){
 function figHtml(fid){
  if(SVGS[fid])return `<div class="svgfig" data-svg="${fid}" onclick="openSvg(this.dataset.svg)"><button class="vexp" type="button">⤢ Zoom</button>${SVGS[fid]}</div><div class="figcap">${SVG_CAPS[fid]||""}</div>`;
  if(SCENES[fid])return `<div class="viewer" data-scene="${fid}"><div class="vtitle">${SCENES[fid].title}</div><div class="vhint">Drag to rotate · pinch to zoom · tap Zoom for full screen</div></div><div class="figcap">${FIG_META[fid]||""}</div>`;
- if(window.FIGDATA&&FIGDATA[fid])return `<div class="svgfig" data-svg="${fid}" onclick="openSvg(this.dataset.svg)"><button class="vexp" type="button">⤢ Zoom</button><img data-f="${fid}" alt=""></div><div class="figcap">${SVG_CAPS[fid]||FIG_META[fid]||""}</div>`;
+ if(window.FIGDATA&&FIGDATA[fid])return `<div class="svgfig" data-svg="${fid}" onclick="openSvg(this.dataset.svg)"><button class="vexp" type="button">⤢ Zoom</button><img data-f="${fid}" alt="" style="width:100%;height:auto;display:block"></div><div class="figcap">${SVG_CAPS[fid]||FIG_META[fid]||""}</div>`;
  return "";
 }
 
