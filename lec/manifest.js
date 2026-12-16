@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-16T1820",
+ "build": "2026-12-16T1830",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -628,8 +628,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 18,
    "recall": 8,
-   "bytes": 38665,
-   "h": "233831"
+   "bytes": 37571,
+   "h": "7ae58d"
   },
   {
    "id": "tech6",
@@ -641,8 +641,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 14,
    "recall": 8,
-   "bytes": 25413,
-   "h": "52e32d"
+   "bytes": 25215,
+   "h": "5333df"
   },
   {
    "id": "tech7",
@@ -654,8 +654,8 @@ window.__LEC_MANIFEST={
    "secs": 4,
    "quiz": 10,
    "recall": 8,
-   "bytes": 16773,
-   "h": "875b60"
+   "bytes": 15474,
+   "h": "30f7c9"
   },
   {
    "id": "tech8",
@@ -667,8 +667,8 @@ window.__LEC_MANIFEST={
    "secs": 4,
    "quiz": 10,
    "recall": 8,
-   "bytes": 22237,
-   "h": "07fd06"
+   "bytes": 18943,
+   "h": "3057e6"
   },
   {
    "id": "tech9",
@@ -693,8 +693,8 @@ window.__LEC_MANIFEST={
    "secs": 8,
    "quiz": 23,
    "recall": 9,
-   "bytes": 49900,
-   "h": "8d8933"
+   "bytes": 48072,
+   "h": "bae7e3"
   },
   {
    "id": "tech11",
@@ -706,8 +706,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 15,
    "recall": 8,
-   "bytes": 28712,
-   "h": "c0aa1d"
+   "bytes": 27016,
+   "h": "77861b"
   },
   {
    "id": "tech12",
@@ -719,8 +719,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 15,
    "recall": 8,
-   "bytes": 26290,
-   "h": "bdea92"
+   "bytes": 26073,
+   "h": "5bb86f"
   },
   {
    "id": "tech13",
