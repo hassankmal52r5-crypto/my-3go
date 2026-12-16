@@ -85,7 +85,7 @@
       var miss = Object.keys(known).filter(function (id) { return !have[id]; }).map(function (id) { return known[id]; });
       if (miss.length) {
         miss.sort(function (a, b) { return a.s === b.s ? (a.l - b.l) : (a.s < b.s ? -1 : 1); });
-        var a = String(S.planStart || "2026-11-28").split("-").map(Number);
+        var a = String(S.planStart || (window.planAnchor ? window.planAnchor() : "")).split("-").map(Number);
         var b = new Date(a[0], a[1] - 1, a[2]), t = new Date();
         var days = Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - b) / 86400000);
         var curW = days < 0 ? 1 : Math.min(W, Math.floor(days / 7) + 1);

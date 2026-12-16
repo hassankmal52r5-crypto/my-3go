@@ -11,7 +11,7 @@
   if(!S.__planRestartV4){
     S.__planRestartV4=1;
     S.plan=null; S.planV=null;
-    S.planStart="2026-11-28"; /* keep Sat-anchored weeks; week 1 = Wed(today)..Fri */
+    S.planStart=(typeof window.planAnchor==="function")?window.planAnchor():undefined; /* Sat-anchored weeks, computed */
     save();
   }
   function genPlanV3(){
