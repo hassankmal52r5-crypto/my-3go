@@ -1,5 +1,5 @@
 {
- "build": "2026-12-16T2000",
+ "build": "2026-12-16T2005",
  "files": [
   "index.html",
   "sw.js",
@@ -84,7 +84,7 @@
   },
   {
    "file": "figs3_photo.js",
-   "bytes": 2558874
+   "bytes": 4004286
   },
   {
    "file": "figs3_tech.js",
