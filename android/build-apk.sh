@@ -8,8 +8,8 @@
 # are already installed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VCODE="${1:-1}"
-VNAME="${2:-1.0.0}"
+VCODE="${1:-8}"
+VNAME="${2:-1.2.0}"
 SITE_URL="https://hassankmal52r5-crypto.github.io/my-3go/index.html"
 ZIP_PREFIX="my-3go-main/"
 
@@ -17,6 +17,7 @@ WWW=android/app/src/main/assets/www
 rm -rf "$WWW"; mkdir -p "$WWW"
 tar -c --exclude=./android --exclude=./.git --exclude=./.github --exclude=./.well-known \
     --exclude=./.gitignore --exclude=./README.md . | tar -x -C "$WWW"
+node "$(dirname "$0")/make-shell.js"
 STAMP=$(grep -m1 -oE 'const BUILD = "[^"]*"' "$WWW/sw.js" 2>/dev/null | sed 's/.*"\(.*\)"/\1/' || true)
 ETAG=$(curl -sI "$SITE_URL" | grep -i '^etag:' | sed 's/^[Ee][Tt]ag: *//' | tr -d '\r')
 printf '%s\n%s\n' "$STAMP" "$ETAG" > "$WWW/BUILD.txt"
