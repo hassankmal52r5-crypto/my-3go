@@ -34,6 +34,18 @@
 .dockbg .weakbtn:active{background:#ffe4e6!important}
 .dockbg .bossbtn:active{background:#e0e7ff!important}
 .dockbg .heatbtn:active{background:#ffedd5!important}
+
+/* exposure-factor pairs: label and value on one line, each pair its own tint */
+.xf{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.xf .xr{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:10px;border:1px solid #ddd6fe;background:#f5f3ff;direction:ltr}
+.xf .xk{flex:0 0 96px;font-weight:800;font-size:12.5px;letter-spacing:.2px;color:#5b21b6}
+.xf .xv{font-size:13.5px;font-weight:700;color:#1f2937}
+.xf .xr:nth-child(6n+1){background:#f5f3ff;border-color:#ddd6fe}.xf .xr:nth-child(6n+1) .xk{color:#6d28d9}
+.xf .xr:nth-child(6n+2){background:#fffbeb;border-color:#fde68a}.xf .xr:nth-child(6n+2) .xk{color:#b45309}
+.xf .xr:nth-child(6n+3){background:#ecfdf5;border-color:#99f6e4}.xf .xr:nth-child(6n+3) .xk{color:#0f766e}
+.xf .xr:nth-child(6n+4){background:#fff1f2;border-color:#fecdd3}.xf .xr:nth-child(6n+4) .xk{color:#be123c}
+.xf .xr:nth-child(6n+5){background:#eef2ff;border-color:#c7d2fe}.xf .xr:nth-child(6n+5) .xk{color:#4338ca}
+.xf .xr:nth-child(6n+6){background:#fff7ed;border-color:#fed7aa}.xf .xr:nth-child(6n+6) .xk{color:#c2410c}
 </style><script id="jl-mask-boot">(function(){var d=document.documentElement;d.className+=" jl-loading";var done=false;window.jlReady=function(){if(done)return;done=true;d.className=d.className.replace(/\s*jl-loading/g,"")};window.addEventListener("load",function(){setTimeout(window.jlReady,400)});setTimeout(window.jlReady,15000)})();</script>
 <script src="lec/manifest.js"></script>
 <script>/* Start the lecture files downloading before the app's ~26 MB of figures are asked for, so a
