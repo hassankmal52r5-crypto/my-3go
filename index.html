@@ -2492,7 +2492,28 @@ function ensureDom(){
  +"#pm-panel .pm-main{background:#5b4bc4;color:#fff}#pm-panel .pm-main.brk{background:#16a34a}"
  +"#pm-panel .pm-ghost{background:#eef2ff;color:#5b4bc4}"
  +"#pm-panel .pm-note{text-align:center;font-size:12px;color:#94a3b8;margin-top:10px}"
- +"#pm-panel .pm-stop{display:block;margin:8px auto 0;border:0;background:none;color:#cbd5e1;font-size:12px;cursor:pointer;text-decoration:underline}";
+ +"#pm-panel .pm-stop{display:block;margin:8px auto 0;border:0;background:none;color:#cbd5e1;font-size:12px;cursor:pointer;text-decoration:underline}"
+ +"#pm-panel{background:linear-gradient(168deg,#ffffff,#f7f4ff);border:1px solid #e9e2ff;border-radius:22px;box-shadow:0 18px 44px rgba(49,20,120,.30);padding:16px 16px 12px}"
+ +"#pm-panel .pm-head{display:flex;align-items:center;gap:8px;direction:rtl;margin:0 0 10px}"
+ +"#pm-panel .pm-badge{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#fb7185,#f97316);color:#fff;box-shadow:0 6px 14px rgba(249,115,22,.30)}"
+ +"#pm-panel .pm-badge .ic{width:18px;height:18px;stroke-width:1.9}"
+ +"#pm-panel .pm-title{font-size:15px;font-weight:800;color:#3b0764;letter-spacing:.2px}"
+ +"#pm-panel .pm-dial{margin:2px 0 12px;padding:16px 12px 14px;border-radius:18px;background:radial-gradient(120% 90% at 50% 0%,#ede9fe 0%,#f6f3ff 62%,#fdf2f8 100%);border:1px solid #e9e4ff;text-align:center}"
+ +"#pm-panel .pm-dial.brk{background:radial-gradient(120% 90% at 50% 0%,#ccfbf1 0%,#f0fdfa 62%,#ecfdf5 100%);border-color:#c7f5ea}"
+ +"#pm-panel .pm-time{font-size:52px;font-weight:900;line-height:1;direction:ltr;color:#5b21b6;letter-spacing:1px;font-variant-numeric:tabular-nums;text-shadow:0 2px 10px rgba(91,33,182,.12)}"
+ +"#pm-panel .pm-time.brk{color:#0f766e;text-shadow:0 2px 10px rgba(13,148,136,.14)}"
+ +"#pm-panel .pm-mode{margin-top:8px;font-size:12.5px;font-weight:800;color:#7c3aed}"
+ +"#pm-panel .pm-mode.brk{color:#0f766e}"
+ +"#pm-panel .pm-rounds{margin:0 0 14px;gap:8px}"
+ +"#pm-panel .pm-rounds i{width:12px;height:12px;background:#f1ecff;border:1px solid #ddd6fe}"
+ +"#pm-panel .pm-rounds i.on{background:linear-gradient(135deg,#8b5cf6,#ec4899);border-color:transparent;box-shadow:0 2px 6px rgba(139,92,246,.35)}"
+ +"#pm-panel .pm-btns{gap:9px}"
+ +"#pm-panel .pm-btns button{border-radius:13px;padding:12px;font-weight:800}"
+ +"#pm-panel .pm-main{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;box-shadow:0 8px 18px rgba(124,58,237,.30)}"
+ +"#pm-panel .pm-main.brk{background:linear-gradient(135deg,#10b981,#0d9488);box-shadow:0 8px 18px rgba(13,148,136,.30)}"
+ +"#pm-panel .pm-ghost{background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe}"
+ +"#pm-panel .pm-note{margin-top:12px;font-size:11.5px;line-height:1.6;color:#8b83a8}"
+ +"#pm-panel .pm-stop{margin-top:10px;color:#a78bfa;font-size:12px}";
  document.head.appendChild(css);
  var pill=document.createElement("button");pill.type="button";pill.id="pm-pill";pill.style.display="none";
  pill.onclick=function(){if(pill.classList.contains("pm-bub"))return;togglePanel()};pillEl=pill;pmDrag();pmPlace();
@@ -2579,8 +2600,8 @@ function paint(){
  }
  if(!open)return;
  if(!st){
-   p.innerHTML='<h3><span class="pm-title">'+ic('tomato')+' بومودورو</span><button class="pm-x" onclick="pomoOpen()" aria-label="close">'+ic('close')+'</button></h3>'
-   +'<div class="pm-time">25:00</div><div class="pm-sub">جاهز؟ ابدأ أول جولة تركيز وخلي الموبايل بعيد عنك 💪</div>'
+   p.innerHTML='<div class="pm-head"><span class="pm-badge">'+ic('tomato')+'</span><span class="pm-title">بومودورو</span></div>'
+   +'<div class="pm-dial"><div class="pm-time">25:00</div><div class="pm-mode">جاهز للتركيز</div></div>'
    +'<div class="pm-rounds"><i></i><i></i><i></i><i></i></div>'
    +'<div class="pm-btns"><button class="pm-main" id="pm-start">ابدأ التركيز</button></div>'
    +'<div class="pm-note">25 دقيقة تركيز + 5 راحة · بعد 4 جولات راحة طويلة 15 دقيقة · الجولات بتكمل لوحدها لحد ما توقفها</div>';
@@ -2589,11 +2610,10 @@ function paint(){
  }
  var brk=st.mode!=="focus";
  var dots="";for(var i=1;i<=ROUNDS;i++)dots+='<i class="'+(i<=st.round?"on":"")+'"></i>';
- var sub=st.mode==="focus"?(st.paused?"متوقف مؤقتًا ⏸️":"وقت تركيز — الموبايل بعيد عنك دلوقتي 💪"):(st.mode==="short"?"راحة — خد نفسك ☕ بعد الراحة بتبدأ جولة جديدة لوحدها":"راحة طويلة — استحقيتها 🌟");
+ var sub=st.mode==="focus"?(st.paused?"متوقف مؤقتًا":"جولة تركيز"):(st.mode==="short"?"راحة قصيرة":"راحة طويلة");
  var mainBtn=brk?'<button class="pm-main brk" id="pm-now">ابدأ الجولة دلوقتي</button>':'<button class="pm-main" id="pm-pause">'+(st.paused?"متابعة":"إيقاف مؤقت")+"</button>";
- p.innerHTML='<h3><span class="pm-title">'+ic('tomato')+' بومودورو</span><button class="pm-x" onclick="pomoOpen()" aria-label="close">'+ic('close')+'</button></h3>'
- +'<div class="pm-time'+(brk?" brk":"")+'">'+mmss(left())+'</div>'
- +'<div class="pm-sub">'+sub+'</div>'
+ p.innerHTML='<div class="pm-head"><span class="pm-badge">'+ic('tomato')+'</span><span class="pm-title">بومودورو</span></div>'
+ +'<div class="pm-dial'+(brk?" brk":"")+'"><div class="pm-time'+(brk?" brk":"")+'">'+mmss(left())+'</div><div class="pm-mode'+(brk?" brk":"")+'">'+sub+'</div></div>'
  +'<div class="pm-rounds">'+dots+'</div>'
  +'<div class="pm-btns">'+mainBtn+'<button class="pm-ghost" id="pm-skip">تخطي</button></div>'
  +'<div class="pm-note">25 دقيقة تركيز + 5 راحة · بعد 4 جولات راحة طويلة 15 دقيقة · الجولات بتكمل لوحدها لحد ما توقفها</div>'
