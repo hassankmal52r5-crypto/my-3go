@@ -126,6 +126,11 @@ body[data-subj] .termdef{border-color:var(--sc-line)}
 .subj.s-photo .stile{background:#ffe4e6;border-color:#fecdd3;color:#be123c}
 .subj.s-tech .stile{background:#fef3c7;border-color:#fde68a;color:#b45309}
 .subj.s-mri .stile{background:#ffedd5;border-color:#fed7aa;color:#c2410c}
+
+.tabs .ti{display:inline-flex;align-items:center;margin-right:5px}
+.tabs .ti .ic{width:16px;height:16px;vertical-align:0;stroke-width:1.7}
+h2 .ti{display:inline-flex;align-items:center;margin-right:7px;vertical-align:-2px}
+h2 .ti .ic{width:18px;height:18px;stroke-width:1.7}
 </style><script id="jl-mask-boot">(function(){var d=document.documentElement;d.className+=" jl-loading";var done=false;window.jlReady=function(){if(done)return;done=true;d.className=d.className.replace(/\s*jl-loading/g,"")};window.addEventListener("load",function(){setTimeout(window.jlReady,400)});setTimeout(window.jlReady,15000)})();</script>
 <script src="lec/manifest.js"></script>
 <script>/* Start the lecture files downloading before the app's ~26 MB of figures are asked for, so a
@@ -569,7 +574,7 @@ function home(){
  }
  const pl=planStats();
  h+=`<button class="card subj" onclick="goPlan()">
-   <h2>Study plan - جدول المذاكرة</h2><div class="lec">${pl.state==="before"?"Plan starts Sat "+fmtD(pl.start):(pl.state==="after"?"Plan finished · ":"")+(pl.state==="in"||pl.state==="after"?(pl.today>0?pl.today+(pl.today===1?" session today":" sessions today"):'No sessions today')+" · week "+pl.week+" of "+PLAN_WEEKS:"")}</div>
+   <h2><span class="ti">${ic("timer")}</span>Study plan - جدول المذاكرة</h2><div class="lec">${pl.state==="before"?"Plan starts Sat "+fmtD(pl.start):(pl.state==="after"?"Plan finished · ":"")+(pl.state==="in"||pl.state==="after"?(pl.today>0?pl.today+(pl.today===1?" session today":" sessions today"):'No sessions today')+" · week "+pl.week+" of "+PLAN_WEEKS:"")}</div>
    <div class="bar"><div style="width:${pl.pct}%"></div></div>
    <div class="pct">${pl.done}/${pl.total} sessions done (${pl.pct}%)</div>
  </button>`;
@@ -675,9 +680,12 @@ function picker(subj){
  app.innerHTML=h;srchBind(subj);
 }
 
+/* Every tab wears its own drawn icon, in the tab's own colour: the button's colour is the icon's
+   currentColor, so nothing has to be set twice and the active tab carries its icon with it. */
+const TAB_ICON={learn:"book",notes:"pencil",quiz:"pill",recall:"refresh",err:"mistake",tb:"boss",prog:"star"};
 function tabsHtml(sid){
- const t=[["learn","Learn"],["notes","Notes"],["quiz","<span class=\"ti\">"+ic("pill")+"</span> Doctor"],["recall","Recall"],["err","<span class=\"ti\">"+ic("mistake")+"</span> Mistake"],["tb","<span class=\"ti\">"+ic("boss")+"</span> بوس"],["prog","Progress"]];
- return `<div class="tabs">`+t.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}" onclick="setTab('${k}')">${l}</button>`).join("")+`</div>`;
+ const t=[["learn","Learn"],["notes","Notes"],["quiz","Doctor"],["recall","Recall"],["err","Mistake"],["tb","بوس"],["prog","Progress"]];
+ return `<div class="tabs">`+t.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}" onclick="setTab('${k}')"><span class="ti">${ic(TAB_ICON[k]||"cards")}</span>${l}</button>`).join("")+`</div>`;
 }
 
 function figHtml(fid){
