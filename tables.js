@@ -225,6 +225,9 @@
     + 'table.slidetbl:not(.wide) thead th{font-size:10.5px;white-space:normal}'
     + '}'
     + '.tblcap{font-size:12px;color:#8a86a0;margin:6px 2px 0;text-align:center;line-height:1.5}'
+    + 'button.tblcap{display:block;width:100%;background:none;border:0;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+    + 'button.tblcap .tblz{color:#a78bfa}'
+    + 'button.tblcap:active .tblz{color:#6d28d9}'
     /* tap.js marks table rows tappable and draws a dot in the first cell; a converted table row has
        nothing to reveal, so the dot must not appear there */
     /* only a row with nothing to reveal is dot-free: a tappable row keeps its small violet cue */
@@ -273,7 +276,9 @@
       h += '</div>';
     }
     h += '</div>';
-    h += '<div class="tblcap">جدول من سلايد ' + e.slide + '</div>';
+    /* the typeset table is live text, so it cannot zoom; the slide it came from can: the caption
+       opens the original crop in the same full-screen viewer the figures use */
+    h += '<button type="button" class="tblcap" onclick="openPic(\'' + e.f + '\')">جدول من سلايد ' + e.slide + ' <span class="tblz">· تكبير</span></button>';
     return h;
   }
 
