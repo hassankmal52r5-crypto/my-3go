@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-15T15:13",
+ "build": "2026-12-16T1105",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -10,10 +10,11 @@ window.__LEC_MANIFEST={
    "name": "Basic CT Radiography",
    "short": "CT",
    "titles": [
-    "CT introduction, principles and history",
-    "Digital image processing, reconstruction and system physics",
-    "CT instrumentation and system components",
-    "Helical / spiral CT and multislice CT (MSCT)"
+    "Introduction, Core Principles, and Historical Evolution of CT",
+    "Digital Image Processing, Reconstruction Algorithms, and System Physics",
+    "CT Instrumentation and System Components",
+    "Helical / Spiral CT and Multislice CT (MSCT)",
+    "CT Image Quality"
    ]
   },
   {
@@ -174,6 +175,19 @@ window.__LEC_MANIFEST={
    "recall": 4,
    "bytes": 26423,
    "h": "e2eb21"
+  },
+  {
+   "id": "ct5",
+   "subj": "ct",
+   "num": 5,
+   "file": "lec/ct-05.js",
+   "title": "CT Image Quality",
+   "slides": 34,
+   "secs": 34,
+   "quiz": 0,
+   "recall": 0,
+   "bytes": 24067,
+   "h": "ec8ffd"
   },
   {
    "id": "bio1",
