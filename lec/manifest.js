@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-15T15:13",
+ "build": "2026-12-16T0825",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -130,11 +130,11 @@ window.__LEC_MANIFEST={
    "file": "lec/ct-01.js",
    "title": "CT introduction, principles and history",
    "slides": 44,
-   "secs": 20,
-   "quiz": 12,
+   "secs": 40,
+   "quiz": 11,
    "recall": 6,
-   "bytes": 39199,
-   "h": "344529"
+   "bytes": 44005,
+   "h": "c1583f"
   },
   {
    "id": "ct2",
@@ -143,11 +143,11 @@ window.__LEC_MANIFEST={
    "file": "lec/ct-02.js",
    "title": "Digital image processing, reconstruction and system physics",
    "slides": 47,
-   "secs": 23,
-   "quiz": 16,
+   "secs": 44,
+   "quiz": 12,
    "recall": 6,
-   "bytes": 41332,
-   "h": "72f1b0"
+   "bytes": 53848,
+   "h": "8c8e8b"
   },
   {
    "id": "ct3",
@@ -156,11 +156,11 @@ window.__LEC_MANIFEST={
    "file": "lec/ct-03.js",
    "title": "CT instrumentation and system components",
    "slides": 41,
-   "secs": 23,
-   "quiz": 20,
+   "secs": 39,
+   "quiz": 10,
    "recall": 6,
-   "bytes": 44810,
-   "h": "9d9bb0"
+   "bytes": 56082,
+   "h": "5d0538"
   },
   {
    "id": "ct4",
@@ -169,11 +169,11 @@ window.__LEC_MANIFEST={
    "file": "lec/ct-04.js",
    "title": "Helical / spiral CT and multislice CT (MSCT)",
    "slides": 36,
-   "secs": 30,
-   "quiz": 8,
+   "secs": 31,
+   "quiz": 9,
    "recall": 4,
-   "bytes": 26423,
-   "h": "e2eb21"
+   "bytes": 48777,
+   "h": "1b78a0"
   },
   {
    "id": "bio1",
