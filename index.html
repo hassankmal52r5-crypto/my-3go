@@ -2270,61 +2270,15 @@ function $(id){return document.getElementById(id)}
 function mmss(ms){ms=Math.max(0,ms);var s=Math.ceil(ms/1000),m=Math.floor(s/60);return (m<10?"0":"")+m+":"+((s%60)<10?"0":"")+(s%60)}
 function beep(f){try{var ac=beep.ac||(beep.ac=new (window.AudioContext||window.webkitAudioContext)());if(ac.resume)ac.resume();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.22,ac.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.55);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.6)}catch(e){}}
 var pillEl=null;
-/* Where the bubble sits: which side it snapped to, and how far down as a ratio of the free
-   height. Saved in the same store as the rest of his state, so it survives lectures and restarts. */
-function pmUI(){
- try{ if(typeof S!=="undefined"&&S){
-  if(!S.pomoPos||typeof S.pomoPos.y!=="number"||(S.pomoPos.side!=="left"&&S.pomoPos.side!=="right"))S.pomoPos={side:"right",y:0.86};
-  return S.pomoPos } }catch(e){}
- return {side:"right",y:0.86};
-}
-function pmSavePos(){try{if(typeof save==="function")save()}catch(e){}}
-/* the lecture view is the one with a lecture open (the tab row under its header) */
-function inLecture(){
- try{
-  if(typeof cur!=="undefined"&&cur&&typeof DATA!=="undefined"&&DATA&&DATA[cur])return true;
-  return !!document.querySelector("#app .tabs, #app .tabbar");
- }catch(e){return false}
-}
-/* the band the bubble may use: below the header, above the bottom bar, inset from both edges */
-function pmBounds(){
- var W=document.documentElement.clientWidth||390, H=window.innerHeight||800, size=58, inset=12;
- var top=inset, bot=H-inset;
- try{
-  var h=document.getElementById("hdr");
-  if(h){var hr=h.getBoundingClientRect(); if(hr.height)top=Math.max(top,Math.round(hr.bottom)+8)}
-  /* the tab row under the header is part of the top: the bubble never covers Learn/Notes/... */
-  var tr=document.querySelector("#app .tabs, #app .tabbar");
-  if(tr){var rr=tr.getBoundingClientRect(); if(rr.height&&rr.top<H*0.45)top=Math.max(top,Math.round(rr.bottom)+8)}
-  var bars=document.querySelectorAll(".tabbar,.tabs,.bottomnav");
-  for(var i=0;i<bars.length;i++){var br=bars[i].getBoundingClientRect();
-   if(br.height&&br.top>H*0.55)bot=Math.min(bot,Math.round(br.top)-8)}
- }catch(e){}
- if(bot-size<top)bot=top+size;
- return {W:W,H:H,size:size,inset:inset,top:top,bot:bot};
-}
-function pmBubblePaint(){
- if(!pillEl)return;
- var u=pmUI(), b=pmBounds();
- var span=Math.max(1,b.bot-b.size-b.top);
- var y=b.top+Math.max(0,Math.min(1,u.y))*span;
- pillEl.style.top=Math.round(y)+"px";
- pillEl.style.left=Math.round(u.side==="left"?b.inset:b.W-b.inset-b.size)+"px";
-}
+/* The timer lives in the header row with the tour button, in the flow of the page: it cannot
+   float over text, cover the tour or language control, or hang off the screen edge. After every
+   render the header is rewritten, so the pill is re-inserted here instead of assumed. */
 function pmPlace(){
  if(!pillEl)return;
- if(inLecture()){
-  if(!pillEl.classList.contains("pm-bub"))pillEl.classList.add("pm-bub");
-  pmRestoreTomato();
-  if(pillEl.parentNode!==document.body)document.body.appendChild(pillEl);
-  pmBubblePaint();
-  return;
- }
- pillEl.classList.remove("pm-bub","pm-idle");
- pillEl.style.top="";pillEl.style.left="";
  var row=document.querySelector("#hdr .hrow")||document.querySelector("#hdr p")||document.querySelector(".tabbar")||document.querySelector("#tabs");
  var tomato=row?row.querySelector('button[onclick="pomoOpen()"]'):null;
  if(row){
+  /* while a round runs the chip takes the tomato button's place: same control, no extra width */
   if(tomato){tomato.style.display="none";if(tomato.parentNode===row)row.insertBefore(pillEl,tomato);else row.appendChild(pillEl);}
   else{var tour=row.querySelector("button.tourbtn");
    if(tour&&tour.parentNode===row)row.insertBefore(pillEl,tour);else row.appendChild(pillEl);}
@@ -2335,53 +2289,12 @@ function pmPlace(){
 function pmRestoreTomato(){
  try{var t=document.querySelector('#hdr button[onclick="pomoOpen()"]');if(t)t.style.display=""}catch(e){}
 }
-/* drag: a tap opens the panel, a move of more than a few pixels drags the bubble instead */
-function pmDrag(){
- if(!pillEl||pillEl.__pmDrag)return;pillEl.__pmDrag=1;
- var dragging=false,moved=false,sx=0,sy=0,ox=0,oy=0;
- function pt(e){return e.touches&&e.touches[0]?e.touches[0]:e}
- function down(e){
-  if(!pillEl.classList.contains("pm-bub"))return;
-  var t=pt(e),r=pillEl.getBoundingClientRect();
-  dragging=true;moved=false;sx=t.clientX;sy=t.clientY;ox=r.left;oy=r.top;
-  try{if(e.pointerId!==undefined&&pillEl.setPointerCapture)pillEl.setPointerCapture(e.pointerId)}catch(e2){}
-  if(e.cancelable)e.preventDefault();
- }
- function move(e){
-  if(!dragging)return;
-  var t=pt(e),dx=t.clientX-sx,dy=t.clientY-sy;
-  if(!moved&&Math.abs(dx)<7&&Math.abs(dy)<7)return;
-  moved=true;
-  var b=pmBounds();
-  var x=Math.max(b.inset-8,Math.min(b.W-b.size-b.inset+8,ox+dx));
-  var y=Math.max(b.top,Math.min(b.bot-b.size,oy+dy));
-  pillEl.style.left=Math.round(x)+"px";pillEl.style.top=Math.round(y)+"px";
-  if(e.cancelable)e.preventDefault();
- }
- function up(){
-  if(!dragging)return;
-  dragging=false;
-  if(!moved)return;
-  var b=pmBounds(),r=pillEl.getBoundingClientRect(),u=pmUI();
-  u.side=(r.left+r.width/2)<(b.W/2)?"left":"right";
-  var span=Math.max(1,b.bot-b.size-b.top);
-  u.y=Math.max(0,Math.min(1,(r.top-b.top)/span));
-  pmSavePos();pmBubblePaint();
-  pillEl.__pmMovedAt=Date.now();
- }
- pillEl.addEventListener("pointerdown",down,{passive:false});
- window.addEventListener("pointermove",move,{passive:false});
- window.addEventListener("pointerup",up);
- pillEl.addEventListener("touchstart",down,{passive:false});
- window.addEventListener("touchmove",move,{passive:false});
- window.addEventListener("touchend",up);
-}
 function ensureDom(){
  if(pillEl&&pillEl.parentNode)return true;
  var root=document.body||document.documentElement;
  if(!root)return false;
  var css=document.createElement("style");
- css.textContent="#pm-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;max-width:46vw;height:28px;padding:0 9px;border:0;border-radius:999px;background:#3b2f8f;color:#fff;font:700 11.5px/1 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;vertical-align:middle}#pm-pill.pm-hide{display:none}"+"#pm-pill.pm-bub{position:fixed;width:58px;height:58px;border-radius:50%;padding:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:800 12.5px/1.05 inherit;box-shadow:0 8px 22px rgba(40,20,120,.38);z-index:900;touch-action:none;user-select:none;-webkit-user-select:none}"+"#pm-pill.pm-bub .pm-ic{font-size:15px;line-height:1}"+"#pm-pill.pm-bub .pm-t{font-variant-numeric:tabular-nums;letter-spacing:.2px}"+"#pm-pill.pm-bub.pm-idle{background:#6d5bd0;opacity:.94}"+"#pm-pill.pm-bub.brk{background:#166534}"
+ css.textContent="#pm-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;max-width:46vw;height:28px;padding:0 9px;border:0;border-radius:999px;background:#3b2f8f;color:#fff;font:700 11.5px/1 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;vertical-align:middle}#pm-pill.pm-hide{display:none}"
  +"#pm-pill.brk{background:#166534}#pm-pill.offer{background:#5b4bc4;animation:pmPulse 2s infinite}@keyframes pmPulse{50%{box-shadow:0 0 0 8px rgba(91,75,196,.18)}}"
  +"#hdr .hrow{flex-wrap:nowrap;align-items:center}"+"#hdr .hrow h1{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"+"#hdr .hrow>span{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-width:0}"+"#pm-panel{position:fixed;bottom:62px;left:50%;transform:translateX(-50%);z-index:991;width:min(330px,92vw);background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(30,10,90,.28);padding:16px 18px;font-family:inherit;direction:rtl;color:#1e293b}"
  +"#pm-panel h3{margin:0 0 2px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}"
@@ -2401,7 +2314,7 @@ function ensureDom(){
  +"#pm-panel .pm-stop{display:block;margin:8px auto 0;border:0;background:none;color:#cbd5e1;font-size:12px;cursor:pointer;text-decoration:underline}";
  document.head.appendChild(css);
  var pill=document.createElement("button");pill.type="button";pill.id="pm-pill";pill.style.display="none";
- pill.onclick=function(){if(Date.now()-(pill.__pmMovedAt||0)<400)return;togglePanel()};pillEl=pill;pmDrag();pmPlace();
+ pill.onclick=function(){togglePanel()};pillEl=pill;pmPlace();
  var panel=document.createElement("div");panel.id="pm-panel";panel.style.display="none";
  root.appendChild(panel);
  return true;
@@ -2455,25 +2368,10 @@ function paint(){
  var pill=pillEl,p=$("pm-panel");
  if(!pill||!p)return;
  var open=p.style.display!=="none";
- var key=(st?(st.mode+"|"+(st.round||1)+"|"+(st.paused?1:0)+"|"+mmss(left())+"|"+(st.lec||"")):"idle")+"|"+(open?1:0)+"|"+pill.style.display+"|"+pill.className+"|"+(inLecture()?1:0);
+ var key=(st?(st.mode+"|"+(st.round||1)+"|"+(st.paused?1:0)+"|"+mmss(left())+"|"+(st.lec||"")):"idle")+"|"+(open?1:0)+"|"+pill.style.display+"|"+pill.className;
  if(key===lastKey)return;lastKey=key;
- var inLec=inLecture();
- if(!st){
-  if(inLec){
-   /* idle inside a lecture: the bubble stays put, showing the length of a focus round */
-   pill.className="pm-bub pm-idle";
-   pill.innerHTML='<span class="pm-ic">🍅</span><span class="pm-t">'+mmss(FOCUS)+'</span>';
-   pill.style.display="flex";pmPlace();
-  }else{pill.style.display="none";pill.className="";pmRestoreTomato()}
- }else{
-  pill.style.display=inLec?"flex":"inline-flex";
-  if(inLec){
-   var ic=st.mode==="focus"?(st.paused?"⏸️":"🍅"):(st.mode==="short"?"☕":"🛋️");
-   pill.className="pm-bub"+(st.mode==="focus"?"":" brk");
-   pill.innerHTML='<span class="pm-ic">'+ic+'</span><span class="pm-t">'+mmss(left())+'</span>';
-  }else{pill.className=st.mode==="focus"?"":"brk";pill.textContent=pillTxt()}
-  pmPlace();
- }
+ if(!st){pill.style.display="none";pill.className="";pmRestoreTomato()}
+ else{pill.style.display="inline-flex";pill.className=st.mode==="focus"?"":"brk";pill.textContent=pillTxt();pmPlace()}
  if(!open)return;
  if(!st){
    p.innerHTML='<h3>🍅 بومودورو <button class="pm-x" onclick="pomoOpen()">✕</button></h3>'
@@ -2511,7 +2409,7 @@ function tick(){
   var n=0;
   while(st&&!st.paused&&Date.now()>=st.endsAt&&n<600){advance(n>0);n++}
  }
- paint();                // also with no session: the lecture bubble must stay visible, idle
+ if(st)paint();          // no session: leave the "start a round" pill alone
 }
 function arm(){try{if(ivId)clearInterval(ivId)}catch(e){}ivId=setInterval(tick,1000)}
 function init(){
