@@ -1943,6 +1943,17 @@ function tbMake(c,pool){
   /* Keep the full line on the option so the answer can be shown complete once it is revealed. */
   all.forEach(function(o){o.full=String(o.html);o.html=cut(o.html)});
  }
+ /* Serve-time guard. A question whose answer is uniquely the longest or the shortest line by more than
+    five characters gives itself away before he reads it, so the round does not ask it. The card stays in
+    the data - this refuses to serve it, it does not delete anything - and a rebuilt card stops tripping
+    the guard without any further change here. */
+ const plain=function(h){const t=String(h).replace(/<\/?mark>/g,"");return (t.indexOf(" / ")>=0?t.split(" / ")[0]:t).trim()};
+ const lens=all.map(function(o){return plain(o.html).length});
+ const rest=lens.slice(1);
+ const mn=Math.min.apply(null,lens),mx=Math.max.apply(null,lens);
+ const uniqMin=lens[0]===mn&&rest.every(function(x){return x>mn});
+ const uniqMax=lens[0]===mx&&rest.every(function(x){return x<mx});
+ if((uniqMin&&Math.min.apply(null,rest)-mn>5)||(uniqMax&&mx-Math.max.apply(null,rest)>5))return null;
  return{c:c,shape:shape,opts:shuf(all)}}
 const TB_N=8,TB_NEED=100,TB_OPEN=85,TB_MIN=6;
 function tbNeed(n){let k=n;while(Math.round(k*100/n)>=TB_NEED&&k>0)k--;return k+1}
