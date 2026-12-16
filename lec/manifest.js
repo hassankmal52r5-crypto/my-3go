@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-16T1125",
+ "build": "2026-12-16T1140",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -170,11 +170,11 @@ window.__LEC_MANIFEST={
    "file": "lec/ct-04.js",
    "title": "Helical / spiral CT and multislice CT (MSCT)",
    "slides": 36,
-   "secs": 30,
+   "secs": 11,
    "quiz": 8,
    "recall": 4,
-   "bytes": 26423,
-   "h": "e2eb21"
+   "bytes": 28145,
+   "h": "6e549b"
   },
   {
    "id": "ct5",
@@ -183,11 +183,11 @@ window.__LEC_MANIFEST={
    "file": "lec/ct-05.js",
    "title": "CT Image Quality",
    "slides": 34,
-   "secs": 34,
+   "secs": 16,
    "quiz": 0,
    "recall": 0,
-   "bytes": 389362,
-   "h": "d5b4cc"
+   "bytes": 388050,
+   "h": "692880"
   },
   {
    "id": "bio1",
