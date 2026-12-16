@@ -15,6 +15,25 @@
 .dockbg .dock .ic,.dockbg .chest .ic,.dockbg .dexbtn .ic,.dockbg .weakbtn .ic,.dockbg .heatbtn .ic{width:20px;height:20px;stroke-width:1.7}
 .dockbg button .dl{color:#4c1d95;font-size:8.5px;letter-spacing:.1px}
 .dockbg .dock:active,.dockbg .chest:active,.dockbg .dexbtn:active,.dockbg .weakbtn:active,.dockbg .heatbtn:active{background:#f5f0ff!important}
+
+/* colour identity: the two header buttons and one tint per dock item (colour only, same shapes) */
+.tourbtn{color:#fff!important;border:0!important;box-shadow:0 4px 12px rgba(15,10,40,.22)}
+.tourbtn[onclick*="pomoOpen"]{background:linear-gradient(135deg,#10b981,#0d9488)!important}
+.tourbtn[onclick*="tourStart"]{background:linear-gradient(135deg,#f59e0b,#ea580c)!important}
+.tourbtn:active{filter:brightness(.94)}
+.dockbg button .dl{color:inherit!important}
+.dockbg .dock{color:#7c3aed!important;background:#f5f3ff!important;border:1px solid #ddd6fe!important}
+.dockbg .chest{color:#b45309!important;background:#fffbeb!important;border:1px solid #fde68a!important}
+.dockbg .dexbtn{color:#0f766e!important;background:#ecfdf5!important;border:1px solid #99f6e4!important}
+.dockbg .weakbtn{color:#be123c!important;background:#fff1f2!important;border:1px solid #fecdd3!important}
+.dockbg .bossbtn{color:#4338ca!important;background:#eef2ff!important;border:1px solid #c7d2fe!important}
+.dockbg .heatbtn{color:#c2410c!important;background:#fff7ed!important;border:1px solid #fed7aa!important}
+.dockbg .dock:active{background:#ede9fe!important}
+.dockbg .chest:active{background:#fef3c7!important}
+.dockbg .dexbtn:active{background:#ccfbf1!important}
+.dockbg .weakbtn:active{background:#ffe4e6!important}
+.dockbg .bossbtn:active{background:#e0e7ff!important}
+.dockbg .heatbtn:active{background:#ffedd5!important}
 </style><script id="jl-mask-boot">(function(){var d=document.documentElement;d.className+=" jl-loading";var done=false;window.jlReady=function(){if(done)return;done=true;d.className=d.className.replace(/\s*jl-loading/g,"")};window.addEventListener("load",function(){setTimeout(window.jlReady,400)});setTimeout(window.jlReady,15000)})();</script>
 <script src="lec/manifest.js"></script>
 <script>/* Start the lecture files downloading before the app's ~26 MB of figures are asked for, so a
@@ -151,13 +170,13 @@ header p{margin:4px 0 0;opacity:.85;font-size:13px}
 /* quiz */
 .q{font-size:16px;font-weight:800;line-height:1.5;margin-bottom:12px}
 .opt{display:block;width:100%;text-align:left;background:#f8f7ff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:14.5px;cursor:pointer;line-height:1.45}
-.opt.ok{border-color:var(--ok);background:#f0fdf4}
-.opt.bad{border-color:var(--bad);background:#fef2f2}
+.opt.ok{border-color:var(--ok);background:#f0fdf4;color:#065f46}
+.opt.bad{border-color:var(--bad);background:#fef2f2;color:#7f1d1d}
 .opt:disabled{cursor:default}
 .fb{border-radius:12px;padding:12px;font-size:14px;margin-top:10px;line-height:1.6}
 .fb.ok{background:#f0fdf4;border:1px solid #bbf7d0}
 .fb.bad{background:#fef2f2;border:1px solid #fecaca}
-.fb .ar{display:block;direction:rtl;text-align:right;margin-top:6px;color:#57534e}
+.fb .ar{display:block;unicode-bidi:isolate;text-align:start;margin-top:6px;color:#44403c}
 .stk-react{display:block;width:110px;height:110px;object-fit:contain;margin:10px auto 4px}
 .prog{font-size:12px;color:var(--muted);margin-bottom:8px}
 .score-big{font-size:46px;font-weight:900;text-align:center;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -680,16 +699,26 @@ function quiz(sid){
  const ord=shufQo(q,sid+"|q|"+qi);
  let h=`<div class="card"><div class="prog">Question ${qi+1}/${Q.length} · score ${qscore}</div>
   <div class="q">${q.q}</div>`;
+ const rightNow=qlock&&q.sel===q.a;
  ord.m.forEach((src,pos)=>{
   const op=q.o[src];
   let cls="opt";
-  if(qlock){if(src===q.a)cls+=" ok";else if(src===q.sel)cls+=" bad";}
+  /* after the tap only what the answer needs stays: the pick alone when it is right, the pick and
+     the correct option when it is wrong. The other two never render. */
+  if(qlock){
+   if(rightNow){if(src!==q.sel)return;cls+=" ok";}
+   else{if(src!==q.sel&&src!==q.a)return;cls+=(src===q.a)?" ok":" bad";}
+  }
   h+=`<button class="${cls}" ${qlock?"disabled":""} onclick="ans('${sid}',${src})">${op}</button>`;
  });
  if(qlock){
-  const right=q.sel===q.a;
-  h+=`<div class="fb ${right?'ok':'bad'}">${right?ic('check')+' Correct':ic('cross')+' Not quite'}<span class="ar">${q.w}</span></div>
-   <button class="btn" onclick="nextQ()">${qi+1===Q.length?'See result':'Next'}</button>`;
+  /* right: nothing under the option. wrong: one short line saying why the tap was wrong, taken
+     from that option's own reason in the lecture, never invented. */
+  if(!rightNow){
+   const whyWrong=(q.wx&&q.wx[q.sel])?q.wx[q.sel]:(q.w||"");
+   if(whyWrong)h+=`<div class="fb bad">${ic('cross')} Why yours is wrong<span class="ar" dir="auto">${whyWrong}</span></div>`;
+  }
+  h+=`<button class="btn" onclick="nextQ()">${qi+1===Q.length?'See result':'Next'}</button>`;
  }
  return h+`</div>`;
 }
@@ -1334,8 +1363,15 @@ function runView(){
  let h=`<div class="card">`+cardTop()+`<div class="small">${DATA[it.lid].name} · ${DATA[it.lid].lec}${_pos}</div><div class="q">${it.q}</div>`;
  {const tp=(LB().traps||{})[R.keys[R.k]];if(tp&&!R.lock)h+=`<div class="small" dir="rtl" style="margin:4px 0;color:#b45309">🪤 سؤال فخ: وقعت فيه قبل إكده. ركّز!</div>`;if(tp&&R.lock&&it.o&&tp.p!==it.a&&R.sel!==tp.p)h+=`<div class="small" dir="rtl" style="color:#b45309">الفخ كان: «${it.o[tp.p]}»</div>`}
  if(it.t==="q"){
-  it.o.forEach((op,i)=>{let c="opt";if(R.lock){if(i===it.a)c+=" ok";else if(i===R.sel)c+=" bad"}h+=`<button class="${c}" ${R.lock?"disabled":""} onclick="labAns(${i})">${op}</button>`});
-  if(R.lock){const right=R.sel===it.a;h+=`<div class="fb ${right?"ok":"bad"}">${right?"✅ Correct":"❌ Not quite"}<span class="ar">${it.w||""}</span></div>${right?"":`<div class="small" dir="rtl" style="color:#b45309;margin-top:4px">🪤 اتسجل في بنك الفخاخ، هيرجعلك بعد يوم.</div>`}`;if(R.mode!=="blitz")h+=`<button class="btn" onclick="labNext()">التالي</button>`}
+  const _right=R.lock&&R.sel===it.a;
+  it.o.forEach((op,i)=>{let c="opt";
+   if(R.lock){if(_right){if(i!==it.a)return;c+=" ok"}else{if(i!==it.a&&i!==R.sel)return;c+=(i===it.a)?" ok":" bad"}}
+   h+=`<button class="${c}" ${R.lock?"disabled":""} onclick="labAns(${i})">${op}</button>`});
+  if(R.lock){const right=_right;
+   if(!right){const wx=(it.wx&&it.wx[R.sel])?it.wx[R.sel]:(it.w||"");
+    if(wx)h+=`<div class="fb bad">${ic('cross')} Why yours is wrong<span class="ar" dir="auto">${wx}</span></div>`;
+    h+=`<div class="small" dir="rtl" style="color:#b45309;margin-top:4px">🪤 اتسجل في بنك الفخاخ، هيرجعلك بعد يوم.</div>`}
+   if(R.mode!=="blitz")h+=`<button class="btn" onclick="labNext()">التالي</button>`}
  }else{
   if(!R.show)h+=`<button class="btn" onclick="labShow()">اعرض الإجابة</button>`;
   else h+=`<div class="fb ok" style="direction:ltr;text-align:left">${it.ans}${it.w?`<span class="ar">${it.w}</span>`:""}</div><div class="tn2"><button class="btn" onclick="labGrade(1)">عرفتها ✅</button><button class="btn ghost" onclick="labGrade(0)">ماعرفتهاش ❌</button></div>`;
@@ -1625,13 +1661,13 @@ function docView(){
   return `<div class="card center"><div style="font-size:54px">${pass?"😤➡️🙂":"😡"}</div><div class="score-big">${DR.pts}/${DR.q.length}</div><img class="stk-react" src="${DR.fin=DR.fin||(pass?stkPick(true):stkAny())}" alt=""><button class="btn" onclick="labDoc('${DR.sj}')">كمان مرة</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`}
  const it=DR.q[DR.k];
  let h=`<div class="card"><div class="docrow"><div class="docface${DR.melt?" melt":""}${DR.glee?" glee":""}">${DR.face||MOOD[DR.mood]}</div><div class="docbub" style="text-align:center"><img class="stk-react" style="margin:0 auto" src="${DR.rs=DR.rs||stkAny()}" alt=""></div></div><div class="small">سؤال ${DR.k+1}/${DR.q.length}${(DR.lid&&it.lid===DR.lid)?"":" · "+DATA[it.lid].lec} <span class="qtime" id="dqtime">${DR.lock?"":fmtLeft(DR)}</span></div><div class="q" style="margin-top:8px">${it.q}</div>`;
- it.o.forEach((op,i)=>{let c="opt";if(DR.lock){if(i===it.a)c+=" ok";else if(i===DR.sel)c+=" bad"}h+=`<button class="${c}" ${DR.lock?"disabled":""} onclick="labDocAns(${i})">${op}</button>`});
+ const _dr=DR.lock&&DR.sel===it.a;
+ it.o.forEach((op,i)=>{let c="opt";
+  if(DR.lock){if(_dr){if(i!==it.a)return;c+=" ok"}else{if(i!==it.a&&i!==DR.sel)return;c+=(i===it.a)?" ok":" bad"}}
+  h+=`<button class="${c}" ${DR.lock?"disabled":""} onclick="labDocAns(${i})">${op}</button>`});
  if(DR.lock){const ok=DR.sel===it.a;const wx=Array.isArray(it.wx)?it.wx:null;const cln=s=>String(s||"").replace(/^\s*(correct|right|wrong|not quite)\s*:\s*/i,"");const pick=(s)=>{const t=cln(s);return t&&t.replace(/[.\s]/g,"").length>10?t:(it.w||t)};const my=wx&&DR.sel>=0?pick(wx[DR.sel]):"";const ry=wx?pick(wx[it.a]):(it.w||"");
-  h+=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"✅ Correct":(DR.sel<0?"⏱ Time up":"❌ Not quite")}</b>`;
-  if(!ok&&my)h+=`<div class="fbr"><span class="fbl">Your answer</span> ${esc(it.o[DR.sel]||"")} — ${my}</div>`;
-  if(!ok)h+=`<div class="fbr ok2"><span class="fbl">Correct</span> ${esc(it.o[it.a])} — ${ry}</div>`;
-  else h+=`<div class="fbr ok2"><span class="fbl">Why</span> ${ry}</div>`;
-  h+=`</div><button class="btn" onclick="labDocNext()">${DR.k>=DR.q.length-1?"النتيجة":"التالي"}</button>`}
+  if(!ok)h+=`<div class="fb bad">${ic('cross')} ${DR.sel<0?"\u23f1 Time up":"Why yours is wrong"}<span class="ar" dir="auto">${my||ry}</span></div>`;
+  h+=`<button class="btn" onclick="labDocNext()">${DR.k>=DR.q.length-1?"النتيجة":"التالي"}</button>`}
  return h+`</div>`}
 
 /* per-question timer: visible while answering, and running out locks the question as a miss */
@@ -2291,7 +2327,7 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
  HTB.push(function(){const srs=(S.lab&&S.lab.srs)||{};let n=0;for(const k in srs)if(srs[k].w>0)n++;
   return `<button class="weakbtn" onclick="weakStart()"><span class="em">${ic('timer')}</span>أضعف 10<small>${n?n+" سؤال ضعيف":"عشوائي لحد ما تغلط"}</small></button>`});
  HTB.push(function(){const b=window.bossStat?window.bossStat():{n:0,lec:0,sub:0};
-  return `<button class="weakbtn" onclick="goLabTo('lab:boss')"><span class="em">${ic('boss')}</span>البوس<small>${b.n?b.n+" غلطة من "+b.lec+" محاضرة":"مافيش غلطات لسه"}</small></button>`});
+  return `<button class="bossbtn" onclick="goLabTo('lab:boss')"><span class="em">${ic('boss')}</span>البوس<small>${b.n?b.n+" غلطة من "+b.lec+" محاضرة":"مافيش غلطات لسه"}</small></button>`});
 })();
 /*END*/
 

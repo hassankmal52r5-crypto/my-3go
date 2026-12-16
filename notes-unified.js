@@ -18,7 +18,7 @@
     '.naprose .naar{margin:0 0 14px;padding:9px 12px;background:#f5f3ff;border-left:3px solid #7c3aed;border-radius:10px;font-size:14.5px;line-height:1.85;color:#4c1d95;direction:rtl;text-align:right}',
     '.naprose .naar b{font-weight:800}',
     '.nahead{display:flex;align-items:center;justify-content:space-between;gap:8px;direction:rtl}',
-    '.naload{padding:22px 16px;text-align:center;direction:rtl;color:var(--muted);font-size:14px}',
+    '.naload{padding:22px 16px;text-align:center;direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:14px}',
     '.naold{margin-top:14px}',
     '.naold>summary{list-style:none;cursor:pointer;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;direction:rtl;box-shadow:0 2px 10px rgba(30,27,75,.05)}',
     '.naold>summary::-webkit-details-marker{display:none}',
@@ -107,7 +107,6 @@
       else if (b.ar) h += '<div class="naar" lang="ar" dir="rtl">' + esc(b.ar) + '</div>';
     });
     h += '</div>';
-    h += '<details class="naold"><summary><span>Old format · points and summary</span></summary>' + oldNotes(sid) + '</details>';
     h += savedBlock();
     return h;
   }
@@ -121,7 +120,6 @@
       else h += '<p class="pp">' + refs(b.p) + '</p>';
     });
     h += '</div>';
-    h += '<details class="naold"><summary><span>الشكل القديم · النقاط والملخص</span></summary>' + oldNotes(sid) + '</details>';
     h += savedBlock();
     return h;
   }
@@ -166,6 +164,10 @@
     return h;
   }
 
+  function empty() {
+    return '<div class="card"><div class="naload" dir="ltr">No notes written for this lecture yet.</div></div>';
+  }
+
   window.notes = function (sid) {
     var g0 = groupOf(sid);
     loadNU(g0, function () {
@@ -179,7 +181,7 @@
     }
     var g = groupOf(sid);
     var u2 = uni(sid);
-    if (!g || FAILED[g]) return (u2 || '') + oldNotes(sid);
+    if (!g || FAILED[g]) return u2 || empty();
     loadGroup(g, function (ok) {
       if (!ok) return;
       try {
@@ -187,7 +189,7 @@
       } catch (e) {}
     });
     /* a lecture with no long-form prose (bio5 is one) still gets its summary, bullets and numbers */
-    if (u2) return u2 + '<details class="naold"><summary><span>Key points</span></summary>' + oldNotes(sid) + '</details>';
-    return '<div class="card"><div class="naload">Loading the lecture notes…</div></div>' + oldNotes(sid);
+    if (u2) return u2;
+    return '<div class="card"><div class="naload" dir="ltr">Loading the lecture notes…</div></div>';
   };
 })();
