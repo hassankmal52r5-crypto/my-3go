@@ -1604,6 +1604,16 @@ window.TAPPARTS = {
  /* One visual per slide, and it is the generated one: a raw slide photo is never appended by the
     two appenders below, and after a lecture renders the cleanup pass removes any raw photo card
     whose slide already has a generated drawing, plus any card drawn twice for the same key. */
+ function ownFigs(lid){
+  try{
+   var d=(typeof DATA!=="undefined"&&DATA)?DATA[lid]:null;
+   if(!d)return false;
+   if(d.figs!=null&&String(d.figs).toLowerCase()==="own")return true;
+   var ss=d.sections||[];
+   for(var i=0;i<ss.length;i++){ if(ss[i]&&ss[i].figs&&ss[i].figs.length)return true; }
+   return false;
+  }catch(e){ return false; }
+ }
  function isRawPhoto(h){ return /Slide image|^\s*<div class="pic"[^>]*>.*?صورة سلايد/.test(h) && !/Generated diagram|رسمة توضيحية متولدة/.test(h); }
  function capOf(c){ var f=c.querySelector('.figcap'); return f?f.textContent:''; }
  function isGenCard(c){ return /Generated diagram|رسمة توضيحية متولدة/.test(capOf(c)); }
@@ -1649,6 +1659,7 @@ window.TAPPARTS = {
   if(o.__fixfigs){mine.push(o);return}
   var nf=function(sid,i){
    var h=o.apply(this,arguments); if(typeof h!=="string")h="";
+   if(ownFigs(sid))return h;
    var all=byLec[sid]; if(!all||!all.length)return h;
    if(!i)seen[sid]={};
    seen[sid]=seen[sid]||{};
@@ -1670,6 +1681,7 @@ window.TAPPARTS = {
     sees them. After a lecture has rendered, compare what the page actually drew inside #app with
     the figure data and add the ones still absent, once, marked so a second pass cannot repeat them. */
  function inject(lid){
+  if(ownFigs(lid))return;
   var all=byLec[lid]; if(!all||!all.length)return;
   var app=document.getElementById("app"); if(!app)return;
   if(app.querySelector('[data-figfix="'+lid+'"]'))return;
