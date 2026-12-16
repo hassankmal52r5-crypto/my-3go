@@ -2,5 +2,3 @@
 window.FIGDATA=window.FIGDATA||{};
 
 /* Reuse mappings: near-duplicate slides reuse an already-generated illustration instead of a new image. */
-if(FIGDATA["photo8_2.webp"])FIGDATA["photo9_4.webp"]=FIGDATA["photo8_2.webp"];
-if(FIGDATA["photo8_5.webp"])FIGDATA["photo9_21.webp"]=FIGDATA["photo8_5.webp"];
