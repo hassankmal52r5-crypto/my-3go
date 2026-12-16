@@ -479,7 +479,6 @@ function tabsHtml(sid){
 function figHtml(fid){
  if(SVGS[fid])return `<div class="svgfig" data-svg="${fid}" onclick="openSvg(this.dataset.svg)"><button class="vexp" type="button">⤢ Zoom</button>${SVGS[fid]}</div><div class="figcap">${SVG_CAPS[fid]||""}</div>`;
  if(SCENES[fid])return `<div class="viewer" data-scene="${fid}"><div class="vtitle">${SCENES[fid].title}</div><div class="vhint">Drag to rotate · pinch to zoom · tap Zoom for full screen</div></div><div class="figcap">${FIG_META[fid]||""}</div>`;
- if(window.FIGDATA&&FIGDATA[fid])return `<div class="svgfig" data-svg="${fid}" onclick="openSvg(this.dataset.svg)"><button class="vexp" type="button">⤢ Zoom</button><img data-f="${fid}" alt="" style="width:100%;height:auto;display:block"></div><div class="figcap">${SVG_CAPS[fid]||FIG_META[fid]||""}</div>`;
  return "";
 }
 
@@ -496,10 +495,10 @@ window.toggleLang=toggleLang;
 function toggleTerm(el){ const n=el.nextElementSibling; n.style.display=n.style.display==="block"?"none":"block"; }
 window.toggleTerm=toggleTerm;
 
-function picsFor(sid,i){ const d=DATA[sid]||{},n=(d.sections&&d.sections.length)?d.sections.length:1;
+function picsFor(sid,i){
+ const d=DATA[sid]||{},n=(d.sections&&d.sections.length)?d.sections.length:1;
  /* The picture list can be missing for a lecture in a long session; the pictures themselves are
     still in FIGDATA, so fall back to them instead of dropping every figure on the page. */
- if((DATA[sid]||{}).figs==="own")return "";
  let ps=PICS[sid];
  if(!ps||!ps.length){ps=[];const pre=[sid+"_",sid+"n_",sid+"g_"];const seen={};
   Object.keys(window.FIGDATA||{}).forEach(function(k){if(seen[k])return;
@@ -796,7 +795,7 @@ function closeFull(){if(!fullV)return;if(history.state&&history.state.vfull){his
 function openSvg(fid){
  if(fullV)return;
  const o=document.createElement("div");o.id="vfull";
- o.innerHTML=`<div class="vfh"><div class="vft">Diagram</div><button class="vfx" onclick="closeFull()">✕ Close</button></div><div class="svgsc"><div class="svgin">${SVGS[fid]||`<img src="${(window.FIGDATA||{})[fid]||""}" style="width:100%;display:block;border-radius:8px;background:#fff">`}</div></div><div class="svgz"><button onclick="svgZ(-1)">−</button><button onclick="svgZ(1)">+</button></div><div class="vfhint">${SVG_CAPS[fid]||""}<br>Drag to pan · use + / − to zoom</div>`;
+ o.innerHTML=`<div class="vfh"><div class="vft">Diagram</div><button class="vfx" onclick="closeFull()">✕ Close</button></div><div class="svgsc"><div class="svgin">${SVGS[fid]}</div></div><div class="svgz"><button onclick="svgZ(-1)">−</button><button onclick="svgZ(1)">+</button></div><div class="vfhint">${SVG_CAPS[fid]||""}<br>Drag to pan · use + / − to zoom</div>`;
  document.body.appendChild(o);window.__vfull=1;history.pushState({vfull:1},"");
  fullV={V:null,o:o,z:1};svgZ(0);
 }
