@@ -1,0 +1,79 @@
+# tools/ - the lecture pipeline
+
+Everything here runs from a fresh clone with no state: the only inputs are the lecture PDF
+and the files in this folder. Python 3 + `pymupdf` (`pip install pymupdf`) is all it needs.
+
+## What a lecture is
+
+One file per lecture: `lec/<subject>-<nn>.js`, one line, keyed by the lecture id:
+
+```
+(window.__LECQ=window.__LECQ||{})["ct5"]={"lec":"Lecture 5 - CT Image Quality","name":"Basic CT Radiography",
+ "slides":34,"sections":[{"id":"ct5_1","title_en":"...","title_ar":"...","figs":[],"terms":["..."],
+ "blocks":[{"en":"<p>...</p>","ar":"<p>...</p>"}]}],"quiz":[],"recall":[],"flash":[]};
+```
+
+- a **section** is a topic. It groups several slides' blocks. `title_en` is the purple title,
+  `title_ar` is the Arabic line under it.
+- a **block** is one slide's content (or one paragraph of it). `en` is the slide's own words,
+  `ar` is the Arabic box that follows it on screen.
+- `terms` are the keyword chips under the section.
+- `figs` holds figure ids; the figure data lives in the `figs*.js` files.
+
+## How to run it on one PDF
+
+```
+# 1. segment - deterministic, one block list per PDF. Run it twice and compare the block count.
+python3 tools/extract_lecture.py bio-04.pdf /tmp/bio04.json --skip 1,2,4,32
+
+# 2. check the block list. Every page's characters must come back whole; a loss exits non-zero.
+#    Do not write any Arabic until this passes twice with the same block count.
+
+# 3. write the lecture file: group the blocks into topic sections, give every section its
+#    Arabic title line, and give every block its Arabic box - one Arabic box per block, in the
+#    same order, written in his Egyptian teaching register. Never merge, trim or reorder blocks
+#    at this step; the Arabic is aligned to the block list you froze in step 1.
+
+# 4. verify
+python3 tools/check_lecture.py bio-04.pdf lec/bio-04.js --skip 1,2,4,32
+```
+
+`check_lecture.py` exits 0 only when every rule below holds, and prints what failed otherwise.
+
+## What a finished lecture must satisfy (checkable)
+
+1. **blocks > sections** - a section groups several blocks; one card per slide is not this shape.
+2. **no empty `title_ar`** - every section has its Arabic line under the title.
+3. **no empty block Arabic** - every English block is followed by its own Arabic box.
+4. **every content page's words are present** - for each page that is not deliberately skipped,
+   its word multiset must be inside the lecture's words. Nothing paraphrased, trimmed or summarised.
+   His typos stay ("difinition", "celluar", "gnerally").
+5. **character invariant** - per page, the multiset of non-space characters in the extracted text
+   must equal pymupdf's raw words. `extract_lecture.py` asserts this and fails loudly with the page
+   and the missing characters. A deliberate completion (a unit the PDF's text layer clips at the
+   page edge) is recorded, not silently made.
+6. **no split words** - tokens like "radiati on" or "expe nsive" are failures. `check_lecture.py`
+   lists anything outside the dictionary; domain terms (snr, transaxial, voxel's) are expected.
+7. **badge counts correct** - `slides` is the number of content slides the lecture really has, and
+   the header reads `<slides> سلايد · <sections> سكشن` from the data, never hardcoded.
+
+Skippable, and only these, each listed in the file's `skipped` array: title page, prepared-by,
+objectives, contents, references, thank-you / END.
+
+## Figures
+
+- **Diagrams, charts, timelines, flowcharts, tables drawn as graphics** are redrawn in the app's own
+  figure style as clean 2D figures, carrying every label, axis and value from the original and
+  nothing that is not in it.
+- **Real photographs** (X-rays, CT images, equipment, positioning) stay images: cropped from the
+  slide at the figure's own area, inside the app's figure frame, with the caption.
+- **Never** a full-slide screenshot pasted into a card. If a diagram cannot be redrawn faithfully
+  yet, leave it out and report it - do not paste the screenshot.
+
+## Shared-repo rules
+
+- One agent per subject. Write only your subject's `lec/<subj>-*.js` files, your `figs_<subj>*.js`,
+  and your own manifest entries; never touch another subject's files or CT1-3.
+- A lecture goes live only after `check_lecture.py` passes on it.
+- A lecture that is not rebuilt stays as it is rather than going missing.
+- Live lecture files are merged, not replaced: keep the existing `quiz`, `recall` and `flash` arrays.
