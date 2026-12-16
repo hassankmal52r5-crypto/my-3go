@@ -115,11 +115,11 @@ body[data-subj] .termdef{border-color:var(--sc-line)}
 .tabs button[data-tab="prog"].on{box-shadow:0 6px 16px rgba(51,65,85,.38)!important}
 
 /* Subject card: its own icon tile and its own colour, carried by the card itself. */
-.card.subj{display:flex;align-items:center;gap:12px;text-align:start}
-.stile{flex:0 0 auto;width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;border:1px solid #e5e7eb;background:#f8fafc;color:#475569}
-.stile svg{width:22px;height:22px}
-.stxt{flex:1 1 auto;min-width:0}
-.stxt h2{margin:0 0 2px}
+.card.subjc{display:flex;align-items:center;gap:12px;text-align:start}
+.subjc .stile{flex:0 0 auto;width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;border:1px solid #e5e7eb;background:#f8fafc;color:#475569}
+.subjc .stile svg{width:22px;height:22px}
+.subjc .stxt{flex:1 1 auto;min-width:0}
+.subjc .stxt h2{margin:0 0 2px}
 .subj.s-ct .stile{background:#e0e7ff;border-color:#c7d2fe;color:#4338ca}
 .subj.s-bio .stile{background:#ede9fe;border-color:#ddd6fe;color:#7c3aed}
 .subj.s-np .stile{background:#ccfbf1;border-color:#99f6e4;color:#0d9488}
@@ -563,7 +563,7 @@ function home(){
  for(const subj of subjKeys()){
   const d=SUBJECTS[subj], p=subjProgress(subj);
   const nT=d.titles.length;
-  h+=`<button class="card subj s-${subj}" onclick="goSubj('${subj}')">
+  h+=`<button class="card subj subjc s-${subj}" onclick="goSubj('${subj}')">
     <span class="stile">${ic(SUBJ_ICON[subj]||"cards")}</span><span class="stxt"><h2>${d.name}</h2><div class="lec">${nT+(nT===1?" lecture":" lectures")}</div></span>
   </button>`;
  }
