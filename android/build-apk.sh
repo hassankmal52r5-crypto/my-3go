@@ -23,15 +23,9 @@ node "$(dirname "$0")/make-shell.js"
 # means a slide renders the wrong picture. Text checks cannot see it, so it fails the build.
 python3 "$(dirname "$0")/../tools/check_figs.py" "$WWW" --allow tools/figs_alias_allow.txt \
     || { echo "figure check failed - fix the file or allow-list the slide"; exit 1; }
-# Lectures and the big figure payloads arrive from the site on first open (network first, then the
-# phone's cache). Only a small offline set travels inside the APK, which keeps it under the 25 MB a
-# chat attachment allows.
-find "$WWW/lec" -name '*.js' ! -name 'manifest.js' ! -name 'loader.js' \
-    ! -name 'ct-01.js' ! -name 'bio-01.js' ! -name 'np-01.js' ! -name 'photo-01.js' ! -name 'tech-01.js' -delete
-for big in figs.js figs2.js figs3_np.js figs3_photo.js figs3_tech.js clark_figs.js figs_gen33.js stickers-all-1.js stickers-all-2.js; do
-    rm -f "$WWW/$big"
-done
-echo "offline set: $(ls "$WWW/lec" | wc -l) lecture files, www $(du -sh "$WWW" | cut -f1)"
+# Every lecture and every figure payload is bundled, so a cold install works with no network at all.
+# The APK is large (tens of MB) on purpose: the phone must open any lecture offline.
+echo "offline set: $(ls "$WWW"/lec/*.js | wc -l) lecture files (all bundled), www $(du -sh "$WWW" | cut -f1)"
 
 STAMP=$(grep -m1 -oE 'const BUILD = "[^"]*"' "$WWW/sw.js" 2>/dev/null | sed 's/.*"\(.*\)"/\1/' || true)
 ETAG=$(curl -sI "$SITE_URL" | grep -i '^etag:' | sed 's/^[Ee][Tt]ag: *//' | tr -d '\r')

@@ -8,6 +8,13 @@
 .fbr{font-size:13px;line-height:1.6;margin-top:5px;text-align:start}
 .fbr.ok2{color:#065f46}
 .fbl{display:inline-block;font-weight:800;font-size:11px;letter-spacing:.03em;text-transform:uppercase;color:#6b7280;margin-inline-end:6px}
+
+/* flat dock: same drawn-icon system as the tabs, no coloured discs */
+.dockbg{background:rgba(255,255,255,.97);border:1px solid rgba(76,29,149,.12);box-shadow:0 8px 26px rgba(76,29,149,.16);backdrop-filter:blur(10px)}
+.dockbg .dock,.dockbg .chest,.dockbg .dexbtn,.dockbg .weakbtn,.dockbg .heatbtn{background:#fff!important;background-image:none!important;color:#5b21b6!important;box-shadow:none!important;border:1px solid rgba(76,29,149,.14)!important}
+.dockbg .dock .ic,.dockbg .chest .ic,.dockbg .dexbtn .ic,.dockbg .weakbtn .ic,.dockbg .heatbtn .ic{width:20px;height:20px;stroke-width:1.7}
+.dockbg button .dl{color:#4c1d95;font-size:8.5px;letter-spacing:.1px}
+.dockbg .dock:active,.dockbg .chest:active,.dockbg .dexbtn:active,.dockbg .weakbtn:active,.dockbg .heatbtn:active{background:#f5f0ff!important}
 </style><script id="jl-mask-boot">(function(){var d=document.documentElement;d.className+=" jl-loading";var done=false;window.jlReady=function(){if(done)return;done=true;d.className=d.className.replace(/\s*jl-loading/g,"")};window.addEventListener("load",function(){setTimeout(window.jlReady,400)});setTimeout(window.jlReady,15000)})();</script>
 <script src="lec/manifest.js"></script>
 <script>/* Start the lecture files downloading before the app's ~26 MB of figures are asked for, so a
