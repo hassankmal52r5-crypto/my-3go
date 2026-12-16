@@ -504,7 +504,7 @@ function picsFor(sid,i){
   Object.keys(window.FIGDATA||{}).forEach(function(k){if(seen[k])return;
    for(var t=0;t<pre.length;t++)if(k.indexOf(pre[t])===0){seen[k]=1;ps.push([k,ps.length+1]);break}});}
  if(!ps.length)return "";let h="";
- ps.forEach((p,j)=>{if(Math.min(n-1,Math.floor((j+0.5)*n/ps.length))===i)h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">⤢ Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}"><div class="figcap">Slide image · slide ${p[1]} · tap to zoom</div></div>`});
+ ps.forEach((p,j)=>{if(Math.min(n-1,Math.floor((j+0.5)*n/ps.length))===i)h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">⤢ Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}"><div class="figcap">سلايد ${p[1]} · اضغط للتكبير</div></div>`});
  return h}
 function openPic(src){
  if(fullV)return;
