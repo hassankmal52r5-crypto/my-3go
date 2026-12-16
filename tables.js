@@ -225,6 +225,11 @@
     + 'table.slidetbl:not(.wide) thead th{font-size:10.5px;white-space:normal}'
     + '}'
     + '.tblcap{font-size:12px;color:#8a86a0;margin:6px 2px 0;text-align:center;line-height:1.5}'
+    /* the table's Arabic box is the same box that sits under every block: hidden until the section's
+       language toggle is on, then shown with the same colour, radius and right border */
+    + '.tblcard .tblarb{display:none;direction:rtl;text-align:right;background:#f5f3ff;border-radius:10px;padding:8px 12px;margin:8px 12px 10px;font-size:14.5px;line-height:1.7;border-right:3px solid #7c3aed}'
+    + '.tblcard .tblarb div+div{margin-top:6px}'
+    + '.show-ar .tblcard .tblarb{display:block}'
     + 'button.tblcap{display:block;width:100%;background:none;border:0;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}'
     + 'button.tblcap .tblz{color:#a78bfa}'
     + 'button.tblcap:active .tblz{color:#6d28d9}'
@@ -262,10 +267,9 @@
     for (var i = 0; i < e.head.length; i++) h += '<th>' + e.head[i] + '</th>';
     h += '</tr></thead><tbody>';
     for (var r = 0; r < e.rows.length; r++) {
-      var why = WHY[e.f] && WHY[e.f][r];
-      var wid = e.f + ':' + r;
-      if (why) TAPWHY[wid] = why;
-      h += '<tr class="trow' + (r % 2 ? ' alt' : '') + (why ? ' tap' : '') + '"' + (why ? ' data-why="' + wid + '" role="button" tabindex="0" aria-expanded="false"' : '') + '>';
+      /* the table itself prints what the slide prints: no Arabic in its rows, no per-row line.
+         The Arabic explanation of the table sits under it in one box, like every other block. */
+      h += '<tr class="trow' + (r % 2 ? ' alt' : '') + '">';
       for (var c = 0; c < e.rows[r].length; c++) h += '<td' + (c && labels[c] ? ' data-l="' + labels[c] + '"' : '') + '>' + e.rows[r][c] + '</td>';
       h += '</tr>';
     }
@@ -273,6 +277,14 @@
     if (e.notes && e.notes.length) {
       h += '<div class="tblnotes">';
       for (var n = 0; n < e.notes.length; n++) h += '<div>' + e.notes[n] + '</div>';
+      h += '</div>';
+    }
+    /* one Arabic box under the table, the same shape as the box under a block: it carries the
+       explanation of the rows, and it is shown or hidden by the same language toggle */
+    var whys = WHY[e.f] || [];
+    if (whys.length) {
+      h += '<div class="arb tblarb" dir="rtl">';
+      for (var w = 0; w < whys.length; w++) h += '<div>' + whys[w] + '</div>';
       h += '</div>';
     }
     h += '</div>';
