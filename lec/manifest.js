@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-16T0905",
+ "build": "2026-12-16T0940",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -247,11 +247,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-01.js",
    "title": "Introduction to Nuclear Physics",
    "slides": 24,
-   "secs": 6,
-   "quiz": 16,
+   "secs": 19,
+   "quiz": 8,
    "recall": 11,
-   "bytes": 19001,
-   "h": "aaba9b"
+   "bytes": 25664,
+   "h": "8b7d13"
   },
   {
    "id": "np2",
@@ -260,11 +260,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-02.js",
    "title": "Types of radioactive decay",
    "slides": 36,
-   "secs": 6,
-   "quiz": 16,
+   "secs": 31,
+   "quiz": 9,
    "recall": 10,
-   "bytes": 21948,
-   "h": "4a6325"
+   "bytes": 40019,
+   "h": "9a04a9"
   },
   {
    "id": "np3",
@@ -273,11 +273,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-03.js",
    "title": "Calculation of radiation dose",
    "slides": 23,
-   "secs": 6,
-   "quiz": 16,
+   "secs": 18,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 16666,
-   "h": "af2534"
+   "bytes": 27774,
+   "h": "cba8ff"
   },
   {
    "id": "np4",
@@ -286,11 +286,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-04.js",
    "title": "Mathematics of decay law",
    "slides": 14,
-   "secs": 6,
-   "quiz": 16,
+   "secs": 11,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 14590,
-   "h": "4e44f7"
+   "bytes": 16699,
+   "h": "2c5416"
   },
   {
    "id": "np5",
@@ -299,11 +299,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-05.js",
    "title": "Production of radioisotopes",
    "slides": 21,
-   "secs": 5,
-   "quiz": 15,
+   "secs": 14,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 14650,
-   "h": "5b52e4"
+   "bytes": 18050,
+   "h": "4d3f37"
   },
   {
    "id": "np6",
@@ -312,11 +312,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-06.js",
    "title": "Production of radioisotopes (cyclotron)",
    "slides": 17,
-   "secs": 5,
-   "quiz": 15,
+   "secs": 14,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 15006,
-   "h": "e8126e"
+   "bytes": 18216,
+   "h": "20cb45"
   },
   {
    "id": "np7",
@@ -325,11 +325,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-07.js",
    "title": "Nuclear medicine general concepts",
    "slides": 38,
-   "secs": 7,
-   "quiz": 16,
+   "secs": 26,
+   "quiz": 10,
    "recall": 10,
-   "bytes": 23402,
-   "h": "5d6eb9"
+   "bytes": 30311,
+   "h": "7768e9"
   },
   {
    "id": "np8",
@@ -338,11 +338,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-08.js",
    "title": "Nuclear medicine imaging systems",
    "slides": 20,
-   "secs": 6,
-   "quiz": 16,
+   "secs": 14,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 18330,
-   "h": "9f1dc2"
+   "bytes": 25319,
+   "h": "bba151"
   },
   {
    "id": "np9",
@@ -351,11 +351,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-09.js",
    "title": "SPECT",
    "slides": 20,
-   "secs": 5,
-   "quiz": 15,
+   "secs": 13,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 16102,
-   "h": "37d0cc"
+   "bytes": 18011,
+   "h": "d4a47e"
   },
   {
    "id": "np10",
@@ -364,11 +364,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-10.js",
    "title": "PET",
    "slides": 13,
-   "secs": 5,
-   "quiz": 16,
+   "secs": 7,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 14493,
-   "h": "64eb2d"
+   "bytes": 18733,
+   "h": "25609f"
   },
   {
    "id": "np11",
@@ -377,11 +377,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-11.js",
    "title": "Radiation physics and dosimetry (safety)",
    "slides": 16,
-   "secs": 6,
-   "quiz": 16,
+   "secs": 14,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 20029,
-   "h": "187e67"
+   "bytes": 21171,
+   "h": "929e7d"
   },
   {
    "id": "np12",
@@ -390,11 +390,11 @@ window.__LEC_MANIFEST={
    "file": "lec/np-12.js",
    "title": "Radiation protection in nuclear medicine",
    "slides": 29,
-   "secs": 6,
-   "quiz": 16,
+   "secs": 25,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 23616,
-   "h": "7d0c41"
+   "bytes": 32946,
+   "h": "94ab66"
   },
   {
    "id": "photo1",
@@ -403,11 +403,11 @@ window.__LEC_MANIFEST={
    "file": "lec/photo-01.js",
    "title": "Introduction and historical background",
    "slides": 26,
-   "secs": 5,
+   "secs": 20,
    "quiz": 13,
    "recall": 8,
-   "bytes": 20314,
-   "h": "82dd91"
+   "bytes": 24177,
+   "h": "6b9bb0"
   },
   {
    "id": "photo2",
@@ -416,11 +416,11 @@ window.__LEC_MANIFEST={
    "file": "lec/photo-02.js",
    "title": "X-ray films",
    "slides": 32,
-   "secs": 5,
+   "secs": 26,
    "quiz": 16,
    "recall": 8,
-   "bytes": 27657,
-   "h": "7189dc"
+   "bytes": 31599,
+   "h": "9e653a"
   },
   {
    "id": "photo3",
@@ -429,11 +429,11 @@ window.__LEC_MANIFEST={
    "file": "lec/photo-03.js",
    "title": "Intensifying screens",
    "slides": 57,
-   "secs": 7,
+   "secs": 52,
    "quiz": 25,
    "recall": 10,
-   "bytes": 39210,
-   "h": "d7e009"
+   "bytes": 56329,
+   "h": "fd0b13"
   },
   {
    "id": "photo4",
@@ -442,11 +442,11 @@ window.__LEC_MANIFEST={
    "file": "lec/photo-04.js",
    "title": "Cassettes",
    "slides": 38,
-   "secs": 5,
+   "secs": 30,
    "quiz": 19,
    "recall": 8,
-   "bytes": 25776,
-   "h": "abe07d"
+   "bytes": 35162,
+   "h": "6fad49"
   },
   {
    "id": "photo5",
