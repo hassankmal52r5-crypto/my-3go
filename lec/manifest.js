@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-16T1700",
+ "build": "2026-12-16T1710",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -351,12 +351,12 @@ window.__LEC_MANIFEST={
    "num": 8,
    "file": "lec/np-08.js",
    "title": "Nuclear medicine imaging systems",
-   "slides": 20,
-   "secs": 6,
+   "slides": 18,
+   "secs": 12,
    "quiz": 8,
    "recall": 10,
-   "bytes": 19545,
-   "h": "55245b"
+   "bytes": 139536,
+   "h": "60b802"
   },
   {
    "id": "np9",
@@ -420,8 +420,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 13,
    "recall": 8,
-   "bytes": 27005,
-   "h": "09b590"
+   "bytes": 26032,
+   "h": "9fcaab"
   },
   {
    "id": "photo2",
@@ -472,8 +472,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 13,
    "recall": 8,
-   "bytes": 27840,
-   "h": "a311b8"
+   "bytes": 27098,
+   "h": "9ce6bb"
   },
   {
    "id": "photo6",
@@ -546,12 +546,12 @@ window.__LEC_MANIFEST={
    "num": 11,
    "file": "lec/photo-11.js",
    "title": "Image artifacts 1",
-   "slides": 25,
-   "secs": 4,
+   "slides": 23,
+   "secs": 9,
    "quiz": 13,
    "recall": 8,
-   "bytes": 19029,
-   "h": "9b8885"
+   "bytes": 20745,
+   "h": "a62027"
   },
   {
    "id": "photo12",
@@ -797,8 +797,8 @@ window.__LEC_MANIFEST={
    "secs": 9,
    "quiz": 19,
    "recall": 8,
-   "bytes": 49997,
-   "h": "6d36cb"
+   "bytes": 53026,
+   "h": "cad8a7"
   },
   {
    "id": "tech19",
@@ -849,8 +849,8 @@ window.__LEC_MANIFEST={
    "secs": 19,
    "quiz": 13,
    "recall": 8,
-   "bytes": 2169667,
-   "h": "afe0a8"
+   "bytes": 2169357,
+   "h": "311cae"
   },
   {
    "id": "clark3",
@@ -897,12 +897,12 @@ window.__LEC_MANIFEST={
    "num": 6,
    "file": "lec/clark-06.js",
    "title": "Vertebral column",
-   "slides": 34,
-   "secs": 9,
+   "slides": 33,
+   "secs": 13,
    "quiz": 20,
    "recall": 7,
-   "bytes": 59459,
-   "h": "a9c8d6"
+   "bytes": 1307593,
+   "h": "674418"
   },
   {
    "id": "clark7",
