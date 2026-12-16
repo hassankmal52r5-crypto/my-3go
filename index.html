@@ -500,9 +500,15 @@ function picsFor(sid,i){
  /* The picture list can be missing for a lecture in a long session; the pictures themselves are
     still in FIGDATA, so fall back to them instead of dropping every figure on the page. */
  let ps=PICS[sid];
- if(!ps||!ps.length){ps=[];const pre=[sid+"_",sid+"n_",sid+"g_"];const seen={};
-  Object.keys(window.FIGDATA||{}).forEach(function(k){if(seen[k])return;
-   for(var t=0;t<pre.length;t++)if(k.indexOf(pre[t])===0){seen[k]=1;ps.push([k,ps.length+1]);break}});}
+ if(!ps||!ps.length){
+  /* The lecture's own figure list wins outright. Only a lecture with no figures of its own may
+     look in FIGDATA, and then only at keys that are its own id followed by a page number, so a
+     rebuilt lecture can never pick up a stranger's crop. */
+  const own=(d.sections||[]).some(function(sc){return (sc.figs||[]).length;});
+  ps=[];
+  if(!own){const re=new RegExp("^"+sid+"(_|n_|g_)\\d+$");
+   Object.keys(window.FIGDATA||{}).forEach(function(k){if(re.test(k))ps.push([k,ps.length+1]);});}
+ }
  if(!ps.length)return "";let h="";
  ps.forEach((p,j)=>{if(Math.min(n-1,Math.floor((j+0.5)*n/ps.length))===i)h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">⤢ Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}"><div class="figcap">سلايد ${p[1]} · اضغط للتكبير</div></div>`});
  return h}
@@ -2228,7 +2234,7 @@ function ensureDom(){
  var root=document.body||document.documentElement;
  if(!root)return false;
  var css=document.createElement("style");
- css.textContent="#pm-pill{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:990;background:#3b2f8f;color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;box-shadow:0 4px 16px rgba(40,20,120,.35);display:flex;align-items:center;gap:8px;cursor:pointer;font-family:inherit;white-space:nowrap}"
+ css.textContent="#pm-pill{position:fixed;right:8px;bottom:auto;top:52%;transform:translateY(-50%);z-index:990;background:#3b2f8f;color:#fff;border-radius:999px;padding:10px 9px;font-size:13px;font-weight:700;box-shadow:0 4px 16px rgba(40,20,120,.35);display:flex;align-items:center;gap:6px;cursor:pointer;font-family:inherit;white-space:nowrap;max-width:44px;overflow:hidden;transition:transform .22s ease,opacity .22s ease}#pm-pill.pm-hide{transform:translateY(-50%) translateX(70px);opacity:0;pointer-events:none}"
  +"#pm-pill.brk{background:#166534}#pm-pill.offer{background:#5b4bc4;animation:pmPulse 2s infinite}@keyframes pmPulse{50%{box-shadow:0 0 0 8px rgba(91,75,196,.18)}}"
  +"#pm-panel{position:fixed;bottom:62px;left:50%;transform:translateX(-50%);z-index:991;width:min(330px,92vw);background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(30,10,90,.28);padding:16px 18px;font-family:inherit;direction:rtl;color:#1e293b}"
  +"#pm-panel h3{margin:0 0 2px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}"
@@ -2248,6 +2254,11 @@ function ensureDom(){
  +"#pm-panel .pm-stop{display:block;margin:8px auto 0;border:0;background:none;color:#cbd5e1;font-size:12px;cursor:pointer;text-decoration:underline}";
  document.head.appendChild(css);
  var pill=document.createElement("div");pill.id="pm-pill";pill.style.display="none";
+ /* the focus button lives at the edge and steps out of the way while he reads down the page */
+ (function(){var last=window.pageYOffset||0;window.addEventListener("scroll",function(){
+   var y=window.pageYOffset||0,p=document.getElementById("pm-pill");if(!p)return;
+   if(y>last+4)p.classList.add("pm-hide");else if(y<last-4)p.classList.remove("pm-hide");
+   last=y;},{passive:true});})();
  pill.onclick=function(){togglePanel()};root.appendChild(pill);
  var panel=document.createElement("div");panel.id="pm-panel";panel.style.display="none";
  root.appendChild(panel);
