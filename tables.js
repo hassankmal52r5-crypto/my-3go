@@ -227,10 +227,11 @@
     + '.tblcap{font-size:12px;color:#8a86a0;margin:6px 2px 0;text-align:center;line-height:1.5}'
     /* tap.js marks table rows tappable and draws a dot in the first cell; a converted table row has
        nothing to reveal, so the dot must not appear there */
-    + '.tblcard tbody tr td:first-child::after,.tblcard tbody tr td:first-child::before{content:none!important}'
+    /* only a row with nothing to reveal is dot-free: a tappable row keeps its small violet cue */
+    + '.tblcard tbody tr:not(.tap) td:first-child::after,.tblcard tbody tr:not(.tap) td:first-child::before{content:none!important}'
     /* the row itself is the tap target: a small violet dot after the label is the only cue */
     + 'table.slidetbl tbody tr.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}'
-    + 'table.slidetbl tbody tr.tap td:first-child{position:relative;padding-right:17px}table.slidetbl tbody tr.tap td:first-child::after{content:"";position:absolute;right:6px;top:50%;width:5px;height:5px;margin-top:-2px;border-radius:50%;background:#a78bfa;opacity:.6}'
+    + 'table.slidetbl tbody tr.tap td:first-child{position:relative;padding-right:17px}table.slidetbl tbody tr.tap td:first-child::after{content:"";position:absolute;right:6px;top:15px;width:5px;height:5px;border-radius:50%;background:#a78bfa;opacity:.6}'
     + 'table.slidetbl tbody tr.tap:active td{background:#f1ecff!important}'
     + 'table.slidetbl tbody tr.tap.on td{background:#efe9ff!important}'
     + 'table.slidetbl tbody tr.tap.on td:first-child::after{background:#6d28d9;opacity:1}'
