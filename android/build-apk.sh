@@ -19,6 +19,10 @@ rm -rf "$WWW"; mkdir -p "$WWW"
 tar -c --exclude=./android --exclude=./.git --exclude=./.github --exclude=./.well-known \
     --exclude=./.gitignore --exclude=./README.md --exclude=./tools --exclude=./apk . | tar -x -C "$WWW"
 node "$(dirname "$0")/make-shell.js"
+# Figures: a key assigned from another key, or a key defined in two files that both load,
+# means a slide renders the wrong picture. Text checks cannot see it, so it fails the build.
+python3 "$(dirname "$0")/../tools/check_figs.py" "$WWW" --allow tools/figs_alias_allow.txt \
+    || { echo "figure check failed - fix the file or allow-list the slide"; exit 1; }
 # Lectures and the big figure payloads arrive from the site on first open (network first, then the
 # phone's cache). Only a small offline set travels inside the APK, which keeps it under the 25 MB a
 # chat attachment allows.

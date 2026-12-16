@@ -1,0 +1,5 @@
+# Slides that genuinely share one image, one entry per line.
+# Without an entry here, both figure checks fail the build:
+#   alias  X_n=Y_m   the key X_n may be assigned from FIGDATA["Y_m"]
+#   share  X_n       the key X_n may be defined in more than one figure file
+# Keep this file as short as the real exceptions: every line hides a slide from the check.
