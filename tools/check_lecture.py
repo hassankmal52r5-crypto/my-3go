@@ -32,7 +32,16 @@ def load_lec(path):
 
 def words(t):
     t = t.lower().replace("ﬁ", "fi").replace("ﬂ", "fl").replace("\u2019", "'").replace("\u2018", "'")
-    return re.findall(r"[a-z0-9\u0600-\u06FF][a-z0-9\u0600-\u06FF'’-]*", re.sub(r"<[^>]+>", " ", t))
+    t = re.sub(r"<[^>]+>", " ", t)
+    out = []
+    for w in re.findall(r"[a-z0-9\u0600-\u06FF][a-z0-9\u0600-\u06FF'’-]*", t):
+        # a list marker is formatting, not content: "1-", "2.", "a)", "1-definition"
+        if re.fullmatch(r"\d{1,2}[.)-]|[a-d][.)]", w) or len(w) == 1:
+            continue
+        w = re.sub(r"^\d{1,2}-", "", w)
+        if w:
+            out.append(w)
+    return out
 
 
 def main():
