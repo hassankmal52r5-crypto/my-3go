@@ -23,6 +23,18 @@ public final class ShareBridge {
         this.activity = activity;
     }
 
+    /** The version actually installed, read from the package itself, never a string in the page. */
+    @JavascriptInterface
+    public String version() {
+        try {
+            android.content.pm.PackageInfo pi = activity.getPackageManager()
+                    .getPackageInfo(activity.getPackageName(), 0);
+            return pi.versionName + " \u00b7 build " + pi.versionCode;
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
     @JavascriptInterface
     public String shareFile(final String name, final String mime, final String text) {
         String safe = safeName(name);

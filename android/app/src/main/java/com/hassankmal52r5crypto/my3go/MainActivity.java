@@ -62,20 +62,7 @@ public final class MainActivity extends Activity {
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
 
-        bar = new TextView(this);
-        bar.setVisibility(View.GONE);
-        bar.setTextSize(14f);
-        bar.setTypeface(Typeface.DEFAULT_BOLD);
-        bar.setTextColor(Color.WHITE);
-        bar.setBackgroundColor(BAR_BG);
-        bar.setGravity(Gravity.CENTER);
-        bar.setSingleLine(true);
-        bar.setEllipsize(TextUtils.TruncateAt.END);
-        bar.setMinHeight(dp(46));
-        bar.setPadding(dp(14), dp(10), dp(14), dp(10));
-        column.addView(bar, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
+        // No update bar: he asked for it gone. The updater still stages a newer shell silently.
         web = new WebView(this);
         column.addView(web, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -128,20 +115,6 @@ public final class MainActivity extends Activity {
             }
         });
 
-        bar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (updates.ready()) {
-                    updates.activate();
-                    hideBar();
-                    loadApp();
-                } else if (updates.failed()) {
-                    showBar(getString(R.string.update_downloading), true);
-                    updates.retry(listener);
-                }
-            }
-        });
-
         loadApp();
 
         updates.checkInBackground(listener);
@@ -181,6 +154,17 @@ public final class MainActivity extends Activity {
     }
 
     private void renderBar(int state, int progress, String reason) {
+        if (true) {
+            // the bar is gone by his instruction: a ready shell is applied on the next launch
+            if (state == UpdateManager.STATE_READY) {
+                try {
+                    updates.activate();
+                } catch (Throwable ignored) {
+                    // nothing to do; the next launch tries again
+                }
+            }
+            return;
+        }
         if (state == UpdateManager.STATE_READY) {
             showBar(getString(R.string.update_ready), true);
         } else if (state == UpdateManager.STATE_DOWNLOADING) {
