@@ -186,8 +186,8 @@ window.__LEC_MANIFEST={
    "secs": 34,
    "quiz": 0,
    "recall": 0,
-   "bytes": 24067,
-   "h": "ec8ffd"
+   "bytes": 24539,
+   "h": "f64828"
   },
   {
    "id": "bio1",
