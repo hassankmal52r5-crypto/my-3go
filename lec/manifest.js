@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-16T1900",
+ "build": "2026-12-16T1905",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -412,8 +412,8 @@ window.__LEC_MANIFEST={
    "secs": 9,
    "quiz": 16,
    "recall": 8,
-   "bytes": 37459,
-   "h": "81a3b2"
+   "bytes": 35414,
+   "h": "1a564e"
   },
   {
    "id": "photo3",
@@ -425,8 +425,8 @@ window.__LEC_MANIFEST={
    "secs": 12,
    "quiz": 25,
    "recall": 10,
-   "bytes": 65469,
-   "h": "2788b4"
+   "bytes": 58920,
+   "h": "275a2e"
   },
   {
    "id": "photo4",
@@ -434,12 +434,12 @@ window.__LEC_MANIFEST={
    "num": 4,
    "file": "lec/photo-04.js",
    "title": "Cassettes",
-   "slides": 38,
-   "secs": 5,
+   "slides": 36,
+   "secs": 9,
    "quiz": 19,
    "recall": 8,
-   "bytes": 25776,
-   "h": "586ce3"
+   "bytes": 39189,
+   "h": "874d02"
   },
   {
    "id": "photo5",
@@ -512,12 +512,12 @@ window.__LEC_MANIFEST={
    "num": 10,
    "file": "lec/photo-10.js",
    "title": "Darkroom",
-   "slides": 64,
+   "slides": 63,
    "secs": 14,
    "quiz": 25,
    "recall": 8,
-   "bytes": 44986,
-   "h": "b26650"
+   "bytes": 42482,
+   "h": "9ebf62"
   },
   {
    "id": "photo11",
@@ -538,12 +538,12 @@ window.__LEC_MANIFEST={
    "num": 12,
    "file": "lec/photo-12.js",
    "title": "Image artifacts 2",
-   "slides": 45,
-   "secs": 5,
+   "slides": 43,
+   "secs": 9,
    "quiz": 23,
    "recall": 8,
-   "bytes": 23667,
-   "h": "181405"
+   "bytes": 27093,
+   "h": "dad512"
   },
   {
    "id": "tech1",
