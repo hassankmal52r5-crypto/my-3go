@@ -95,6 +95,10 @@ def main():
         hdr = next((l for l in lines if l.lower().startswith("module")), "")
         furniture = set(words(hdr)) if hdr else set()
         furniture.add(str(n))
+        # a "Cont.." line is the deck's own continuation marker, not slide content
+        for ln in lines:
+            if re.fullmatch(r"(?i)cont[\s.\u2026]*|contd[\s.\u2026]*|continued[\s.\u2026]*", ln.strip()):
+                furniture.update(words(ln))
         page_words = Counter(w for w in words(raw) if w not in furniture)
         page_words.pop(str(n), None)   # the page number is furniture, whatever else the page uses
         # the page number appears twice on a page that also uses it as a value: drop one occurrence
@@ -154,12 +158,20 @@ def main():
             t = re.sub(r"[^a-z0-9 ]", "", lines[0].lower()).strip()
             if len(t.split()) >= 2:      # a bare page number is not a header line
                 tops.append(t)
-    head_lines = [l for l, n in Counter(tops).items() if n >= 3]
+    # a banner is a line that sits at the top of most pages of the deck; a slide title repeats only on
+    # its own two or three pages, and those are content. 40% of the pages separates the two cleanly.
+    need = max(3, int(round(len(tops) * 0.4)))
+    head_lines = [l for l, n in Counter(tops).items() if n >= need]
+    # a line that titles one of the lecture's own sections is content, even when the deck also prints
+    # it at the top of every page (positioning decks title each slide that way)
+    sec_titles = set(re.sub(r"[^a-z0-9 ]", "", (s.get("title_en") or "").lower()).strip() for s in secs)
     furn = []
     for sec in secs:
         for b in sec.get("blocks") or []:
             t = re.sub(r"[^a-z0-9 ]", "", re.sub(r"<[^>]+>", " ", b.get("en", "")).lower()).strip()
             if not t or len(t.split()) > 6 or len(t.split()) < 2:
+                continue
+            if t in sec_titles:
                 continue
             # the block must be the header itself, or a run of the header's own words
             if any((" " + t + " ") in (" " + h + " ") for h in head_lines) and t not in furn:
