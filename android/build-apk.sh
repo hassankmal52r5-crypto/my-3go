@@ -19,6 +19,16 @@ rm -rf "$WWW"; mkdir -p "$WWW"
 tar -c --exclude=./android --exclude=./.git --exclude=./.github --exclude=./.well-known \
     --exclude=./.gitignore --exclude=./README.md --exclude=./tools --exclude=./apk . | tar -x -C "$WWW"
 node "$(dirname "$0")/make-shell.js"
+# Lectures and the big figure payloads arrive from the site on first open (network first, then the
+# phone's cache). Only a small offline set travels inside the APK, which keeps it under the 25 MB a
+# chat attachment allows.
+find "$WWW/lec" -name '*.js' ! -name 'manifest.js' ! -name 'loader.js' \
+    ! -name 'ct-01.js' ! -name 'bio-01.js' ! -name 'np-01.js' ! -name 'photo-01.js' ! -name 'tech-01.js' -delete
+for big in figs.js figs2.js figs3_np.js figs3_photo.js figs3_tech.js clark_figs.js figs_gen33.js stickers-all-1.js stickers-all-2.js; do
+    rm -f "$WWW/$big"
+done
+echo "offline set: $(ls "$WWW/lec" | wc -l) lecture files, www $(du -sh "$WWW" | cut -f1)"
+
 STAMP=$(grep -m1 -oE 'const BUILD = "[^"]*"' "$WWW/sw.js" 2>/dev/null | sed 's/.*"\(.*\)"/\1/' || true)
 ETAG=$(curl -sI "$SITE_URL" | grep -i '^etag:' | sed 's/^[Ee][Tt]ag: *//' | tr -d '\r')
 printf '%s\n%s\n' "$STAMP" "$ETAG" > "$WWW/BUILD.txt"
