@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-16T0915";
+const BUILD = "2026-12-16T0925";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
@@ -40,7 +40,7 @@ function pool(items, fn) {
 }
 // Everything the app can ask for: the shell (from a URL the CDN cannot have cached), every script
 // and stylesheet the page references with its exact ?v=, and every lecture the manifest lists.
-const EXTRA = ["summ.js", "dict_ar.json", "ne-mri.js", "ct4data.js", "ne-clark.js"];
+const EXTRA = ["summ.js", "dict_ar.json", "ne-mri.js", "ne-clark.js"];
 async function fill(cache) {
   let urls = CORE.slice();
   let html = "";
