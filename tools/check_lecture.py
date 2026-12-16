@@ -31,7 +31,7 @@ def load_lec(path):
 
 
 def words(t):
-    t = t.lower().replace("ﬁ", "fi").replace("ﬂ", "fl")
+    t = t.lower().replace("ﬁ", "fi").replace("ﬂ", "fl").replace("\u2019", "'").replace("\u2018", "'")
     return re.findall(r"[a-z0-9\u0600-\u06FF][a-z0-9\u0600-\u06FF'’-]*", re.sub(r"<[^>]+>", " ", t))
 
 
@@ -87,17 +87,31 @@ def main():
         furniture = set(words(hdr)) if hdr else set()
         furniture.add(str(n))
         page_words = Counter(w for w in words(raw) if w not in furniture)
+        page_words.pop(str(n), None)   # the page number is furniture, whatever else the page uses
+        # the page number appears twice on a page that also uses it as a value: drop one occurrence
+        if page_words.get(str(n)):
+            page_words[str(n)] -= 1
+            if page_words[str(n)] <= 0:
+                del page_words[str(n)]
         miss = page_words - have
         if miss:
             fails.append("page %d: %d words missing: %s" % (n, sum(miss.values()), list(miss)[:8]))
         # the character invariant is enforced during extraction: see extract_lecture.py
+
+    # every two-word sequence the PDF writes on a line, so the source's own wording is never a "split"
+    src_pairs = set()
+    for page in doc:
+        for line in page.get_text().split("\n"):
+            toks = line.split()
+            for i in range(len(toks) - 1):
+                src_pairs.add(toks[i] + " " + toks[i + 1])
 
     odd = []
     splits = []
     for s in secs:
         for b in s.get("blocks") or []:
             text = re.sub(r"<[^>]+>", " ", b.get("en", ""))
-            toks = re.findall(r"[A-Za-z][A-Za-z'-]*", text)
+            toks = re.findall(r"[A-Za-z][A-Za-z'\u2019-]*", text)
             for t in toks:
                 w = t.strip("-").lower()
                 if len(w) > 2 and w not in wseg.DICT and "-" not in w:
@@ -107,6 +121,9 @@ def main():
                 al = re.sub(r"[^A-Za-z]", "", t1).lower()
                 bl = re.sub(r"[^A-Za-z]", "", t2).lower()
                 if not al or not bl or t1.endswith("-"):
+                    continue
+                # a pair the PDF itself writes as two words is the slide's own wording, not a split
+                if (t1 + " " + t2) in src_pairs:
                     continue
                 joined = al + bl
                 if joined in wseg.DICT and (al not in wseg.DICT or bl not in wseg.DICT):
@@ -163,9 +180,9 @@ def main():
 
 
     shown = len(doc) - len(skip)
+    slides = d.get("slides")
     if a.expect_slides is not None and slides != a.expect_slides:
         fails.append("slides field %r != expected %r" % (slides, a.expect_slides))
-    slides = d.get("slides")
     print("pages=%d shown=%d slides_field=%s" % (len(doc), shown, slides))
 
     if fails:
