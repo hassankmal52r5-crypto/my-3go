@@ -202,6 +202,10 @@
     + 'table.slidetbl{border-collapse:collapse;width:100%;min-width:100%;font-size:13px;line-height:1.42;color:#1f2937;background:#fff;direction:ltr;text-align:left}'
     + 'table.slidetbl thead th{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.2px;padding:9px 10px;text-align:left;vertical-align:bottom;white-space:nowrap}'
     + 'table.slidetbl tbody td{padding:8px 10px;border-top:1px solid #ece9f8;vertical-align:top}'
+    /* a value and its unit stay on one line: the table scrolls sideways rather than breaking
+       "1.17-133 MV" into a number and a stray MV on the next line */
+    + 'table.slidetbl:not(.wide) tbody td{white-space:nowrap}'
+    + 'table.slidetbl:not(.wide) thead th{white-space:nowrap}'
     + 'table.slidetbl tbody tr.alt td{background:#f8f6ff}'
     + 'table.slidetbl tbody td:first-child{font-weight:600;color:#3b2a6b}'
     + 'table.slidetbl tbody td+td{font-variant-numeric:tabular-nums}'
