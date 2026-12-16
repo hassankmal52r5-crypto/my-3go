@@ -205,6 +205,12 @@
     /* a value and its unit stay on one line: the table scrolls sideways rather than breaking
        "1.17-133 MV" into a number and a stray MV on the next line */
     + 'table.slidetbl:not(.wide) tbody td{white-space:nowrap}'
+    /* the row's name stays in view while the table scrolls sideways, so the reader never loses
+       which row a value belongs to */
+    + 'table.slidetbl:not(.wide) tbody td:first-child{position:sticky;left:0;z-index:2;background:#fff}'
+    + 'table.slidetbl:not(.wide) tbody tr.alt td:first-child{background:#f8f6ff}'
+    + 'table.slidetbl:not(.wide) tbody tr:active td:first-child{background:#f1ecff}'
+    + 'table.slidetbl:not(.wide) thead th:first-child{position:sticky;left:0;z-index:3}'
     + 'table.slidetbl:not(.wide) thead th{white-space:nowrap}'
     + 'table.slidetbl tbody tr.alt td{background:#f8f6ff}'
     + 'table.slidetbl tbody td:first-child{font-weight:600;color:#3b2a6b}'
