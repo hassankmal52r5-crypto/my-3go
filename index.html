@@ -741,7 +741,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){try
 new MutationObserver(hydrate).observe(document.documentElement,{childList:true,subtree:true});
 function learn(sid){
  const d=DATA[sid], s=st(sid);
- if(d.lazy&&!(d.sections&&d.sections.length))return `<div class="card center" dir="rtl"><div style="font-size:40px">⏳</div><h3 style="margin:6px 0">المحاضرة بتتحمّل</h3><p class="small" id="lecmsg">نص المحاضرة لسه بيوصل. الصور بتيجي بعد كده وحدها.</p><button class="btn ghost" onclick="lecRetry('${sid}')">حدّث</button></div>`;
+ if(d.lazy&&!(d.sections&&d.sections.length))return `<div class="card center" dir="rtl"><p class="small" id="lecmsg">المحاضرة دي مش على الجهاز. هتنزل مع التحديث الجاي.</p></div>`;
  let h="";
  let secIdx=0;
  for(const sec of d.sections){

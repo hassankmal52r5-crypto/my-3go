@@ -232,11 +232,20 @@ public final class MainActivity extends Activity {
                 // fall through to the network and the bundle
             }
         }
+        // A lecture is never fetched: it is on the phone or it is not. The page asks, gets the
+        // device's copy instantly, or gets a plain "not here" and says so in one line.
         if (rel.startsWith("lec/") && rel.endsWith(".js")) {
-            WebResourceResponse live = netOrCache(rel, mime(rel));
-            if (live != null) {
-                return live;
+            try {
+                InputStream local = open(rel);
+                if (local != null) {
+                    return new WebResourceResponse("text/javascript", null, 200, "OK",
+                            new HashMap<String, String>(), local);
+                }
+            } catch (Throwable ignored) {
+                // falls through to the plain miss below
             }
+            return new WebResourceResponse("text/javascript", null, 404, "Not on device",
+                    new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
         }
         if (rel.endsWith("sw.js")) {
             // No service worker in the app: the files are already local, and a worker would only
