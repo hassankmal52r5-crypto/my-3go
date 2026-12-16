@@ -286,7 +286,10 @@ const DATA = {}; /* filled from lec/*.js by lec/apply.js, listed by lec/manifest
 const SUBJECTS = {"ct": {"name": "Basic CT Radiography", "short": "CT", "titles": ["Introduction, Core Principles, and Historical Evolution of CT", "Digital Image Processing, Reconstruction Algorithms, and System Physics", "CT Instrumentation and System Components", "Helical / Spiral CT and Multislice CT (MSCT)", "CT Image Quality"]}, "bio": {"name": "Radiobiology", "short": "Radio", "titles": ["Radiobiology basics, the human body and the cell", "Types of ionizing radiation, cellular and molecular effects", "Factors modifying radiation effects and tissue radiosensitivity"]}, "np": {"name": "Nuclear Medicine Physics", "short": "NM", "titles": ["Introduction to Nuclear Physics", "Types of radioactive decay", "Calculation of radiation dose", "Mathematics of decay law", "Production of radioisotopes", "Production of radioisotopes (cyclotron)", "Nuclear medicine general concepts", "Nuclear medicine imaging systems", "SPECT", "PET", "Radiation physics and dosimetry (safety)", "Radiation protection in nuclear medicine"]}, "photo": {"name": "Radiographic Photography", "short": "Photo", "titles": ["Introduction and historical background", "X-ray films", "Intensifying screens", "Cassettes", "Processing chemistry 1", "Processing chemistry 2", "Processing chemistry 3", "Automatic processors 1", "Automatic processors 2", "Darkroom", "Image artifacts 1", "Image artifacts 2"]}, "tech": {"name": "Radiographic Technique II", "short": "Tech", "titles": ["Introduction and course contents", "X-ray equipment features", "Intraoral radiographs", "Paralleling technique", "Abdomen technique", "Abdomen projections and pathology", "Introduction to image review", "Approach to diagnostic imaging", "Image artifacts", "Chest anatomy", "Chest anatomy and technique", "Chest general review", "Skull anatomy", "Skull positioning 1", "Paranasal sinuses and temporal bones", "Skull positioning 2", "Vertebral column anatomy", "Vertebral column techniques 1", "Vertebral column techniques 2"]}};
 /* Subject titles and lecture counts come from lec/manifest.js, which is fetched fresh on every
    open: a lecture added to that list shows up without rebuilding or reloading this page. */
-(function(){var m=window.__LEC_MANIFEST;if(!m||!m.subjects)return;
+window.__SUBJORDER=[];
+function applyManifest(m){
+ if(!m||!m.subjects)return false;
+ window.__SUBJORDER=m.subjects.map(function(s){return s.key});
  for(var i=0;i<m.subjects.length;i++){var s=m.subjects[i];
   if(!SUBJECTS[s.key])SUBJECTS[s.key]={name:s.name,short:s.short,titles:[]};
   SUBJECTS[s.key].name=s.name;SUBJECTS[s.key].short=s.short;SUBJECTS[s.key].titles=s.titles.slice();
@@ -298,7 +301,25 @@ const SUBJECTS = {"ct": {"name": "Basic CT Radiography", "short": "CT", "titles"
  for(var k=0;k<m.subjects.length;k++)BY[m.subjects[k].key]=m.subjects[k];
  for(var j=0;j<LS.length;j++){var x=LS[j];if(DATA[x.id])continue;var sj=BY[x.subj]||{};
   DATA[x.id]={lec:"Lecture "+x.num+" - "+(x.title||""),name:sj.name||"",short:sj.short||"",slides:x.slides||0,
-   sections:[],flash:[],quiz:fill(x.quiz),recall:fill(x.recall),lazy:1};}})();
+   sections:[],flash:[],quiz:fill(x.quiz),recall:fill(x.recall),lazy:1};}
+ return true;}
+/* Subject keys in the order the manifest lists them, so a subject added on the site shows up here
+   without a new build. Any key the page knows but the manifest does not is kept at the end. */
+function subjKeys(){var o=(window.__SUBJORDER||[]).filter(function(k){return SUBJECTS[k]});
+ Object.keys(SUBJECTS).forEach(function(k){if(o.indexOf(k)<0)o.push(k)});return o;}
+/* The page ships a bundled manifest so the first paint is right offline. This refetches the live one
+   on every open and redraws: a lecture or a whole subject added to the site appears without a new
+   APK, and the subject cards never come from a stale bundle. */
+window.manifestRefresh=function(){
+ return fetch('lec/manifest.js?r='+Date.now(),{cache:'no-store'})
+  .then(function(r){return r&&r.ok?r.text():''})
+  .then(function(t){if(!t)return false;try{new Function(t)()}catch(e){return false}
+   if(!applyManifest(window.__LEC_MANIFEST))return false;
+   try{if(typeof render==='function')render()}catch(e){}
+   return true}).catch(function(){return false});
+};
+try{applyManifest(window.__LEC_MANIFEST)}catch(e){}
+setTimeout(function(){try{window.manifestRefresh()}catch(e){}},700);
 
 /* Merge one lecture into DATA the moment its file lands. Called by the page's downloader for every
    file and by lec/loader.js for the whole set, so a file that arrives after the app has painted is
@@ -400,11 +421,11 @@ window.setTab=setTab;
 function home(){
  headerHome();
  let h=wrappedCard();
- for(const subj of ['ct','bio','np','photo','tech']){
+ for(const subj of subjKeys()){
   const d=SUBJECTS[subj], p=subjProgress(subj);
-  const nB=builtLecs(subj).length, nT=d.titles.length;
+  const nT=d.titles.length;
   h+=`<button class="card subj" onclick="goSubj('${subj}')">
-    <h2>${d.name}</h2><div class="lec">${nB===nT?nT+" lectures":nB+" of "+nT+" lectures in the app"}</div>
+    <h2>${d.name}</h2><div class="lec">${nT+(nT===1?" lecture":" lectures")}</div>
   </button>`;
  }
  const pl=planStats();
@@ -413,7 +434,7 @@ function home(){
    <div class="bar"><div style="width:${pl.pct}%"></div></div>
    <div class="pct">${pl.done}/${pl.total} sessions done (${pl.pct}%)</div>
  </button>`;
- h+=`<div class="footer-note">Content from your lecture slides only. Figures are original redrawn illustrations, not the slide images.<br>Progress is saved on this device.</div>`;
+ h+=`<div class="footer-note">Content from your lecture slides only. Every figure is a crop of the slide itself.<br>Progress is saved on this device.</div>`;
  app.innerHTML=h;
 }
 
@@ -1180,7 +1201,7 @@ function wrappedCard(){
 window.JOKES=[{"l": "np3", "t": "الرونتجن (R) بيتقاس في الهوا بس وللأشعة السينية وجاما بس. ما تسألوش عليه في الميّة 🌬️", "f": "Roentgen limits: only gamma and X-rays, only in air"}, {"l": "np4", "t": "النشاط الإشعاعي بيقل زي رصيدك آخر الشهر: N = N0 e^(-λt) 💸", "f": "Decay law: N(t) = N0 e^(-λt)"}, {"l": "np5", "t": "اللي بيطلّع النظائر ثلاثة: المولّد (Generator)، السيكلوترون (Cyclotron)، الريأكتور (Reactor). تلاتة وأخوهم الكبير 😎", "f": "Three ways to produce isotopes: generator, cyclotron, reactor"}, {"l": "np8", "t": "Tc-99m مع tin colloid بيروح الكبد. القصدير راح الكبدة 🥫", "f": "Tc-99m tin colloid goes to the liver"}, {"l": "np9", "t": "SPECT = فوتون واحد (Single Photon) و PET = بوزيترون. لو نسيت: الأول 'سنجل' زي حالتك قبل الامتحان 😂", "f": "SPECT: Single Photon Emission CT; PET: Positron Emission Tomography"}, {"l": "np10", "t": "الـPET بيشوف أزواج أشعة جاما الناتجة من فناء البوزيترون. البوزيترون والإلكترون بيتقابلوا ويطلعوا اتنين جاما 💥", "f": "PET detects pairs of gamma rays from positron annihilation"}, {"l": "np12", "t": "ثلاث مبادئ ICRP: Justification و Optimization و Limitation. أول حرف من كل واحد J-O-L: قولها 'جول' وانت داخل الامتحان ⚽", "f": "Three ICRP principles: justification, optimization, limitation"}, {"l": "photo2", "t": "فيلم الأشعة سندوتش: قاعدة بوليستر + طبقة هاليد الفضة في الجيلاتين 🥪", "f": "Film components: base (polyester) and emulsion (silver halide in gelatin)"}, {"l": "photo3", "t": "الفيلم بيتفاعل مع أقل من 1% من الأشعة والشاشة مع 30%. يعني الشاشة بتشتغل والفيلم قاعد يتفرج 🍿", "f": "X-rays interacting with film <1%; with screen ~30%"}, {"l": "photo7", "t": "في التثبيت: اليدوي Sodium thiosulphate والأوتوماتيك Ammonium thiosulphate. الأوتوماتيك والأمونيوم: A و A زي 'آه آه' من الفيلم 😆", "f": "Fixer clearing agent: sodium thiosulphate (manual), ammonium thiosulphate (automatic)"}, {"l": "photo8", "t": "المعالجة السريعة 90 إلى 115 ثانية: أسرع من انتظارك للمكروباص 🚌", "f": "Rapid cycle: 90-115 seconds"}, {"l": "photo10", "t": "بيانات الفيلم: الاسم والتاريخ ورقم الأشعة وتاريخ الميلاد وعلامة Rt/Lt. حتى الفيلم له بطاقة 🪪", "f": "Film ID: name, date/time, X-ray no., DOB, Rt/Lt marker"}, {"l": "photo11", "t": "خطوط Pi: بتتكرر بمسافة محيط الرولر. π يعني محيط الدايرة، شفت إزاي الاسم اتسمّى؟ 🥧", "f": "Pi lines: spaced at roller circumference"}, {"l": "tech2", "t": "الـkVp في أشعة الأسنان 60 إلى 70 بس، أهدى من أشعة الصدر 🦷", "f": "Dental kVp range: 60-70 kVp"}, {"l": "tech4", "t": "في الـParalleling: الفيلم موازي لمحور السن والشعاع عمودي على الاتنين. صاحبين ماشيين جنب بعض والأشعة جاية تقطع عليهم بزاوية 90 درجة 🚦", "f": "Paralleling: film parallel to tooth long axis; beam at right angles to tooth and film"}, {"l": "tech5", "t": "أشعة البطن: على الزفير (Expiration) وبين 70 و80 kVp. خد نفس واطلعه بجى 😮‍💨", "f": "Abdomen exposure phase: expiration; kVp 70-80"}, {"l": "tech11", "t": "الضلوع 12 زوج: 7 حقيقيين و3 مزيّفين و2 عايمين (floating). زي شلة الأصحاب بالظبط 😂", "f": "Ribs: 12 pairs: 7 true, 3 false, 2 floating"}, {"l": "tech12", "t": "أشعة الصدر PA: 80 kV و 2.5 mAs. الـLateral أعلى شوية: 85 إلى 90 kV 🫁", "f": "PA chest 80 kV, 2.5 mAs; lateral chest 85-90 kV"}, {"l": "tech13", "t": "الجمجمة 22 عظمة: 8 للمخ و14 للوش. الوش أكتر من المخ في العظام، وبعدين يقولوا الشكل مش مهم 😎", "f": "Skull bones: 22 (8 cranial, 14 facial)"}, {"l": "tech15", "t": "الجيوب الأنفية الأربعة M-F-E-S: Maxillary و Frontal و Ethmoid و Sphenoid. اقرأها 'مفيش' ... مفيش حاجة تنساها 😄", "f": "Paranasal sinuses: maxillary, frontal, ethmoid, sphenoid"}, {"l": "tech17", "t": "النخاع الشوكي بيخلص عند L1 (conus medullaris). لساته بدري على الفقرات اللي بعدها يا خوي 😅", "f": "Spinal cord ends at the lower border of L1 (conus medullaris)"}, {"l": "tech18", "t": "1-5-7: C1 عند الماستويد، C5 عند الغضروف الدرقي، C7 هو Vertebra prominens. اعتبرها رقم موبايل صاحبك 📱", "f": "Mastoid C1; thyroid cartilage C5; vertebra prominens C7"}];
 /* ---------- Jino Lab ---------- */
 (function(){
-const SUBJ=['ct','bio','np','photo','tech'];
+const SUBJ=subjKeys();
 function LB(){if(!S.lab)S.lab={srs:{},best60:{},exam:{}};if(!S.lab.srs)S.lab.srs={};if(!S.lab.best60)S.lab.best60={};if(!S.lab.exam)S.lab.exam={};return S.lab}
 const IV=[0,1,2,4,8,16];
 function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return dkey(d)}
@@ -1470,7 +1491,7 @@ return{pick:pick,ids:ids,muted:function(){return false},
 })();
 /* ---------- Jino Lab stage 2 ---------- */
 (function(){
-const SUBJ=['ct','bio','np','photo','tech'];
+const SUBJ=subjKeys();
 function Z2(){const L=S.lab||(S.lab={});if(!L.s2)L.s2={};const z=L.s2;if(!z.ach)z.ach={};if(!z.mock)z.mock={};if(!z.xp)z.xp=0;if(!z.name)z.name="";if(!z.err)z.err={};return z}
 function lecsOf(sj){return builtLecs(sj)}
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -2841,4 +2862,4 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
 </body>
 </html>
 
-<script src="figs2.js?v=74" defer></script><script src="figs3_np.js?v=74" defer></script><script src="figs3_photo.js?v=77" defer></script><script src="figs3_tech.js?v=76" defer></script><script src="extra.js?v=75" defer></script><script src="clark.js?v=74" defer></script><script src="clark_figs.js?v=77" defer></script><script src="figs_drawn.js?v=2" defer></script><script src="figs_gen1.js?v=1" defer></script><script src="figs_gen2.js?v=1" defer></script><script src="figs_gen3.js?v=2" defer></script><script src="figs_gen4.js?v=1" defer></script><script src="figs_gen5.js?v=1" defer></script><script src="figs_gen6.js?v=1" defer></script><script src="figs_gen7.js?v=1" defer></script><script src="figs_gen8.js?v=1" defer></script><script src="figs_gen9.js?v=2" defer></script><script src="figs_gen10.js?v=1" defer></script><script src="figs_gen11.js?v=2" defer></script><script src="figs_gen12.js?v=1" defer></script><script src="figs_gen13.js?v=1" defer></script><script src="figs_gen14.js?v=1" defer></script><script src="figs_gen15.js?v=1" defer></script><script src="figs_gen16.js?v=1" defer></script><script src="figs_gen17.js?v=2" defer></script><script src="figs_gen18.js?v=1" defer></script><script src="figs_gen19.js?v=2" defer></script><script src="figs_gen20.js?v=1" defer></script><script src="figs_gen21.js?v=4" defer></script><script src="figs_gen22.js?v=2" defer></script><script src="figs_gen23.js?v=2" defer></script><script src="figs_gen24.js?v=2" defer></script><script src="figs_gen25.js?v=1" defer></script><script src="figs_gen26.js?v=3" defer></script><script src="figs_gen27.js?v=1" defer></script><script src="figs_gen28.js?v=2" defer></script><script src="figs_gen29.js?v=1" defer></script><script src="figs_gen30.js?v=2" defer></script><script src="figs_gen31.js?v=1" defer></script><script src="figs_gen32.js?v=1" defer></script><script src="figs_gen33.js?v=5" defer></script><script src="tables.js?v=7" defer></script><script src="tapfig.js?v=7" defer></script><script src="tap.js?v=1" defer></script><script src="figgen.js?v=1" defer></script><script src="notes-unified.js?v=33" defer></script><script src="appextras.js?v=9" defer></script><script src="export-progress.js?v=2" defer></script><script src="planfix.js?v=7" defer></script><script src="planv5.js?v=3" defer></script><script src="sim.js" defer></script>
+<script src="figs2.js?v=74" defer></script><script src="figs3_np.js?v=74" defer></script><script src="figs3_photo.js?v=77" defer></script><script src="figs3_tech.js?v=76" defer></script><script src="extra.js?v=75" defer></script><script src="clark.js?v=74" defer></script><script src="clark_figs.js?v=77" defer></script><script src="figs_drawn.js?v=2" defer></script><script src="figs_gen1.js?v=1" defer></script><script src="figs_gen2.js?v=1" defer></script><script src="figs_gen3.js?v=2" defer></script><script src="figs_gen4.js?v=1" defer></script><script src="figs_gen5.js?v=1" defer></script><script src="figs_gen6.js?v=1" defer></script><script src="figs_gen7.js?v=1" defer></script><script src="figs_gen8.js?v=1" defer></script><script src="figs_gen9.js?v=2" defer></script><script src="figs_gen10.js?v=1" defer></script><script src="figs_gen11.js?v=2" defer></script><script src="figs_gen12.js?v=1" defer></script><script src="figs_gen13.js?v=2" defer></script><script src="figs_gen14.js?v=2" defer></script><script src="figs_gen15.js?v=2" defer></script><script src="figs_gen16.js?v=2" defer></script><script src="figs_gen17.js?v=2" defer></script><script src="figs_gen18.js?v=1" defer></script><script src="figs_gen19.js?v=2" defer></script><script src="figs_gen20.js?v=1" defer></script><script src="figs_gen21.js?v=4" defer></script><script src="figs_gen22.js?v=2" defer></script><script src="figs_gen23.js?v=2" defer></script><script src="figs_gen24.js?v=2" defer></script><script src="figs_gen25.js?v=1" defer></script><script src="figs_gen26.js?v=3" defer></script><script src="figs_gen27.js?v=1" defer></script><script src="figs_gen28.js?v=2" defer></script><script src="figs_gen29.js?v=1" defer></script><script src="figs_gen30.js?v=2" defer></script><script src="figs_gen31.js?v=1" defer></script><script src="figs_gen32.js?v=1" defer></script><script src="figs_gen33.js?v=5" defer></script><script src="tables.js?v=7" defer></script><script src="tapfig.js?v=7" defer></script><script src="tap.js?v=1" defer></script><script src="figgen.js?v=1" defer></script><script src="notes-unified.js?v=33" defer></script><script src="appextras.js?v=9" defer></script><script src="export-progress.js?v=2" defer></script><script src="planfix.js?v=7" defer></script><script src="planv5.js?v=3" defer></script><script src="sim.js" defer></script>

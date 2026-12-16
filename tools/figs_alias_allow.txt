@@ -1,5 +1,12 @@
 # Slides that genuinely share one image, one entry per line.
 # Without an entry here, both figure checks fail the build:
-#   alias  X_n=Y_m   the key X_n may be assigned from FIGDATA["Y_m"]
-#   share  X_n       the key X_n may be defined in more than one figure file
+#   alias  X_n.webp=Y_m.webp   the key X_n may be assigned from FIGDATA["Y_m"]
+#   share  X_n.webp            the key X_n may be defined in more than one figure file
 # Keep this file as short as the real exceptions: every line hides a slide from the check.
+
+# Two tech decks print the same diagram on two slides. Proven at the byte level: the
+# embedded images are identical and the rendered pages match. Allowed 2026-12-16 by the
+# user, with the md5 of the shared image on each line.
+alias tech12_4.webp=tech11_4.webp   # identical embedded image on both slides, md5 b5c29dbfaaf50b536802290e05f54862
+alias tech19_5.webp=tech18_4.webp   # identical embedded image on both slides, md5 973d536f85db9e4f61017bcd034ce37b
+alias tech19_6.webp=tech18_5.webp   # identical embedded image on both slides, md5 fa5bdb3c065ee15f2217dc2338db38e2 (figs_gen29 copy)

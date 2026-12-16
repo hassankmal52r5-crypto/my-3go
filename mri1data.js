@@ -9,6 +9,12 @@
       if (typeof cur !== 'undefined' && cur) return;
       var app = document.getElementById('app');
       if (!app || app.querySelector('[data-mri]')) return;
+      /* the manifest lists MRI now, so home() draws its own card: a second one shows the
+         subject twice. Only draw this one when the page did not. */
+      var dup = false, cs = app.querySelectorAll('button.card.subj');
+      for (var q = 0; q < cs.length; q++) { var oc2 = cs[q].getAttribute('onclick') || '';
+        if (oc2.indexOf("goSubj('mri')") >= 0) { dup = true; break; } }
+      if (dup) return;
       var cards = app.querySelectorAll('button.card.subj');
       var anchor = null; for (var i = 0; i < cards.length; i++) { var oc = cards[i].getAttribute('onclick') || ''; if (oc.indexOf('goSubj(') >= 0) anchor = cards[i]; }
       var tmp = document.createElement('div');

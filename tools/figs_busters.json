@@ -1,0 +1,162 @@
+{
+ "clark_figs.js": {
+  "md5": "64dc0ab8049987312a9234b3840bef20",
+  "v": "77"
+ },
+ "figs.js": {
+  "md5": "5cd2974f16f94b43935628a39b480f59",
+  "v": null
+ },
+ "figs2.js": {
+  "md5": "a8df0ed217ad9014f5902bd06a689c14",
+  "v": "74"
+ },
+ "figs3_np.js": {
+  "md5": "abb240d30ebaace67b54fc59053002d0",
+  "v": "74"
+ },
+ "figs3_photo.js": {
+  "md5": "99caefa649360f04643073a1335cba5f",
+  "v": "77"
+ },
+ "figs3_tech.js": {
+  "md5": "d4f65c32823d5be284a0a6976c23ec64",
+  "v": "76"
+ },
+ "figs_drawn.js": {
+  "md5": "c6364c7827c84974c367f7b5f77beb67",
+  "v": "2"
+ },
+ "figs_gen1.js": {
+  "md5": "84d844fa7c52bb394b43756f1c3cdf43",
+  "v": "1"
+ },
+ "figs_gen10.js": {
+  "md5": "3792cee58eca8bcc3c14b3849d054c48",
+  "v": "1"
+ },
+ "figs_gen11.js": {
+  "md5": "966aa735ab9871dd528dbc6a93766cf7",
+  "v": "2"
+ },
+ "figs_gen12.js": {
+  "md5": "79a3ad43c2426c39a284257a347d992c",
+  "v": "1"
+ },
+ "figs_gen13.js": {
+  "md5": "ba2eccc8f67b16cec480e19b8a583701",
+  "v": "2"
+ },
+ "figs_gen14.js": {
+  "md5": "5171fa6da0f46c5b88d9baadf044236f",
+  "v": "2"
+ },
+ "figs_gen15.js": {
+  "md5": "860133d7e77aa76212e467d8285ddc8b",
+  "v": "2"
+ },
+ "figs_gen16.js": {
+  "md5": "fc295c6d10da99355c4343f5b0d9c5ed",
+  "v": "2"
+ },
+ "figs_gen17.js": {
+  "md5": "d82817371d649c95470c229f5616e65d",
+  "v": "2"
+ },
+ "figs_gen18.js": {
+  "md5": "a520fc342cf45b1c8c93052f182435f2",
+  "v": "1"
+ },
+ "figs_gen19.js": {
+  "md5": "8c47bad6d8b0f92527110a7c8ab0e21a",
+  "v": "2"
+ },
+ "figs_gen2.js": {
+  "md5": "d65cd6ad0474038e3ba8e2a8fcf0906e",
+  "v": "1"
+ },
+ "figs_gen20.js": {
+  "md5": "c7eba10e7248269c81c10321fe43114e",
+  "v": "1"
+ },
+ "figs_gen21.js": {
+  "md5": "cbea68b6c9ca24e49db5b9ee61aa3b11",
+  "v": "4"
+ },
+ "figs_gen22.js": {
+  "md5": "3679bdfb3de53e65ef9c7b06112e2421",
+  "v": "2"
+ },
+ "figs_gen23.js": {
+  "md5": "201f8ad2bfc336d4a556019fd39a207c",
+  "v": "2"
+ },
+ "figs_gen24.js": {
+  "md5": "d8e49b9af402c43994f13c2504f8e816",
+  "v": "2"
+ },
+ "figs_gen25.js": {
+  "md5": "bf2ef1570a6fcd649e74fab85f98772a",
+  "v": "1"
+ },
+ "figs_gen26.js": {
+  "md5": "075402adc5772f1791eed6b3248ab966",
+  "v": "3"
+ },
+ "figs_gen27.js": {
+  "md5": "01ab61682e324e07ff350f17418a16d9",
+  "v": "1"
+ },
+ "figs_gen28.js": {
+  "md5": "823184db68cb04b7af1e0290a857d5f1",
+  "v": "2"
+ },
+ "figs_gen29.js": {
+  "md5": "d35a8ee9fe4396791ad29128933ba1cb",
+  "v": "1"
+ },
+ "figs_gen3.js": {
+  "md5": "fea849b3fc08e697bc7875cf65eaa1cd",
+  "v": "2"
+ },
+ "figs_gen30.js": {
+  "md5": "da36c2041e76792031d37e9cadb1657d",
+  "v": "2"
+ },
+ "figs_gen31.js": {
+  "md5": "dc01b237005a3398a41699114167287b",
+  "v": "1"
+ },
+ "figs_gen32.js": {
+  "md5": "8ea86d20ffe29f9d980b1a958836802e",
+  "v": "1"
+ },
+ "figs_gen33.js": {
+  "md5": "4a8df699741e6199a005febb0f79ffe1",
+  "v": "5"
+ },
+ "figs_gen4.js": {
+  "md5": "6d8c0728e78fc5473faa18cf5987eaab",
+  "v": "1"
+ },
+ "figs_gen5.js": {
+  "md5": "5190e68e31a8d394a972e899c7bbfb43",
+  "v": "1"
+ },
+ "figs_gen6.js": {
+  "md5": "2fd0ef6a589c61b021afa8d92d26f4cf",
+  "v": "1"
+ },
+ "figs_gen7.js": {
+  "md5": "1e02235fcd8e6d530f18018da0871421",
+  "v": "1"
+ },
+ "figs_gen8.js": {
+  "md5": "72435475904fa70f60630955d3a19929",
+  "v": "1"
+ },
+ "figs_gen9.js": {
+  "md5": "18e3e9c16962944f377bc9fe6597e872",
+  "v": "2"
+ }
+}
