@@ -21,5 +21,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- serves the single export file the page writes, so the share sheet can hand it on -->
+        <provider
+            android:name=".ShareProvider"
+            android:authorities="com.hassankmal52r5crypto.my3go.share"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 </manifest>

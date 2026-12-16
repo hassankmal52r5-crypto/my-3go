@@ -89,6 +89,9 @@ public final class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
 
+        // the only thing the page can ask Android for: write the export file and open the share sheet
+        web.addJavascriptInterface(new ShareBridge(this), "My3goNative");
+
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {

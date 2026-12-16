@@ -372,7 +372,7 @@ function subjProgress(subj){
  if(!ls.length)return 0;
  return Math.round(ls.reduce((a,l)=>a+lecProgress(l),0)/ls.length);
 }
-function headerHome(){ hdr.innerHTML=`<div class="hrow"><h1>My 3go 🧪</h1><span><button class="tourbtn" onclick="pomoOpen()">🍅</button> <button class="tourbtn" onclick="tourStart()">؟ جولة</button></span></div><p>Semester 1 - Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span> · <span id="buildstamp" style="color:#dbeafe;font-size:.85em;opacity:.9">build ${window.__BUILD||"…"}</span></p>`; }
+function headerHome(){ hdr.innerHTML=`<div class="hrow"><h1>My 3go</h1><span><button class="tourbtn" onclick="pomoOpen()">🍅</button> <button class="tourbtn" onclick="tourStart()">؟ جولة</button></span></div><p>Semester 1 · Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span></p>`; }
 function headerSubj(sid){ const d=DATA[sid]; const subj=sid.replace(/\d+$/,''); const nsec=(d.sections||[]).length, nsl=Number(d.slides)>0?Number(d.slides):nsec; hdr.innerHTML=`<button class="back" onclick="goSubj('${subj}')">&#8592; Lectures</button><div class="hrow"><h1>${d.name}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0"><span style="min-width:0;overflow-wrap:anywhere">${d.lec}</span><span dir="rtl" style="flex:0 0 auto;background:#fff;color:#5b3fa8;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:700;white-space:nowrap">${nsl} سلايد · ${nsec} سكشن</span></p>`; }
 
 window.__BUILD=window.__BUILD||null;
@@ -559,6 +559,19 @@ function learn(sid){
 
 
 /* ---------- quiz ---------- */
+/* ---------- option order ----------
+   The right option sits at index 0 in almost every lecture file, so a fixed order gave the answer
+   away: the first button was always correct. Options are now shown in a seeded order - the seed is
+   the question id mixed with a per-page-load value, so a question keeps its order through every
+   re-render of the same session, and a different question or a later session gets a different one.
+   a is remapped to the option's new position and wx moves with it; the worked explanation w is
+   about the question, so it does not move. */
+var QSEED=(function(){try{return (((Date.now()&0xffffffff)^((Math.random()*0xffffffff)|0))>>>0)||7}catch(e){return 12345}})();
+function qseed(k){var h=2166136261>>>0,s=String(k);for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return (h^QSEED)>>>0}
+function qperm(n,k){var a=[],i,s=qseed(k)||1;for(i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;var j=s%(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function shufQo(q,key){var m=qperm((q.o||[]).length,key);return {o:m.map(function(i){return q.o[i]}),a:m.indexOf(q.a),m:m}}
+window.__qperm=qperm;
+
 function quiz(sid){
  const d=DATA[sid], s=st(sid);
  const Q=d.quiz;
@@ -577,12 +590,14 @@ function quiz(sid){
   return h;
  }
  const q=Q[qi];
+ const ord=shufQo(q,sid+"|q|"+qi);
  let h=`<div class="card"><div class="prog">Question ${qi+1}/${Q.length} · score ${qscore}</div>
   <div class="q">${q.q}</div>`;
- q.o.forEach((op,i)=>{
+ ord.m.forEach((src,pos)=>{
+  const op=q.o[src];
   let cls="opt";
-  if(qlock){if(i===q.a)cls+=" ok";else if(i===q.sel)cls+=" bad";}
-  h+=`<button class="${cls}" ${qlock?"disabled":""} onclick="ans('${sid}',${i})">${op}</button>`;
+  if(qlock){if(src===q.a)cls+=" ok";else if(src===q.sel)cls+=" bad";}
+  h+=`<button class="${cls}" ${qlock?"disabled":""} onclick="ans('${sid}',${src})">${op}</button>`;
  });
  if(qlock){
   const right=q.sel===q.a;
@@ -1096,7 +1111,7 @@ function showTourStep(){
 }
 function tourNext(){tourI++;if(tourI>=TOUR.length){tourEnd();return}showTourStep()}
 window.tourNext=tourNext;
-function tourEnd(){$("#tourbg").style.display="none";$("#tourhl").style.display="none";$("#tourcard").style.display="none";S.tourDone=true;save();goHome()}
+function tourEnd(){$("#tourbg").style.display="none";$("#tourhl").style.display="none";$("#tourcard").style.display="none";S.tourDone=true;save();try{localStorage.setItem("my3go_tour","1")}catch(e){}goHome()}
 window.tourEnd=tourEnd;
 
 /* The study plan card is always the last card on the home screen. The Clark's card and the MRI card
@@ -1353,7 +1368,7 @@ function examView(){
 function labHdr(t,sub){hdr.innerHTML=`<button class="back" onclick="${cur==="lab"?"goHome()":"goLab()"}">&#8592; ${cur==="lab"?"All subjects":"المعمل"}</button><div class="hrow"><h1>${t}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p>${sub}</p>`}
 function labRender(){
  const c=cur;
- if(c==="lab"){labHdr("My 3go 🧪","أدوات مذاكرة تجريبية");app.innerHTML=hub()}
+ if(c==="lab"){labHdr("My 3go","أدوات مذاكرة تجريبية");app.innerHTML=hub()}
  else if(c==="lab:run"){labHdr("جلسة","");app.innerHTML=runView()}
  else if(c==="lab:map"){labHdr("خريطة الأخطاء","");app.innerHTML=mapView()}
  else if(c==="lab:exam"){labHdr("عدّاد الامتحان","");app.innerHTML=examView()}
@@ -1461,7 +1476,7 @@ function lecsOf(sj){return builtLecs(sj)}
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
 function strip(h){return h.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim()}
 function sname(s){return SUBJECTS[s].name}
-function qpool(sj){const r=[];lecsOf(sj).forEach(l=>DATA[l].quiz.forEach((q,i)=>r.push({lid:l,i:i,q:q.q,o:q.o,a:q.a,w:q.w,k:l+"|q|"+i})));return r}
+function qpool(sj){const r=[];lecsOf(sj).forEach(l=>DATA[l].quiz.forEach((q,i)=>{const o=shufQo(q,l+"|q|"+i);r.push({lid:l,i:i,q:q.q,o:o.o,a:o.a,w:q.w,wx:Array.isArray(q.wx)?o.m.map(function(x){return q.wx[x]}):q.wx,k:l+"|q|"+i})}));return r}
 function rpool(sj){const r=[];lecsOf(sj).forEach(l=>DATA[l].recall.forEach((q,i)=>r.push({lid:l,i:i,q:q.q,ans:q.a,w:q.w,k:l+"|r|"+i})));return r}
 function addXP(n){Z2().xp+=n;save()}
 function ach(k,v){const z=Z2();if(v===undefined)v=1;if((z.ach[k]||0)<v)z.ach[k]=v;save()}
@@ -2138,7 +2153,7 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
 /*FEAT:weak*/
 (function(){
  let W=null,tmr=null;
- function pool(){const r=[];Object.keys(DATA).forEach(function(l){if(!DATA[l].quiz)return;DATA[l].quiz.forEach(function(q,i){r.push({lid:l,k:l+"|q|"+i,q:q.q,o:q.o,a:q.a,w:q.w})})});return r}
+ function pool(){const r=[];Object.keys(DATA).forEach(function(l){if(!DATA[l].quiz)return;DATA[l].quiz.forEach(function(q,i){const o=shufQo(q,l+"|q|"+i);r.push({lid:l,k:l+"|q|"+i,q:q.q,o:o.o,a:o.a,w:q.w})})});return r}
  function pick(){const srs=(S.lab&&S.lab.srs)||{},all=pool();
   const weak=all.filter(x=>srs[x.k]&&srs[x.k].w>0).sort((a,b)=>{const A=srs[a.k],B=srs[b.k];return (B.w/B.a-A.w/A.a)||(A.b-B.b)});
   let out=weak.slice(0,10),fill=0;
@@ -2783,7 +2798,10 @@ function srchGoto(sec,b,n){
 }
 
 render();
-if(!S.tourDone){setTimeout(tourStart,700)}
+/* A finished tour never comes back: the flag lives in the app's own store and, on its own key too,
+   so a reset or a schema change to S cannot bring the tour back for someone who already sat it. */
+var tourSeen=(function(){try{return !!(S.tourDone||localStorage.getItem("my3go_tour")==="1")}catch(e){return !!S.tourDone}})();
+if(!tourSeen){setTimeout(function(){if(!cur)tourStart()},700)}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!planEdit&&(cur==="plan"||!cur))render()});
 if("serviceWorker" in navigator&&location.protocol==="https:"){(function(){
  var tries=1;
@@ -2822,4 +2840,4 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
 </body>
 </html>
 
-<script src="figs2.js?v=74" defer></script><script src="figs3_np.js?v=74" defer></script><script src="figs3_photo.js?v=74" defer></script><script src="figs3_tech.js?v=74" defer></script><script src="extra.js?v=75" defer></script><script src="clark.js?v=74" defer></script><script src="clark_figs.js?v=77" defer></script><script src="figs_drawn.js?v=2" defer></script><script src="figs_gen1.js?v=1" defer></script><script src="figs_gen2.js?v=1" defer></script><script src="figs_gen3.js?v=2" defer></script><script src="figs_gen4.js?v=1" defer></script><script src="figs_gen5.js?v=1" defer></script><script src="figs_gen6.js?v=1" defer></script><script src="figs_gen7.js?v=1" defer></script><script src="figs_gen8.js?v=1" defer></script><script src="figs_gen9.js?v=2" defer></script><script src="figs_gen10.js?v=1" defer></script><script src="figs_gen11.js?v=2" defer></script><script src="figs_gen12.js?v=1" defer></script><script src="figs_gen13.js?v=1" defer></script><script src="figs_gen14.js?v=1" defer></script><script src="figs_gen15.js?v=1" defer></script><script src="figs_gen16.js?v=1" defer></script><script src="figs_gen17.js?v=2" defer></script><script src="figs_gen18.js?v=1" defer></script><script src="figs_gen19.js?v=1" defer></script><script src="figs_gen20.js?v=1" defer></script><script src="figs_gen21.js?v=2" defer></script><script src="figs_gen22.js?v=1" defer></script><script src="figs_gen23.js?v=1" defer></script><script src="figs_gen24.js?v=1" defer></script><script src="figs_gen25.js?v=1" defer></script><script src="figs_gen26.js?v=1" defer></script><script src="figs_gen27.js?v=1" defer></script><script src="figs_gen28.js?v=1" defer></script><script src="figs_gen29.js?v=1" defer></script><script src="figs_gen30.js?v=1" defer></script><script src="figs_gen31.js?v=1" defer></script><script src="figs_gen32.js?v=1" defer></script><script src="figs_gen33.js?v=5" defer></script><script src="tables.js?v=7" defer></script><script src="tapfig.js?v=7" defer></script><script src="tap.js?v=1" defer></script><script src="figgen.js?v=1" defer></script><script src="notes-unified.js?v=33" defer></script><script src="appextras.js?v=9" defer></script><script src="export-progress.js?v=1" defer></script><script src="planfix.js?v=7" defer></script><script src="planv5.js?v=3" defer></script><script src="sim.js" defer></script>
+<script src="figs2.js?v=74" defer></script><script src="figs3_np.js?v=74" defer></script><script src="figs3_photo.js?v=74" defer></script><script src="figs3_tech.js?v=74" defer></script><script src="extra.js?v=75" defer></script><script src="clark.js?v=74" defer></script><script src="clark_figs.js?v=77" defer></script><script src="figs_drawn.js?v=2" defer></script><script src="figs_gen1.js?v=1" defer></script><script src="figs_gen2.js?v=1" defer></script><script src="figs_gen3.js?v=2" defer></script><script src="figs_gen4.js?v=1" defer></script><script src="figs_gen5.js?v=1" defer></script><script src="figs_gen6.js?v=1" defer></script><script src="figs_gen7.js?v=1" defer></script><script src="figs_gen8.js?v=1" defer></script><script src="figs_gen9.js?v=2" defer></script><script src="figs_gen10.js?v=1" defer></script><script src="figs_gen11.js?v=2" defer></script><script src="figs_gen12.js?v=1" defer></script><script src="figs_gen13.js?v=1" defer></script><script src="figs_gen14.js?v=1" defer></script><script src="figs_gen15.js?v=1" defer></script><script src="figs_gen16.js?v=1" defer></script><script src="figs_gen17.js?v=2" defer></script><script src="figs_gen18.js?v=1" defer></script><script src="figs_gen19.js?v=1" defer></script><script src="figs_gen20.js?v=1" defer></script><script src="figs_gen21.js?v=2" defer></script><script src="figs_gen22.js?v=1" defer></script><script src="figs_gen23.js?v=1" defer></script><script src="figs_gen24.js?v=1" defer></script><script src="figs_gen25.js?v=1" defer></script><script src="figs_gen26.js?v=1" defer></script><script src="figs_gen27.js?v=1" defer></script><script src="figs_gen28.js?v=1" defer></script><script src="figs_gen29.js?v=1" defer></script><script src="figs_gen30.js?v=1" defer></script><script src="figs_gen31.js?v=1" defer></script><script src="figs_gen32.js?v=1" defer></script><script src="figs_gen33.js?v=5" defer></script><script src="tables.js?v=7" defer></script><script src="tapfig.js?v=7" defer></script><script src="tap.js?v=1" defer></script><script src="figgen.js?v=1" defer></script><script src="notes-unified.js?v=33" defer></script><script src="appextras.js?v=9" defer></script><script src="export-progress.js?v=2" defer></script><script src="planfix.js?v=7" defer></script><script src="planv5.js?v=3" defer></script><script src="sim.js" defer></script>

@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-16T1615";
+const BUILD = "2026-12-16T1630";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
@@ -224,7 +224,7 @@ function inject(res, req) {
       (outT.includes("tables.js") ? outT.replace(/(<script src="tables\.js[^"]*" defer><\/script>)/, "$1" + TAPTAG) :
         (outT.includes("</body>") ? outT.replace("</body>", TAPTAG + "</body>") : outT + TAPTAG));
     const out6 = outT2.includes("updateViaCache") ? outT2 : (outT2.includes("</body>") ? outT2.replace("</body>", SWFIX + "</body>") : outT2 + SWFIX);
-    const NATAG = '<script src="notes-unified.js?v=33" defer></' + 'script><script src="appextras.js?v=9" defer></' + 'script><script src="export-progress.js?v=1" defer></' + 'script><script src="planfix.js?v=7" defer></' + 'script><script src="planv5.js?v=3" defer></' + 'script>';
+    const NATAG = '<script src="notes-unified.js?v=33" defer></' + 'script><script src="appextras.js?v=9" defer></' + 'script><script src="export-progress.js?v=2" defer></' + 'script><script src="planfix.js?v=7" defer></' + 'script><script src="planv5.js?v=3" defer></' + 'script>';
     const out7 = outT2.includes("notes-unified.js?v=33") ? out6 : (out6.includes("</body>") ? out6.replace("</body>", NATAG + "</body>") : out6 + NATAG);
     return new Response(out7, { status: res.status, statusText: res.statusText, headers: h });
   });
