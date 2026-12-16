@@ -17,7 +17,7 @@ WWW=android/app/src/main/assets/www
 rm -rf "$WWW"; mkdir -p "$WWW"
 # tools/ is the build pipeline (and a 12 MB word list), not app content: it never ships.
 tar -c --exclude=./android --exclude=./.git --exclude=./.github --exclude=./.well-known \
-    --exclude=./.gitignore --exclude=./README.md --exclude=./tools . | tar -x -C "$WWW"
+    --exclude=./.gitignore --exclude=./README.md --exclude=./tools --exclude=./apk . | tar -x -C "$WWW"
 node "$(dirname "$0")/make-shell.js"
 STAMP=$(grep -m1 -oE 'const BUILD = "[^"]*"' "$WWW/sw.js" 2>/dev/null | sed 's/.*"\(.*\)"/\1/' || true)
 ETAG=$(curl -sI "$SITE_URL" | grep -i '^etag:' | sed 's/^[Ee][Tt]ag: *//' | tr -d '\r')

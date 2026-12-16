@@ -23,6 +23,7 @@ import android.widget.TextView;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.util.HashMap;
 
@@ -235,6 +236,15 @@ public final class MainActivity extends Activity {
             rel = rel + "index.html";
         }
         boolean document = rel.endsWith(".html");
+        // Lectures and the lecture list come from the site first and are kept on the phone, so a
+        // content push reaches the app without a new APK; the kept copy, then the APK's own file,
+        // answer when there is no connection. Everything else is served from the bundle as before.
+        if (rel.startsWith("lec/") && rel.endsWith(".js")) {
+            WebResourceResponse live = netOrCache(rel, mime(rel));
+            if (live != null) {
+                return live;
+            }
+        }
         if (rel.endsWith("sw.js")) {
             // No service worker in the app: the files are already local, and a worker would only
             // risk serving the previous copy after an update. Answered, never an error.
@@ -265,6 +275,79 @@ public final class MainActivity extends Activity {
                 }
             }
             return body("text/plain", new byte[0]);
+        }
+    }
+
+    /** Six hours: long enough that opening a lecture does not hit the network every time, short
+     *  enough that a push shows up the same day. */
+    private static final long NET_TTL_MS = 6L * 60L * 60L * 1000L;
+
+    private File cacheFile(String rel) {
+        String safe = rel.replace('/', '_').replace("..", "_");
+        return new File(new File(getFilesDir(), "net"), safe);
+    }
+
+    private WebResourceResponse netOrCache(String rel, String mime) {
+        File f = cacheFile(rel);
+        boolean fresh = f.isFile() && (System.currentTimeMillis() - f.lastModified()) < NET_TTL_MS;
+        if (!fresh) {
+            byte[] b = httpGet(ORIGIN + rel);
+            if (b != null && b.length > 0) {
+                try {
+                    File dir = f.getParentFile();
+                    if (dir != null && !dir.exists()) {
+                        dir.mkdirs();
+                    }
+                    FileOutputStream out = new FileOutputStream(f);
+                    out.write(b);
+                    out.close();
+                } catch (Throwable ignored) {
+                    // the fresh bytes are served either way; the cache is a convenience
+                }
+                return body(mime, b);
+            }
+        }
+        if (f.isFile()) {
+            try {
+                return new WebResourceResponse(mime, null, 200, "OK",
+                        new HashMap<String, String>(), new FileInputStream(f));
+            } catch (Throwable ignored) {
+                // fall through to the bundled copy
+            }
+        }
+        return null;
+    }
+
+    private static byte[] httpGet(String url) {
+        java.net.HttpURLConnection c = null;
+        try {
+            c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+            c.setConnectTimeout(3000);
+            c.setReadTimeout(20000);
+            c.setUseCaches(false);
+            c.setRequestProperty("Cache-Control", "no-cache");
+            if (c.getResponseCode() != 200) {
+                return null;
+            }
+            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+            InputStream in = c.getInputStream();
+            byte[] buf = new byte[16384];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                bo.write(buf, 0, n);
+            }
+            in.close();
+            return bo.toByteArray();
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            if (c != null) {
+                try {
+                    c.disconnect();
+                } catch (Throwable ignored) {
+                    // nothing to clean up
+                }
+            }
         }
     }
 
