@@ -180,7 +180,7 @@ public final class UpdateManager {
                     // 4. fetch just those, and only switch when every one is here
                     state = STATE_DOWNLOADING;
                     post(listener, STATE_DOWNLOADING, 0, null);
-                    stage(changed, mjson, listener);
+                    stage(changed, remoteFiles, mjson, listener);
                     prefs.edit().putString("pending_build", remote).apply();
                     state = STATE_READY;
                     post(listener, STATE_READY, 100, null);
@@ -195,7 +195,7 @@ public final class UpdateManager {
     }
 
     /** Downloads the changed files into www_next. Throws on the first one that will not arrive. */
-    private void stage(List<String> files, String manifest, Listener listener) throws Exception {
+    private void stage(List<String> files, JSONObject wanted, String manifest, Listener listener) throws Exception {
         File staged = new File(ctx.getFilesDir(), "www_next");
         deleteTree(staged);
         if (!staged.mkdirs() && !staged.isDirectory()) {
@@ -227,6 +227,12 @@ public final class UpdateManager {
                 }
                 if (!ok) {
                     throw new Exception(rel + ": " + last);
+                }
+                // the bytes must be the ones the manifest promised, or the stage is thrown away
+                JSONObject entry = wanted.optJSONObject(rel);
+                String want = entry == null ? "" : entry.optString("sha1", "");
+                if (want.length() > 0 && !want.equals(sha1(out))) {
+                    throw new Exception(rel + ": wrong bytes");
                 }
                 post(listener, STATE_DOWNLOADING, (i + 1) * 100 / total, null);
             }
@@ -319,6 +325,33 @@ public final class UpdateManager {
             }
             if (c != null) {
                 c.disconnect();
+            }
+        }
+    }
+
+    private static String sha1(File f) {
+        InputStream in = null;
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-1");
+            in = new java.io.BufferedInputStream(new java.io.FileInputStream(f));
+            byte[] buf = new byte[32 * 1024];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                md.update(buf, 0, n);
+            }
+            StringBuilder sb = new StringBuilder();
+            for (byte b : md.digest()) {
+                sb.append(String.format("%02x", b));
+            }
+            return sb.toString();
+        } catch (Throwable t) {
+            return "";
+        } finally {
+            if (in != null) {
+                try {
+                    in.close();
+                } catch (Throwable ignored) {
+                }
             }
         }
     }
