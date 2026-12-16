@@ -165,13 +165,7 @@ const SWFIX = '<script>(function(){'
   + 'location.reload();'
   + '}'
   + 'window.my3goReload=reloadNow;'
-  + 'function showBar(){if(bar||!document.body)return;'
-  + 'bar=document.createElement("button");bar.id="updbar";bar.type="button";'
-  + 'bar.innerHTML="<span>A new version is available</span><b>تحديث · Update</b>";'
-  + 'bar.onclick=function(){if(pending)return;try{'
-  + 'if(reg&&reg.waiting){bar.innerHTML="<span>Updating…</span>";reg.waiting.postMessage({type:"SKIP_WAITING"});}'
-  + 'else{reloadNow();}}catch(e){reloadNow();}};'
-  + 'document.body.appendChild(bar);}'
+  + 'function showBar(){}'
   + 'function watch(r){if(!r||reg===r&&r.__w)return;reg=r;r.__w=1;'
   + 'if(r.waiting&&navigator.serviceWorker.controller)showBar();'
   + 'try{r.addEventListener("updatefound",function(){var w=r.installing;if(!w)return;'
@@ -195,8 +189,7 @@ const SWFIX = '<script>(function(){'
   + 'setTimeout(probe,3000);setInterval(probe,30000);'
   + 'document.addEventListener("visibilitychange",function(){if(!document.hidden)probe()});'
   + 'window.addEventListener("online",probe);'
-  + 'try{var st=document.createElement("style");st.textContent="#updbar{position:fixed;left:10px;right:10px;bottom:12px;z-index:2147482000;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:0;border-radius:14px;background:#4f46e5;color:#fff;font:600 13.5px/1.35 system-ui,-apple-system,sans-serif;box-shadow:0 8px 24px rgba(49,46,129,.35);direction:ltr;text-align:left}#updbar b{background:#fff;color:#4338ca;padding:5px 10px;border-radius:999px;font-size:12.5px;white-space:nowrap}";document.head.appendChild(st);}catch(e){}'
-  + '})()</' + 'script>';
+    + '})()</' + 'script>';
 const MASK = "<style id=\"jl-mask-css\">html.jl-loading body{visibility:hidden!important}html.jl-loading::before{content:\"\";position:fixed;inset:0;background:#f7f9fc;z-index:2147483000}html.jl-loading::after{content:\"Preparing your lectures...\";position:fixed;top:45%;left:0;right:0;text-align:center;font:600 17px/1.5 system-ui,-apple-system,sans-serif;color:#334155;z-index:2147483001;animation:jlpulse 1.3s ease-in-out infinite}@keyframes jlpulse{0%,100%{opacity:.35}50%{opacity:1}}</style><script id=\"jl-mask-boot\">(function(){var d=document.documentElement;d.className+=\" jl-loading\";var done=false;window.jlReady=function(){if(done)return;done=true;d.className=d.className.replace(/\\s*jl-loading/g,\"\")};window.addEventListener(\"load\",function(){setTimeout(window.jlReady,400)});setTimeout(window.jlReady,15000)})();</script>";
 const FIXSTYLE = '<style>.pic{padding-top:36px}.pic .vexp{top:0;right:10px}.trfade{opacity:.55;font-size:.92em}</style>';
 function inject(res, req) {
