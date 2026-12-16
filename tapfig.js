@@ -1614,6 +1614,7 @@ window.TAPPARTS = {
    return false;
   }catch(e){ return false; }
  }
+ window.__ownFigs=ownFigs;
  function isRawPhoto(h){ return /Slide image|^\s*<div class="pic"[^>]*>.*?صورة سلايد/.test(h) && !/Generated diagram|رسمة توضيحية متولدة/.test(h); }
  function capOf(c){ var f=c.querySelector('.figcap'); return f?f.textContent:''; }
  function isGenCard(c){ return /Generated diagram|رسمة توضيحية متولدة/.test(capOf(c)); }

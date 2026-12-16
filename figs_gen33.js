@@ -87,6 +87,7 @@ function patch(){
  wireNp();
  var o=window.picsFor;
  var n=function(sid,i){
+  if(window.__ownFigs&&window.__ownFigs(sid))return o(sid,i);
   var m=MRI_MAP[sid];
   if(m&&m[i]&&m[i].length){ var h=""; m[i].forEach(function(f){h+=picHtml(f)}); return h; }
   var out=o(sid,i);

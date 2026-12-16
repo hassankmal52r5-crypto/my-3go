@@ -14,6 +14,7 @@ function patch(){
  if(window.picsFor.__genct)return;
  var o=window.picsFor;
  var n=function(sid,i){
+  if(window.__ownFigs&&window.__ownFigs(sid))return o(sid,i);
   var m=CTMAPS[sid];
   if(m){
    var fs=m[i]||[],h="";

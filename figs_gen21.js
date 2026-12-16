@@ -6,6 +6,7 @@ function patch(){
  if(window.picsFor.__genpt)return;
  var o=window.picsFor;
  var n=function(sid,i){
+  if(window.__ownFigs&&window.__ownFigs(sid))return o(sid,i);
   var h=o(sid,i);
   if(typeof h!=="string"||!/^(photo|tech)/.test(sid))return h;
   return h.replace(/<img alt="slide (\d+)" data-f="([^"]+)"><div class="figcap">[^<]*<\/div>/g,function(m,s,f){

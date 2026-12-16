@@ -299,6 +299,7 @@
       if (window.picsFor.__tbl) return;
       var orig = window.picsFor;
       var wrapped = function (sid, i) {
+        if (window.__ownFigs && window.__ownFigs(sid)) return orig(sid, i);
         var h = orig(sid, i) || '';
         var list = TBL[sid];
         if (!list) return h;

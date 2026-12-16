@@ -17,6 +17,7 @@ function patch(){
  if(window.picsFor.__gen)return;
  var o=window.picsFor;
  var n=function(sid,i){
+  if(window.__ownFigs&&window.__ownFigs(sid))return o(sid,i);
   if(sid==="bio1"){
    var fs=BIO1MAP[i]||[],h="";
    fs.forEach(function(f){h+=picHtml(f)});
