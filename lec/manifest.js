@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-16T1155",
+ "build": "2026-12-16T1205",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -173,8 +173,8 @@ window.__LEC_MANIFEST={
    "secs": 11,
    "quiz": 8,
    "recall": 4,
-   "bytes": 32287,
-   "h": "176547"
+   "bytes": 31712,
+   "h": "786ef8"
   },
   {
    "id": "ct5",
@@ -186,8 +186,8 @@ window.__LEC_MANIFEST={
    "secs": 16,
    "quiz": 0,
    "recall": 0,
-   "bytes": 390465,
-   "h": "668181"
+   "bytes": 389810,
+   "h": "1142cb"
   },
   {
    "id": "bio1",
@@ -416,12 +416,12 @@ window.__LEC_MANIFEST={
    "num": 1,
    "file": "lec/photo-01.js",
    "title": "Introduction and historical background",
-   "slides": 26,
-   "secs": 5,
+   "slides": 24,
+   "secs": 7,
    "quiz": 13,
    "recall": 8,
-   "bytes": 20314,
-   "h": "82dd91"
+   "bytes": 27005,
+   "h": "09b590"
   },
   {
    "id": "photo2",
@@ -468,12 +468,12 @@ window.__LEC_MANIFEST={
    "num": 5,
    "file": "lec/photo-05.js",
    "title": "Processing chemistry 1",
-   "slides": 26,
-   "secs": 5,
+   "slides": 23,
+   "secs": 7,
    "quiz": 13,
    "recall": 8,
-   "bytes": 21742,
-   "h": "f255f4"
+   "bytes": 27840,
+   "h": "a311b8"
   },
   {
    "id": "photo6",
@@ -572,12 +572,12 @@ window.__LEC_MANIFEST={
    "num": 1,
    "file": "lec/tech-01.js",
    "title": "Introduction and course contents",
-   "slides": 29,
-   "secs": 3,
+   "slides": 22,
+   "secs": 6,
    "quiz": 15,
    "recall": 8,
-   "bytes": 18024,
-   "h": "19ce5c"
+   "bytes": 23797,
+   "h": "043495"
   },
   {
    "id": "tech2",
@@ -585,12 +585,12 @@ window.__LEC_MANIFEST={
    "num": 2,
    "file": "lec/tech-02.js",
    "title": "X-ray equipment features",
-   "slides": 31,
+   "slides": 29,
    "secs": 5,
    "quiz": 16,
    "recall": 8,
-   "bytes": 23594,
-   "h": "95bded"
+   "bytes": 32557,
+   "h": "e1093c"
   },
   {
    "id": "tech3",
@@ -598,12 +598,12 @@ window.__LEC_MANIFEST={
    "num": 3,
    "file": "lec/tech-03.js",
    "title": "Intraoral radiographs",
-   "slides": 33,
-   "secs": 5,
+   "slides": 31,
+   "secs": 4,
    "quiz": 17,
    "recall": 8,
-   "bytes": 23979,
-   "h": "9833f0"
+   "bytes": 28558,
+   "h": "480ad7"
   },
   {
    "id": "tech4",
@@ -611,12 +611,12 @@ window.__LEC_MANIFEST={
    "num": 4,
    "file": "lec/tech-04.js",
    "title": "Paralleling technique",
-   "slides": 39,
-   "secs": 5,
+   "slides": 37,
+   "secs": 8,
    "quiz": 20,
    "recall": 8,
-   "bytes": 29703,
-   "h": "ce4fc1"
+   "bytes": 41196,
+   "h": "65c47e"
   },
   {
    "id": "tech5",
@@ -624,12 +624,12 @@ window.__LEC_MANIFEST={
    "num": 5,
    "file": "lec/tech-05.js",
    "title": "Abdomen technique",
-   "slides": 35,
-   "secs": 4,
+   "slides": 34,
+   "secs": 7,
    "quiz": 18,
    "recall": 8,
-   "bytes": 25967,
-   "h": "0dc29b"
+   "bytes": 35898,
+   "h": "247b19"
   },
   {
    "id": "tech6",
@@ -637,12 +637,12 @@ window.__LEC_MANIFEST={
    "num": 6,
    "file": "lec/tech-06.js",
    "title": "Abdomen projections and pathology",
-   "slides": 27,
-   "secs": 5,
+   "slides": 26,
+   "secs": 7,
    "quiz": 14,
    "recall": 8,
-   "bytes": 25038,
-   "h": "472252"
+   "bytes": 23869,
+   "h": "b247c3"
   },
   {
    "id": "tech7",
@@ -650,12 +650,12 @@ window.__LEC_MANIFEST={
    "num": 7,
    "file": "lec/tech-07.js",
    "title": "Introduction to image review",
-   "slides": 14,
-   "secs": 2,
+   "slides": 11,
+   "secs": 4,
    "quiz": 10,
    "recall": 8,
-   "bytes": 11540,
-   "h": "0826fe"
+   "bytes": 15879,
+   "h": "6dfe33"
   },
   {
    "id": "tech8",
@@ -663,12 +663,12 @@ window.__LEC_MANIFEST={
    "num": 8,
    "file": "lec/tech-08.js",
    "title": "Approach to diagnostic imaging",
-   "slides": 18,
-   "secs": 3,
+   "slides": 17,
+   "secs": 4,
    "quiz": 10,
    "recall": 8,
-   "bytes": 15308,
-   "h": "a36f7c"
+   "bytes": 19166,
+   "h": "57cea8"
   },
   {
    "id": "tech9",
@@ -975,12 +975,12 @@ window.__LEC_MANIFEST={
    "num": 12,
    "file": "lec/clark-12.js",
    "title": "Theatre radiography",
-   "slides": 25,
+   "slides": 14,
    "secs": 6,
    "quiz": 20,
    "recall": 7,
-   "bytes": 40067,
-   "h": "d10e33"
+   "bytes": 356372,
+   "h": "6769a0"
   },
   {
    "id": "clark13",

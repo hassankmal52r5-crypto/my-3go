@@ -93,20 +93,79 @@ def main():
         # the character invariant is enforced during extraction: see extract_lecture.py
 
     odd = []
+    splits = []
     for s in secs:
         for b in s.get("blocks") or []:
-            for t in re.findall(r"[A-Za-z][A-Za-z'-]*", re.sub(r"<[^>]+>", " ", b.get("en", ""))):
+            text = re.sub(r"<[^>]+>", " ", b.get("en", ""))
+            toks = re.findall(r"[A-Za-z][A-Za-z'-]*", text)
+            for t in toks:
                 w = t.strip("-").lower()
                 if len(w) > 2 and w not in wseg.DICT and "-" not in w:
                     odd.append(w)
+            for i in range(len(toks) - 1):
+                t1, t2 = toks[i], toks[i + 1]
+                al = re.sub(r"[^A-Za-z]", "", t1).lower()
+                bl = re.sub(r"[^A-Za-z]", "", t2).lower()
+                if not al or not bl or t1.endswith("-"):
+                    continue
+                joined = al + bl
+                if joined in wseg.DICT and (al not in wseg.DICT or bl not in wseg.DICT):
+                    if (len(al) <= 4 or len(bl) <= 4) and al not in wseg.COMMON and bl not in wseg.COMMON:
+                        splits.append("%s %s -> %s" % (t1, t2, joined))
+    if splits:
+        fails.append("%d split words: %s" % (len(splits), splits[:8]))
     if odd:
         print("note: %d tokens outside the dictionary (domain terms are expected): %s"
               % (len(set(odd)), sorted(set(odd))[:10]))
 
-    slides = d.get("slides")
+    # furniture: a block whose text is the deck's running header, i.e. it sits at the top of
+    # several pages of the PDF. A short heading that merely repeats inside the content is fine.
+    tops = []
+    for page in doc:
+        lines = [l.strip() for l in page.get_text().split("\n") if l.strip()]
+        if lines:
+            tops.append(re.sub(r"[^a-z0-9 ]", "", " ".join(lines[:2]).lower()))
+    furn = []
+    for sec in secs:
+        for b in sec.get("blocks") or []:
+            t = re.sub(r"[^a-z0-9 ]", "", re.sub(r"<[^>]+>", " ", b.get("en", "")).lower()).strip()
+            if not t or len(t.split()) > 6 or len(t.split()) < 2:
+                continue
+            if sum(1 for tp in tops if t in tp) >= 3 and t not in furn:
+                furn.append(t)
+    if furn:
+        fails.append("%d running-header blocks left in the content: %s" % (len(furn), furn[:6]))
+    junk = []
+    for sec in secs:
+        for b in sec.get("blocks") or []:
+            t = re.sub(r"[^A-Za-z0-9]", "", re.sub(r"<[^>]+>", " ", b.get("en", "")))
+            if len(t) <= 2 and t not in junk:
+                junk.append(t)
+    if junk:
+        fails.append("%d junk blocks (a bare letter, digit or mark): %s" % (len(junk), junk[:8]))
+
+    # chips: a term is a triple [term, english gloss, arabic gloss] - the app renders t[0], t[1], t[2]
+    badchips = []
+    for sec in secs:
+        for t in sec.get("terms") or []:
+            if not isinstance(t, (list, tuple)) or len(t) < 3:
+                badchips.append(("not a triple", t if isinstance(t, str) else repr(t)[:20]))
+                continue
+            name = (t[0] or "").strip()
+            ar = (t[2] or "").strip()
+            if len(name) < 3 or re.fullmatch(r"[A-Za-z0-9]", name) or re.fullmatch(r"\d+", name) or re.fullmatch(r"[A-Za-z]\.?", name):
+                badchips.append(("not a term", name))
+            elif not ar or len(ar) < 4:
+                badchips.append(("empty Arabic gloss", name))
+    if badchips:
+        fails.append("%d bad chips (need [term, English gloss, Arabic gloss], term of 3+ characters): %s"
+                     % (len(badchips), badchips[:6]))
+
+
     shown = len(doc) - len(skip)
     if a.expect_slides is not None and slides != a.expect_slides:
         fails.append("slides field %r != expected %r" % (slides, a.expect_slides))
+    slides = d.get("slides")
     print("pages=%d shown=%d slides_field=%s" % (len(doc), shown, slides))
 
     if fails:
