@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-16T1840",
+ "build": "2026-12-16T1845",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -832,12 +832,12 @@ window.__LEC_MANIFEST={
    "num": 1,
    "file": "lec/clark-01.js",
    "title": "Basic principles of radiography and digital technology",
-   "slides": 52,
-   "secs": 9,
+   "slides": 49,
+   "secs": 17,
    "quiz": 13,
    "recall": 8,
-   "bytes": 46145,
-   "h": "6090d8"
+   "bytes": 1137660,
+   "h": "9e4922"
   },
   {
    "id": "clark2",
@@ -849,8 +849,8 @@ window.__LEC_MANIFEST={
    "secs": 19,
    "quiz": 13,
    "recall": 8,
-   "bytes": 2169357,
-   "h": "311cae"
+   "bytes": 2203254,
+   "h": "a20a17"
   },
   {
    "id": "clark3",
@@ -862,8 +862,8 @@ window.__LEC_MANIFEST={
    "secs": 10,
    "quiz": 13,
    "recall": 8,
-   "bytes": 1317077,
-   "h": "bf62ed"
+   "bytes": 1347363,
+   "h": "a6e57d"
   },
   {
    "id": "clark4",
@@ -888,8 +888,8 @@ window.__LEC_MANIFEST={
    "secs": 6,
    "quiz": 19,
    "recall": 7,
-   "bytes": 1095936,
-   "h": "ce8e75"
+   "bytes": 1108596,
+   "h": "2d0d7b"
   },
   {
    "id": "clark6",
@@ -901,8 +901,8 @@ window.__LEC_MANIFEST={
    "secs": 13,
    "quiz": 20,
    "recall": 7,
-   "bytes": 1307593,
-   "h": "674418"
+   "bytes": 1360485,
+   "h": "980305"
   },
   {
    "id": "clark7",
@@ -914,8 +914,8 @@ window.__LEC_MANIFEST={
    "secs": 13,
    "quiz": 20,
    "recall": 7,
-   "bytes": 1547903,
-   "h": "07c7f8"
+   "bytes": 1638024,
+   "h": "26bb91"
   },
   {
    "id": "clark8",
@@ -927,8 +927,8 @@ window.__LEC_MANIFEST={
    "secs": 13,
    "quiz": 20,
    "recall": 7,
-   "bytes": 2105696,
-   "h": "c29dd7"
+   "bytes": 2157900,
+   "h": "dac1e8"
   },
   {
    "id": "clark9",
