@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-16T1215",
+ "build": "2026-12-16T1225",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -676,12 +676,12 @@ window.__LEC_MANIFEST={
    "num": 9,
    "file": "lec/tech-09.js",
    "title": "Image artifacts",
-   "slides": 39,
-   "secs": 4,
+   "slides": 38,
+   "secs": 6,
    "quiz": 20,
    "recall": 8,
-   "bytes": 25447,
-   "h": "27f1f1"
+   "bytes": 28992,
+   "h": "42aed3"
   },
   {
    "id": "tech10",
@@ -689,12 +689,12 @@ window.__LEC_MANIFEST={
    "num": 10,
    "file": "lec/tech-10.js",
    "title": "Chest anatomy",
-   "slides": 45,
-   "secs": 6,
+   "slides": 43,
+   "secs": 8,
    "quiz": 23,
    "recall": 9,
-   "bytes": 36339,
-   "h": "8a0c5a"
+   "bytes": 46218,
+   "h": "a50bbe"
   },
   {
    "id": "tech11",
@@ -702,12 +702,12 @@ window.__LEC_MANIFEST={
    "num": 11,
    "file": "lec/tech-11.js",
    "title": "Chest anatomy and technique",
-   "slides": 29,
-   "secs": 7,
+   "slides": 25,
+   "secs": 5,
    "quiz": 15,
    "recall": 8,
-   "bytes": 29093,
-   "h": "49d1ba"
+   "bytes": 26583,
+   "h": "c9a310"
   },
   {
    "id": "tech12",
@@ -715,12 +715,12 @@ window.__LEC_MANIFEST={
    "num": 12,
    "file": "lec/tech-12.js",
    "title": "Chest general review",
-   "slides": 30,
-   "secs": 3,
+   "slides": 28,
+   "secs": 7,
    "quiz": 15,
    "recall": 8,
-   "bytes": 17476,
-   "h": "6ecd60"
+   "bytes": 22837,
+   "h": "a1ac86"
   },
   {
    "id": "tech13",
@@ -728,12 +728,12 @@ window.__LEC_MANIFEST={
    "num": 13,
    "file": "lec/tech-13.js",
    "title": "Skull anatomy",
-   "slides": 42,
-   "secs": 6,
+   "slides": 40,
+   "secs": 5,
    "quiz": 21,
    "recall": 8,
-   "bytes": 33044,
-   "h": "e86287"
+   "bytes": 48686,
+   "h": "327b99"
   },
   {
    "id": "tech14",
