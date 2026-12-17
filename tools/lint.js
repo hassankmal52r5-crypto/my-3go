@@ -234,6 +234,11 @@ for(const id of Object.keys(Q)){
 }
 const byRule={},byLec={};
 V.forEach(v=>{byRule[v.rule]=(byRule[v.rule]||0)+1;byLec[v.lec]=(byLec[v.lec]||0)+1});
+/* Header: this copy's own md5 and what each rule number means, on every run, so a stale copy
+   is visible in the same output a worker is already reading. */
+const SELF=(function(){try{return require('crypto').createHash('md5').update(fs.readFileSync(__filename)).digest('hex')}catch(e){return 'unknown'}})();
+console.log('LINT md5 '+SELF+'  ·  run from the repo root with tools/imgindex.js, tools/pageobjects.json and figs3_tech.js beside it');
+console.log('rules: R1 short-line/bare-number card  R2 arrow with no drawn scheme  R3 source-talk  R4 figure declaration (data-keep, data-page, key in bundle, data-native containment or union arithmetic, data-render reason, no upscale)  R5 repeated sentence or retyped table  R6 Arabic coverage  R7 unbreakable token  R8 caption with no figure  R9 coverage gap  R10 thin card  R11 caption quality  R12 svg attribute domain');
 console.log('LINT violations:',V.length,'| lectures with violations:',Object.keys(byLec).length);
 console.log('per rule:',JSON.stringify(byRule));
 Object.keys(byLec).sort((a,b)=>byLec[b]-byLec[a]).forEach(l=>{
