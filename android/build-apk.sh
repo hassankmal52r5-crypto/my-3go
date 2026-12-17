@@ -8,8 +8,9 @@
 # are already installed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VCODE="${1:-8}"
-VNAME="${2:-1.2.0}"
+# Default to the version the web build is carrying, so the APK can never lag the site by accident.
+VCODE="${1:-$(node -e "process.stdout.write(String(require(\"./build.json\").versionCode||1))")}"
+VNAME="${2:-$(node -e "process.stdout.write(String(require(\"./build.json\").versionName||\"1.0.0\"))")}"
 SITE_URL="https://hassankmal52r5-crypto.github.io/my-3go/index.html"
 ZIP_PREFIX="my-3go-main/"
 
