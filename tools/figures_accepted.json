@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "note": "The record of every generated figure: what was generated, what was accepted, and whether it is wired into a lecture. A figure is wired only when a lecture card references its key and the app serves it. A delete or split must read this file before removing a key: a key no lecture references is dead only if this file does not list it as accepted.",
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "figures": [
   {
    "figid": "bio1n_02",
@@ -1630,5 +1630,9 @@
  ],
  "np9g_1": "vertical long axis",
  "np9g_2": "horizontal long axis",
- "np9g_3": "short axis"
+ "np9g_3": "short axis",
+ "photo8g_2": "processor cut-away",
+ "photo8g_3": "entry roller detection",
+ "photo8g_5": "automatic processor cut-away",
+ "photo8g_6": "rack layout"
 }
