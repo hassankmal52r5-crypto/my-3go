@@ -101,7 +101,15 @@ def main():
                         txt = plain(en_span.group(1)) if en_span else plain(inner)
                         if 'cap-ar' in inner:
                             e0 = want.get(txt)
-                            if e0 is None or not str(e0.get('status', '')).startswith('replace'):
+                            if e0 is None:
+                                return mm.group(0)
+                            # overwrite only when the entry says so, or when it carries the Arabic
+                            # it replaces and that is exactly what the lecture holds now
+                            ok = str(e0.get('status', '')).startswith('replace')
+                            if not ok and e0.get('ar_before_register_fix'):
+                                cur = re.search(r'<span class="cap-ar">(.*?)</span>', inner, re.S)
+                                ok = bool(cur) and plain(cur.group(1)).strip() == plain(e0['ar_before_register_fix']).strip()
+                            if not ok:
                                 return mm.group(0)
                             seen.add(txt)
                             applied += 1
@@ -134,7 +142,53 @@ def main():
                                     '<span class="cap-ar">%s</span></div>' % (e['en'], e['ar']))
                         t2 = re.sub(r'<div class="figcap">(.*?)</div>', repl2, t2, flags=re.S)
                     b[lang] = t2
+        # Placement by section and position, for figures whose caption is not in the lecture yet.
+        # The batch names the section and the figure's place among that section's figures, counting
+        # svgfig and pic alike in document order, so nothing is guessed from prose.
+        def place_by_position(e):
+            secid = e.get('section'); pos = e.get('figure')
+            if not secid or not pos:
+                return None
+            mm = re.match(r'(\d+)\s*of\s*(\d+)', str(pos))
+            if not mm:
+                return 'figure position unreadable: %r' % pos
+            n, total = int(mm.group(1)), int(mm.group(2))
+            sec = next((x for x in (data.get('sections') or []) if x.get('id') == secid), None)
+            if sec is None:
+                return 'no section %s' % secid
+            figs = [b for b in (sec.get('blocks') or [])
+                    if re.search(r'class="(svgfig|pic)"|<img', b.get('en') or '')]
+            if len(figs) != total:
+                return ('section %s holds %d figure(s), the entry says %d - not forcing it'
+                        % (secid, len(figs), total))
+            b = figs[n - 1]
+            if not (b.get('en') or '').strip():
+                return 'figure %d of %s is empty in the lecture' % (n, secid)
+            cap = ('<div class="figcap"><span class="cap-en">%s</span>'
+                   '<span class="cap-ar">%s</span></div>' % (e['en'], e['ar']))
+            for lang in ('en', 'ar'):
+                t = b.get(lang)
+                if not t:
+                    continue
+                if re.search(r'<div class="figcap">', t):
+                    if 'cap-ar' in t and not str(e.get('status', '')).startswith('replace'):
+                        return 'figure %d of %s already has an Arabic twin' % (n, secid)
+                    b[lang] = re.sub(r'<div class="figcap">.*?</div>', lambda _m: cap, t, count=1, flags=re.S)
+                else:
+                    b[lang] = t + cap
+            return 'OK'
         for e in named:
+            if e['en'] in seen:
+                continue
+            if e.get('section') and e.get('figure'):
+                r = place_by_position(e)
+                if r == 'OK':
+                    seen.add(e['en']); applied += 1
+                    if dry:
+                        print('  PLACE %-14s -> %s figure %s' % (e['key'], e['section'], e['figure']))
+                    continue
+                problems.append('%s: %s' % (e['key'], r))
+                continue
             if e['en'] not in seen:
                 problems.append('%s: English not found in %s: %r' % (e['key'], os.path.basename(path), e['en'][:70]))
         for sec_of, q in inline_by_sec.items():
