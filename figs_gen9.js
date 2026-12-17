@@ -74,8 +74,8 @@ function upgradeCodeCards(){
   for(var i=0;i<ps.length;i++){
    var p=ps[i]; if(p.getAttribute('data-codecard')==='1')continue;
    var im=p.querySelector('img[data-f]'); if(!im)continue;
-   var k=im.getAttribute('data-f'); if(!CARDS[k])continue;
-   var d=document.createElement('div'); d.innerHTML=cardHtml(k);
+   var k=im.getAttribute('data-f'); if(!(window.__hasCard&&window.__hasCard(k)))continue;
+   var d=document.createElement('div'); d.innerHTML=window.picHtml(k);
    var nc=d.firstChild; if(!nc)continue;
    nc.setAttribute('data-codecard','1');
    p.parentNode.replaceChild(nc,p);
