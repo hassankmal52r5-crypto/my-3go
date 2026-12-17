@@ -250,6 +250,12 @@ public final class MainActivity extends Activity {
             return null;
         }
         String rel = path.substring(PATH_PREFIX.length());
+        // The prefix has no trailing slash, so what is left starts with one: "/lec/ct-01.js". Every
+        // test below asks for "lec/...", and open() builds "www/" + rel, so a leading slash turned
+        // every lecture, every script and the manifest into a miss that answered 200 with no bytes.
+        // The shell survived only because a document has its own fallback; a lecture had none, and
+        // the page reported it as not on the device. Strip it here, once, for everything.
+        while (rel.startsWith("/")) rel = rel.substring(1);
         if (rel.length() == 0 || rel.endsWith("/")) {
             rel = rel + "index.html";
         }
