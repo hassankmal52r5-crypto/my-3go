@@ -24,6 +24,10 @@ run python3 tools/check_figs.py
 run node    tools/gate_edges.js
 run node    tools/gate_pics.js
 run python3 tools/gate_lectures.py
+# 2b. the manifest's own record of each lecture (bytes and content hash) recomputed from the
+#     files being shipped: a patched lecture whose entry kept its old size and hash describes a
+#     file that no longer exists, and the hash is the cache-busting token in every lecture URL.
+run node    tools/refresh_manifest.js
 # 3. the stamp, written here and nowhere else
 MY3GO_DEPLOY=1 run node tools/set_build.js "$STAMP"
 # 4. commit and push
