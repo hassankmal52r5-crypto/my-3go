@@ -824,6 +824,26 @@ function picsFor(sid,i){
      image behind it - is in CARDS, and asking for it as an image builds an empty frame. */
   if(typeof window.__hasCard==="function"&&window.__hasCard(p[0])&&typeof window.picHtml==="function"){h+=window.picHtml(p[0]);return;}
   h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">${ic('zoom')} Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}"><div class="figcap">سلايد ${p[1]} · اضغط للتكبير</div></div>`}});
+ if(!h){
+  /* A section can be left with no figure when the map the shell reads has no entry for it but the
+     deck's own placement map does. Used only for a section that renders no figure of its own, and
+     only on an exact heading match - no partial, no keyword, no positional guessing. A key with no
+     PICS2 entry, and every section that already has a figure, take the old path unchanged. */
+  try{
+   const m=window.PICS2&&window.PICS2[sid];
+   const sc=d.sections&&d.sections[i];
+   const ownFig=!!(sc&&((sc.figs||[]).length||(sc.blocks||[]).some(function(b){return /data-f=|<svg[\s>]/i.test(String(b&&b.en||''))})));
+   if(m&&sc&&!ownFig){
+    const title=String(sc.title_en||'').trim();
+    m.forEach(function(p){
+     if(!p||p.length<4||p[3]===undefined)return;
+     if(String(p[3]).trim()!==title)return;
+     if(typeof window.__hasCard==="function"&&window.__hasCard(p[0])&&typeof window.picHtml==="function"){h+=window.picHtml(p[0]);return;}
+     h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">${ic('zoom')} Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}"><div class="figcap">سلايد ${p[1]} · اضغط للتكبير</div></div>`;
+    });
+   }
+  }catch(e){}
+ }
  return h}
 function openPic(src){
  if(fullV)return;
