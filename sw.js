@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-17T1240";
+const BUILD = "2026-12-17T1241";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
@@ -70,6 +70,19 @@ async function fill(cache) {
     const re = /"file"\s*:\s*"([^"]+)"[\s\S]*?"h"\s*:\s*"([^"]+)"/g;
     let m;
     while ((m = re.exec(man))) urls.push(m[1] + "?v=" + m[2]);
+    /* every figure pack and every extra script the manifest names, cached under the exact URL
+       figload asks for (name + "?v=" + the manifest's build), so a lecture that has never been
+       opened still has its figures when the phone is offline. Without this the shell and the
+       lecture files were cached but their payloads were not, which is the "figure did not load"
+       box he saw on a phone. */
+    const mb = (/"build"\s*:\s*"([^"]+)"/.exec(man) || [])[1] || BUILD;
+    const lre = /"(?:packs|scripts)"\s*:\s*\[([^\]]*)\]/g;
+    let lm2;
+    while ((lm2 = lre.exec(man))) {
+      const one = /"([^"]+)"/g;
+      let f;
+      while ((f = one.exec(lm2[1] || ""))) urls.push(f[1] + "?v=" + mb);
+    }
   } catch (e) {}
   const seen = new Set(), list = [];
   for (const u of urls) { if (!seen.has(u)) { seen.add(u); list.push(u); } }
