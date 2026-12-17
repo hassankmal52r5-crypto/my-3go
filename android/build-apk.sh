@@ -38,7 +38,7 @@ echo "bundled $(du -sh "$WWW" | cut -f1) from the site, build stamp '$STAMP'"
 
 # The bundled index.html is a copy and can drift from the one the web build gates. A syntax error in
 # an inline block leaves the home screen drawing and every lecture dead, so the copy is checked too.
-( cd "$WWW" && python3 ../tools/gate_inline.py ) || { echo "bundled index.html does not parse - refusing to build"; exit 1; }
+( cd "$WWW" && python3 "$OLDPWD/tools/gate_inline.py" ) || { echo "bundled index.html does not parse - refusing to build"; exit 1; }
 node "$(dirname "$0")/extract-inject.js" "$WWW/sw.js" "$(dirname "$0")/app/src/main/assets/inject.txt"
 
 cd android
