@@ -52,7 +52,11 @@ def main():
         batch = batch.get('entries') or batch.get('captions') or list(batch.values())
     by_lecture = {}
     for e in batch:
-        sid = str(e['key']).split('_')[0]
+        k = str(e['key'])
+        sid = k.split('_')[0]
+        # an image-name key carries a trailing i (np10i_2): the lecture is np10
+        if sid not in ('',) and re.match(r'^[a-z]+\d+i$', sid):
+            sid = sid[:-1]
         by_lecture.setdefault(sid, []).append(e)
     total_applied = 0
     problems = []
@@ -76,7 +80,11 @@ def main():
         src, m, data = load(path)
         applied = 0
         # inline figures: the captions still without a twin, in figure order
-        inline = [e for e in entries if str(e['key']).endswith('.caption')]
+        inline = [e for e in entries if '.caption' in str(e['key'])]
+        inline_by_sec = {}
+        for e in inline:
+            sec_of = str(e['key']).split('.caption')[0]
+            inline_by_sec.setdefault(sec_of, []).append(e)
         named = [e for e in entries if not str(e['key']).endswith('.caption')]
         want = {e['en']: e for e in named}
         seen = set()
@@ -102,16 +110,17 @@ def main():
                         return ('<div class="figcap"><span class="cap-en">%s</span>'
                                 '<span class="cap-ar">%s</span></div>' % (e['en'], e['ar']))
                     t2 = re.sub(r'<div class="figcap">(.*?)</div>', repl, t, flags=re.S)
-                    if inline:
+                    queue = inline_by_sec.get(sec.get('id'))
+                    if queue:
                         def repl2(mm):
                             nonlocal applied
                             inner = mm.group(1)
-                            if 'cap-ar' in inner or not inline:
+                            if 'cap-ar' in inner or not queue:
                                 return mm.group(0)
-                            e = inline.pop(0)
+                            e = queue.pop(0)
                             applied += 1
                             if dry:
-                                print('  MATCH %-14s -> %s %s (inline, figure order)' % (e['key'], sec.get('id'), lang))
+                                print('  MATCH %-14s -> %s %s (inline, inside its own section)' % (e['key'], sec.get('id'), lang))
                             return ('<div class="figcap"><span class="cap-en">%s</span>'
                                     '<span class="cap-ar">%s</span></div>' % (e['en'], e['ar']))
                         t2 = re.sub(r'<div class="figcap">(.*?)</div>', repl2, t2, flags=re.S)
@@ -119,8 +128,9 @@ def main():
         for e in named:
             if e['en'] not in seen:
                 problems.append('%s: English not found in %s: %r' % (e['key'], os.path.basename(path), e['en'][:70]))
-        for e in inline:
-            problems.append('%s: more inline captions than figures without a twin' % e['key'])
+        for sec_of, q in inline_by_sec.items():
+            for e in q:
+                problems.append('%s: no figure without a twin left in section %s' % (e['key'], sec_of))
         if not dry and applied:
             open(path, 'w', encoding='utf-8').write(
                 src[:m.start(2)] + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + m.group(3))
