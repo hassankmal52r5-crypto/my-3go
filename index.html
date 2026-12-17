@@ -263,7 +263,8 @@ header p{margin:4px 0 0;opacity:.85;font-size:13px}
 #vfull .vfx{background:#fff;color:#4c1d95;border:0;border-radius:99px;padding:11px 16px;font-weight:800;font-size:13.5px;cursor:pointer;min-height:44px}
 #vfull .vcv{position:relative;flex:1;min-height:0}
 #vfull .vfl{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;max-height:34%;overflow:auto;direction:ltr}
-#vfull .svgsc{flex:1;min-height:0;overflow:auto;background:#fbfbff;margin:0 10px;border-radius:12px;padding:10px;-webkit-overflow-scrolling:touch;display:flex;align-items:center;justify-content:center}.svgsc .svgin{flex:0 0 auto;margin:auto}
+#vfull .svgsc{flex:0 1 auto;min-height:0;max-height:calc(100vh - 210px);overflow:auto;background:#fbfbff;margin:0 10px;border-radius:12px;padding:10px;-webkit-overflow-scrolling:touch;display:flex;align-items:center;justify-content:center;/* the box takes the height of the drawing up to a ceiling, so a short wide figure gets a short
+   box and its caption sits directly under it instead of below 200 px of empty scroll area */}.svgsc .svgin{flex:0 0 auto;margin:auto}
 #vfull .svgin svg{width:100%;height:auto;display:block}
 #vfull .svgz{display:flex;gap:10px;justify-content:center;padding:8px}
 #vfull .svgz button{width:48px;height:44px;border-radius:99px;border:0;background:#fff;color:#4c1d95;font-size:22px;font-weight:800}
