@@ -275,7 +275,9 @@ header p{margin:4px 0 0;opacity:.85;font-size:13px}
    shell already sets as .show-ar on the card. One label layer holds both languages at identical
    coordinates, so a label cannot drift between them and no second image is needed. A card built
    before this change has no .lbl-ar and no .cap-ar and keeps showing its English in both states. */
-.lblov .lbl-ar{display:none}.show-ar .lblov .lbl-en{display:none}.show-ar .lblov .lbl-ar{display:inline}
+.lblov .lbl-ar{display:none}
+.figimg{position:relative}
+.figimg .lbl-ar{display:none}.show-ar .figimg .lbl-en{display:none}.show-ar .figimg .lbl-ar{display:inline}.show-ar .lblov .lbl-en{display:none}.show-ar .lblov .lbl-ar{display:inline}
 .figcap .cap-ar{display:none}.show-ar .figcap .cap-en{display:none}.show-ar .figcap .cap-ar{display:block}
 .figcap{font-size:max(13px,.88em);color:var(--muted);margin:6px 2px 0;text-align:center;line-height:1.5}
 /* quiz */
