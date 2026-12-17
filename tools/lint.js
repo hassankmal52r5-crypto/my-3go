@@ -25,13 +25,24 @@ const enWords=s=>(String(s||'').replace(/<[^>]+>/g,' ').match(/[A-Za-z]+/g)||[])
 const SRC=/slide image|tap to zoom|from the slide|redrawn from the slide|as shown in (the )?figure|slide \d+|the diagram on slide|shown on the slide/i;
 const AR_RATIO=0.5;
 let OBJ={};try{OBJ=JSON.parse(fs.readFileSync(path.join(__dirname,'pageobjects.json'),'utf8'))}catch(e){}
-const V=[],COV=[],SRCQ=[],UNION=[],R10W=[],R13W=[]; let R13INSET=0;
+const V=[],COV=[],SRCQ=[],UNION=[],R10W=[],R13W=[],UNSHIPPED=[]; let R13INSET=0;
+/* A lecture the app cannot load is still a lecture somebody owns. Its defects are counted, not
+   dropped, and not mixed into the number that a deploy is judged by: the manifest is the list the
+   app reads, so a file missing from it has no code path that can show it to a reader. */
+const SHIPPED=(function(){try{
+  const m=fs.readFileSync(path.join(__dirname,'..','lec','manifest.js'),'utf8');
+  const o=JSON.parse(m.slice(m.indexOf('window.__LEC_MANIFEST=')+'window.__LEC_MANIFEST='.length).trim().replace(/;\s*$/,''));
+  return new Set((o.lectures||[]).map(l=>l.id));
+}catch(e){return null}})();
 /* Lectures that have been through a rebuild. A rebuilt lecture must declare the source
    size of every kept figure; the ones not yet rebuilt are a known backlog, reported but
    not counted, so the number can shrink as work lands without screaming at the start. */
 const REBUILT=new Set(['tech2','tech6','tech15','tech2','tech16']);
 const BACKLOG=[];
-const add=(lec,sec,card,rule,detail)=>V.push({lec,sec,card,rule,detail:String(detail).slice(0,90)});
+const add=(lec,sec,card,rule,detail)=>{
+  const row={lec,sec,card,rule,detail:String(detail).slice(0,90)};
+  if(SHIPPED&&!SHIPPED.has(lec)) UNSHIPPED.push(row); else V.push(row);
+};
 for(const id of Object.keys(Q)){
   const L=Q[id];
   (L.sections||[]).forEach(s=>{
@@ -59,12 +70,32 @@ for(const id of Object.keys(Q)){
           const nextB=s.blocks[bi+1];
           const nextW=nextB?enWords(nextB.en):0;
           const exempt = (!bullet) && w10>0 && w10<=8 && nextW>=25;
+          /* Three cards are complete at a handful of words and a word count cannot see it:
+             an equation, a heading the next card continues, and a list of X = Y definitions.
+             Each exemption is narrow - a heading with nothing after it still fails, and so does
+             a list of abbreviations with no definitions - because a thin card is still a defect. */
+          const t10=strip(en);
+          const eq = w10<=20 && /[=÷≈]/.test(t10) && !/[.!?]\s+[A-Z]/.test(t10);
+          /* A heading is a heading whether it is an <h3> or a bold line, and the corpus uses both.
+             It is exempt only when the next card actually continues it with substance: a chain of
+             one-word cards ("Storage" then "Unexposed film") still trips, because its next block
+             has nothing to continue. */
+          const oneLine=!/<p\b[^>]*>[\s\S]*<p\b/i.test(en);
+          const headingLike = oneLine && w10<=10 && !/[.!?]\s*$/.test(t10.trim());
+          const nextEn=String((nextB||{}).en||'');
+          /* A lead-in is complete when what it points at is the next card, and an equation is
+             content however few words it has. */
+          const nextHasContent=nextW>=12 || /<table|<svg|<img|[=÷≈]/i.test(nextEn);
+          const heading = headingLike && nextHasContent;
+          const lines=t10.split(/\s{2,}|\n/).map(x=>x.trim()).filter(Boolean);
+          const abbr = lines.length>0 && lines.every(l=>/^[^=]{1,40}=[^=]{2,}/.test(l)) && /=\s*\S+\s+\S+/.test(t10);
           /* A section opener - one heading and a figure, nothing else - is doing its job.
              It is reported as a warning so nobody writes filler prose to clear the floor. */
           const heads=(String(en).match(/<h[1-6]\b/gi)||[]).length;
           const figs=(String(en).match(/<(svg|img)\b/gi)||[]).length;
           const opener = w10<20 && heads===1 && figs>=1;
-          if(!exempt && opener) R10W.push({lec:id,sec:s.id,card:bi,words:w10});
+          if(eq||heading||abbr){ /* complete at a handful of words, see above */ }
+          else if(!exempt && opener) R10W.push({lec:id,sec:s.id,card:bi,words:w10});
           else if(!exempt) add(id,s.id,bi,10,'card says too little: '+w10+' words');
         }
       }
@@ -326,6 +357,13 @@ const SELF=(function(){try{return require('crypto').createHash('md5').update(fs.
 console.log('LINT md5 '+SELF+'  ·  run from the repo root with tools/imgindex.js, tools/pageobjects.json and figs3_tech.js beside it');
 console.log('rules: R1 short-line/bare-number card  R2 arrow with no drawn scheme  R3 source-talk  R4 figure declaration (data-keep, data-page, key in bundle, data-native containment or union arithmetic, data-render reason incl. inline payload and generated, no upscale)  R5 repeated sentence or retyped table  R6 Arabic coverage  R7 unbreakable token  R8 caption with no figure  R9 coverage gap  R10 thin card  R11 caption quality  R12 svg attribute domain  R13 figure/caption balance');
 console.log('LINT violations:',V.length,'| lectures with violations:',Object.keys(byLec).length);
+if(UNSHIPPED.length){
+  const byU={}; UNSHIPPED.forEach(v=>{byU[v.lec]=(byU[v.lec]||0)+1});
+  const ids=Object.keys(byU).sort();
+  console.log('NOT SHIPPED (in the repo, absent from lec/manifest.js, so no code path can load it): '
+    +UNSHIPPED.length+' defect(s) in '+ids.length+' lecture(s) - '
+    +ids.map(i=>i+':'+byU[i]).join(' '));
+}
 console.log('per rule:',JSON.stringify(byRule));
 Object.keys(byLec).sort((a,b)=>byLec[b]-byLec[a]).forEach(l=>{
   const r=[1,2,3,4,5,6,7,8,9,10,11,12,13].map(k=>V.filter(v=>v.lec===l&&v.rule===k).length);
