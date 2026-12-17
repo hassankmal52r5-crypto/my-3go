@@ -270,6 +270,12 @@ header p{margin:4px 0 0;opacity:.85;font-size:13px}
 .svgfig .vexp{background:#ede9fe;border-color:#c4b5fd;color:#4c1d95}
 #vfull .vfhint{color:#a5a5d0;font-size:11px;text-align:center;padding:0 10px 12px;direction:rtl}
 .pic{position:relative;margin:10px 0;cursor:zoom-in;padding-top:36px}.pic img{width:100%;border-radius:10px;border:1px solid #e5e0f5;display:block;background:#fff}.pic .vexp{top:4px;right:4px;background:#ede9fe;border-color:#c4b5fd;color:#6d28d9}
+/* A figure's labels and caption follow the same language toggle the Arabic prose uses, which the
+   shell already sets as .show-ar on the card. One label layer holds both languages at identical
+   coordinates, so a label cannot drift between them and no second image is needed. A card built
+   before this change has no .lbl-ar and no .cap-ar and keeps showing its English in both states. */
+.lblov .lbl-ar{display:none}.show-ar .lblov .lbl-en{display:none}.show-ar .lblov .lbl-ar{display:inline}
+.figcap .cap-ar{display:none}.show-ar .figcap .cap-en{display:none}.show-ar .figcap .cap-ar{display:block}
 .figcap{font-size:12px;color:var(--muted);margin:6px 2px 0;text-align:center;line-height:1.5}
 /* quiz */
 .q{font-size:16px;font-weight:800;line-height:1.5;margin-bottom:12px}
