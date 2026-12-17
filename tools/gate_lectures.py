@@ -23,7 +23,7 @@ PDFDIR = os.environ.get('MY3GO_PDFDIR', '/downloads')
 def own_skips(path):
     """The pages a rebuilt lecture records as dropped, from its own skipped field."""
     try:
-        d = json.loads(re.search(r'\]\)\["([a-z0-9]+)"\]=(\{.*\})\s*;?\s*$',
+        d = json.loads(re.search(r'\)\["([a-z0-9]+)"\]=(\{.*\})\s*;?\s*$',
                                  open(path, encoding='utf-8').read(), re.S).group(2))
     except Exception:
         return set()
