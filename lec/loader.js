@@ -57,6 +57,19 @@
           .then(function (t) {
             if (t) { try { new Function(t)(); } catch (e) {} }
             try { if (window.__lecOne) window.__lecOne(L); } catch (e) {}
+            return !!t;
+          })
+          .catch(function () { return false; })
+          .then(function (ok) {
+            /* same reason as the page's own loader: a refused fetch is not a missing file */
+            if (ok || (window.__LECQ && window.__LECQ[L.id])) return;
+            return new Promise(function (res) {
+              var sc = document.createElement("script");
+              sc.src = L.file + "?v=" + L.h; sc.async = true;
+              sc.onload = function () { try { if (window.__lecOne) window.__lecOne(L); } catch (e) {} res(); };
+              sc.onerror = function () { res(); };
+              (document.head || document.documentElement).appendChild(sc);
+            });
           })
           .catch(function () {}));
       })(man.lectures[k]);

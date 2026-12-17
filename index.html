@@ -150,15 +150,31 @@ body.pmfloat .sec .svgfig,body.pmfloat .sec table{max-width:100%}
 window.__LECQ=window.__LECQ||{};
 window.__LECGOT={};
 function one(L){
- return fetch(L.file+"?v="+L.h,{cache:"no-cache"}).then(function(r){
+ var url=L.file+"?v="+L.h;
+ function got(){window.__LECGOT[L.id]=1;try{if(window.__lecOne)window.__lecOne(L)}catch(e){}return true}
+ /* A fetch is the fast path, but it is not the only one and it must never be the last word on
+    whether a lecture exists. The app loads this page with loadDataWithBaseURL when the network is
+    gone, and a fetch from a document like that is refused as cross-origin even though the file is
+    sitting in the APK - the lecture then reads as "not on this device" while the shell looks fine.
+    A plain script tag is not subject to that, so when the fetch fails the file is loaded as a
+    script instead: same file, same effect, no CORS. */
+ function viaScript(){
+  return new Promise(function(res){
+   var s=document.createElement("script");
+   s.src=url;s.async=true;
+   s.onload=function(){got();res(true)};
+   s.onerror=function(){res(false)};
+   (document.head||document.documentElement).appendChild(s);
+  });
+ }
+ return fetch(url,{cache:"no-cache"}).then(function(r){
   if(!r||!r.ok)return false;
   return r.text().then(function(t){
    try{new Function(t)()}catch(e){return false}
-   window.__LECGOT[L.id]=1;
-   try{if(window.__lecOne)window.__lecOne(L)}catch(e){}
+   got();
    return true;
   });
- }).catch(function(){return false});
+ }).catch(function(){return false}).then(function(ok){return ok?true:viaScript()});
 }
 function start(){var out=[];for(var i=0;i<m.lectures.length;i++)out.push(one(m.lectures[i]));return Promise.all(out)}
 window.__LECLOAD=start();
