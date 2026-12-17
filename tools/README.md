@@ -99,3 +99,20 @@ So a label layer's font is in its own viewBox units and what a student reads is:
 `node tools/gate_keys.js` lists every label layer under 10 px and fails on them only with
 `--strict`. The floor is 10 px at 282. Annotations count: a caption word nobody can read is
 still a label. Repack worst first.
+
+## Bottom-edge check (gate_edges)
+
+Twice in one morning a card shipped with its last line cut off by a canvas one line too short,
+and both times the Arabic line was the taller one and the worker had rendered the card and looked
+at it. A clipped line looks like a line.
+
+`node tools/gate_edges.js` walks every `<svg>` in every lecture, estimates each `<text>`'s box
+from its own font-size, anchor and baseline, and compares it with the viewBox. The canvas is the
+viewBox: anything painted outside it is not painted at all.
+
+- painted outside the canvas - fails the gate
+- inside but closer to the edge than 2% - reported, not failed
+- past the left or right edge - reported, not failed: the horizontal figure is an average advance
+  width, and Arabic is narrower than that estimate
+
+Run it in the verify pass, after the font report and before the build stamp.
