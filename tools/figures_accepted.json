@@ -1627,5 +1627,8 @@
    "build": "2026-12-17T1701",
    "date": "2026-12-17"
   }
- ]
+ ],
+ "np9g_1": "vertical long axis",
+ "np9g_2": "horizontal long axis",
+ "np9g_3": "short axis"
 }

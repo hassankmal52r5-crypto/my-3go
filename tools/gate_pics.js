@@ -10,7 +10,7 @@ const src = fs.readFileSync(path.join(ROOT, 'figs2.js'), 'utf8');
 const i = src.indexOf('window.PICS2=');
 let body = src.slice(i + 'window.PICS2='.length).trim().replace(/;$/, '');
 const pics = JSON.parse(body);
-const FILES = { ct1: 'ct-01', ct2: 'ct-02', ct3: 'ct-03', bio1: 'bio-01', bio2: 'bio-02', bio3: 'bio-03', bio4: 'bio-04' };
+const FILES = { ct1: 'ct-01', ct2: 'ct-02', ct3: 'ct-03', bio1: 'bio-01', bio2: 'bio-02', bio3: 'bio-03', bio4: 'bio-04', tech8: 'tech-08' };
 const missing = [], unlabelled = [];
 let total = 0;
 for (const [k, ps] of Object.entries(pics)) {
