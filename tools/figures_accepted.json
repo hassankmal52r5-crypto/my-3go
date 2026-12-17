@@ -1499,5 +1499,133 @@
    "provenance": "generated",
    "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
   }
+ ],
+ "installs": [
+  {
+   "lecture": "np-07",
+   "figkey": "np7_9:1",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  },
+  {
+   "lecture": "np-07",
+   "figkey": "np7_17:1",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  },
+  {
+   "lecture": "np-12",
+   "figkey": "np12_2:1",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  },
+  {
+   "lecture": "np-12",
+   "figkey": "np12_5:1",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  },
+  {
+   "lecture": "np-12",
+   "figkey": "np12_12:1",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  },
+  {
+   "lecture": "np-12",
+   "figkey": "np12_14:1",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  },
+  {
+   "lecture": "np-02",
+   "figkey": "np2_3:1",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  },
+  {
+   "lecture": "np-02",
+   "figkey": "np2_6:1",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  },
+  {
+   "lecture": "np-02",
+   "figkey": "np2_8:1",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  },
+  {
+   "lecture": "np-02",
+   "figkey": "np2_8:2",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  },
+  {
+   "lecture": "np-02",
+   "figkey": "np2_8:3",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  },
+  {
+   "lecture": "np-02",
+   "figkey": "np2_8:4",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  },
+  {
+   "lecture": "np-02",
+   "figkey": "np2_10:1",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  },
+  {
+   "lecture": "np-02",
+   "figkey": "np2_10:2",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  },
+  {
+   "lecture": "np-02",
+   "figkey": "np2_12:1",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  },
+  {
+   "lecture": "np-08",
+   "figkey": "np8_5:1",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  },
+  {
+   "lecture": "np-08",
+   "figkey": "np8_10:1",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  },
+  {
+   "lecture": "np-08",
+   "figkey": "np8_12:1",
+   "what": "Arabic label layer added; English text untouched",
+   "build": "2026-12-17T1701",
+   "date": "2026-12-17"
+  }
  ]
 }
