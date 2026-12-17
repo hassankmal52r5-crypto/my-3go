@@ -112,7 +112,10 @@ else {
   out.defined_in_more_than_one_pack.forEach(d => console.log('  DUPLICATE   ' + d.key + '  in ' + d.packs.join(', ')));
   console.log('  generated figures wired: ' + wiredKeys.size + ' (' + wiredUnrecorded.length + ' without a wired record, ' + recordedButUnwired.length + ' recorded wired but not referenced)');
   console.log('  accepted figures: ' + accepted.length + ' (' + acceptedUnwired.length + ' accepted and not yet wired, ' + acceptedMissing.length + ' accepted but missing from every pack)');
-  tinyLabels.forEach(t => console.log('  TINY LABEL  ' + t.lec + '  font ' + t.smallest_font + ' on ' + t.viewBox_width + ' = ' + t.px_rendered + 'px'));
+  /* The canvas is part of the number: a font size means nothing until it is divided by the
+     viewBox width and multiplied by the width a card actually gets. Print both, so nobody has
+     to do that division by hand and get it wrong. */
+  tinyLabels.forEach(t => console.log('  TINY LABEL  ' + t.lec + '  font ' + t.smallest_font + ' on a ' + t.viewBox_width + ' canvas = ' + t.px_rendered + 'px at ' + CARD_PX + 'px  "' + t.text + '"'));
 }
 /* One list, one verdict, one exit code. Every check this gate performs is named here with the
    population it measured, and the verdict is computed from that same list, so the last line a

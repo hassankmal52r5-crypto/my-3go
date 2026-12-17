@@ -116,3 +116,17 @@ viewBox: anything painted outside it is not painted at all.
   width, and Arabic is narrower than that estimate
 
 Run it in the verify pass, after the font report and before the build stamp.
+
+## Counting rule: the population is part of the number
+
+A count without its unit is half a finding, and the half that goes wrong. Every number in a
+report, a gate line or a figure-worker handoff names what it counted, in the same sentence:
+
+- not "18 labels", but "nine names per language, eighteen text elements across the two layers";
+- not "43.2 font", but "43.2 on a 1672 canvas, which is 7.3 px at 282";
+- not "425 figures", but "425 raster cards, excluding inline svg".
+
+Four wrong numbers in one day all had the same shape: the number was right and its population
+was wrong, and each one sent work down a road that did not exist. `tools/gate_keys.js` prints the
+canvas width and the px-at-282 next to every font size for the same reason: nobody should have to
+divide by hand and get it wrong quietly.
