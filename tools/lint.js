@@ -107,7 +107,12 @@ for(const id of Object.keys(Q)){
             if(meta.w>nw||meta.h>nh) add(id,s.id,bi,4,'upscaled: crop '+meta.w+'x'+meta.h+' is larger than its source '+nw+'x'+nh+' ('+key+')');
             else if(Math.min(meta.w,meta.h)<200 && Math.min(nw,nh)>=200) add(id,s.id,bi,4,'crop shrunk below a 200px short side: '+meta.w+'x'+meta.h+' from '+nw+'x'+nh+' ('+key+')');
             else if(Math.min(nw,nh)<200) SRCQ.push({lec:id,key,crop:meta.w+'x'+meta.h,native:nw+'x'+nh,status:'source-limited'});
-            else SRCQ.push({lec:id,key,crop:meta.w+'x'+meta.h,native:nw+'x'+nh,status:'ok'});
+            else {
+              /* the markup's own declaration wins for the report: if the card says the source is
+                 limited, the gate must print that, not its own guess from the pixel count */
+              const dq=(tag.match(/data-quality="([^"]*)"/i)||[])[1];
+              SRCQ.push({lec:id,key,crop:meta.w+'x'+meta.h,native:nw+'x'+nh,status:dq?('source-limited: declared '+dq):'ok'});
+            }
           }
         }
       });
