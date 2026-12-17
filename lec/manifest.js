@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-18T3145",
+ "build": "2026-12-18T3245",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -178,8 +178,8 @@ window.__LEC_MANIFEST={
    "secs": 16,
    "quiz": 15,
    "recall": 6,
-   "bytes": 43420,
-   "h": "fbefbe"
+   "bytes": 46918,
+   "h": "45c729"
   },
   {
    "id": "bio2",
@@ -191,8 +191,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 16,
    "recall": 6,
-   "bytes": 35086,
-   "h": "786c8c"
+   "bytes": 40346,
+   "h": "7f9709"
   },
   {
    "id": "bio3",
@@ -230,8 +230,8 @@ window.__LEC_MANIFEST={
    "secs": 12,
    "quiz": 14,
    "recall": 4,
-   "bytes": 53815,
-   "h": "f8caad"
+   "bytes": 55898,
+   "h": "6fdd8a"
   },
   {
    "id": "np1",
@@ -646,8 +646,8 @@ window.__LEC_MANIFEST={
    "secs": 4,
    "quiz": 10,
    "recall": 8,
-   "bytes": 18926,
-   "h": "92713d"
+   "bytes": 31247,
+   "h": "a4325a"
   },
   {
    "id": "tech9",
@@ -685,8 +685,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 15,
    "recall": 8,
-   "bytes": 26999,
-   "h": "2bfac5"
+   "bytes": 92617,
+   "h": "8c56ae"
   },
   {
    "id": "tech12",
@@ -711,8 +711,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 21,
    "recall": 8,
-   "bytes": 54081,
-   "h": "e9209d"
+   "bytes": 115307,
+   "h": "324bcb"
   },
   {
    "id": "tech14",
@@ -724,8 +724,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 24,
    "recall": 8,
-   "bytes": 59326,
-   "h": "574581"
+   "bytes": 111182,
+   "h": "18566e"
   },
   {
    "id": "tech15",
@@ -737,8 +737,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 10,
    "recall": 8,
-   "bytes": 29736,
-   "h": "62a53d"
+   "bytes": 40988,
+   "h": "0427c6"
   },
   {
    "id": "tech16",
@@ -802,8 +802,8 @@ window.__LEC_MANIFEST={
    "secs": 4,
    "quiz": 10,
    "recall": 4,
-   "bytes": 19919,
-   "h": "d4fe91"
+   "bytes": 21071,
+   "h": "bc4486"
   }
  ]
 };
