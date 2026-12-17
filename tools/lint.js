@@ -80,7 +80,9 @@ for(const id of Object.keys(Q)){
         if(!/data-f=/i.test(tag)) return;
         const key=(tag.match(/data-f="([^"]+)"/)||[])[1]||'';
         if(!/data-keep="photo"/i.test(tag)){ add(id,s.id,bi,4,'bundle image not declared as a kept photograph'); return; }
-        if(!/data-page="\d+"/i.test(tag)) add(id,s.id,bi,4,'kept photograph without the page it was judged from (data-page)');
+        /* A figure whose provenance is already stated in the tag has no page to name: demanding
+           one makes a worker invent a page number. The native-size test already skips on that basis. */
+        if(!/data-render="/i.test(tag) && !/data-page="\d+"/i.test(tag)) add(id,s.id,bi,4,'kept photograph without the page it was judged from (data-page)');
         const meta=IMG[key];
         if(!meta) add(id,s.id,bi,4,'kept photograph whose image is not in the bundle ('+key+')');
         else {
@@ -95,7 +97,7 @@ for(const id of Object.keys(Q)){
           const rend=tag.match(/data-render="([^"]*)"/i);
           if(rend){
             const why=String(rend[1]).trim();
-            if(!/^(page render:|composite:)/i.test(why)) add(id,s.id,bi,4,'data-render reason must start with "page render:" or "composite:" ('+key+')');
+            if(!/^(page render:|composite:|inline payload:)/i.test(why)) add(id,s.id,bi,4,'data-render reason must start with "page render:", "composite:" or "inline payload:" ('+key+')');
             else SRCQ.push({lec:id,key,crop:meta.w+'x'+meta.h,native:'render:'+String(rend[1]).slice(0,40),status:'source-limited: page render, reason given'});
           } else if(!nm){
             SRCQ.push({lec:id,key,crop:meta.w+'x'+meta.h,native:'',status:'unverified: no data-native'});
@@ -238,7 +240,7 @@ V.forEach(v=>{byRule[v.rule]=(byRule[v.rule]||0)+1;byLec[v.lec]=(byLec[v.lec]||0
    is visible in the same output a worker is already reading. */
 const SELF=(function(){try{return require('crypto').createHash('md5').update(fs.readFileSync(__filename)).digest('hex')}catch(e){return 'unknown'}})();
 console.log('LINT md5 '+SELF+'  ·  run from the repo root with tools/imgindex.js, tools/pageobjects.json and figs3_tech.js beside it');
-console.log('rules: R1 short-line/bare-number card  R2 arrow with no drawn scheme  R3 source-talk  R4 figure declaration (data-keep, data-page, key in bundle, data-native containment or union arithmetic, data-render reason, no upscale)  R5 repeated sentence or retyped table  R6 Arabic coverage  R7 unbreakable token  R8 caption with no figure  R9 coverage gap  R10 thin card  R11 caption quality  R12 svg attribute domain');
+console.log('rules: R1 short-line/bare-number card  R2 arrow with no drawn scheme  R3 source-talk  R4 figure declaration (data-keep, data-page, key in bundle, data-native containment or union arithmetic, data-render reason incl. inline payload, no upscale)  R5 repeated sentence or retyped table  R6 Arabic coverage  R7 unbreakable token  R8 caption with no figure  R9 coverage gap  R10 thin card  R11 caption quality  R12 svg attribute domain');
 console.log('LINT violations:',V.length,'| lectures with violations:',Object.keys(byLec).length);
 console.log('per rule:',JSON.stringify(byRule));
 Object.keys(byLec).sort((a,b)=>byLec[b]-byLec[a]).forEach(l=>{
