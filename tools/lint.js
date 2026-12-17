@@ -220,6 +220,17 @@ for(const id of Object.keys(Q)){
 
 /* R11 captions: the placeholder tiers a reader actually sees printed under a picture.
    Cards that draw an inline SVG have no image file, so their caption is checked too. */
+/* Is the last word of a caption a word? The vocabulary is the same list tools/wseg.py uses. */
+const CAPVOCAB=(function(){try{
+  const z=require('zlib'),raw=z.gunzipSync(fs.readFileSync(path.join(__dirname,'vocab_full.txt.gz'))).toString('utf8');
+  const set=new Set(); raw.split('\n').forEach(function(l){const w=(l.split(/\s+/)[0]||'').toLowerCase(); if(w)set.add(w)}); return set;
+}catch(e){return null}})();
+function cutMidWord(cap){
+  if(!CAPVOCAB)return false;
+  const t=String(cap||'').match(/[A-Za-z][A-Za-z\-']*/g); if(!t||!t.length)return false;
+  const last=t[t.length-1].toLowerCase().replace(/^[-']+|[-']+$/g,'');
+  return last.length>2 && !CAPVOCAB.has(last);
+}
 const CAP=[];
 for(const id of Object.keys(Q)){
   const L=Q[id], seen={};
@@ -245,12 +256,21 @@ for(const id of Object.keys(Q)){
       if(!cap||/^figure\s*·?$/i.test(cap)) why='placeholder';
       else if(cap.indexOf('·')>=0) why='separator';
       else if(/what is the name/i.test(cap)) why='quiz';
+      /* A caption that asks the reader a question is a quiz prompt that landed in the caption slot.
+         Cheap and exact: a caption ending in a question mark is not a caption. */
+      else if(/[?؟]\s*$/.test(cap)) why='question';
       else if(words<4) why='bare-label';
       else if(seen_n>1) why='duplicate';
       else if(hkey&&key===hkey) why='repeats-head';
       else if(/^[•\-\*]/.test(cap)||/^[a-z]/.test(cap)) why='fragment/bullet';
       else if(capAr!==null&&(capAr.match(/[\u0600-\u06FF]+/g)||[]).length<2) why='bare-label-ar';
       if(why) CAP.push({lec:id,sec:s.id,card:bi,kind:'bad',why,cap:cap.slice(0,70),where});
+      /* A caption cut mid-word ends on a word that is not a word. The repo already carries a word
+         list for the segmentation work, so ask it rather than guessing from punctuation: a final
+         token missing from the vocabulary is the one signal that separates a truncation from a
+         caption that simply has no full stop. Reported, not failed - technical terms such as CRO
+         and gonion are absent from the list and are not truncations. */
+      else if(cutMidWord(cap)) CAP.push({lec:id,sec:s.id,card:bi,kind:'warn',why:'mid-word',cap:cap.slice(0,70),where});
       else if(!/[.!?؟:;]$/.test(cap)&&words>3) CAP.push({lec:id,sec:s.id,card:bi,kind:'warn',why:'cut-clause',cap:cap.slice(0,70),where});
       else CAP.push({lec:id,sec:s.id,card:bi,kind:'ok',why:'',cap:cap.slice(0,70),where});
     }
