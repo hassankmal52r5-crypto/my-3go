@@ -1078,6 +1078,30 @@
    "pack": null,
    "bytes": null,
    "source": "tech-figures-handoff-15"
+  },
+  {
+   "figid": "t13-01",
+   "lecture": "tech-13",
+   "card": "tech13_1",
+   "key": "tech13g_1.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
+   "addition": true,
+   "pack": "figs_lec_tech13.js",
+   "source": "tech-figures-handoff-15"
+  },
+  {
+   "figid": "t13-02",
+   "lecture": "tech-13",
+   "card": "tech13_2",
+   "key": "tech13g_2.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
+   "addition": true,
+   "pack": "figs_lec_tech13.js",
+   "source": "tech-figures-handoff-15"
   }
  ]
 }
