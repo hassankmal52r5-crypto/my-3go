@@ -6,6 +6,11 @@
    caption is one element with two spans and needs no styling of its own. */
 (function(){
   var C = {
+  "bio1n_01.webp": {
+   "lec": "bio1",
+   "en": "The same body drawn at each level side by side, with the blocks sized by how much of the body each component accounts for: oxygen and carbon at the atomic level, water at the molecular, extracellular fluid at the cellular, and skeletal muscle at the tissue-system level.",
+   "ar": "نفس الجسم مرسوم على كل مستوى جنب بعض، وحجم كل مربع على قدر نصيبه من الجسم: الأكسجين والكربون على المستوى الذري، والمية على الجزيئي، والسائل خارج الخلايا على الخلوي، والعضلات الهيكلية على مستوى الأنسجة."
+  },
  "bio1n_02.webp": {
   "en": "The whole cell on one drawing, so the organelles the lecture takes one at a time can be seen together and in proportion.",
   "ar": "الخلية كلها في رسمة واحدة، فالعضيات اللي المحاضرة بتاخدها واحدة واحدة تبان مع بعض وبنسبها.",
