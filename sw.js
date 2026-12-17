@@ -17,11 +17,11 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-17T1955";
+const BUILD = "2026-12-17T2000";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
-const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "sim.js", "stickers.js", "stickers-all-1.js", "stickers-all-2.js", "extra.js?v=75", "planfix.js?v=7", "figs2.js", "clark.js", , "summ.js", "notes-unified.js?v=33", "appextras.js", "lbloverlay.js", "export-progress.js", "ne-mri.js", "unotes-bio.js", "unotes-np.js", "unotes-ct.js", "unotes-photo.js", "unotes-mri.js", "unotes-tech.js", "tables.js", "tapfig.js", "tap.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
+const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "sim.js", "stickers.js", "stickers-all-1.js", "stickers-all-2.js", "extra.js?v=75", "planfix.js?v=7", "figs2.js", "clark.js", , "summ.js", "notes-unified.js?v=33", "appextras.js", "lbloverlay.js", "figcaps.js?v=1", "export-progress.js", "ne-mri.js", "unotes-bio.js", "unotes-np.js", "unotes-ct.js", "unotes-photo.js", "unotes-mri.js", "unotes-tech.js", "tables.js", "tapfig.js", "tap.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
 // Cache each file on its own. addAll() is all-or-nothing: one failed fetch (a phone on a
 // flaky connection, a 26 MB app) killed the whole install and the new worker never activated,
 // so the old build kept being served. A miss now costs one file, never the install.
