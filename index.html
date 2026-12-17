@@ -292,8 +292,9 @@ table .lblov{position:static;width:auto;height:auto;display:inline;pointer-event
    one system - the merged tables carry their own per-row palette inline, which otherwise wins and
    makes two tables in two lectures look like they came from different apps. It applies to body
    cells only, never to the .lblov flow rule above. */
-table.artbl td,table.tbl td{background:#fff !important}
-table.artbl tr:nth-child(even) td,table.tbl tr:nth-child(even) td{background:var(--sc-soft,#f5f3ff) !important}
+table.artbl tr,table.tbl tr{background:transparent !important}
+table.artbl tr:nth-child(even),table.tbl tr:nth-child(even){background:var(--sc-soft,#f5f3ff) !important}
+table.artbl td,table.tbl td{background:transparent !important}
 table.artbl,table.tbl{border-radius:10px;overflow:hidden}
 .figimg{position:relative}
 .figimg .lbl-ar{display:none}.show-ar .figimg .lbl-en{display:none}.show-ar .figimg .lbl-ar{display:inline}
