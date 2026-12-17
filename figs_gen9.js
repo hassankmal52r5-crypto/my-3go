@@ -59,7 +59,11 @@ window.__ctCards=function(sid,i){
    a section that already shows any figure is left alone. */
 window.__fillCtCards=function(){
  try{
-  var lid=window.cur||null;if(!lid)return;
+  /* The lecture id comes from the page itself: every rendered card carries data-sec="<lecture>_<n>",
+     so no new global is needed and nothing depends on a variable that may not be global. */
+  var any=document.querySelector(".card.sec[data-sec]");
+  var lid=any?String(any.getAttribute("data-sec")).split("_")[0]:(window.cur||null);
+  if(!lid)return;
   var cards=document.querySelectorAll(".card.sec");
   for(var i=0;i<cards.length;i++){
    var c=cards[i];
@@ -73,6 +77,16 @@ window.__fillCtCards=function(){
   }
  }catch(e){}
 };
+/* run it when the pack lands (the lecture has already painted by then) and after every render */
+setTimeout(window.__fillCtCards,0);setTimeout(window.__fillCtCards,600);setTimeout(window.__fillCtCards,1800);
+(function(){
+ var r=window.render;
+ if(typeof r==="function"&&!r.__genctfill){
+  window.render=function(){var x=r.apply(this,arguments);try{window.__fillCtCards()}catch(e){}return x};
+  window.render.__genctfill=1;
+ }
+})();
+
 setTimeout(window.__fillCtCards,0);setTimeout(window.__fillCtCards,700);setTimeout(window.__fillCtCards,2000);
 
 function patch(){
