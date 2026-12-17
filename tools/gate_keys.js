@@ -70,6 +70,9 @@ const acceptedUnwired = accepted.filter(f => !f.key);
    full-size render of the same card looks fine, which is how three cards shipped. */
 const CARD_PX = 282, MIN_LABEL_PX = 10;   /* 282 is measured, not assumed - see tools/README.md */
 const tinyLabels = [];
+/* A layer with no text at all is not "legible", it is missing: the gate used to skip these
+   silently, so a figure could lose every label and still report a pass. */
+const emptyLayers = [];
 for (const L of man.lectures) {
   const t = fs.readFileSync(path.join(ROOT, L.file), 'utf8').replace(/\\"/g, '"');
   const heads = [...t.matchAll(/<svg[^>]*class="lblov"[^>]*viewBox="0 0 ([\d.]+) [\d.]+"/g)];
@@ -79,13 +82,33 @@ for (const L of man.lectures) {
     const body = end > 0 ? t.slice(m.index, end) : t.slice(m.index, m.index + 20000);
     const texts = [...body.matchAll(/<text[^>]*font-size\s*[:=]\s*"?([\d.]+)"?[^>]*>([^<]{0,30})/g)];
     const sizes = texts.map(x => parseFloat(x[1])).filter(n => n > 0);
-    if (!w || !sizes.length) continue;
+    if (!w) continue;
+    if (!sizes.length) { emptyLayers.push({ lec: L.id, viewBox_width: w }); continue; }
     const min = Math.min(...sizes);
     const sample = (texts.find(x => parseFloat(x[1]) === min) || [,'',''])[2];
     const px = min * CARD_PX / w;
     if (px < MIN_LABEL_PX) tinyLabels.push({ lec: L.id, viewBox_width: w, smallest_font: min, px_rendered: Math.round(px * 10) / 10, text: String(sample).trim().slice(0, 24) });
   }
 }
+
+/* A figure map entry names a key; that key has to resolve to something - a payload in a pack
+   or a code card in CARDS. A name that resolves to neither renders an empty card, and nothing
+   else in the chain notices, because there is no image element to be blank. */
+const unresolved = [];
+try {
+  const cardKeys = new Set();
+  const mapKeys = new Set();
+  for (const f of fs.readdirSync(ROOT).filter(n => /^figs_gen\d+\.js$/.test(n))) {
+    const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    for (const m of t.matchAll(/"(\w[\w.\-]*)":\{en:/g)) cardKeys.add(m[1]);
+    /* a card may also be attached by assignment, CARDS["key"]={en:...} */
+    for (const m of t.matchAll(/\["([^"]+)"\]\s*=\s*\{en:/g)) cardKeys.add(m[1]);
+    const cm = t.match(/var CTMAPS=(\{.*?\});/s);
+    if (cm) for (const m of cm[1].matchAll(/:\[([^\]]*)\]/g))
+      for (const k of m[1].matchAll(/"([^"]+)"/g)) mapKeys.add(k[1]);
+  }
+  for (const k of mapKeys) if (!defined.has(k) && !cardKeys.has(k)) unresolved.push({ key: k });
+} catch (e) { unresolved.push({ key: 'scan failed: ' + e.message }); }
 
 const multi = Object.keys(dupes).filter(k => dupes[k].length > 1);
 const out = {
@@ -103,6 +126,8 @@ const out = {
   wired_without_a_wired_record: wiredUnrecorded,
   recorded_wired_but_not_referenced: recordedButUnwired,
   labels_under_10px: tinyLabels,
+  label_layers_with_no_text: emptyLayers,
+  map_entries_resolving_to_nothing: unresolved,
 };
 if (process.argv.includes('--json')) { console.log(JSON.stringify(out, null, 1)); }
 else {
@@ -115,6 +140,8 @@ else {
   /* The canvas is part of the number: a font size means nothing until it is divided by the
      viewBox width and multiplied by the width a card actually gets. Print both, so nobody has
      to do that division by hand and get it wrong. */
+  emptyLayers.forEach(t => console.log('  EMPTY LAYER  ' + t.lec + '  label layer on a ' + t.viewBox_width + ' canvas carries no text at all'));
+  unresolved.forEach(u => console.log('  NO SOURCE    map entry resolves to neither a payload nor a code card: ' + u.key));
   tinyLabels.forEach(t => console.log('  TINY LABEL  ' + t.lec + '  font ' + t.smallest_font + ' on a ' + t.viewBox_width + ' canvas = ' + t.px_rendered + 'px at ' + CARD_PX + 'px  "' + t.text + '"'));
 }
 /* One list, one verdict, one exit code. Every check this gate performs is named here with the
@@ -128,6 +155,8 @@ const CHECKS = [
   { name: 'wired without a wired record',   n: wiredUnrecorded.length,   of: wiredKeys.size + ' generated figures wired',           fatal: true },
   { name: 'recorded wired but not referenced', n: recordedButUnwired.length, of: Object.keys(recByKey).length + ' records',           fatal: true },
   { name: 'label layers under ' + MIN_LABEL_PX + 'px at ' + CARD_PX + 'px', n: tinyLabels.length, of: man.lectures.length + ' lectures', fatal: process.argv.includes('--strict') },
+  { name: 'label layers carrying no text', n: emptyLayers.length, of: man.lectures.length + ' lectures', fatal: true },
+  { name: 'figure map entries that resolve to nothing', n: unresolved.length, of: 'all map entries', fatal: true },
 ];
 const failed = CHECKS.filter(c => c.fatal && c.n > 0);
 if (!process.argv.includes('--json')) {
