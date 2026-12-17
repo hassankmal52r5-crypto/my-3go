@@ -14,29 +14,6 @@
        (atomic, molecular, cellular, tissue-system, whole body), so the fifth is here too: the chart
        said it with a silhouette, the table says it in words. Arabic headings come from bio-01's own
        Arabic prose (الذري / الجزيئي / الخلوي / الأنسجة والأجهزة / الجسم كله). */
-    bio1: [
-      {
-        f: "bio1n_01.webp",
-        groups: [
-          { h: "Atomic", ha: "الذري", items: ["N, Ca, P, K, Na, Cl", "H", "C", "O"] },
-          { h: "Molecular", ha: "الجزيئي", items: [["Lipid", "الدهون"], ["Water", "المية"], ["Proteins", "البروتينات"], ["Glycogen", "الجلايكوجين"], ["Minerals", "المعادن"]] },
-          { h: "Cellular", ha: "الخلوي", items: [["Adipocytes", "الخلايا الدهنية"], ["Cells", "الخلايا"], ["Extracellular fluid", "السائل خارج الخلوي"], ["Extracellular solids", "المواد الصلبة خارج الخلوية"]] },
-          { h: "Tissue-system", ha: "الأنسجة والأجهزة", items: [["Adipose tissue", "النسيج الدهني"], ["Skeletal muscle", "العضلات الهيكلية"], ["Visceral organs and residual", "الأعضاء الحشوية والباقي"], ["Skeleton", "العضم"]] },
-          { h: "Whole body", ha: "الجسم كله", items: [["the body itself, the four levels above taken together", "الجسم كله، المستويات الأربعة اللي فوقه مجتمعة"]] }
-        ],
-        ar: [
-          "المستوى الذري: العناصر، وهي النيتروجين والكالسيوم والفوسفور والبوتاسيوم والصوديوم والكلور، ثم الهيدروجين والكربون والأكسجين.",
-          "المستوى الجزيئي: الدهون والمية والبروتينات والجلايكوجين والمعادن.",
-          "المستوى الخلوي: الخلايا الدهنية والخلايا، والسائل خارج الخلوي والمواد الصلبة خارج الخلوية.",
-          "مستوى الأنسجة والأجهزة: النسيج الدهني والعضلات الهيكلية والأعضاء الحشوية والباقي والعضم.",
-          "المستوى الخامس الجسم كله: المستويات الأربعة اللي فوقه مجتمعة."
-        ],
-        cap: {
-          en: "The five levels of body composition, each a list of its own: the elements the body is built from, the compounds those elements form, the cells those compounds make up, the tissue systems those cells build, and the body those systems make.",
-          ar: "مستويات تركيب الجسم الخمسة، وكل مستوى ليه ليسته لوحده: العناصر اللي الجسم مبني منها، والمركبات اللي العناصر دي بتكوّنها، والخلايا اللي المركبات دي بتبنيها، والأنسجة والأجهزة اللي الخلايا دي بتكوّنها، والجسم كله اللي بيجمعهم."
-        }
-      }
-    ],
     bio3: [
       {
         f: "bio3n_01.webp", slide: 7,
