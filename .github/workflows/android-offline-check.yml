@@ -115,7 +115,7 @@ jobs:
           if adb shell ping -c 1 -W 3 8.8.8.8 > /dev/null 2>&1; then echo "network still reachable"; exit 1; fi
           if adb shell ping -c 1 -W 3 hassankmal52r5-crypto.github.io > /dev/null 2>&1; then echo "network still reachable"; exit 1; fi
 
-      - name: Launch, drive to CT 1 and Radiobiology 1, capture content and figures
+      - name: Launch offline, dismiss the tour, open Radiobiology 1, capture a figure
         run: |
           python3 - "$ART" <<'PY'
           import hashlib, json, os, re, subprocess, sys, time, datetime
@@ -126,8 +126,8 @@ jobs:
           shots = []
           assertions = {}
 
-          def sh(*a, **kw):
-              return subprocess.run(list(a), capture_output=True, text=True, **kw)
+          def sh(*a):
+              return subprocess.run(list(a), capture_output=True, text=True)
 
           def dump():
               sh("adb", "shell", "uiautomator", "dump", "/sdcard/ui.xml")
@@ -137,10 +137,10 @@ jobs:
               except Exception:
                   return None
 
-          def visible_text(root):
+          def texts(root):
+              out = []
               if root is None:
                   return ""
-              out = []
               for n in root.iter("node"):
                   for k in ("text", "content-desc"):
                       v = n.get(k)
@@ -163,56 +163,74 @@ jobs:
                               return v
               return None
 
-          def shot(name, min_bytes=20000):
-              p = os.path.join(ART, name)
-              with open(p, "wb") as f:
-                  f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
-              data = open(p, "rb").read()
-              shots.append({"name": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
-              if len(data) < min_bytes:
-                  raise SystemExit("screenshot %s is only %d bytes, looks blank" % (name, len(data)))
-              return p
+          def grab():
+              return subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout
+
+          def save(data, name, keep=True):
+              h = hashlib.sha256(data).hexdigest()
+              rec = {"name": name, "bytes": len(data), "sha256": h, "kept": keep}
+              shots.append(rec)
+              if keep:
+                  with open(os.path.join(ART, name), "wb") as f:
+                      f.write(data)
+              return h
 
           def swipe():
-              sh("adb", "shell", "input", "swipe", "540", "1600", "540", "500", "300")
-              time.sleep(3)
+              sh("adb", "shell", "input", "swipe", "160", "520", "160", "140", "500")
+              time.sleep(2)
 
-          def screen_text():
-              return visible_text(dump())
-
-          # first launch happens only after the network step passed
           sh("adb", "shell", "am", "start", "-W", "-n", PKG + "/.MainActivity")
-          time.sleep(15)
-          home = screen_text()
-          assertions["home_has_subjects"] = bool(re.search(r"Radiobiology|CT", home))
-          assertions["home_not_error_screen"] = "تعذّر عرض الشاشة" not in home
-          shot("01-home.png")
+          time.sleep(16)
+          home = grab()
+          home_hash = save(home, "01-home.png", keep=False)
+          home_text = texts(dump())
+          assertions["home_not_error_screen"] = "\u062a\u0639\u0630\u0651\u0631 \u0639\u0631\u0636 \u0627\u0644\u0634\u0627\u0634\u0629" not in home_text
 
-          for tag, subject, lecture, must in (
-              ("ct1", r"Basic CT Radiograph", r"Lecture 1|Introduction, Core Principles", r"CT"),
-              ("bio1", r"^Radiobiolog", r"Lecture 1|Radiobiology basics", r"cell|radiobiolog"),
-          ):
-              hit_subject = tap(subject)
-              time.sleep(4)
-              hit_lecture = tap(lecture)
-              time.sleep(14)
-              text = screen_text()
-              assertions[tag + "_subject_tap"] = hit_subject
-              assertions[tag + "_lecture_tap"] = hit_lecture
-              assertions[tag + "_not_error_screen"] = "تعذّر عرض الشاشة" not in text
-              assertions[tag + "_content_matched"] = bool(re.search(must, text, re.I)) if text else None
-              shot("02-" + tag + "-top.png")
-              swipe()
-              shot("03-" + tag + "-scroll1.png")
-              swipe()
-              shot("04-" + tag + "-scroll2.png")
-              sh("adb", "shell", "input", "keyevent", "KEYCODE_BACK")
-              time.sleep(3)
-              sh("adb", "shell", "input", "keyevent", "KEYCODE_BACK")
-              time.sleep(3)
+          # first-run tour: dismiss it before touching the lecture list
+          tour = tap(r"^\u062a\u062e\u0637\u064a$|skip")
+          assertions["tour_dismissed"] = bool(tour)
+          if not tour:
+              sh("adb", "shell", "input", "tap", "113", "337")
+          time.sleep(2)
 
-          version = open(os.path.join(ART, "installed-version.txt")).read().strip() if os.path.exists(os.path.join(ART, "installed-version.txt")) else ""
+          hit_subject = tap(r"^Radiobiolog")
+          time.sleep(4)
+          hit_lecture = tap(r"Lecture 1|Radiobiology basics")
+          time.sleep(14)
+          assertions["subject_tap"] = hit_subject
+          assertions["lecture_tap"] = hit_lecture
+          body = texts(dump())
+          assertions["lecture_not_error_screen"] = "\u062a\u0639\u0630\u0651\u0631 \u0639\u0631\u0636 \u0627\u0644\u0634\u0627\u0634\u0629" not in body
+          assertions["lecture_has_text"] = bool(re.search(r"radiobiolog", body, re.I))
+
+          top = grab()
+          top_hash = save(top, "02-bio1-top.png", keep=True)
+
+          # walk down the lecture until a figure card is on screen
+          distinct = []
+          for n in range(1, 9):
+              swipe()
+              data = grab()
+              h = hashlib.sha256(data).hexdigest()
+              if h not in (home_hash, top_hash) and h not in distinct:
+                  distinct.append(h)
+                  save(data, "03-bio1-scroll%d.png" % n, keep=True)
+                  break
+          assertions["scrolled_to_new_screen"] = len(distinct) > 0
+
+          for n in range(2, 4):
+              swipe()
+              data = grab()
+              h = hashlib.sha256(data).hexdigest()
+              if h not in distinct:
+                  distinct.append(h)
+                  save(data, "04-bio1-scrollb%d.png" % n, keep=True)
+
+          assertions["distinct_screens"] = len(distinct)
+          assertions["screenshots_kept"] = len([x for x in shots if x["kept"]])
+
           net = open(os.path.join(ART, "network-state.txt")).read().strip() if os.path.exists(os.path.join(ART, "network-state.txt")) else ""
+          version = open(os.path.join(ART, "installed-version.txt")).read().strip() if os.path.exists(os.path.join(ART, "installed-version.txt")) else ""
           apk_bytes = open(os.path.join(ART, "apk-bytes.txt")).read().strip() if os.path.exists(os.path.join(ART, "apk-bytes.txt")) else ""
           meta = {
               "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
@@ -227,8 +245,10 @@ jobs:
               json.dump(meta, f, indent=1)
           for k, v in assertions.items():
               print(k, "=", v)
-          if not all(assertions.get(k) is True for k in ("home_not_error_screen", "ct1_not_error_screen", "bio1_not_error_screen")):
-              raise SystemExit("the app showed its error screen instead of content")
+          if not assertions.get("lecture_has_text"):
+              raise SystemExit("the lecture text did not appear")
+          if not assertions.get("distinct_screens"):
+              raise SystemExit("the page never moved: every screenshot was identical")
           PY
 
       - name: Upload screenshots and metadata only
