@@ -522,8 +522,27 @@
         if (!head.length || !rows.length) continue;
         var entry;
         if (rows.length === 1 && head.length > 2) {
+          /* The label cell carries its Arabic inside the same span as the English -
+             <span class="lblov"><span class="lbl-en">kV</span><span class="lbl-ar">kV</span></span>.
+             Passing that markup straight through as the label put the whole pair inside .gl-en, and
+             Arabic mode hides .gl-en, so the key column came out empty: six values with no names
+             against them. Split the two languages here and hand the Arabic over as the pair's third
+             element, which is the shape card() already knows and the CSS already styles. */
           var kv = [];
-          for (var q = 0; q < head.length; q++) kv.push([head[q], rows[0][q] || '']);
+          var ths = t.querySelectorAll('thead th');
+          for (var q = 0; q < head.length; q++) {
+            var labEn = head[q], labAr = '';
+            var thEl = ths[q];
+            if (thEl) {
+              var arEl = thEl.querySelector('.lbl-ar');
+              var enEl = thEl.querySelector('.lbl-en');
+              if (arEl) {
+                labAr = arEl.innerHTML;
+                if (enEl) labEn = enEl.innerHTML;
+              }
+            }
+            kv.push([labEn, rows[0][q] || '', labAr]);
+          }
           entry = { noCap: 1, kv: kv };
         } else {
           entry = { noCap: 1, wrap: 1, head: head, rows: rows };
