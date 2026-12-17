@@ -25,7 +25,7 @@ const enWords=s=>(String(s||'').replace(/<[^>]+>/g,' ').match(/[A-Za-z]+/g)||[])
 const SRC=/slide image|tap to zoom|from the slide|redrawn from the slide|as shown in (the )?figure|slide \d+|the diagram on slide|shown on the slide/i;
 const AR_RATIO=0.5;
 let OBJ={};try{OBJ=JSON.parse(fs.readFileSync(path.join(__dirname,'pageobjects.json'),'utf8'))}catch(e){}
-const V=[],COV=[],SRCQ=[],UNION=[],R10W=[],R13W=[];
+const V=[],COV=[],SRCQ=[],UNION=[],R10W=[],R13W=[]; let R13INSET=0;
 /* Lectures that have been through a rebuild. A rebuilt lecture must declare the source
    size of every kept figure; the ones not yet rebuilt are a known backlog, reported but
    not counted, so the number can shrink as work lands without screaming at the start. */
@@ -231,7 +231,26 @@ for(const id of Object.keys(Q)){
    instead undercounted a block that carries several images inside one wrapper (photo1_4 shows four
    milestones in one .pic div), which is how a caption with a perfectly good picture above it got
    reported as an orphan. */
-function figCount(en){ return ((en.match(/<img\b[^>]*data-f=/g)||[]).length)+((en.match(/class="svgfig"/g)||[]).length); }
+function figTokens(en){
+  /* A figure is any of: a payload image, a class="svgfig" block, or an svg drawn straight into the
+     lecture file. The last one is how the photo lectures carry their diagrams - there is no svgfig
+     wrapper, so a count that looked only at classes reported every one of those captions as an
+     orphan. The label overlay on a card is an svg too, and it is not a figure. */
+  const out=[]; const re=/<img\b[^>]*data-f=[^>]*>|<svg\b[^>]*>|class="(svgfig|figcap)"|<table\b/gi; let m;
+  while((m=re.exec(en))){
+    const raw=m[0];
+    if(/^<img/i.test(raw)){ out.push('fig'); continue; }
+    if(/^<table/i.test(raw)){ out.push('tbl'); continue; }
+    if(m[1]==='figcap'){ out.push('cap'); continue; }
+    if(m[1]==='svgfig'){ out.push('fig'); continue; }
+    if(/class="[^"]*lblov/.test(raw)) continue;                 /* the card's label layer */
+    const before=en.slice(Math.max(0,m.index-90),m.index);
+    if(/class="svgfig"[^>]*>\s*$/.test(before)) continue;        /* the svgfig block's own svg */
+    out.push('fig');                                            /* a diagram drawn inline */
+  }
+  return out;
+}
+function figCount(en){ return figTokens(en).filter(t=>t==='fig').length; }
 const CAPOK=(function(){try{return fs.readFileSync(path.join(__dirname,'caption_allow.txt'),'utf8').split('\n').filter(l=>l&&l[0]!=='#').map(l=>l.split('\t'))}catch(e){return []}})();
 const capAllowed=c=>CAPOK.some(r=>r[0]===c.lec&&(r[2]||'')===c.cap);
 CAP.filter(c=>c.kind==='bad'&&!capAllowed(c)).forEach(c=>add(c.lec,c.sec,c.card,11,'caption '+c.why+' '+c.where+': "'+c.cap+'"'));
@@ -261,12 +280,11 @@ for(const id of Object.keys(Q)){
        with no caption, or a caption with nothing above it. */
     const toks=[];
     (s.blocks||[]).forEach((b,bi)=>{
-      const en=String(b.en||'');
-      [...en.matchAll(/<img\b[^>]*data-f=|class="(svgfig|figcap)"|<table\b/gi)].forEach(m=>toks.push({p:m[1]||(/^<img/i.test(m[0])?'img':'tbl'),bi}));
+      figTokens(String(b.en||'')).forEach(p=>toks.push({p,bi}));
     });
     const figs=[],tbls=[]; let orphan=0;
     for(const t of toks){
-      if(t.p==='svgfig'||t.p==='img'){figs.push(t);continue;}
+      if(t.p==='fig'){figs.push(t);continue;}
       if(t.p==='tbl'){tbls.push(t);continue;}
       const tb=tbls.find(x=>!x.done&&(x.bi===t.bi||x.bi===t.bi-1));
       if(tb){tb.done=1;continue;}
@@ -274,8 +292,16 @@ for(const id of Object.keys(Q)){
       for(let i=figs.length-1;i>=0;i--){const f=figs[i];if(!f.done&&(f.bi===t.bi||f.bi===t.bi-1)){hit=f;break;}}
       if(hit)hit.done=1; else orphan++;
     }
-    const uncapt=figs.filter(f=>!f.done).length;
-    if(uncapt||orphan) R13W.push({lec:id,sec:s.id,figs:figs.length,caps:toks.filter(t=>t.p==='figcap').length,uncapt,orphan});
+    /* Not every uncaptioned picture is a defect. A caption that covers a set of photographs, or a
+       diagram drawn inside a prose block, leaves pictures the pairing cannot account for, and
+       calling those broken would bury the ones that are. Only a figure in a block that is
+       essentially the figure alone is a real missing caption. */
+    const words=en=>String(en).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(Boolean).length;
+    const un=figs.filter(f=>!f.done);
+    const standalone=un.filter(f=>words((s.blocks[f.bi]||{}).en||'')<=25).length;
+    const inset=un.length-standalone;
+    R13INSET+=inset;
+    if(standalone||orphan) R13W.push({lec:id,sec:s.id,figs:figs.length,caps:toks.filter(t=>t.p==='cap').length,standalone,inset,orphan});
   });
 }
 /* R12 svg text attributes: a colour that landed in text-anchor, or an anchor word in fill. */
@@ -306,7 +332,9 @@ Object.keys(byLec).sort((a,b)=>byLec[b]-byLec[a]).forEach(l=>{
   console.log([l.padEnd(8),String(byLec[l]).padStart(4),r.map((n,i)=>'R'+(i+1)+':'+n).join(' ')].join(' '));
 });
 const CB=CAP.filter(c=>c.kind==='bad'),CW=CAP.filter(c=>c.kind==='warn');
-console.log('\nFIGURE/CAPTION IMBALANCE outside generated cards (backlog, warning only): '+R13W.length+' sections');
+console.log('\nFIGURE/CAPTION outside generated cards (backlog, warning only): '
+  +R13W.length+' section(s) with a standalone figure and no caption, or a caption with no figure'
+  +'  |  '+R13INSET+' picture(s) in prose blocks the pairing leaves unpaired (a caption covering a set, an inline illustration) - not counted as defects');
 console.log('\nSECTION OPENERS under the 12-word floor (heading + figure, warning only): '+R10W.length+' in '+new Set(R10W.map(w=>w.lec)).size+' lectures');
 console.log('\nCAPTIONS: '+CAP.length+' total, '+CB.length+' bad, '+CW.length+' suspect (warning only, does not fail)');
 CB.slice(0,0).forEach(()=>0);
