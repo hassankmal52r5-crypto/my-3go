@@ -754,7 +754,11 @@ function picsFor(sid,i){
    Object.keys(window.FIGDATA||{}).forEach(function(k){if(re.test(k))ps.push([k,ps.length+1]);});}
  }
  if(!ps.length)return "";let h="";
- ps.forEach((p,j)=>{if(Math.min(n-1,Math.floor((j+0.5)*n/ps.length))===i)h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">${ic('zoom')} Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}"><div class="figcap">سلايد ${p[1]} · اضغط للتكبير</div></div>`});
+ ps.forEach((p,j)=>{if(Math.min(n-1,Math.floor((j+0.5)*n/ps.length))===i){
+  /* A map entry is not always a payload filename. A code card - a figure drawn by code, with no
+     image behind it - is in CARDS, and asking for it as an image builds an empty frame. */
+  if(typeof window.__hasCard==="function"&&window.__hasCard(p[0])&&typeof window.picHtml==="function"){h+=window.picHtml(p[0]);return;}
+  h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">${ic('zoom')} Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}"><div class="figcap">سلايد ${p[1]} · اضغط للتكبير</div></div>`}});
  return h}
 function openPic(src){
  if(fullV)return;

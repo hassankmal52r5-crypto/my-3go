@@ -41,6 +41,9 @@ function picHtml(f){
  return '<div class="pic" onclick="openPic(\''+f+'\')"><button class="vexp" type="button">\u2922 Zoom</button><img alt="illustration" data-f="'+f+'"><div class="figcap">'+cap+'</div></div>';
 }
 window.picHtml=picHtml;
+/* does a card exist for this key? the app's figure builder asks before it
+   treats a map entry as a payload filename. */
+window.__hasCard=function(k){return !!CARDS[k];};
 function patch(){
  if(typeof window.picsFor!=="function")return;
  if(window.picsFor.__genct)return;
