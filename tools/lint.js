@@ -40,7 +40,14 @@ for(const id of Object.keys(Q)){
       if(!structured&&/→|&#8594;/.test(noEq)) add(id,s.id,bi,2,'arrow in card with no drawn scheme');
       const m=strip(en).match(SRC);
       if(m) add(id,s.id,bi,3,'source-talk: "'+m[0]+'"');
-      if(/<img\b[^>]*data-f=/i.test(en)) add(id,s.id,bi,4,'image pulled from the slide bundle (not a cropped asset)');
+      /* R4: an image from the slide bundle is only allowed when the card declares it a kept
+         photograph (data-keep="photo") - i.e. someone looked at it and decided the picture IS
+         the right form. Undeclared bundle images are diagrams hiding as pictures. */
+      const imgs=(en.match(/<img\b[^>]*>/gi)||[]);
+      imgs.forEach(tag=>{
+        if(!/data-f=/i.test(tag)) return;
+        if(!/data-keep="photo"/i.test(tag)) add(id,s.id,bi,4,'bundle image not declared as a kept photograph');
+      });
       const seen={};
       strip(en).split(/(?<=[.!?])\s+/).forEach(sent=>{const k=sent.slice(0,60);if(k.length<40)return;seen[k]=(seen[k]||0)+1});
       Object.keys(seen).forEach(k=>{if(seen[k]>1)add(id,s.id,bi,5,'sentence repeated: "'+k.slice(0,50)+'"')});
