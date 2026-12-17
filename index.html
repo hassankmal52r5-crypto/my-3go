@@ -571,15 +571,21 @@ window.setTab=setTab;
 
 function home(){
  headerHome();
- let h=wrappedCard();
- for(const subj of subjKeys()){
-  const d=SUBJECTS[subj], p=subjProgress(subj);
-  const nT=d.titles.length;
-  h+=`<button class="card subj subjc s-${subj}" onclick="goSubj('${subj}')">
-    <span class="stile">${ic(SUBJ_ICON[subj]||"cards")}</span><span class="stxt"><h2>${d.name}</h2><div class="lec">${nT+(nT===1?" lecture":" lectures")}</div></span>
-  </button>`;
+ let h="";try{h=wrappedCard()}catch(e){h="";}
+ const _keys=subjKeys();
+ for(const subj of _keys){
+  try{
+   const d=SUBJECTS[subj]||{name:subj,short:subj,titles:[]}, p=subjProgress(subj);
+   const nT=(d.titles||[]).length;
+   h+=`<button class="card subj subjc s-${subj}" onclick="goSubj('${subj}')">
+    <span class="stile">${ic(SUBJ_ICON[subj]||"cards")}</span><span class="stxt"><h2>${d.name||subj}</h2><div class="lec">${nT+(nT===1?" lecture":" lectures")}</div></span>
+   </button>`;
+  }catch(e){continue}
  }
- const pl=planStats();
+ if(!_keys.length){
+  h+='<div class="card"><h2>مفيش مواد محمّلة</h2><p>Lecture list could not be read. Check your connection and reopen the app.</p></div>';
+ }
+ let pl={state:"before",pct:0,done:0,total:0};try{pl=planStats()}catch(e){}
  h+=`<button class="card subj" onclick="goPlan()">
    <h2><span class="ti">${ic("timer")}</span>Study plan - جدول المذاكرة</h2><div class="lec">${pl.state==="before"?"Plan starts Sat "+fmtD(pl.start):(pl.state==="after"?"Plan finished · ":"")+(pl.state==="in"||pl.state==="after"?(pl.today>0?pl.today+(pl.today===1?" session today":" sessions today"):'No sessions today')+" · week "+pl.week+" of "+PLAN_WEEKS:"")}</div>
    <div class="bar"><div style="width:${pl.pct}%"></div></div>
@@ -1371,6 +1377,15 @@ function planCardLast(){
  }catch(e){}
 }
 function render(){
+ try{return renderInner()}catch(e){renderFallback(e)}
+}
+function renderFallback(e){
+ try{console.error('render failed',e)}catch(_){}
+ try{hdr.innerHTML='<div class="hrow"><h1>My 3go</h1></div>'}catch(_){}
+ var msg='Something on this screen could not be drawn. Your saved progress is safe.';
+ try{app.innerHTML='<div class="card"><h2>تعذّر عرض الشاشة</h2><p>'+msg+'</p><button class="lbtn" onclick="goHome()">Home · الرئيسية</button></div>'}catch(_){}
+}
+function renderInner(){
  if(!cur){home();return}
  if(cur.startsWith("subj:")){picker(cur.slice(5));return}
  if(cur==="plan"){
