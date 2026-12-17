@@ -51,14 +51,33 @@ jobs:
 
       - name: Boot the emulator
         run: |
-          nohup emulator -avd my3go -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on > /tmp/emulator.out 2>&1 &
+          export ANDROID_SDK_ROOT="$SDK"
+          export ANDROID_HOME="$SDK"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          emulator -version 2>&1 | head -2
+          emulator -list-avds
+          ls -l "$ANDROID_AVD_HOME" || true
+          nohup emulator -avd my3go -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -accel on > /tmp/emulator.out 2>&1 &
           adb start-server
-          timeout 420 adb wait-for-device
-          for i in $(seq 1 140); do
+          for i in $(seq 1 30); do
+            if adb devices | grep -q 'emulator-.*device$'; then break; fi
+            if ! pgrep -f qemu-system > /dev/null; then
+              echo "emulator process exited before adb saw a device"
+              tail -40 /tmp/emulator.out
+              exit 1
+            fi
+            sleep 3
+          done
+          adb devices
+          for i in $(seq 1 100); do
             if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then break; fi
             sleep 3
           done
-          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
+          if [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" != "1" ]; then
+            echo "the device never finished booting"
+            tail -40 /tmp/emulator.out
+            exit 1
+          fi
           adb shell settings put global window_animation_scale 0
           adb shell settings put global transition_animation_scale 0
           adb shell settings put global animator_duration_scale 0
