@@ -20,6 +20,7 @@ const arWords=s=>(String(s||'').match(/[\u0600-\u06FF]+/g)||[]).length;
 const enWords=s=>(String(s||'').replace(/<[^>]+>/g,' ').match(/[A-Za-z]+/g)||[]).length;
 const SRC=/slide image|tap to zoom|from the slide|redrawn from the slide|as shown in (the )?figure|slide \d+|the diagram on slide|shown on the slide/i;
 const AR_RATIO=0.5;
+let OBJ={};try{OBJ=JSON.parse(fs.readFileSync(path.join(__dirname,'pageobjects.json'),'utf8'))}catch(e){}
 const V=[],COV=[],SRCQ=[];
 /* Lectures that have been through a rebuild. A rebuilt lecture must declare the source
    size of every kept figure; the ones not yet rebuilt are a known backlog, reported but
@@ -80,13 +81,29 @@ for(const id of Object.keys(Q)){
              the source had more is a soft crop; a source that is itself under 200px is recorded
              as source-limited so nothing is hidden. */
           const nm=tag.match(/data-native="(\d+)x(\d+)"/i);
-          if(!nm){
+          const pg=(tag.match(/data-page="(\d+)"/i)||[])[1]||'';
+          const rend=tag.match(/data-render="([^"]*)"/i);
+          if(rend){
+            if(String(rend[1]).trim().length<6) add(id,s.id,bi,4,'data-render without a reason: say which vector element the figure needs ('+key+')');
+            else SRCQ.push({lec:id,key,crop:meta.w+'x'+meta.h,native:'render:'+String(rend[1]).slice(0,40),status:'source-limited: page render, reason given'});
+          } else if(!nm){
             SRCQ.push({lec:id,key,crop:meta.w+'x'+meta.h,native:'',status:'unverified: no data-native'});
             if(REBUILT.has(id)) add(id,s.id,bi,4,'kept photograph with no data-native: the source size is undeclared ('+key+')');
             else BACKLOG.push({lec:id,key,crop:meta.w+'x'+meta.h});
           }
           else {
             const nw=parseInt(nm[1],10), nh=parseInt(nm[2],10);
+            /* the declared size must BE an image XObject on the declared page: a page render
+               has no object to point at, so an invented size cannot pass this */
+            const tbl=(OBJ[id]||{})[pg];
+            if(tbl){
+              /* the declared source must fit inside an image XObject on the declared page.
+                 A tight crop is a region of an object, so the test is containment, not equality:
+                 the declared region can be smaller than the object but never bigger, and a page
+                 render has no object that contains it. */
+              const hit=tbl.some(t=>{const q=t.split('x');return nw<=parseInt(q[0],10)+2 && nh<=parseInt(q[1],10)+2;});
+              if(!hit) add(id,s.id,bi,4,'declared source '+nw+'x'+nh+' does not fit inside any image object on page '+pg+' ('+key+')');
+            }
             if(meta.w>nw||meta.h>nh) add(id,s.id,bi,4,'upscaled: crop '+meta.w+'x'+meta.h+' is larger than its source '+nw+'x'+nh+' ('+key+')');
             else if(Math.min(meta.w,meta.h)<200 && Math.min(nw,nh)>=200) add(id,s.id,bi,4,'crop shrunk below a 200px short side: '+meta.w+'x'+meta.h+' from '+nw+'x'+nh+' ('+key+')');
             else if(Math.min(nw,nh)<200) SRCQ.push({lec:id,key,crop:meta.w+'x'+meta.h,native:nw+'x'+nh,status:'source-limited'});
