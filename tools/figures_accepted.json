@@ -1498,6 +1498,123 @@
    "state": "wired",
    "provenance": "generated",
    "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
+  },
+  {
+   "figid": "photo2g_01",
+   "lecture": "photo-2",
+   "card": null,
+   "key": "photo2g_01.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired tonight with its lecture; recorded so the gate can see the figure was accepted work"
+  },
+  {
+   "figid": "photo2g_02",
+   "lecture": "photo-2",
+   "card": null,
+   "key": "photo2g_02.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired tonight with its lecture; recorded so the gate can see the figure was accepted work"
+  },
+  {
+   "figid": "photo2g_03",
+   "lecture": "photo-2",
+   "card": null,
+   "key": "photo2g_03.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired tonight with its lecture; recorded so the gate can see the figure was accepted work"
+  },
+  {
+   "figid": "photo2g_04",
+   "lecture": "photo-2",
+   "card": null,
+   "key": "photo2g_04.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired tonight with its lecture; recorded so the gate can see the figure was accepted work"
+  },
+  {
+   "figid": "photo2g_05",
+   "lecture": "photo-2",
+   "card": null,
+   "key": "photo2g_05.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired tonight with its lecture; recorded so the gate can see the figure was accepted work"
+  },
+  {
+   "figid": "photo2g_06",
+   "lecture": "photo-2",
+   "card": null,
+   "key": "photo2g_06.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired tonight with its lecture; recorded so the gate can see the figure was accepted work"
+  },
+  {
+   "figid": "photo2g_07",
+   "lecture": "photo-2",
+   "card": null,
+   "key": "photo2g_07.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired tonight with its lecture; recorded so the gate can see the figure was accepted work"
+  },
+  {
+   "figid": "photo2g_08",
+   "lecture": "photo-2",
+   "card": null,
+   "key": "photo2g_08.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired tonight with its lecture; recorded so the gate can see the figure was accepted work"
+  },
+  {
+   "figid": "photo2g_09",
+   "lecture": "photo-2",
+   "card": null,
+   "key": "photo2g_09.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired tonight with its lecture; recorded so the gate can see the figure was accepted work"
+  },
+  {
+   "figid": "photo6g_03",
+   "lecture": "photo-6",
+   "card": null,
+   "key": "photo6g_03.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired tonight with its lecture; recorded so the gate can see the figure was accepted work"
+  },
+  {
+   "figid": "photo6g_01",
+   "lecture": "photo-6",
+   "card": null,
+   "key": "photo6g_01.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired tonight with its lecture; recorded so the gate can see the figure was accepted work"
+  },
+  {
+   "figid": "photo6g_02",
+   "lecture": "photo-6",
+   "card": null,
+   "key": "photo6g_02.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired tonight with its lecture; recorded so the gate can see the figure was accepted work"
+  },
+  {
+   "figid": "photo6g_04",
+   "lecture": "photo-6",
+   "card": null,
+   "key": "photo6g_04.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired tonight with its lecture; recorded so the gate can see the figure was accepted work"
   }
  ],
  "installs": [

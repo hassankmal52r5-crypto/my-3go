@@ -25,7 +25,12 @@ DRY = "--dry" in sys.argv
 CHUNK = 1_500_000
 HEADER = ['// figure payloads for %s - written by stage2_split.py',
           'window.FIGDATA=window.FIGDATA||{};window.PICS=window.PICS||{};']
-DEF = re.compile(rb'^FIGDATA\["([^"]+)"\]="(data:[^"]*)";$')
+# Anchored to a whole line, this regex missed every pack that writes more than one definition on a
+# line: figs_lec_photo2.js held 20 definitions on 9 matching lines and the other 11 were invisible
+# to the parser. Because the before and after sets were built with the same regex, the lost-key
+# check reported "0 lost" while 11 keys were dropped. It now finds a definition anywhere in the
+# file, and every definition is rewritten one per line.
+DEF = re.compile(rb'FIGDATA\["([^"]+)"\]="(data:[^"]*)";')
 REF = re.compile(r'data-f=\\?"([^"\\]+)\\?"')
 
 
@@ -46,10 +51,8 @@ def main():
                 continue
             if not os.path.exists(p):
                 sys.exit("missing pack %s" % p)
-            for ln in open(p, "rb").read().split(b"\n"):
-                m = DEF.match(ln)
-                if not m:
-                    continue
+            for m in DEF.finditer(open(p, "rb").read()):
+                ln = b'FIGDATA["%s"]="%s";' % (m.group(1), m.group(2))
                 k = m.group(1).decode()
                 if k in seen:
                     lines[seen[k]] = ln          # the last definition wins
@@ -63,7 +66,7 @@ def main():
             order.setdefault(k, i)
 
         def rank(ln, order=order):
-            k = DEF.match(ln).group(1).decode()
+            k = DEF.match(ln).group(1).decode()  # one definition per line now
             return (0, order[k]) if k in order else (1, 0)
 
         lines.sort(key=rank)                     # stable: the rest keep their order
@@ -118,13 +121,12 @@ def main():
         for p in (L.get("packs") or []):
             if p == "figs_lec_shared.js" or not os.path.exists(p):
                 continue
-            for ln in open(p, "rb").read().split(b"\n"):
-                m = DEF.match(ln)
-                if m:
-                    k = m.group(1).decode()
-                    if k in after:
-                        twice.append(k)
-                    after[k] = ln
+            for m in DEF.finditer(open(p, "rb").read()):
+                ln = b'FIGDATA["%s"]="%s";' % (m.group(1), m.group(2))
+                k = m.group(1).decode()
+                if k in after:
+                    twice.append(k)
+                after[k] = ln
     lost = sorted(k for k in before if k not in after)
     if lost:
         sys.exit("RECHUNK LOST %d KEYS: %r" % (len(lost), lost[:5]))
