@@ -287,7 +287,13 @@ table .lblov{position:static;width:auto;height:auto;display:inline;pointer-event
    read as unfinished beside the rest of the deck. Band the body rows with the subject's own soft
    colour - the same palette the body-composition chart uses - and leave the header and any colour a
    table already carries alone. Nothing here touches the .lblov flow rule above or the toggle. */
-table.artbl tr:nth-child(even) td,table.tbl tr:nth-child(even) td{background:var(--sc-soft,#f5f3ff)}
+/* One system for every table: the subject's own soft colour on the body rows, alternating tint and
+   white so the rows read as separate, and the header left as it is. The !important is what makes it
+   one system - the merged tables carry their own per-row palette inline, which otherwise wins and
+   makes two tables in two lectures look like they came from different apps. It applies to body
+   cells only, never to the .lblov flow rule above. */
+table.artbl td,table.tbl td{background:#fff !important}
+table.artbl tr:nth-child(even) td,table.tbl tr:nth-child(even) td{background:var(--sc-soft,#f5f3ff) !important}
 table.artbl,table.tbl{border-radius:10px;overflow:hidden}
 .figimg{position:relative}
 .figimg .lbl-ar{display:none}.show-ar .figimg .lbl-en{display:none}.show-ar .figimg .lbl-ar{display:inline}
