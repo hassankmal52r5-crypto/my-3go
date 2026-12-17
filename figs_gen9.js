@@ -54,6 +54,27 @@ window.__ctCards=function(sid,i){
  for(var j=0;j<ks.length;j++){if(CARDS[ks[j]]&&window.picHtml)h+=window.picHtml(ks[j]);}
  return h;
 };
+/* A pack lands after the lecture has already painted, so the shell's render-time branch has
+   nothing to work with on the first open. Fill those empty sections once the cards are here:
+   a section that already shows any figure is left alone. */
+window.__fillCtCards=function(){
+ try{
+  var lid=window.cur||null;if(!lid)return;
+  var cards=document.querySelectorAll(".card.sec");
+  for(var i=0;i<cards.length;i++){
+   var c=cards[i];
+   if(c.querySelector(".pic,.svgfig,.figslotbox"))continue;
+   var h=window.__ctCards(lid,i);
+   if(!h)continue;
+   var d=document.createElement("div");d.innerHTML=h;
+   var node=d.firstChild;if(!node)continue;
+   var chips=c.querySelector(".chips");
+   if(chips)c.insertBefore(node,chips);else c.appendChild(node);
+  }
+ }catch(e){}
+};
+setTimeout(window.__fillCtCards,0);setTimeout(window.__fillCtCards,700);setTimeout(window.__fillCtCards,2000);
+
 function patch(){
  if(typeof window.picsFor!=="function")return;
  if(window.picsFor.__genct)return;
