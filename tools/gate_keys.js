@@ -43,6 +43,16 @@ for (const L of man.lectures) {
   zoom.forEach(k => { if (!defined.has(k)) emptyZoom.push({ lec: L.id, key: k }); });
 }
 
+/* The accepted-figures record is the authority on what may be deleted. A key that no lecture
+   references is dead only if tools/figures_accepted.json does not list it as accepted work. */
+let accepted = [];
+try {
+  const fa = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'figures_accepted.json'), 'utf8'));
+  accepted = (fa.figures || []).filter(f => /^accepted/.test(f.state || ''));
+} catch (e) {}
+const acceptedMissing = accepted.filter(f => f.key && !defined.has(f.key));
+const acceptedUnwired = accepted.filter(f => !f.key);
+
 const multi = Object.keys(dupes).filter(k => dupes[k].length > 1);
 const out = {
   build: man.build,
@@ -54,6 +64,8 @@ const out = {
   blank_cards: blank,
   empty_zooms: emptyZoom,
   defined_in_more_than_one_pack: multi.map(k => ({ key: k, packs: dupes[k] })),
+  accepted_unwired: acceptedUnwired.length,
+  accepted_missing_from_packs: acceptedMissing.map(f => f.figid),
 };
 if (process.argv.includes('--json')) { console.log(JSON.stringify(out, null, 1)); }
 else {
@@ -61,6 +73,7 @@ else {
   blank.forEach(b => console.log('  BLANK CARD  ' + b.lec + '  ' + b.key));
   emptyZoom.forEach(b => console.log('  EMPTY ZOOM  ' + b.lec + '  ' + b.key));
   out.defined_in_more_than_one_pack.forEach(d => console.log('  DUPLICATE   ' + d.key + '  in ' + d.packs.join(', ')));
-  console.log((blank.length || emptyZoom.length ? 'GATE FAIL: ' : 'GATE PASS: ') + blank.length + ' lecture(s) with a blank card, ' + emptyZoom.length + ' with an empty zoom, of ' + out.lectures);
+  console.log('  accepted figures: ' + accepted.length + ' (' + acceptedUnwired.length + ' accepted and not yet wired, ' + acceptedMissing.length + ' accepted but missing from every pack)');
+  console.log((blank.length || emptyZoom.length || acceptedMissing.length ? 'GATE FAIL: ' : 'GATE PASS: ') + blank.length + ' lecture(s) with a blank card, ' + emptyZoom.length + ' with an empty zoom, of ' + out.lectures);
 }
-process.exit(blank.length || emptyZoom.length ? 1 : 0);
+process.exit(blank.length || emptyZoom.length || acceptedMissing.length ? 1 : 0);
