@@ -14,6 +14,10 @@ try{require(path.join(dir,'manifest.js'))}catch(e){}
 const MAN={};(function(){const M=global.window.__LEC_MANIFEST;if(!M)return;(M.lectures||[]).forEach(l=>MAN[l.id]=l)})();
 const IMG=(function(){try{return require(require('path').join(__dirname,'imgindex.js'))}catch(e){return {}}})();
 const Q=global.window.__LECQ||{};
+/* MISSING-INPUT GUARD: without these two files beside the lint, R4 cannot resolve a single
+   key and reports every figure as missing. Fail once, loudly, instead of 29 phantom violations. */
+if(!Object.keys(IMG).length){console.error('GATE: tools/imgindex.js is missing or unreadable beside lint.js, so no image key can be resolved. Run the gate from the repo root with tools/ intact.');process.exit(2);}
+if(!Object.keys(MAN).length){console.error('GATE: lec/manifest.js did not load, so coverage has no slide counts. Run the gate from the repo root.');process.exit(2);}
 const strip=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').replace(/\s+/g,' ').trim();
 const linesOf=en=>String(en||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|li|tr|div|h\d)>/gi,'\n').replace(/<[^>]+>/g,' ').split('\n').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);
 const arWords=s=>(String(s||'').match(/[\u0600-\u06FF]+/g)||[]).length;
@@ -21,7 +25,7 @@ const enWords=s=>(String(s||'').replace(/<[^>]+>/g,' ').match(/[A-Za-z]+/g)||[])
 const SRC=/slide image|tap to zoom|from the slide|redrawn from the slide|as shown in (the )?figure|slide \d+|the diagram on slide|shown on the slide/i;
 const AR_RATIO=0.5;
 let OBJ={};try{OBJ=JSON.parse(fs.readFileSync(path.join(__dirname,'pageobjects.json'),'utf8'))}catch(e){}
-const V=[],COV=[],SRCQ=[],UNION=[];
+const V=[],COV=[],SRCQ=[],UNION=[],R10W=[];
 /* Lectures that have been through a rebuild. A rebuilt lecture must declare the source
    size of every kept figure; the ones not yet rebuilt are a known backlog, reported but
    not counted, so the number can shrink as work lands without screaming at the start. */
@@ -55,7 +59,13 @@ for(const id of Object.keys(Q)){
           const nextB=s.blocks[bi+1];
           const nextW=nextB?enWords(nextB.en):0;
           const exempt = (!bullet) && w10>0 && w10<=8 && nextW>=25;
-          if(!exempt) add(id,s.id,bi,10,'card says too little: '+w10+' words');
+          /* A section opener - one heading and a figure, nothing else - is doing its job.
+             It is reported as a warning so nobody writes filler prose to clear the floor. */
+          const heads=(String(en).match(/<h[1-6]\b/gi)||[]).length;
+          const figs=(String(en).match(/<(svg|img)\b/gi)||[]).length;
+          const opener = w10<20 && heads===1 && figs>=1;
+          if(!exempt && opener) R10W.push({lec:id,sec:s.id,card:bi,words:w10});
+          else if(!exempt) add(id,s.id,bi,10,'card says too little: '+w10+' words');
         }
       }
       const noEq=String(en).replace(/<p class="eq">[\s\S]*?<\/p>/gi,'');
@@ -172,17 +182,71 @@ for(const id of Object.keys(Q)){
   COV[COV.length-1].status=declared?(mapped>=slides?'complete':'GAP '+(slides-mapped)+' slides'):'unknown';
   if(declared&&mapped<slides) add(id,'-',-1,9,'coverage gap: '+mapped+' of '+slides+' slides declared');
 }
+
+/* R11 captions: the placeholder tiers a reader actually sees printed under a picture.
+   Cards that draw an inline SVG have no image file, so their caption is checked too. */
+const CAP=[];
+for(const id of Object.keys(Q)){
+  const L=Q[id], seen={};
+  (L.sections||[]).forEach(s=>(s.blocks||[]).forEach((b,bi)=>{
+    const en=String(b.en||''), re=/<div class="figcap">([\s\S]*?)<\/div>/g; let m;
+    while((m=re.exec(en))){
+      const cap=strip(m[1]);
+      const before=strip(en.slice(0,m.index));
+      const head=((before.match(/[^.?!]*$/)||[''])[0]||'').trim();
+      const words=(cap.match(/[A-Za-z\u0600-\u06FF]+/g)||[]).length;
+      const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g,' ').trim();
+      const key=norm(cap), hkey=norm(head);
+      const where=/<svg/i.test(en.slice(0,m.index))?'(inline svg)':'';
+      const seen_n=key?(seen[key]=(seen[key]||0)+1):0;
+      let why=null;
+      if(!cap||/^figure\s*·?$/i.test(cap)) why='placeholder';
+      else if(cap.indexOf('·')>=0) why='separator';
+      else if(/what is the name/i.test(cap)) why='quiz';
+      else if(words<4) why='bare-label';
+      else if(seen_n>1) why='duplicate';
+      else if(hkey&&key===hkey) why='repeats-head';
+      else if(/^[•\-\*]/.test(cap)||/^[a-z]/.test(cap)) why='fragment/bullet';
+      if(why) CAP.push({lec:id,sec:s.id,card:bi,kind:'bad',why,cap:cap.slice(0,70),where});
+      else if(!/[.!?؟:;]$/.test(cap)&&words>3) CAP.push({lec:id,sec:s.id,card:bi,kind:'warn',why:'cut-clause',cap:cap.slice(0,70),where});
+      else CAP.push({lec:id,sec:s.id,card:bi,kind:'ok',why:'',cap:cap.slice(0,70),where});
+    }
+  }));
+}
+/* A caption the parent has read and cleared stays cleared: one tab-separated line per caption,
+   lecture id, reason, caption text. Visible in the repo, not buried in the rule. */
+const CAPOK=(function(){try{return fs.readFileSync(path.join(__dirname,'caption_allow.txt'),'utf8').split('\n').filter(l=>l&&l[0]!=='#').map(l=>l.split('\t'))}catch(e){return []}})();
+const capAllowed=c=>CAPOK.some(r=>r[0]===c.lec&&(r[2]||'')===c.cap);
+CAP.filter(c=>c.kind==='bad'&&!capAllowed(c)).forEach(c=>add(c.lec,c.sec,c.card,11,'caption '+c.why+' '+c.where+': "'+c.cap+'"'));
+/* R12 svg text attributes: a colour that landed in text-anchor, or an anchor word in fill. */
+for(const id of Object.keys(Q)){
+  const L=Q[id];
+  (L.sections||[]).forEach(s=>(s.blocks||[]).forEach((b,bi)=>{
+    const en=String(b.en||''), re=/<text\b[^>]*>/gi; let m;
+    while((m=re.exec(en))){
+      const tag=m[0];
+      const ta=(tag.match(/text-anchor="([^"]*)"/i)||[])[1]||'';
+      const fl=(tag.match(/fill="([^"]*)"/i)||[])[1]||'';
+      if(/^#/.test(ta)) add(id,s.id,bi,12,'text-anchor holds a colour');
+      else if(/^(start|middle|end)$/i.test(fl)) add(id,s.id,bi,12,'fill holds an anchor word');
+    }
+  }));
+}
 const byRule={},byLec={};
 V.forEach(v=>{byRule[v.rule]=(byRule[v.rule]||0)+1;byLec[v.lec]=(byLec[v.lec]||0)+1});
 console.log('LINT violations:',V.length,'| lectures with violations:',Object.keys(byLec).length);
 console.log('per rule:',JSON.stringify(byRule));
 Object.keys(byLec).sort((a,b)=>byLec[b]-byLec[a]).forEach(l=>{
-  const r=[1,2,3,4,5,6,7,8,9].map(k=>V.filter(v=>v.lec===l&&v.rule===k).length);
+  const r=[1,2,3,4,5,6,7,8,9,10,11,12].map(k=>V.filter(v=>v.lec===l&&v.rule===k).length);
   console.log([l.padEnd(8),String(byLec[l]).padStart(4),r.map((n,i)=>'R'+(i+1)+':'+n).join(' ')].join(' '));
 });
+const CB=CAP.filter(c=>c.kind==='bad'),CW=CAP.filter(c=>c.kind==='warn');
+console.log('\nSECTION OPENERS under the 12-word floor (heading + figure, warning only): '+R10W.length+' in '+new Set(R10W.map(w=>w.lec)).size+' lectures');
+console.log('\nCAPTIONS: '+CAP.length+' total, '+CB.length+' bad, '+CW.length+' suspect (warning only, does not fail)');
+CB.slice(0,0).forEach(()=>0);
 console.log('\nUNION FIGURES (declared as parts, left to right): '+UNION.length+' in '+new Set(UNION.map(u=>u.lec)).size+' lectures');
 console.log('\nUNDECLARED SOURCE SIZE, LECTURE NOT YET REBUILT (backlog, not counted): '+BACKLOG.length+' figures in '+new Set(BACKLOG.map(b=>b.lec)).size+' lectures');
 console.log('\nCOVERAGE (cards / slides):');
 COV.forEach(c=>console.log([c.lec.padEnd(8),String(c.cards).padStart(3)+' / '+String(c.slides).padStart(3),c.gaps?('reported gaps: '+c.gaps):'no gaps reported'].join('  ')));
-fs.writeFileSync('/tmp/work/lint.json',JSON.stringify({violations:V,byRule,byLec,coverage:COV,source_quality:SRCQ,backlog:BACKLOG,unions:UNION},null,1));
+fs.writeFileSync('/tmp/work/lint.json',JSON.stringify({violations:V,byRule,byLec,coverage:COV,source_quality:SRCQ,backlog:BACKLOG,unions:UNION,captions:CAP,openers:R10W},null,1));
 process.exit(V.length?1:0);

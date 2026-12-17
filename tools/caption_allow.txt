@@ -1,0 +1,2 @@
+# lecture	id	reason	caption	(parent-cleared captions; the gate skips these)
+tech17	parent-cleared	The coccyx
