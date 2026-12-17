@@ -52,8 +52,11 @@ jobs:
           echo "$SDK/emulator" >> "$GITHUB_PATH"
           echo "$SDK/platform-tools" >> "$GITHUB_PATH"
           ls -l "$HOME/avd/my3go"
-          echo "avd_ini=$HOME/.android/avd/my3go.ini"
-          cat "$HOME/.android/avd/my3go.ini" 2>/dev/null || true
+          mkdir -p "$HOME/.android/avd"
+          if [ ! -f "$HOME/.android/avd/my3go.ini" ]; then
+            printf 'avd.ini.encoding=UTF-8\npath=%s/avd/my3go\npath.rel=avd/my3go\ntarget=%s\n' "$HOME" "$IMG" > "$HOME/.android/avd/my3go.ini"
+          fi
+          cat "$HOME/.android/avd/my3go.ini"
 
       - name: Boot the emulator
         run: |
@@ -62,7 +65,8 @@ jobs:
           export ANDROID_AVD_HOME="$HOME/.android/avd"
           export ANDROID_USER_HOME="$HOME/.android"
           emulator -version 2>&1 | head -2
-          emulator -list-avds
+          emulator -list-avds | tee /tmp/avds.txt
+          grep -qx my3go /tmp/avds.txt || { echo "the AVD is not visible to the emulator"; ls -l "$ANDROID_AVD_HOME"; exit 1; }
           ls -l "$ANDROID_AVD_HOME" || true
           nohup emulator -avd my3go -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -accel on > /tmp/emulator.out 2>&1 &
           adb start-server
