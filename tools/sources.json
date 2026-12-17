@@ -1,0 +1,18 @@
+{
+  "note": "Which source PDF each lecture was built from, and which of its pages a rebuilt lecture deliberately drops (title, prepared-by, objectives). check_lecture.py reads this to run as a gate. A lecture absent here cannot be gated: the tool has no matcher of its own, so a new mapping has to be added by hand with the page range that was actually used.",
+  "lectures": {
+    "ct1": {"pdf": "CT Radiography 01.pdf", "skip": "1,2,3"},
+    "ct2": {"pdf": "CT Radiography 02.pdf", "skip": "1,2,3"},
+    "ct3": {"pdf": "CT Radiography pdf 03.pdf", "skip": "1,2,3"},
+    "ct4": {"pdf": "CT Radiography pdf 04.pdf", "skip": "1,2,3"},
+    "ct5": {"pdf": "CT Radiography pdf 05.pdf", "skip": "1,2,3"},
+    "np1": {"pdf": "N.physics  1.pdf", "skip": "1"},
+    "np3": {"pdf": "N.physics  3.pdf", "skip": "1"},
+    "np4": {"pdf": "N.physics  4.pdf", "skip": "1"},
+    "np5": {"pdf": "N.Physcis 5.pdf", "skip": "1"},
+    "np8": {"pdf": "N.Physcis  8.pdf", "skip": "1"},
+    "np11": {"pdf": "1765726630006_N.Physics  11.pdf", "skip": "1"},
+    "bio5": {"pdf": "radio biology pdf 05.pdf", "skip": "1"},
+    "mri1": {"pdf": "Magnetic Resonance Imaging MRI.pdf", "skip": "1"}
+  }
+}
