@@ -958,6 +958,126 @@
    "bytes": 25494,
    "source": "worker archive tech-19",
    "wired": "2026-12-18T3645"
+  },
+  {
+   "figid": "t11-01",
+   "lecture": "tech-11",
+   "card": null,
+   "key": "tech11g_1.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
+   "pack": null,
+   "bytes": null,
+   "source": "tech-figures-handoff-15"
+  },
+  {
+   "figid": "t11-02",
+   "lecture": "tech-11",
+   "card": null,
+   "key": "tech11g_2.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
+   "pack": null,
+   "bytes": null,
+   "source": "tech-figures-handoff-15"
+  },
+  {
+   "figid": "t11-03",
+   "lecture": "tech-11",
+   "card": null,
+   "key": "tech11g_3.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
+   "pack": null,
+   "bytes": null,
+   "source": "tech-figures-handoff-15"
+  },
+  {
+   "figid": "t11-04",
+   "lecture": "tech-11",
+   "card": null,
+   "key": "tech11g_4.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
+   "pack": null,
+   "bytes": null,
+   "source": "tech-figures-handoff-15"
+  },
+  {
+   "figid": "t11-05",
+   "lecture": "tech-11",
+   "card": null,
+   "key": "tech11g_5.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
+   "pack": null,
+   "bytes": null,
+   "source": "tech-figures-handoff-15"
+  },
+  {
+   "figid": "t11-06",
+   "lecture": "tech-11",
+   "card": null,
+   "key": "tech11g_6.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
+   "pack": null,
+   "bytes": null,
+   "source": "tech-figures-handoff-15"
+  },
+  {
+   "figid": "t11-07",
+   "lecture": "tech-11",
+   "card": null,
+   "key": "tech11g_7.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
+   "pack": null,
+   "bytes": null,
+   "source": "tech-figures-handoff-15"
+  },
+  {
+   "figid": "t11-08",
+   "lecture": "tech-11",
+   "card": null,
+   "key": "tech11g_8.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
+   "pack": null,
+   "bytes": null,
+   "source": "tech-figures-handoff-15"
+  },
+  {
+   "figid": "t13-03",
+   "lecture": "tech-13",
+   "card": null,
+   "key": "tech13g_3.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
+   "pack": null,
+   "bytes": null,
+   "source": "tech-figures-handoff-15"
+  },
+  {
+   "figid": "t15-01",
+   "lecture": "tech-15",
+   "card": null,
+   "key": "tech15g_1.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
+   "pack": null,
+   "bytes": null,
+   "source": "tech-figures-handoff-15"
   }
  ]
 }
