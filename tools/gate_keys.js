@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+/* gate_keys.js - does every key a lecture asks for exist in exactly one pack in the repo?
+   The question is about the repository, not about what index.html happens to load: once packs
+   are fetched on demand there is no list of script tags to check, and a gate that reads the page
+   would answer a different question every time the loader changed.
+
+   It reports two failures a reader can act on:
+     blank card  - a data-f key no pack defines: the card draws with an empty frame
+     empty zoom  - an openPic key no pack defines: the figure draws, the zoom opens nothing
+   and one warning: a key defined in more than one pack, which makes the winner depend on load order.
+
+   Run from the repo root:  node tools/gate_keys.js [--json]
+   Exit 1 on any blank card or empty zoom. */
+const fs = require('fs'), path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+
+/* --- packs: every js file in the repo root that defines FIGDATA keys --- */
+const packs = {};
+const dupes = {};
+fs.readdirSync(ROOT).filter(f => f.endsWith('.js')).forEach(f => {
+  const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  if (t.indexOf('FIGDATA[') < 0) return;
+  const keys = [...t.matchAll(/FIGDATA\["([^"]+)"\]\s*=/g)].map(m => m[1]);
+  if (!keys.length) return;
+  packs[f] = keys;
+  keys.forEach(k => { (dupes[k] = dupes[k] || []).push(f); });
+});
+const defined = new Set(Object.keys(dupes));
+
+/* --- lectures: the manifest is the list the app reads --- */
+const manSrc = fs.readFileSync(path.join(ROOT, 'lec', 'manifest.js'), 'utf8');
+const i = manSrc.indexOf('window.__LEC_MANIFEST=');
+const man = JSON.parse(manSrc.slice(i + 'window.__LEC_MANIFEST='.length).trim().replace(/;$/, ''));
+
+const blank = [], emptyZoom = [];
+let refs = 0, zoomRefs = 0;
+for (const L of man.lectures) {
+  const t = fs.readFileSync(path.join(ROOT, L.file), 'utf8').replace(/\\"/g, '"');
+  const fig = [...t.matchAll(/data-f="([^"]+)"/g)].map(m => m[1]);
+  const zoom = [...t.matchAll(/openPic\('([^']+)'\)/g)].map(m => m[1]);
+  refs += fig.length; zoomRefs += zoom.length;
+  fig.forEach(k => { if (!defined.has(k)) blank.push({ lec: L.id, key: k }); });
+  zoom.forEach(k => { if (!defined.has(k)) emptyZoom.push({ lec: L.id, key: k }); });
+}
+
+const multi = Object.keys(dupes).filter(k => dupes[k].length > 1);
+const out = {
+  build: man.build,
+  packs: Object.keys(packs).length,
+  keys_defined: defined.size,
+  lectures: man.lectures.length,
+  figure_refs: refs,
+  zoom_refs: zoomRefs,
+  blank_cards: blank,
+  empty_zooms: emptyZoom,
+  defined_in_more_than_one_pack: multi.map(k => ({ key: k, packs: dupes[k] })),
+};
+if (process.argv.includes('--json')) { console.log(JSON.stringify(out, null, 1)); }
+else {
+  console.log('build ' + man.build + ' | ' + out.packs + ' packs | ' + out.keys_defined + ' keys defined | ' + out.lectures + ' lectures | ' + refs + ' figure refs | ' + zoomRefs + ' zoom refs');
+  blank.forEach(b => console.log('  BLANK CARD  ' + b.lec + '  ' + b.key));
+  emptyZoom.forEach(b => console.log('  EMPTY ZOOM  ' + b.lec + '  ' + b.key));
+  out.defined_in_more_than_one_pack.forEach(d => console.log('  DUPLICATE   ' + d.key + '  in ' + d.packs.join(', ')));
+  console.log((blank.length || emptyZoom.length ? 'GATE FAIL: ' : 'GATE PASS: ') + blank.length + ' lecture(s) with a blank card, ' + emptyZoom.length + ' with an empty zoom, of ' + out.lectures);
+}
+process.exit(blank.length || emptyZoom.length ? 1 : 0);
