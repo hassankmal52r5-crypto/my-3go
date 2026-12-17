@@ -672,18 +672,19 @@
    "figid": "np2_11",
    "lecture": "np-02",
    "card": "np2_11",
-   "key": null,
-   "state": "accepted-unwired",
+   "key": "np2g_11.webp",
+   "state": "wired",
    "provenance": "generated",
    "reason": "label layer supplied as svg, no text in the image",
-   "pack": null,
+   "pack": "figs3_np.js",
    "bytes": null,
    "size": "1500x840",
    "labels": {
     "en": "np2-11-labels-en.svg",
     "ar": "np2-11-labels-ar.svg"
    },
-   "source": "figpack-np-ct-e9849682.zip"
+   "source": "figpack-np-ct-e9849682.zip",
+   "wired": "2026-12-18T3615"
   },
   {
    "figid": "np5_4",
@@ -709,7 +710,7 @@
    "key": "np6g_1.webp",
    "state": "wired",
    "provenance": "generated",
-   "reason": "label layer supplied as svg, no text in the image",
+   "reason": "rebuilt: dees in the median plane, source at the gap, beam leaving through the tube; replaces both the earlier webp and the code drawing",
    "pack": "figs3_np.js",
    "bytes": null,
    "size": "1500x900",
@@ -718,7 +719,7 @@
     "ar": "np6-1-labels-ar.svg"
    },
    "source": "figpack-np-ct-e9849682.zip",
-   "wired": "2026-12-18T3445"
+   "wired": "2026-12-18T3615"
   },
   {
    "figid": "np6_2",

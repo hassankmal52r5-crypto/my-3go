@@ -159,7 +159,9 @@ for(const id of Object.keys(Q)){
         const dup=tw.filter(w=>body.includes(w)).length;
         if(tw.length>6&&dup/tw.length>0.6) add(id,s.id,bi,5,'table values also retyped in body');
       }
-      const ew=enWords(en), aw=arWords(ar);
+      /* Arabic that lives inside the card - a bilingual caption span - is Arabic the reader sees,
+         so it counts toward the block's coverage alongside the ar field. */
+      const ew=enWords(en), aw=arWords(ar)+arWords(en);
       if(ew>=25){
         if(!aw) add(id,s.id,bi,6,'English block with no Arabic');
         else if(aw<ew*AR_RATIO) add(id,s.id,bi,6,'Arabic thin: en '+ew+' / ar '+aw+' words');
