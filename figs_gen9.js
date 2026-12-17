@@ -45,6 +45,15 @@ window.picHtml=picHtml;
 /* does a card exist for this key? the app's figure builder asks before it
    treats a map entry as a payload filename. */
 window.__hasCard=function(k){return !!CARDS[k];};
+/* additive: the shell asks which cards belong to a section index, so a mapped card can fill a
+   slot that would otherwise be empty. Returns "" when no card exists for the index. */
+window.__ctCards=function(sid,i){
+ var m=CTMAPS[sid];if(!m)return "";
+ var ks=m[i];if(!ks||!ks.length)return "";
+ var h="";
+ for(var j=0;j<ks.length;j++){if(CARDS[ks[j]]&&window.picHtml)h+=window.picHtml(ks[j]);}
+ return h;
+};
 function patch(){
  if(typeof window.picsFor!=="function")return;
  if(window.picsFor.__genct)return;

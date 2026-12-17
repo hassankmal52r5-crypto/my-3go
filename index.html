@@ -779,6 +779,18 @@ window.toggleTerm=toggleTerm;
 
 function picsFor(sid,i){
  const d=DATA[sid]||{},n=(d.sections&&d.sections.length)?d.sections.length:1;
+ /* Guarded, additive: a figure pack can register a drawn card for one section index. Use it only
+    when this section would otherwise show no figure at all - no figure of its own and no slideshow
+    entry. Any section that already has a figure, and any key with no card, takes the old path
+    exactly as before. */
+ try{
+  if(typeof window.__ctCards==="function"){
+   const sc=d.sections&&d.sections[i];
+   const ownFig=!!(sc&&((sc.figs||[]).length||(sc.blocks||[]).some(function(b){return /data-f=|<svg[\s>]/i.test(String(b&&b.en||''))})));
+   const picsHit=!!(PICS[sid]&&PICS[sid][i]);
+   if(!ownFig&&!picsHit){const c=window.__ctCards(sid,i);if(c)return c;}
+  }
+ }catch(e){}
  /* The picture list can be missing for a lecture in a long session; the pictures themselves are
     still in FIGDATA, so fall back to them instead of dropping every figure on the page. */
  /* A lecture that carries its own figures never consults PICS. The rebuild draws every figure
