@@ -131,7 +131,9 @@
     var imgs = document.querySelectorAll('.pic img[data-f]');
     for (var n = 0; n < imgs.length; n++) {
       var im = imgs[n];
-      var pic = im.parentNode;
+      /* lbloverlay.js re-wraps the img in .picw, so the img's parent is not the card.
+         Find the card itself, or the slot is inserted in one parent and looked for in another. */
+      var pic = (im.closest && im.closest('.pic')) || im.parentNode;
       var k = im.getAttribute('data-f');
       var v = window.FIGDATA && window.FIGDATA[k];
       if (v) {
@@ -157,7 +159,8 @@
         } else {
           slot.style.aspectRatio = '4/3';
         }
-        pic.insertBefore(slot, im);
+        var host = pic.querySelector('.picw');
+        pic.insertBefore(slot, host || im);
       }
       if (dead) markFail(pic, lid); else clearFail(pic);
     }

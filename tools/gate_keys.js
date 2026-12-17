@@ -63,6 +63,29 @@ const wiredUnrecorded = [...wiredKeys].filter(k => !recByKey[k] || recByKey[k].s
 const recordedButUnwired = Object.keys(recByKey).filter(k => recByKey[k].state === 'wired' && !wiredKeys.has(k));
 const acceptedUnwired = accepted.filter(f => !f.key);
 
+/* --- label legibility: a label layer is read at 362 px on a phone, not at full size ---
+   font-size is in the overlay's own viewBox units, so what the reader sees is
+   font * 362 / viewBox width. Under 10 px it is unreadable on a phone even though a
+   full-size render of the same card looks fine, which is how three cards shipped. */
+const CARD_PX = 362, MIN_LABEL_PX = 10;
+const tinyLabels = [];
+for (const L of man.lectures) {
+  const t = fs.readFileSync(path.join(ROOT, L.file), 'utf8').replace(/\\"/g, '"');
+  const heads = [...t.matchAll(/<svg[^>]*class="lblov"[^>]*viewBox="0 0 ([\d.]+) [\d.]+"/g)];
+  for (const m of heads) {
+    const w = parseFloat(m[1]);
+    const end = t.indexOf('</svg>', m.index);
+    const body = end > 0 ? t.slice(m.index, end) : t.slice(m.index, m.index + 20000);
+    const texts = [...body.matchAll(/<text[^>]*font-size\s*[:=]\s*"?([\d.]+)"?[^>]*>([^<]{0,30})/g)];
+    const sizes = texts.map(x => parseFloat(x[1])).filter(n => n > 0);
+    if (!w || !sizes.length) continue;
+    const min = Math.min(...sizes);
+    const sample = (texts.find(x => parseFloat(x[1]) === min) || [,'',''])[2];
+    const px = min * CARD_PX / w;
+    if (px < MIN_LABEL_PX) tinyLabels.push({ lec: L.id, viewBox_width: w, smallest_font: min, px_at_362: Math.round(px * 10) / 10, text: String(sample).trim().slice(0, 24) });
+  }
+}
+
 const multi = Object.keys(dupes).filter(k => dupes[k].length > 1);
 const out = {
   build: man.build,
@@ -78,6 +101,7 @@ const out = {
   accepted_missing_from_packs: acceptedMissing.map(f => f.figid),
   wired_without_a_wired_record: wiredUnrecorded,
   recorded_wired_but_not_referenced: recordedButUnwired,
+  labels_under_10px: tinyLabels,
 };
 if (process.argv.includes('--json')) { console.log(JSON.stringify(out, null, 1)); }
 else {
@@ -87,6 +111,8 @@ else {
   out.defined_in_more_than_one_pack.forEach(d => console.log('  DUPLICATE   ' + d.key + '  in ' + d.packs.join(', ')));
   console.log('  generated figures wired: ' + wiredKeys.size + ' (' + wiredUnrecorded.length + ' without a wired record, ' + recordedButUnwired.length + ' recorded wired but not referenced)');
   console.log('  accepted figures: ' + accepted.length + ' (' + acceptedUnwired.length + ' accepted and not yet wired, ' + acceptedMissing.length + ' accepted but missing from every pack)');
+  tinyLabels.forEach(t => console.log('  TINY LABEL  ' + t.lec + '  font ' + t.smallest_font + ' on ' + t.viewBox_width + ' = ' + t.px_at_362 + 'px'));
   console.log((blank.length || emptyZoom.length || acceptedMissing.length ? 'GATE FAIL: ' : 'GATE PASS: ') + blank.length + ' lecture(s) with a blank card, ' + emptyZoom.length + ' with an empty zoom, of ' + out.lectures);
 }
-process.exit(blank.length || emptyZoom.length || acceptedMissing.length || wiredUnrecorded.length || recordedButUnwired.length ? 1 : 0);
+if (tinyLabels.length) console.log('  ' + tinyLabels.length + ' label layer(s) under 10 px at ' + CARD_PX + ' px: reported, fails the gate only with --strict');
+process.exit(blank.length || emptyZoom.length || acceptedMissing.length || wiredUnrecorded.length || recordedButUnwired.length || (process.argv.includes('--strict') && tinyLabels.length) ? 1 : 0);
