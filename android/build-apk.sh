@@ -34,6 +34,9 @@ echo "offline set: $(ls "$WWW"/lec/*.js | wc -l) lecture files (all bundled), ww
 STAMP=$(grep -m1 -oE 'const BUILD = "[^"]*"' "$WWW/sw.js" 2>/dev/null | sed 's/.*"\(.*\)"/\1/' || true)
 ETAG=$(curl -sI "$SITE_URL" | grep -i '^etag:' | sed 's/^[Ee][Tt]ag: *//' | tr -d '\r')
 printf '%s\n%s\n' "$STAMP" "$ETAG" > "$WWW/BUILD.txt"
+# The package and the version file inside it must never disagree: an update check that compares
+# versionCode against a bundled build.json showing a different number is how a tab lies.
+node -e "const fs=require('fs');const p='$WWW/build.json';const b=JSON.parse(fs.readFileSync(p,'utf8'));b.versionCode=$VCODE;b.versionName='$VNAME';fs.writeFileSync(p,JSON.stringify(b));"
 echo "bundled $(du -sh "$WWW" | cut -f1) from the site, build stamp '$STAMP'"
 
 # The bundled index.html is a copy and can drift from the one the web build gates. A syntax error in
@@ -44,3 +47,12 @@ node "$(dirname "$0")/extract-inject.js" "$WWW/sw.js" "$(dirname "$0")/app/src/m
 cd android
 gradle --no-daemon assembleRelease -Pvcode="$VCODE" -Pvname="$VNAME"
 ls -l app/build/outputs/apk/release/app-release.apk
+cd ..
+mkdir -p apk
+APKNAME="my3-go-$VNAME-vc$VCODE.apk"
+cp android/app/build/outputs/apk/release/app-release.apk "apk/$APKNAME"
+# The update manifest the app's tab reads. Published with the build, so a new APK always
+# announces its own version and can never leave the tab pointing at a build that does not exist.
+node -e "const fs=require('fs');const f='apk/version.json';let note='';try{note=JSON.parse(fs.readFileSync(f,'utf8')).note||''}catch(e){}
+fs.writeFileSync(f,JSON.stringify({versionCode:$VCODE,versionName:'$VNAME',apk:'apk/$APKNAME',note:note},null,1));"
+echo "published apk/$APKNAME and apk/version.json (vc$VCODE $VNAME)"
