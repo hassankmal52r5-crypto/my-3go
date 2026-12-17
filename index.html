@@ -1095,7 +1095,8 @@ function openSvgNode(node,cap){
  const o=document.createElement("div");o.id="vfull";
  o.innerHTML=`<div class="vfh"><div class="vft">Diagram</div><button class="vfx" onclick="closeFull()">${ic('close')} Close</button></div><div class="svgsc"><div class="svgin">${html}</div></div><div class="svgz"><button onclick="svgZ(-1)">−</button><button onclick="svgZ(1)">+</button></div><div class="vfhint">${cap||""}<br>Drag to pan · use + / − to zoom</div>`;
  document.body.appendChild(o);window.__vfull=1;history.pushState({vfull:1},"");
- fullV={V:null,o:o,z:1};svgZ(0);
+ const box=o.querySelector(".svgsc");
+ fullV={V:null,o:o,z:1,base:box?Math.max(220,box.clientWidth-20):620};svgZ(0);
 }
 window.openSvgNode=openSvgNode;
 window.__svgZoom=function(){
@@ -1114,7 +1115,11 @@ window.__svgZoom=function(){
  else{go();setTimeout(go,600);setTimeout(go,1800)}
  try{new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
  setInterval(go,1500);})();
-function svgZ(d){if(!fullV)return;fullV.z=Math.max(1,Math.min(3,fullV.z+d*0.5));const i=fullV.o.querySelector(".svgin");i.style.width=(fullV.z*620)+"px"}
+function svgZ(d){if(!fullV)return;fullV.z=Math.max(1,Math.min(3,fullV.z+d*0.5));const i=fullV.o.querySelector(".svgin");
+ /* A keyed figure has always opened at 620 px and pans; an inline vector figure opens fitted to the
+    viewer instead, because a fixed 620 on a 390 px screen cuts the drawing in half and there is no
+    overlay to pan it against. fullV.base is set only by openSvgNode. */
+ const base=fullV.base||620; i.style.width=(fullV.z*base)+"px";}
 function killFull(){if(!fullV)return;if(fullV.V)fullV.V.destroy();fullV.o.remove();fullV=null;window.__vfull=0}
 window.addEventListener("popstate",killFull);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeFull()});
