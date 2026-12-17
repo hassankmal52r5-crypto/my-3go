@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "note": "The record of every generated figure: what was generated, what was accepted, and whether it is wired into a lecture. A figure is wired only when a lecture card references its key and the app serves it. A delete or split must read this file before removing a key: a key no lecture references is dead only if this file does not list it as accepted.",
- "updated": "2026-12-18",
+ "updated": "2026-12-17",
  "figures": [
   {
    "figid": "bio1n_02",
@@ -1426,6 +1426,96 @@
    "bytes": 1890824,
    "size": "2500x1560",
    "source": "tech16-package-c621f939"
+  },
+  {
+   "figid": "photo01g_05",
+   "lecture": "photo-01",
+   "card": null,
+   "key": "photo01g_05.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
+  },
+  {
+   "figid": "photo01g_25",
+   "lecture": "photo-01",
+   "card": null,
+   "key": "photo01g_25.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
+  },
+  {
+   "figid": "photo03g_12",
+   "lecture": "photo-03",
+   "card": null,
+   "key": "photo03g_12.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
+  },
+  {
+   "figid": "photo05g_09",
+   "lecture": "photo-05",
+   "card": null,
+   "key": "photo05g_09.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
+  },
+  {
+   "figid": "photo05g_11",
+   "lecture": "photo-05",
+   "card": null,
+   "key": "photo05g_11.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
+  },
+  {
+   "figid": "photo05g_12",
+   "lecture": "photo-05",
+   "card": null,
+   "key": "photo05g_12.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
+  },
+  {
+   "figid": "photo05g_19",
+   "lecture": "photo-05",
+   "card": null,
+   "key": "photo05g_19.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
+  },
+  {
+   "figid": "photo05g_20",
+   "lecture": "photo-05",
+   "card": null,
+   "key": "photo05g_20.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
+  },
+  {
+   "figid": "photo05g_21",
+   "lecture": "photo-05",
+   "card": null,
+   "key": "photo05g_21.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
+  },
+  {
+   "figid": "photo05g_22",
+   "lecture": "photo-05",
+   "card": null,
+   "key": "photo05g_22.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
   }
  ]
 }

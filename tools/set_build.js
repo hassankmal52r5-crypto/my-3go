@@ -4,6 +4,14 @@
    manifest claiming an older build, which is invisible until someone reads the wrong one.
    usage: node tools/set_build.js 2026-12-18T3345 [--no-manifest-json] */
 const fs = require('fs'), path = require('path'), cp = require('child_process');
+/* Only tools/deploy.sh may move the stamp. A build stamp that exists without a gate run is a
+   claim that the app was checked; this makes that claim impossible to make by accident. */
+if (process.env.MY3GO_DEPLOY !== '1') {
+  console.error('set_build.js: refuse. The build stamp is written by tools/deploy.sh, which runs the gates first.');
+  console.error('  To stamp by hand anyway, set MY3GO_DEPLOY=1 and own what that means.');
+  process.exit(2);
+}
+
 const ROOT = path.resolve(__dirname, '..');
 /* With no argument the stamp is derived from the clock, so it always moves: a build stamp that
    can be typed twice by hand is not a build stamp. Pass one only to reproduce an existing build. */

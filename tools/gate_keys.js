@@ -113,7 +113,22 @@ else {
   console.log('  generated figures wired: ' + wiredKeys.size + ' (' + wiredUnrecorded.length + ' without a wired record, ' + recordedButUnwired.length + ' recorded wired but not referenced)');
   console.log('  accepted figures: ' + accepted.length + ' (' + acceptedUnwired.length + ' accepted and not yet wired, ' + acceptedMissing.length + ' accepted but missing from every pack)');
   tinyLabels.forEach(t => console.log('  TINY LABEL  ' + t.lec + '  font ' + t.smallest_font + ' on ' + t.viewBox_width + ' = ' + t.px_rendered + 'px'));
-  console.log((blank.length || emptyZoom.length || acceptedMissing.length ? 'GATE FAIL: ' : 'GATE PASS: ') + blank.length + ' lecture(s) with a blank card, ' + emptyZoom.length + ' with an empty zoom, of ' + out.lectures);
 }
-if (tinyLabels.length) console.log('  ' + tinyLabels.length + ' label layer(s) under 10 px at ' + CARD_PX + ' px: reported, fails the gate only with --strict');
-process.exit(blank.length || emptyZoom.length || acceptedMissing.length || wiredUnrecorded.length || recordedButUnwired.length || (process.argv.includes('--strict') && tinyLabels.length) ? 1 : 0);
+/* One list, one verdict, one exit code. Every check this gate performs is named here with the
+   population it measured, and the verdict is computed from that same list, so the last line a
+   reader sees cannot say PASS while the process exits 1. It could before: the pass line counted
+   two of the five checks and the exit code counted all five. */
+const CHECKS = [
+  { name: 'blank cards',                    n: blank.length,             of: out.lectures + ' lectures, ' + refs + ' figure refs', fatal: true },
+  { name: 'empty zooms',                    n: emptyZoom.length,         of: zoomRefs + ' zoom refs',                              fatal: true },
+  { name: 'accepted but missing from packs', n: acceptedMissing.length,  of: accepted.length + ' accepted figures',                fatal: true },
+  { name: 'wired without a wired record',   n: wiredUnrecorded.length,   of: wiredKeys.size + ' generated figures wired',           fatal: true },
+  { name: 'recorded wired but not referenced', n: recordedButUnwired.length, of: Object.keys(recByKey).length + ' records',           fatal: true },
+  { name: 'label layers under ' + MIN_LABEL_PX + 'px at ' + CARD_PX + 'px', n: tinyLabels.length, of: man.lectures.length + ' lectures', fatal: process.argv.includes('--strict') },
+];
+const failed = CHECKS.filter(c => c.fatal && c.n > 0);
+if (!process.argv.includes('--json')) {
+  console.log((failed.length ? 'GATE FAIL' : 'GATE PASS') + ': ' + CHECKS.map(c => c.name + ' ' + c.n + ' of ' + c.of).join(' | '));
+  if (failed.length) console.log('  failing: ' + failed.map(c => c.name).join(', '));
+}
+process.exit(failed.length ? 1 : 0);
