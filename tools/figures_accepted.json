@@ -854,6 +854,110 @@
     "ar": "np12-2-labels-ar.svg"
    },
    "source": "figpack-np-ct-e9849682.zip"
+  },
+  {
+   "figid": "tech02g_01",
+   "lecture": "tech-02",
+   "card": null,
+   "key": "tech02g_01.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with lbl-en and lbl-ar groups on one layer",
+   "pack": "figs_lec_tech2.js",
+   "bytes": 70906,
+   "source": "worker archive tech-02",
+   "wired": "2026-12-18T3645"
+  },
+  {
+   "figid": "tech02g_02",
+   "lecture": "tech-02",
+   "card": null,
+   "key": "tech02g_02.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with lbl-en and lbl-ar groups on one layer",
+   "pack": "figs_lec_tech2.js",
+   "bytes": 49400,
+   "source": "worker archive tech-02",
+   "wired": "2026-12-18T3645"
+  },
+  {
+   "figid": "tech03g_05",
+   "lecture": "tech-03",
+   "card": null,
+   "key": "tech03g_05.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with lbl-en and lbl-ar groups on one layer",
+   "pack": "figs_lec_tech3.js",
+   "bytes": 100144,
+   "source": "worker archive tech-03",
+   "wired": "2026-12-18T3645"
+  },
+  {
+   "figid": "tech12g_01",
+   "lecture": "tech-12",
+   "card": null,
+   "key": "tech12g_01.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with lbl-en and lbl-ar groups on one layer",
+   "pack": "figs_lec_tech12.js",
+   "bytes": 152314,
+   "source": "worker archive tech-12",
+   "wired": "2026-12-18T3645"
+  },
+  {
+   "figid": "tech18g_01",
+   "lecture": "tech-18",
+   "card": null,
+   "key": "tech18g_01.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with lbl-en and lbl-ar groups on one layer",
+   "pack": "figs_lec_tech18.js",
+   "bytes": 52612,
+   "source": "worker archive tech-18",
+   "wired": "2026-12-18T3645"
+  },
+  {
+   "figid": "tech18g_02",
+   "lecture": "tech-18",
+   "card": null,
+   "key": "tech18g_02.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with lbl-en and lbl-ar groups on one layer",
+   "pack": "figs_lec_tech18.js",
+   "bytes": 25494,
+   "source": "worker archive tech-18",
+   "wired": "2026-12-18T3645"
+  },
+  {
+   "figid": "tech19g_01",
+   "lecture": "tech-19",
+   "card": null,
+   "key": "tech19g_01.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with lbl-en and lbl-ar groups on one layer",
+   "pack": "figs_lec_tech19.js",
+   "bytes": 52612,
+   "source": "worker archive tech-19",
+   "wired": "2026-12-18T3645"
+  },
+  {
+   "figid": "tech19g_02",
+   "lecture": "tech-19",
+   "card": null,
+   "key": "tech19g_02.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "generated illustration with lbl-en and lbl-ar groups on one layer",
+   "pack": "figs_lec_tech19.js",
+   "bytes": 25494,
+   "source": "worker archive tech-19",
+   "wired": "2026-12-18T3645"
   }
  ]
 }
