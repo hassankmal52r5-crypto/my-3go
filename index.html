@@ -2555,7 +2555,7 @@ function pmBubblePaint(){
     never sit over a section header or the language switch. The stored side/height no longer moves
     it; the slide is kept only so a saved timer still opens where the user expects it to be seen. */
  var bx=Math.round(b.W-16-b.size);
- var by=Math.round(b.bot-8-b.size);
+ var by=Math.round(b.bot-b.size);
  if(by<b.top)by=b.top;
  pillEl.style.top=by+"px";
  pillEl.style.left=bx+"px";
