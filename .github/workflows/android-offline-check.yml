@@ -43,17 +43,24 @@ jobs:
 
       - name: Install emulator packages with Google tooling
         run: |
+          set -o pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libpulse0 libxcomposite1 libxcursor1 libxi6 libxtst6 libnss3 libglu1-mesa > /dev/null
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
           "$SDK/cmdline-tools/latest/bin/sdkmanager" --install platform-tools emulator "$IMG" > /dev/null
-          echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -n my3go -k "$IMG" -d pixel_6 --force
+          echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -n my3go -k "$IMG" --path "$HOME/avd/my3go" --force
           echo "$SDK/emulator" >> "$GITHUB_PATH"
           echo "$SDK/platform-tools" >> "$GITHUB_PATH"
+          ls -l "$HOME/avd/my3go"
+          echo "avd_ini=$HOME/.android/avd/my3go.ini"
+          cat "$HOME/.android/avd/my3go.ini" 2>/dev/null || true
 
       - name: Boot the emulator
         run: |
           export ANDROID_SDK_ROOT="$SDK"
           export ANDROID_HOME="$SDK"
           export ANDROID_AVD_HOME="$HOME/.android/avd"
+          export ANDROID_USER_HOME="$HOME/.android"
           emulator -version 2>&1 | head -2
           emulator -list-avds
           ls -l "$ANDROID_AVD_HOME" || true
