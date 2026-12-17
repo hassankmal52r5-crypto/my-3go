@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-17T1606";
+const BUILD = "2026-12-17T1610";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
@@ -40,7 +40,7 @@ function pool(items, fn) {
 }
 // Everything the app can ask for: the shell (from a URL the CDN cannot have cached), every script
 // and stylesheet the page references with its exact ?v=, and every lecture the manifest lists.
-const EXTRA = ["summ.js", "dict_ar.json", "ne-mri.js", "ne-clark.js"];
+const EXTRA = ["summ.js", "dict_ar.json", "ne-mri.js", "ne-clark.js", "tables.js?v=" + BUILD];
 async function fill(cache) {
   let urls = CORE.slice();
   let html = "";
@@ -152,7 +152,7 @@ self.addEventListener("activate", (e) => {
 // inject the extra.js loader into served HTML (no index.html edit needed)
 const CREDIT = '<div id="hk-credit" style="display:block;text-align:center;font-size:10px;font-family:system-ui,sans-serif;opacity:.45;pointer-events:none;direction:ltr;line-height:1.4;margin:18px 0 26px">Designed by R.t:Hassan kmal</div><script>document.addEventListener("DOMContentLoaded",function(){var c=document.getElementById("hk-credit"),a=document.getElementById("app");if(c&&a&&c.parentNode!==a)a.appendChild(c);});</'+'script>';
 const TAG = '<script src="figs2.js" defer></' + 'script>' + '<script src="extra.js" defer></' + 'script>' + '<script src="clark.js" defer></' + 'script>' + '<script src="summ.js" defer></' + 'script>';
-const GENTAG = '<script src="figs_gen1.js" defer></' + 'script><script src="figs_gen2.js" defer></' + 'script><script src="figs_gen3.js" defer></' + 'script><script src="figs_gen4.js" defer></' + 'script><script src="figs_gen5.js" defer></' + 'script><script src="figs_gen6.js" defer></' + 'script><script src="figs_gen7.js" defer></' + 'script><script src="figs_gen8.js" defer></' + 'script><script src="figs_gen9.js" defer></' + 'script><script src="figs_gen10.js" defer></' + 'script><script src="figs_gen11.js" defer></' + 'script><script src="figs_gen12.js" defer></' + 'script>' + '<script src="figs_gen13.js" defer></' + 'script><script src="figs_gen14.js" defer></' + 'script><script src="figs_gen15.js" defer></' + 'script><script src="figs_gen16.js" defer></' + 'script><script src="figs_gen17.js" defer></' + 'script><script src="figs_gen18.js" defer></' + 'script><script src="figs_gen19.js" defer></' + 'script><script src="figs_gen20.js" defer></' + 'script><script src="figs_gen21.js" defer></' + 'script><script src="figs_gen22.js" defer></' + 'script><script src="figs_gen23.js" defer></' + 'script><script src="figs_gen24.js" defer></' + 'script><script src="figs_gen25.js" defer></' + 'script><script src="figs_gen26.js" defer></' + 'script><script src="figs_gen27.js" defer></' + 'script><script src="figs_gen28.js" defer></' + 'script><script src="figs_gen29.js" defer></' + 'script><script src="figs_gen30.js" defer></' + 'script><script src="figs_gen31.js" defer></' + 'script><script src="figs_gen32.js" defer></' + 'script><script src="figs_gen33.js" defer></' + 'script>' + '<script src="tables.js?v=6" defer></' + 'script>';
+const GENTAG = '<script src="figs_gen1.js" defer></' + 'script><script src="figs_gen2.js" defer></' + 'script><script src="figs_gen3.js" defer></' + 'script><script src="figs_gen4.js" defer></' + 'script><script src="figs_gen5.js" defer></' + 'script><script src="figs_gen6.js" defer></' + 'script><script src="figs_gen7.js" defer></' + 'script><script src="figs_gen8.js" defer></' + 'script><script src="figs_gen9.js" defer></' + 'script><script src="figs_gen10.js" defer></' + 'script><script src="figs_gen11.js" defer></' + 'script><script src="figs_gen12.js" defer></' + 'script>' + '<script src="figs_gen13.js" defer></' + 'script><script src="figs_gen14.js" defer></' + 'script><script src="figs_gen15.js" defer></' + 'script><script src="figs_gen16.js" defer></' + 'script><script src="figs_gen17.js" defer></' + 'script><script src="figs_gen18.js" defer></' + 'script><script src="figs_gen19.js" defer></' + 'script><script src="figs_gen20.js" defer></' + 'script><script src="figs_gen21.js" defer></' + 'script><script src="figs_gen22.js" defer></' + 'script><script src="figs_gen23.js" defer></' + 'script><script src="figs_gen24.js" defer></' + 'script><script src="figs_gen25.js" defer></' + 'script><script src="figs_gen26.js" defer></' + 'script><script src="figs_gen27.js" defer></' + 'script><script src="figs_gen28.js" defer></' + 'script><script src="figs_gen29.js" defer></' + 'script><script src="figs_gen30.js" defer></' + 'script><script src="figs_gen31.js" defer></' + 'script><script src="figs_gen32.js" defer></' + 'script><script src="figs_gen33.js" defer></' + 'script>' + '<script src="tables.js?v=' + BUILD + '" defer></' + 'script>';
 const TAPTAG = '<script src="tapfig.js?v=' + BUILD + '" defer></' + 'script><script src="tap.js?v=' + BUILD + '" defer></' + 'script>';
 const SWFIX = '<script>(function(){'
   + 'if(!("serviceWorker" in navigator)||location.protocol!=="https:")return;'
@@ -225,7 +225,7 @@ function inject(res, req) {
         out4.replace(/(<script src="clark_figs\.js[^"]*" defer><\/script>)/, FIXSTYLE + "$1" + GENTAG) :
         (out4.includes("</body>") ? out4.replace("</body>", FIXSTYLE + GENTAG + "</body>") : out4 + FIXSTYLE + GENTAG));
     const outT = (out5.includes("tables.js") || !out5.includes("figs_gen33.js")) ? out5 :
-      out5.replace(/(<script src="figs_gen33\.js[^"]*" defer><\/script>)/, "$1" + '<script src="tables.js?v=6" defer></' + 'script>');
+      out5.replace(/(<script src="figs_gen33\.js[^"]*" defer><\/script>)/, "$1" + '<script src="tables.js?v=' + BUILD + '" defer></' + 'script>');
     // tap.js: the tables and the drawn figures become touchable (figures data first)
     const outT2 = outT.includes("tap.js") ? outT :
       (outT.includes("tables.js") ? outT.replace(/(<script src="tables\.js[^"]*" defer><\/script>)/, "$1" + TAPTAG) :
