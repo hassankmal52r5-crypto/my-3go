@@ -20,7 +20,7 @@ const arWords=s=>(String(s||'').match(/[\u0600-\u06FF]+/g)||[]).length;
 const enWords=s=>(String(s||'').replace(/<[^>]+>/g,' ').match(/[A-Za-z]+/g)||[]).length;
 const SRC=/slide image|tap to zoom|from the slide|redrawn from the slide|as shown in (the )?figure|slide \d+|the diagram on slide|shown on the slide/i;
 const AR_RATIO=0.5;
-const V=[],COV=[];
+const V=[],COV=[],SRCQ=[];
 const add=(lec,sec,card,rule,detail)=>V.push({lec,sec,card,rule,detail:String(detail).slice(0,90)});
 for(const id of Object.keys(Q)){
   const L=Q[id];
@@ -37,6 +37,21 @@ for(const id of Object.keys(Q)){
         if(bare>=3) add(id,s.id,bi,1,'bare numbers x'+bare);
         if(mev>=3) add(id,s.id,bi,1,'MeV lines x'+mev+' with no table/figure');
       }
+      /* R10: a card that is not a table has to say something. Rule 1 only fires on
+         blocks with four or more lines, so a card that is one short line - the slide's
+         heading, a bullet marker, half a sentence - passes it. A heading is exempt only
+         when the very next block is real prose that it introduces; a chain of
+         "Function Number 1" -> "Storage" -> "Unexposed film" is not a heading chain. */
+      if(!/<table/i.test(en)){
+        const w10=enWords(en);
+        if(w10<12){
+          const bullet=/^\s*(<p[^>]*>)?\s*[\u2022\-\u2013*\u00b7]/.test(String(en).trim());
+          const nextB=s.blocks[bi+1];
+          const nextW=nextB?enWords(nextB.en):0;
+          const exempt = (!bullet) && w10>0 && w10<=8 && nextW>=25;
+          if(!exempt) add(id,s.id,bi,10,'card says too little: '+w10+' words');
+        }
+      }
       const noEq=String(en).replace(/<p class="eq">[\s\S]*?<\/p>/gi,'');
       if(!structured&&/→|&#8594;/.test(noEq)) add(id,s.id,bi,2,'arrow in card with no drawn scheme');
       const m=strip(en).match(SRC);
@@ -52,7 +67,23 @@ for(const id of Object.keys(Q)){
         if(!/data-page="\d+"/i.test(tag)) add(id,s.id,bi,4,'kept photograph without the page it was judged from (data-page)');
         const meta=IMG[key];
         if(!meta) add(id,s.id,bi,4,'kept photograph whose image is not in the bundle ('+key+')');
-        else if(meta.w<500||meta.h<200) add(id,s.id,bi,4,'kept photograph too small to read: '+meta.w+'x'+meta.h+' ('+key+')');
+        else {
+          /* R4 native-size test. A fixed pixel floor was wrong in both directions: it failed a
+             deck whose objects are genuinely small, and it passed an upscale of a small object.
+             The crop is judged against the source object it was cut from, declared on the tag as
+             data-native="WxH". Upscales never ship; a crop shrunk below a 200px short side when
+             the source had more is a soft crop; a source that is itself under 200px is recorded
+             as source-limited so nothing is hidden. */
+          const nm=tag.match(/data-native="(\d+)x(\d+)"/i);
+          if(!nm){ SRCQ.push({lec:id,key,crop:meta.w+'x'+meta.h,native:'',status:'unverified: no data-native'}); }
+          else {
+            const nw=parseInt(nm[1],10), nh=parseInt(nm[2],10);
+            if(meta.w>nw||meta.h>nh) add(id,s.id,bi,4,'upscaled: crop '+meta.w+'x'+meta.h+' is larger than its source '+nw+'x'+nh+' ('+key+')');
+            else if(Math.min(meta.w,meta.h)<200 && Math.min(nw,nh)>=200) add(id,s.id,bi,4,'crop shrunk below a 200px short side: '+meta.w+'x'+meta.h+' from '+nw+'x'+nh+' ('+key+')');
+            else if(Math.min(nw,nh)<200) SRCQ.push({lec:id,key,crop:meta.w+'x'+meta.h,native:nw+'x'+nh,status:'source-limited'});
+            else SRCQ.push({lec:id,key,crop:meta.w+'x'+meta.h,native:nw+'x'+nh,status:'ok'});
+          }
+        }
       });
       const seen={};
       strip(en).split(/(?<=[.!?])\s+/).forEach(sent=>{const k=sent.slice(0,60);if(k.length<40)return;seen[k]=(seen[k]||0)+1});
@@ -99,5 +130,5 @@ Object.keys(byLec).sort((a,b)=>byLec[b]-byLec[a]).forEach(l=>{
 });
 console.log('\nCOVERAGE (cards / slides):');
 COV.forEach(c=>console.log([c.lec.padEnd(8),String(c.cards).padStart(3)+' / '+String(c.slides).padStart(3),c.gaps?('reported gaps: '+c.gaps):'no gaps reported'].join('  ')));
-fs.writeFileSync('/tmp/work/lint.json',JSON.stringify({violations:V,byRule,byLec,coverage:COV},null,1));
+fs.writeFileSync('/tmp/work/lint.json',JSON.stringify({violations:V,byRule,byLec,coverage:COV,source_quality:SRCQ},null,1));
 process.exit(V.length?1:0);
