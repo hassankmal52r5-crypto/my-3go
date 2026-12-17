@@ -512,7 +512,9 @@
     return h.slice(0, start) + html + h.slice(end);
   }
 
-  /* Every table in the app is drawn by this file. A lecture that writes its own <table class="tbl">
+  /* Every table in the app is drawn by this file. A lecture that writes its own table, with a class
+     or without one - 32 of the 71 tables in the deck carry no class at all, which is why matching
+     table.tbl left them plain -
      gets the same card as one that carries an entry, so a table added next month comes out coloured
      without anyone registering it. A table with one body row and more than two columns is an
      exposure-factor card - six labels over six values - so it prints as one line per attribute
@@ -521,7 +523,7 @@
   function rewriteTables() {
     try {
       if (typeof document === 'undefined' || !document.querySelectorAll) return;
-      var nodes = document.querySelectorAll('table.tbl');
+      var nodes = document.querySelectorAll('table');
       for (var i = 0; i < nodes.length; i++) {
         var t = nodes[i];
         var host = t.parentNode;
