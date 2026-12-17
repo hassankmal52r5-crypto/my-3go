@@ -227,6 +227,11 @@ for(const id of Object.keys(Q)){
 }
 /* A caption the parent has read and cleared stays cleared: one tab-separated line per caption,
    lecture id, reason, caption text. Visible in the repo, not buried in the rule. */
+/* What counts as a figure: a payload image, or an inline drawn svg. Counting the .pic wrapper
+   instead undercounted a block that carries several images inside one wrapper (photo1_4 shows four
+   milestones in one .pic div), which is how a caption with a perfectly good picture above it got
+   reported as an orphan. */
+function figCount(en){ return ((en.match(/<img\b[^>]*data-f=/g)||[]).length)+((en.match(/class="svgfig"/g)||[]).length); }
 const CAPOK=(function(){try{return fs.readFileSync(path.join(__dirname,'caption_allow.txt'),'utf8').split('\n').filter(l=>l&&l[0]!=='#').map(l=>l.split('\t'))}catch(e){return []}})();
 const capAllowed=c=>CAPOK.some(r=>r[0]===c.lec&&(r[2]||'')===c.cap);
 CAP.filter(c=>c.kind==='bad'&&!capAllowed(c)).forEach(c=>add(c.lec,c.sec,c.card,11,'caption '+c.why+' '+c.where+': "'+c.cap+'"'));
@@ -244,7 +249,7 @@ for(const id of Object.keys(Q)){
        a caption behind or take a figure without its caption, and it is what a deploy must not ship. */
     (s.blocks||[]).forEach((b,bi)=>{
       const en=String(b.en||'');
-      const figs=(en.match(/class="(?:svgfig|pic)"/g)||[]).length;
+      const figs=figCount(en);
       const tbls=(en.match(/<table\b/gi)||[]).length;
       const caps=(en.match(/class="figcap"/g)||[]).length;
       if(figs+tbls===caps) return;
@@ -257,11 +262,11 @@ for(const id of Object.keys(Q)){
     const toks=[];
     (s.blocks||[]).forEach((b,bi)=>{
       const en=String(b.en||'');
-      [...en.matchAll(/class="(svgfig|pic|figcap)"|<table\b/gi)].forEach(m=>toks.push({p:m[1]||'tbl',bi}));
+      [...en.matchAll(/<img\b[^>]*data-f=|class="(svgfig|figcap)"|<table\b/gi)].forEach(m=>toks.push({p:m[1]||(/^<img/i.test(m[0])?'img':'tbl'),bi}));
     });
     const figs=[],tbls=[]; let orphan=0;
     for(const t of toks){
-      if(t.p==='svgfig'||t.p==='pic'){figs.push(t);continue;}
+      if(t.p==='svgfig'||t.p==='img'){figs.push(t);continue;}
       if(t.p==='tbl'){tbls.push(t);continue;}
       const tb=tbls.find(x=>!x.done&&(x.bi===t.bi||x.bi===t.bi-1));
       if(tb){tb.done=1;continue;}
