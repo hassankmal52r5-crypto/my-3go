@@ -2560,6 +2560,10 @@ function pmBubblePaint(){
  pillEl.style.top=by+"px";
  pillEl.style.left=bx+"px";
 }
+/* a rotation or a narrow phone changes the viewport, and the timer is pinned in viewport pixels:
+   without this it keeps the coordinates of the width it was first drawn at and can sit off screen */
+window.addEventListener("resize",function(){try{pmBubblePaint()}catch(e){}});
+window.addEventListener("orientationchange",function(){setTimeout(function(){try{pmBubblePaint()}catch(e){}},250)});
 function pmPlace(){
  if(!pillEl)return;
  if(inLecture()){
