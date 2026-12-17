@@ -63,3 +63,25 @@ function patch(){
 patch();setTimeout(patch,0);setTimeout(patch,800);window.addEventListener("load",patch);
 try{if(typeof hydrate==="function")hydrate()}catch(e){}
 })();
+
+/* The app builds a lecture's figures before this file has loaded: figload fetches it with the
+   packs, so the first render sees a map entry with no payload and makes an image card with no
+   source. Once CARDS is here, any such card is replaced by the real code card, and the failure
+   state it was left in goes with it. */
+function upgradeCodeCards(){
+ try{
+  var ps=document.querySelectorAll('.pic');
+  for(var i=0;i<ps.length;i++){
+   var p=ps[i]; if(p.getAttribute('data-codecard')==='1')continue;
+   var im=p.querySelector('img[data-f]'); if(!im)continue;
+   var k=im.getAttribute('data-f'); if(!CARDS[k])continue;
+   var d=document.createElement('div'); d.innerHTML=cardHtml(k);
+   var nc=d.firstChild; if(!nc)continue;
+   nc.setAttribute('data-codecard','1');
+   p.parentNode.replaceChild(nc,p);
+  }
+ }catch(e){}
+}
+window.__upgradeCodeCards=upgradeCodeCards;
+upgradeCodeCards();
+[50,300,1200,3000].forEach(function(ms){setTimeout(upgradeCodeCards,ms);});
