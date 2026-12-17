@@ -1446,28 +1446,10 @@
    "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
   },
   {
-   "figid": "photo03g_12",
-   "lecture": "photo-03",
-   "card": null,
-   "key": "photo03g_12.webp",
-   "state": "wired",
-   "provenance": "generated",
-   "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
-  },
-  {
    "figid": "photo05g_09",
    "lecture": "photo-05",
    "card": null,
    "key": "photo05g_09.webp",
-   "state": "wired",
-   "provenance": "generated",
-   "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
-  },
-  {
-   "figid": "photo05g_11",
-   "lecture": "photo-05",
-   "card": null,
-   "key": "photo05g_11.webp",
    "state": "wired",
    "provenance": "generated",
    "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
