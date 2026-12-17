@@ -22,6 +22,7 @@ run python3 tools/gate_inline.py
 run node    tools/gate_keys.js
 run python3 tools/check_figs.py
 run node    tools/gate_edges.js
+run node    tools/gate_pics.js
 run python3 tools/gate_lectures.py
 # 3. the stamp, written here and nowhere else
 MY3GO_DEPLOY=1 run node tools/set_build.js "$STAMP"

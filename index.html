@@ -757,7 +757,12 @@ function picsFor(sid,i){
    Object.keys(window.FIGDATA||{}).forEach(function(k){if(re.test(k))ps.push([k,ps.length+1]);});}
  }
  if(!ps.length)return "";let h="";
- ps.forEach((p,j)=>{if(Math.min(n-1,Math.floor((j+0.5)*n/ps.length))===i){
+ ps.forEach((p,j)=>{/* A payload is placed under the heading recorded with it (p[3]), not by its position in
+    the list. Positional placement is what put 12 figures under the wrong heading when the sections
+    were re-cut underneath them: every payload shifted by one. The heading is checked at build time
+    by tools/gate_pics.js, so a heading that no longer exists is a red build, not a silent move. */
+ const at=p[3]?(d.sections[i]&&String(d.sections[i].title_en||'').trim()===p[3]):(Math.min(n-1,Math.floor((j+0.5)*n/ps.length))===i);
+ if(at){
   /* A map entry is not always a payload filename. A code card - a figure drawn by code, with no
      image behind it - is in CARDS, and asking for it as an image builds an empty frame. */
   if(typeof window.__hasCard==="function"&&window.__hasCard(p[0])&&typeof window.picHtml==="function"){h+=window.picHtml(p[0]);return;}
