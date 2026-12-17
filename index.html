@@ -60,6 +60,8 @@
 .subj.s-tech h2{color:#92400e}
 .subj.s-mri{background:linear-gradient(180deg,#fffaf5,#fff7ed)!important;border:1px solid #fed7aa;border-inline-start:4px solid #c2410c}
 .subj.s-mri h2{color:#9a3412}
+.subj.s-sec{background:linear-gradient(180deg,#f6fbfa,#ecfdf5)!important;border:1px solid #b7e4dc;border-inline-start:4px solid #0f766e}
+.subj.s-sec h2{color:#115e59}
 #hdr[data-subj="ct"]{background:linear-gradient(135deg,#4338ca,#312e81)}
 #hdr[data-subj="bio"]{background:linear-gradient(135deg,#7c3aed,#5b21b6)}
 #hdr[data-subj="np"]{background:linear-gradient(135deg,#0d9488,#0f766e)}
@@ -89,6 +91,7 @@ body[data-subj="np"]{--sc:#0d9488;--sc-soft:#ecfdf5;--sc-line:#99f6e4;--sc-ink:#
 body[data-subj="photo"]{--sc:#be123c;--sc-soft:#fff1f2;--sc-line:#fecdd3;--sc-ink:#9f1239}
 body[data-subj="tech"]{--sc:#b45309;--sc-soft:#fffbeb;--sc-line:#fde68a;--sc-ink:#92400e}
 body[data-subj="mri"]{--sc:#c2410c;--sc-soft:#fff7ed;--sc-line:#fed7aa;--sc-ink:#9a3412}
+body[data-subj="sec"]{--sc:#0f766e;--sc-soft:#ecfdf5;--sc-line:#b7e4dc;--sc-ink:#115e59}
 body[data-subj] .sechead h3{color:var(--sc)}
 body[data-subj] .sec-ar-title{color:var(--sc-ink);opacity:.85}
 body[data-subj] .chip{background:var(--sc-soft);border-color:var(--sc-line);color:var(--sc-ink)}
@@ -451,7 +454,7 @@ function applyManifest(m){
    without a new build. Any key the page knows but the manifest does not is kept at the end. */
 /* One drawn icon per subject, the way his faculty app does it: the card says what the subject is
    before you read the name. Keys match the subject keys, and a new subject falls back to cards. */
-const SUBJ_ICON={ct:"lab",bio:"heat",np:"bolt",photo:"zoom",tech:"timer",mri:"target"};
+const SUBJ_ICON={ct:"lab",bio:"heat",np:"bolt",photo:"zoom",tech:"timer",mri:"target",sec:"target"};
 function subjKeys(){var o=(window.__SUBJORDER||[]).filter(function(k){return SUBJECTS[k]});
  Object.keys(SUBJECTS).forEach(function(k){if(o.indexOf(k)<0)o.push(k)});return o;}
 /* The page ships a bundled manifest so the first paint is right offline. This refetches the live one
