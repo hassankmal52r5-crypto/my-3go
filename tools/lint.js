@@ -12,6 +12,7 @@ global.window={};global.setInterval=()=>0;global.setTimeout=()=>0;
 for(const f of files){try{require(path.join(dir,f))}catch(e){console.log('LOAD-ERROR',f,e.message)}}
 try{require(path.join(dir,'manifest.js'))}catch(e){}
 const MAN={};(function(){const M=global.window.__LEC_MANIFEST;if(!M)return;(M.lectures||[]).forEach(l=>MAN[l.id]=l)})();
+const IMG=(function(){try{return require(require('path').join(__dirname,'imgindex.js'))}catch(e){return {}}})();
 const Q=global.window.__LECQ||{};
 const strip=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').replace(/\s+/g,' ').trim();
 const linesOf=en=>String(en||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|li|tr|div|h\d)>/gi,'\n').replace(/<[^>]+>/g,' ').split('\n').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);
@@ -46,7 +47,12 @@ for(const id of Object.keys(Q)){
       const imgs=(en.match(/<img\b[^>]*>/gi)||[]);
       imgs.forEach(tag=>{
         if(!/data-f=/i.test(tag)) return;
-        if(!/data-keep="photo"/i.test(tag)) add(id,s.id,bi,4,'bundle image not declared as a kept photograph');
+        const key=(tag.match(/data-f="([^"]+)"/)||[])[1]||'';
+        if(!/data-keep="photo"/i.test(tag)){ add(id,s.id,bi,4,'bundle image not declared as a kept photograph'); return; }
+        if(!/data-page="\d+"/i.test(tag)) add(id,s.id,bi,4,'kept photograph without the page it was judged from (data-page)');
+        const meta=IMG[key];
+        if(!meta) add(id,s.id,bi,4,'kept photograph whose image is not in the bundle ('+key+')');
+        else if(meta.w<500||meta.h<200) add(id,s.id,bi,4,'kept photograph too small to read: '+meta.w+'x'+meta.h+' ('+key+')');
       });
       const seen={};
       strip(en).split(/(?<=[.!?])\s+/).forEach(sent=>{const k=sent.slice(0,60);if(k.length<40)return;seen[k]=(seen[k]||0)+1});
