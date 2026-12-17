@@ -1667,9 +1667,24 @@ function trFix(v){
 if(typeof v!=='string')return v;
 var t=v.trim(); if(TR_FULL.hasOwnProperty(t))return TR_FULL[t];
 var ts=t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); if(TR_FULL.hasOwnProperty(ts))return TR_FULL[ts];
-var r=v;
-for(var i=0;i<TR_TERMS.length;i++){var a=TR_TERMS[i][0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&');r=r.replace(new RegExp('(?<![A-Za-z])'+a+'(?![A-Za-z])','g'),TR_TERMS[i][1]);}
-return r;}
+/* The ar field of these lectures is not always a sentence: it can be the Arabic copy of a whole
+   figure block, an svgfig plus a figcap carrying span.cap-en and span.cap-ar. Replacing across the
+   raw string rewrote the English inside cap-en ("the beam" -> ذا بيم) and could touch a tag. So walk
+   the string in segments: a tag passes through untouched, a cap-en span and its contents are skipped
+   whole, and the term map applies only to the text between tags. A plain Arabic box has no tags at
+   all, takes one segment, and is rewritten exactly as before. */
+var parts=String(v).split(/(<[^>]+>)/), skip=0;
+for(var p2=0;p2<parts.length;p2++){
+ var seg=parts[p2];
+ if(seg.charAt(0)==='<'){
+  var m=/^<(\/?)\s*span\b([^>]*)>/i.exec(seg);
+  if(m&&/cap-en/.test(m[2]||'')){skip+=(m[1]?-1:1);if(skip<0)skip=0;}
+  continue;}
+ if(skip>0||!seg)continue;
+ var r=seg;
+ for(var i=0;i<TR_TERMS.length;i++){var a=TR_TERMS[i][0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&');r=r.replace(new RegExp('(?<![A-Za-z])'+a+'(?![A-Za-z])','g'),TR_TERMS[i][1]);}
+ parts[p2]=r;}
+return parts.join('');}
 function trWalk(o){if(!o||typeof o!=='object')return;
 if(Array.isArray(o)){for(var i=0;i<o.length;i++)trWalk(o[i]);return;}
 for(var k in o){if(k==='ar'||k==='title_ar'){if(typeof o[k]==='string')o[k]=trFix(o[k]);}else trWalk(o[k]);}}
