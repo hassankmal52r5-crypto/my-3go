@@ -97,9 +97,18 @@ def main():
                     def repl(mm):
                         nonlocal applied
                         inner = mm.group(1)
+                        en_span = re.search(r'<span class="cap-en">(.*?)</span>', inner, re.S)
+                        txt = plain(en_span.group(1)) if en_span else plain(inner)
                         if 'cap-ar' in inner:
-                            return mm.group(0)
-                        txt = plain(inner)
+                            e0 = want.get(txt)
+                            if e0 is None or not str(e0.get('status', '')).startswith('replace'):
+                                return mm.group(0)
+                            seen.add(txt)
+                            applied += 1
+                            if dry:
+                                print('  REPLACE %-14s -> %s %s (existing Arabic twin overwritten)' % (e0['key'], sec.get('id'), lang))
+                            return ('<div class="figcap"><span class="cap-en">%s</span>'
+                                    '<span class="cap-ar">%s</span></div>' % (e0['en'], e0['ar']))
                         e = want.get(txt)
                         if e is None:
                             return mm.group(0)
