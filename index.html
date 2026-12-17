@@ -285,6 +285,9 @@ min-width:0;width:100%;max-width:100%;box-sizing:border-box;unicode-bidi:plainte
 /* a card that ships a separate drawing per language: one shown at a time, same toggle */
 .fig-ar{display:none}.show-ar .fig-en{display:none}.show-ar .fig-ar{display:block}
 .blk .arb:empty{display:none}.show-ar .lblov .lbl-en{display:none}.show-ar .lblov .lbl-ar{display:inline}
+/* a table cell can carry the same en/ar label pair the overlay uses, without the overlay wrapper:
+   the same toggle has to reach it, and nothing above changes. */
+.sec .lbl-ar{display:none}.show-ar .sec .lbl-en{display:none}.show-ar .sec .lbl-ar{display:inline}
 .figcap .cap-ar{display:none}.show-ar .figcap .cap-en{display:none}.show-ar .figcap .cap-ar{display:block}
 .figcap{font-size:max(13px,.88em);color:var(--muted);margin:6px 2px 0;text-align:center;line-height:1.5}
 /* quiz */
@@ -800,7 +803,7 @@ function learn(sid){
  for(const sec of d.sections){
   const arOn=!!S.lang[sec.id];
   h+=`<div class="card sec ${arOn?'show-ar':''}" data-sec="${sec.id}">
-   <div class="sechead"><h3>${sec.title_en}</h3><button class="langbtn" ${arOn?'on':''}" role="switch" aria-checked="${arOn?'true':'false'}" aria-label="Arabic translation" onclick="toggleLang(this,'${sec.id}')"><span class="knob">${arOn?'ع':'EN'}</span></button></div>
+   <div class="sechead"><h3>${sec.title_en}</h3><button class="langbtn${arOn?' on':''}" role="switch" aria-checked="${arOn?'true':'false'}" aria-label="Arabic translation" onclick="toggleLang(this,'${sec.id}')"><span class="knob">${arOn?'ع':'EN'}</span></button></div>
    <div class="sec-ar-title">${sec.title_ar||""}</div>`;
   sec.blocks.forEach((b,i)=>{
    /* a table block prints the table only: no Arabic box under it */
@@ -1121,13 +1124,21 @@ function openSvgNode(node,cap){
 }
 window.openSvgNode=openSvgNode;
 window.__svgZoom=function(){
- document.querySelectorAll(".svgfig").forEach(function(f){
+ document.querySelectorAll(".svgfig, div.pic").forEach(function(f){
   if(f.querySelector(".vexp")||f.getAttribute("onclick"))return;
-  var inner=f.querySelector("svg")||f.firstElementChild; if(!inner)return;
+  if(f.closest&&f.closest("#vfull"))return;
+  /* A card can be a div.pic holding the drawing inline instead of a div.svgfig. Same viewer, same
+     button. Two shapes must not get one: a .pic that holds a raster is a photograph and keeps its own
+     openPic handler, and the svg that sits over a photograph is a label overlay (svg.lblov), not the
+     picture. A .svgfig keeps working as before, including the ones that hold a raster image. */
+  var isPic=f.classList&&f.classList.contains("pic");
+  var vsvg=f.querySelector("svg:not(.lblov)");
+  if(isPic){ if(f.querySelector("img"))return; if(!vsvg)return; }
+  var inner=vsvg||f.firstElementChild; if(!inner)return;
   var b=document.createElement("button"); b.type="button"; b.className="vexp"; b.textContent="⤢ Zoom";
   b.addEventListener("click",function(ev){ if(ev&&ev.stopPropagation)ev.stopPropagation();
    var c=f.parentNode?f.parentNode.querySelector(".figcap"):null;
-   openSvgNode(f.querySelector("svg")||f, c?c.textContent:""); });
+   openSvgNode(f.querySelector("svg:not(.lblov)")||f, c?c.textContent:""); });
   f.appendChild(b); if(!f.style.cursor)f.style.cursor="pointer";
  });
 };
