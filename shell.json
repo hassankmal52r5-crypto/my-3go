@@ -1,5 +1,5 @@
 {
- "build": "2026-12-17T1815",
+ "build": "2026-12-17T2020",
  "files": [
   "index.html",
   "sw.js",
@@ -22,6 +22,7 @@
   "notes-unified.js",
   "appextras.js",
   "lbloverlay.js",
+  "figcaps.js",
   "export-progress.js",
   "planfix.js",
   "planv5.js",
