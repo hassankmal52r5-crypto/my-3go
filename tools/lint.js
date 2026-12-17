@@ -21,7 +21,7 @@ const enWords=s=>(String(s||'').replace(/<[^>]+>/g,' ').match(/[A-Za-z]+/g)||[])
 const SRC=/slide image|tap to zoom|from the slide|redrawn from the slide|as shown in (the )?figure|slide \d+|the diagram on slide|shown on the slide/i;
 const AR_RATIO=0.5;
 let OBJ={};try{OBJ=JSON.parse(fs.readFileSync(path.join(__dirname,'pageobjects.json'),'utf8'))}catch(e){}
-const V=[],COV=[],SRCQ=[];
+const V=[],COV=[],SRCQ=[],UNION=[];
 /* Lectures that have been through a rebuild. A rebuilt lecture must declare the source
    size of every kept figure; the ones not yet rebuilt are a known backlog, reported but
    not counted, so the number can shrink as work lands without screaming at the start. */
@@ -80,7 +80,7 @@ for(const id of Object.keys(Q)){
              data-native="WxH". Upscales never ship; a crop shrunk below a 200px short side when
              the source had more is a soft crop; a source that is itself under 200px is recorded
              as source-limited so nothing is hidden. */
-          const nm=tag.match(/data-native="(\d+)x(\d+)"/i);
+          const nm=tag.match(/data-native="(\d+x\d+(?:\+\d+x\d+)*)"/i);
           const pg=(tag.match(/data-page="(\d+)"/i)||[])[1]||'';
           const rend=tag.match(/data-render="([^"]*)"/i);
           if(rend){
@@ -94,7 +94,22 @@ for(const id of Object.keys(Q)){
             BACKLOG.push({lec:id,key,crop:meta.w+'x'+meta.h});
           }
           else {
-            const nw=parseInt(nm[1],10), nh=parseInt(nm[2],10);
+            /* a union is declared left to right: 430x307+516x304. Every part must be an object on
+               the page, the crop width must be the sum of the part widths and the height the tallest
+               part, exactly. Arithmetic, not resemblance. */
+            const parts=nm[1].split('+').map(t=>t.split('x').map(Number));
+            const nw=parts.reduce((a,q)=>a+q[0],0), nh=Math.max(...parts.map(q=>q[1]));
+            const isUnion=parts.length>1;
+            if(isUnion){
+              const tblU=(OBJ[id]||{})[pg];
+              if(!tblU) add(id,s.id,bi,4,'union declared but no object table for page '+pg+' ('+key+')');
+              else {
+                const missing=parts.filter(q=>!tblU.some(t=>{const r=t.split('x').map(Number);return Math.abs(r[0]-q[0])<=2&&Math.abs(r[1]-q[1])<=2;}));
+                if(missing.length) add(id,s.id,bi,4,'union part '+missing.map(q=>q[0]+'x'+q[1]).join(',')+' is not an object on page '+pg+' ('+key+')');
+                if(Math.abs(meta.w-nw)>2||Math.abs(meta.h-nh)>2) add(id,s.id,bi,4,'union arithmetic fails: parts sum to '+nw+'x'+nh+' but the crop is '+meta.w+'x'+meta.h+' ('+key+')');
+                else UNION.push({lec:id,key,parts:parts.length,size:nw+'x'+nh});
+              }
+            }
             /* the declared size must BE an image XObject on the declared page: a page render
                has no object to point at, so an invented size cannot pass this */
             const tbl=(OBJ[id]||{})[pg];
@@ -161,8 +176,9 @@ Object.keys(byLec).sort((a,b)=>byLec[b]-byLec[a]).forEach(l=>{
   const r=[1,2,3,4,5,6,7,8,9].map(k=>V.filter(v=>v.lec===l&&v.rule===k).length);
   console.log([l.padEnd(8),String(byLec[l]).padStart(4),r.map((n,i)=>'R'+(i+1)+':'+n).join(' ')].join(' '));
 });
+console.log('\nUNION FIGURES (declared as parts, left to right): '+UNION.length+' in '+new Set(UNION.map(u=>u.lec)).size+' lectures');
 console.log('\nUNDECLARED SOURCE SIZE, LECTURE NOT YET REBUILT (backlog, not counted): '+BACKLOG.length+' figures in '+new Set(BACKLOG.map(b=>b.lec)).size+' lectures');
 console.log('\nCOVERAGE (cards / slides):');
 COV.forEach(c=>console.log([c.lec.padEnd(8),String(c.cards).padStart(3)+' / '+String(c.slides).padStart(3),c.gaps?('reported gaps: '+c.gaps):'no gaps reported'].join('  ')));
-fs.writeFileSync('/tmp/work/lint.json',JSON.stringify({violations:V,byRule,byLec,coverage:COV,source_quality:SRCQ,backlog:BACKLOG},null,1));
+fs.writeFileSync('/tmp/work/lint.json',JSON.stringify({violations:V,byRule,byLec,coverage:COV,source_quality:SRCQ,backlog:BACKLOG,unions:UNION},null,1));
 process.exit(V.length?1:0);
