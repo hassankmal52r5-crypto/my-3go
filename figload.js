@@ -12,14 +12,16 @@
      first fetch alone; it finishes and caches, which costs nothing and helps next time.
 
    A card whose figure has not arrived is never a broken-image icon and never a silent blank:
-   it is an empty slot at the figure's own aspect ratio, which fills when the pack lands. If the
-   pack fails, never arrives, or does not hold the key, the card says the figure did not load and
-   offers a tap to retry. */
+   it is an empty slot at the figure's own aspect ratio, which fills when the pack lands. Three
+   states, not two. While a pack is still arriving the slot breathes and says nothing - a slow
+   phone is not a broken lecture, and a "did not load" that appears while the bytes are still
+   coming is a lie the reader cannot check. The message and its retry appear only when a pack
+   script actually errored, or when every pack has settled and the key is still not in FIGDATA.
+   Both clear themselves the moment the value arrives. */
 (function () {
   var STATE = {};          // pack -> "loading" | "done" | "fail"
   var START = {};          // lecture -> when its first pack was asked for
   var BUST = 0;            // retry counter, so a retry is a different URL
-  var WAIT = 25000;        // a card that has waited this long says so
 
   var CSS = ''
     + '.figslotbox{display:block;flex:0 0 100%;width:100%;border-radius:10px;border:1px dashed #d6cee9;'
@@ -29,7 +31,13 @@
     + 'border-radius:10px;background:#fdf3ec;border:1px solid #f0d8c6;color:#8a4b22;font-size:12.5px;'
     + 'font-weight:700;line-height:1.5;direction:rtl;text-align:right}'
     + '.figmsg button{border:0;background:#8a4b22;color:#fff;border-radius:99px;padding:6px 13px;'
-    + 'font:inherit;font-weight:800;cursor:pointer;touch-action:manipulation}';
+    + 'font:inherit;font-weight:800;cursor:pointer;touch-action:manipulation}'
+    /* a pack that is still arriving is not a failure: the slot itself breathes, no words, no
+       button, nothing to act on. Only a script that errored, or a key absent once every pack has
+       settled, gets the message and the retry. */
+    + '.pic.figwait .figslotbox{animation:figpulse 1.5s ease-in-out infinite}'
+    + '@keyframes figpulse{0%,100%{opacity:.5}50%{opacity:1}}'
+    + '@media (prefers-reduced-motion: reduce){.pic.figwait .figslotbox{animation:none}}';
 
   function style() {
     try {
@@ -94,14 +102,23 @@
   }
 
   function clearFail(pic) {
-    if (!pic || !pic.classList.contains('figfailed')) return;
+    if (!pic) return;
+    pic.classList.remove('figwait');
+    if (!pic.classList.contains('figfailed')) return;
     pic.classList.remove('figfailed');
     var m = pic.querySelector('.figmsg');
     if (m) m.parentNode.removeChild(m);
   }
 
+  /* still arriving: quiet, no text, no retry - just the slot saying it is not idle */
+  function markWait(pic) {
+    if (!pic || pic.classList.contains('figfailed') || pic.classList.contains('figwait')) return;
+    pic.classList.add('figwait');
+  }
+
   function markFail(pic, lid) {
     if (!pic || pic.classList.contains('figfailed')) return;
+    pic.classList.remove('figwait');
     pic.classList.add('figfailed');
     var m = document.createElement('div');
     m.className = 'figmsg';
@@ -141,8 +158,6 @@
       if (st === 'fail') failed = true;
       if (st !== 'done' && st !== 'fail') settled = false;
     }
-    var late = !!START[lid] && (Date.now() - START[lid] > WAIT);
-    var dead = failed || settled || late;
     var imgs = document.querySelectorAll('.pic img[data-f]');
     for (var n = 0; n < imgs.length; n++) {
       var im = imgs[n];
@@ -177,7 +192,10 @@
         var host = pic.querySelector('.picw');
         pic.insertBefore(slot, host || im);
       }
-      if (dead) markFail(pic, lid); else clearFail(pic);
+      /* a script that errored, or every pack settled and the key is still not here: that is the
+         only thing that earns the message. A pack still in flight is a loading state, however
+         long it takes - a slow phone is not a broken lecture. */
+      if (failed || settled) markFail(pic, lid); else markWait(pic);
     }
     try { if (window.__upgradeCodeCards) window.__upgradeCodeCards(); } catch (e) {}
   }

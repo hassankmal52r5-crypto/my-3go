@@ -260,9 +260,10 @@ public final class MainActivity extends Activity {
             rel = rel + "index.html";
         }
         boolean document = rel.endsWith(".html");
-        // A file the updater has already written is the site's own copy: it answers first, before
-        // any cache, so a lecture that arrived with an update can never be shadowed by an older
-        // cached one. Then the network copy (kept for this build only), then the APK's own file.
+        // A file the updater has already written is the site's own copy: it answers first, so a
+        // lecture that arrived with an update can never be shadowed by an older bundled one. What
+        // is left - the staged copy, then the APK's own file - is read by open() below. Nothing
+        // here goes to the network: the page is served entirely from the phone.
         if (!document && overlayHas(rel)) {
             try {
                 return new WebResourceResponse(mime(rel), null, 200, "OK",
