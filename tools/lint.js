@@ -25,7 +25,7 @@ const enWords=s=>(String(s||'').replace(/<[^>]+>/g,' ').match(/[A-Za-z]+/g)||[])
 const SRC=/slide image|tap to zoom|from the slide|redrawn from the slide|as shown in (the )?figure|slide \d+|the diagram on slide|shown on the slide/i;
 const AR_RATIO=0.5;
 let OBJ={};try{OBJ=JSON.parse(fs.readFileSync(path.join(__dirname,'pageobjects.json'),'utf8'))}catch(e){}
-const V=[],COV=[],SRCQ=[],UNION=[],R10W=[];
+const V=[],COV=[],SRCQ=[],UNION=[],R10W=[],R13W=[];
 /* Lectures that have been through a rebuild. A rebuilt lecture must declare the source
    size of every kept figure; the ones not yet rebuilt are a known backlog, reported but
    not counted, so the number can shrink as work lands without screaming at the start. */
@@ -222,6 +222,31 @@ for(const id of Object.keys(Q)){
 const CAPOK=(function(){try{return fs.readFileSync(path.join(__dirname,'caption_allow.txt'),'utf8').split('\n').filter(l=>l&&l[0]!=='#').map(l=>l.split('\t'))}catch(e){return []}})();
 const capAllowed=c=>CAPOK.some(r=>r[0]===c.lec&&(r[2]||'')===c.cap);
 CAP.filter(c=>c.kind==='bad'&&!capAllowed(c)).forEach(c=>add(c.lec,c.sec,c.card,11,'caption '+c.why+' '+c.where+': "'+c.cap+'"'));
+/* R13 every figure carries exactly one caption, and no caption sits without a figure.
+   A card that replaces a figure without taking its caption leaves a section showing two captions
+   under one picture, which no key-resolution check can see. */
+/* A table carries its own caption too, so the count a block must balance is figures plus tables.
+   Checking block by block is what makes "no caption without a figure above it" mean something:
+   a section total can balance while one block shows two captions under one picture and another
+   shows a picture with none. */
+for(const id of Object.keys(Q)){
+  const L=Q[id];
+  (L.sections||[]).forEach(s=>{
+    (s.blocks||[]).forEach((b,bi)=>{
+      const en=String(b.en||'');
+      const figs=(en.match(/class="(?:svgfig|pic)"/g)||[]).length;
+      const tbls=(en.match(/<table\b/gi)||[]).length;
+      const caps=(en.match(/class="figcap"/g)||[]).length;
+      if(figs+tbls===caps) return;
+      /* Hard only where a generated card landed: that is where a replacement can leave a caption
+         behind or take a figure without its caption. Anywhere else the mismatch is a backlog,
+         reported as a warning count instead of failing the build. */
+      const hasGen=/data-f=\\?"[^"\\]*g_\d+\.webp/.test(en);
+      const detail='block has '+figs+' figure(s), '+tbls+' table(s) and '+caps+' caption(s)';
+      if(hasGen) add(id,s.id,bi,13,detail); else R13W.push({lec:id,sec:s.id,card:bi,figs,caps});
+    });
+  });
+}
 /* R12 svg text attributes: a colour that landed in text-anchor, or an anchor word in fill. */
 for(const id of Object.keys(Q)){
   const L=Q[id];
@@ -242,14 +267,15 @@ V.forEach(v=>{byRule[v.rule]=(byRule[v.rule]||0)+1;byLec[v.lec]=(byLec[v.lec]||0
    is visible in the same output a worker is already reading. */
 const SELF=(function(){try{return require('crypto').createHash('md5').update(fs.readFileSync(__filename)).digest('hex')}catch(e){return 'unknown'}})();
 console.log('LINT md5 '+SELF+'  ·  run from the repo root with tools/imgindex.js, tools/pageobjects.json and figs3_tech.js beside it');
-console.log('rules: R1 short-line/bare-number card  R2 arrow with no drawn scheme  R3 source-talk  R4 figure declaration (data-keep, data-page, key in bundle, data-native containment or union arithmetic, data-render reason incl. inline payload and generated, no upscale)  R5 repeated sentence or retyped table  R6 Arabic coverage  R7 unbreakable token  R8 caption with no figure  R9 coverage gap  R10 thin card  R11 caption quality  R12 svg attribute domain');
+console.log('rules: R1 short-line/bare-number card  R2 arrow with no drawn scheme  R3 source-talk  R4 figure declaration (data-keep, data-page, key in bundle, data-native containment or union arithmetic, data-render reason incl. inline payload and generated, no upscale)  R5 repeated sentence or retyped table  R6 Arabic coverage  R7 unbreakable token  R8 caption with no figure  R9 coverage gap  R10 thin card  R11 caption quality  R12 svg attribute domain  R13 figure/caption balance');
 console.log('LINT violations:',V.length,'| lectures with violations:',Object.keys(byLec).length);
 console.log('per rule:',JSON.stringify(byRule));
 Object.keys(byLec).sort((a,b)=>byLec[b]-byLec[a]).forEach(l=>{
-  const r=[1,2,3,4,5,6,7,8,9,10,11,12].map(k=>V.filter(v=>v.lec===l&&v.rule===k).length);
+  const r=[1,2,3,4,5,6,7,8,9,10,11,12,13].map(k=>V.filter(v=>v.lec===l&&v.rule===k).length);
   console.log([l.padEnd(8),String(byLec[l]).padStart(4),r.map((n,i)=>'R'+(i+1)+':'+n).join(' ')].join(' '));
 });
 const CB=CAP.filter(c=>c.kind==='bad'),CW=CAP.filter(c=>c.kind==='warn');
+console.log('\nFIGURE/CAPTION IMBALANCE outside generated cards (backlog, warning only): '+R13W.length+' sections');
 console.log('\nSECTION OPENERS under the 12-word floor (heading + figure, warning only): '+R10W.length+' in '+new Set(R10W.map(w=>w.lec)).size+' lectures');
 console.log('\nCAPTIONS: '+CAP.length+' total, '+CB.length+' bad, '+CW.length+' suspect (warning only, does not fail)');
 CB.slice(0,0).forEach(()=>0);
