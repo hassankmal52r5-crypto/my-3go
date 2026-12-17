@@ -63,7 +63,11 @@
     s.async = true;
     var v = stamp();
     s.src = name + (v ? '?v=' + v : '') + (BUST ? '&r=' + BUST : '');
-    s.onload = function () { STATE[name] = 'done'; try { hydrate(); } catch (e) {} paint(); };
+    s.onload = function () { STATE[name] = 'done'; try { hydrate(); } catch (e) {}
+      /* a code card can only be built once the file that draws it has arrived; ask for the swap
+         here, on the load event, rather than on a timer that may fire before or after the render */
+      try { if (window.__upgradeCodeCards) window.__upgradeCodeCards(); } catch (e) {}
+      paint(); };
     s.onerror = function () { STATE[name] = 'fail'; paint(); };
     (document.head || document.documentElement).appendChild(s);
     return 'loading';
@@ -175,6 +179,7 @@
       }
       if (dead) markFail(pic, lid); else clearFail(pic);
     }
+    try { if (window.__upgradeCodeCards) window.__upgradeCodeCards(); } catch (e) {}
   }
 
   /* the tap: start the fetch when the lecture opens, before it renders */

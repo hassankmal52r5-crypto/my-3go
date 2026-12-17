@@ -84,4 +84,3 @@ function upgradeCodeCards(){
 }
 window.__upgradeCodeCards=upgradeCodeCards;
 upgradeCodeCards();
-[50,300,1200,3000].forEach(function(ms){setTimeout(upgradeCodeCards,ms);});
