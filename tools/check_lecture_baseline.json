@@ -1,9 +1,10 @@
 {
- "note": "Pages failing check_lecture.py when the gate was introduced. The gate fails on any page not listed here, so this is the recorded backlog, not an exemption.",
+ "note": "Pages failing check_lecture.py when the gate was introduced, using each lecture's own skipped field plus the front matter recorded in tools/sources.json. The gate fails on any page not listed here: this is the backlog to burn down, not an exemption.",
  "lectures": {
   "bio5": {
-   "pages": 25,
+   "pages": 26,
    "detail": [
+    "1",
     "2",
     "3",
     "5",
@@ -154,14 +155,13 @@
    ]
   },
   "ct4": {
-   "pages": 6,
+   "pages": 5,
    "detail": [
     "5",
     "9",
     "16",
     "18",
-    "19",
-    "36"
+    "19"
    ]
   },
   "ct5": {
@@ -174,24 +174,25 @@
    ]
   },
   "mri1": {
-   "pages": 1,
+   "pages": 2,
    "detail": [
+    "1",
     "14"
    ]
   },
   "np1": {
-   "pages": 5,
+   "pages": 4,
    "detail": [
     "2",
     "6",
     "20",
-    "23",
-    "24"
+    "23"
    ]
   },
   "np11": {
-   "pages": 15,
+   "pages": 16,
    "detail": [
+    "1",
     "2",
     "3",
     "4",
@@ -210,14 +211,13 @@
    ]
   },
   "np3": {
-   "pages": 2,
+   "pages": 1,
    "detail": [
-    "22",
-    "23"
+    "22"
    ]
   },
   "np4": {
-   "pages": 11,
+   "pages": 10,
    "detail": [
     "2",
     "3",
@@ -228,12 +228,11 @@
     "9",
     "10",
     "11",
-    "13",
-    "14"
+    "13"
    ]
   },
   "np5": {
-   "pages": 14,
+   "pages": 13,
    "detail": [
     "2",
     "3",
@@ -247,15 +246,12 @@
     "17",
     "18",
     "19",
-    "20",
-    "21"
+    "20"
    ]
   },
   "np8": {
-   "pages": 1,
-   "detail": [
-    "20"
-   ]
+   "pages": 0,
+   "detail": []
   }
  }
 }

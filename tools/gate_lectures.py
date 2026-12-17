@@ -20,6 +20,15 @@ SRC = os.path.join(ROOT, 'tools', 'sources.json')
 BASE = os.path.join(ROOT, 'tools', 'check_lecture_baseline.json')
 PDFDIR = os.environ.get('MY3GO_PDFDIR', '/downloads')
 
+def own_skips(path):
+    """The pages a rebuilt lecture records as dropped, from its own skipped field."""
+    try:
+        d = json.loads(re.search(r'\]\)\["([a-z0-9]+)"\]=(\{.*\})\s*;?\s*$',
+                                 open(path, encoding='utf-8').read(), re.S).group(2))
+    except Exception:
+        return set()
+    return set(int(x) for x in (d.get('skipped') or []))
+
 def lecfile(lid):
     sub = re.sub(r'\d+$', '', lid); num = lid[len(sub):].zfill(2)
     return os.path.join(ROOT, 'lec', '%s-%s.js' % (sub, num))
@@ -32,8 +41,13 @@ def main():
         pdf = os.path.join(PDFDIR, cfg['pdf']); lec = lecfile(lid)
         if not os.path.exists(pdf): missing.append((lid, 'pdf ' + pdf)); continue
         if not os.path.exists(lec): missing.append((lid, 'lecture ' + lec)); continue
-        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'check_lecture.py'), pdf, lec,
-                            '--skip', cfg.get('skip', '')], capture_output=True, text=True)
+        # Union, never override: the lecture's own skipped field records what the rebuild dropped,
+        # and sources.json adds front matter the lecture did not record. Passing only one of them
+        # un-skips real pages and invents failures that are not there.
+        skips = own_skips(lec) | set(int(x) for x in str(cfg.get('skip', '')).split(',') if x.strip())
+        args = [sys.executable, os.path.join(ROOT, 'tools', 'check_lecture.py'), pdf, lec]
+        if skips: args += ['--skip', ','.join(str(x) for x in sorted(skips))]
+        r = subprocess.run(args, capture_output=True, text=True)
         pages = [p for p, _ in re.findall(r'- page (\d+): (.*)', r.stdout)]
         known = set(str(p) for p in base.get(lid, {}).get('detail', []))
         new = [p for p in pages if p not in known]
