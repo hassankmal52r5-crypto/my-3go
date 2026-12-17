@@ -195,7 +195,14 @@ for(const id of Object.keys(Q)){
   (L.sections||[]).forEach(s=>(s.blocks||[]).forEach((b,bi)=>{
     const en=String(b.en||''), re=/<div class="figcap">([\s\S]*?)<\/div>/g; let m;
     while((m=re.exec(en))){
-      const cap=strip(m[1]);
+      /* A generated card carries both languages in one figcap. Counting the two together let a
+         two-word English caption pass the bare-label test on the strength of its Arabic, so each
+         language is judged on its own. */
+      const raw=m[1];
+      const enPart=(raw.match(/class="cap-en">([\s\S]*?)<\/span>/)||[])[1];
+      const arPart=(raw.match(/class="cap-ar">([\s\S]*?)<\/span>/)||[])[1];
+      const cap=strip(enPart!==undefined?enPart:raw);
+      const capAr=arPart===undefined?null:strip(arPart);
       const before=strip(en.slice(0,m.index));
       const head=((before.match(/[^.?!]*$/)||[''])[0]||'').trim();
       const words=(cap.match(/[A-Za-z\u0600-\u06FF]+/g)||[]).length;
@@ -211,6 +218,7 @@ for(const id of Object.keys(Q)){
       else if(seen_n>1) why='duplicate';
       else if(hkey&&key===hkey) why='repeats-head';
       else if(/^[•\-\*]/.test(cap)||/^[a-z]/.test(cap)) why='fragment/bullet';
+      else if(capAr!==null&&(capAr.match(/[\u0600-\u06FF]+/g)||[]).length<2) why='bare-label-ar';
       if(why) CAP.push({lec:id,sec:s.id,card:bi,kind:'bad',why,cap:cap.slice(0,70),where});
       else if(!/[.!?؟:;]$/.test(cap)&&words>3) CAP.push({lec:id,sec:s.id,card:bi,kind:'warn',why:'cut-clause',cap:cap.slice(0,70),where});
       else CAP.push({lec:id,sec:s.id,card:bi,kind:'ok',why:'',cap:cap.slice(0,70),where});
