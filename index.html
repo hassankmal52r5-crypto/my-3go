@@ -724,7 +724,12 @@ function picsFor(sid,i){
  const d=DATA[sid]||{},n=(d.sections&&d.sections.length)?d.sections.length:1;
  /* The picture list can be missing for a lecture in a long session; the pictures themselves are
     still in FIGDATA, so fall back to them instead of dropping every figure on the page. */
+ /* A lecture that carries its own figures never consults PICS. The rebuild draws every figure
+    on the card itself, so the old slideshow would print a second, staler copy underneath it.
+    A lecture with no figures of its own has nothing to win with and keeps its slideshow. */
  let ps=PICS[sid];
+ const hasOwn=(d.sections||[]).some(function(sc){return (sc.figs||[]).length;});
+ if(hasOwn)ps=null;
  if(!ps||!ps.length){
   /* The lecture's own figure list wins outright. Only a lecture with no figures of its own may
      look in FIGDATA, and then only at keys that are its own id followed by a page number, so a
