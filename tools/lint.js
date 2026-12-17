@@ -84,12 +84,14 @@ for(const id of Object.keys(Q)){
           const pg=(tag.match(/data-page="(\d+)"/i)||[])[1]||'';
           const rend=tag.match(/data-render="([^"]*)"/i);
           if(rend){
-            if(String(rend[1]).trim().length<6) add(id,s.id,bi,4,'data-render without a reason: say which vector element the figure needs ('+key+')');
+            const why=String(rend[1]).trim();
+            if(!/^(page render:|composite:)/i.test(why)) add(id,s.id,bi,4,'data-render reason must start with "page render:" or "composite:" ('+key+')');
             else SRCQ.push({lec:id,key,crop:meta.w+'x'+meta.h,native:'render:'+String(rend[1]).slice(0,40),status:'source-limited: page render, reason given'});
           } else if(!nm){
             SRCQ.push({lec:id,key,crop:meta.w+'x'+meta.h,native:'',status:'unverified: no data-native'});
-            if(REBUILT.has(id)) add(id,s.id,bi,4,'kept photograph with no data-native: the source size is undeclared ('+key+')');
-            else BACKLOG.push({lec:id,key,crop:meta.w+'x'+meta.h});
+            /* an undeclared figure is unmeasured, not clean: it counts everywhere */
+            add(id,s.id,bi,4,'kept photograph with no data-native: the source size is undeclared ('+key+')');
+            BACKLOG.push({lec:id,key,crop:meta.w+'x'+meta.h});
           }
           else {
             const nw=parseInt(nm[1],10), nh=parseInt(nm[2],10);
