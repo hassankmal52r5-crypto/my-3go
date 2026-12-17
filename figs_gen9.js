@@ -69,6 +69,23 @@ window.__fillCtCards=function(){
    var c=cards[i];
    if(c.querySelector(".pic,.svgfig,.figslotbox"))continue;
    var h=window.__ctCards(lid,i);
+   if(!h){
+    /* nothing drawn for this section: use the deck's own placement map, exact heading only */
+    var m=window.PICS2&&window.PICS2[lid];
+    if(m&&window.FIGDATA){
+     var head=(c.querySelector("h3")||{}).textContent||"";
+     var title=String(head).trim();
+     var acc="";
+     for(var q=0;q<m.length;q++){
+      var p2=m[q];
+      if(!p2||p2.length<4)continue;
+      if(String(p2[3]).trim()!==title)continue;
+      if(!window.FIGDATA[p2[0]])continue;
+      acc+='<div class="pic" onclick="openPic(\''+p2[0]+'\')"><button class="vexp" type="button">\u2922 Zoom</button><img alt="slide '+p2[1]+'" data-f="'+p2[0]+'"><div class="figcap">\u0633\u0644\u0627\u064a\u062f '+p2[1]+' \u00b7 \u0627\u0636\u063a\u0637 \u0644\u0644\u062a\u0643\u0628\u064a\u0631</div></div>';
+     }
+     h=acc;
+    }
+   }
    if(!h)continue;
    var d=document.createElement("div");d.innerHTML=h;
    var node=d.firstChild;if(!node)continue;
@@ -80,6 +97,12 @@ window.__fillCtCards=function(){
 /* run it when the pack lands (the lecture has already painted by then) and after every render */
 setTimeout(window.__fillCtCards,0);setTimeout(window.__fillCtCards,600);setTimeout(window.__fillCtCards,1800);
 (function(){
+ /* every open: the lecture repaints after goLec returns, so fill again once it has */
+ var g=window.goLec;
+ if(typeof g==="function"&&!g.__genctfill){
+  window.goLec=function(){var x=g.apply(this,arguments);setTimeout(window.__fillCtCards,60);setTimeout(window.__fillCtCards,700);setTimeout(window.__fillCtCards,2000);return x};
+  window.goLec.__genctfill=1;
+ }
  var r=window.render;
  if(typeof r==="function"&&!r.__genctfill){
   window.render=function(){var x=r.apply(this,arguments);try{window.__fillCtCards()}catch(e){}return x};
