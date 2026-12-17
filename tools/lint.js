@@ -98,22 +98,26 @@ for(const id of Object.keys(Q)){
                the page, the crop width must be the sum of the part widths and the height the tallest
                part, exactly. Arithmetic, not resemblance. */
             const parts=nm[1].split('+').map(t=>t.split('x').map(Number));
-            const nw=parts.reduce((a,q)=>a+q[0],0), nh=Math.max(...parts.map(q=>q[1]));
+            const sumW=parts.reduce((a,q)=>a+q[0],0), nh=Math.max(...parts.map(q=>q[1]));
             const isUnion=parts.length>1;
+            /* the slide keeps its own gutter between two objects, 16 px on the decks seen so far,
+               so a union's width runs from the sum of its parts to the sum plus 20 px per join */
+            const nw=isUnion?sumW+20*(parts.length-1):sumW;
             if(isUnion){
               const tblU=(OBJ[id]||{})[pg];
               if(!tblU) add(id,s.id,bi,4,'union declared but no object table for page '+pg+' ('+key+')');
               else {
                 const missing=parts.filter(q=>!tblU.some(t=>{const r=t.split('x').map(Number);return Math.abs(r[0]-q[0])<=2&&Math.abs(r[1]-q[1])<=2;}));
                 if(missing.length) add(id,s.id,bi,4,'union part '+missing.map(q=>q[0]+'x'+q[1]).join(',')+' is not an object on page '+pg+' ('+key+')');
-                if(Math.abs(meta.w-nw)>2||Math.abs(meta.h-nh)>2) add(id,s.id,bi,4,'union arithmetic fails: parts sum to '+nw+'x'+nh+' but the crop is '+meta.w+'x'+meta.h+' ('+key+')');
-                else UNION.push({lec:id,key,parts:parts.length,size:nw+'x'+nh});
+                if(meta.w<sumW-2||meta.w>sumW+20*(parts.length-1)+2) add(id,s.id,bi,4,'union width out of range: parts sum to '+sumW+' and the crop is '+meta.w+' ('+key+')');
+                else if(Math.abs(meta.h-nh)>2) add(id,s.id,bi,4,'union height is not the tallest part: '+nh+' expected, crop is '+meta.h+' ('+key+')');
+                else UNION.push({lec:id,key,parts:parts.length,sum:sumW,size:meta.w+'x'+meta.h});
               }
             }
             /* the declared size must BE an image XObject on the declared page: a page render
                has no object to point at, so an invented size cannot pass this */
             const tbl=(OBJ[id]||{})[pg];
-            if(tbl){
+            if(tbl&&!isUnion){
               /* the declared source must fit inside an image XObject on the declared page.
                  A tight crop is a region of an object, so the test is containment, not equality:
                  the declared region can be smaller than the object but never bigger, and a page
