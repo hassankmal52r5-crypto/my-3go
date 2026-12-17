@@ -135,8 +135,8 @@ h2 .ti .ic{width:18px;height:18px;stroke-width:1.7}
 /* body text must never clip at the edge and never run under the floating timer bubble */
 .sec p,.sec li,.sec td,.sec th,.arb p,.arb li,.card p,.card li,.xr,.xv,.qa,.qa p,.figcap{overflow-wrap:anywhere;word-break:break-word;max-width:100%}
 .sec h3,.card h3,.sec .st,.card .st{overflow-wrap:anywhere;word-break:break-word}
-body.pmfloat.pm-right .sec{padding-right:62px}body.pmfloat.pm-right .langbtn{margin-right:-62px}
-body.pmfloat.pm-left .sec{padding-left:62px}body.pmfloat.pm-left .langbtn{margin-left:-62px}
+
+
 body.pmfloat .sec .svgfig,body.pmfloat .sec table{max-width:100%}
 </style><script id="jl-mask-boot">(function(){var d=document.documentElement;d.className+=" jl-loading";var done=false;window.jlReady=function(){if(done)return;done=true;d.className=d.className.replace(/\s*jl-loading/g,"")};window.addEventListener("load",function(){setTimeout(window.jlReady,400)});setTimeout(window.jlReady,15000)})();</script>
 <script src="lec/manifest.js"></script>
@@ -2551,8 +2551,14 @@ function pmBubblePaint(){
  var u=pmUI(), b=pmBounds();
  var span=Math.max(1,b.bot-b.size-b.top);
  var y=b.top+Math.max(0,Math.min(1,u.y))*span;
- pillEl.style.top=Math.round(y)+"px";
- pillEl.style.left=Math.round(u.side==="left"?b.inset:b.W-b.inset-b.size)+"px";
+ /* The timer is pinned bottom right, clear of the bottom bar and of the card column, so it can
+    never sit over a section header or the language switch. The stored side/height no longer moves
+    it; the slide is kept only so a saved timer still opens where the user expects it to be seen. */
+ var bx=Math.round(b.W-16-b.size);
+ var by=Math.round(b.bot-8-b.size);
+ if(by<b.top)by=b.top;
+ pillEl.style.top=by+"px";
+ pillEl.style.left=bx+"px";
 }
 function pmPlace(){
  if(!pillEl)return;
