@@ -279,6 +279,10 @@ min-width:0;width:100%;max-width:100%;box-sizing:border-box;unicode-bidi:plainte
    coordinates, so a label cannot drift between them and no second image is needed. A card built
    before this change has no .lbl-ar and no .cap-ar and keeps showing its English in both states. */
 .lblov .lbl-ar{display:none}
+/* a merged table cell wraps its label pair in the overlay class, which is absolute and 100% x 100%
+   for a label sitting over a picture. Inside a table that lifts the cell out of flow and collapses
+   the row. Restore normal flow inside cells only; the .lbl-en/.lbl-ar toggle rules are untouched. */
+table .lblov{position:static;width:auto;height:auto;display:inline;pointer-events:auto}
 .figimg{position:relative}
 .figimg .lbl-ar{display:none}.show-ar .figimg .lbl-en{display:none}.show-ar .figimg .lbl-ar{display:inline}
 .show-ar table.artbl{direction:rtl}
