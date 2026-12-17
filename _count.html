@@ -3297,25 +3297,17 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
 <script>
 window.addEventListener('load',function(){
  var lid=(location.search.match(/autolec=([a-z0-9_]+)/)||[])[1]; if(!lid)return;
- setTimeout(function(){ try{ S.unlockAll=1; }catch(e){} try{ goLec(lid); }catch(e){ document.title='ERR'+e.message; } },300);
- function report(){
+ setTimeout(function(){ try{ S.unlockAll=1; goLec(lid); }catch(e){} },400);
+ setTimeout(function(){
   var app=document.getElementById('app')||document.body;
-  var secs=[].slice.call(app.querySelectorAll('.sec'));
   var pics=[].slice.call(app.querySelectorAll('.pic'));
-  var rows=pics.map(function(c){
-    var im=c.querySelector('img[data-f]'); var f=c.querySelector('.figcap');
-    var sec=secs.findIndex(function(s){return s.contains(c)});
-    return {k:im?im.getAttribute('data-f'):'(card)', filled:!!(im&&im.getAttribute('src')), nat:(im?(im.naturalWidth+'x'+im.naturalHeight):''), bytes:(im&&im.getAttribute('src')?im.getAttribute('src').length:0),
-            failed:c.classList.contains('figfailed'), slot:!!c.querySelector('.figslotbox'),
-            sec:sec, cap:(f?f.textContent.replace(/\s+/g,' ').trim():'').slice(0,45)};});
-  var out={lec:lid,secs:secs.length,rows:rows,packs:(window.__figload&&window.__figload.state)||{},
-           nPics:pics.length, nFilled:rows.filter(function(r){return r.filled}).length,
-           nFailed:rows.filter(function(r){return r.failed}).length, nSlot:rows.filter(function(r){return r.slot}).length};
-  var d=document.getElementById('countout')||document.createElement('div');
-  d.id='countout'; d.textContent='RESULT'+JSON.stringify(out); document.body.appendChild(d);
-  new Image().src='/__result?d='+encodeURIComponent(JSON.stringify(out));
- }
- [6000,14000,26000,38000].forEach(function(t){setTimeout(report,t)});
+  var rows=pics.map(function(c){var im=c.querySelector('img[data-f]');var f=c.querySelector('.figcap');
+    return {k:im?im.dataset.f:'(card)', nat:im?im.naturalWidth+'x'+im.naturalHeight:'', cap:(f?f.textContent:'').replace(/\s+/g,' ').trim().slice(0,40)};});
+  var out={lec:lid, pics:pics.length, rows:rows,
+    tblcaps:[].slice.call(app.querySelectorAll('.tblcap')).map(function(b){return (b.getAttribute('onclick')||'')}),
+    nTbl:app.querySelectorAll('table').length};
+  var d=document.createElement('div'); d.id='countout'; d.textContent='RESULT'+JSON.stringify(out); document.body.appendChild(d);
+ },14000);
 });
 </script>
 </body>

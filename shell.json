@@ -1,5 +1,5 @@
 {
- "build": "2026-12-18T0630",
+ "build": "2026-12-17T1245",
  "files": [
   "index.html",
   "sw.js",
@@ -9,48 +9,19 @@
   "sc.js",
   "lec/loader.js",
   "bossdef.js",
+  "figs.js",
   "stickers.js",
+  "figs2.js",
   "extra.js",
   "clark.js",
-  "figs_drawn.js",
-  "figs_gen1.js",
-  "figs_gen2.js",
-  "figs_gen3.js",
-  "figs_gen4.js",
-  "figs_gen5.js",
-  "figs_gen6.js",
-  "figs_gen7.js",
-  "figs_gen8.js",
-  "figs_gen9.js",
-  "figs_gen10.js",
-  "figs_gen11.js",
-  "figs_gen12.js",
-  "figs_gen13.js",
-  "figs_gen14.js",
-  "figs_gen15.js",
-  "figs_gen16.js",
-  "figs_gen17.js",
-  "figs_gen18.js",
-  "figs_gen19.js",
-  "figs_gen20.js",
-  "figs_gen21.js",
-  "figs_gen22.js",
-  "figs_gen23.js",
-  "figs_gen24.js",
-  "figs_gen25.js",
-  "figs_gen26.js",
-  "figs_gen27.js",
-  "figs_gen28.js",
-  "figs_gen29.js",
-  "figs_gen30.js",
-  "figs_gen31.js",
-  "figs_gen32.js",
   "tables.js",
   "tapfig.js",
   "tap.js",
+  "figload.js",
   "figgen.js",
   "notes-unified.js",
   "appextras.js",
+  "lbloverlay.js",
   "export-progress.js",
   "planfix.js",
   "planv5.js",
@@ -63,40 +34,12 @@
  ],
  "skipped": [
   {
-   "file": "figs.js",
-   "bytes": 2382843
-  },
-  {
    "file": "stickers-all-1.js",
    "bytes": 1254779
   },
   {
    "file": "stickers-all-2.js",
    "bytes": 1341319
-  },
-  {
-   "file": "figs2.js",
-   "bytes": 801964
-  },
-  {
-   "file": "figs3_np.js",
-   "bytes": 678434
-  },
-  {
-   "file": "figs3_photo.js",
-   "bytes": 3924639
-  },
-  {
-   "file": "figs3_tech.js",
-   "bytes": 8018231
-  },
-  {
-   "file": "clark_figs.js",
-   "bytes": 6677359
-  },
-  {
-   "file": "figs_gen33.js",
-   "bytes": 618177
   }
  ]
 }
