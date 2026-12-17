@@ -3313,6 +3313,7 @@ window.addEventListener('load',function(){
            nFailed:rows.filter(function(r){return r.failed}).length, nSlot:rows.filter(function(r){return r.slot}).length};
   var d=document.getElementById('countout')||document.createElement('div');
   d.id='countout'; d.textContent='RESULT'+JSON.stringify(out); document.body.appendChild(d);
+  new Image().src='/__result?d='+encodeURIComponent(JSON.stringify(out));
  }
  [6000,14000,26000,38000].forEach(function(t){setTimeout(report,t)});
 });
