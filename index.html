@@ -1085,6 +1085,35 @@ function openSvg(fid){
  document.body.appendChild(o);window.__vfull=1;history.pushState({vfull:1},"");
  fullV={V:null,o:o,z:1};svgZ(0);
 }
+/* A lecture that writes its figure inline in a block emits a bare <div class="svgfig">: no Zoom
+   button and no click handler, so a vector figure whose labels are small at 282 px has no way in at
+   all. This opens the same fullscreen viewer as openSvg, but from the SVG element itself rather than
+   a key in the SVGS map, and the pass below adds the button to any figure that lacks one. */
+function openSvgNode(node,cap){
+ if(fullV||!node)return;
+ const html=node.outerHTML;
+ const o=document.createElement("div");o.id="vfull";
+ o.innerHTML=`<div class="vfh"><div class="vft">Diagram</div><button class="vfx" onclick="closeFull()">${ic('close')} Close</button></div><div class="svgsc"><div class="svgin">${html}</div></div><div class="svgz"><button onclick="svgZ(-1)">−</button><button onclick="svgZ(1)">+</button></div><div class="vfhint">${cap||""}<br>Drag to pan · use + / − to zoom</div>`;
+ document.body.appendChild(o);window.__vfull=1;history.pushState({vfull:1},"");
+ fullV={V:null,o:o,z:1};svgZ(0);
+}
+window.openSvgNode=openSvgNode;
+window.__svgZoom=function(){
+ document.querySelectorAll(".svgfig").forEach(function(f){
+  if(f.querySelector(".vexp")||f.getAttribute("onclick"))return;
+  var svg=f.querySelector("svg"); if(!svg)return;
+  var b=document.createElement("button"); b.type="button"; b.className="vexp"; b.textContent="⤢ Zoom";
+  b.addEventListener("click",function(ev){ if(ev&&ev.stopPropagation)ev.stopPropagation();
+   var c=f.parentNode?f.parentNode.querySelector(".figcap"):null;
+   openSvgNode(f.querySelector("svg"), c?c.textContent:""); });
+  f.appendChild(b); if(!f.style.cursor)f.style.cursor="pointer";
+ });
+};
+(function(){function go(){try{window.__svgZoom()}catch(e){}}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){go();setTimeout(go,600);setTimeout(go,1800)});
+ else{go();setTimeout(go,600);setTimeout(go,1800)}
+ try{new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+ setInterval(go,1500);})();
 function svgZ(d){if(!fullV)return;fullV.z=Math.max(1,Math.min(3,fullV.z+d*0.5));const i=fullV.o.querySelector(".svgin");i.style.width=(fullV.z*620)+"px"}
 function killFull(){if(!fullV)return;if(fullV.V)fullV.V.destroy();fullV.o.remove();fullV=null;window.__vfull=0}
 window.addEventListener("popstate",killFull);
