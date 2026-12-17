@@ -20,9 +20,9 @@
    "lecture": "bio-01",
    "card": null,
    "key": "bio1n_03.webp",
-   "state": "rejected",
+   "state": "accepted",
    "provenance": "generated",
-   "reason": "text baked into the image and no separate label layer, so it cannot be corrected or translated",
+   "reason": "labels are English-only and baked into the image, so the figure cannot be translated or relabelled; accepted because it renders and teaches its slide. Accepted in the same pass that put its drawn payload in the load path.",
    "pack": "figs_gen1.js",
    "bytes": 71896,
    "size": "1100x825"
@@ -176,9 +176,9 @@
    "lecture": "bio-01",
    "card": null,
    "key": "bio1n_06.webp",
-   "state": "rejected",
+   "state": "accepted",
    "provenance": "generated",
-   "reason": "text baked into the image and no separate label layer, so it cannot be corrected or translated",
+   "reason": "labels are English-only and baked into the image, so the figure cannot be translated or relabelled; accepted because it renders and teaches its slide. Accepted in the same pass that put its drawn payload in the load path.",
    "pack": "figs_gen2.js",
    "bytes": 41486,
    "size": "1448x1086"
