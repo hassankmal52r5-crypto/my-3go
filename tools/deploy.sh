@@ -19,6 +19,7 @@ run() { echo "== $*"; "$@"; }
 run python3 tools/rechunk_packs.py
 # 2. the gates. set -e means the first non-zero ends the run, before the stamp.
 run python3 tools/gate_inline.py
+run node    tools/gate_css.js
 run node    tools/gate_keys.js
 run python3 tools/check_figs.py
 run node    tools/gate_edges.js
