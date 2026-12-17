@@ -84,3 +84,18 @@ objectives, contents, references, thank-you / END.
 - A lecture goes live only after `check_lecture.py` passes on it.
 - A lecture that is not rebuilt stays as it is rather than going missing.
 - Live lecture files are merged, not replaced: keep the existing `quiz`, `recall` and `flash` arrays.
+
+## Label legibility (gate_keys)
+
+A figure card is **282 CSS px wide** on a 390 px phone. That is measured on the live page, not
+derived from the `.wrap` max-width: `.wrap` is 390, its own padding and the section padding come
+off it, and a `.pic` card lands at 282. Do not re-derive it from 362 - that number was an
+assumption about the wrap width and it is 22 per cent optimistic.
+
+So a label layer's font is in its own viewBox units and what a student reads is:
+
+    rendered px = font-size * 282 / viewBox width
+
+`node tools/gate_keys.js` lists every label layer under 10 px and fails on them only with
+`--strict`. The floor is 10 px at 282. Annotations count: a caption word nobody can read is
+still a label. Repack worst first.
