@@ -1600,10 +1600,7 @@ window.TAPPARTS = {
  /* ct1's slides 31 and 41 are code cards now (ct1g_31, ct1g_41). These two natives are the ones
     those cards replaced: leaving them here makes the leftover appender put the old figure back at
     the end of the lecture, under a "stands in for slide N" caption. */
- var LEFT_OVER_SKIP={"ct1n_06.webp":1,"ct1n_07.webp":1,
-  /* ct2 has drawn payloads for these two that no section places; loading figs_gen6 for the
-     figure ct2 does place would otherwise append both to the Summary section. */
-  "ct2n_03.webp":1,"ct2n_06.webp":1};
+ var LEFT_OVER_SKIP={"ct1n_06.webp":1,"ct1n_07.webp":1};
  Object.keys(F).forEach(function(k){
   if(LEFT_OVER_SKIP[k])return;
   var m=k.match(/^(bio|np|ct|photo|tech|mri)(\d+)/); if(!m)return;
