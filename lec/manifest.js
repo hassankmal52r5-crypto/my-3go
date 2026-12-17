@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-17T1028",
+ "build": "2026-12-17T1030",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -99,15 +99,6 @@ window.__LEC_MANIFEST={
    "short": "MRI",
    "titles": [
     "Introduction to MRI physics"
-   ]
-  },
-  {
-   "key": "sec",
-   "name": "Sectional Anatomy",
-   "short": "Sect",
-   "titles": [
-    "Sectional anatomy of the thorax",
-    "Sectional anatomy of the abdomen"
    ]
   }
  ],
@@ -1062,38 +1053,6 @@ window.__LEC_MANIFEST={
     "mri1g_align.webp",
     "mri1g_precess.webp",
     "mri1g_water.webp"
-   ]
-  },
-  {
-   "id": "sec6",
-   "subj": "sec",
-   "num": 6,
-   "file": "lec/sec-06.js",
-   "title": "Sectional anatomy of the thorax",
-   "slides": 30,
-   "secs": 18,
-   "quiz": 0,
-   "recall": 0,
-   "bytes": 39180,
-   "h": "03d05c",
-   "packs": [
-    "figs_lec_sec6.js"
-   ]
-  },
-  {
-   "id": "sec7",
-   "subj": "sec",
-   "num": 7,
-   "file": "lec/sec-07.js",
-   "title": "Sectional anatomy of the abdomen",
-   "slides": 42,
-   "secs": 14,
-   "quiz": 0,
-   "recall": 0,
-   "bytes": 31705,
-   "h": "1c0861",
-   "packs": [
-    "figs_lec_sec7.js"
    ]
   }
  ]
