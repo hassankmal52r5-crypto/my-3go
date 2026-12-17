@@ -263,13 +263,13 @@ header p{margin:4px 0 0;opacity:.85;font-size:13px}
 #vfull .vfx{background:#fff;color:#4c1d95;border:0;border-radius:99px;padding:11px 16px;font-weight:800;font-size:13.5px;cursor:pointer;min-height:44px}
 #vfull .vcv{position:relative;flex:1;min-height:0}
 #vfull .vfl{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;max-height:34%;overflow:auto;direction:ltr}
-#vfull .svgsc{flex:1;min-height:0;overflow:auto;background:#fbfbff;margin:0 10px;border-radius:12px;padding:10px;-webkit-overflow-scrolling:touch}
+#vfull .svgsc{flex:1;min-height:0;overflow:auto;background:#fbfbff;margin:0 10px;border-radius:12px;padding:10px;-webkit-overflow-scrolling:touch;display:flex;align-items:center;justify-content:center}.svgsc .svgin{flex:0 0 auto;margin:auto}
 #vfull .svgin svg{width:100%;height:auto;display:block}
 #vfull .svgz{display:flex;gap:10px;justify-content:center;padding:8px}
 #vfull .svgz button{width:48px;height:44px;border-radius:99px;border:0;background:#fff;color:#4c1d95;font-size:22px;font-weight:800}
 .svgfig{position:relative;cursor:pointer;padding-top:36px}
 .svgfig .vexp{background:#ede9fe;border-color:#c4b5fd;color:#4c1d95}
-#vfull .vfhint{color:#a5a5d0;font-size:11px;text-align:center;padding:0 10px 12px;direction:rtl}
+#vfull .vfhint{color:#a5a5d0;font-size:11px;text-align:center;padding:0 12px 12px;direction:rtl;white-space:normal;overflow-wrap:anywhere;line-height:1.45;max-height:22vh;overflow:auto}
 .pic{position:relative;margin:10px 0;cursor:zoom-in;padding-top:36px}.pic img{width:100%;border-radius:10px;border:1px solid #e5e0f5;display:block;background:#fff}.pic .vexp{top:4px;right:4px;background:#ede9fe;border-color:#c4b5fd;color:#6d28d9}
 /* A figure's labels and caption follow the same language toggle the Arabic prose uses, which the
    shell already sets as .show-ar on the card. One label layer holds both languages at identical
@@ -1091,7 +1091,15 @@ function openSvg(fid){
    a key in the SVGS map, and the pass below adds the button to any figure that lacks one. */
 function openSvgNode(node,cap){
  if(fullV||!node)return;
- const html=node.outerHTML;
+ /* Fit the drawing to the viewer instead of drawing it at its natural width: a wide viewBox
+    used to run off the right edge, so the rightmost labels were unreadable. A hard width or
+    height attribute on the svg beats the stylesheet, so strip both and let it scale. */
+ const clone=node.cloneNode(true);
+ const sv=clone.tagName&&clone.tagName.toLowerCase()==="svg"?clone:clone.querySelector("svg");
+ if(sv){ sv.removeAttribute("width"); sv.removeAttribute("height");
+  sv.setAttribute("preserveAspectRatio","xMidYMid meet");
+  sv.style.width="100%"; sv.style.height="auto"; sv.style.maxWidth="100%"; }
+ const html=clone.outerHTML;
  const o=document.createElement("div");o.id="vfull";
  o.innerHTML=`<div class="vfh"><div class="vft">Diagram</div><button class="vfx" onclick="closeFull()">${ic('close')} Close</button></div><div class="svgsc"><div class="svgin">${html}</div></div><div class="svgz"><button onclick="svgZ(-1)">−</button><button onclick="svgZ(1)">+</button></div><div class="vfhint">${cap||""}<br>Drag to pan · use + / − to zoom</div>`;
  document.body.appendChild(o);window.__vfull=1;history.pushState({vfull:1},"");
@@ -1102,11 +1110,11 @@ window.openSvgNode=openSvgNode;
 window.__svgZoom=function(){
  document.querySelectorAll(".svgfig").forEach(function(f){
   if(f.querySelector(".vexp")||f.getAttribute("onclick"))return;
-  var svg=f.querySelector("svg"); if(!svg)return;
+  var inner=f.querySelector("svg")||f.firstElementChild; if(!inner)return;
   var b=document.createElement("button"); b.type="button"; b.className="vexp"; b.textContent="⤢ Zoom";
   b.addEventListener("click",function(ev){ if(ev&&ev.stopPropagation)ev.stopPropagation();
    var c=f.parentNode?f.parentNode.querySelector(".figcap"):null;
-   openSvgNode(f.querySelector("svg"), c?c.textContent:""); });
+   openSvgNode(f.querySelector("svg")||f, c?c.textContent:""); });
   f.appendChild(b); if(!f.style.cursor)f.style.cursor="pointer";
  });
 };
