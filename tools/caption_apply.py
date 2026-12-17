@@ -56,6 +56,18 @@ def main():
         by_lecture.setdefault(sid, []).append(e)
     total_applied = 0
     problems = []
+    # A batch may not carry the same English twice in one lecture: the matcher would have to
+    # pick an occurrence, and picking is exactly what it must never do. Refuse the lecture whole.
+    for sid, entries in list(by_lecture.items()):
+        seen_en = {}
+        for e in entries:
+            seen_en[e['en']] = seen_en.get(e['en'], 0) + 1
+        dup = [k for k, v in seen_en.items() if v > 1]
+        if dup:
+            for k in dup:
+                problems.append('%s: the same English caption appears %d times in the batch, '
+                                'refusing the whole lecture: %r' % (sid, seen_en[k], k[:70]))
+            del by_lecture[sid]
     for sid, entries in sorted(by_lecture.items()):
         path = lecture_file(sid)
         if not path:
@@ -85,6 +97,8 @@ def main():
                             return mm.group(0)
                         seen.add(txt)
                         applied += 1
+                        if dry:
+                            print('  MATCH %-14s -> %s %s' % (e['key'], sec.get('id'), lang))
                         return ('<div class="figcap"><span class="cap-en">%s</span>'
                                 '<span class="cap-ar">%s</span></div>' % (e['en'], e['ar']))
                     t2 = re.sub(r'<div class="figcap">(.*?)</div>', repl, t, flags=re.S)
@@ -96,6 +110,8 @@ def main():
                                 return mm.group(0)
                             e = inline.pop(0)
                             applied += 1
+                            if dry:
+                                print('  MATCH %-14s -> %s %s (inline, figure order)' % (e['key'], sec.get('id'), lang))
                             return ('<div class="figcap"><span class="cap-en">%s</span>'
                                     '<span class="cap-ar">%s</span></div>' % (e['en'], e['ar']))
                         t2 = re.sub(r'<div class="figcap">(.*?)</div>', repl2, t2, flags=re.S)
