@@ -34,12 +34,13 @@ const man = JSON.parse(manSrc.slice(i + 'window.__LEC_MANIFEST='.length).trim().
 
 const blank = [], emptyZoom = [];
 let refs = 0, zoomRefs = 0;
+const refKeys = new Set();
 for (const L of man.lectures) {
   const t = fs.readFileSync(path.join(ROOT, L.file), 'utf8').replace(/\\"/g, '"');
   const fig = [...t.matchAll(/data-f="([^"]+)"/g)].map(m => m[1]);
   const zoom = [...t.matchAll(/openPic\('([^']+)'\)/g)].map(m => m[1]);
   refs += fig.length; zoomRefs += zoom.length;
-  fig.forEach(k => { if (!defined.has(k)) blank.push({ lec: L.id, key: k }); });
+  fig.forEach(k => { refKeys.add(k); if (!defined.has(k)) blank.push({ lec: L.id, key: k }); });
   zoom.forEach(k => { if (!defined.has(k)) emptyZoom.push({ lec: L.id, key: k }); });
 }
 
@@ -51,6 +52,15 @@ try {
   accepted = (fa.figures || []).filter(f => /^accepted/.test(f.state || ''));
 } catch (e) {}
 const acceptedMissing = accepted.filter(f => f.key && !defined.has(f.key));
+/* A generated figure may only be wired when the record says it is wireable. The other direction
+   matters as much: a record marked wired that no lecture references is a figure someone believes
+   is live and is not. */
+const GENKEY = /g_\d+\.webp$/;
+const wiredKeys = new Set([...refKeys].filter(k => GENKEY.test(k)));
+const recByKey = {};
+(((() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT,'tools','figures_accepted.json'),'utf8')).figures || []; } catch(e){ return []; } })())).forEach(f => { if (f.key) recByKey[f.key] = f; });
+const wiredUnrecorded = [...wiredKeys].filter(k => !recByKey[k] || recByKey[k].state !== 'wired');
+const recordedButUnwired = Object.keys(recByKey).filter(k => recByKey[k].state === 'wired' && !wiredKeys.has(k));
 const acceptedUnwired = accepted.filter(f => !f.key);
 
 const multi = Object.keys(dupes).filter(k => dupes[k].length > 1);
@@ -66,6 +76,8 @@ const out = {
   defined_in_more_than_one_pack: multi.map(k => ({ key: k, packs: dupes[k] })),
   accepted_unwired: acceptedUnwired.length,
   accepted_missing_from_packs: acceptedMissing.map(f => f.figid),
+  wired_without_a_wired_record: wiredUnrecorded,
+  recorded_wired_but_not_referenced: recordedButUnwired,
 };
 if (process.argv.includes('--json')) { console.log(JSON.stringify(out, null, 1)); }
 else {
@@ -73,7 +85,8 @@ else {
   blank.forEach(b => console.log('  BLANK CARD  ' + b.lec + '  ' + b.key));
   emptyZoom.forEach(b => console.log('  EMPTY ZOOM  ' + b.lec + '  ' + b.key));
   out.defined_in_more_than_one_pack.forEach(d => console.log('  DUPLICATE   ' + d.key + '  in ' + d.packs.join(', ')));
+  console.log('  generated figures wired: ' + wiredKeys.size + ' (' + wiredUnrecorded.length + ' without a wired record, ' + recordedButUnwired.length + ' recorded wired but not referenced)');
   console.log('  accepted figures: ' + accepted.length + ' (' + acceptedUnwired.length + ' accepted and not yet wired, ' + acceptedMissing.length + ' accepted but missing from every pack)');
   console.log((blank.length || emptyZoom.length || acceptedMissing.length ? 'GATE FAIL: ' : 'GATE PASS: ') + blank.length + ' lecture(s) with a blank card, ' + emptyZoom.length + ' with an empty zoom, of ' + out.lectures);
 }
-process.exit(blank.length || emptyZoom.length || acceptedMissing.length ? 1 : 0);
+process.exit(blank.length || emptyZoom.length || acceptedMissing.length || wiredUnrecorded.length || recordedButUnwired.length ? 1 : 0);
