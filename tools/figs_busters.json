@@ -1,11 +1,7 @@
 {
- "clark_figs.js": {
-  "md5": "64dc0ab8049987312a9234b3840bef20",
-  "v": "77"
- },
  "figs.js": {
-  "md5": "5cd2974f16f94b43935628a39b480f59",
-  "v": null
+  "md5": "05a1ce75bb352e413fd67754b356153f",
+  "v": "1"
  },
  "figs2.js": {
   "md5": "a8df0ed217ad9014f5902bd06a689c14",
@@ -16,16 +12,16 @@
   "v": "76"
  },
  "figs3_photo.js": {
-  "md5": "7aabded1c50652fac780562110f6e323",
-  "v": "81"
+  "md5": "a7d6c456298cd8c279b65771f62b6f69",
+  "v": "82"
  },
  "figs3_tech.js": {
-  "md5": "64a3cf6b0f19b6499dcbcc819c06e7cb",
-  "v": "118"
+  "md5": "3bb25a23c71110c76f2b42f080ea3aee",
+  "v": "119"
  },
  "figs_drawn.js": {
-  "md5": "c6364c7827c84974c367f7b5f77beb67",
-  "v": "2"
+  "md5": "04e9f5806607f8f9db1415ebf77b36aa",
+  "v": "3"
  },
  "figs_gen1.js": {
   "md5": "84d844fa7c52bb394b43756f1c3cdf43",
