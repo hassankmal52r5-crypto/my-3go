@@ -69,13 +69,24 @@
     return 'loading';
   }
 
+  /* A lecture's figures are not all payloads. A code card - a figure drawn by a renderer
+     rather than stored as an image - ships as a plain script that defines no FIGDATA keys,
+     so it cannot ride in the packs list: rechunk_packs.py rebuilds that list from FIGDATA
+     and would drop the file. It rides in "scripts" instead, fetched here, same moment. */
+  function scriptsFor(lid) {
+    var L = lectures();
+    for (var i = 0; i < L.length; i++) if (L[i].id === lid) return L[i].scripts || [];
+    return [];
+  }
   function ensure(lid) {
     if (!lid) return [];
     var ps = packsFor(lid);
-    if (!ps.length) return [];
+    var sc = scriptsFor(lid);
+    if (!ps.length && !sc.length) return [];
     if (!START[lid]) START[lid] = Date.now();
     for (var i = 0; i < ps.length; i++) load(ps[i]);
-    return ps;
+    for (var j = 0; j < sc.length; j++) load(sc[j]);
+    return ps.concat(sc);
   }
 
   function clearFail(pic) {
@@ -118,7 +129,7 @@
     style();
     var lid = openLec();
     if (!lid) return;
-    var ps = packsFor(lid);
+    var ps = packsFor(lid).concat(scriptsFor(lid));
     if (!ps.length) return;
     var failed = false, settled = true;
     for (var i = 0; i < ps.length; i++) {
