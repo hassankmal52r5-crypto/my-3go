@@ -56,18 +56,6 @@
     try { return cur; } catch (e) { return null; }
   }
 
-  /* A lecture renders before its figure pack lands, so the first frame is drawn from whatever the
-     legacy map knew at that moment. Once the pack for the open lecture has arrived, render that
-     lecture once more: the first frame the reader sees is then the settled one, and the stale
-     "slide N" caption that came from the old map never reaches the screen. One re-render per
-     lecture per session, so a pack that loads late cannot cause a render loop. */
-  var SETTLED = {};
-  function settle(lid) {
-    if (!lid || SETTLED[lid]) return;
-    SETTLED[lid] = 1;
-    try { if (typeof ren === 'function') ren(); } catch (e) {}
-  }
-
   function load(name) {
     if (STATE[name]) return STATE[name];
     STATE[name] = 'loading';
@@ -79,7 +67,6 @@
       /* a code card can only be built once the file that draws it has arrived; ask for the swap
          here, on the load event, rather than on a timer that may fire before or after the render */
       try { if (window.__upgradeCodeCards) window.__upgradeCodeCards(); } catch (e) {}
-      try { settle(openLec()); } catch (e) {}
       paint(); };
     s.onerror = function () { STATE[name] = 'fail'; paint(); };
     (document.head || document.documentElement).appendChild(s);
@@ -199,7 +186,6 @@
   var go = window.goLec;
   if (typeof go === 'function') {
     window.goLec = function (lid, t) {
-      try { SETTLED[lid] = 0; } catch (e) {}
       try { if (!(window.lecLocked && window.lecLocked(lid))) ensure(lid); } catch (e) {}
       var r = go.apply(this, arguments);
       try { paint(); } catch (e) {}
