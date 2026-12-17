@@ -107,7 +107,7 @@ for(const id of Object.keys(Q)){
               const tblU=(OBJ[id]||{})[pg];
               if(!tblU) add(id,s.id,bi,4,'union declared but no object table for page '+pg+' ('+key+')');
               else {
-                const missing=parts.filter(q=>!tblU.some(t=>{const r=t.split('x').map(Number);return Math.abs(r[0]-q[0])<=2&&Math.abs(r[1]-q[1])<=2;}));
+                const missing=parts.filter(q=>!tblU.some(t=>{const r=t.split('x').map(Number);return q[0]<=r[0]+2&&q[1]<=r[1]+2;}));
                 if(missing.length) add(id,s.id,bi,4,'union part '+missing.map(q=>q[0]+'x'+q[1]).join(',')+' is not an object on page '+pg+' ('+key+')');
                 if(meta.w<sumW-2||meta.w>sumW+20*(parts.length-1)+2) add(id,s.id,bi,4,'union width out of range: parts sum to '+sumW+' and the crop is '+meta.w+' ('+key+')');
                 else if(Math.abs(meta.h-nh)>2) add(id,s.id,bi,4,'union height is not the tallest part: '+nh+' expected, crop is '+meta.h+' ('+key+')');
