@@ -5,8 +5,15 @@
    usage: node tools/set_build.js 2026-12-18T3345 [--no-manifest-json] */
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
-const stamp = process.argv[2];
-if (!/^\d{4}-\d\d-\d\dT\d{4}$/.test(stamp || '')) { console.error('usage: node tools/set_build.js <yyyy-mm-ddThhmm>'); process.exit(2); }
+/* With no argument the stamp is derived from the clock, so it always moves: a build stamp that
+   can be typed twice by hand is not a build stamp. Pass one only to reproduce an existing build. */
+const arg = process.argv[2] && !process.argv[2].startsWith('-') ? process.argv[2] : null;
+const d = new Date();
+const pad = n => String(n).padStart(2, '0');
+const derived = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes());
+const stamp = arg || derived;
+if (!/^\d{4}-\d\d-\d\dT\d{4}$/.test(stamp)) { console.error('usage: node tools/set_build.js [yyyy-mm-ddThhmm]'); process.exit(2); }
+if (!arg) console.log('stamp derived from the clock: ' + stamp);
 
 const bj = path.join(ROOT, 'build.json');
 const b = JSON.parse(fs.readFileSync(bj, 'utf8')); b.build = stamp;
