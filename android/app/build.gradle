@@ -45,6 +45,12 @@ android {
         noCompress 'webmanifest'
     }
 
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
+
     packagingOptions {
         jniLibs {
             useLegacyPackaging false
@@ -59,4 +65,9 @@ android {
 
 dependencies {
     implementation 'androidx.webkit:webkit:1.10.0'
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.11.1'
 }

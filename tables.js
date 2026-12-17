@@ -19,10 +19,10 @@
         f: "bio1n_01.webp",
         groups: [
           { h: "Atomic", ha: "الذري", items: ["N, Ca, P, K, Na, Cl", "H", "C", "O"] },
-          { h: "Molecular", ha: "الجزيئي", items: ["Lipid", "Water", "Proteins", "Glycogen", "Minerals"] },
-          { h: "Cellular", ha: "الخلوي", items: ["Adipocytes", "Cells", "Extracellular fluid", "Extracellular solids"] },
-          { h: "Tissue-system", ha: "الأنسجة والأجهزة", items: ["Adipose tissue", "Skeletal muscle", "Visceral organs and residual", "Skeleton"] },
-          { h: "Whole body", ha: "الجسم كله", items: ["the body itself, the four levels above taken together"], ia: ["الجسم كله، المستويات الأربعة اللي فوقه مجتمعة"] }
+          { h: "Molecular", ha: "الجزيئي", items: [["Lipid", "الدهون"], ["Water", "المية"], ["Proteins", "البروتينات"], ["Glycogen", "الجلايكوجين"], ["Minerals", "المعادن"]] },
+          { h: "Cellular", ha: "الخلوي", items: [["Adipocytes", "الخلايا الدهنية"], ["Cells", "الخلايا"], ["Extracellular fluid", "السائل خارج الخلوي"], ["Extracellular solids", "المواد الصلبة خارج الخلوية"]] },
+          { h: "Tissue-system", ha: "الأنسجة والأجهزة", items: [["Adipose tissue", "النسيج الدهني"], ["Skeletal muscle", "العضلات الهيكلية"], ["Visceral organs and residual", "الأعضاء الحشوية والباقي"], ["Skeleton", "العضم"]] },
+          { h: "Whole body", ha: "الجسم كله", items: [["the body itself, the four levels above taken together", "الجسم كله، المستويات الأربعة اللي فوقه مجتمعة"]] }
         ],
         ar: [
           "المستوى الذري: العناصر، وهي النيتروجين والكالسيوم والفوسفور والبوتاسيوم والصوديوم والكلور، ثم الهيدروجين والكربون والأكسجين.",
@@ -255,18 +255,69 @@
     + '.show-ar .tblcard .tblgh .gh-en{display:none}'
     + '.show-ar .tblcard .tblgh .gh-ar{display:block}'
     + '.tblcard .tblgl{font-size:13px;line-height:1.6;color:#1f2937}'
+    + '.tblcard .tblgl .gl-ar{display:none}'
+    + '.show-ar .tblcard .tblgl .gl-en{display:none}'
+    + '.show-ar .tblcard .tblgl .gl-ar{display:inline}'
+    + '.show-ar .tblcard .tblgl{direction:rtl;text-align:right}'
+    + 'table.slidetbl{border-collapse:separate;border-spacing:0}'
+    + '.tblcard table.slidetbl tbody tr.t0{background:#eef2ff}'
+    + '.tblcard table.slidetbl tbody tr.t0 td:first-child{color:#3730a3}'
+    + '.tblcard table.slidetbl tbody tr.t1{background:#fef3c7}'
+    + '.tblcard table.slidetbl tbody tr.t1 td:first-child{color:#92400e}'
+    + '.tblcard table.slidetbl tbody tr.t2{background:#d1fae5}'
+    + '.tblcard table.slidetbl tbody tr.t2 td:first-child{color:#065f46}'
+    + '.tblcard table.slidetbl tbody tr.t3{background:#ffe4e6}'
+    + '.tblcard table.slidetbl tbody tr.t3 td:first-child{color:#9f1239}'
+    + '.tblcard table.slidetbl tbody tr.t4{background:#dbeafe}'
+    + '.tblcard table.slidetbl tbody tr.t4 td:first-child{color:#1e40af}'
+    + '.tblcard table.slidetbl tbody tr.t5{background:#ffedd5}'
+    + '.tblcard table.slidetbl tbody tr.t5 td:first-child{color:#9a3412}'
+    + '.tblcard table.slidetbl tbody tr td{background:transparent;border-top:0}'
+    + '.tblcard table.slidetbl tbody tr{height:auto}'
+    + '.tblcard table.slidetbl tbody tr td:first-child{border-radius:9px 0 0 9px}'
+    + '.tblcard table.slidetbl tbody tr td:last-child{border-radius:0 9px 9px 0}'
+    + '.tblcard table.slidetbl tbody tr td:only-child{border-radius:9px}'
+    + '.tblcard .tblgrp.g0{background:#eef2ff}'
+    + '.tblcard .tblgrp.g0 .tblgh{color:#3730a3}'
+    + '.tblcard .tblgrp.g1{background:#fef3c7}'
+    + '.tblcard .tblgrp.g1 .tblgh{color:#92400e}'
+    + '.tblcard .tblgrp.g2{background:#d1fae5}'
+    + '.tblcard .tblgrp.g2 .tblgh{color:#065f46}'
+    + '.tblcard .tblgrp.g3{background:#ffe4e6}'
+    + '.tblcard .tblgrp.g3 .tblgh{color:#9f1239}'
+    + '.tblcard .tblgrp.g4{background:#dbeafe}'
+    + '.tblcard .tblgrp.g4 .tblgh{color:#1e40af}'
+    + '.tblcard .tblgrp.g5{background:#ffedd5}'
+    + '.tblcard .tblgrp.g5 .tblgh{color:#9a3412}'
+    + '.tblcard .tblgrp{border-radius:9px;margin:6px 8px}'
+    + '.tblcard table.slidetbl.kv{width:100%}'
+    + 'table.slidetbl.wrap tbody td{white-space:normal}'
+    + 'table.slidetbl.wrap tbody td:first-child{white-space:nowrap}'
+    + 'table.slidetbl.wrap{min-width:0}'
+    + 'table.slidetbl.wrap thead th{white-space:normal}'
+    + '.tblcard table.slidetbl.kv td{border:0;padding:7px 10px;vertical-align:top}'
+    + '.tblcard table.slidetbl.kv td.kvk{font-weight:700;white-space:nowrap}'
+    + '.tblcard table.slidetbl.kv td.kvv{text-align:right;font-variant-numeric:tabular-nums}'
+    + '.tblcard table.slidetbl.kv td.kvk .gl-ar{display:none}'
+    + '.show-ar .tblcard table.slidetbl.kv td.kvk .gl-en{display:none}'
+    + '.show-ar .tblcard table.slidetbl.kv td.kvk .gl-ar{display:inline}'
+    + '.show-ar .tblcard table.slidetbl.kv td.kvv{direction:rtl;text-align:left}'
+    + '.tblcard .tblgrp:first-child{border-top:0}'
     + '.tblcard .tblnotes{padding:8px 12px 10px;font-size:11.5px;color:#6b7280;line-height:1.6;border-top:1px solid #ece9f8;background:#fcfbff}'
     + '.tblcard .tblnotes div+div{margin-top:2px}'
     + '@media (max-width:600px){'
     + 'table.slidetbl.wide{min-width:0!important;display:block;width:100%}'
     + 'table.slidetbl.wide thead{display:none}'
-    + 'table.slidetbl.wide tbody{display:block}'
-    + 'table.slidetbl.wide tr{display:block;padding:10px 12px;border-top:1px solid #ece9f8}'
-    + 'table.slidetbl.wide tr:first-child{border-top:0}'
-    + 'table.slidetbl.wide tr.alt{background:#f8f6ff}'
-    + 'table.slidetbl.wide td{display:block;border:0;padding:1px 0;font-size:12.5px;line-height:1.5}'
-    + 'table.slidetbl.wide td:first-child{font-size:13.5px;margin-bottom:4px}'
-    + 'table.slidetbl.wide td[data-l]:before{content:attr(data-l);display:block;font-size:10px;letter-spacing:.4px;text-transform:uppercase;color:#9a94b3;font-weight:700;margin-top:4px}'
+    + 'table.slidetbl.wide tbody{display:block;padding:0 8px 6px}'
+    /* one record is one tinted block, and its height comes from what is in it: a label-value line
+       that wraps makes the block taller, never clips */
+    + 'table.slidetbl.wide tr{display:block;padding:8px 10px;border-top:0;border-radius:9px;margin:6px 0;height:auto}'
+    + 'table.slidetbl.wide tr.alt{background:transparent}'
+    + 'table.slidetbl.wide td{display:block;border:0;padding:2px 0;font-size:12.5px;line-height:1.45;height:auto;overflow:visible;white-space:normal;text-align:right}'
+    + 'table.slidetbl.wide td:first-child{display:block;font-size:13.5px;font-weight:700;margin-bottom:3px;border-radius:0!important;text-align:left}'
+    + 'table.slidetbl.wide td[data-l]:before{content:attr(data-l);float:left;font-size:11.5px;letter-spacing:0;text-transform:none;color:inherit;opacity:.8;font-weight:600;margin:0;max-width:58%}'
+    + 'table.slidetbl.wide td[data-l]{font-weight:700;font-variant-numeric:tabular-nums;min-height:1.45em}'
+    + 'table.slidetbl.wide td sup{font-size:.72em;vertical-align:super;line-height:0}'
     + '}'
     + '.tblscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}'
     + '@media (max-width:600px){'
@@ -298,6 +349,11 @@
     + 'table.slidetbl tbody tr.twhy .whyx{flex:0 0 auto;order:2;margin-inline-start:auto;border:0;background:#ede9fe;color:#6d28d9;width:22px;height:22px;border-radius:50%;font:700 13px/1 inherit;font-family:inherit;cursor:pointer}'
     + 'table.slidetbl tbody tr.twhy .whys{order:1}';
 
+  /* Arabic pairs, keyed by table then by the figure key it belongs to. A cell is [english, arabic]
+     or [english, null]: null means the cell is a symbol, a number or a unit and prints once in both
+     languages, which is what a bare cell must do - never an empty string. */
+  var ARPAIRS = {"bio1": {"note": "group items: [english, arabic]; null arabic means the item is a symbol and stays bare", "fixes": [{"where": "ar prose, line 2", "before": "الدهون والمية والبروتينات والجلايكوجين والمعادن.", "after": "الدهون والماء والبروتينات والجلايكوجين والمعادن.", "why": "المية colloquial for water, term should be الماء"}, {"where": "ar prose, line 4", "before": "...والأعضاء الحشوية والباقي والعضم.", "after": "...والأعضاء الحشوية والباقي والعظم.", "why": "العضم colloquial spelling of العظم in a list of anatomical terms"}, {"where": "ar prose, line 5", "before": "المستوى الخامس الجسم كله: المستويات الأربعة اللي فوقه مجتمعة.", "after": "المستوى الخامس، الجسم كله: المستويات الأربعة السابقة مجتمعة.", "why": "اللي فوقه is colloquial inside a term list; the other four lines are standard"}], "groups": [{"group": "Atomic", "ha": "الذري", "pairs": [["N, Ca, P, K, Na, Cl", null], ["H", null], ["C", null], ["O", null]]}, {"group": "Molecular", "ha": "الجزيئي", "pairs": [["Lipid", "الدهون"], ["Water", "الماء"], ["Proteins", "البروتينات"], ["Glycogen", "الجلايكوجين"], ["Minerals", "المعادن"]]}, {"group": "Cellular", "ha": "الخلوي", "pairs": [["Adipocytes", "الخلايا الدهنية"], ["Cells", "الخلايا"], ["Extracellular fluid", "السائل خارج الخلوي"], ["Extracellular solids", "المواد الصلبة خارج الخلوية"]]}, {"group": "Tissue-system", "ha": "الأنسجة والأجهزة", "pairs": [["Adipose tissue", "النسيج الدهني"], ["Skeletal muscle", "العضلات الهيكلية"], ["Visceral organs and residual", "الأعضاء الحشوية والباقي"], ["Skeleton", "العظم"]]}, {"group": "Whole body", "ha": "الجسم كله", "pairs": [["the body itself, the four levels above taken together", "الجسم كله، المستويات الأربعة اللي فوقه مجتمعة"]]}]}, "bio3": {"bio3n_01": {"head": [["Radiation", "الإشعاع"], ["Energy", "الطاقة"], ["Relative LET value (keV/&micro;m)", "قيمة النقل الخطي للطاقة النسبية (keV/&micro;m)"]], "rows": [[["250 kV X-ray", "أشعة إكس ٢٥٠ كيلوفولت"], ["250 kV", null], ["3", null]], [["3 MV X-ray", "أشعة إكس ٣ ميغافولت"], ["3 MV", null], ["0.3", null]], [["Cobalt 60", "الكوبالت-٦٠"], ["1.17&ndash;133 MV", null], ["0.3", null]], [["Beta 10 kV", "بيتا ١٠ كيلوفولت"], ["10 kV", null], ["2.3", null]], [["Beta 1 MV", "بيتا ١ ميغافولت"], ["1 MV", null], ["0.25", null]], [["Neutron 2.5 MV", "النيوترون ٢٫٥ ميغافولت"], ["2.5 MV", null], ["20", null]], [["Neutron 19 MV", "النيوترون ١٩ ميغافولت"], ["19 MV", null], ["7", null]], [["Proton 2 MV", "البروتون ٢ ميغافولت"], ["2 MV", null], ["16", null]], [["Alpha 5 MV", "جسيمات ألفا ٥ ميغافولت"], ["5 MV", null], ["100", null]]]}, "bio3n_02": {"head": [["Radiation type", "نوع الإشعاع"], ["Energy interval", "مجال الطاقة"], ["Weighting factor = quality", "عامل الترجيح = عامل الجودة"]], "rows": [[["Photon (gamma and X-rays)", "الفوتون (أشعة جاما وأشعة إكس)"], ["All energy levels", "كل مستويات الطاقة"], ["1", null]], [["Electron", "الإلكترون"], ["All energy levels", "كل مستويات الطاقة"], ["1", null]], [["Neutron", "النيوترون"], ["&lt;10 kV", null], ["5", null]], [["Neutron", "النيوترون"], ["10&ndash;100 kV", null], ["10", null]], [["Neutron", "النيوترون"], ["100 kV&ndash;2 MV", null], ["20", null]], [["Neutron", "النيوترون"], ["2&ndash;20 MV", null], ["10", null]], [["Neutron", "النيوترون"], ["&gt;20 MV", null], ["5", null]], [["Proton", "البروتون"], ["&gt;20 MV", null], ["5", null]], [["Alpha particles, heavy nuclei", "جسيمات ألفا والأنوية الثقيلة"], ["All energy levels", "كل مستويات الطاقة"], ["20", null]]]}, "bio3n_03": {"head": [["Tissue", "النسيج"], ["Tissue weighting factor (W<sub>T</sub>)", "عامل ترجيح النسيج (W<sub>T</sub>)"]], "rows": [[["Gonads", "الغدد التناسلية"], ["0.20", null]], [["Lung, bone marrow, stomach, colon", "الرئة ونخاع العظم والمعدة والقولون"], ["0.12", null]], [["Thyroid, liver, esophagus, breast, bladder", "الغدة الدرقية والكبد والمريء والثدي والمثانة"], ["0.05", null]], [["Bone surface", "سطح العظم"], ["0.01", null]], [["Skin", "الجلد"], ["0.01", null]], [["Other organs", "أعضاء أخرى"], ["0.05", null]], [["Total", "المجموع"], ["1", null]]]}, "bio3n_06": {"head": [["Class", "الصنف"], ["Cells and tissues", "الخلايا والأنسجة"]], "rows": [[["The most sensitive", "الأكثر حساسية"], ["Lymphocyte<br>Immature hematopoietic cells<br>Intestinal epithelium<br>Spermatogonia<br>Ovarian follicle cells", "الخلايا اللمفية<br>الخلايا المكوّنة للدم غير الناضجة<br>الظهارة المعوية<br>الخلايا المنوية الأم<br>خلايا الجريب المبيضي"]], [["Sensitive", "حساسة"], ["Bladder epithelium<br>Esophagus epithelium<br>Gastric mucosa<br>Epidermal epithelium<br>Optic lens epithelium", "ظهارة المثانة<br>ظهارة المريء<br>الغشاء المخاطي المعدي<br>الظهارة البشروية<br>ظهارة عدسة العين"]], [["Moderately sensitive", "متوسطة الحساسية"], ["Endothelium<br>Growing bone and cartilage<br>Fibroblast<br>Glial cells<br>Mammary gland epithelium<br>Lung epithelium<br>Renal epithelium<br>Hepatic epithelium<br>Pancreas epithelium<br>Thyroid epithelium<br>Surrenal gland epithelium", "البطانة الوعائية<br>العظم والغضروف الناميان<br>الأرومات الليفية<br>الخلايا الدبقية<br>ظهارة الغدة الثديية<br>ظهارة الرئة<br>ظهارة الكلية<br>ظهارة الكبد<br>ظهارة البنكرياس<br>ظهارة الغدة الدرقية<br>ظهارة الغدة الكظرية"]], [["Less sensitive", "أقل حساسية"], ["Mature erythrocyte<br>Muscle cell<br>Mature connective tissue<br>Mature bone and cartilage<br>Ganglion cell", "الكريات الحمراء الناضجة<br>الخلية العضلية<br>النسيج الضام الناضج<br>العظم والغضروف الناضجان<br>الخلية العقدية"]]]}}, "np1": {"np1_13": {"head": [["Particle", "الجسيم"], ["Symbol", "الرمز"], ["Charge<sup>a</sup>", "الشحنة<sup>a</sup>"], ["Mass<sup>b</sup>", "الكتلة<sup>b</sup>"], ["Mass (kg)", "الكتلة (kg)"], ["Energy (MeV)", "الطاقة (MeV)"], ["Relative mass", "الكتلة النسبية"]], "rows": [[["Proton", "البروتون"], ["p", null], ["+1", null], ["1.007276", null], ["1.6726 &times; 10<sup>&minus;27</sup>", null], ["938.272", null], ["1,836", null]], [["Neutron", "النيوترون"], ["n", null], ["0", null], ["1.008665", null], ["1.6749 &times; 10<sup>&minus;27</sup>", null], ["939.573", null], ["1,839", null]], [["Electron", "الإلكترون"], ["e<sup>&minus;</sup>", null], ["1", null], ["0.000548", null], ["9.1093 &times; 10<sup>&minus;31</sup>", null], ["0.511", null], ["1", null]]], "notes": [["<sup>a</sup> Unit charge 1.6 &times; 10<sup>&minus;19</sup> coulombs", "<sup>a</sup> وحدة الشحنة ١٫٦ &times; 10<sup>&minus;19</sup> كولوم"], ["<sup>b</sup> Mass expressed in universal mass unit (mass of 1/12 of <sup>12</sup>C atom)", "<sup>b</sup> الكتلة بوحدة الكتلة الذرية الموحّدة (كتلة ١/١٢ من ذرة <sup>12</sup>C)"], ["Data from Particles and Nuclei (1999)", null]]}}, "np3": {"np3_18": {"title": ["Table 11-2 &middot; Quantities and Units Used in Nuclear Medicine", "جدول ١١-٢ &middot; المقادير والوحدات المستخدمة في الطب النووي"], "head": [["Quantity", "المقدار"], ["Syst&egrave;me International (SI) Unit", "وحدة النظام الدولي (SI)"], ["Conventional Unit", "الوحدة التقليدية"], ["Equivalence", "التكافؤ"], ["Meaning", "المعنى"]], "rows": [[["Activity", "النشاط"], ["becquerel (Bq)", "البيكريل (Bq)"], ["curie (Ci)", "الكوري (Ci)"], ["1 Bq = 2.7 &times; 10<sup>&minus;11</sup> Ci", null], ["Number of disintegrations of radioactive material per second", "عدد التحللات للمادة المشعة في الثانية"]], [["Absorbed dose ionizing", "الجرعة الممتصة من الإشعاع المؤين"], ["gray (Gy)", "الغراي (Gy)"], ["rad", "الراد (rad)"], ["1 Gy = 100 rad", null], ["Energy absorbed from radiation per unit mass of absorber", "الطاقة الممتصة من الإشعاع لكل وحدة كتلة من المادة الماصة"]], [["Exposure by", "التعرض"], ["coulombs per kilogram (C/kg)", "الكولوم لكل كيلوغرام (C/kg)"], ["roentgen (R)", "الرونتغن (R)"], ["1 C/kg = 3.9 &times; 10<sup>3</sup> R", null], ["Amount of charge liberated ionizing radiation per unit mass of air", "مقدار الشحنة التي يحررها الإشعاع المؤين لكل وحدة كتلة من الهواء"]], [["Dose equivalent", "الجرعة المكافئة"], ["sievert (Sv)", "السيفرت (Sv)"], ["rem", "الريم (rem)"], ["1 Sv = 100 rem", null], ["Absorbed dose times the quality factor (Dose &times; QF)", "الجرعة الممتصة مضروبة في عامل الجودة (الجرعة &times; QF)"]]]}}, "np5": {"np5_6": {"head": [["Generator", "المولّد"], ["Parent t<sub>&frac12;</sub>", "عمر نصف النواة الأم t<sub>&frac12;</sub>"], ["Daughter t<sub>&frac12;</sub>", "عمر نصف النواة الابنة t<sub>&frac12;</sub>"], ["Daughter E<sub>&gamma;</sub> (%)", "طاقة جاما للابنة E<sub>&gamma;</sub> (٪)"]], "rows": [[["<sup>99</sup>Mo&ndash;<sup>99m</sup>Tc", null], ["2.78 d", null], ["6 hr", null], ["140 keV (90)", null]], [["<sup>81</sup>Rb&ndash;<sup>81m</sup>Kr", null], ["4.7 hr", null], ["13 sec", null], ["190 keV (65)", null]], [["<sup>113</sup>Sn&ndash;<sup>113m</sup>In", null], ["115 d", null], ["1.7 min", null], ["393 keV (64)", null]], [["<sup>68</sup>Ge&ndash;<sup>68</sup>Ga", null], ["280 d", null], ["68 min", null], ["511 keV (176)", null]], [["<sup>62</sup>Zn&ndash;<sup>62</sup>Cu", null], ["9.3 hr", null], ["9.8 min", null], ["511 keV (196)", null]], [["<sup>82</sup>Sr&ndash;<sup>82</sup>Rb", null], ["25 d", null], ["1.3 min", null], ["511 keV (192)", null]]]}}, "np11": {"np11_5": {"title": ["Table 2 &middot; Quantitative risks of damage to fetal brain from irradiation at post-ovulatory age 8&ndash;15 weeks (after UNSCEAR 1993)", "جدول ٢ &middot; المخاطر الكمية لتلف دماغ الجنين من التعرض للإشعاع في عمر ٨&ndash;١٥ أسبوعًا بعد الإباضة (عن UNSCEAR ١٩٩٣)"], "head": [["Damage", "الضرر"], ["Risk<sup>&dagger;</sup> from exposure to 1 Gy", "الخطر<sup>&dagger;</sup> من التعرض لجرعة ١ غراي"]], "rows": [[["Serious mental retardation", "التخلف العقلي الشديد"], ["Increased from 0.8% to 40%", "يزيد من ٠٫٨٪ إلى ٤٠٪"]], [["IQ", "حاصل الذكاء (IQ)"], ["Loss of 25&ndash;30 percentage points", "فقدان ٢٥&ndash;٣٠ نقطة مئوية"]], [["School performance", "الأداء الدراسي"], ["50th percentile reduced to 10th percentile", "ينزل من المئين الخمسين إلى المئين العاشر"]], [["Unprovoked seizure in absence of serious mental retardation", "نوبة صرع غير مستثارة في غياب التخلف العقلي الشديد"], ["Increased 25 times at ages 2 years and over", "يزيد ٢٥ ضعفًا في عمر سنتين وأكثر"]]], "notes": [["<sup>&dagger;</sup> Risk linearly proportional to dose.", "<sup>&dagger;</sup> الخطر يتناسب خطيًا مع الجرعة."]]}}};
+
   function style() {
     try {
       if (document.getElementById('tbl-css')) return;
@@ -307,7 +363,57 @@
     } catch (e) {}
   }
 
-  function strip(s) { return String(s).replace(/<sup[\s\S]*?<\/sup>/gi, '').replace(/<[^>]+>/g, '').trim(); }
+  /* the Arabic arrives as pairs keyed by table and figure key; fold it into the entries so the
+     renderer has one shape to draw, and never replace the English with anything but itself */
+  (function mergePairs() {
+    for (var key in ARPAIRS) {
+      var list = TBL[key];
+      if (!list) continue;
+      for (var i = 0; i < list.length; i++) {
+        var e = list[i];
+        var add = ARPAIRS[key][e.f];
+        if (!add) continue;
+        if (add.head) e.head = add.head;
+        if (add.rows) e.rows = add.rows;
+        if (add.groups) {
+          e.groups = [];
+          for (var g = 0; g < add.groups.length; g++) {
+            var gr = add.groups[g];
+            e.groups.push({ h: gr.group, ha: gr.ha, items: gr.pairs });
+          }
+        }
+      }
+    }
+  })();
+
+  function strip(s) {
+    if (Object.prototype.toString.call(s) === '[object Array]') s = s[0];
+    return String(s).replace(/<sup[\s\S]*?<\/sup>/gi, '').replace(/<[^>]+>/g, '').trim();
+  }
+  /* a cell is a string, or [english, arabic]. A null arabic is a symbol or a number: it prints once
+     in both languages, because there is nothing to translate and an empty string would be a hole. */
+  function cell(v) {
+    if (Object.prototype.toString.call(v) !== '[object Array]') return v;
+    if (!v[1]) return v[0];
+    return '<span class="gl-en">' + v[0] + '</span><span class="gl-ar">' + v[1] + '</span>';
+  }
+
+  /* A list item is either a symbol, which stays as it is in both languages, or a word, which needs
+     its Arabic beside it: a student reads Arabic first, and an English word under an Arabic heading
+     is the thing that looks unfinished. An item given as [en, ar] prints one or the other; an item
+     that is a bare string is the same in both. */
+  function itemsHtml(grp) {
+    var out = [];
+    for (var i = 0; i < grp.items.length; i++) {
+      var it = grp.items[i];
+      if (Object.prototype.toString.call(it) === '[object Array]') {
+        out.push('<span class="gl-en">' + it[0] + '</span><span class="gl-ar">' + (it[1] || it[0]) + '</span>');
+      } else {
+        out.push(it);
+      }
+    }
+    return out.join(' &middot; ');
+  }
 
   function card(e) {
     var h = '<div class="tblcard" dir="ltr">';
@@ -319,9 +425,8 @@
       h += '<div class="tblgroups">';
       for (var g = 0; g < e.groups.length; g++) {
         var grp = e.groups[g];
-        h += '<div class="tblgrp' + (grp.ia ? ' bi' : '') + '"><div class="tblgh">' + (grp.ha ? '<span class="gh-en">' + grp.h + '</span><span class="gh-ar">' + grp.ha + '</span>' : grp.h) + '</div>'
-          + '<div class="tblgl gl-en">' + grp.items.join(' &middot; ') + '</div>'
-          + (grp.ia ? '<div class="tblgl gl-ar">' + grp.ia.join(' &middot; ') + '</div>' : '')
+        h += '<div class="tblgrp g' + (g % 6) + (grp.ia ? ' bi' : '') + '"><div class="tblgh">' + (grp.ha ? '<span class="gh-en">' + grp.h + '</span><span class="gh-ar">' + grp.ha + '</span>' : grp.h) + '</div>'
+          + '<div class="tblgl">' + itemsHtml(grp) + '</div>'
           + '</div>';
       }
       h += '</div>';
@@ -336,15 +441,31 @@
       }
       return h;
     }
+    /* a key-value entry is one line per attribute: label on the left, value on the right, the same
+       tinted row treatment as a table. This is the shape the technique cards print in. */
+    if (e.kv && e.kv.length) {
+      h += '<div class="tblscroll"><table class="slidetbl kv"><tbody>';
+      for (var q = 0; q < e.kv.length; q++) {
+        var pair = e.kv[q];
+        var lab = pair[0], val = pair[1];
+        var labAr = pair[2] || '';
+        h += '<tr class="trow t' + (q % 6) + '"><td class="kvk"><span class="gl-en">' + lab + '</span>'
+          + (labAr ? '<span class="gl-ar">' + labAr + '</span>' : '') + '</td><td class="kvv">' + val + '</td></tr>';
+      }
+      h += '</tbody></table></div>';
+      if (e.cap) h += '<div class="figcap"><span class="cap-en">' + e.cap.en + '</span><span class="cap-ar">' + e.cap.ar + '</span></div>';
+      h += '</div>';
+      return h;
+    }
     var labels = e.labels || e.head.map(strip);
-    h += '<div class="tblscroll"><table class="slidetbl' + (e.minw ? ' wide' : '') + '"' + (e.minw ? ' style="min-width:' + e.minw + 'px"' : '') + '><thead><tr>';
-    for (var i = 0; i < e.head.length; i++) h += '<th>' + e.head[i] + '</th>';
+    h += '<div class="tblscroll"><table class="slidetbl' + (e.minw ? ' wide' : '') + (e.wrap ? ' wrap' : '') + '"' + (e.minw ? ' style="min-width:' + e.minw + 'px"' : '') + '><thead><tr>';
+    for (var i = 0; i < e.head.length; i++) h += '<th>' + cell(e.head[i]) + '</th>';
     h += '</tr></thead><tbody>';
     for (var r = 0; r < e.rows.length; r++) {
       /* the table itself prints what the slide prints: no Arabic in its rows, no per-row line.
          The Arabic explanation of the table sits under it in one box, like every other block. */
-      h += '<tr class="trow' + (r % 2 ? ' alt' : '') + '">';
-      for (var c = 0; c < e.rows[r].length; c++) h += '<td' + (c && labels[c] ? ' data-l="' + labels[c] + '"' : '') + '>' + e.rows[r][c] + '</td>';
+      h += '<tr class="trow' + (r % 2 ? ' alt' : '') + ' t' + (r % 6) + '">';
+      for (var c = 0; c < e.rows[r].length; c++) h += '<td' + (c && labels[c] ? ' data-l="' + labels[c] + '"' : '') + '>' + cell(e.rows[r][c]) + '</td>';
       h += '</tr>';
     }
     h += '</tbody></table></div>';
@@ -364,7 +485,7 @@
     h += '</div>';
     /* the typeset table is live text, so it cannot zoom; the slide it came from can: the caption
        opens the original crop in the same full-screen viewer the figures use */
-    h += '<button type="button" class="tblcap" onclick="openPic(\'' + e.f + '\')">جدول من سلايد ' + e.slide + ' <span class="tblz">· تكبير</span></button>';
+    if (!e.noCap) h += '<button type="button" class="tblcap" onclick="openPic(\'' + e.f + '\')">جدول من سلايد ' + e.slide + ' <span class="tblz">· تكبير</span></button>';
     return h;
   }
 
@@ -384,9 +505,57 @@
     return h.slice(0, start) + html + h.slice(end);
   }
 
+  /* Every table in the app is drawn by this file. A lecture that writes its own <table class="tbl">
+     gets the same card as one that carries an entry, so a table added next month comes out coloured
+     without anyone registering it. A table with one body row and more than two columns is an
+     exposure-factor card - six labels over six values - so it prints as one line per attribute
+     instead of a six-column grid squeezed into 282 px. Nothing inside a figure drawing is touched,
+     and the pass is idempotent: a re-render finds no table.tbl left to convert. */
+  function rewriteTables() {
+    try {
+      if (typeof document === 'undefined' || !document.querySelectorAll) return;
+      var nodes = document.querySelectorAll('table.tbl');
+      for (var i = 0; i < nodes.length; i++) {
+        var t = nodes[i];
+        var host = t.parentNode;
+        var inCard = false;
+        for (var up = t; up; up = up.parentNode) {
+          if (up.className && String(up.className).indexOf('tblcard') >= 0) { inCard = true; break; }
+          if (up.tagName && (up.tagName.toLowerCase() === 'svg' || String(up.className || '').indexOf('svgfig') >= 0 || String(up.className || '').indexOf('pic') >= 0)) { inCard = true; break; }
+        }
+        if (inCard) continue;
+        var head = [], rows = [];
+        var th = t.querySelectorAll('thead th');
+        for (var k = 0; k < th.length; k++) head.push(th[k].innerHTML);
+        var trs = t.querySelectorAll('tbody tr');
+        for (var r = 0; r < trs.length; r++) {
+          var tds = trs[r].querySelectorAll('td'), row = [];
+          for (var c = 0; c < tds.length; c++) row.push(tds[c].innerHTML);
+          if (row.length) rows.push(row);
+        }
+        if (!head.length || !rows.length) continue;
+        var entry;
+        if (rows.length === 1 && head.length > 2) {
+          var kv = [];
+          for (var q = 0; q < head.length; q++) kv.push([head[q], rows[0][q] || '']);
+          entry = { noCap: 1, kv: kv };
+        } else {
+          entry = { noCap: 1, wrap: 1, head: head, rows: rows };
+        }
+        var holder = document.createElement('div');
+        holder.innerHTML = card(entry);
+        var cardEl = holder.firstChild;
+        if (!cardEl || !host) continue;
+        cardEl.setAttribute('data-tbl-rewritten', '1');
+        host.replaceChild(cardEl, t);
+      }
+    } catch (e) {}
+  }
+
   function patch() {
     try {
       style();
+      rewriteTables();
       if (typeof window.picsFor !== 'function') return;
       if (window.picsFor.__tbl) return;
       var orig = window.picsFor;

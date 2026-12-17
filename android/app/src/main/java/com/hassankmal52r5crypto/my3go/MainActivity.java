@@ -57,6 +57,8 @@ public final class MainActivity extends Activity {
 
         updates = new UpdateManager(this);
         updates.applyPendingIfAny();
+        // a copy that failed to start twice goes back before anything tries to load it again
+        updates.rollbackIfNeeded();
         updates.purgeCacheIfBuildChanged();
         injector = new HtmlInjector(this);
 
@@ -102,6 +104,13 @@ public final class MainActivity extends Activity {
             }
 
             @Override
+            public void onPageFinished(WebView view, String url) {
+                if (!showingFallback) {
+                    updates.markStartOk();
+                }
+            }
+
+            @Override
             public void onReceivedError(WebView view, WebResourceRequest request, android.webkit.WebResourceError error) {
                 if (request != null && request.isForMainFrame()) {
                     loadBundled();
@@ -117,8 +126,32 @@ public final class MainActivity extends Activity {
         });
 
         loadApp();
+        // counted before the page can finish: a copy only earns its place by drawing one
+        updates.markLaunch();
+        armProbeTimeout();
 
         updates.checkInBackground(listener);
+    }
+
+    /** A new copy that has not drawn in twelve seconds is a failed copy, not a slow phone. */
+    private void armProbeTimeout() {
+        if (!updates.provingNow()) {
+            return;
+        }
+        ui.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (!updates.provingNow()) {
+                    return;
+                }
+                if (updates.failStart()) {
+                    showingFallback = false;
+                    loadApp();
+                } else {
+                    loadBundled();
+                }
+            }
+        }, 12000);
     }
 
     private final UpdateManager.Listener listener = new UpdateManager.Listener() {

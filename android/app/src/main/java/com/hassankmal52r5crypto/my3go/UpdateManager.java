@@ -50,8 +50,16 @@ public final class UpdateManager {
     public static final int STATE_FAILED = 3;
 
     private static final String BASE = "https://hassankmal52r5-crypto.github.io/my-3go/";
-    private static final String BUILD_URL = BASE + "build.json";
-    private static final String MANIFEST_URL = BASE + "manifest.json";
+    /* test hooks: a local server and a stage directory, so the failure paths can be driven on the
+       JVM with real files instead of being argued about */
+    static String baseOverride = null;
+    static java.io.File stageOverride = null;
+
+    private static String base() {
+        return baseOverride == null ? BASE : baseOverride;
+    }
+    private static final String BUILD_URL_PATH = "build.json";
+    private static final String MANIFEST_URL_PATH = "manifest.json";
     private static final String AGENT = "My3goApp/1.3.0 (Android)";
 
     private static final int CONNECT_TIMEOUT = 20000;
@@ -110,28 +118,169 @@ public final class UpdateManager {
         }
     }
 
-    /** Merges the staged files over the running copy: one rename-free copy, then the stage goes. */
+    /** Swaps the staged copy in whole. Either the new copy is live or the old one still is. */
     public void activate() {
         File active = new File(ctx.getFilesDir(), "www");
         File staged = new File(ctx.getFilesDir(), "www_next");
+        File prev = new File(ctx.getFilesDir(), "www_prev");
         if (!new File(staged, "MANIFEST.json").isFile()) {
             return;
         }
         String build = prefs.getString("pending_build", "");
+        deleteTree(prev);
+        boolean whole = new File(staged, "index.html").isFile();
+        boolean swapped = false;
         try {
-            mergeInto(staged, active);
+            if (whole && active.isDirectory() && active.renameTo(prev)) {
+                if (!staged.renameTo(active)) {
+                    prev.renameTo(active);
+                    throw new Exception("swap failed");
+                }
+                swapped = true;
+            } else {
+                // no whole copy to swap: fall back to merging, which keeps the old behaviour
+                mergeInto(staged, active);
+            }
+            deleteTree(staged);
         } catch (Throwable t) {
             state = STATE_FAILED;
             return;
         }
-        deleteTree(staged);
+        // the new copy has to look loadable before it is trusted with a cold start
+        if (!probe(active)) {
+            if (swapped) {
+                deleteTree(active);
+                prev.renameTo(active);
+            }
+            state = STATE_FAILED;
+            return;
+        }
         // lectures kept from the network would otherwise outlive the build that replaced them
         deleteTree(new File(ctx.getFilesDir(), "net"));
         if (!build.equals("")) {
             prefs.edit().putString("active_build", build).apply();
         }
-        prefs.edit().putBoolean("active_files", true).apply();
+        prefs.edit().putBoolean("active_files", true)
+                .putString("probe_build", build)
+                .putInt("launch_tries", 0).apply();
+        if (!swapped) {
+            deleteTree(prev);
+        }
         state = STATE_NONE;
+    }
+
+    /** A copy is loadable if the page is there and the manifest agrees with what is on disk. */
+    private boolean probe(File dir) {
+        try {
+            File idx = new File(dir, "index.html");
+            if (!idx.isFile() || idx.length() < 1024) {
+                return false;
+            }
+            String text = readText(new File(dir, "MANIFEST.json"));
+            if (text == null) {
+                return false;
+            }
+            JSONObject files = new JSONObject(text).optJSONObject("files");
+            if (files == null) {
+                return false;
+            }
+            java.util.Iterator<String> keys = files.keys();
+            int checked = 0;
+            while (keys.hasNext() && checked < 4000) {
+                String rel = keys.next();
+                File f = new File(dir, rel);
+                if (!f.isFile()) {
+                    return false;
+                }
+                checked++;
+            }
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** Called at launch, before the page loads: counts this start against the copy that is live. */
+    public void markLaunch() {
+        String pending = prefs.getString("probe_build", "");
+        if (pending.length() == 0 || !pending.equals(currentBuild())) {
+            return;
+        }
+        prefs.edit().putInt("launch_tries", prefs.getInt("launch_tries", 0) + 1).apply();
+    }
+
+    /** True while the live copy is one this app has not yet seen draw a page. */
+    public boolean provingNow() {
+        String pending = prefs.getString("probe_build", "");
+        return pending.length() > 0 && pending.equals(currentBuild());
+    }
+
+    /**
+     * The copy is live but did not draw within the timeout. That is a failed probe, not a slow
+     * phone: the previous copy goes back at once and this build is refused so the updater does not
+     * fetch it again on the next launch.
+     */
+    public boolean failStart() {
+        String pending = prefs.getString("probe_build", "");
+        if (pending.length() == 0) {
+            return false;
+        }
+        prefs.edit().putString("refused_build", pending).apply();
+        prefs.edit().putInt("launch_tries", 2).apply();
+        return rollbackIfNeeded();
+    }
+
+    /** Called once the live copy has actually drawn a page: the new copy is proven. */
+    public void markStartOk() {
+        prefs.edit().putInt("launch_tries", 0).apply();
+        if (!prefs.getString("probe_build", "").equals(currentBuild())) {
+            return;
+        }
+        prefs.edit().putString("probe_build", "").apply();
+        deleteTree(new File(ctx.getFilesDir(), "www_prev"));
+    }
+
+    /**
+     * Two failed starts from the same copy and the previous one goes back, before anything loads it.
+     * Nothing here touches the APK's own assets: those are the last resort and never change.
+     */
+    public boolean rollbackIfNeeded() {
+        File prev = new File(ctx.getFilesDir(), "www_prev");
+        if (!new File(prev, "MANIFEST.json").isFile()) {
+            return false;
+        }
+        if (prefs.getInt("launch_tries", 0) < 2) {
+            return false;
+        }
+        File live = new File(ctx.getFilesDir(), "www");
+        File bad = new File(ctx.getFilesDir(), "www_bad");
+        deleteTree(bad);
+        if (live.exists() && !live.renameTo(bad)) {
+            return false;
+        }
+        if (!prev.renameTo(live)) {
+            bad.renameTo(live);
+            return false;
+        }
+        deleteTree(bad);
+        String b = buildOf(live);
+        prefs.edit().putInt("launch_tries", 0).putString("probe_build", "").apply();
+        if (b.length() > 0) {
+            prefs.edit().putString("active_build", b).apply();
+        }
+        return true;
+    }
+
+    private static String buildOf(File dir) {
+        try {
+            String text = readText(new File(dir, "MANIFEST.json"));
+            if (text == null) {
+                return "";
+            }
+            return new JSONObject(text).optString("build", "");
+        } catch (Throwable t) {
+            return "";
+        }
     }
 
     /** Tap on a failed bar: try again. */
@@ -150,7 +299,7 @@ public final class UpdateManager {
             public void run() {
                 try {
                     // 1. which build is the site on
-                    String bjson = getText(BUILD_URL);
+                    String bjson = getText(base() + BUILD_URL_PATH);
                     if (bjson == null) {
                         // offline, or the site did not answer: nothing changes
                         state = STATE_NONE;
@@ -158,13 +307,19 @@ public final class UpdateManager {
                         return;
                     }
                     String remote = new JSONObject(bjson).optString("build", "");
+                    if (remote.length() > 0 && remote.equals(prefs.getString("refused_build", ""))) {
+                        // this build was downloaded once and did not draw: do not fetch it again
+                        state = STATE_NONE;
+                        post(listener, STATE_NONE, 0, null);
+                        return;
+                    }
                     if (remote.length() == 0 || remote.equals(currentBuild())) {
                         state = STATE_NONE;
                         post(listener, STATE_NONE, 0, null);
                         return;
                     }
                     // 2. what does that build contain
-                    String mjson = getText(MANIFEST_URL);
+                    String mjson = getText(base() + MANIFEST_URL_PATH);
                     if (mjson == null) {
                         state = STATE_NONE;
                         post(listener, STATE_NONE, 0, null);
@@ -216,10 +371,18 @@ public final class UpdateManager {
 
     /** Downloads the changed files into www_next. Throws on the first one that will not arrive. */
     private void stage(List<String> files, JSONObject wanted, String manifest, Listener listener) throws Exception {
-        File staged = new File(ctx.getFilesDir(), "www_next");
+        File staged = stageOverride != null ? stageOverride : new File(ctx.getFilesDir(), "www_next");
         deleteTree(staged);
         if (!staged.mkdirs() && !staged.isDirectory()) {
             throw new Exception("no storage");
+        }
+        // the stage has to be a whole copy before it can be swapped in, so the unchanged files are
+        // linked from the running copy rather than downloaded again: same bytes, no space, no time
+        try {
+            stageBase(staged);
+        } catch (Exception e) {
+            deleteTree(staged);
+            throw e;
         }
         int total = files.size();
         try {
@@ -229,6 +392,9 @@ public final class UpdateManager {
                     throw new Exception("bad path");
                 }
                 File out = new File(staged, rel);
+                if (out.exists()) {
+                    out.delete();
+                }
                 File parent = out.getParentFile();
                 if (parent != null && !parent.isDirectory() && !parent.mkdirs()) {
                     throw new Exception("cannot write " + parent.getName());
@@ -237,7 +403,7 @@ public final class UpdateManager {
                 String last = "no answer";
                 for (int attempt = 0; attempt <= RETRIES && !ok; attempt++) {
                     try {
-                        ok = downloadTo(BASE + rel, out);
+                        ok = downloadTo(base() + rel, out);
                         if (!ok) {
                             last = "empty";
                         }
@@ -263,6 +429,75 @@ public final class UpdateManager {
         } catch (Exception e) {
             deleteTree(staged);
             throw e;
+        }
+    }
+
+    /** Fills the stage with the running copy: hard links when the copy is on disk, a stream when it
+     *  is still inside the APK. A linked file is replaced by a real one the moment it is downloaded,
+     *  so nothing in the stage can reach back into the copy that is live. */
+    private void stageBase(File staged) throws Exception {
+        File live = new File(ctx.getFilesDir(), "www");
+        if (new File(live, "index.html").isFile()) {
+            linkTree(live, staged);
+            return;
+        }
+        copyAssets("www", staged);
+    }
+
+    private void linkTree(File src, File dst) throws Exception {
+        File[] kids = src.listFiles();
+        if (kids == null) {
+            return;
+        }
+        for (File k : kids) {
+            File out = new File(dst, k.getName());
+            if (k.isDirectory()) {
+                if (!out.isDirectory() && !out.mkdirs() && !out.isDirectory()) {
+                    throw new Exception("no storage");
+                }
+                linkTree(k, out);
+            } else {
+                try {
+                    android.system.Os.link(k.getAbsolutePath(), out.getAbsolutePath());
+                } catch (Throwable t) {
+                    mergeInto(k, out);
+                }
+            }
+        }
+    }
+
+    private void copyAssets(String path, File dst) throws Exception {
+        String[] kids = ctx.getAssets().list(path);
+        if (kids == null || kids.length == 0) {
+            return;
+        }
+        for (String name : kids) {
+            String child = path + "/" + name;
+            String[] sub = ctx.getAssets().list(child);
+            File out = new File(dst, name);
+            if (sub != null && sub.length > 0) {
+                if (!out.isDirectory() && !out.mkdirs() && !out.isDirectory()) {
+                    throw new Exception("no storage");
+                }
+                copyAssets(child, out);
+            } else {
+                InputStream in = ctx.getAssets().open(child);
+                try {
+                    OutputStream os = new FileOutputStream(out);
+                    try {
+                        byte[] buf = new byte[32 * 1024];
+                        int n;
+                        while ((n = in.read(buf)) > 0) {
+                            os.write(buf, 0, n);
+                        }
+                        os.flush();
+                    } finally {
+                        try { os.close(); } catch (Throwable ignored) { }
+                    }
+                } finally {
+                    try { in.close(); } catch (Throwable ignored) { }
+                }
+            }
         }
     }
 
