@@ -232,21 +232,21 @@ for(const id of Object.keys(Q)){
    milestones in one .pic div), which is how a caption with a perfectly good picture above it got
    reported as an orphan. */
 function figTokens(en){
-  /* A figure is any of: a payload image, a class="svgfig" block, or an svg drawn straight into the
-     lecture file. The last one is how the photo lectures carry their diagrams - there is no svgfig
-     wrapper, so a count that looked only at classes reported every one of those captions as an
-     orphan. The label overlay on a card is an svg too, and it is not a figure. */
-  const out=[]; const re=/<img\b[^>]*data-f=[^>]*>|<svg\b[^>]*>|class="(svgfig|figcap)"|<table\b/gi; let m;
+  /* A figure is a figure element, not every tag that could hold one. The corpus wraps a payload
+     image in <div class="svgfig"> in some lectures and draws an svg straight into the block in
+     others, so counting the wrapper AND the image inside it made one picture look like two and
+     reported its caption as a missing one. One wrapper, one figure: after a svgfig opener the next
+     figure element inside it is the same figure. The card's label overlay (class="lblov") is a
+     layer on a picture, never a figure of its own. */
+  const out=[]; const re=/<div[^>]*class="svgfig"|<img\b[^>]*data-f=[^>]*>|<svg\b[^>]*>|class="figcap"|<table\b/gi; let m, skip=false;
   while((m=re.exec(en))){
     const raw=m[0];
-    if(/^<img/i.test(raw)){ out.push('fig'); continue; }
-    if(/^<table/i.test(raw)){ out.push('tbl'); continue; }
-    if(m[1]==='figcap'){ out.push('cap'); continue; }
-    if(m[1]==='svgfig'){ out.push('fig'); continue; }
-    if(/class="[^"]*lblov/.test(raw)) continue;                 /* the card's label layer */
-    const before=en.slice(Math.max(0,m.index-90),m.index);
-    if(/class="svgfig"[^>]*>\s*$/.test(before)) continue;        /* the svgfig block's own svg */
-    out.push('fig');                                            /* a diagram drawn inline */
+    if(/^<div/i.test(raw)){ out.push('fig'); skip=true; continue; }
+    if(/^<table/i.test(raw)){ out.push('tbl'); skip=false; continue; }
+    if(/^class="figcap"/i.test(raw)){ out.push('cap'); skip=false; continue; }
+    if(/^<svg/i.test(raw)&&/class="[^"]*lblov/.test(raw)) continue;
+    if(skip){ skip=false; continue; }
+    out.push('fig');
   }
   return out;
 }
