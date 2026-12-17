@@ -1,0 +1,218 @@
+# my-3go - one-shot Android clean-install validation of the pinned candidate APK.
+# Manual only (workflow_dispatch). Read-only token, no repository secrets, nothing built or published.
+# Artifacts: the screenshots and metadata.json only. No log files.
+name: android-offline-check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-offline-check
+  cancel-in-progress: false
+
+jobs:
+  offline-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      APK_URL: https://hassankmal52r5-crypto.github.io/my-3go/apk/my3-go-1.4.5-vc30.apk
+      APK_SHA256: 97cb7242163a9fb31de989b71a8b7e7c6543de0dedabe955ca107b1f8ad229ee
+      PKG: com.hassankmal52r5crypto.my3go
+      SDK: /usr/local/lib/android/sdk
+      IMG: system-images;android-34;google_apis;x86_64
+      ART: ${{ github.workspace }}/artifacts
+    steps:
+      - name: Prepare artifact folder
+        run: mkdir -p "$ART"
+
+      - name: Fetch the candidate and check its digest
+        run: |
+          curl -fsSL --retry 3 -o /tmp/candidate.apk "$APK_URL"
+          echo "$APK_SHA256  /tmp/candidate.apk" | sha256sum -c -
+          stat -c '%s' /tmp/candidate.apk > "$ART/apk-bytes.txt"
+
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          test -e /dev/kvm
+
+      - name: Install emulator packages with Google tooling
+        run: |
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" --install platform-tools emulator "$IMG" > /dev/null
+          echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -n my3go -k "$IMG" -d pixel_6 --force
+          echo "$SDK/emulator" >> "$GITHUB_PATH"
+          echo "$SDK/platform-tools" >> "$GITHUB_PATH"
+
+      - name: Boot the emulator
+        run: |
+          nohup emulator -avd my3go -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on > /tmp/emulator.out 2>&1 &
+          adb start-server
+          timeout 420 adb wait-for-device
+          for i in $(seq 1 140); do
+            if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then break; fi
+            sleep 3
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+
+      - name: Fresh install of the candidate
+        run: |
+          adb uninstall "$PKG" || true
+          adb install /tmp/candidate.apk
+          adb shell dumpsys package "$PKG" | grep -m1 -E 'versionCode' | tr -d '\r' > "$ART/installed-version.txt"
+
+      - name: Disable networking and prove it is off before the first launch
+        run: |
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell svc data disable
+          sleep 5
+          {
+            echo "airplane_mode_on=$(adb shell settings get global airplane_mode_on | tr -d '\r')"
+            echo "connectivity=$(adb shell dumpsys connectivity | grep -m1 'Active default network' | tr -d '\r')"
+            if adb shell ping -c 1 -W 3 8.8.8.8 > /dev/null 2>&1; then echo "ping_ip=REACHABLE"; else echo "ping_ip=blocked"; fi
+            if adb shell ping -c 1 -W 3 hassankmal52r5-crypto.github.io > /dev/null 2>&1; then echo "ping_host=REACHABLE"; else echo "ping_host=blocked"; fi
+          } | tee "$ART/network-state.txt"
+          test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = "1"
+          if adb shell ping -c 1 -W 3 8.8.8.8 > /dev/null 2>&1; then echo "network still reachable"; exit 1; fi
+          if adb shell ping -c 1 -W 3 hassankmal52r5-crypto.github.io > /dev/null 2>&1; then echo "network still reachable"; exit 1; fi
+
+      - name: Launch, drive to CT 1 and Radiobiology 1, capture content and figures
+        run: |
+          python3 - "$ART" <<'PY'
+          import hashlib, json, os, re, subprocess, sys, time, datetime
+          import xml.etree.ElementTree as ET
+
+          ART = sys.argv[1]
+          PKG = os.environ["PKG"]
+          shots = []
+          assertions = {}
+
+          def sh(*a, **kw):
+              return subprocess.run(list(a), capture_output=True, text=True, **kw)
+
+          def dump():
+              sh("adb", "shell", "uiautomator", "dump", "/sdcard/ui.xml")
+              sh("adb", "pull", "/sdcard/ui.xml", "/tmp/ui.xml")
+              try:
+                  return ET.parse("/tmp/ui.xml").getroot()
+              except Exception:
+                  return None
+
+          def visible_text(root):
+              if root is None:
+                  return ""
+              out = []
+              for n in root.iter("node"):
+                  for k in ("text", "content-desc"):
+                      v = n.get(k)
+                      if v:
+                          out.append(v)
+              return "\n".join(out)
+
+          def tap(pattern):
+              root = dump()
+              if root is None:
+                  return None
+              rx = re.compile(pattern, re.I)
+              for n in root.iter("node"):
+                  for k in ("text", "content-desc"):
+                      v = n.get(k) or ""
+                      if rx.search(v):
+                          b = [int(x) for x in re.findall(r"\d+", n.get("bounds", ""))]
+                          if len(b) == 4:
+                              sh("adb", "shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2))
+                              return v
+              return None
+
+          def shot(name, min_bytes=20000):
+              p = os.path.join(ART, name)
+              with open(p, "wb") as f:
+                  f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
+              data = open(p, "rb").read()
+              shots.append({"name": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+              if len(data) < min_bytes:
+                  raise SystemExit("screenshot %s is only %d bytes, looks blank" % (name, len(data)))
+              return p
+
+          def swipe():
+              sh("adb", "shell", "input", "swipe", "540", "1600", "540", "500", "300")
+              time.sleep(3)
+
+          def screen_text():
+              return visible_text(dump())
+
+          # first launch happens only after the network step passed
+          sh("adb", "shell", "am", "start", "-W", "-n", PKG + "/.MainActivity")
+          time.sleep(15)
+          home = screen_text()
+          assertions["home_has_subjects"] = bool(re.search(r"Radiobiology|CT", home))
+          assertions["home_not_error_screen"] = "تعذّر عرض الشاشة" not in home
+          shot("01-home.png")
+
+          for tag, subject, lecture, must in (
+              ("ct1", r"Basic CT Radiograph", r"Lecture 1|Introduction, Core Principles", r"CT"),
+              ("bio1", r"^Radiobiolog", r"Lecture 1|Radiobiology basics", r"cell|radiobiolog"),
+          ):
+              hit_subject = tap(subject)
+              time.sleep(4)
+              hit_lecture = tap(lecture)
+              time.sleep(14)
+              text = screen_text()
+              assertions[tag + "_subject_tap"] = hit_subject
+              assertions[tag + "_lecture_tap"] = hit_lecture
+              assertions[tag + "_not_error_screen"] = "تعذّر عرض الشاشة" not in text
+              assertions[tag + "_content_matched"] = bool(re.search(must, text, re.I)) if text else None
+              shot("02-" + tag + "-top.png")
+              swipe()
+              shot("03-" + tag + "-scroll1.png")
+              swipe()
+              shot("04-" + tag + "-scroll2.png")
+              sh("adb", "shell", "input", "keyevent", "KEYCODE_BACK")
+              time.sleep(3)
+              sh("adb", "shell", "input", "keyevent", "KEYCODE_BACK")
+              time.sleep(3)
+
+          version = open(os.path.join(ART, "installed-version.txt")).read().strip() if os.path.exists(os.path.join(ART, "installed-version.txt")) else ""
+          net = open(os.path.join(ART, "network-state.txt")).read().strip() if os.path.exists(os.path.join(ART, "network-state.txt")) else ""
+          apk_bytes = open(os.path.join(ART, "apk-bytes.txt")).read().strip() if os.path.exists(os.path.join(ART, "apk-bytes.txt")) else ""
+          meta = {
+              "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+              "apk_sha256": os.environ["APK_SHA256"],
+              "apk_bytes": apk_bytes,
+              "installed": version,
+              "network_state": net.splitlines(),
+              "assertions": assertions,
+              "screenshots": shots,
+          }
+          with open(os.path.join(ART, "metadata.json"), "w") as f:
+              json.dump(meta, f, indent=1)
+          for k, v in assertions.items():
+              print(k, "=", v)
+          if not all(assertions.get(k) is True for k in ("home_not_error_screen", "ct1_not_error_screen", "bio1_not_error_screen")):
+              raise SystemExit("the app showed its error screen instead of content")
+          PY
+
+      - name: Upload screenshots and metadata only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: android-offline-check
+          path: |
+            artifacts/02-*.png
+            artifacts/03-*.png
+            artifacts/04-*.png
+            artifacts/metadata.json
+            artifacts/network-state.txt
+            artifacts/installed-version.txt
+            artifacts/apk-bytes.txt
+          retention-days: 7
+          if-no-files-found: ignore
