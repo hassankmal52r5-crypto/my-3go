@@ -291,10 +291,17 @@
     + '.tblcard .tblgrp.g5 .tblgh{color:#9a3412}'
     + '.tblcard .tblgrp{border-radius:9px;margin:6px 8px}'
     + '.tblcard table.slidetbl.kv{width:100%}'
-    + 'table.slidetbl.wrap tbody td{white-space:normal}'
-    + 'table.slidetbl.wrap tbody td:first-child{white-space:nowrap}'
-    + 'table.slidetbl.wrap{min-width:0}'
-    + 'table.slidetbl.wrap thead th{white-space:normal}'
+    /* a rewritten table is laid out to the width it is given, never to the width of its text: fixed
+       layout plus a 100% width means it cannot overflow whatever column it lands in, and a long
+       definition wraps instead of being cut off at the card edge */
+    + 'table.slidetbl.wrap{table-layout:fixed;width:100%;min-width:0}'
+    + 'table.slidetbl.wrap tbody td,table.slidetbl.wrap thead th{white-space:normal;overflow-wrap:anywhere;word-break:break-word}'
+    + 'table.slidetbl.wrap tbody td:first-child{position:static;background:transparent;white-space:normal;width:34%}'
+    + 'table.slidetbl.wrap tbody tr{background-clip:padding-box}'
+    /* one continuous band per row: no sticky first cell painting a second shade, no divider */
+    + 'table.slidetbl.kv tbody td:first-child{position:static;background:transparent}'
+    + 'table.slidetbl.kv tbody td{border-left:0!important;border-right:0!important;background:transparent!important}'
+    + 'table.slidetbl.kv tbody tr{background-clip:padding-box}'
     + '.tblcard table.slidetbl.kv td{border:0;padding:7px 10px;vertical-align:top}'
     + '.tblcard table.slidetbl.kv td.kvk{font-weight:700;white-space:nowrap}'
     + '.tblcard table.slidetbl.kv td.kvv{text-align:right;font-variant-numeric:tabular-nums}'
