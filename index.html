@@ -280,7 +280,8 @@ min-width:0;width:100%;max-width:100%;box-sizing:border-box;unicode-bidi:plainte
    before this change has no .lbl-ar and no .cap-ar and keeps showing its English in both states. */
 .lblov .lbl-ar{display:none}
 .figimg{position:relative}
-.figimg .lbl-ar{display:none}.show-ar .figimg .lbl-en{display:none}.show-ar .figimg .lbl-ar{display:inline}.show-ar .lblov .lbl-en{display:none}.show-ar .lblov .lbl-ar{display:inline}
+.figimg .lbl-ar{display:none}.show-ar .figimg .lbl-en{display:none}.show-ar .figimg .lbl-ar{display:inline}
+.show-ar table.artbl{direction:rtl}.show-ar .lblov .lbl-en{display:none}.show-ar .lblov .lbl-ar{display:inline}
 .figcap .cap-ar{display:none}.show-ar .figcap .cap-en{display:none}.show-ar .figcap .cap-ar{display:block}
 .figcap{font-size:max(13px,.88em);color:var(--muted);margin:6px 2px 0;text-align:center;line-height:1.5}
 /* quiz */
@@ -882,7 +883,8 @@ function ans(sid,i){ if(qlock)return; const q=DATA[sid].quiz[qi]; q.sel=i;qlock=
 window.ans=ans;
 function nextQ(){qi++;qlock=false;render()}
 window.nextQ=nextQ;
-function restartQuiz(){qi=0;qscore=0;qmiss=[];qlock=false;DATA[cur].quiz.forEach(q=>delete q.sel);render()}
+function reseed(){QSEED=(function(){try{return (((Date.now()&0xffffffff)^((Math.random()*0xffffffff)|0))>>>0)||7}catch(e){return 12345}})()}
+function restartQuiz(){reseed();qi=0;qscore=0;qmiss=[];qlock=false;DATA[cur].quiz.forEach(q=>delete q.sel);render()}
 window.restartQuiz=restartQuiz;
 
 /* ---------- recall ---------- */
