@@ -64,6 +64,12 @@ jobs:
       - name: Bundle the served site, check it file for file, build the release APK
         run: bash android/build-apk.sh
 
+      - name: Run the Android unit tests against the staged bundle
+        run: cd android && gradle --no-daemon test
+        # These read the packaged assets, so they run after the staging step above: the lecture
+        # files, the serve() answers, and StagedCopyWinsTest - which changes a byte in the staged
+        # copy and asserts the page receives that byte rather than the bundled one.
+
       - name: Verify the signature and publish the digest
         run: |
           set -euo pipefail
