@@ -3275,7 +3275,7 @@ function jlUpdate(){if(!("serviceWorker" in navigator)||!navigator.onLine)return
 window.addEventListener("online",function(){jlNet();jlUpdate()});
 window.addEventListener("offline",jlNet);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)jlUpdate()});
-if("serviceWorker" in navigator){navigator.serviceWorker.addEventListener("controllerchange",function(){var k="jl_rl",t=+sessionStorage.getItem(k)||0,n=Date.now();if(n-t>30000){sessionStorage.setItem(k,n);location.reload()}})}
+if("serviceWorker" in navigator){(function(){var had=!!navigator.serviceWorker.controller;function busy(){try{var ae=document.activeElement;if(ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA"||ae.isContentEditable))return true;if(typeof qlock!=="undefined"&&qlock)return true;if(typeof tab!=="undefined"&&(tab==="quiz"||tab==="recall")){if((typeof qi!=="undefined"&&qi>0)||(typeof qscore!=="undefined"&&qscore>0)||(typeof ri!=="undefined"&&ri>0)||(typeof rshown!=="undefined"&&rshown))return true}}catch(e){}return false}function go(){var k="jl_rl",t=+sessionStorage.getItem(k)||0;if(Date.now()-t<30000)return;if(busy()){setTimeout(go,4000);return}try{sessionStorage.setItem(k,String(Date.now()))}catch(e){}location.reload()}navigator.serviceWorker.addEventListener("controllerchange",function(){if(had)go()})})()}
 jlNet();jlUpdate();
 </script>
 <script src="bossdef.js?v=1"></script>

@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-17T1004";
+const BUILD = "2026-12-17T1008";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
@@ -109,11 +109,12 @@ async function lookup(key) {
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => fill(c)).catch(() => {}).then(() => {
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (err) {}
-    /* first install (no active worker yet): activate at once so the app works offline immediately.
-       An UPDATE leaves the old worker in charge and waits, so the page can offer the new build and the
-       tap is what activates it. */
-    try { if (!self.registration.active) return self.skipWaiting(); } catch (err) { return self.skipWaiting(); }
-    return undefined;
+    /* Take over as soon as the new cache is full, on a first install and on an update alike. The fill
+       above has already finished, so the old cache is never dropped before there is something to serve.
+       On an update the page sees the controllerchange and reloads itself once (guarded, and deferred
+       while someone is mid-quiz), so a returning visitor lands on the new build instead of seeing the
+       previous one until every tab happens to close. */
+    try { return self.skipWaiting(); } catch (err) { return undefined; }
   }).catch(() => {}));
 });
 self.addEventListener("message", (e) => {

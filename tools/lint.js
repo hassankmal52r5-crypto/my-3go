@@ -232,19 +232,37 @@ CAP.filter(c=>c.kind==='bad'&&!capAllowed(c)).forEach(c=>add(c.lec,c.sec,c.card,
 for(const id of Object.keys(Q)){
   const L=Q[id];
   (L.sections||[]).forEach(s=>{
+    /* Hard, block by block, wherever a generated card landed: that is where a replacement can leave
+       a caption behind or take a figure without its caption, and it is what a deploy must not ship. */
     (s.blocks||[]).forEach((b,bi)=>{
       const en=String(b.en||'');
       const figs=(en.match(/class="(?:svgfig|pic)"/g)||[]).length;
       const tbls=(en.match(/<table\b/gi)||[]).length;
       const caps=(en.match(/class="figcap"/g)||[]).length;
       if(figs+tbls===caps) return;
-      /* Hard only where a generated card landed: that is where a replacement can leave a caption
-         behind or take a figure without its caption. Anywhere else the mismatch is a backlog,
-         reported as a warning count instead of failing the build. */
-      const hasGen=/data-f=\\?"[^"\\]*g_\d+\.webp/.test(en);
-      const detail='block has '+figs+' figure(s), '+tbls+' table(s) and '+caps+' caption(s)';
-      if(hasGen) add(id,s.id,bi,13,detail); else R13W.push({lec:id,sec:s.id,card:bi,figs,caps});
+      if(/data-f=\\?"[^"\\]*g_\d+\.webp/.test(en)) add(id,s.id,bi,13,'block has '+figs+' figure(s), '+tbls+' table(s) and '+caps+' caption(s)');
     });
+    /* Backlog, section by section: pair each caption with the figure or table it follows, in document
+       order, allowing a caption in the block after its figure. A caption under a table, or a caption
+       that opens the next block, is then not a spare, and what is left over is a real gap - a figure
+       with no caption, or a caption with nothing above it. */
+    const toks=[];
+    (s.blocks||[]).forEach((b,bi)=>{
+      const en=String(b.en||'');
+      [...en.matchAll(/class="(svgfig|pic|figcap)"|<table\b/gi)].forEach(m=>toks.push({p:m[1]||'tbl',bi}));
+    });
+    const figs=[],tbls=[]; let orphan=0;
+    for(const t of toks){
+      if(t.p==='svgfig'||t.p==='pic'){figs.push(t);continue;}
+      if(t.p==='tbl'){tbls.push(t);continue;}
+      const tb=tbls.find(x=>!x.done&&(x.bi===t.bi||x.bi===t.bi-1));
+      if(tb){tb.done=1;continue;}
+      let hit=null;
+      for(let i=figs.length-1;i>=0;i--){const f=figs[i];if(!f.done&&(f.bi===t.bi||f.bi===t.bi-1)){hit=f;break;}}
+      if(hit)hit.done=1; else orphan++;
+    }
+    const uncapt=figs.filter(f=>!f.done).length;
+    if(uncapt||orphan) R13W.push({lec:id,sec:s.id,figs:figs.length,caps:toks.filter(t=>t.p==='figcap').length,uncapt,orphan});
   });
 }
 /* R12 svg text attributes: a colour that landed in text-anchor, or an anchor word in fill. */
