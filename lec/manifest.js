@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-18T1245",
+ "build": "2026-12-18T2315",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -152,8 +152,8 @@ window.__LEC_MANIFEST={
    "secs": 10,
    "quiz": 9,
    "recall": 4,
-   "bytes": 113361,
-   "h": "604152"
+   "bytes": 121617,
+   "h": "1c59c3"
   },
   {
    "id": "ct5",
@@ -165,8 +165,8 @@ window.__LEC_MANIFEST={
    "secs": 10,
    "quiz": 13,
    "recall": 4,
-   "bytes": 388559,
-   "h": "8cf617"
+   "bytes": 392875,
+   "h": "ca7865"
   },
   {
    "id": "bio1",
@@ -399,8 +399,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 13,
    "recall": 8,
-   "bytes": 26032,
-   "h": "9fcaab"
+   "bytes": 54084,
+   "h": "46536f"
   },
   {
    "id": "photo2",
@@ -412,8 +412,8 @@ window.__LEC_MANIFEST={
    "secs": 9,
    "quiz": 16,
    "recall": 8,
-   "bytes": 35414,
-   "h": "1a564e"
+   "bytes": 77027,
+   "h": "b569ae"
   },
   {
    "id": "photo3",
@@ -594,8 +594,8 @@ window.__LEC_MANIFEST={
    "secs": 8,
    "quiz": 20,
    "recall": 8,
-   "bytes": 43808,
-   "h": "c6e4d3"
+   "bytes": 58881,
+   "h": "3db2f3"
   },
   {
    "id": "tech5",
@@ -659,8 +659,8 @@ window.__LEC_MANIFEST={
    "secs": 6,
    "quiz": 20,
    "recall": 8,
-   "bytes": 34947,
-   "h": "b321ed"
+   "bytes": 64988,
+   "h": "deae82"
   },
   {
    "id": "tech10",
@@ -669,11 +669,11 @@ window.__LEC_MANIFEST={
    "file": "lec/tech-10.js",
    "title": "Chest anatomy",
    "slides": 43,
-   "secs": 8,
+   "secs": 17,
    "quiz": 23,
    "recall": 9,
-   "bytes": 47991,
-   "h": "58d1b4"
+   "bytes": 73354,
+   "h": "0cf90f"
   },
   {
    "id": "tech11",
@@ -750,8 +750,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 18,
    "recall": 8,
-   "bytes": 39828,
-   "h": "c3068b"
+   "bytes": 84389,
+   "h": "58bab7"
   },
   {
    "id": "tech17",
@@ -763,8 +763,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 13,
    "recall": 8,
-   "bytes": 45028,
-   "h": "c4611f"
+   "bytes": 95030,
+   "h": "e5fe43"
   },
   {
    "id": "tech18",
@@ -776,8 +776,8 @@ window.__LEC_MANIFEST={
    "secs": 9,
    "quiz": 19,
    "recall": 8,
-   "bytes": 57343,
-   "h": "445da2"
+   "bytes": 84421,
+   "h": "73fad4"
   },
   {
    "id": "tech19",
@@ -807,13 +807,3 @@ window.__LEC_MANIFEST={
   }
  ]
 };
-
-
-
-
-
-
-
-
-
-
