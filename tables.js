@@ -8,6 +8,35 @@
    notes, quiz, recall and the lock are untouched. */
 (function () {
   var TBL = {
+    /* bio-01 section bio1_2: the five levels of body composition, as five independent lists.
+       The slide's columns do not correspond to each other - an element is not "with" a tissue - so
+       they are printed as headed blocks and never as a grid of rows. The lecture counts five levels
+       (atomic, molecular, cellular, tissue-system, whole body), so the fifth is here too: the chart
+       said it with a silhouette, the table says it in words. Arabic headings come from bio-01's own
+       Arabic prose (الذري / الجزيئي / الخلوي / الأنسجة والأجهزة / الجسم كله). */
+    bio1: [
+      {
+        f: "bio1n_01.webp",
+        groups: [
+          { h: "Atomic", ha: "الذري", items: ["N, Ca, P, K, Na, Cl", "H", "C", "O"] },
+          { h: "Molecular", ha: "الجزيئي", items: ["Lipid", "Water", "Proteins", "Glycogen", "Minerals"] },
+          { h: "Cellular", ha: "الخلوي", items: ["Adipocytes", "Cells", "Extracellular fluid", "Extracellular solids"] },
+          { h: "Tissue-system", ha: "الأنسجة والأجهزة", items: ["Adipose tissue", "Skeletal muscle", "Visceral organs and residual", "Skeleton"] },
+          { h: "Whole body", ha: "الجسم كله", items: ["the body itself, the four levels above taken together"], ia: ["الجسم كله، المستويات الأربعة اللي فوقه مجتمعة"] }
+        ],
+        ar: [
+          "المستوى الذري: العناصر، وهي النيتروجين والكالسيوم والفوسفور والبوتاسيوم والصوديوم والكلور، ثم الهيدروجين والكربون والأكسجين.",
+          "المستوى الجزيئي: الدهون والمية والبروتينات والجلايكوجين والمعادن.",
+          "المستوى الخلوي: الخلايا الدهنية والخلايا، والسائل خارج الخلوي والمواد الصلبة خارج الخلوية.",
+          "مستوى الأنسجة والأجهزة: النسيج الدهني والعضلات الهيكلية والأعضاء الحشوية والباقي والعضم.",
+          "المستوى الخامس الجسم كله: المستويات الأربعة اللي فوقه مجتمعة."
+        ],
+        cap: {
+          en: "The five levels of body composition, each a list of its own: the elements the body is built from, the compounds those elements form, the cells those compounds make up, the tissue systems those cells build, and the body those systems make.",
+          ar: "مستويات تركيب الجسم الخمسة، وكل مستوى ليه ليسته لوحده: العناصر اللي الجسم مبني منها، والمركبات اللي العناصر دي بتكوّنها، والخلايا اللي المركبات دي بتبنيها، والأنسجة والأجهزة اللي الخلايا دي بتكوّنها، والجسم كله اللي بيجمعهم."
+        }
+      }
+    ],
     bio3: [
       {
         f: "bio3n_01.webp", slide: 7,
@@ -215,6 +244,17 @@
     + 'table.slidetbl tbody tr.alt td{background:#f8f6ff}'
     + 'table.slidetbl tbody td:first-child{font-weight:600;color:#3b2a6b}'
     + 'table.slidetbl tbody td+td{font-variant-numeric:tabular-nums}'
+    + '.tblcard .tblgroups{padding:0}'
+    + '.tblcard .tblgrp{padding:9px 12px;border-top:1px solid #ece9f8}'
+    + '.tblcard .tblgrp:first-child{border-top:0}'
+    + '.tblcard .tblgh{font-size:12.5px;font-weight:700;color:#3b2a6b;letter-spacing:.2px;margin-bottom:3px}'
+    + '.tblcard .tblgh .gh-ar{display:none}'
+    + '.tblcard .tblgl.gl-ar{display:none;direction:rtl;text-align:right}'
+    + '.show-ar .tblcard .tblgl.gl-ar{display:block}'
+    + '.show-ar .tblcard .tblgrp.bi .tblgl.gl-en{display:none}'
+    + '.show-ar .tblcard .tblgh .gh-en{display:none}'
+    + '.show-ar .tblcard .tblgh .gh-ar{display:block}'
+    + '.tblcard .tblgl{font-size:13px;line-height:1.6;color:#1f2937}'
     + '.tblcard .tblnotes{padding:8px 12px 10px;font-size:11.5px;color:#6b7280;line-height:1.6;border-top:1px solid #ece9f8;background:#fcfbff}'
     + '.tblcard .tblnotes div+div{margin-top:2px}'
     + '@media (max-width:600px){'
@@ -272,6 +312,30 @@
   function card(e) {
     var h = '<div class="tblcard" dir="ltr">';
     if (e.title) h += '<div class="tblttl">' + e.title + '</div>';
+    /* a grouped entry is four or more independent lists, each under its own heading. It is not a
+       grid: the columns of the slide do not correspond to each other, and printing them as rows
+       would pair an element with a tissue that has nothing to do with it. */
+    if (e.groups && e.groups.length) {
+      h += '<div class="tblgroups">';
+      for (var g = 0; g < e.groups.length; g++) {
+        var grp = e.groups[g];
+        h += '<div class="tblgrp' + (grp.ia ? ' bi' : '') + '"><div class="tblgh">' + (grp.ha ? '<span class="gh-en">' + grp.h + '</span><span class="gh-ar">' + grp.ha + '</span>' : grp.h) + '</div>'
+          + '<div class="tblgl gl-en">' + grp.items.join(' &middot; ') + '</div>'
+          + (grp.ia ? '<div class="tblgl gl-ar">' + grp.ia.join(' &middot; ') + '</div>' : '')
+          + '</div>';
+      }
+      h += '</div>';
+      if (e.ar && e.ar.length) {
+        h += '<div class="tblarb">';
+        for (var ga = 0; ga < e.ar.length; ga++) h += '<div>' + e.ar[ga] + '</div>';
+        h += '</div>';
+      }
+      h += '</div>';
+      if (e.cap) {
+        h += '<div class="figcap"><span class="cap-en">' + e.cap.en + '</span><span class="cap-ar">' + e.cap.ar + '</span></div>';
+      }
+      return h;
+    }
     var labels = e.labels || e.head.map(strip);
     h += '<div class="tblscroll"><table class="slidetbl' + (e.minw ? ' wide' : '') + '"' + (e.minw ? ' style="min-width:' + e.minw + 'px"' : '') + '><thead><tr>';
     for (var i = 0; i < e.head.length; i++) h += '<th>' + e.head[i] + '</th>';
@@ -289,8 +353,14 @@
       for (var n = 0; n < e.notes.length; n++) h += '<div>' + e.notes[n] + '</div>';
       h += '</div>';
     }
-    /* a table ships as the table and nothing else: no Arabic box beneath it. The row-by-row
-       explanations stay in WHY for the tap-a-row panel, they are just not printed under the table. */
+    /* an entry that carries its own Arabic lines prints them in the box under the table, which is
+       hidden until the section's language toggle is on. An entry without them ships as the table
+       alone: the row-by-row explanations stay in WHY for the tap-a-row panel. */
+    if (e.ar && e.ar.length) {
+      h += '<div class="tblarb">';
+      for (var a = 0; a < e.ar.length; a++) h += '<div>' + e.ar[a] + '</div>';
+      h += '</div>';
+    }
     h += '</div>';
     /* the typeset table is live text, so it cannot zoom; the slide it came from can: the caption
        opens the original crop in the same full-screen viewer the figures use */
