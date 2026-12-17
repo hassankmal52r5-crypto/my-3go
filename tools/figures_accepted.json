@@ -706,18 +706,19 @@
    "figid": "np6_1",
    "lecture": "np-06",
    "card": "np6_1",
-   "key": null,
-   "state": "accepted-unwired",
+   "key": "np6g_1.webp",
+   "state": "wired",
    "provenance": "generated",
    "reason": "label layer supplied as svg, no text in the image",
-   "pack": null,
+   "pack": "figs3_np.js",
    "bytes": null,
    "size": "1500x900",
    "labels": {
     "en": "np6-1-labels-en.svg",
     "ar": "np6-1-labels-ar.svg"
    },
-   "source": "figpack-np-ct-e9849682.zip"
+   "source": "figpack-np-ct-e9849682.zip",
+   "wired": "2026-12-18T3445"
   },
   {
    "figid": "np6_2",
@@ -842,18 +843,19 @@
    "figid": "np12_2",
    "lecture": "np-12",
    "card": "np12_2",
-   "key": null,
-   "state": "accepted-unwired",
+   "key": "np12g_2.webp",
+   "state": "wired",
    "provenance": "generated",
    "reason": "label layer supplied as svg, no text in the image",
-   "pack": null,
+   "pack": "figs3_np.js",
    "bytes": null,
    "size": "1500x800",
    "labels": {
     "en": "np12-2-labels-en.svg",
     "ar": "np12-2-labels-ar.svg"
    },
-   "source": "figpack-np-ct-e9849682.zip"
+   "source": "figpack-np-ct-e9849682.zip",
+   "wired": "2026-12-18T3445"
   }
  ]
 }
