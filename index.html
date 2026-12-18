@@ -928,18 +928,29 @@ function blockHtml(b,sid,i){
    if(isProse(n)){pros.push(j);continue}
    if(n.tagName.toLowerCase()==="table"||blkIsFig(n))break;
   }
+  /* Which English paragraphs an Arabic piece can belong to: a p, ul or ol that is a paragraph and
+     not a heading or a figure caption. A heading carries no explanation of its own, and a caption
+     line is the figure's, not the block's. */
+  const isPara=n=>{
+   if(!isProse(n))return false;
+   if(/^(ul|ol)$/i.test(n.tagName))return true;
+   const t=(n.textContent||"").replace(/\s+/g," ").trim();
+   if(/^(figs?|figures?|tables?|slides?|plates?)\b\.?/i.test(t))return false;
+   return t.length>=40&&/[.؟!:]$/.test(t);
+  };
+  const paras=pros.filter(function(j){return isPara(kids[j])});
   /* An authored split: piece i sits straight under paragraph i, extra pieces follow in order under
-     the last paragraph. A block whose Arabic is one string, or that already carries an inline .arb
-     of its own, takes the single-box path below and is not touched. */
-  if(arList.length>1&&pros.length>1&&!inner){
+     the last paragraph. The pieces only land if they number exactly the paragraphs, so a split that
+     does not line up falls back to the single box instead of shifting every piece by one. A block
+     whose Arabic is one string, or that already carries an inline .arb of its own, is not touched. */
+  if(arList.length>1&&arList.length===paras.length&&!inner){
    const placed={};
    for(let k=0;k<arList.length;k++){
     if(!String(arList[k]||"").trim())continue;
-    const pi=Math.min(k,pros.length-1);
     const holder=document.createElement("div");holder.className="arb";holder.innerHTML=arList[k];
-    const after=placed[pi]?placed[pi].nextSibling:kids[pros[pi]].nextSibling;
+    const after=placed[k]?placed[k].nextSibling:kids[paras[k]].nextSibling;
     if(after)box.insertBefore(holder,after); else box.appendChild(holder);
-    placed[pi]=holder;
+    placed[k]=holder;
    }
    return open+box.innerHTML+"</div>";
   }
