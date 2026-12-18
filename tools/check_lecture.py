@@ -40,6 +40,56 @@ def load_lec(path):
     return m.group(1), json.loads(m.group(2))
 
 
+CAP_START = re.compile(r"(?i)^(fig(ure)?s?\b|source\b|legend\b|from\s+[A-Z])")
+
+
+def caption_words(page):
+    """The words a source page's figure captions carry, and nothing else.
+
+    Narrow on purpose. Two shapes count: a line that opens with Fig/Figure/Source/Legend, and the
+    first text block whose top edge sits within 40pt below an image block. A caption is written from
+    the figure, so its wording drifts from the PDF's own caption by design; body prose does not, and
+    no line that carries body prose is exempted.
+    """
+    out = set()
+    try:
+        d = page.get_text("dict")
+    except Exception:
+        return out
+    blocks = d.get("blocks") or []
+    # The page's body size: the most common span size on it. A caption is set smaller than the body;
+    # a title or a logo's strapline is not, so this keeps a big line under a logo out of the exemption.
+    sizes = {}
+    for blk in blocks:
+        for ln in blk.get("lines") or []:
+            for sp in ln.get("spans") or []:
+                sz = round(float(sp.get("size") or 0), 1)
+                n = len((sp.get("text") or "").strip())
+                if n:
+                    sizes[sz] = sizes.get(sz, 0) + n
+    body = max(sizes, key=sizes.get) if sizes else 0
+    for i, blk in enumerate(blocks):
+        if blk.get("type") == 1:
+            bottom = blk.get("bbox", (0, 0, 0, 0))[3]
+            for nb in blocks[i + 1:i + 3]:
+                if nb.get("type") != 0:
+                    continue
+                if 0 <= nb.get("bbox", (0, 0, 0, 0))[1] - bottom <= 40:
+                    top = 0
+                    for ln in nb.get("lines") or []:
+                        for sp in ln.get("spans") or []:
+                            top = max(top, float(sp.get("size") or 0))
+                    if body and top and top < body:
+                        for ln in nb.get("lines") or []:
+                            out.update(words("".join(sp.get("text", "") for sp in ln.get("spans") or [])))
+                break
+    for line in page.get_text().split("\n"):
+        s = line.strip()
+        if s and CAP_START.match(s):
+            out.update(words(s))
+    return out
+
+
 def words(t):
     t = t.lower().replace("ﬁ", "fi").replace("ﬂ", "fl").replace("\u2019", "'").replace("\u2018", "'")
     t = re.sub(r"<[^>]+>", " ", t)
@@ -110,6 +160,13 @@ def main():
             if re.fullmatch(r"(?i)cont[\s.\u2026]*|contd[\s.\u2026]*|continued[\s.\u2026]*", ln.strip()):
                 furniture.update(words(ln))
         page_words = Counter(w for w in words(raw) if w not in furniture)
+        # A figure caption in the source is not body prose: the deck writes its captions from the
+        # figure, so a corrected caption no longer carries the PDF's old caption words, and the page
+        # would read as missing words that no lecture is supposed to have. Exempt the source's own
+        # caption lines, narrowly: a line that opens Fig/Figure/Source/Legend, or the first text block
+        # that sits directly under an image. Body prose is never exempted.
+        for w in caption_words(page):
+            page_words.pop(w, None)
         page_words.pop(str(n), None)   # the page number is furniture, whatever else the page uses
         # the page number appears twice on a page that also uses it as a value: drop one occurrence
         if page_words.get(str(n)):
