@@ -2510,17 +2510,11 @@ function tbBuildable(lid,pool){
  if(tbBuildable.m[key])return tbBuildable.m[key];
  const out=pool.filter(function(c){return c.lid===lid&&tbMake(c,pool)});
  tbBuildable.m[key]=out;return out}
-/* A round must open with at least TB_MIN questions. If a lecture cannot fill that from its own cards
-   after the drop rules, it borrows buildable questions from other lectures of the same subject that
-   share a topic word with it. Below TB_MIN the round says so instead of pretending to be a Boss. */
+/* A round must open with at least TB_MIN questions, and every question in it is one of the lecture's
+   own cards: a Boss round never borrows a question from another lecture, however short that leaves
+   the round. */
 window.labTbBoss=function(lid){if((st(lid).quizBest||0)<TB_OPEN)return;const sj=lid.replace(/\d+$/,"");const pool=tbSubjPool(sj);
- let mine=tbBuildable(lid,pool).slice();
- if(mine.length<TB_MIN){
-  const lw={};mine.forEach(function(c){const W=tbTopicWords(c.f+" "+c.b);for(const w in W)lw[w]=1});
-  const share=function(c){const W=tbTopicWords(c.f+" "+c.b);for(const w in W)if(lw[w])return true;return false};
-  const others=pool.filter(function(c){return c.lid!==lid&&share(c)}).slice(0,60).filter(function(c){return tbMake(c,pool)});
-  mine=mine.concat(others);
- }
+ const mine=tbBuildable(lid,pool).slice();
  const picked=tbPickW(mine.map(function(c){return {c:c,w:1}}),TB_N).map(function(c){return c});
  const items=picked.map(c=>tbMake(c,pool)).filter(Boolean);
  TB={boss:1,lid:lid,it:items,k:0,score:0,ans:null,done:false,short:items.length<TB_MIN};render();window.scrollTo(0,0)};
@@ -2536,7 +2530,7 @@ window.labLecTb=function(lid){
  const forgot=Object.keys(z.tbw||{}).filter(k=>k.split("|")[0]===lid&&z.tbw[k]>0).length;
  const L=builtLecs(lid.replace(/\d+$/,"")),nx=L[L.indexOf(lid)+1];
  const _pool=tbSubjPool(lid.replace(/\d+$/,""));
- const n=Math.min(TB_N,_pool.filter(c=>c.lid===lid).length);
+ const n=Math.min(TB_N,tbBuildable(lid,_pool).length);
  const nb=tbBuildable(lid,_pool).length;
  if(nb<3)return `<div class="card center" dir="rtl"><div style="font-size:48px">👹</div><h3 style="margin:6px 0">البوس: اشرحها بدماغك</h3>
  <div class="fb bad" dir="rtl">البوس مش جاهز للمحاضرة دي: مافيش غير ${nb} سؤال ممكن يتبني من غير شرح غلط. مش هنفتح جولة ناقصة.</div></div>`;
