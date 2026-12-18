@@ -938,7 +938,11 @@ function blockHtml(b,sid,i){
    if(/^(figs?|figures?|tables?|slides?|plates?)\b\.?/i.test(t))return false;
    return t.length>=40&&/[.؟!:]$/.test(t);
   };
-  const paras=pros.filter(function(j){return isPara(kids[j])});
+  /* A split may cross a figure or a table: the paragraph after it is still a paragraph with its own
+     piece. The single-box path keeps its old rule and stops at the first figure or table. */
+  const prosAll=[];
+  for(let j=0;j<kids.length;j++){ if(isProse(kids[j]))prosAll.push(j); }
+  const paras=prosAll.filter(function(j){return isPara(kids[j])});
   /* An authored split: piece i sits straight under paragraph i, extra pieces follow in order under
      the last paragraph. The pieces only land if they number exactly the paragraphs, so a split that
      does not line up falls back to the single box instead of shifting every piece by one. A block
