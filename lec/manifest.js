@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-18T1120",
+ "build": "2026-12-18T1125",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -228,8 +228,8 @@ window.__LEC_MANIFEST={
    "secs": 16,
    "quiz": 15,
    "recall": 6,
-   "bytes": 138370,
-   "h": "b71b86",
+   "bytes": 137676,
+   "h": "3ee59d",
    "rejected": [
     "bio1g_cycle.webp",
     "bio1g_mitosis.webp",
@@ -256,8 +256,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 16,
    "recall": 6,
-   "bytes": 42974,
-   "h": "7e4b29",
+   "bytes": 42866,
+   "h": "e7825c",
    "rejected": [
     "bio2n_01.webp",
     "bio2n_02.webp",
@@ -338,8 +338,8 @@ window.__LEC_MANIFEST={
    "secs": 12,
    "quiz": 8,
    "recall": 11,
-   "bytes": 186894,
-   "h": "af409c",
+   "bytes": 186025,
+   "h": "4e14ad",
    "packs": [
     "figs_lec_shared.js",
     "figs_lec_np1.js"
@@ -508,8 +508,8 @@ window.__LEC_MANIFEST={
    "secs": 8,
    "quiz": 8,
    "recall": 10,
-   "bytes": 296796,
-   "h": "17c08f",
+   "bytes": 296530,
+   "h": "1b75eb",
    "packs": [
     "figs_lec_np10.js"
    ],
