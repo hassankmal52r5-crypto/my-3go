@@ -889,7 +889,12 @@ function blkIsFig(n){
  return /(^|\s)(svgfig|pic|fig-en|fig-ar|letlab|figframe|figimg|fig)(\s|$)/.test(n.className||"");
 }
 function blockHtml(b,sid,i){
- const en=b.en||"", ar=b.ar||"";
+ const en=b.en||"";
+ /* The Arabic of a block is either one string, which keeps the single box it has always had, or an
+    authored split: a list with one piece per English paragraph, piece i printed under paragraph i
+    and any extra pieces in order under the last paragraph. English never moves. */
+ const arList=Array.isArray(b.ar)?b.ar.map(function(x){return x==null?"":String(x)}):[String(b.ar||"")];
+ const ar=arList.join(" ");
  const open='<div class="blk" data-bid="'+sid+'-'+i+'">';
  if(!ar.trim())return open+en+"</div>";
  try{
@@ -916,13 +921,29 @@ function blockHtml(b,sid,i){
      with no English prose above its figure or table has nothing for the box to explain, so no box
      renders. */
   const isProse=n=>n&&n.nodeType===1&&/^(p|ul|ol)$/i.test(n.tagName);
-  let anchor=-1;
+  const pros=[];
   for(let j=0;j<kids.length;j++){
    const n=kids[j];
    if(n.nodeType!==1)continue;
-   if(isProse(n)){anchor=j;continue}
+   if(isProse(n)){pros.push(j);continue}
    if(n.tagName.toLowerCase()==="table"||blkIsFig(n))break;
   }
+  /* An authored split: piece i sits straight under paragraph i, extra pieces follow in order under
+     the last paragraph. A block whose Arabic is one string, or that already carries an inline .arb
+     of its own, takes the single-box path below and is not touched. */
+  if(arList.length>1&&pros.length>1&&!inner){
+   const placed={};
+   for(let k=0;k<arList.length;k++){
+    if(!String(arList[k]||"").trim())continue;
+    const pi=Math.min(k,pros.length-1);
+    const holder=document.createElement("div");holder.className="arb";holder.innerHTML=arList[k];
+    const after=placed[pi]?placed[pi].nextSibling:kids[pros[pi]].nextSibling;
+    if(after)box.insertBefore(holder,after); else box.appendChild(holder);
+    placed[pi]=holder;
+   }
+   return open+box.innerHTML+"</div>";
+  }
+  const anchor=pros.length?pros[pros.length-1]:-1;
   /* No English prose above the figure: the box has nowhere to sit under a paragraph, and the
      placement is not ruled on yet, so it keeps the place it had - above a trailing figure run, or
      at the end of the block. Dropping it here would take the figure's Arabic off the card before
@@ -3386,7 +3407,7 @@ function srchRows(subj){
   (d.sections||[]).forEach(function(sec){
    (sec.blocks||[]).forEach(function(b,bi){
     var en=srchTxt(b.en);
-    if(en)rows.push({lid:lid,li:li,k:"learn",sec:sec.id,b:bi,qi:-1,t:en,ar:srchTxt(b.ar),head:srchTxt(sec.title_en)||"Section",lab:"Notes"});
+    if(en)rows.push({lid:lid,li:li,k:"learn",sec:sec.id,b:bi,qi:-1,t:en,ar:srchTxt([].concat(b.ar==null?"":b.ar).join(" ")),head:srchTxt(sec.title_en)||"Section",lab:"Notes"});
    });
    (sec.terms||[]).forEach(function(t){
     rows.push({lid:lid,li:li,k:"learn",sec:sec.id,b:-1,qi:-1,t:srchTxt(t[0])+" - "+srchTxt(t[1]),ar:srchTxt(t[2]),head:srchTxt(sec.title_en)||"Section",lab:"Term"});

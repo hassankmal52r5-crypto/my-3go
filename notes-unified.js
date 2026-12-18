@@ -104,7 +104,7 @@
     E.forEach(function (b) {
       if (b.h) h += '<h3 class="ph">' + esc(b.h) + '</h3>';
       else if (b.p) h += '<p class="pp">' + refs(b.p) + '</p>';
-      else if (b.ar) h += '<div class="naar" lang="ar" dir="rtl">' + esc(b.ar) + '</div>';
+      else if (b.ar) h += '<div class="naar" lang="ar" dir="rtl">' + esc([].concat(b.ar).join(' ')) + '</div>';
     });
     h += '</div>';
     h += savedBlock();
