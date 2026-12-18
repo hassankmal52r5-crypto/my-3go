@@ -608,12 +608,14 @@ function subjProgress(subj){
 /* The version line on the home screen: the installed package when the app runs inside the APK,
    otherwise the version this copy of the site is serving. Never a hardcoded string. */
 window.__VERCACHE='';
-function verText(){try{var n=window.My3goNative;if(n&&typeof n.version==='function'){var v=n.version();if(v)return v;}}catch(e){}return window.__VERCACHE||'';}
+function stampShort(b){var m=/(\d{2})(\d{2})$/.exec(String(b||''));return m?m[1]+':'+m[2]:'';}
+function verText(){var s=stampShort(window.__STAMP);var t='';try{var n=window.My3goNative;if(n&&typeof n.version==='function'){t=n.version()||'';}}catch(e){}
+ if(!t)t=window.__VERCACHE||'';if(!t)return '';return s?t+' · '+s:t;}
 function verHtml(){var v=verText();if(!v)return '';
  return '<span id="verline" style="opacity:.8;font-size:11.5px">'+v+'</span><span id="versep"> · </span>';}
-(function(){try{if(verText())return;}catch(e){}
+(function(){
  fetch('build.json?r='+Date.now(),{cache:'no-store'}).then(function(r){return r&&r.ok?r.json():null}).then(function(j){
-  if(!j)return;var v=(j.versionName||'')+(j.versionCode!==undefined?' · build '+j.versionCode:'');
+  if(!j)return;window.__STAMP=j.build||'';var v=(j.versionName||'')+(j.versionCode!==undefined?' · build '+j.versionCode:'');
   if(v){window.__VERCACHE=v;try{if(typeof render==='function')render()}catch(e){}}}).catch(function(){});})();
 function headerHome(){ try{hdr.removeAttribute("data-subj");document.body.removeAttribute("data-subj")}catch(e){} hdr.innerHTML=`<div class="hrow"><h1>My 3go</h1><span><button class="tourbtn" onclick="pomoOpen()" aria-label="pomodoro">${ic("tomato")}</button> <button class="tourbtn" onclick="tourStart()">؟ جولة</button></span></div><p>${verHtml()}Semester 1 · Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span></p>`; }
 function headerSubj(sid){ const d=DATA[sid]; const subj=sid.replace(/\d+$/,''); try{hdr.setAttribute("data-subj",subj);document.body.setAttribute("data-subj",subj)}catch(e){} const nsec=(d.sections||[]).length, nsl=Number(d.slides)>0?Number(d.slides):nsec; hdr.innerHTML=`<button class="back" onclick="goSubj('${subj}')">&#8592; Lectures</button><div class="hrow"><h1>${d.name}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0"><span style="min-width:0;overflow-wrap:anywhere">${d.lec}</span><span dir="rtl" style="flex:0 0 auto;background:#fff;color:#5b3fa8;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:700;white-space:nowrap">${nsl} سلايد · ${nsec} سكشن</span></p>`; }
