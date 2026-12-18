@@ -67,6 +67,118 @@ python3 tools/check_lecture.py bio-04.pdf lec/bio-04.js --skip 1,2,4,32
 Skippable, and only these, each listed in the file's `skipped` array: title page, prepared-by,
 objectives, contents, references, thank-you / END.
 
+## The deploy chain: `tools/deploy.sh`
+
+There is one way a build is stamped and pushed, and this is it. There is no list to run by hand
+and no gate that lives only in this README: a gate that is not in the chain is a gate that ran
+when someone remembered, which is how builds 1412 and 1426 went out with five labels painted
+outside their canvas.
+
+```
+tools/deploy.sh 2026-12-18T0930 [--no-push] [--allow-backlog] [--require-pdfs] [--archive F]
+```
+
+`set -e` stops the run at the first non-zero gate, and the build stamp, the commit and the push
+all come after every gate has passed. The order is the order below, and it is the only place the
+order is written down:
+
+| # | gate | what it refuses |
+|---|------|-----------------|
+| 1 | `tools/rechunk_packs.py` | packs that do not re-cut cleanly from their own bytes |
+| 2 | `tools/gate_archive.js --tree` | any `.js` in the working copy, or in an incoming archive, that does not parse |
+| 2b | `tools/gate_package.js` | a package whose `lec/*.js` would drop a section, drop a live prose block, change text it did not declare, or carry a lecture file it did not declare |
+| 3 | `tools/gate_inline.py` | an inline `<script>` block in `index.html` that does not parse |
+| 4 | `tools/gate_keys.js` | a figure key a lecture asks for that no pack defines, a wired figure with no wired record, a label layer with no text, a map entry that resolves to nothing |
+| 5 | `tools/check_figs.py` | a figure assigned from another key, a crop shadow, an unbumped change |
+| 6 | `tools/gate_edges.js` | a label painted outside its canvas |
+| 7 | `tools/gate_pics.js` | a payload whose recorded heading is gone from the lecture |
+| 8 | `tools/gate_lectures.py` | a lecture that fails `check_lecture.py`: shape for all 54, source PDF for every lecture mapped in `tools/sources.json` |
+| 9 | `tools/set_build.js` | nothing - it writes the stamp. `MY3GO_DEPLOY=1` is set by `deploy.sh` and by nothing else, so the stamp cannot be moved without a gate run |
+| 10 | `tools/gate_stamp.js` | two files naming different builds, or a shipped file setting a build number of its own |
+
+`tools/gate_build.js` is not in the chain. It reads the served site, so it can only answer after
+the push, which is useless as a gate; the check it makes - the build strings must agree - is made
+before the push by `gate_stamp.js`, and `deploy.sh` runs `gate_build.js` after the push as a
+verifier that nothing depends on.
+
+A verdict and an exit code are one decision. Every gate computes both from the same list of
+checks, and the last line it prints is that list. `gate_keys.js` used to print `GATE PASS` while
+exiting 1, because the pass line counted two of its five checks and the exit code counted all
+five; if you add a check, add it to the list the verdict is computed from.
+
+## Incoming packages: `tools/gate_package.js`
+
+A lane that ships a `lec/*.js` file can rebuild the file around its own cards instead of inserting
+its cards into the live file. One did: its package carried 12 sections against a live file the lane
+believed had 27, and applying it would have deleted sections and most of the lecture's prose. It was
+caught by a person diffing against live, which is not a gate. This is the gate.
+
+Every package that carries a `lec/*.js` file is checked against the live file, before it is applied:
+
+1. **sections must not decrease.** A package may add a section; it may never drop one.
+2. **every live prose block must still be present**, matched on the block's own text, not on "the
+   section still exists". A block that is gone is named by section and index.
+3. **a text change must be declared, and it must be inside a figure or its caption.** The prose of a
+   block (everything outside `<div class="pic">` / `<div class="svgfig">` and `<span class="cap-en">`
+   / `<span class="cap-ar">`) must be byte-identical to live. Prose never changes through a package,
+   even a declared one.
+4. **every lec file in the package must be named in the package's own apply list.** A file present
+   but undeclared is a file nobody reviewed. No apply list at all fails outright.
+
+The package declares itself with `apply.txt`, one repo-relative path per line (`#` starts a comment):
+
+```
+lec/tech-15.js
+```
+
+or `apply.json`, which also carries the declared changes:
+
+```json
+{"files": ["lec/tech-15.js"],
+ "changes": [{"lecture": "tech15", "section": "tech15_1", "block": 1, "reason": "figure caption"}]}
+```
+
+With `apply.txt` and no changes list, any text change fails. That is the right default: a package
+that only adds cards does not change a block's text.
+
+`tools/package_blocklist.txt` refuses a named lecture from **any** package until its line is
+removed. It is for a lecture whose rebuild is known to be in flight, so "refuse this file" is
+something a gate enforces instead of something a person remembers.
+
+```
+node tools/gate_package.js incoming.zip            # one package
+node tools/gate_package.js a.zip b.tar.gz --json    # several, machine-readable
+```
+
+It takes a directory too, which is how the tests drive it.
+
+## check_lecture.py in the chain
+
+`check_lecture.py` is the rule "a lecture goes live only when it matches its source". It was never
+in the chain, so a lecture with missing prose shipped and nothing stopped it.
+
+It runs two ways, and `tools/gate_lectures.py` runs both on every deploy:
+
+- **shape**, on all 54 lectures, needs no source PDF: `blocks > sections`, an Arabic line on every
+  section, an Arabic box on every block, real chips, no junk blocks, and the badge count against
+  `lec/manifest.js`. This half can fail on any machine, which is why it is the half that covers
+  everything.
+- **source**, on every lecture mapped in `tools/sources.json`, compares each content page's words
+  with the page it came from. The source PDFs live outside this repository (`MY3GO_PDFDIR`,
+  default `/downloads`), so a machine without them cannot run this half; the gate names every
+  lecture it could not read rather than passing quietly. Pass `--require-pdfs` on a machine that
+  has the sources to make a missing source a failure.
+
+Front-matter pages are skippable, and only the pages the lecture itself records in `skipped` plus
+the front matter recorded in `tools/sources.json`. The two are unioned, never one overriding the
+other: passing only one of them un-skips real pages and invents failures that are not there.
+
+`tools/check_lecture_baseline.json` is the ledger of what already fails. A recorded failure still
+stops the deploy by default - a build that ships a lecture whose prose is missing is a bad build
+whatever the ledger says. `--allow-backlog` downgrades the recorded failures to a printed list so
+a deploy can go out while the backlog is being written; it never downgrades a failure that is not
+recorded.
+
 ## Figures
 
 - **Diagrams, charts, timelines, flowcharts, tables drawn as graphics** are redrawn in the app's own
@@ -115,7 +227,7 @@ viewBox: anything painted outside it is not painted at all.
 - past the left or right edge - reported, not failed: the horizontal figure is an average advance
   width, and Arabic is narrower than that estimate
 
-Run it in the verify pass, after the font report and before the build stamp.
+It is step 6 of `tools/deploy.sh`, before the build stamp.
 
 ## Counting rule: the population is part of the number
 

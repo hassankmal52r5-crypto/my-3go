@@ -1,0 +1,7 @@
+# Lectures that may not be applied from ANY package until their line is removed here.
+# One path per line, then two or more spaces, then why. # starts a comment.
+# This file is temporary by design: it exists so "refuse this file" is something a gate enforces,
+# not something a person remembers. Delete the line when the rebuild has been reviewed.
+lec/bio-03.js  bio lane rebuild in flight: package replaces the live file instead of inserting into it
+lec/bio-04.js  bio lane rebuild in flight: package replaces the live file instead of inserting into it
+lec/bio-05.js  bio lane rebuild in flight: the lane's package replaces the live file instead of inserting into it (live is 12 sections, 29 blocks)
