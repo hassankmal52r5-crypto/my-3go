@@ -220,12 +220,32 @@ function shortcuts(sid){
  prog=function(sid){return tab==="sc"?shortcuts(sid):_pg(sid)};
 })();
 
+/* Where each screen was left: the scroll offset and the tab it was on. The scroll listener keeps
+   the screen on show up to date; the back button reads that entry back when it returns there. */
+window.__bkMem={};
+
+/* A screen is built from innerHTML, so its height is only final after the first frame: put the
+   scroll back now, then again on the next frame, then once more after it. */
+window.__bkScroll=function(k){
+ var m=window.__bkMem[k],y=m?m.y:0;
+ function put(){try{window.scrollTo(0,y)}catch(e){}}
+ put();requestAnimationFrame(function(){put();setTimeout(put,80)});
+};
+
 window.__bkHooks={
- key:function(){return cur===null?"null|":String(cur)+"|"+tab},
- ok:function(k){var c=k.split("|")[0];return c==="null"||c==="lab"||c==="plan"||c.indexOf("subj:")===0||(c.indexOf(":")<0)},
- apply:function(k){var p=k.split("|");cur=p[0]==="null"?null:p[0];tab=p[1]||"learn";DR=null;ER=null;qi=0;qscore=0;qmiss=[];qlock=false;fi=0;flipped=false;deck=null;ri=0;rshown=false;rdeck=null;render();window.scrollTo(0,0)},
+ /* The screen is the unit of history: the tab you are on inside a lecture is not a step of its
+    own, so one press of the phone's back button always leaves the lecture. */
+ key:function(){return cur===null?"null":String(cur)},
+ ok:function(k){return k==="null"||k==="lab"||k==="plan"||k.indexOf("subj:")===0||(k.indexOf(":")<0)},
+ apply:function(k){
+  var m=window.__bkMem[k]||null;
+  cur=k==="null"?null:k;tab=(m&&m.t)||"learn";
+  DR=null;ER=null;qi=0;qscore=0;qmiss=[];qlock=false;fi=0;flipped=false;deck=null;ri=0;rshown=false;rdeck=null;
+  render();
+  window.__bkScroll(k)
+ },
  isHome:function(){return cur===null},
- goHome:function(){cur=null;render();window.scrollTo(0,0)},
+ goHome:function(){cur=null;render();window.__bkScroll("null")},
  overlays:[
   function(){var t=document.getElementById("tourcard");if(t&&getComputedStyle(t).display!=="none"){tourEnd();return true}},
   function(){var e=document.querySelector(".fov,.shov");if(e){e.remove();return true}},
@@ -233,11 +253,14 @@ window.__bkHooks={
  ],
  wrap:function(sync){var _r=render;render=function(){var r=_r.apply(this,arguments);sync();return r}}
 };
-/* phone back button: step back inside the app */
+/* phone back button: step back inside the app, and come back to the row you left */
 (function(){
 if(window.__bk)return;
 var H=window.__bkHooks;if(!H)return;
-window.__bk=1;var stack=[],last=null,pop=0;
+window.__bk=1;var stack=[],last=null,pop=0,mem=window.__bkMem;
+/* every scroll while a screen is on show is that screen's position, remembered for the way back */
+function keep(){try{var k=H.key(),m=mem[k]||(mem[k]={y:0,t:"learn"});m.y=Math.round(window.scrollY||0);m.t=tab}catch(e){}}
+addEventListener("scroll",keep,{passive:true});
 function closeTop(){var o=H.overlays||[];for(var i=0;i<o.length;i++){try{if(o[i]())return true}catch(e){}}return false}
 function stepBack(){
  if(!H.key)return false;var now=H.key();
@@ -247,6 +270,9 @@ function stepBack(){
 window.__bkSync=function(){var n=H.key();if(n!==last){if(!pop&&last!==null){if(stack[stack.length-1]===n)stack.pop();else{stack.push(last);if(stack.length>60)stack.shift()}}last=n}};
 function guard(){try{history.pushState({g:1},"")}catch(e){}}
 try{history.replaceState({b:1},"")}catch(e){}
+/* The page restores scroll itself, so the browser's own guess is off: on the phone it does not
+   happen at all, and on the web it would land wherever it liked after we already put it back. */
+try{history.scrollRestoration="manual"}catch(e){}
 var armed=0,EV=["pointerup","touchend","click","keydown"];
 function arm(){if(armed)return;armed=1;EV.forEach(function(t){removeEventListener(t,arm,true)});guard()}
 EV.forEach(function(t){addEventListener(t,arm,true)});
@@ -254,6 +280,24 @@ addEventListener("popstate",function(){
  var s=history.state;if(s&&s.g)return;
  if(closeTop()||(H.step?H.step():stepBack())){guard();return}
  history.back()});
+/* the app's own "back to the lectures" arrow walks up the same way, to the same place */
+(function(){
+ var gs=window.goSubj;
+ if(gs)window.goSubj=function(s){
+  var up=(cur!==null&&String(cur)!==("subj:"+s)&&String(cur).indexOf(s)===0);
+  var r=gs.apply(this,arguments);
+  /* the lecture list sits directly under the home screen: whatever way you got here, that is
+     the whole way back, so the next press goes home and the one after it leaves the app */
+  stack.length=0;stack.push("null");
+  if(up)window.__bkScroll("subj:"+s);
+  return r};
+ var gh=window.goHome;
+ if(gh)window.goHome=function(){
+  var up=(cur!==null),r=gh.apply(this,arguments);
+  stack.length=0;
+  if(up)window.__bkScroll("null");
+  return r};
+})();
 last=H.key?H.key():null;
 if(H.wrap)H.wrap(window.__bkSync);
 })();
