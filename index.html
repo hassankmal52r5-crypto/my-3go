@@ -3560,6 +3560,46 @@ window.addEventListener("offline",jlNet);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)jlUpdate()});
 if("serviceWorker" in navigator){(function(){var had=!!navigator.serviceWorker.controller;function busy(){try{var ae=document.activeElement;if(ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA"||ae.isContentEditable))return true;if(typeof qlock!=="undefined"&&qlock)return true;if(typeof tab!=="undefined"&&(tab==="quiz"||tab==="recall")){if((typeof qi!=="undefined"&&qi>0)||(typeof qscore!=="undefined"&&qscore>0)||(typeof ri!=="undefined"&&ri>0)||(typeof rshown!=="undefined"&&rshown))return true}}catch(e){}return false}function go(){var k="jl_rl",t=+sessionStorage.getItem(k)||0;if(Date.now()-t<30000)return;if(busy()){setTimeout(go,4000);return}try{sessionStorage.setItem(k,String(Date.now()))}catch(e){}location.reload()}navigator.serviceWorker.addEventListener("controllerchange",function(){if(had)go()})})()}
 jlNet();jlUpdate();
+/* The installed app must not sit on an old shell. A new deploy changes build.json, and the service
+   worker only swaps caches when the browser happens to notice a new worker; on a phone that keeps
+   the WebView alive, it often does not, and a shell file with no ?v= in its URL (sc.js) then answers
+   from the old cache forever. So on launch: read build.json with the network cache bypassed, and if
+   it names a different build, pull the shell files named in shell.json, write them into every my3go
+   cache this page can see, and reload once for that build. The session key stops a reload loop. */
+(function(){
+  if(!navigator.onLine||!window.caches||!window.fetch)return;
+  var K="my3go_boot_build";
+  function newer(){
+    return fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(b){
+      if(!b||!b.build)return null;
+      var cur=window.__BUILD||null;
+      try{cur=cur||localStorage.getItem("my3go_page_build")}catch(e){}
+      if(cur===b.build)return null;
+      try{if(sessionStorage.getItem(K)===b.build)return null;sessionStorage.setItem(K,b.build);localStorage.setItem("my3go_page_build",b.build)}catch(e){return null}
+      return b.build;
+    });
+  }
+  newer().then(function(build){
+    if(!build)return;
+    return fetch("shell.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(sh){
+      if(!sh||!sh.files||!sh.files.length)return;
+      var files=sh.files.slice();
+      return files.reduce(function(chain,f){
+        return chain.then(function(){
+          return fetch(f+"?b="+encodeURIComponent(build)+"&t="+Date.now(),{cache:"reload"}).then(function(res){
+            if(!res||!res.ok)return;
+            return caches.keys().then(function(ks){
+              return Promise.all(ks.filter(function(k){return k.indexOf("my3go-")===0}).map(function(k){
+                return caches.open(k).then(function(c){return c.put(f,res.clone())}).catch(function(){});
+              }));
+            });
+          }).catch(function(){});
+        });
+      },Promise.resolve());
+    }).then(function(){location.reload()});
+  }).catch(function(){});
+})();
+
 </script>
 <script src="bossdef.js?v=1"></script>
 <script src="figs.js?v=2" defer></script>
