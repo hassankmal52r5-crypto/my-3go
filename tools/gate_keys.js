@@ -55,7 +55,9 @@ const acceptedMissing = accepted.filter(f => f.key && !defined.has(f.key));
 /* A generated figure may only be wired when the record says it is wireable. The other direction
    matters as much: a record marked wired that no lecture references is a figure someone believes
    is live and is not. */
-const GENKEY = /g_\d+\.webp$/;
+/* a generated figure, and its cropped copy: tech11g_1.webp and tech11g_1c.webp are the same
+   approved figure at two crops, and a lecture that shows only the cropped one has still wired it */
+const GENKEY = /g_\d+[a-z]*\.webp$/;
 const wiredKeys = new Set([...refKeys].filter(k => GENKEY.test(k)));
 const recByKey = {};
 (((() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT,'tools','figures_accepted.json'),'utf8')).figures || []; } catch(e){ return []; } })())).forEach(f => { if (f.key) recByKey[f.key] = f; });
