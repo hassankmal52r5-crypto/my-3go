@@ -75,6 +75,35 @@ public final class UpdateManager {
     public UpdateManager(Context c) {
         ctx = c.getApplicationContext();
         prefs = ctx.getSharedPreferences("updater", Context.MODE_PRIVATE);
+        dropStagedIfOlder();
+    }
+
+    /**
+     * A new APK carries its own copy of the whole app. If the phone still has an older staged copy
+     * marked active, that copy shadows the new APK's bundle and the user keeps reading the build he
+     * just updated away from - the app looks broken while the APK is correct. So: when the bundled
+     * build is newer than the staged one, drop the staged copy and let the APK's own bundle run.
+     * The stamps are ISO-8601, so the string comparison is the chronological one.
+     */
+    private void dropStagedIfOlder() {
+        if (!prefs.getBoolean("active_files", false)) {
+            return;
+        }
+        String bundled = bundledBuild();
+        String staged = prefs.getString("active_build", "");
+        if (bundled.length() == 0 || staged.length() == 0) {
+            return;
+        }
+        if (bundled.compareTo(staged) <= 0) {
+            return;
+        }
+        deleteTree(new File(ctx.getFilesDir(), "www"));
+        deleteTree(new File(ctx.getFilesDir(), "www_next"));
+        prefs.edit().putBoolean("active_files", false)
+                .putString("active_build", bundled)
+                .putString("launch_build", "")
+                .putString("pending_build", "")
+                .apply();
     }
 
     public boolean ready() {
