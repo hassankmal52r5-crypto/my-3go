@@ -923,7 +923,19 @@ function blockHtml(b,sid,i){
    if(isProse(n)){anchor=j;continue}
    if(n.tagName.toLowerCase()==="table"||blkIsFig(n))break;
   }
-  if(anchor<0)return open+box.innerHTML+"</div>";
+  /* No English prose above the figure: the box has nowhere to sit under a paragraph, and the
+     placement is not ruled on yet, so it keeps the place it had - above a trailing figure run, or
+     at the end of the block. Dropping it here would take the figure's Arabic off the card before
+     anyone has decided where it belongs. */
+  if(anchor<0){
+   let e=kids.length-1;
+   while(e>=0&&kids[e].nodeType===3&&!kids[e].textContent.trim())e--;
+   let r=e;
+   while(r>=0&&blkIsFig(kids[r]))r--;
+   const at=(r<e&&r>=0)?kids[r+1]:null;
+   for(let g=0;g<group.length;g++){ if(at)box.insertBefore(group[g],at); else box.appendChild(group[g]); }
+   return open+box.innerHTML+"</div>";
+  }
   const after=kids[anchor].nextSibling;
   for(let g=0;g<group.length;g++){ if(after)box.insertBefore(group[g],after); else box.appendChild(group[g]); }
   return open+box.innerHTML+"</div>";
