@@ -36,7 +36,7 @@ def lecfile(lid):
 def main():
     src = json.load(open(SRC, encoding='utf-8'))['lectures']
     base = json.load(open(BASE, encoding='utf-8'))['lectures'] if os.path.exists(BASE) else {}
-    total_pages = 0; regressions = []; missing = []; rows = []
+    total_pages = 0; regressions = []; missing = []; not_checked = []; rows = []
     for lid, cfg in sorted(src.items()):
         pdf = os.path.join(PDFDIR, cfg['pdf']); lec = lecfile(lid)
         if not os.path.exists(pdf): missing.append((lid, 'pdf ' + pdf)); continue
@@ -48,7 +48,27 @@ def main():
         args = [sys.executable, os.path.join(ROOT, 'tools', 'check_lecture.py'), pdf, lec]
         if skips: args += ['--skip', ','.join(str(x) for x in sorted(skips))]
         r = subprocess.run(args, capture_output=True, text=True)
-        pages = [p for p, _ in re.findall(r'- page (\d+): (.*)', r.stdout)]
+        # A lecture is judged by its verdict line, never by what the page parser happened to find.
+        # A check that crashed printed no '- page N:' lines, and reading those as zero failures is
+        # how a gate passed a lecture it never read: the crash was the pass. PASS is the only clean
+        # verdict; FAIL carries its pages; anything else is a lecture nobody checked.
+        verdict = None
+        for line in r.stdout.splitlines():
+            s = line.strip()
+            if s.startswith('PASS:'):
+                verdict = 'PASS'; break
+            if s == 'FAIL':
+                verdict = 'FAIL'
+        if verdict == 'PASS' and r.returncode == 0:
+            pages = []
+        elif verdict == 'FAIL':
+            pages = [p for p, _ in re.findall(r'- page (\d+): (.*)', r.stdout)]
+        else:
+            err = [l.strip() for l in (r.stderr or '').splitlines() if l.strip()]
+            why = err[-1] if err else 'exit %d, no verdict line' % r.returncode
+            rows.append((lid, -1, ['NOT CHECKED']))
+            not_checked.append((lid, why))
+            continue
         known = set(str(p) for p in base.get(lid, {}).get('detail', []))
         new = [p for p in pages if p not in known]
         total_pages += len(pages)
@@ -57,6 +77,9 @@ def main():
     print('gate_lectures: %d lecture(s) mapped to a source, %d failing page(s) in the recorded backlog'
           % (len(src) - len(missing), total_pages))
     for lid, n, new in rows:
+        if n < 0:
+            print('  %-6s NOT CHECKED' % lid)
+            continue
         print('  %-6s %3d page(s)%s' % (lid, n, '' if not new else '  NEW: ' + ','.join(new)))
     unmapped = 54 - len(src)
     print('  %d lecture(s) have no source mapping and are not gated (tools/sources.json)' % unmapped)
@@ -67,6 +90,12 @@ def main():
         # gets switched off, and a switched-off gate checks nothing.
         for lid, why in missing: print('  NOT CHECKED %s: %s' % (lid, why))
         print('  set MY3GO_PDFDIR to the folder holding the source PDFs to check these')
+    if not_checked:
+        # The check ran and produced no verdict: a crash, not a clean lecture. This fails the build
+        # by name. It is not the missing-PDF case below, which cannot check anything on a machine
+        # without the sources and says so instead of blocking every deploy.
+        for lid, why in not_checked: print('  UNCHECKED %s: %s' % (lid, why))
+        sys.exit('gate_lectures: %d lecture(s) produced no verdict and were not checked' % len(not_checked))
     if regressions:
         for lid, p in regressions: print('  REGRESSION %s page %s' % (lid, p))
         sys.exit('gate_lectures: %d page(s) newly failing' % len(regressions))

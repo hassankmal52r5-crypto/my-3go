@@ -22,6 +22,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pymupdf, wseg
 
 
+def ar_text(b):
+    """A block's Arabic, whether it is one string or a split with one piece per paragraph.
+
+    A split carries a list. A list of only empty strings is still no Arabic: that card has no box,
+    and calling it Arabic would hide a block that is missing its translation.
+    """
+    a = b.get("ar")
+    return " ".join(x for x in a if x) if isinstance(a, list) else (a or "")
+
+
 def load_lec(path):
     s = open(path, encoding="utf-8").read()
     m = re.search(r'\)\["([a-z0-9]+)"\]=(\{.*\})\s*;?\s*$', s, re.S)
@@ -75,7 +85,7 @@ def main():
     if noar:
         fails.append("%d sections without title_ar: %s" % (len(noar), noar[:6]))
 
-    nob = [(s.get("id"), i) for s in secs for i, b in enumerate(s.get("blocks") or []) if not (b.get("ar") or "").strip()]
+    nob = [(s.get("id"), i) for s in secs for i, b in enumerate(s.get("blocks") or []) if not ar_text(b).strip()]
     if nob:
         fails.append("%d blocks without Arabic: %s" % (len(nob), nob[:6]))
 
