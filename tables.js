@@ -285,7 +285,7 @@
     + '.tblcard table.slidetbl.kv td.kvk .gl-ar{display:none}'
     + '.show-ar .tblcard table.slidetbl.kv td.kvk .gl-en{display:none}'
     + '.show-ar .tblcard table.slidetbl.kv td.kvk .gl-ar{display:inline}'
-    + '.show-ar .tblcard table.slidetbl.kv td.kvv{direction:rtl;text-align:left}'
+    + '.show-ar .tblcard table.slidetbl.kv td.kvv{direction:ltr;text-align:left;unicode-bidi:isolate}'
     + '.tblcard .tblgrp:first-child{border-top:0}'
     + '.tblcard .tblnotes{padding:8px 12px 10px;font-size:11.5px;color:#6b7280;line-height:1.6;border-top:1px solid #ece9f8;background:#fcfbff}'
     + '.tblcard .tblnotes div+div{margin-top:2px}'
@@ -374,6 +374,21 @@
     if (Object.prototype.toString.call(s) === '[object Array]') s = s[0];
     return String(s).replace(/<sup[\s\S]*?<\/sup>/gi, '').replace(/<[^>]+>/g, '').trim();
   }
+  /* The six exposure-factor labels are symbols - kV, mAs, FFD, Focus, Grid, Film - so a lecture
+     writes them once and has nothing to translate beside them. Arabic mode hides the English half
+     of a label, so the key column of those cards came out as six empty boxes with the values
+     against them and no names. The Arabic here is his own spelling, from his sentence in tech-19:
+     "80 كيلو ڤولت و40 مللي أمبير ثانية ومسافة 100 سنتيمتر وبؤرة صغيرة وشبكة وفيلم عادي" -
+     ڤ in كيلو ڤولت, a doubled ل in مللي, and المسافة for FFD because the long phrase will not fit
+     the key column. الشبكة and الفيلم also stand in the deck's own table label layers (tech-17,
+     clark-01). A label that already carries authored Arabic is never overwritten. */
+  var KVLAB_AR = { kv: 'كيلو ڤولت', mas: 'مللي أمبير ثانية', ffd: 'المسافة', focus: 'البؤرة', grid: 'الشبكة', film: 'الفيلم' };
+  function kvLabelAr(en, ar) {
+    if (/[\u0600-\u06FF]/.test(ar || '')) return ar;
+    var key = strip(en).toLowerCase().replace(/[\s.]+/g, '');
+    return KVLAB_AR[key] || ar || '';
+  }
+
   /* a cell is a string, or [english, arabic]. A null arabic is a symbol or a number: it prints once
      in both languages, because there is nothing to translate and an empty string would be a hole. */
   function cell(v) {
@@ -432,7 +447,7 @@
       for (var q = 0; q < e.kv.length; q++) {
         var pair = e.kv[q];
         var lab = pair[0], val = pair[1];
-        var labAr = pair[2] || '';
+        var labAr = kvLabelAr(lab, pair[2] || '');
         h += '<tr class="trow t' + (q % 6) + '"><td class="kvk"><span class="gl-en">' + lab + '</span>'
           + (labAr ? '<span class="gl-ar">' + labAr + '</span>' : '') + '</td><td class="kvv">' + val + '</td></tr>';
       }
