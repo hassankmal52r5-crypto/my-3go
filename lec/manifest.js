@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-18T1020",
+ "build": "2026-12-18T1030",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -338,8 +338,8 @@ window.__LEC_MANIFEST={
    "secs": 12,
    "quiz": 8,
    "recall": 11,
-   "bytes": 187020,
-   "h": "be4244",
+   "bytes": 186894,
+   "h": "af409c",
    "packs": [
     "figs_lec_shared.js",
     "figs_lec_np1.js"
@@ -374,8 +374,8 @@ window.__LEC_MANIFEST={
    "secs": 17,
    "quiz": 8,
    "recall": 10,
-   "bytes": 160575,
-   "h": "effbdc",
+   "bytes": 160601,
+   "h": "94025c",
    "packs": [
     "figs_lec_shared.js",
     "figs_lec_np3.js"
@@ -468,8 +468,8 @@ window.__LEC_MANIFEST={
    "secs": 12,
    "quiz": 8,
    "recall": 10,
-   "bytes": 57505,
-   "h": "868b6d",
+   "bytes": 57517,
+   "h": "18b35c",
    "packs": [
     "figs_lec_np8.js"
    ],
@@ -527,8 +527,8 @@ window.__LEC_MANIFEST={
    "secs": 6,
    "quiz": 8,
    "recall": 10,
-   "bytes": 24282,
-   "h": "1a0b34",
+   "bytes": 23707,
+   "h": "f6df2e",
    "packs": [
     "figs_lec_shared.js"
    ]
@@ -543,8 +543,8 @@ window.__LEC_MANIFEST={
    "secs": 21,
    "quiz": 8,
    "recall": 10,
-   "bytes": 81153,
-   "h": "177bae",
+   "bytes": 81177,
+   "h": "39c8a7",
    "packs": [
     "figs_lec_np12.js",
     "figs_lec_np12_2.js"
@@ -697,8 +697,8 @@ window.__LEC_MANIFEST={
    "secs": 6,
    "quiz": 11,
    "recall": 8,
-   "bytes": 76470,
-   "h": "e7aa97",
+   "bytes": 76430,
+   "h": "490dc3",
    "packs": [
     "figs_lec_photo9.js"
    ]
@@ -766,8 +766,8 @@ window.__LEC_MANIFEST={
    "secs": 6,
    "quiz": 15,
    "recall": 8,
-   "bytes": 35306,
-   "h": "c7bfd5",
+   "bytes": 35318,
+   "h": "3695fa",
    "packs": [
     "figs_lec_tech1.js"
    ]
@@ -782,8 +782,8 @@ window.__LEC_MANIFEST={
    "secs": 4,
    "quiz": 16,
    "recall": 8,
-   "bytes": 46686,
-   "h": "2e7b8b",
+   "bytes": 46677,
+   "h": "5dd225",
    "packs": [
     "figs_lec_tech2.js"
    ]
@@ -814,8 +814,8 @@ window.__LEC_MANIFEST={
    "secs": 8,
    "quiz": 20,
    "recall": 8,
-   "bytes": 161318,
-   "h": "702bbe",
+   "bytes": 161334,
+   "h": "6cffe1",
    "packs": [
     "figs_lec_tech4.js",
     "figs_lec_tech4_2.js"
@@ -832,7 +832,7 @@ window.__LEC_MANIFEST={
    "quiz": 18,
    "recall": 8,
    "bytes": 72827,
-   "h": "6a622d",
+   "h": "9e4a9b",
    "packs": [
     "figs_lec_tech5.js"
    ]
@@ -847,8 +847,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 14,
    "recall": 8,
-   "bytes": 49661,
-   "h": "fa19d9",
+   "bytes": 49676,
+   "h": "f22d39",
    "packs": [
     "figs_lec_tech6.js"
    ]
@@ -863,8 +863,8 @@ window.__LEC_MANIFEST={
    "secs": 4,
    "quiz": 10,
    "recall": 8,
-   "bytes": 184977,
-   "h": "72712c"
+   "bytes": 184556,
+   "h": "627b7b"
   },
   {
    "id": "tech8",
@@ -960,8 +960,8 @@ window.__LEC_MANIFEST={
    "secs": 26,
    "quiz": 21,
    "recall": 8,
-   "bytes": 124866,
-   "h": "5ae41e",
+   "bytes": 124666,
+   "h": "27fb41",
    "packs": [
     "figs_lec_tech13.js",
     "figs_lec_tech13_2.js",
@@ -979,8 +979,8 @@ window.__LEC_MANIFEST={
    "secs": 52,
    "quiz": 24,
    "recall": 8,
-   "bytes": 114313,
-   "h": "9c4b10",
+   "bytes": 114204,
+   "h": "e0f2cb",
    "packs": [
     "figs_lec_tech14.js",
     "figs_lec_tech14_2.js"
@@ -1012,8 +1012,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 18,
    "recall": 8,
-   "bytes": 98950,
-   "h": "cf7f93",
+   "bytes": 98978,
+   "h": "b42850",
    "packs": [
     "figs_lec_tech16.js",
     "figs_lec_tech16_2.js"
@@ -1046,8 +1046,8 @@ window.__LEC_MANIFEST={
    "secs": 9,
    "quiz": 19,
    "recall": 8,
-   "bytes": 93565,
-   "h": "8f829f",
+   "bytes": 93592,
+   "h": "045ce5",
    "packs": [
     "figs_lec_tech18.js",
     "figs_lec_tech18_2.js"
@@ -1063,8 +1063,8 @@ window.__LEC_MANIFEST={
    "secs": 12,
    "quiz": 23,
    "recall": 8,
-   "bytes": 91673,
-   "h": "94283b",
+   "bytes": 91718,
+   "h": "aeb189",
    "packs": [
     "figs_lec_tech19.js",
     "figs_lec_tech19_2.js"
