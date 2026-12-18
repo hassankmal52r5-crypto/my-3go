@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-18T2325",
+ "build": "2026-12-18T2329",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -964,8 +964,8 @@ window.__LEC_MANIFEST={
    "secs": 26,
    "quiz": 21,
    "recall": 8,
-   "bytes": 125443,
-   "h": "50a17a",
+   "bytes": 129793,
+   "h": "6dfd43",
    "packs": [
     "figs_lec_tech13.js",
     "figs_lec_tech13_2.js",
