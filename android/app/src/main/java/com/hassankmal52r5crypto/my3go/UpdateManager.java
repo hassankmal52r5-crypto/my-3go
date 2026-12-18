@@ -322,6 +322,13 @@ public final class UpdateManager {
         if (busy) {
             return;
         }
+        // The app opens straight from the APK's own bundle. Until a copy has already been staged,
+        // there is nothing to update: staging on first launch meant downloading the whole app while
+        // the user waited, which on a phone reads as a hang. So the check only runs once a staged
+        // copy exists, and then it stages only the files that actually differ.
+        if (!prefs.getBoolean("active_files", false)) {
+            return;
+        }
         busy = true;
         new Thread(new Runnable() {
             @Override
