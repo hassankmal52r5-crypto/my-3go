@@ -1,5 +1,5 @@
 {
- "build": "2026-12-18T1135",
+ "build": "2026-12-18T1140",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -465,8 +465,8 @@
    "secs": 12,
    "quiz": 8,
    "recall": 10,
-   "bytes": 57517,
-   "h": "18b35c",
+   "bytes": 57326,
+   "h": "fb3152",
    "packs": [
     "figs_lec_np8.js"
    ],
@@ -540,8 +540,8 @@
    "secs": 21,
    "quiz": 8,
    "recall": 10,
-   "bytes": 81177,
-   "h": "39c8a7",
+   "bytes": 79835,
+   "h": "c373b4",
    "packs": [
     "figs_lec_np12.js",
     "figs_lec_np12_2.js"
@@ -763,8 +763,8 @@
    "secs": 6,
    "quiz": 15,
    "recall": 8,
-   "bytes": 35322,
-   "h": "3d9320",
+   "bytes": 34797,
+   "h": "439d23",
    "packs": [
     "figs_lec_tech1.js"
    ]
@@ -811,8 +811,8 @@
    "secs": 8,
    "quiz": 20,
    "recall": 8,
-   "bytes": 161334,
-   "h": "6cffe1",
+   "bytes": 160424,
+   "h": "373329",
    "packs": [
     "figs_lec_tech4.js",
     "figs_lec_tech4_2.js"
@@ -828,8 +828,8 @@
    "secs": 7,
    "quiz": 18,
    "recall": 8,
-   "bytes": 72827,
-   "h": "9e4a9b",
+   "bytes": 70690,
+   "h": "10ac37",
    "packs": [
     "figs_lec_tech5.js"
    ]
@@ -844,8 +844,8 @@
    "secs": 7,
    "quiz": 14,
    "recall": 8,
-   "bytes": 49676,
-   "h": "f22d39",
+   "bytes": 49009,
+   "h": "6904fb",
    "packs": [
     "figs_lec_tech6.js"
    ]
@@ -1009,8 +1009,8 @@
    "secs": 5,
    "quiz": 18,
    "recall": 8,
-   "bytes": 123052,
-   "h": "353fdf",
+   "bytes": 122081,
+   "h": "5b3d81",
    "packs": [
     "figs_lec_tech16.js",
     "figs_lec_tech16_2.js"

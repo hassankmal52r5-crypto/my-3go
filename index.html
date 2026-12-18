@@ -958,7 +958,12 @@ function blockHtml(b,sid,i){
    }
    return open+box.innerHTML+"</div>";
   }
-  const anchor=pros.length?pros[pros.length-1]:-1;
+  /* The box belongs under a paragraph, not under a heading or a caption line that happens to be
+     the last p before the figure. Prefer the last real paragraph; a block whose only prose is a
+     heading keeps the box after that heading, as it always had. */
+  const prosPara=pros.filter(function(j){return isPara(kids[j])});
+  const anchorList=prosPara.length?prosPara:pros;
+  const anchor=anchorList.length?anchorList[anchorList.length-1]:-1;
   /* No English prose above the figure: the box has nowhere to sit under a paragraph, and the
      placement is not ruled on yet, so it keeps the place it had - above a trailing figure run, or
      at the end of the block. Dropping it here would take the figure's Arabic off the card before
