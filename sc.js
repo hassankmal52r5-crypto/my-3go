@@ -232,72 +232,97 @@ window.__bkScroll=function(k){
  put();requestAnimationFrame(function(){put();setTimeout(put,80)});
 };
 
-window.__bkHooks={
- /* The screen is the unit of history: the tab you are on inside a lecture is not a step of its
-    own, so one press of the phone's back button always leaves the lecture. */
- key:function(){return cur===null?"null":String(cur)},
- ok:function(k){return k==="null"||k==="lab"||k==="plan"||k.indexOf("subj:")===0||(k.indexOf(":")<0)},
- apply:function(k){
-  var m=window.__bkMem[k]||null;
-  cur=k==="null"?null:k;tab=(m&&m.t)||"learn";
-  DR=null;ER=null;qi=0;qscore=0;qmiss=[];qlock=false;fi=0;flipped=false;deck=null;ri=0;rshown=false;rdeck=null;
-  render();
-  window.__bkScroll(k)
- },
- isHome:function(){return cur===null},
- goHome:function(){cur=null;render();window.__bkScroll("null")},
- overlays:[
-  function(){var t=document.getElementById("tourcard");if(t&&getComputedStyle(t).display!=="none"){tourEnd();return true}},
-  function(){var e=document.querySelector(".fov,.shov");if(e){e.remove();return true}},
-  function(){if(typeof fullV!=="undefined"&&fullV){killFull();return true}}
- ],
- wrap:function(sync){var _r=render;render=function(){var r=_r.apply(this,arguments);sync();return r}}
-};
-/* phone back button: step back inside the app, and come back to the row you left */
+/* ---------- the phone's back button ----------
+   Every screen the app moves forward to is a history entry of its own, and the browser's own
+   traversal is what the button does. Nothing is pushed from inside the popstate handler: a push
+   made there is not reliable in a WebView, and a back button that works once and then stops is
+   exactly what that looks like. The entry also carries the screen's key, so the press says which
+   screen to show instead of the app guessing from an internal stack. */
 (function(){
 if(window.__bk)return;
-var H=window.__bkHooks;if(!H)return;
-window.__bk=1;var stack=[],last=null,pop=0,mem=window.__bkMem;
-/* every scroll while a screen is on show is that screen's position, remembered for the way back */
-function keep(){try{var k=H.key(),m=mem[k]||(mem[k]={y:0,t:"learn"});m.y=Math.round(window.scrollY||0);m.t=tab}catch(e){}}
+window.__bk=1;
+var mem=window.__bkMem;
+var trail=[],idx=0,pop=0,lastKey=null;
+
+function keyOf(){return cur===null?"null":String(cur)}
+function keep(){try{var k=keyOf(),m=mem[k]||(mem[k]={y:0,t:"learn"});m.y=Math.round(window.scrollY||0);m.t=tab}catch(e){}}
 addEventListener("scroll",keep,{passive:true});
-function closeTop(){var o=H.overlays||[];for(var i=0;i<o.length;i++){try{if(o[i]())return true}catch(e){}}return false}
-function stepBack(){
- if(!H.key)return false;var now=H.key();
- while(stack.length){var k=stack.pop();if(k!==now&&H.ok(k)){pop=1;try{H.apply(k)}finally{pop=0}last=H.key();return true}}
- if(H.isHome&&!H.isHome()&&H.goHome){pop=1;try{H.goHome()}finally{pop=0}last=H.key();return true}
- return false}
-window.__bkSync=function(){var n=H.key();if(n!==last){if(!pop&&last!==null){if(stack[stack.length-1]===n)stack.pop();else{stack.push(last);if(stack.length>60)stack.shift()}}last=n}};
-function guard(){try{history.pushState({g:1},"")}catch(e){}}
-try{history.replaceState({b:1},"")}catch(e){}
-/* The page restores scroll itself, so the browser's own guess is off: on the phone it does not
-   happen at all, and on the web it would land wherever it liked after we already put it back. */
-try{history.scrollRestoration="manual"}catch(e){}
-var armed=0,EV=["pointerup","touchend","click","keydown"];
-function arm(){if(armed)return;armed=1;EV.forEach(function(t){removeEventListener(t,arm,true)});guard()}
-EV.forEach(function(t){addEventListener(t,arm,true)});
+
+function show(k){
+ var m=mem[k]||null;
+ cur=k==="null"?null:k;tab=(m&&m.t)||"learn";
+ DR=null;ER=null;qi=0;qscore=0;qmiss=[];qlock=false;fi=0;flipped=false;deck=null;ri=0;rshown=false;rdeck=null;
+ render();
+ window.__bkScroll(k);
+}
+
+/* a forward step adds an entry; the back button takes one away */
+window.__bkSync=function(){
+ var n=keyOf();
+ if(n===lastKey)return;
+ lastKey=n;
+ if(pop)return;
+ trail.length=idx+1;trail.push(n);idx=trail.length-1;
+ try{history.pushState({s:n},"")}catch(e){}
+};
+
+function closeTop(){var o=[function(){var t=document.getElementById("tourcard");if(t&&getComputedStyle(t).display!=="none"){tourEnd();return true}},
+ function(){var e=document.querySelector(".fov,.shov");if(e){e.remove();return true}},
+ function(){if(typeof fullV!=="undefined"&&fullV){killFull();return true}}];
+ for(var i=0;i<o.length;i++){try{if(o[i]())return true}catch(e){}}return false}
+
 addEventListener("popstate",function(){
- var s=history.state;if(s&&s.g)return;
- if(closeTop()||(H.step?H.step():stepBack())){guard();return}
- history.back()});
-/* the app's own "back to the lectures" arrow walks up the same way, to the same place */
+ var st=history.state||{},k=(typeof st.s==="string")?st.s:null;
+ if(closeTop()){
+  /* the press closed something that was open on top. A fullscreen figure carries an entry of its
+     own, so the entry we landed on is the screen underneath: that is the screen we are on. */
+  if(k!==null){var c=trail.lastIndexOf(k);if(c>=0){idx=c;trail.length=c+1;lastKey=k}}
+  return}
+ if(k===null)return;                 /* below the app's first entry: let the browser leave */
+ var j=trail.lastIndexOf(k);
+ if(j<0)return;
+ pop=1;try{show(k)}finally{pop=0}
+ idx=j;trail.length=j+1;lastKey=k;
+});
+
+/* The app's own way up walks the same entries: back one, back two, however far the screen it is
+   going to sits below. A screen that was never visited has no entry, so it is shown in place and
+   the current entry is relabelled - no dead press is left behind. */
+function upTo(target){
+ for(var i=idx-1;i>=0;i--){if(trail[i]===target){history.go(i-idx);return true}}
+ return false}
+function upNow(fn,target,args){
+ pop=1;var r;try{r=fn.apply(window,args)}finally{pop=0}
+ try{history.replaceState({s:target},"")}catch(e){}
+ trail.length=idx+1;trail[idx]=target;lastKey=target;
+ return r}
+
 (function(){
  var gs=window.goSubj;
  if(gs)window.goSubj=function(s){
-  var up=(cur!==null&&String(cur)!==("subj:"+s)&&String(cur).indexOf(s)===0);
-  var r=gs.apply(this,arguments);
-  /* the lecture list sits directly under the home screen: whatever way you got here, that is
-     the whole way back, so the next press goes home and the one after it leaves the app */
-  stack.length=0;stack.push("null");
-  if(up)window.__bkScroll("subj:"+s);
-  return r};
+  var t="subj:"+s;
+  /* only a lecture of that subject is "up" from here; from anywhere else this is a step forward */
+  var up=(cur!==null&&String(cur)!==t&&String(cur).indexOf(s)===0);
+  if(!up)return gs.apply(window,arguments);
+  if(upTo(t))return;
+  return upNow(gs,t,arguments)};
  var gh=window.goHome;
  if(gh)window.goHome=function(){
-  var up=(cur!==null),r=gh.apply(this,arguments);
-  stack.length=0;
-  if(up)window.__bkScroll("null");
+  if(cur===null)return gh.apply(window,arguments);
+  if(upTo("null"))return;
+  return upNow(gh,"null",arguments)};
+ /* the welcome tour has no entry of its own; give it one so the first press closes it */
+ var ts=window.tourStart;
+ if(ts)window.tourStart=function(){
+  var r=ts.apply(window,arguments);
+  try{history.pushState({s:keyOf(),o:1},"")}catch(e){}
   return r};
 })();
-last=H.key?H.key():null;
-if(H.wrap)H.wrap(window.__bkSync);
+
+lastKey=keyOf();trail=[lastKey];idx=0;
+try{history.replaceState({s:lastKey},"")}catch(e){}
+/* The page restores scroll itself, so the browser's own guess is off: on the phone it does not
+   happen at all, and on the web it would land wherever it liked after we already put it back. */
+try{history.scrollRestoration="manual"}catch(e){}
+var _r=render;render=function(){var r=_r.apply(this,arguments);window.__bkSync();return r};
 })();
