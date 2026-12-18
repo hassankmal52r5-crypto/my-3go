@@ -2093,9 +2093,9 @@ window.labDocAns=function(i){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=i===i
  DR.rs=ok?stkPick(true):stkAny();render()};
 window.labDocNext=function(){DR.k++;DR.lock=false;DR.sel=null;DR.stk=null;docStartQ();if(DR.k>=DR.q.length){DR.done=true;if(DR.pts/DR.q.length>=0.6)ach("docPass");if(DR.lid){const s=st(DR.lid),p=DR.ownN?Math.round((DR.ownPts||0)*100/DR.ownN):pct(DR.pts,DR.q.length);if(p>s.quizBest)s.quizBest=p;s.quizAtt++}save()}else{DR.rs=(DR.wrun||0)>0?stkAny():stkPick(true);DR.say=LG.next((DR.streak||0)>=3);if((DR.streak||0)<3){DR.face=null;DR.melt=false;DR.glee=false}}render();window.scrollTo(0,0)};
 /* one Doctor round: the question order and the option order change every attempt, so a repeat cannot be
-   answered from memory of "the right one was the second". Once he has passed this lecture (85%), up to
-   four questions from the earlier lectures of the same subject join the round: harder, and a different
-   set each time. Every option keeps its own explanation (wx) through the shuffle. */
+   answered from memory of "the right one was the second". A lecture's exam asks only that lecture's own
+   questions: no question from another lecture ever joins the round. Every option keeps its own
+   explanation (wx) through the shuffle. */
 function docQ(lid,i){const q=DATA[lid].quiz[i];return {lid:lid,i:i,q:q.q,o:q.o,a:q.a,w:q.w,wx:q.wx,t:q.t,k:lid+"|q|"+i}}
 function shufQ(src){const m=shuf(src.o.map(function(_,i){return i}));const o={lid:src.lid,i:src.i,q:src.q,a:m.indexOf(src.a),w:src.w,t:src.t,k:src.k,orig:m};
  o.o=m.map(function(i){return src.o[i]});
@@ -2103,15 +2103,7 @@ function shufQ(src){const m=shuf(src.o.map(function(_,i){return i}));const o={li
  return o}
 function docRound(lid){
  const own=shuf(DATA[lid].quiz.map(function(_,i){return i})).map(function(i){return shufQ(docQ(lid,i))});
- let extra=[];
- try{
-  if((st(lid).quizBest||0)>=85){
-   const L=builtLecs(lid.replace(/\d+$/,"")),at=L.indexOf(lid),prev=at>0?L.slice(0,at):[],bag=[];
-   prev.forEach(function(l){DATA[l].quiz.forEach(function(_,i){bag.push(docQ(l,i))})});
-   extra=shuf(bag).slice(0,4).map(shufQ);
-  }
- }catch(e){}
- return {q:shuf(own.concat(extra)),ownN:own.length};
+ return {q:own,ownN:own.length};
 }
 window.labLecDoc=function(lid){const Q=DATA[lid].quiz;if(!Q.length)return `<div class="card center">مفيش أسئلة للمحاضرة دي.</div>`;
  if(!DR||DR.lid!==lid||DR.fresh){const r=docRound(lid);DR={sj:null,lid:lid,q:r.q,ownN:r.ownN,ownPts:0,k:0,mood:1,pts:0,sel:null,lock:false,say:LG.open(),done:false,last:{},miss:[]};docStartQ()}
