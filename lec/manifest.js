@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-18T0905",
+ "build": "2026-12-18T0915",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -280,8 +280,8 @@ window.__LEC_MANIFEST={
    "secs": 8,
    "quiz": 15,
    "recall": 6,
-   "bytes": 110584,
-   "h": "1e1a92",
+   "bytes": 93560,
+   "h": "f7cf3d",
    "packs": [
     "figs_lec_shared.js",
     "figs_lec_bio3.js"
@@ -306,8 +306,8 @@ window.__LEC_MANIFEST={
    "secs": 15,
    "quiz": 15,
    "recall": 6,
-   "bytes": 60531,
-   "h": "ec5973",
+   "bytes": 59295,
+   "h": "2b7bcb",
    "packs": [
     "figs_lec_bio4.js"
    ]
@@ -358,8 +358,8 @@ window.__LEC_MANIFEST={
    "secs": 15,
    "quiz": 9,
    "recall": 10,
-   "bytes": 128888,
-   "h": "40f3e9",
+   "bytes": 124463,
+   "h": "953abb",
    "packs": [
     "figs_lec_np2.js"
    ]
@@ -374,8 +374,8 @@ window.__LEC_MANIFEST={
    "secs": 17,
    "quiz": 8,
    "recall": 10,
-   "bytes": 163411,
-   "h": "061771",
+   "bytes": 160563,
+   "h": "fe3424",
    "packs": [
     "figs_lec_shared.js",
     "figs_lec_np3.js"
@@ -410,8 +410,8 @@ window.__LEC_MANIFEST={
    "secs": 11,
    "quiz": 8,
    "recall": 10,
-   "bytes": 71272,
-   "h": "1ab424",
+   "bytes": 70347,
+   "h": "7f5230",
    "packs": [
     "figs_lec_shared.js",
     "figs_lec_np5.js"
@@ -427,8 +427,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 8,
    "recall": 10,
-   "bytes": 49840,
-   "h": "8cac95",
+   "bytes": 48486,
+   "h": "3d9578",
    "packs": [
     "figs_lec_np6.js"
    ]
@@ -468,8 +468,8 @@ window.__LEC_MANIFEST={
    "secs": 12,
    "quiz": 8,
    "recall": 10,
-   "bytes": 57735,
-   "h": "dbd317",
+   "bytes": 57053,
+   "h": "7b88ee",
    "packs": [
     "figs_lec_np8.js"
    ],
@@ -527,8 +527,8 @@ window.__LEC_MANIFEST={
    "secs": 6,
    "quiz": 8,
    "recall": 10,
-   "bytes": 25264,
-   "h": "a7024b",
+   "bytes": 23989,
+   "h": "e00a28",
    "packs": [
     "figs_lec_shared.js"
    ]
@@ -664,8 +664,8 @@ window.__LEC_MANIFEST={
    "secs": 13,
    "quiz": 16,
    "recall": 8,
-   "bytes": 60823,
-   "h": "3ae930",
+   "bytes": 59749,
+   "h": "78d64e",
    "packs": [
     "figs_lec_photo7.js",
     "figs_lec_photo7_2.js"
@@ -697,8 +697,8 @@ window.__LEC_MANIFEST={
    "secs": 6,
    "quiz": 11,
    "recall": 8,
-   "bytes": 76995,
-   "h": "21c794",
+   "bytes": 76404,
+   "h": "eb2149",
    "packs": [
     "figs_lec_photo9.js"
    ]
@@ -713,8 +713,8 @@ window.__LEC_MANIFEST={
    "secs": 17,
    "quiz": 25,
    "recall": 8,
-   "bytes": 106116,
-   "h": "7e9ff8",
+   "bytes": 104085,
+   "h": "ec936b",
    "packs": [
     "figs_lec_photo10.js"
    ]
@@ -766,8 +766,8 @@ window.__LEC_MANIFEST={
    "secs": 6,
    "quiz": 15,
    "recall": 8,
-   "bytes": 35611,
-   "h": "e74c69",
+   "bytes": 33848,
+   "h": "c6acb0",
    "packs": [
     "figs_lec_tech1.js"
    ]
@@ -831,8 +831,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 18,
    "recall": 8,
-   "bytes": 74235,
-   "h": "cfa164",
+   "bytes": 72823,
+   "h": "6f418d",
    "packs": [
     "figs_lec_tech5.js"
    ]
@@ -892,8 +892,8 @@ window.__LEC_MANIFEST={
    "secs": 6,
    "quiz": 20,
    "recall": 8,
-   "bytes": 68851,
-   "h": "eaff57",
+   "bytes": 67152,
+   "h": "bf8d68",
    "packs": [
     "figs_lec_tech9.js",
     "figs_lec_tech9_2.js",
@@ -944,8 +944,8 @@ window.__LEC_MANIFEST={
    "secs": 16,
    "quiz": 15,
    "recall": 8,
-   "bytes": 71365,
-   "h": "bbed99",
+   "bytes": 69360,
+   "h": "0cdd66",
    "packs": [
     "figs_lec_tech12.js"
    ]
@@ -1012,8 +1012,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 18,
    "recall": 8,
-   "bytes": 99818,
-   "h": "785438",
+   "bytes": 98463,
+   "h": "298b44",
    "packs": [
     "figs_lec_tech16.js",
     "figs_lec_tech16_2.js"
@@ -1029,8 +1029,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 13,
    "recall": 8,
-   "bytes": 109092,
-   "h": "d86d58",
+   "bytes": 106164,
+   "h": "039b1d",
    "packs": [
     "figs_lec_tech17.js",
     "figs_lec_tech17_2.js"
@@ -1046,8 +1046,8 @@ window.__LEC_MANIFEST={
    "secs": 9,
    "quiz": 19,
    "recall": 8,
-   "bytes": 95663,
-   "h": "900933",
+   "bytes": 88121,
+   "h": "325b0b",
    "packs": [
     "figs_lec_tech18.js",
     "figs_lec_tech18_2.js"
@@ -1063,8 +1063,8 @@ window.__LEC_MANIFEST={
    "secs": 12,
    "quiz": 23,
    "recall": 8,
-   "bytes": 93443,
-   "h": "1a6566",
+   "bytes": 87728,
+   "h": "06fb0d",
    "packs": [
     "figs_lec_tech19.js",
     "figs_lec_tech19_2.js"
