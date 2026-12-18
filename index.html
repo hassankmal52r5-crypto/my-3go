@@ -3483,6 +3483,12 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){(function(){
  function upd(r){try{if(!r||r.installing||r.waiting)return;r.update().catch(function(){})}catch(e){}}
  function go(){
   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){
+   /* Every load asks the browser to revalidate sw.js. A phone whose worker predates a caching
+      rule keeps answering a new ?v= request out of its own cache and serves the old file until a
+      new worker takes over, and the browser's own check interval can be hours: that is how a
+      corrected lecture sat unread behind a stale worker all morning. upd() swallows every error,
+      so a load with no network cannot surface anything. */
+   upd(r);
    setTimeout(function(){upd(r)},8000);
   }).catch(function(e){
    var n=e&&e.name;
