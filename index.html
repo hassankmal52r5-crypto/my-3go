@@ -911,20 +911,21 @@ function blockHtml(b,sid,i){
    if(tg==="table"){if(tbl<0)tbl=j}
    else if(fig<0&&blkIsFig(kids[j]))fig=j;
   }
-  let pos=null;
-  if(tbl>0)pos=kids[tbl];
-  else{
-   let e=kids.length-1;
-   while(e>=0&&kids[e].nodeType===3&&!kids[e].textContent.trim())e--;
-   let r=e;
-   while(r>=0&&blkIsFig(kids[r]))r--;
-   if(r<e&&r>=0){
-    let has=false;
-    for(let q=0;q<=r;q++){const n=kids[q];if(n.nodeType===1&&!blkIsFig(n)){has=true;break}if(n.nodeType===3&&n.textContent.trim()){has=true;break}}
-    if(has)pos=kids[r+1];
-   }
+  /* The Arabic box sits under the English paragraph or list it explains. Take the last p, ul or ol
+     that comes before any figure or table in the block and put the box straight after it. A block
+     with no English prose above its figure or table has nothing for the box to explain, so no box
+     renders. */
+  const isProse=n=>n&&n.nodeType===1&&/^(p|ul|ol)$/i.test(n.tagName);
+  let anchor=-1;
+  for(let j=0;j<kids.length;j++){
+   const n=kids[j];
+   if(n.nodeType!==1)continue;
+   if(isProse(n)){anchor=j;continue}
+   if(n.tagName.toLowerCase()==="table"||blkIsFig(n))break;
   }
-  for(let g=0;g<group.length;g++){ if(pos)box.insertBefore(group[g],pos); else box.appendChild(group[g]); }
+  if(anchor<0)return open+box.innerHTML+"</div>";
+  const after=kids[anchor].nextSibling;
+  for(let g=0;g<group.length;g++){ if(after)box.insertBefore(group[g],after); else box.appendChild(group[g]); }
   return open+box.innerHTML+"</div>";
  }catch(e){ return open+en+'<div class="arb">'+ar+'</div></div>'; }
 }
