@@ -326,6 +326,10 @@ table.artbl,table.tbl{border-radius:10px;overflow:hidden}
 /* Figures and tables never translate. Their Arabic labels stay in the content, unshown: the Arabic
    that still displays is prose only - the section title, the explanation block and the figcap. */
 table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar{display:none!important}
+/* letfig label figures: the .lab-ar group sits inside the label svg, so it cannot
+   reflow anything when hidden. Nothing Arabic renders as a label. */
+.letfig .lab-ar{display:none!important}
+.show-ar .lbl-en,.show-ar .figimg .lbl-en,.show-ar .lblov .lbl-en,.show-ar .sec .lbl-en,.show-ar .letfig .lab-en{display:inline!important}
 /* a table cell can carry the same en/ar label pair the overlay uses, without the overlay wrapper:
    the same toggle has to reach it, and nothing above changes. */
 .sec .lbl-ar{display:none}.show-ar .sec .lbl-en{display:none}.show-ar .sec .lbl-ar{display:inline}.show-ar .lbl-en{display:none}.show-ar .lbl-ar{display:inline}
