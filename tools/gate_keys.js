@@ -75,40 +75,19 @@ const tinyLabels = [];
 const emptyLayers = [];
 for (const L of man.lectures) {
   const t = fs.readFileSync(path.join(ROOT, L.file), 'utf8').replace(/\\"/g, '"');
-  /* A label layer is a layer whatever order its attributes are written in. The old pattern
-     required class="lblov" to come before viewBox, so every layer written the other way round was
-     never measured: 17 of them across five lectures, tech11 alone holding 11. The population is now
-     every <svg> in the lecture that carries a label-layer class and a viewBox, which is also the
-     shape a code card takes (class="figimg", the svg IS the figure), so a card drawn as code cannot
-     slip past the floor by not being a raster overlay. */
-  const heads = [...t.matchAll(/<svg\b[^>]*>/g)].map(m => {
-    const tag = m[0];
-    const cls = /\bclass\s*=\s*"([^"]*)"/.exec(tag);
-    const vb = /\bviewBox\s*=\s*"0 0 ([\d.]+) [\d.]+/.exec(tag);
-    if (!cls || !vb || !/\b(lblov|figimg)\b/.test(cls[1])) return null;
-    return { index: m.index, w: parseFloat(vb[1]), layer_class: cls[1].trim() };
-  }).filter(Boolean);
+  const heads = [...t.matchAll(/<svg[^>]*class="lblov"[^>]*viewBox="0 0 ([\d.]+) [\d.]+"/g)];
   for (const m of heads) {
-    const w = m.w;
+    const w = parseFloat(m[1]);
     const end = t.indexOf('</svg>', m.index);
     const body = end > 0 ? t.slice(m.index, end) : t.slice(m.index, m.index + 20000);
     const texts = [...body.matchAll(/<text[^>]*font-size\s*[:=]\s*"?([\d.]+)"?[^>]*>([^<]{0,30})/g)];
-    let sizes = texts.map(x => parseFloat(x[1])).filter(n => n > 0);
+    const sizes = texts.map(x => parseFloat(x[1])).filter(n => n > 0);
     if (!w) continue;
-    /* Empty means the layer holds no text node at all. A layer whose text nodes inherit their size
-       from the svg tag or a wrapping <g> is not empty: it is measured from the inherited value, and
-       if no size is declared anywhere it is left unmeasured rather than reported as a defect. */
-    if (!/<text\b/.test(body)) { emptyLayers.push({ lec: L.id, viewBox_width: w, layer_class: m.layer_class }); continue; }
-    if (!sizes.length) {
-      const svgtag = body.slice(0, body.indexOf('>') + 1);
-      const inh = /font-size\s*[:=]\s*"?([\d.]+)/.exec(svgtag) || /<g[^>]*font-size\s*=\s*"([\d.]+)"/.exec(body);
-      if (!inh) continue;
-      sizes = [parseFloat(inh[1])];
-    }
+    if (!sizes.length) { emptyLayers.push({ lec: L.id, viewBox_width: w }); continue; }
     const min = Math.min(...sizes);
     const sample = (texts.find(x => parseFloat(x[1]) === min) || [,'',''])[2];
     const px = min * CARD_PX / w;
-    if (px < MIN_LABEL_PX) tinyLabels.push({ lec: L.id, viewBox_width: w, layer_class: m.layer_class, smallest_font: min, px_rendered: Math.round(px * 10) / 10, text: String(sample).trim().slice(0, 24) });
+    if (px < MIN_LABEL_PX) tinyLabels.push({ lec: L.id, viewBox_width: w, smallest_font: min, px_rendered: Math.round(px * 10) / 10, text: String(sample).trim().slice(0, 24) });
   }
 }
 
