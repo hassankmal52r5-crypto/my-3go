@@ -12,8 +12,12 @@
      1. sections must not decrease against the live file
      2. every live prose block must still be present, matched on its own text, not on "the section
         exists"
-     3. a block whose text changed must be declared by the package as changing, and the change must
-        be confined to a figure or its caption. Prose text never changes through a package.
+     3. a block whose text changed must be declared by the package, with a reason. Undeclared is a
+        hard failure whatever changed. A declared change passes - prose included, because a lane
+        correcting Arabic prose needs it - and every declared change that passed is printed with its
+        lecture, section, block and reason, so a prose change is never something nobody can see.
+        A declaration that names a block which did not actually change is a failure: it says a
+        reviewer looked at a change that is not there.
      4. every lec file in the package must be named in the package's own apply list. A file present
         but undeclared is a file nobody reviewed.
 
@@ -22,7 +26,10 @@
      {"files": ["lec/bio-05.js"],
       "changes": [{"lecture": "bio5", "section": "bio5_4", "block": 2, "reason": "figure caption"}]}
    With apply.txt and no changes list, any text change is a failure - which is the right default: a
-   package that only adds cards does not change a block's text.
+   package that only adds cards does not change a block's text. changes[] entries are
+   {"lecture": "tech15", "section": "tech15_2", "block": 0, "reason": "..."}: lecture is the lecture
+   id as the file carries it, section is the section id, block is the 0-based index of the block in
+   that section's blocks array, and reason is required.
 
    A file listed in tools/package_blocklist.txt is refused from any package until that line is
    removed. It is there for a lecture whose rebuild is known to be in flight.
@@ -120,6 +127,7 @@ function blocklist() {
 /* ---------- the check ---------- */
 const failures = [];
 const notes = [];
+const accepted = [];
 const blocked = blocklist();
 
 for (const pkg of args) {
@@ -136,8 +144,11 @@ for (const pkg of args) {
   if (!apply) failures.push({ pkg: name, rule: 4, text: 'no apply list in the package: every lec file it carries is unreviewed. Add apply.txt (one path per line) or apply.json.' });
 
   const declaredFiles = new Set((apply ? apply.files : []).map(f => f.replace(/^\.?\//, '')));
-  const declaredChanges = new Set((apply ? apply.changes : []).map(c =>
-    [c.lecture || '', c.section || '', String(c.block)].join('|')));
+  /* keyed by lecture|section|block, carrying the reason: a declaration is the review, so the reason
+     travels with it and is printed. */
+  const declaredChanges = new Map((apply ? apply.changes : []).map(c =>
+    [[c.lecture || '', c.section || '', String(c.block)].join('|'), c]));
+  const declaredSeen = new Set();
 
   for (const m of members) {
     const rel = 'lec/' + path.basename(m);
@@ -186,33 +197,62 @@ for (const pkg of args) {
           failures.push({ pkg: name, rule: 2, text: rel + ' ' + s.id + ' block[' + i + '] is gone from the package: "' + text.slice(0, 60) + '"' });
           return;
         }
-        /* the block changed. prose may never change; a figure or caption may, if declared */
-        if (proseOf(b.en) !== proseOf(cand.en)) {
-          failures.push({ pkg: name, rule: 3, text: rel + ' ' + s.id + ' block[' + i + '] changes prose outside a figure or its caption: "' + norm(proseOf(b.en)).slice(0, 50) + '" -> "' + norm(proseOf(cand.en)).slice(0, 50) + '"' });
-          return;
-        }
+        /* The block changed. Undeclared is a hard failure whatever changed. A declared change passes,
+           because the declaration with its reason is the review happening - and it is printed, so a
+           prose change is never something nobody can see. */
         if (!declared) {
-          failures.push({ pkg: name, rule: 3, text: rel + ' ' + s.id + ' block[' + i + '] text changed but the package does not declare it (apply.json changes[]): "' + text.slice(0, 50) + '"' + (fig ? ' [figure card]' : '') });
+          const prose = proseOf(b.en) !== proseOf(cand.en);
+          failures.push({ pkg: name, rule: 3, text: rel + ' ' + s.id + ' block[' + i + '] text changed' +
+            (prose ? ' including prose outside a figure or its caption' : '') +
+            ' but the package does not declare it (apply.json changes[]): "' + text.slice(0, 50) + '"' + (fig ? ' [figure card]' : '') });
           return;
         }
-        notes.push(name + ': ' + rel + ' ' + s.id + ' block[' + i + '] figure/caption changed, declared');
+        declaredSeen.add(key);
+        const why = norm(declaredChanges.get(key).reason);
+        if (!why) {
+          failures.push({ pkg: name, rule: 3, text: rel + ' ' + s.id + ' block[' + i + '] is declared with no reason: a change nobody can see is what this gate exists to stop' });
+          return;
+        }
+        accepted.push({ pkg: name, lecture: liveLec.id, section: s.id, block: i,
+          prose: proseOf(b.en) !== proseOf(cand.en), reason: why });
       });
     }
   }
+
+  /* a declaration that does not match the diff is worse than none: it says a reviewer looked at a
+     change that is not there, and it would cover a different change made quietly */
+  for (const [key, c] of declaredChanges) {
+    if (declaredSeen.has(key)) continue;
+    const [lec, sec, blk] = key.split('|');
+    if (!members.some(m => path.basename(m) === fileForLecture(lec))) continue;   /* not this package */
+    if (!fs.existsSync(path.join(ROOT, 'lec', fileForLecture(lec)))) continue;    /* a new lecture has no diff */
+    failures.push({ pkg: name, rule: 3, text: 'declares a change at ' + lec + ' ' + sec + ' block[' + blk + '] (' + (norm(c.reason) || 'no reason') + ') that is not in the diff: the block is either unchanged or not there' });
+  }
+}
+
+function fileForLecture(lid) {
+  const m = String(lid).match(/^([a-z]+)(\d+)$/);
+  if (!m) return lid + '.js';
+  return m[1] + '-' + String(m[2]).padStart(2, '0') + '.js';
 }
 
 const RULES = {
   0: 'package',
   1: 'sections must not decrease',
   2: 'every live prose block must still be present',
-  3: 'text changes must be declared and confined to a figure or its caption',
+  3: 'text changes must be declared, and a declaration must match the diff',
   4: 'every lec file must be declared in the apply list',
 };
 if (asJson) {
-  console.log(JSON.stringify({ packages: args.length, failures, notes, pass: !failures.length }, null, 1));
+  console.log(JSON.stringify({ packages: args.length, failures, notes, accepted, pass: !failures.length }, null, 1));
 } else {
   failures.forEach(f => console.log('  FAIL  rule ' + f.rule + ' (' + RULES[f.rule] + ')  ' + f.pkg + ': ' + f.text));
   notes.forEach(n => console.log('  note  ' + n));
+  if (accepted.length) {
+    console.log('  declared changes accepted (' + accepted.length + ') - each one reviewed, none silent:');
+    accepted.forEach(a => console.log('    ' + a.pkg + '  ' + a.lecture + '  ' + a.section + ' block[' + a.block + ']  ' +
+      (a.prose ? 'prose and figure' : 'figure or caption only') + '  reason: ' + a.reason));
+  }
   const byRule = {};
   failures.forEach(f => { byRule[f.rule] = (byRule[f.rule] || 0) + 1; });
   console.log((failures.length ? 'GATE FAIL: ' : 'GATE PASS: ') + failures.length + ' failure(s) in ' +

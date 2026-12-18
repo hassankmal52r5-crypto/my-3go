@@ -1615,6 +1615,78 @@
    "state": "wired",
    "provenance": "generated",
    "reason": "wired tonight with its lecture; recorded so the gate can see the figure was accepted work"
+  },
+  {
+   "figid": "photo03g_12",
+   "lecture": "photo-3",
+   "card": null,
+   "key": "photo03g_12.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "photo lane v11 generated figure, reviewed and accepted with its lecture"
+  },
+  {
+   "figid": "photo04g_02",
+   "lecture": "photo-4",
+   "card": null,
+   "key": "photo04g_02.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "photo lane v11 generated figure, reviewed and accepted with its lecture"
+  },
+  {
+   "figid": "photo04g_04",
+   "lecture": "photo-4",
+   "card": null,
+   "key": "photo04g_04.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "photo lane v11 generated figure, reviewed and accepted with its lecture"
+  },
+  {
+   "figid": "photo04g_15",
+   "lecture": "photo-4",
+   "card": null,
+   "key": "photo04g_15.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "photo lane v11 generated figure, reviewed and accepted with its lecture"
+  },
+  {
+   "figid": "photo04g_16",
+   "lecture": "photo-4",
+   "card": null,
+   "key": "photo04g_16.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "photo lane v11 generated figure, reviewed and accepted with its lecture"
+  },
+  {
+   "figid": "photo04g_20",
+   "lecture": "photo-4",
+   "card": null,
+   "key": "photo04g_20.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "photo lane v11 generated figure, reviewed and accepted with its lecture"
+  },
+  {
+   "figid": "photo04g_27",
+   "lecture": "photo-4",
+   "card": null,
+   "key": "photo04g_27.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "photo lane v11 generated figure, reviewed and accepted with its lecture"
+  },
+  {
+   "figid": "photo05g_11",
+   "lecture": "photo-5",
+   "card": null,
+   "key": "photo05g_11.webp",
+   "state": "wired",
+   "provenance": "generated",
+   "reason": "photo lane v11 generated figure, reviewed and accepted with its lecture"
   }
  ],
  "installs": [

@@ -1,44 +1,115 @@
 #!/usr/bin/env bash
 # tools/deploy.sh - the only way a build is stamped and pushed.
 #
-# The gates used to be a list in a README that a person ran by hand, so "it is in the chain"
-# meant "I typed it and read the last line", and a gate that exited 1 could ship anyway.
-# This script is the chain: every gate runs, any non-zero stops the run before the build stamp
-# is written and before anything is pushed. gate_build.js is not here: it reads the served site,
-# so it can only run after a push, and it is a verifier, not a gate.
+# The gates used to be a list in tools/README.md that a person ran by hand, so "it is in the chain"
+# meant "I typed it and read the last line", and a gate that exited 1 could ship anyway: builds 1412
+# and 1426 went out with five labels painted outside their canvas, and gate_keys printed GATE PASS
+# while returning 1. This script is the chain. Every gate runs in order, set -e stops the run at the
+# first non-zero, and the build stamp, the commit and the push all come after every gate has passed.
 #
-#   tools/deploy.sh 2026-12-17T1430 [--no-push] [--allow-gate-lectures-backlog]
-set -euo pipefail
-STAMP="${1:?usage: tools/deploy.sh <build stamp, e.g. 2026-12-18T0930> [--no-push]}"
-cd "$(dirname "$0")/.."
-PUSH=1; for a in "${@:2}"; do [ "$a" = "--no-push" ] && PUSH=0; done
+#   tools/deploy.sh 2026-12-18T0930 [--no-push] [--allow-backlog] [--require-pdfs] [--archive F ...]
+#
+#   --no-push        run the gates and write the stamp, do not commit or push (dry run)
+#   --allow-backlog  a lecture failure already recorded in tools/check_lecture_baseline.json is
+#                    reported but does not stop the deploy; a failure that is not recorded still does
+#   --require-pdfs   a lecture mapped to a source PDF that cannot be read is a failure
+#   --archive F      an incoming package: its .js members must parse, and any lec/*.js it carries
+#                    must pass tools/gate_package.js (no section dropped, no live block lost, no
+#                    undeclared text change, no undeclared lecture file)
+#
+# The build stamp is written here and nowhere else: tools/set_build.js refuses to run without
+# MY3GO_DEPLOY=1, which this script is the only thing that sets. gate_stamp.js then proves every
+# file that carries the stamp carries the same one, before the commit and the push.
+#
+# gate_build.js is not in this chain: it reads the served site, so it can only answer after the push.
+# Its check - the build strings must agree - is made before the push by gate_stamp.js. Run
+# gate_build.js after the push to confirm the site is serving what was pushed.
+set -Eeuo pipefail
 
-run() { echo "== $*"; "$@"; }
+if [ $# -lt 1 ] || [ "${1#-}" != "$1" ]; then
+  echo "usage: tools/deploy.sh <build stamp, e.g. 2026-12-18T0930> [--no-push] [--allow-backlog] [--require-pdfs] [--archive F]" >&2
+  exit 2
+fi
+STAMP="$1"; shift
+PUSH=1
+ALLOWED_BACKLOG=0
+LEC_ARGS=()
+ARCHIVES=()
+ARCHIVE_ARGS=(--tree)
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --no-push)       PUSH=0 ;;
+    --allow-backlog) ALLOWED_BACKLOG=1; LEC_ARGS+=(--allow-backlog) ;;
+    --require-pdfs)  LEC_ARGS+=(--require-pdfs) ;;
+    --archive)       shift; [ $# -gt 0 ] || { echo "deploy.sh: --archive needs a path" >&2; exit 2; }
+                     ARCHIVES+=("$1"); ARCHIVE_ARGS+=("$1") ;;
+    *) echo "deploy.sh: unknown option $1" >&2; exit 2 ;;
+  esac
+  shift
+done
+cd "$(dirname "$0")/.."
+
+CURRENT=""
+refuse() {
+  rc=$?
+  echo
+  echo "DEPLOY REFUSED: '$CURRENT' failed (exit $rc)."
+  echo "  No build stamp was written, nothing was committed, nothing was pushed."
+  if [ "$CURRENT" = "python3 tools/gate_lectures.py" ] && [ "$ALLOWED_BACKLOG" = "0" ]; then
+    echo "  If the failures above are the recorded backlog and you mean to ship anyway: --allow-backlog."
+  fi
+  exit "$rc"
+}
+trap refuse ERR
+
+gate() { CURRENT="$1"; shift; echo "== $*"; "$@"; }
 
 # 1. packs re-cut from their own bytes, no payload decoded
-run python3 tools/rechunk_packs.py
+gate "python3 tools/rechunk_packs.py" python3 tools/rechunk_packs.py
+
+# 1b. a package about to be installed: every .js in it must parse, and a package may add to a live
+#     lecture but never quietly replace it (tools/gate_package.js). The working copy is parsed too,
+#     because the file that ships is the one in the repo.
+gate "node tools/gate_archive.js" node tools/gate_archive.js "${ARCHIVE_ARGS[@]}"
+if [ ${#ARCHIVES[@]} -gt 0 ]; then
+  gate "node tools/gate_package.js" node tools/gate_package.js "${ARCHIVES[@]}"
+fi
+
 # 2. the gates. set -e means the first non-zero ends the run, before the stamp.
-run python3 tools/gate_inline.py
-run node    tools/gate_css.js
-run node    tools/gate_keys.js
-run python3 tools/check_figs.py
-run node    tools/gate_edges.js
-run node    tools/gate_pics.js
-run python3 tools/gate_lectures.py
-# 2b. the manifest's own record of each lecture (bytes and content hash) recomputed from the
-#     files being shipped: a patched lecture whose entry kept its old size and hash describes a
-#     file that no longer exists, and the hash is the cache-busting token in every lecture URL.
-run node    tools/refresh_manifest.js
+gate "python3 tools/gate_inline.py" python3 tools/gate_inline.py
+gate "node tools/gate_css.js" node tools/gate_css.js
+gate "node tools/gate_keys.js" node tools/gate_keys.js
+gate "python3 tools/check_figs.py" python3 tools/check_figs.py
+gate "node tools/gate_edges.js" node tools/gate_edges.js
+gate "node tools/gate_pics.js" node tools/gate_pics.js
+gate "python3 tools/gate_lectures.py" python3 tools/gate_lectures.py ${LEC_ARGS[@]+"${LEC_ARGS[@]}"}
+
+# 2b. the manifest's own record of each lecture (bytes and content hash) recomputed from the files
+#     being shipped: a patched lecture whose entry kept its old size and hash describes a file that
+#     no longer exists, and the hash is the cache-busting token in every lecture URL.
+gate "node tools/refresh_manifest.js" node tools/refresh_manifest.js
+
 # 3. the stamp, written here and nowhere else
-MY3GO_DEPLOY=1 run node tools/set_build.js "$STAMP"
-# 4. commit and push
+CURRENT="the build stamp"
+echo "== MY3GO_DEPLOY=1 node tools/set_build.js $STAMP"
+MY3GO_DEPLOY=1 node tools/set_build.js "$STAMP"
+
+# 3b. one stamp across every file that carries it, and no second place that sets one - before the push
+gate "node tools/gate_stamp.js" node tools/gate_stamp.js --expect "$STAMP"
+
+# 4. commit and push, only now
+CURRENT="git commit"
 git add -A
-if git diff --cached --quiet; then echo "== nothing to commit"; else
+if git diff --cached --quiet; then
+  echo "== nothing to commit"
+else
   git -c user.name=my3go -c user.email=my3go@local commit -q -m "build $STAMP"
+  echo "== committed build $STAMP"
 fi
 if [ "$PUSH" = "1" ]; then
+  CURRENT="git push"
   GIT_ASKPASS="${GIT_ASKPASS:-/tmp/askpass.sh}" git push origin HEAD:main
   echo "== pushed $STAMP; now verify the served site: node tools/gate_build.js"
 else
-  echo "== gates green and stamped $STAMP; push skipped"
+  echo "== every gate passed and the build is stamped $STAMP; push skipped (--no-push)"
 fi

@@ -86,7 +86,7 @@ order is written down:
 |---|------|-----------------|
 | 1 | `tools/rechunk_packs.py` | packs that do not re-cut cleanly from their own bytes |
 | 2 | `tools/gate_archive.js --tree` | any `.js` in the working copy, or in an incoming archive, that does not parse |
-| 2b | `tools/gate_package.js` | a package whose `lec/*.js` would drop a section, drop a live prose block, change text it did not declare, or carry a lecture file it did not declare |
+| 2b | `tools/gate_package.js` | a package whose `lec/*.js` would drop a section, drop a live block, change text it did not declare, declare a change that is not there, or carry a lecture file it did not declare |
 | 3 | `tools/gate_inline.py` | an inline `<script>` block in `index.html` that does not parse |
 | 4 | `tools/gate_keys.js` | a figure key a lecture asks for that no pack defines, a wired figure with no wired record, a label layer with no text, a map entry that resolves to nothing |
 | 5 | `tools/check_figs.py` | a figure assigned from another key, a crop shadow, an unbumped change |
@@ -118,10 +118,12 @@ Every package that carries a `lec/*.js` file is checked against the live file, b
 1. **sections must not decrease.** A package may add a section; it may never drop one.
 2. **every live prose block must still be present**, matched on the block's own text, not on "the
    section still exists". A block that is gone is named by section and index.
-3. **a text change must be declared, and it must be inside a figure or its caption.** The prose of a
-   block (everything outside `<div class="pic">` / `<div class="svgfig">` and `<span class="cap-en">`
-   / `<span class="cap-ar">`) must be byte-identical to live. Prose never changes through a package,
-   even a declared one.
+3. **a text change must be declared, with a reason.** Undeclared is a hard failure, whatever
+   changed. A declared change passes, prose included, because a lane correcting Arabic prose in a
+   lecture needs to change prose outside a figure. Every declared change that passes is printed with
+   its lecture, section, block and reason, so a prose change is never something nobody can see. A
+   declaration that names a block which did not actually change is a failure: it says a reviewer
+   looked at a change that is not there.
 4. **every lec file in the package must be named in the package's own apply list.** A file present
    but undeclared is a file nobody reviewed. No apply list at all fails outright.
 
@@ -135,8 +137,12 @@ or `apply.json`, which also carries the declared changes:
 
 ```json
 {"files": ["lec/tech-15.js"],
- "changes": [{"lecture": "tech15", "section": "tech15_1", "block": 1, "reason": "figure caption"}]}
+ "changes": [{"lecture": "tech15", "section": "tech15_2", "block": 0, "reason": "Arabic prose correction: side order"}]}
 ```
+
+`lecture` is the lecture id as the file carries it (`tech15`, `bio5`), `section` is the section id,
+`block` is the 0-based index of the block in that section's `blocks` array, and `reason` is
+required: a declaration with no reason fails.
 
 With `apply.txt` and no changes list, any text change fails. That is the right default: a package
 that only adds cards does not change a block's text.

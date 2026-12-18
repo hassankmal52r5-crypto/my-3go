@@ -253,5 +253,59 @@
    "pages": 0,
    "detail": []
   }
+ },
+ "shape_note": "Shape failures measured on main with the source PDFs absent, when check_lecture.py was put in the deploy chain: these are the rules that need no PDF. The gate fails on any lecture whose count goes above its line here, and on any lecture not listed. This is the backlog to burn down, not an exemption: by default a recorded failure still stops the deploy. np8's np8_9 block[0] (a prose block) was recorded on 2026-12-18 06:15 after np-08 changed at 20:50 the night before; it is a live missing Arabic box, not a fixed one.",
+ "shape": {
+  "ct1": {
+   "bad_chips": 1
+  },
+  "ct2": {
+   "bad_chips": 2
+  },
+  "ct3": {
+   "bad_chips": 2
+  },
+  "np3": {
+   "no_block_ar": 1
+  },
+  "np5": {
+   "no_block_ar": 2
+  },
+  "np11": {
+   "bad_chips": 16
+  },
+  "photo5": {
+   "slides_vs_manifest": 1
+  },
+  "photo6": {
+   "slides_vs_manifest": 1
+  },
+  "photo7": {
+   "slides_vs_manifest": 1
+  },
+  "photo11": {
+   "slides_vs_manifest": 1
+  },
+  "tech13": {
+   "blocks_le_sections": 1
+  },
+  "tech14": {
+   "blocks_le_sections": 1
+  },
+  "tech16": {
+   "bad_chips": 30
+  },
+  "tech17": {
+   "bad_chips": 30
+  },
+  "tech18": {
+   "bad_chips": 54
+  },
+  "tech19": {
+   "bad_chips": 72
+  },
+  "np8": {
+   "no_block_ar": 1
+  }
  }
 }

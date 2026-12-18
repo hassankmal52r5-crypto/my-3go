@@ -10,11 +10,39 @@
    parse never reaches a build.
 
    Usage:  node tools/gate_archive.js <archive.zip|.tar.gz|.tgz> [...]
-   Exit 1 on any member that fails to parse. */
+           node tools/gate_archive.js --tree [<archive> ...]
+   Exit 1 on any member that fails to parse.
+
+   --tree checks every .js in the working copy as well, and the deploy chain always passes it: the
+   archive path only covers a file on its way in, and the file that ships is the one in the repo. A
+   pack with a doubled quote is a whole pack the browser refuses, and nothing else in the chain
+   parses the packs. */
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
-const files = process.argv.slice(2);
-if (!files.length) { console.error('usage: node tools/gate_archive.js <archive> [...]'); process.exit(2); }
+const TREE = process.argv.includes('--tree');
+const files = process.argv.slice(2).filter(a => !a.startsWith('-'));
+if (!files.length && !TREE) { console.error('usage: node tools/gate_archive.js [--tree] <archive> [...]'); process.exit(2); }
 let bad = 0, checked = 0;
+const ROOTDIR = path.resolve(__dirname, '..');
+if (TREE) {
+  /* the working copy: every .js the site or the pipeline runs */
+  const SKIP = new Set(['.git', 'apk', 'node_modules', 'android/app/build', 'android/build']);
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => {
+    if (e.isDirectory()) return SKIP.has(e.name) ? [] : walk(path.join(d, e.name));
+    return e.isFile() && e.name.endsWith('.js') ? [path.join(d, e.name)] : [];
+  });
+  const tree = walk(ROOTDIR);
+  let treeBad = 0;
+  for (const p of tree) {
+    checked++;
+    const c = cp.spawnSync(process.execPath, ['--check', p], { encoding: 'utf8' });
+    if (c.status !== 0) {
+      treeBad++; bad++;
+      console.log('  SYNTAX  working copy :: ' + path.relative(ROOTDIR, p));
+      console.log('          ' + (c.stderr || '').split('\n').filter(l => /SyntaxError/.test(l)).slice(0, 1).join(''));
+    }
+  }
+  console.log('  working copy: ' + tree.length + ' js file(s) parsed, ' + treeBad + ' broken');
+}
 for (const f of files) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'arch-'));
   const r = /\.zip$/i.test(f)
@@ -61,5 +89,6 @@ for (const f of files) {
   }
   console.log('  ' + path.basename(f) + ': ' + js.length + ' js member(s) parsed');
 }
-console.log((bad ? 'GATE FAIL: ' : 'GATE PASS: ') + bad + ' bad of ' + checked + ' js file(s) inside the archive(s)');
+console.log((bad ? 'GATE FAIL: ' : 'GATE PASS: ') + bad + ' bad of ' + checked + ' js file(s) checked ('
+  + files.length + ' archive(s)' + (TREE ? ' and the working copy' : '') + ')');
 process.exit(bad ? 1 : 0);

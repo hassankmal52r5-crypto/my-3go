@@ -20,7 +20,11 @@ const d = new Date();
 const pad = n => String(n).padStart(2, '0');
 const derived = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes());
 const stamp = arg || derived;
-if (!/^\d{4}-\d\d-\d\dT\d{4}$/.test(stamp)) { console.error('usage: node tools/set_build.js [yyyy-mm-ddThhmm]'); process.exit(2); }
+/* The shape is not enough: builds stamped 2026-12-18T3715 and 2026-12-18T3645 shipped, which are a
+   real date and a time that does not exist. Check the date and the hour and minute too. */
+const sm = stamp.match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d)(\d\d)$/);
+const bad = !sm || +sm[2] < 1 || +sm[2] > 12 || +sm[3] < 1 || +sm[3] > 31 || +sm[4] > 23 || +sm[5] > 59;
+if (bad) { console.error('usage: node tools/set_build.js [yyyy-mm-ddThhmm] - got ' + stamp + ', which is not a real date and time'); process.exit(2); }
 if (!arg) console.log('stamp derived from the clock: ' + stamp);
 
 const bj = path.join(ROOT, 'build.json');
@@ -39,5 +43,15 @@ const o = JSON.parse(m.slice(i + 'window.__LEC_MANIFEST='.length).trim().replace
 o.build = stamp;
 fs.writeFileSync(lm, m.slice(0, i) + 'window.__LEC_MANIFEST=' + JSON.stringify(o, null, 1) + ';\n');
 
+/* lec/manifest.json is a copy of lec/manifest.js from before the manifest became a .js file. Nothing
+   reads it, but a second copy of the stamp that nothing updates is exactly the drift this tool exists
+   to stop: it had been sitting three days and five lectures behind. Write it in step, so the two can
+   never disagree. */
+fs.writeFileSync(path.join(ROOT, 'lec', 'manifest.json'), JSON.stringify(o, null, 1) + '\n');
+
+/* shell.json is what the Android updater reads for a shell update, and it carries the stamp too. It
+   used to be written only by the APK build, so the served copy lagged every deploy. */
+cp.execFileSync('node', [path.join(ROOT, 'android', 'make-shell.js')], { cwd: ROOT, stdio: 'inherit' });
+/* manifest.json hashes every shipped file, so it is written last, after the files it lists. */
 if (!process.argv.includes('--no-manifest-json')) cp.execFileSync('node', [path.join(ROOT, 'android', 'make-manifest.js')], { cwd: ROOT, stdio: 'inherit' });
-console.log('build.json, sw.js and lec/manifest.js all set to ' + stamp);
+console.log('build.json, sw.js, lec/manifest.js, lec/manifest.json, shell.json and manifest.json all set to ' + stamp);

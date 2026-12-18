@@ -1,5 +1,5 @@
 {
- "build": "2026-12-14T1707",
+ "build": "2026-12-18T0640",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -7,10 +7,11 @@
    "name": "Basic CT Radiography",
    "short": "CT",
    "titles": [
-    "CT introduction, principles and history",
-    "Digital image processing, reconstruction and system physics",
-    "CT instrumentation and system components",
-    "Helical / spiral CT and multislice CT (MSCT)"
+    "Introduction, Core Principles, and Historical Evolution of CT",
+    "Digital Image Processing, Reconstruction Algorithms, and System Physics",
+    "CT Instrumentation and System Components",
+    "Helical / Spiral CT and Multislice CT (MSCT)",
+    "CT Image Quality"
    ]
   },
   {
@@ -96,27 +97,6 @@
    "titles": [
     "Introduction to MRI physics"
    ]
-  },
-  {
-   "key": "clark",
-   "name": "Clark's Positioning in Radiography",
-   "short": "Clark",
-   "titles": [
-    "Basic principles of radiography and digital technology",
-    "Upper limb",
-    "Shoulder",
-    "Lower limb",
-    "Hips, pelvis and sacro-iliac joints",
-    "Vertebral column",
-    "Thorax and upper airway",
-    "Skull, facial bones and sinuses",
-    "Dental radiography",
-    "Abdomen and pelvic cavity",
-    "Ward radiography",
-    "Theatre radiography",
-    "Paediatric radiography",
-    "Miscellaneous techniques"
-   ]
   }
  ],
  "lectures": [
@@ -128,10 +108,25 @@
    "title": "CT introduction, principles and history",
    "slides": 44,
    "secs": 20,
-   "quiz": 12,
+   "quiz": 11,
    "recall": 6,
-   "bytes": 37435,
-   "h": "d5783c0c99"
+   "bytes": 44340,
+   "h": "bea02d",
+   "packs": [
+    "figs_lec_ct1.js"
+   ],
+   "rejected": [
+    "ct1n_02.webp",
+    "ct1n_03.webp",
+    "ct1n_04.webp",
+    "ct1n_05.webp",
+    "ct1n_06.webp",
+    "ct1n_07.webp"
+   ],
+   "scripts": [
+    "figs_gen9.js",
+    "figs_gen4.js"
+   ]
   },
   {
    "id": "ct2",
@@ -141,10 +136,25 @@
    "title": "Digital image processing, reconstruction and system physics",
    "slides": 47,
    "secs": 23,
-   "quiz": 16,
+   "quiz": 12,
    "recall": 6,
-   "bytes": 39548,
-   "h": "2670ba4690"
+   "bytes": 50008,
+   "h": "4137c7",
+   "packs": [
+    "figs_lec_ct2.js"
+   ],
+   "rejected": [
+    "ct2n_01.webp",
+    "ct2n_02.webp",
+    "ct2n_03.webp",
+    "ct2n_04.webp",
+    "ct2n_06.webp"
+   ],
+   "scripts": [
+    "figs_gen9.js",
+    "figs_gen5.js",
+    "figs_gen6.js"
+   ]
   },
   {
    "id": "ct3",
@@ -154,10 +164,27 @@
    "title": "CT instrumentation and system components",
    "slides": 41,
    "secs": 23,
-   "quiz": 20,
+   "quiz": 10,
    "recall": 6,
-   "bytes": 42787,
-   "h": "a1a5d88982"
+   "bytes": 47708,
+   "h": "1354d1",
+   "packs": [
+    "figs_lec_ct3.js"
+   ],
+   "rejected": [
+    "ct3n_02.webp",
+    "ct3n_03.webp",
+    "ct3n_04.webp",
+    "ct3n_05.webp",
+    "ct3n_06.webp",
+    "ct3n_07.webp",
+    "ct3n_08.webp"
+   ],
+   "scripts": [
+    "figs_gen9.js",
+    "figs_gen7.js",
+    "figs_gen8.js"
+   ]
   },
   {
    "id": "ct4",
@@ -166,11 +193,27 @@
    "file": "lec/ct-04.js",
    "title": "Helical / spiral CT and multislice CT (MSCT)",
    "slides": 36,
-   "secs": 30,
-   "quiz": 8,
+   "secs": 10,
+   "quiz": 9,
    "recall": 4,
-   "bytes": 24981,
-   "h": "5458ceb346"
+   "bytes": 196894,
+   "h": "1f3025"
+  },
+  {
+   "id": "ct5",
+   "subj": "ct",
+   "num": 5,
+   "file": "lec/ct-05.js",
+   "title": "CT Image Quality",
+   "slides": 34,
+   "secs": 10,
+   "quiz": 13,
+   "recall": 4,
+   "bytes": 143526,
+   "h": "996698",
+   "packs": [
+    "figs_lec_ct5.js"
+   ]
   },
   {
    "id": "bio1",
@@ -180,10 +223,25 @@
    "title": "Radiobiology basics, the human body and the cell",
    "slides": 30,
    "secs": 16,
-   "quiz": 20,
+   "quiz": 15,
    "recall": 6,
-   "bytes": 34078,
-   "h": "941fdfa533"
+   "bytes": 138370,
+   "h": "b71b86",
+   "rejected": [
+    "bio1g_cycle.webp",
+    "bio1g_mitosis.webp",
+    "bio1n_01.webp",
+    "bio1n_02.webp",
+    "bio1n_03.webp",
+    "bio1n_04.webp",
+    "bio1n_05.webp",
+    "bio1n_06.webp"
+   ],
+   "scripts": [
+    "figs_gen1.js",
+    "figs_gen2.js",
+    "figs_gen3.js"
+   ]
   },
   {
    "id": "bio2",
@@ -193,10 +251,21 @@
    "title": "Types of ionizing radiation, cellular and molecular effects",
    "slides": 32,
    "secs": 7,
-   "quiz": 17,
+   "quiz": 16,
    "recall": 6,
-   "bytes": 24262,
-   "h": "b4efac7fa1"
+   "bytes": 42974,
+   "h": "7e4b29",
+   "rejected": [
+    "bio2n_01.webp",
+    "bio2n_02.webp",
+    "bio2n_03.webp",
+    "bio2n_04.webp",
+    "bio2n_05.webp",
+    "bio2n_06.webp"
+   ],
+   "scripts": [
+    "figs_gen10.js"
+   ]
   },
   {
    "id": "bio3",
@@ -206,10 +275,23 @@
    "title": "Factors modifying radiation effects and tissue radiosensitivity",
    "slides": 29,
    "secs": 8,
-   "quiz": 18,
+   "quiz": 15,
    "recall": 6,
-   "bytes": 22066,
-   "h": "1256f79529"
+   "bytes": 112041,
+   "h": "1ba203",
+   "packs": [
+    "figs_lec_shared.js",
+    "figs_lec_bio3.js"
+   ],
+   "rejected": [
+    "bio3n_04.webp",
+    "bio3n_05.webp",
+    "bio3n_07.webp",
+    "bio3n_08.webp"
+   ],
+   "scripts": [
+    "figs_gen11.js"
+   ]
   },
   {
    "id": "bio4",
@@ -221,8 +303,11 @@
    "secs": 15,
    "quiz": 15,
    "recall": 6,
-   "bytes": 40435,
-   "h": "057d804ea2"
+   "bytes": 61792,
+   "h": "0919b5",
+   "packs": [
+    "figs_lec_bio4.js"
+   ]
   },
   {
    "id": "bio5",
@@ -231,11 +316,14 @@
    "file": "lec/bio-05.js",
    "title": "Haematopoietic, pulmonary and cutaneous syndromes, and late effects",
    "slides": 28,
-   "secs": 27,
-   "quiz": 5,
+   "secs": 12,
+   "quiz": 14,
    "recall": 4,
-   "bytes": 17674,
-   "h": "7ca01b012b"
+   "bytes": 64707,
+   "h": "787a94",
+   "packs": [
+    "figs_lec_bio5.js"
+   ]
   },
   {
    "id": "np1",
@@ -243,12 +331,19 @@
    "num": 1,
    "file": "lec/np-01.js",
    "title": "Introduction to Nuclear Physics",
-   "slides": 24,
-   "secs": 6,
-   "quiz": 16,
+   "slides": 22,
+   "secs": 12,
+   "quiz": 8,
    "recall": 11,
-   "bytes": 18324,
-   "h": "7e017a7b01"
+   "bytes": 187014,
+   "h": "d7aec4",
+   "packs": [
+    "figs_lec_shared.js",
+    "figs_lec_np1.js"
+   ],
+   "rejected": [
+    "np1g_decay.webp"
+   ]
   },
   {
    "id": "np2",
@@ -256,12 +351,15 @@
    "num": 2,
    "file": "lec/np-02.js",
    "title": "Types of radioactive decay",
-   "slides": 36,
-   "secs": 6,
-   "quiz": 16,
+   "slides": 34,
+   "secs": 15,
+   "quiz": 9,
    "recall": 10,
-   "bytes": 20278,
-   "h": "79b36d892b"
+   "bytes": 131810,
+   "h": "5f679c",
+   "packs": [
+    "figs_lec_np2.js"
+   ]
   },
   {
    "id": "np3",
@@ -269,12 +367,19 @@
    "num": 3,
    "file": "lec/np-03.js",
    "title": "Calculation of radiation dose",
-   "slides": 23,
-   "secs": 6,
-   "quiz": 16,
+   "slides": 21,
+   "secs": 17,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 15333,
-   "h": "2e938eddbc"
+   "bytes": 166334,
+   "h": "b82ff4",
+   "packs": [
+    "figs_lec_shared.js",
+    "figs_lec_np3.js"
+   ],
+   "rejected": [
+    "np3g_ladder.webp"
+   ]
   },
   {
    "id": "np4",
@@ -282,12 +387,15 @@
    "num": 4,
    "file": "lec/np-04.js",
    "title": "Mathematics of decay law",
-   "slides": 14,
-   "secs": 6,
-   "quiz": 16,
+   "slides": 12,
+   "secs": 7,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 13105,
-   "h": "ba2c18c64b"
+   "bytes": 59943,
+   "h": "59e61f",
+   "packs": [
+    "figs_lec_np4.js"
+   ]
   },
   {
    "id": "np5",
@@ -295,12 +403,16 @@
    "num": 5,
    "file": "lec/np-05.js",
    "title": "Production of radioisotopes",
-   "slides": 21,
-   "secs": 5,
-   "quiz": 15,
+   "slides": 19,
+   "secs": 11,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 13842,
-   "h": "c619f753b5"
+   "bytes": 72224,
+   "h": "6f49b9",
+   "packs": [
+    "figs_lec_shared.js",
+    "figs_lec_np5.js"
+   ]
   },
   {
    "id": "np6",
@@ -308,12 +420,15 @@
    "num": 6,
    "file": "lec/np-06.js",
    "title": "Production of radioisotopes (cyclotron)",
-   "slides": 17,
-   "secs": 5,
-   "quiz": 15,
+   "slides": 15,
+   "secs": 7,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 13197,
-   "h": "4b69c993e5"
+   "bytes": 51244,
+   "h": "a93fc5",
+   "packs": [
+    "figs_lec_np6.js"
+   ]
   },
   {
    "id": "np7",
@@ -321,12 +436,24 @@
    "num": 7,
    "file": "lec/np-07.js",
    "title": "Nuclear medicine general concepts",
-   "slides": 38,
-   "secs": 7,
-   "quiz": 16,
+   "slides": 34,
+   "secs": 19,
+   "quiz": 10,
    "recall": 10,
-   "bytes": 22069,
-   "h": "165cbec616"
+   "bytes": 81020,
+   "h": "05315f",
+   "packs": [
+    "figs_lec_np7.js",
+    "figs_lec_np7_2.js"
+   ],
+   "rejected": [
+    "np7g_dualhead.webp",
+    "np7g_hybrid.webp",
+    "np7g_imaging.webp",
+    "np7g_injection.webp",
+    "np7g_marking.webp",
+    "np7g_positioning.webp"
+   ]
   },
   {
    "id": "np8",
@@ -334,12 +461,18 @@
    "num": 8,
    "file": "lec/np-08.js",
    "title": "Nuclear medicine imaging systems",
-   "slides": 20,
-   "secs": 6,
-   "quiz": 16,
+   "slides": 18,
+   "secs": 12,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 17771,
-   "h": "85080e2014"
+   "bytes": 58445,
+   "h": "5fa1a5",
+   "packs": [
+    "figs_lec_np8.js"
+   ],
+   "rejected": [
+    "np8g_panels.webp"
+   ]
   },
   {
    "id": "np9",
@@ -347,12 +480,20 @@
    "num": 9,
    "file": "lec/np-09.js",
    "title": "SPECT",
-   "slides": 20,
-   "secs": 5,
-   "quiz": 15,
+   "slides": 18,
+   "secs": 17,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 15199,
-   "h": "9eab2a337b"
+   "bytes": 62310,
+   "h": "6e350f",
+   "packs": [
+    "figs_lec_np9.js"
+   ],
+   "rejected": [
+    "np9g_brainscan.webp",
+    "np9g_console.webp",
+    "np9g_gantry.webp"
+   ]
   },
   {
    "id": "np10",
@@ -360,12 +501,18 @@
    "num": 10,
    "file": "lec/np-10.js",
    "title": "PET",
-   "slides": 13,
-   "secs": 5,
-   "quiz": 16,
+   "slides": 11,
+   "secs": 8,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 13913,
-   "h": "dbe58fdbe9"
+   "bytes": 296788,
+   "h": "a38538",
+   "packs": [
+    "figs_lec_np10.js"
+   ],
+   "rejected": [
+    "np10g_room.webp"
+   ]
   },
   {
    "id": "np11",
@@ -375,10 +522,13 @@
    "title": "Radiation physics and dosimetry (safety)",
    "slides": 16,
    "secs": 6,
-   "quiz": 16,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 19011,
-   "h": "a250bf1e4f"
+   "bytes": 26589,
+   "h": "1ba975",
+   "packs": [
+    "figs_lec_shared.js"
+   ]
   },
   {
    "id": "np12",
@@ -386,12 +536,20 @@
    "num": 12,
    "file": "lec/np-12.js",
    "title": "Radiation protection in nuclear medicine",
-   "slides": 29,
-   "secs": 6,
-   "quiz": 16,
+   "slides": 27,
+   "secs": 21,
+   "quiz": 8,
    "recall": 10,
-   "bytes": 22865,
-   "h": "4adb236e9d"
+   "bytes": 81139,
+   "h": "dbf674",
+   "packs": [
+    "figs_lec_np12.js",
+    "figs_lec_np12_2.js"
+   ],
+   "rejected": [
+    "np12g_bench.webp",
+    "np12g_pig.webp"
+   ]
   },
   {
    "id": "photo1",
@@ -399,12 +557,16 @@
    "num": 1,
    "file": "lec/photo-01.js",
    "title": "Introduction and historical background",
-   "slides": 26,
-   "secs": 5,
-   "quiz": 16,
+   "slides": 24,
+   "secs": 9,
+   "quiz": 13,
    "recall": 8,
-   "bytes": 13232,
-   "h": "e59527ff7b"
+   "bytes": 74746,
+   "h": "937f21",
+   "packs": [
+    "figs_lec_photo1.js",
+    "figs_lec_photo1_2.js"
+   ]
   },
   {
    "id": "photo2",
@@ -412,12 +574,16 @@
    "num": 2,
    "file": "lec/photo-02.js",
    "title": "X-ray films",
-   "slides": 32,
-   "secs": 5,
+   "slides": 30,
+   "secs": 14,
    "quiz": 16,
    "recall": 8,
-   "bytes": 18108,
-   "h": "85b7785c94"
+   "bytes": 119999,
+   "h": "f49f5c",
+   "packs": [
+    "figs_lec_photo2.js",
+    "figs_lec_photo2_2.js"
+   ]
   },
   {
    "id": "photo3",
@@ -425,12 +591,15 @@
    "num": 3,
    "file": "lec/photo-03.js",
    "title": "Intensifying screens",
-   "slides": 57,
-   "secs": 7,
-   "quiz": 16,
+   "slides": 55,
+   "secs": 15,
+   "quiz": 25,
    "recall": 10,
-   "bytes": 23168,
-   "h": "c429841202"
+   "bytes": 92067,
+   "h": "62ceb8",
+   "packs": [
+    "figs_lec_photo3.js"
+   ]
   },
   {
    "id": "photo4",
@@ -438,12 +607,17 @@
    "num": 4,
    "file": "lec/photo-04.js",
    "title": "Cassettes",
-   "slides": 38,
-   "secs": 5,
-   "quiz": 15,
+   "slides": 36,
+   "secs": 11,
+   "quiz": 19,
    "recall": 8,
-   "bytes": 15588,
-   "h": "d938f78be1"
+   "bytes": 101460,
+   "h": "6f4c26",
+   "packs": [
+    "figs_lec_photo4.js",
+    "figs_lec_photo4_2.js",
+    "figs_lec_photo4_3.js"
+   ]
   },
   {
    "id": "photo5",
@@ -451,12 +625,15 @@
    "num": 5,
    "file": "lec/photo-05.js",
    "title": "Processing chemistry 1",
-   "slides": 26,
-   "secs": 5,
-   "quiz": 16,
+   "slides": 23,
+   "secs": 10,
+   "quiz": 13,
    "recall": 8,
-   "bytes": 15642,
-   "h": "dd4ada25ce"
+   "bytes": 75585,
+   "h": "d1f196",
+   "packs": [
+    "figs_lec_photo5.js"
+   ]
   },
   {
    "id": "photo6",
@@ -464,12 +641,15 @@
    "num": 6,
    "file": "lec/photo-06.js",
    "title": "Processing chemistry 2",
-   "slides": 31,
-   "secs": 6,
+   "slides": 28,
+   "secs": 11,
    "quiz": 16,
    "recall": 8,
-   "bytes": 19882,
-   "h": "16354ad7d1"
+   "bytes": 78206,
+   "h": "6f85d9",
+   "packs": [
+    "figs_lec_photo6.js"
+   ]
   },
   {
    "id": "photo7",
@@ -477,12 +657,16 @@
    "num": 7,
    "file": "lec/photo-07.js",
    "title": "Processing chemistry 3",
-   "slides": 31,
-   "secs": 5,
+   "slides": 28,
+   "secs": 13,
    "quiz": 16,
    "recall": 8,
-   "bytes": 16822,
-   "h": "d8ddf5c8d4"
+   "bytes": 61506,
+   "h": "1a7345",
+   "packs": [
+    "figs_lec_photo7.js",
+    "figs_lec_photo7_2.js"
+   ]
   },
   {
    "id": "photo8",
@@ -490,12 +674,15 @@
    "num": 8,
    "file": "lec/photo-08.js",
    "title": "Automatic processors 1",
-   "slides": 12,
-   "secs": 5,
-   "quiz": 16,
+   "slides": 11,
+   "secs": 11,
+   "quiz": 10,
    "recall": 8,
-   "bytes": 10845,
-   "h": "1194b6c80d"
+   "bytes": 89346,
+   "h": "47de1f",
+   "packs": [
+    "figs_lec_photo8.js"
+   ]
   },
   {
    "id": "photo9",
@@ -504,11 +691,14 @@
    "file": "lec/photo-09.js",
    "title": "Automatic processors 2",
    "slides": 22,
-   "secs": 5,
-   "quiz": 16,
+   "secs": 6,
+   "quiz": 11,
    "recall": 8,
-   "bytes": 16082,
-   "h": "ed854b84bf"
+   "bytes": 79619,
+   "h": "5201e3",
+   "packs": [
+    "figs_lec_photo9.js"
+   ]
   },
   {
    "id": "photo10",
@@ -516,12 +706,15 @@
    "num": 10,
    "file": "lec/photo-10.js",
    "title": "Darkroom",
-   "slides": 64,
-   "secs": 4,
-   "quiz": 15,
+   "slides": 63,
+   "secs": 17,
+   "quiz": 25,
    "recall": 8,
-   "bytes": 16894,
-   "h": "a15439dce2"
+   "bytes": 108197,
+   "h": "8f84af",
+   "packs": [
+    "figs_lec_photo10.js"
+   ]
   },
   {
    "id": "photo11",
@@ -529,12 +722,18 @@
    "num": 11,
    "file": "lec/photo-11.js",
    "title": "Image artifacts 1",
-   "slides": 25,
-   "secs": 4,
-   "quiz": 16,
+   "slides": 23,
+   "secs": 11,
+   "quiz": 13,
    "recall": 8,
-   "bytes": 12650,
-   "h": "fff9012d41"
+   "bytes": 46133,
+   "h": "7d95bc",
+   "packs": [
+    "figs_lec_photo11.js",
+    "figs_lec_photo11_2.js",
+    "figs_lec_photo11_3.js",
+    "figs_lec_photo11_4.js"
+   ]
   },
   {
    "id": "photo12",
@@ -542,12 +741,17 @@
    "num": 12,
    "file": "lec/photo-12.js",
    "title": "Image artifacts 2",
-   "slides": 45,
-   "secs": 5,
-   "quiz": 16,
+   "slides": 43,
+   "secs": 18,
+   "quiz": 26,
    "recall": 8,
-   "bytes": 13541,
-   "h": "6563f1c204"
+   "bytes": 118825,
+   "h": "1edc9e",
+   "packs": [
+    "figs_lec_photo12.js",
+    "figs_lec_photo12_2.js",
+    "figs_lec_photo12_3.js"
+   ]
   },
   {
    "id": "tech1",
@@ -555,12 +759,15 @@
    "num": 1,
    "file": "lec/tech-01.js",
    "title": "Introduction and course contents",
-   "slides": 29,
-   "secs": 3,
-   "quiz": 16,
+   "slides": 22,
+   "secs": 6,
+   "quiz": 15,
    "recall": 8,
-   "bytes": 11115,
-   "h": "f205a015c3"
+   "bytes": 37424,
+   "h": "fa2de7",
+   "packs": [
+    "figs_lec_tech1.js"
+   ]
   },
   {
    "id": "tech2",
@@ -568,12 +775,15 @@
    "num": 2,
    "file": "lec/tech-02.js",
    "title": "X-ray equipment features",
-   "slides": 31,
-   "secs": 5,
+   "slides": 29,
+   "secs": 4,
    "quiz": 16,
    "recall": 8,
-   "bytes": 15854,
-   "h": "1a03294564"
+   "bytes": 47303,
+   "h": "9a1414",
+   "packs": [
+    "figs_lec_tech2.js"
+   ]
   },
   {
    "id": "tech3",
@@ -581,12 +791,15 @@
    "num": 3,
    "file": "lec/tech-03.js",
    "title": "Intraoral radiographs",
-   "slides": 33,
-   "secs": 5,
-   "quiz": 16,
+   "slides": 31,
+   "secs": 4,
+   "quiz": 17,
    "recall": 8,
-   "bytes": 15728,
-   "h": "d119edb1b6"
+   "bytes": 63422,
+   "h": "d5ed4f",
+   "packs": [
+    "figs_lec_tech3.js"
+   ]
   },
   {
    "id": "tech4",
@@ -594,12 +807,16 @@
    "num": 4,
    "file": "lec/tech-04.js",
    "title": "Paralleling technique",
-   "slides": 39,
-   "secs": 5,
-   "quiz": 16,
+   "slides": 37,
+   "secs": 8,
+   "quiz": 20,
    "recall": 8,
-   "bytes": 18866,
-   "h": "d9f8eadc27"
+   "bytes": 169952,
+   "h": "51366d",
+   "packs": [
+    "figs_lec_tech4.js",
+    "figs_lec_tech4_2.js"
+   ]
   },
   {
    "id": "tech5",
@@ -607,12 +824,15 @@
    "num": 5,
    "file": "lec/tech-05.js",
    "title": "Abdomen technique",
-   "slides": 35,
-   "secs": 4,
-   "quiz": 16,
+   "slides": 34,
+   "secs": 7,
+   "quiz": 18,
    "recall": 8,
-   "bytes": 16008,
-   "h": "84e5f7ac97"
+   "bytes": 75672,
+   "h": "8a1330",
+   "packs": [
+    "figs_lec_tech5.js"
+   ]
   },
   {
    "id": "tech6",
@@ -620,12 +840,15 @@
    "num": 6,
    "file": "lec/tech-06.js",
    "title": "Abdomen projections and pathology",
-   "slides": 27,
-   "secs": 5,
-   "quiz": 16,
+   "slides": 26,
+   "secs": 7,
+   "quiz": 14,
    "recall": 8,
-   "bytes": 17630,
-   "h": "a9240cecef"
+   "bytes": 49661,
+   "h": "fa19d9",
+   "packs": [
+    "figs_lec_tech6.js"
+   ]
   },
   {
    "id": "tech7",
@@ -633,12 +856,12 @@
    "num": 7,
    "file": "lec/tech-07.js",
    "title": "Introduction to image review",
-   "slides": 14,
-   "secs": 2,
-   "quiz": 15,
+   "slides": 11,
+   "secs": 4,
+   "quiz": 10,
    "recall": 8,
-   "bytes": 7886,
-   "h": "77857cc5be"
+   "bytes": 189952,
+   "h": "0b3f10"
   },
   {
    "id": "tech8",
@@ -646,12 +869,15 @@
    "num": 8,
    "file": "lec/tech-08.js",
    "title": "Approach to diagnostic imaging",
-   "slides": 18,
-   "secs": 3,
-   "quiz": 15,
+   "slides": 17,
+   "secs": 4,
+   "quiz": 10,
    "recall": 8,
-   "bytes": 11286,
-   "h": "5ff23fffe8"
+   "bytes": 32856,
+   "h": "3e460b",
+   "packs": [
+    "figs_lec_tech8.js"
+   ]
   },
   {
    "id": "tech9",
@@ -659,12 +885,17 @@
    "num": 9,
    "file": "lec/tech-09.js",
    "title": "Image artifacts",
-   "slides": 39,
-   "secs": 4,
-   "quiz": 16,
+   "slides": 38,
+   "secs": 6,
+   "quiz": 20,
    "recall": 8,
-   "bytes": 14296,
-   "h": "8bf16bd62f"
+   "bytes": 70575,
+   "h": "58671f",
+   "packs": [
+    "figs_lec_tech9.js",
+    "figs_lec_tech9_2.js",
+    "figs_lec_tech9_3.js"
+   ]
   },
   {
    "id": "tech10",
@@ -672,12 +903,16 @@
    "num": 10,
    "file": "lec/tech-10.js",
    "title": "Chest anatomy",
-   "slides": 45,
-   "secs": 6,
-   "quiz": 18,
+   "slides": 43,
+   "secs": 17,
+   "quiz": 23,
    "recall": 9,
-   "bytes": 18713,
-   "h": "5ca2c9b768"
+   "bytes": 73106,
+   "h": "9243f5",
+   "packs": [
+    "figs_lec_tech10.js",
+    "figs_lec_tech10_2.js"
+   ]
   },
   {
    "id": "tech11",
@@ -685,12 +920,16 @@
    "num": 11,
    "file": "lec/tech-11.js",
    "title": "Chest anatomy and technique",
-   "slides": 29,
-   "secs": 7,
-   "quiz": 17,
+   "slides": 25,
+   "secs": 9,
+   "quiz": 15,
    "recall": 8,
-   "bytes": 18387,
-   "h": "dbd42fc897"
+   "bytes": 135777,
+   "h": "550dbc",
+   "packs": [
+    "figs_lec_tech11.js",
+    "figs_lec_tech11_2.js"
+   ]
   },
   {
    "id": "tech12",
@@ -698,12 +937,15 @@
    "num": 12,
    "file": "lec/tech-12.js",
    "title": "Chest general review",
-   "slides": 30,
-   "secs": 3,
-   "quiz": 16,
+   "slides": 28,
+   "secs": 16,
+   "quiz": 15,
    "recall": 8,
-   "bytes": 8948,
-   "h": "e84ef7f887"
+   "bytes": 73420,
+   "h": "321ca4",
+   "packs": [
+    "figs_lec_tech12.js"
+   ]
   },
   {
    "id": "tech13",
@@ -711,12 +953,18 @@
    "num": 13,
    "file": "lec/tech-13.js",
    "title": "Skull anatomy",
-   "slides": 42,
-   "secs": 6,
-   "quiz": 16,
+   "slides": 40,
+   "secs": 26,
+   "quiz": 21,
    "recall": 8,
-   "bytes": 18516,
-   "h": "7cf2c2d9b3"
+   "bytes": 124870,
+   "h": "4eacff",
+   "packs": [
+    "figs_lec_tech13.js",
+    "figs_lec_tech13_2.js",
+    "figs_lec_tech13_3.js",
+    "figs_lec_tech13_4.js"
+   ]
   },
   {
    "id": "tech14",
@@ -724,12 +972,16 @@
    "num": 14,
    "file": "lec/tech-14.js",
    "title": "Skull positioning 1",
-   "slides": 47,
-   "secs": 6,
-   "quiz": 17,
+   "slides": 44,
+   "secs": 52,
+   "quiz": 24,
    "recall": 8,
-   "bytes": 19352,
-   "h": "c4064e7075"
+   "bytes": 111182,
+   "h": "18566e",
+   "packs": [
+    "figs_lec_tech14.js",
+    "figs_lec_tech14_2.js"
+   ]
   },
   {
    "id": "tech15",
@@ -737,12 +989,15 @@
    "num": 15,
    "file": "lec/tech-15.js",
    "title": "Paranasal sinuses and temporal bones",
-   "slides": 16,
+   "slides": 13,
    "secs": 5,
-   "quiz": 16,
+   "quiz": 10,
    "recall": 8,
-   "bytes": 18587,
-   "h": "b141122279"
+   "bytes": 42050,
+   "h": "442260",
+   "packs": [
+    "figs_lec_tech15.js"
+   ]
   },
   {
    "id": "tech16",
@@ -750,12 +1005,16 @@
    "num": 16,
    "file": "lec/tech-16.js",
    "title": "Skull positioning 2",
-   "slides": 36,
-   "secs": 4,
-   "quiz": 16,
+   "slides": 33,
+   "secs": 5,
+   "quiz": 18,
    "recall": 8,
-   "bytes": 15756,
-   "h": "4f6b6d998d"
+   "bytes": 102135,
+   "h": "fbd36e",
+   "packs": [
+    "figs_lec_tech16.js",
+    "figs_lec_tech16_2.js"
+   ]
   },
   {
    "id": "tech17",
@@ -763,12 +1022,16 @@
    "num": 17,
    "file": "lec/tech-17.js",
    "title": "Vertebral column anatomy",
-   "slides": 26,
-   "secs": 4,
-   "quiz": 16,
+   "slides": 23,
+   "secs": 5,
+   "quiz": 13,
    "recall": 8,
-   "bytes": 18650,
-   "h": "de160d4476"
+   "bytes": 116214,
+   "h": "27b4c3",
+   "packs": [
+    "figs_lec_tech17.js",
+    "figs_lec_tech17_2.js"
+   ]
   },
   {
    "id": "tech18",
@@ -776,12 +1039,16 @@
    "num": 18,
    "file": "lec/tech-18.js",
    "title": "Vertebral column techniques 1",
-   "slides": 38,
-   "secs": 4,
-   "quiz": 16,
+   "slides": 35,
+   "secs": 9,
+   "quiz": 19,
    "recall": 8,
-   "bytes": 16929,
-   "h": "112188478a"
+   "bytes": 106394,
+   "h": "466cca",
+   "packs": [
+    "figs_lec_tech18.js",
+    "figs_lec_tech18_2.js"
+   ]
   },
   {
    "id": "tech19",
@@ -789,12 +1056,16 @@
    "num": 19,
    "file": "lec/tech-19.js",
    "title": "Vertebral column techniques 2",
-   "slides": 46,
-   "secs": 6,
-   "quiz": 17,
+   "slides": 44,
+   "secs": 12,
+   "quiz": 23,
    "recall": 8,
-   "bytes": 16734,
-   "h": "03be99f56c"
+   "bytes": 106839,
+   "h": "b6c7e5",
+   "packs": [
+    "figs_lec_tech19.js",
+    "figs_lec_tech19_2.js"
+   ]
   },
   {
    "id": "mri1",
@@ -803,193 +1074,16 @@
    "file": "lec/mri-01.js",
    "title": "Introduction to MRI physics",
    "slides": 14,
-   "secs": 8,
-   "quiz": 6,
+   "secs": 4,
+   "quiz": 10,
    "recall": 4,
-   "bytes": 8011,
-   "h": "8db239ada8"
-  },
-  {
-   "id": "clark1",
-   "subj": "clark",
-   "num": 1,
-   "file": "lec/clark-01.js",
-   "title": "Basic principles of radiography and digital technology",
-   "slides": 52,
-   "secs": 9,
-   "quiz": 13,
-   "recall": 8,
-   "bytes": 45789,
-   "h": "d70476fa17"
-  },
-  {
-   "id": "clark2",
-   "subj": "clark",
-   "num": 2,
-   "file": "lec/clark-02.js",
-   "title": "Upper limb",
-   "slides": 44,
-   "secs": 8,
-   "quiz": 13,
-   "recall": 8,
-   "bytes": 46039,
-   "h": "2e5906624b"
-  },
-  {
-   "id": "clark3",
-   "subj": "clark",
-   "num": 3,
-   "file": "lec/clark-03.js",
-   "title": "Shoulder",
-   "slides": 27,
-   "secs": 11,
-   "quiz": 13,
-   "recall": 8,
-   "bytes": 51722,
-   "h": "e72e0e63e9"
-  },
-  {
-   "id": "clark4",
-   "subj": "clark",
-   "num": 4,
-   "file": "lec/clark-04.js",
-   "title": "Lower limb",
-   "slides": 46,
-   "secs": 11,
-   "quiz": 20,
-   "recall": 8,
-   "bytes": 61551,
-   "h": "87c96ac110"
-  },
-  {
-   "id": "clark5",
-   "subj": "clark",
-   "num": 5,
-   "file": "lec/clark-05.js",
-   "title": "Hips, pelvis and sacro-iliac joints",
-   "slides": 24,
-   "secs": 7,
-   "quiz": 19,
-   "recall": 7,
-   "bytes": 42109,
-   "h": "0d635e4d21"
-  },
-  {
-   "id": "clark6",
-   "subj": "clark",
-   "num": 6,
-   "file": "lec/clark-06.js",
-   "title": "Vertebral column",
-   "slides": 34,
-   "secs": 9,
-   "quiz": 20,
-   "recall": 7,
-   "bytes": 59276,
-   "h": "1d0ee8873c"
-  },
-  {
-   "id": "clark7",
-   "subj": "clark",
-   "num": 7,
-   "file": "lec/clark-07.js",
-   "title": "Thorax and upper airway",
-   "slides": 38,
-   "secs": 9,
-   "quiz": 20,
-   "recall": 7,
-   "bytes": 60184,
-   "h": "5cf6c1f5f7"
-  },
-  {
-   "id": "clark8",
-   "subj": "clark",
-   "num": 8,
-   "file": "lec/clark-08.js",
-   "title": "Skull, facial bones and sinuses",
-   "slides": 45,
-   "secs": 15,
-   "quiz": 20,
-   "recall": 7,
-   "bytes": 93186,
-   "h": "ca33068de7"
-  },
-  {
-   "id": "clark9",
-   "subj": "clark",
-   "num": 9,
-   "file": "lec/clark-09.js",
-   "title": "Dental radiography",
-   "slides": 35,
-   "secs": 10,
-   "quiz": 20,
-   "recall": 7,
-   "bytes": 78647,
-   "h": "324ae3eded"
-  },
-  {
-   "id": "clark10",
-   "subj": "clark",
-   "num": 10,
-   "file": "lec/clark-10.js",
-   "title": "Abdomen and pelvic cavity",
-   "slides": 25,
-   "secs": 5,
-   "quiz": 20,
-   "recall": 7,
-   "bytes": 36963,
-   "h": "fa357da083"
-  },
-  {
-   "id": "clark11",
-   "subj": "clark",
-   "num": 11,
-   "file": "lec/clark-11.js",
-   "title": "Ward radiography",
-   "slides": 25,
-   "secs": 6,
-   "quiz": 20,
-   "recall": 7,
-   "bytes": 39497,
-   "h": "47a0f27533"
-  },
-  {
-   "id": "clark12",
-   "subj": "clark",
-   "num": 12,
-   "file": "lec/clark-12.js",
-   "title": "Theatre radiography",
-   "slides": 25,
-   "secs": 6,
-   "quiz": 20,
-   "recall": 7,
-   "bytes": 40067,
-   "h": "1bc386520c"
-  },
-  {
-   "id": "clark13",
-   "subj": "clark",
-   "num": 13,
-   "file": "lec/clark-13.js",
-   "title": "Paediatric radiography",
-   "slides": 25,
-   "secs": 7,
-   "quiz": 20,
-   "recall": 7,
-   "bytes": 40149,
-   "h": "4a84b26689"
-  },
-  {
-   "id": "clark14",
-   "subj": "clark",
-   "num": 14,
-   "file": "lec/clark-14.js",
-   "title": "Miscellaneous techniques",
-   "slides": 25,
-   "secs": 5,
-   "quiz": 20,
-   "recall": 7,
-   "bytes": 28931,
-   "h": "4dde792f72"
+   "bytes": 40094,
+   "h": "5fde24",
+   "rejected": [
+    "mri1g_align.webp",
+    "mri1g_precess.webp",
+    "mri1g_water.webp"
+   ]
   }
  ]
 }
