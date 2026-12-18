@@ -323,6 +323,9 @@ table.artbl,table.tbl{border-radius:10px;overflow:hidden}
 /* a card that ships a separate drawing per language: one shown at a time, same toggle */
 .fig-ar{display:none}.show-ar .fig-en{display:none}.show-ar .fig-ar{display:block}
 .blk .arb:empty{display:none}.show-ar .lblov .lbl-en{display:none}.show-ar .lblov .lbl-ar{display:inline}
+/* Figures and tables never translate. Their Arabic labels stay in the content, unshown: the Arabic
+   that still displays is prose only - the section title, the explanation block and the figcap. */
+table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar{display:none!important}
 /* a table cell can carry the same en/ar label pair the overlay uses, without the overlay wrapper:
    the same toggle has to reach it, and nothing above changes. */
 .sec .lbl-ar{display:none}.show-ar .sec .lbl-en{display:none}.show-ar .sec .lbl-ar{display:inline}.show-ar .lbl-en{display:none}.show-ar .lbl-ar{display:inline}
@@ -865,6 +868,62 @@ window.hydrate=hydrate;
 window.addEventListener('pageshow',function(){try{hydrate()}catch(e){}});
 document.addEventListener('visibilitychange',function(){if(!document.hidden){try{hydrate()}catch(e){}}});
 new MutationObserver(hydrate).observe(document.documentElement,{childList:true,subtree:true});
+/* A card's blocks in reading order: the English, the Arabic explanation under the English it
+   translates, then the figure. A block that carries its own figure or table in en used to get its
+   Arabic box after the whole block, so the box landed under the figure; a table block got a second
+   copy of Arabic it already carried in en. Build the block in a scratch node, gather its Arabic
+   boxes (the block's own ar, plus an arb div en already carries) and put them where they belong:
+   straight after the paragraph when a table follows, otherwise after the last English paragraph
+   with the figure left where it is. No word of English or Arabic is rewritten. */
+function blkBox(t){return (t.textContent||"").replace(/\s+/g,"")}
+function blkIsFig(n){
+ if(!n||n.nodeType!==1)return false;
+ const t=n.tagName.toLowerCase();
+ if(t==="svg"||t==="img"||t==="figure")return true;
+ if(t!=="div"&&t!=="span")return false;
+ if(n.querySelector("svg,img"))return true;
+ return /(^|\s)(svgfig|pic|fig-en|fig-ar|letlab|figframe|figimg|fig)(\s|$)/.test(n.className||"");
+}
+function blockHtml(b,sid,i){
+ const en=b.en||"", ar=b.ar||"";
+ const open='<div class="blk" data-bid="'+sid+'-'+i+'">';
+ if(!ar.trim())return open+en+"</div>";
+ try{
+  const box=document.createElement("div");box.innerHTML=en;
+  let kids=[].slice.call(box.childNodes);
+  let inner=null;
+  for(let k=0;k<kids.length;k++){const n=kids[k];if(n.nodeType===1&&/(^|\s)arb(\s|$)/.test(n.className||"")){inner=n;break}}
+  const own=document.createElement("div");own.className="arb";own.innerHTML=ar;
+  const group=[own];
+  if(inner){
+   if(blkBox(inner)===blkBox(own))box.removeChild(inner);
+   else group.push(inner);
+  }
+  kids=[].slice.call(box.childNodes);
+  let tbl=-1,fig=-1;
+  for(let j=0;j<kids.length;j++){
+   if(kids[j].nodeType!==1)continue;
+   const tg=kids[j].tagName.toLowerCase();
+   if(tg==="table"){if(tbl<0)tbl=j}
+   else if(fig<0&&blkIsFig(kids[j]))fig=j;
+  }
+  let pos=null;
+  if(tbl>0)pos=kids[tbl];
+  else{
+   let e=kids.length-1;
+   while(e>=0&&kids[e].nodeType===3&&!kids[e].textContent.trim())e--;
+   let r=e;
+   while(r>=0&&blkIsFig(kids[r]))r--;
+   if(r<e&&r>=0){
+    let has=false;
+    for(let q=0;q<=r;q++){const n=kids[q];if(n.nodeType===1&&!blkIsFig(n)){has=true;break}if(n.nodeType===3&&n.textContent.trim()){has=true;break}}
+    if(has)pos=kids[r+1];
+   }
+  }
+  for(let g=0;g<group.length;g++){ if(pos)box.insertBefore(group[g],pos); else box.appendChild(group[g]); }
+  return open+box.innerHTML+"</div>";
+ }catch(e){ return open+en+'<div class="arb">'+ar+'</div></div>'; }
+}
 function learn(sid){
  const d=DATA[sid], s=st(sid);
  if(d.lazy&&!(d.sections&&d.sections.length))return `<div class="card center" dir="rtl"><p class="small" id="lecmsg">المحاضرة دي مش على الجهاز. هتنزل مع التحديث الجاي.</p></div>`;
@@ -876,9 +935,7 @@ function learn(sid){
    <div class="sechead"><h3>${sec.title_en}</h3><button class="langbtn${arOn?' on':''}" role="switch" aria-checked="${arOn?'true':'false'}" aria-label="Arabic translation" onclick="toggleLang(this,'${sec.id}')"><span class="knob">${arOn?'ع':'EN'}</span></button></div>
    <div class="sec-ar-title">${sec.title_ar||""}</div>`;
   sec.blocks.forEach((b,i)=>{
-   /* a table block prints the table only: no Arabic box under it */
-   const isTbl=/<table[\s>]/i.test(b.en||"");
-   h+=`<div class="blk" data-bid="${sec.id}-${i}">${b.en}${isTbl?"":`<div class="arb">${b.ar}</div>`}</div>`;
+   h+=blockHtml(b,sec.id,i);
   });
   for(const f of sec.figs||[])h+=figHtml(f);
   h+=picsFor(sid,secIdx++);
