@@ -330,6 +330,11 @@ table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar,#vfull .lbl-ar{display:none!important
    reflow anything when hidden. Nothing Arabic renders as a label. */
 .letfig .lab-ar{display:none!important}
 .show-ar .lbl-en,.show-ar .figimg .lbl-en,.show-ar .lblov .lbl-en,.show-ar .sec .lbl-en,.show-ar .letfig .lab-en{display:inline!important}
+/* the overlay pair inside a figure: the two !important rules above pull opposite ways, so in
+   Arabic mode the English layer is hidden and the Arabic one shown, both with the weight the
+   .pic/.svgfig/#vfull rule carries. Scoped to .lblov only; .figimg and .svgfig are untouched. */
+.show-ar .lblov .lbl-en{display:none!important}
+.show-ar .lblov .lbl-ar{display:inline!important}
 /* a table cell can carry the same en/ar label pair the overlay uses, without the overlay wrapper:
    the same toggle has to reach it, and nothing above changes. */
 .sec .lbl-ar{display:none}.show-ar .sec .lbl-en{display:none}.show-ar .sec .lbl-ar{display:inline}.show-ar .lbl-en{display:none}.show-ar .lbl-ar{display:inline}
