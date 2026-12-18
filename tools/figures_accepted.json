@@ -967,10 +967,10 @@
    "provenance": "generated",
    "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
    "pack": "figs_lec_tech11.js",
-   "bytes": 136040,
+   "bytes": 73704,
    "source": "tech-figures-handoff-15",
    "key": "tech11g_1c.webp",
-   "size": "1500x1125"
+   "size": "700x902"
   },
   {
    "figid": "t11-02",
@@ -993,10 +993,10 @@
    "provenance": "generated",
    "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
    "pack": "figs_lec_tech11.js",
-   "bytes": 112590,
+   "bytes": 45690,
    "source": "tech-figures-handoff-15",
    "key": "tech11g_3c.webp",
-   "size": "1500x845"
+   "size": "670x716"
   },
   {
    "figid": "t11-04",
@@ -1006,10 +1006,10 @@
    "provenance": "generated",
    "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
    "pack": "figs_lec_tech11.js",
-   "bytes": 82438,
+   "bytes": 25286,
    "source": "tech-figures-handoff-15",
    "key": "tech11g_4c.webp",
-   "size": "1500x1596"
+   "size": "840x800"
   },
   {
    "figid": "t11-05",
