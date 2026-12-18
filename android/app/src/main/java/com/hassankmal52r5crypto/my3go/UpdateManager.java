@@ -322,13 +322,12 @@ public final class UpdateManager {
         if (busy) {
             return;
         }
-        // The app opens straight from the APK's own bundle. Until a copy has already been staged,
-        // there is nothing to update: staging on first launch meant downloading the whole app while
-        // the user waited, which on a phone reads as a hang. So the check only runs once a staged
-        // copy exists, and then it stages only the files that actually differ.
-        if (!prefs.getBoolean("active_files", false)) {
-            return;
-        }
+        // A fresh install must check too. The old rule skipped the check until a staged copy
+        // existed, and a staged copy can only be made by a check - so a new APK never looked for an
+        // update at all. The download is already off the first paint (this runs on its own thread),
+        // and the diff is taken against whatever is on the phone: the staged copy when there is one,
+        // the APK's own bundle otherwise (localFiles() falls back to assets/www/MANIFEST.json). On a
+        // fresh install that is only the files that actually differ, not the whole app.
         busy = true;
         new Thread(new Runnable() {
             @Override

@@ -142,7 +142,14 @@ public class UpdateManagerTest {
                 if (s != UpdateManager.STATE_DOWNLOADING) { state[0] = s; done.countDown(); }
             }
         });
-        assertTrue("the check never finished", done.await(20, TimeUnit.SECONDS));
+        // The check reports from its own thread through a Handler on the main looper. Robolectric
+        // does not run that looper by itself, so pump it while we wait or the callback never lands.
+        long deadline = System.currentTimeMillis() + 20000;
+        while (done.getCount() > 0 && System.currentTimeMillis() < deadline) {
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            done.await(50, TimeUnit.MILLISECONDS);
+        }
+        assertTrue("the check never finished", done.getCount() == 0);
         return state[0];
     }
 
@@ -150,11 +157,11 @@ public class UpdateManagerTest {
 
     @Test
     public void interruptedDownloadThrowsTheStageAwayAndLeavesTheLiveCopyAlone() throws Exception {
-        liveCopy("2026-12-17T1000");
+        liveCopy("2027-01-01T1000");
         Map<String, byte[]> served = new HashMap<>();
         served.put("lec/np-01.js", "new lecture".getBytes("UTF-8"));
         served.put("lec/np-02.js", "another".getBytes("UTF-8"));
-        site("2026-12-17T1100", served);
+        site("2027-01-01T1100", served);
         status.put("lec/np-02.js", 500);          // the second file never arrives
 
         int state = runCheck(new UpdateManager(app));
@@ -162,34 +169,34 @@ public class UpdateManagerTest {
         assertEquals("a failed download must report failed", UpdateManager.STATE_FAILED, state);
         assertFalse("the stage must be gone", new File(root, "www_next").exists());
         assertTrue("the live copy must be untouched",
-                readText(new File(root, "www/index.html")).contains("live 2026-12-17T1000"));
+                readText(new File(root, "www/index.html")).contains("live 2027-01-01T1000"));
         assertEquals("no pending build may be recorded", "",
                 app.getSharedPreferences("updater", 0).getString("pending_build", ""));
     }
 
     @Test
     public void aWrongHashDiscardsTheStageBeforeAnySwap() throws Exception {
-        liveCopy("2026-12-17T1000");
+        liveCopy("2027-01-01T1000");
         Map<String, byte[]> served = new HashMap<>();
         served.put("lec/np-01.js", "the promised bytes".getBytes("UTF-8"));
-        site("2026-12-17T1100", served);
+        site("2027-01-01T1100", served);
         files.put("lec/np-01.js", "different bytes".getBytes("UTF-8"));   // server lies
 
         int state = runCheck(new UpdateManager(app));
 
         assertEquals(UpdateManager.STATE_FAILED, state);
         assertFalse("the stage must be gone", new File(root, "www_next").exists());
-        assertTrue(readText(new File(root, "www/index.html")).contains("live 2026-12-17T1000"));
+        assertTrue(readText(new File(root, "www/index.html")).contains("live 2027-01-01T1000"));
         assertFalse("the new build must not have been adopted",
-                "2026-12-17T1100".equals(app.getSharedPreferences("updater", 0).getString("active_build", "")));
+                "2027-01-01T1100".equals(app.getSharedPreferences("updater", 0).getString("active_build", "")));
     }
 
     @Test
     public void noStorageRefusesTheUpdateAndKeepsThePreviousCopy() throws Exception {
-        liveCopy("2026-12-17T1000");
+        liveCopy("2027-01-01T1000");
         Map<String, byte[]> served = new HashMap<>();
         served.put("lec/np-01.js", "new".getBytes("UTF-8"));
-        site("2026-12-17T1100", served);
+        site("2027-01-01T1100", served);
         File full = new File(root, "full");
         assertTrue(full.mkdirs());
         assertTrue("could not make the parent read-only", full.setWritable(false));
@@ -198,7 +205,7 @@ public class UpdateManagerTest {
         int state = runCheck(new UpdateManager(app));
 
         assertEquals(UpdateManager.STATE_FAILED, state);
-        assertTrue(readText(new File(root, "www/index.html")).contains("live 2026-12-17T1000"));
+        assertTrue(readText(new File(root, "www/index.html")).contains("live 2027-01-01T1000"));
         assertFalse(new File(root, "www_next").exists());
         full.setWritable(true);
     }
@@ -208,14 +215,14 @@ public class UpdateManagerTest {
         // the copy that is live is the new one and it never drew; the previous one is beside it
         File www = new File(root, "www");
         write(www, "index.html", "<html><body>broken new copy</body></html>");
-        write(www, "MANIFEST.json", "{\"build\":\"2026-12-17T1100\",\"files\":{}}");
+        write(www, "MANIFEST.json", "{\"build\":\"2027-01-01T1100\",\"files\":{}}");
         File prev = new File(root, "www_prev");
         write(prev, "index.html", "<html><body>good previous copy</body></html>");
-        write(prev, "MANIFEST.json", "{\"build\":\"2026-12-17T1000\",\"files\":{}}");
+        write(prev, "MANIFEST.json", "{\"build\":\"2027-01-01T1000\",\"files\":{}}");
         app.getSharedPreferences("updater", 0).edit()
-                .putString("active_build", "2026-12-17T1100")
+                .putString("active_build", "2027-01-01T1100")
                 .putBoolean("active_files", true)
-                .putString("probe_build", "2026-12-17T1100")
+                .putString("probe_build", "2027-01-01T1100")
                 .putInt("launch_tries", 2).apply();
 
         UpdateManager um = new UpdateManager(app);
@@ -224,7 +231,7 @@ public class UpdateManagerTest {
         assertTrue("the rollback must fire", rolled);
         assertTrue("the previous copy must be live again",
                 readText(new File(root, "www/index.html")).contains("good previous copy"));
-        assertEquals("the active build must go back with it", "2026-12-17T1000",
+        assertEquals("the active build must go back with it", "2027-01-01T1000",
                 app.getSharedPreferences("updater", 0).getString("active_build", ""));
         assertFalse("the previous copy is consumed by the rollback", new File(root, "www_prev").exists());
     }
