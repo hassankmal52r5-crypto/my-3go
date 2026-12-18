@@ -1,5 +1,5 @@
 {
- "build": "2026-12-18T1935",
+ "build": "2026-12-18T2249",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -908,8 +908,8 @@
    "secs": 17,
    "quiz": 23,
    "recall": 9,
-   "bytes": 101307,
-   "h": "321a2a",
+   "bytes": 95521,
+   "h": "bd61a2",
    "packs": [
     "figs_lec_tech10.js",
     "figs_lec_tech10_2.js"
@@ -1013,8 +1013,8 @@
    "secs": 5,
    "quiz": 18,
    "recall": 8,
-   "bytes": 122081,
-   "h": "5b3d81",
+   "bytes": 124034,
+   "h": "177b7b",
    "packs": [
     "figs_lec_tech16.js",
     "figs_lec_tech16_2.js"
@@ -1030,8 +1030,8 @@
    "secs": 5,
    "quiz": 13,
    "recall": 8,
-   "bytes": 100008,
-   "h": "338a7e",
+   "bytes": 100023,
+   "h": "bef84b",
    "packs": [
     "figs_lec_tech17.js",
     "figs_lec_tech17_2.js"
