@@ -48,6 +48,10 @@ public final class UpdateManager {
     public static final int STATE_DOWNLOADING = 1;
     public static final int STATE_READY = 2;
     public static final int STATE_FAILED = 3;
+    /* the APK path: a newer package is on the site (4), it is downloading (5), it is here (6) */
+    public static final int STATE_APK_AVAILABLE = 4;
+    public static final int STATE_APK_DOWNLOADING = 5;
+    public static final int STATE_APK_READY = 6;
 
     private static final String BASE = "https://hassankmal52r5-crypto.github.io/my-3go/";
     /* test hooks: a local server and a stage directory, so the failure paths can be driven on the
@@ -790,4 +794,101 @@ public final class UpdateManager {
         }
         f.delete();
     }
+
+    /** The versionCode of the package that is installed, or 0 when it cannot be read. */
+    public int installedVersionCode() {
+        try {
+            return ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0).versionCode;
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
+
+    /**
+     * Is there a newer APK on the site? This is the only thing that makes the bar appear: the page
+     * copy updates itself silently, but a new package can only arrive through the system installer.
+     */
+    public void checkApkInBackground(final Listener listener) {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    String bjson = getText(base() + BUILD_URL_PATH);
+                    if (bjson == null) {
+                        return;
+                    }
+                    JSONObject j = new JSONObject(bjson);
+                    int remote = j.optInt("versionCode", 0);
+                    int here = installedVersionCode();
+                    if (remote > here) {
+                        apkVersion = remote;
+                        apkName = j.optString("versionName", "");
+                        post(listener, STATE_APK_AVAILABLE, 0, String.valueOf(remote));
+                    }
+                } catch (Throwable ignored) {
+                    // offline, or the site did not answer: nothing appears
+                }
+            }
+        }).start();
+    }
+
+    /**
+     * Fetch the package the site advertises and keep it in the app's own files. Nothing is installed
+     * here: the file is handed to the system installer, which shows its own confirmation.
+     */
+    public void downloadApk(final Listener listener) {
+        if (apkBusy) {
+            return;
+        }
+        apkBusy = true;
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    post(listener, STATE_APK_DOWNLOADING, 0, null);
+                    String vjson = getText(base() + "apk/version.json");
+                    if (vjson == null) {
+                        throw new Exception("no version file");
+                    }
+                    JSONObject j = new JSONObject(vjson);
+                    String rel = j.optString("apk", "");
+                    if (rel.length() == 0 || rel.contains("..") || rel.startsWith("/")) {
+                        throw new Exception("bad path");
+                    }
+                    // the share provider serves this folder, so the installer gets a content://
+                    // URI it is allowed to read without exposing anything else in app storage
+                    File dir = ShareProvider.dir(ctx);
+                    if (!dir.isDirectory() && !dir.mkdirs()) {
+                        throw new Exception("no storage");
+                    }
+                    File out = new File(dir, "update.apk");
+                    if (out.exists()) {
+                        out.delete();
+                    }
+                    post(listener, STATE_APK_DOWNLOADING, 1, null);
+                    if (!downloadTo(base() + rel, out)) {
+                        throw new Exception("empty");
+                    }
+                    if (out.length() < 1024 * 1024) {
+                        throw new Exception("too small");
+                    }
+                    apkFile = out;
+                    post(listener, STATE_APK_READY, 100, null);
+                } catch (Throwable t) {
+                    post(listener, STATE_FAILED, 0, shortReason(t));
+                } finally {
+                    apkBusy = false;
+                }
+            }
+        }).start();
+    }
+
+    public File apkFile() {
+        return apkFile;
+    }
+
+    private volatile boolean apkBusy;
+    private volatile int apkVersion;
+    private volatile String apkName = "";
+    private volatile File apkFile;
 }

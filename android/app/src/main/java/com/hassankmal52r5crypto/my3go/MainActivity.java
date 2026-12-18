@@ -65,10 +65,27 @@ public final class MainActivity extends Activity {
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
 
-        // No update bar: he asked for it gone. The updater still stages a newer shell silently.
         web = new WebView(this);
         column.addView(web, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        // The update bar. It appears only when the site advertises a newer package than the one
+        // installed, and tapping it downloads that package and hands it to the system installer.
+        bar = new TextView(this);
+        bar.setTextColor(0xFFFFFFFF);
+        bar.setBackgroundColor(BAR_BG);
+        bar.setGravity(android.view.Gravity.CENTER);
+        bar.setTextSize(14f);
+        bar.setPadding(24, 26, 24, 26);
+        bar.setVisibility(View.GONE);
+        bar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                onBarTap();
+            }
+        });
+        column.addView(bar, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         setContentView(column);
 
         WebSettings s = web.getSettings();
@@ -131,6 +148,28 @@ public final class MainActivity extends Activity {
         armProbeTimeout();
 
         updates.checkInBackground(listener);
+        updates.checkApkInBackground(listener);
+    }
+
+    /** A newer package is waiting: download it, then let the system installer take over. */
+    private void onBarTap() {
+        if (updates.apkFile() != null) {
+            installApk(updates.apkFile());
+            return;
+        }
+        updates.downloadApk(listener);
+    }
+
+    private void installApk(java.io.File apk) {
+        try {
+            android.net.Uri uri = ShareProvider.uriFor(apk.getName());
+            Intent i = new Intent(Intent.ACTION_VIEW);
+            i.setDataAndType(uri, "application/vnd.android.package-archive");
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+        } catch (Throwable t) {
+            showBar(getString(R.string.update_failed, "installer"), true);
+        }
     }
 
     /** A new copy that has not drawn in twelve seconds is a failed copy, not a slow phone. */
@@ -188,15 +227,29 @@ public final class MainActivity extends Activity {
     }
 
     private void renderBar(int state, int progress, String reason) {
-        if (true) {
-            // the bar is gone by his instruction: a ready shell is applied on the next launch
-            if (state == UpdateManager.STATE_READY) {
-                try {
-                    updates.activate();
-                } catch (Throwable ignored) {
-                    // nothing to do; the next launch tries again
-                }
+        if (state == UpdateManager.STATE_READY) {
+            // the page copy updated itself silently; the next launch runs it
+            try {
+                updates.activate();
+            } catch (Throwable ignored) {
+                // nothing to do; the next launch tries again
             }
+            return;
+        }
+        if (state == UpdateManager.STATE_APK_AVAILABLE) {
+            showBar(getString(R.string.update_new_apk), true);
+            return;
+        }
+        if (state == UpdateManager.STATE_APK_DOWNLOADING) {
+            if (progress > 0) {
+                showBar(getString(R.string.update_downloading_pct, progress), true);
+            } else {
+                showBar(getString(R.string.update_downloading), false);
+            }
+            return;
+        }
+        if (state == UpdateManager.STATE_APK_READY) {
+            installApk(updates.apkFile());
             return;
         }
         if (state == UpdateManager.STATE_READY) {
