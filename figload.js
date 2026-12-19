@@ -20,6 +20,20 @@
    Both clear themselves the moment the value arrives. */
 (function () {
   var STATE = {};          // pack -> "loading" | "done" | "fail"
+  /* A pack the page already put in the DOM as a script tag - the injected gen tags do this at
+     launch - has already been fetched and executed by the browser. Loading it again is a second
+     fetch and a second execution of the same bytes for nothing. No scan, no extra read: the tag
+     itself is the evidence. */
+  function alreadyInPage(name) {
+    try {
+      var list = document.getElementsByTagName('script');
+      for (var i = 0; i < list.length; i++) {
+        var src = list[i].getAttribute('src') || '';
+        if (src.indexOf(name) === 0) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
   var START = {};          // lecture -> when its first pack was asked for
   var BUST = 0;            // retry counter, so a retry is a different URL
 
@@ -96,9 +110,15 @@
     var sc = scriptsFor(lid);
     if (!ps.length && !sc.length) return [];
     if (!START[lid]) START[lid] = Date.now();
-    for (var i = 0; i < ps.length; i++) load(ps[i]);
-    for (var j = 0; j < sc.length; j++) load(sc[j]);
-    return ps.concat(sc);
+    var all = ps.concat(sc);
+    for (var k = 0; k < all.length; k++) {
+      (function (name) {
+        /* already in memory (the injected gen tags load these at launch): no fetch, no re-run */
+        if (alreadyInPage(name)) { STATE[name] = 'done'; try { hydrate(); } catch (e) {} paint(); return; }
+        load(name);
+      })(all[k]);
+    }
+    return all;
   }
 
   function clearFail(pic) {
@@ -207,6 +227,22 @@
       try { if (!(window.lecLocked && window.lecLocked(lid))) ensure(lid); } catch (e) {}
       var r = go.apply(this, arguments);
       try { paint(); } catch (e) {}
+      return r;
+    };
+  }
+
+  /* A subject's first lecture starts its packs while the list is on screen, so opening that
+     lecture does not wait for them. Bounded to one lecture on purpose: a whole subject can be tens
+     of megabytes of figures, and a list must not pull that. */
+  var goS = window.goSubj;
+  if (typeof goS === 'function') {
+    window.goSubj = function (subj) {
+      var r = goS.apply(this, arguments);
+      try {
+        var L = lectures(), first = null;
+        for (var i = 0; i < L.length; i++) if (L[i].subj === subj) { first = L[i].id; break; }
+        if (first && !(window.lecLocked && window.lecLocked(first))) ensure(first);
+      } catch (e) {}
       return r;
     };
   }
