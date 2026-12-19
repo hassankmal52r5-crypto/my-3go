@@ -174,11 +174,13 @@
    ]
   },
   "mri1": {
-   "pages": 2,
+   "pages": 3,
    "detail": [
     "1",
+    "2",
     "14"
-   ]
+   ],
+   "note": "Page 2: the Key terms block was taken out of the Learn tab on his instruction and its words now live in the Notes tab as term entries - mri-01.js still carries all 15 of them in its sections' terms data, plus 54 notes prose entries. The page's Learn text no longer carries them, so check_lecture.py reports the page as changed. Accepted drift, 2026-12-19."
   },
   "np1": {
    "pages": 4,

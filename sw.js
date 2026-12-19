@@ -17,11 +17,11 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-19T1039";
+const BUILD = "2026-12-19T1230";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
-const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "sim.js", "stickers.js", "stickers-all-1.js", "stickers-all-2.js", "extra.js?v=75", "planfix.js?v=7", "figs2.js", "clark.js", , "summ.js", "notes-unified.js?v=33", "appextras.js", "lbloverlay.js", "figcaps.js?v=1", "export-progress.js", "ne-mri.js", "unotes-bio.js", "unotes-np.js", "unotes-ct.js", "unotes-photo.js", "unotes-mri.js", "unotes-tech.js", "tables.js", "tapfig.js", "tap.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
+const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "sim.js", "stickers.js", "stickers-all-1.js", "stickers-all-2.js", "extra.js?v=75", "planfix.js?v=7", "figs2.js", "clark.js", , "summ.js", "notes-unified.js?v=34", "appextras.js", "lbloverlay.js", "figcaps.js?v=1", "export-progress.js", "tables.js", "tapfig.js", "tap.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
 // Cache each file on its own. addAll() is all-or-nothing: one failed fetch (a phone on a
 // flaky connection, a 26 MB app) killed the whole install and the new worker never activated,
 // so the old build kept being served. A miss now costs one file, never the install.
@@ -40,7 +40,7 @@ function pool(items, fn) {
 }
 // Everything the app can ask for: the shell (from a URL the CDN cannot have cached), every script
 // and stylesheet the page references with its exact ?v=, and every lecture the manifest lists.
-const EXTRA = ["summ.js", "dict_ar.json", "ne-mri.js", "ne-clark.js", "tables.js?v=" + BUILD];
+const EXTRA = ["summ.js", "dict_ar.json", "ne-clark.js", "tables.js?v=" + BUILD];
 async function fill(cache) {
   let urls = CORE.slice();
   let html = "";
@@ -231,8 +231,8 @@ function inject(res, req) {
       (outT.includes("tables.js") ? outT.replace(/(<script src="tables\.js[^"]*" defer><\/script>)/, "$1" + TAPTAG) :
         (outT.includes("</body>") ? outT.replace("</body>", TAPTAG + "</body>") : outT + TAPTAG));
     const out6 = outT2.includes("updateViaCache") ? outT2 : (outT2.includes("</body>") ? outT2.replace("</body>", SWFIX + "</body>") : outT2 + SWFIX);
-    const NATAG = '<script src="notes-unified.js?v=33" defer></' + 'script><script src="appextras.js?v=9" defer></' + 'script><script src="export-progress.js?v=2" defer></' + 'script><script src="planfix.js?v=7" defer></' + 'script><script src="planv5.js?v=3" defer></' + 'script>';
-    const out7 = outT2.includes("notes-unified.js?v=33") ? out6 : (out6.includes("</body>") ? out6.replace("</body>", NATAG + "</body>") : out6 + NATAG);
+    const NATAG = '<script src="notes-unified.js?v=34" defer></' + 'script><script src="appextras.js?v=9" defer></' + 'script><script src="export-progress.js?v=2" defer></' + 'script><script src="planfix.js?v=7" defer></' + 'script><script src="planv5.js?v=3" defer></' + 'script>';
+    const out7 = outT2.includes("notes-unified.js?v=34") ? out6 : (out6.includes("</body>") ? out6.replace("</body>", NATAG + "</body>") : out6 + NATAG);
     return new Response(out7, { status: res.status, statusText: res.statusText, headers: h });
   });
 }

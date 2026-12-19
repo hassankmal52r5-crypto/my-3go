@@ -1007,6 +1007,8 @@ function learn(sid){
  let h="";
  let secIdx=0;
  for(const sec of d.sections){
+  /* Key terms is no longer part of the Learn tab: terms live in Notes, one entry each. */
+  if(/^key terms$/i.test(String(sec.title_en||'').trim())||/^المصطلحات$/.test(String(sec.title_ar||'').trim()))continue;
   const arOn=!!S.lang[sec.id];
   h+=`<div class="card sec ${arOn?'show-ar':''}" data-sec="${sec.id}">
    <div class="sechead"><h3>${sec.title_en}</h3><button class="langbtn${arOn?' on':''}" role="switch" aria-checked="${arOn?'true':'false'}" aria-label="Arabic translation" onclick="toggleLang(this,'${sec.id}')"><span class="knob">${arOn?'ع':'EN'}</span></button></div>
@@ -1016,9 +1018,7 @@ function learn(sid){
   });
   for(const f of sec.figs||[])h+=figHtml(f);
   h+=picsFor(sid,secIdx++);
-  if(sec.terms&&sec.terms.length){
-   h+=`<div class="chips">`+sec.terms.map(t=>`<button class="chip" onclick="toggleTerm(this)">${t[0]}</button><div class="termdef" style="display:none">${t[1]}<span class="ar">${t[2]||""}</span></div>`).join("")+`</div>`;
-  }
+  /* Terms are not shown in the Learn tab any more: each one is an entry in the Notes tab. */
   h+=jokesUnder(sid,secIdx-1);
   h+=`</div>`;
  }
@@ -3663,4 +3663,4 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
 </body>
 </html>
 
-<script src="figs2.js?v=78" defer></script><script src="extra.js?v=75" defer></script><script src="clark.js?v=74" defer></script><script src="tables.js?v=8" defer></script><script src="tapfig.js?v=9" defer></script><script src="tap.js?v=1" defer></script><script src="figload.js?v=5" defer></script><script src="figgen.js?v=1" defer></script><script src="notes-unified.js?v=33" defer></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=1" defer></script><script src="figcaps.js?v=1" defer></script><script src="export-progress.js?v=2" defer></script><script src="planfix.js?v=7" defer></script><script src="planv5.js?v=3" defer></script><script src="sim.js" defer></script>
+<script src="figs2.js?v=78" defer></script><script src="extra.js?v=75" defer></script><script src="clark.js?v=74" defer></script><script src="tables.js?v=8" defer></script><script src="tapfig.js?v=9" defer></script><script src="tap.js?v=1" defer></script><script src="figload.js?v=5" defer></script><script src="figgen.js?v=1" defer></script><script src="notes-unified.js?v=34" defer></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=1" defer></script><script src="figcaps.js?v=1" defer></script><script src="export-progress.js?v=2" defer></script><script src="planfix.js?v=7" defer></script><script src="planv5.js?v=3" defer></script><script src="sim.js" defer></script>

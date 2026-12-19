@@ -124,6 +124,53 @@
     return h;
   }
 
+
+  /* ---------- what the Notes tab draws ----------
+     The prose and the term entries ship with the lecture file itself (L.notes / L.terms), so the
+     tab has them the moment the lecture is on screen and never has to fetch or wait. PROSE_EN is
+     only a fallback for a lecture whose file has not been rewritten yet. */
+  function notesFor(sid) {
+    try { var d = (typeof DATA !== 'undefined' && DATA) ? DATA[sid] : null;
+      if (d && d.notes && d.notes.length) return d.notes; } catch (e) {}
+    var E = (window.PROSE_EN || {})[sid];
+    return (E && E.length) ? E : null;
+  }
+
+  function termsFor(sid) {
+    var out = [], seen = {};
+    try {
+      var d = (typeof DATA !== 'undefined' && DATA) ? DATA[sid] : null;
+      if (d && d.terms && d.terms.length) {
+        d.terms.forEach(function (t) {
+          if (!t || !t[0] || seen[String(t[0]).toLowerCase()]) return;
+          seen[String(t[0]).toLowerCase()] = 1; out.push(t);
+        });
+        return out;
+      }
+      if (d && d.sections) d.sections.forEach(function (sc) {
+        (sc.terms || []).forEach(function (t) {
+          if (!t || !t[0] || seen[String(t[0]).toLowerCase()]) return;
+          seen[String(t[0]).toLowerCase()] = 1; out.push(t);
+        });
+      });
+    } catch (e) {}
+    return out;
+  }
+
+  function termsBlock(sid) {
+    var T = termsFor(sid);
+    if (!T.length) return '';
+    var h = '<div class="card naprose en" dir="ltr" lang="en">';
+    h += '<h3 class="ph">Key terms</h3>';
+    T.forEach(function (t) {
+      h += '<h3 class="ph">' + esc(t[0]) + '</h3>';
+      h += '<p class="pp">' + refs(t[1] || '') + '</p>';
+      if (t[2]) h += '<div class="naar" lang="ar" dir="rtl">' + esc(t[2]) + '</div>';
+    });
+    h += '</div>';
+    return h;
+  }
+
   function prose(sid) {
     var E = (window.PROSE_EN || {})[sid];
     if (E && E.length) return english(sid, E);
@@ -149,7 +196,9 @@
   }
 
   function uni(sid) {
-    var U = (window.NU || {})[sid];
+    var U = null;
+    try { var d = (typeof DATA !== 'undefined' && DATA) ? DATA[sid] : null; if (d && d.sum) U = d.sum; } catch (e) {}
+    if (!U) U = (window.NU || {})[sid];
     if (!U) return '';
     var h = '<div class="card nu" dir="ltr" lang="en">';
     h += '<div class="nuh">Summary</div>';
@@ -169,27 +218,8 @@
   }
 
   window.notes = function (sid) {
-    var g0 = groupOf(sid);
-    loadNU(g0, function () {
-      try { if (typeof cur !== 'undefined' && cur === sid && typeof tab !== 'undefined' && tab === 'notes' && typeof render === 'function') render(); } catch (e) {}
-    });
-    var ready = prose(sid);
-    if (ready) {
-      var u = uni(sid);
-      if (!u) return ready;
-      return u + '<details class="naold"><summary><span>Full explanation from the slides</span></summary>' + ready + '</details>';
-    }
-    var g = groupOf(sid);
-    var u2 = uni(sid);
-    if (!g || FAILED[g]) return u2 || empty();
-    loadGroup(g, function (ok) {
-      if (!ok) return;
-      try {
-        if (typeof cur !== 'undefined' && cur === sid && typeof tab !== 'undefined' && tab === 'notes' && typeof render === 'function') render();
-      } catch (e) {}
-    });
-    /* a lecture with no long-form prose (bio5 is one) still gets its summary, bullets and numbers */
-    if (u2) return u2;
-    return '<div class="card"><div class="naload" dir="ltr">Loading the lecture notes…</div></div>';
+    var E = notesFor(sid), T = termsBlock(sid);
+    if (!E && !T) return '<div class="card"><div class="naload" dir="ltr">No notes written for this lecture yet.</div></div>';
+    return (E ? english(sid, E) : '') + T;
   };
 })();
