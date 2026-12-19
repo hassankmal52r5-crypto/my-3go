@@ -63,7 +63,11 @@ function packKeys(file) {
    keys, and their pixels live in figs_gen1/2/3 - dropping them left bio1 with one figure. A pack
    can draw a key its own lecture file never names, so each lecture is cleared by hand after the
    lane has watched it render. Add an id here only with that clearance. */
-const CLEARED = new Set(['bio2', 'bio3']);
+/* Empty on purpose. bio2 and bio3 were cleared once and both broke: their keys are drawn by a map
+   inside the pack, so "every key rejected" said nothing about whether the lecture still needs the
+   pack, and pruning it left Radiobiology 2 and 3 with a broken image where the plate should be. A
+   lecture goes back in here only after someone has opened it and seen the figures draw without it. */
+const CLEARED = new Set([]);
 let pruned = 0, prunedBytes = 0;
 const keysOf = {};
 lectures.forEach(L => {

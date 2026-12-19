@@ -926,6 +926,10 @@ function blockHtml(b,sid,i){
   let inner=null;
   for(let k=0;k<kids.length;k++){const n=kids[k];if(n.nodeType===1&&/(^|\s)arb(\s|$)/.test(n.className||"")){inner=n;break}}
   const own=document.createElement("div");own.className="arb";own.innerHTML=ar;
+  /* A block whose Arabic field carries no Arabic at all is an English sentence that was never
+     translated. It stays English, and it is laid out left to right so it reads forwards instead of
+     being reversed by the RTL box it sits in. */
+  if(!/[\u0600-\u06FF]/.test(ar))own.setAttribute("dir","ltr");
   const group=[own];
   if(inner){
    if(blkBox(inner)===blkBox(own))box.removeChild(inner);

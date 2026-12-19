@@ -1685,6 +1685,10 @@ for(var p2=0;p2<parts.length;p2++){
   if(m&&/cap-en/.test(m[2]||'')){skip+=(m[1]?-1:1);if(skip<0)skip=0;}
   continue;}
  if(skip>0||!seg)continue;
+ /* Only Arabic text is term-fixed. A segment with no Arabic letter in it is English (a few
+    lecture blocks carry an untranslated English sentence in their ar field) and substituting
+    Arabic words into it produced a half-English line with the words in the wrong order. */
+ if(!/[\u0600-\u06FF]/.test(seg))continue;
  var r=seg;
  for(var i=0;i<TR_RX.length;i++){r=r.replace(TR_RX[i][0],TR_RX[i][1]);}
  parts[p2]=r;}
