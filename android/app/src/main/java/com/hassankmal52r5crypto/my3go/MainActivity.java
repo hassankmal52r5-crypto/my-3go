@@ -101,7 +101,7 @@ public final class MainActivity extends Activity {
         bar = new TextView(this);
         bar.setTextColor(0xFFFFFFFF);
         bar.setTypeface(Typeface.DEFAULT_BOLD);
-        bar.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
+        bar.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
         bar.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
         bar.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
         bar.setMaxLines(2);
@@ -117,15 +117,15 @@ public final class MainActivity extends Activity {
         pill.setBackground(pillBg);
         pill.setTextColor(0xFF4338CA);
         pill.setTypeface(Typeface.DEFAULT_BOLD);
-        pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
         pill.setGravity(Gravity.CENTER);
         pill.setSingleLine(true);
         pill.setText(R.string.update_action);
-        pill.setPadding(dp(10), dp(5), dp(10), dp(5));
+        pill.setPadding(dp(9), dp(4), dp(9), dp(4));
         Drawable arrow = getResources().getDrawable(R.drawable.ic_update_arrow, getTheme());
-        arrow.setBounds(0, 0, dp(13), dp(13));
+        arrow.setBounds(0, 0, dp(12), dp(12));
         pill.setCompoundDrawables(arrow, null, null, null);
-        pill.setCompoundDrawablePadding(dp(5));
+        pill.setCompoundDrawablePadding(dp(4));
         LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         pillLp.setMarginStart(dp(10));

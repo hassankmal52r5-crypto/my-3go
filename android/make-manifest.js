@@ -8,7 +8,13 @@ const fs = require("fs"), path = require("path"), crypto = require("crypto");
 
 const root = path.resolve(__dirname, "..");
 const SKIP_DIRS = new Set([".git", ".github", ".well-known", "android", "apk", "tools", "node_modules"]);
-const SKIP_FILES = new Set(["shell.json", "manifest.json", "BUILD.txt", "MANIFEST.json"]);
+/* sw.js is listed nowhere on purpose. The app never fetches it: MainActivity.serve() answers every
+   sw.js request itself with an empty script, because the files are already on the phone and a worker
+   would only risk serving a previous copy. Listing it here made the updater download a file it would
+   never use and abort the whole update when the bytes did not match - and sw.js is the one file that
+   changes on every single deploy, so it is the file most likely to be caught mid-publish. The
+   browser still gets sw.js from the site; only the app's update list leaves it out. */
+const SKIP_FILES = new Set(["shell.json", "manifest.json", "BUILD.txt", "MANIFEST.json", "sw.js"]);
 const KEEP = new Set([".html", ".js", ".json", ".css", ".webmanifest", ".webp", ".png", ".jpg",
   ".jpeg", ".svg", ".ico", ".woff2", ".ttf", ".mp3", ".m4a", ".mp4", ".gif"]);
 
