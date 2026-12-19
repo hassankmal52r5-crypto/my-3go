@@ -1,0 +1,27 @@
+# Latin words allowed inside an Arabic sentence, one per line, case-insensitive.
+# Numbers, units and all-caps abbreviations are allowed by the checker itself; this file is for
+# eponyms, gene names, product names and the handful of units written in mixed case.
+kVp
+mAs
+mGy
+cGy
+B0
+B1
+T1
+T2
+Hounsfield
+Lauterbur
+Mansfield
+Towne
+Waters
+Caldwell
+Rhese
+Stenvers
+Schuller
+Paget
+Roentgen
+Curie
+Becquerel
+Siemens
+Philips
+Toshiba

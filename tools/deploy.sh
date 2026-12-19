@@ -97,6 +97,12 @@ MY3GO_DEPLOY=1 node tools/set_build.js "$STAMP"
 # 3b. one stamp across every file that carries it, and no second place that sets one - before the push
 gate "node tools/gate_stamp.js" node tools/gate_stamp.js --expect "$STAMP"
 
+# 3c. what a lecture actually looks like on a phone: broken image, mixed script in one sentence,
+# clipped text, a label outside its card, a duplicated block, the timer over text. Baseline gate:
+# a finding already accepted in tools/gate_render_baseline.json is reported, a new one stops the
+# run here - before the commit and before the push. Nothing publishes without it exiting 0.
+gate "node tools/gate_render.js" node tools/gate_render.js --dir .
+
 # 4. commit and push, only now
 CURRENT="git commit"
 git add -A
