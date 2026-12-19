@@ -3676,6 +3676,50 @@ jlNet();jlUpdate();
 document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"){t.style.display="none";t.setAttribute("data-broke","1")}},true);
 </script>
 
+<script id="live-build-watch">
+/* A finished update has to land in the session he is already in. The app stages a new copy and
+   swaps it in, but the page that is running keeps the build it loaded, so the header stayed on the
+   old stamp until he closed and reopened the app. This watches the served build.json - in the app
+   that is the copy on the phone, which after a swap is the new one - and reloads once when the
+   stamp moves. It never interrupts a question, an answer or a note he is typing, and it reloads at
+   most once per new stamp, so it cannot loop. */
+(function () {
+  if (!window.fetch) return;
+  var seen = window.__STAMP || "";
+  var KEY = "my3go_live_reload";
+  function busy() {
+    try {
+      var ae = document.activeElement;
+      if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.isContentEditable)) return true;
+      if (document.querySelector('[contenteditable="true"]')) return true;
+      if (typeof qlock !== "undefined" && qlock) return true;
+      if (typeof qi !== "undefined" && qi > 0) return true;
+      if (typeof tab !== "undefined" && (tab === "quiz" || tab === "recall") && typeof qscore !== "undefined" && qscore > 0) return true;
+      if (window.__GATE && typeof window.__GATE.state === "function") {
+        var g = window.__GATE.state();
+        if (g && (g.on || g.lock)) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  function tick() {
+    fetch("build.json?r=" + Date.now(), {cache: "no-store"}).then(function (r) {
+      return r && r.ok ? r.json() : null;
+    }).then(function (j) {
+      if (!j || !j.build) return;
+      if (!seen) { seen = j.build; return; }
+      if (j.build === seen) return;
+      if (busy()) return;
+      try {
+        if (sessionStorage.getItem(KEY) === j.build) return;
+        sessionStorage.setItem(KEY, j.build);
+      } catch (e) { return; }
+      location.reload();
+    }).catch(function () {});
+  }
+  setInterval(tick, 18000);
+})();
+</script>
 </body>
 </html>
 
