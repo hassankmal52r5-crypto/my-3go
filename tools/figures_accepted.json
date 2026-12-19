@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "note": "The record of every generated figure: what was generated, what was accepted, and whether it is wired into a lecture. A figure is wired only when a lecture card references its key and the app serves it. A delete or split must read this file before removing a key: a key no lecture references is dead only if this file does not list it as accepted.",
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "figures": [
   {
    "figid": "bio1n_02",
@@ -1630,18 +1630,20 @@
    "lecture": "photo-4",
    "card": null,
    "key": "photo04g_02.webp",
-   "state": "wired",
+   "state": "superseded",
    "provenance": "generated",
-   "reason": "photo lane v11 generated figure, reviewed and accepted with its lecture"
+   "reason": "superseded by the photo4p_2.webp plate: the user approved that plate as this section's figure (photo4_1 \"What a cassette does\"), so the generated webp card was removed from the lecture in the same change. The webp and its pack entry are left in place.",
+   "superseded": "2026-12-19"
   },
   {
    "figid": "photo04g_04",
    "lecture": "photo-4",
    "card": null,
    "key": "photo04g_04.webp",
-   "state": "wired",
+   "state": "superseded",
    "provenance": "generated",
-   "reason": "photo lane v11 generated figure, reviewed and accepted with its lecture"
+   "reason": "superseded by the photo4p_4.webp plate: the user approved that plate as this section's figure (photo4_2 \"Cassette construction: front, back and layers\"), so the generated webp card was removed from the lecture in the same change. The webp and its pack entry are left in place.",
+   "superseded": "2026-12-19"
   },
   {
    "figid": "photo04g_15",
@@ -1675,9 +1677,10 @@
    "lecture": "photo-4",
    "card": null,
    "key": "photo04g_27.webp",
-   "state": "wired",
+   "state": "superseded",
    "provenance": "generated",
-   "reason": "photo lane v11 generated figure, reviewed and accepted with its lecture"
+   "reason": "superseded by the photo4p_27.webp plate: the user approved that plate as this section's figure (photo4_9 \"The wire mesh test: procedure\"), so the generated webp card was removed from the lecture in the same change. The webp and its pack entry are left in place.",
+   "superseded": "2026-12-19"
   },
   {
    "figid": "photo05g_11",
