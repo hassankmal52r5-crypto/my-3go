@@ -2864,8 +2864,12 @@ function pmBubblePaint(){
  /* The timer is pinned bottom right, clear of the bottom bar and of the card column, so it can
     never sit over a section header or the language switch. The stored side/height no longer moves
     it; the slide is kept only so a saved timer still opens where the user expects it to be seen. */
+ var strip=document.getElementById("pmstrip");
+ var stripH=strip?strip.getBoundingClientRect().height:60;
  var bx=Math.round(b.W-16-b.size);
- var by=Math.round(b.bot-b.size);
+ /* The timer lives in its own opaque strip at the bottom of the screen: the content column ends
+    at the strip's top edge, so no scroll position can put the bubble on top of text. */
+ var by=Math.round(b.H-stripH+Math.max(0,(stripH-b.size)/2));
  if(by<b.top)by=b.top;
  pillEl.style.top=by+"px";
  pillEl.style.left=bx+"px";
@@ -2890,6 +2894,10 @@ function pmPlace(){
   document.body.classList.add("pmfloat");
   try{var _pp=(typeof pmLoad==="function"?pmLoad():null);document.body.classList.toggle("pm-left",!!(_pp&&_pp.side==="left"));document.body.classList.toggle("pm-right",!(_pp&&_pp.side==="left"));}catch(e){document.body.classList.add("pm-right");}
   pmRestoreTomato();
+  if(!document.getElementById("pmstrip")){
+   var strip=document.createElement("div");strip.id="pmstrip";strip.className="pmstrip";
+   document.body.appendChild(strip);
+  }
   if(pillEl.parentNode!==document.body)document.body.appendChild(pillEl);
   pmBubblePaint();
   return;
@@ -2960,7 +2968,7 @@ function ensureDom(){
  var root=document.body||document.documentElement;
  if(!root)return false;
  var css=document.createElement("style");
- css.textContent="#pm-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;max-width:46vw;height:28px;padding:0 9px;border:0;border-radius:999px;background:#3b2f8f;color:#fff;font:700 11.5px/1 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;vertical-align:middle}#pm-pill.pm-hide{display:none}"+"#pm-pill.pm-bub{position:fixed;width:48px;height:48px;border-radius:50%;padding:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:800 12.5px/1.05 inherit;box-shadow:0 8px 22px rgba(40,20,120,.38);z-index:900;touch-action:none;user-select:none;-webkit-user-select:none}"+"#pm-pill.pm-bub .pm-ic{font-size:15px;line-height:1}#pm-pill.pm-bub.pm-scrolling{opacity:.35;transition:opacity .12s linear}"+"#pm-pill.pm-bub{transition:opacity .18s ease}"+"#pm-pill.pm-bub .pm-t{font-variant-numeric:tabular-nums;letter-spacing:.2px}"+"#pm-pill.pm-bub.pm-idle{background:#6d5bd0;opacity:.94}"+"#pm-pill.pm-bub.brk{background:#166534}"
+ css.textContent="#pm-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;max-width:46vw;height:28px;padding:0 9px;border:0;border-radius:999px;background:#3b2f8f;color:#fff;font:700 11.5px/1 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;vertical-align:middle}#pm-pill.pm-hide{display:none}"+".pmstrip{position:fixed;left:0;right:0;bottom:0;height:calc(60px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid #e5e0f5;box-shadow:0 -8px 20px rgba(30,27,75,.07);z-index:899;display:none}body.pmfloat .pmstrip{display:block}body.pmfloat .wrap{padding-bottom:calc(60px + env(safe-area-inset-bottom) + 18px)}.pm-bub{position:fixed;width:48px;height:48px;border-radius:50%;padding:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:800 12.5px/1.05 inherit;box-shadow:0 8px 22px rgba(40,20,120,.38);z-index:900;touch-action:none;user-select:none;-webkit-user-select:none}"+"#pm-pill.pm-bub .pm-ic{font-size:15px;line-height:1}#pm-pill.pm-bub.pm-scrolling{opacity:.35;transition:opacity .12s linear}"+"#pm-pill.pm-bub{transition:opacity .18s ease}"+"#pm-pill.pm-bub .pm-t{font-variant-numeric:tabular-nums;letter-spacing:.2px}"+"#pm-pill.pm-bub.pm-idle{background:#6d5bd0;opacity:.94}"+"#pm-pill.pm-bub.brk{background:#166534}"
  +"#pm-pill.brk{background:#166534}#pm-pill.offer{background:#5b4bc4;animation:pmPulse 2s infinite}@keyframes pmPulse{50%{box-shadow:0 0 0 8px rgba(91,75,196,.18)}}"
  +"#hdr .hrow{flex-wrap:nowrap;align-items:center}"+"#hdr .hrow h1{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"+"#hdr .hrow>span{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-width:0}"+"#pm-bd{position:fixed;inset:0;background:rgba(10,7,30,.80);backdrop-filter:blur(2px);z-index:990;display:none;touch-action:none;-webkit-tap-highlight-color:transparent}"+"#pm-panel{box-shadow:0 18px 60px rgba(20,10,60,.45);border:1px solid #ece8fb}"+"#pm-panel{position:fixed;bottom:62px;left:50%;transform:translateX(-50%);z-index:991;width:min(330px,92vw);background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(30,10,90,.28);padding:16px 18px;font-family:inherit;direction:rtl;color:#1e293b}"
  +"#pm-panel h3{margin:0 0 6px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid #eef0f6;min-height:26px}"+"#pm-panel h3 .pm-title{display:flex;align-items:center;gap:6px;min-width:0;font-weight:800}"+"#pm-panel h3 .pm-lec{display:none}"
