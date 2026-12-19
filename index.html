@@ -492,6 +492,10 @@ table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar,#vfull .lbl-ar{display:none!important
 .srhit mark{background:#fde68a;color:#111;border-radius:4px;padding:0 1px}
 .srchhit{outline:3px solid #f59e0b;outline-offset:2px;border-radius:12px;background:#fffbeb;transition:background .4s}
 
+/* the gate's first screen: the app stays hidden until gate.js paints the round, or until its own
+   2.5 second failsafe says the gate is not coming */
+html.gate-wait #hdr,html.gate-wait #app{visibility:hidden}
+
 </style>
 </head>
 <body>
@@ -3574,11 +3578,23 @@ function srchGoto(sec,b,n){
 }
 
 (function(){try{var n=window.My3goNative;if(n&&typeof n.version==='function'){var v=n.version();if(v){var e=document.getElementById('verline');if(e){e.textContent=v;var s2=document.getElementById('versep');if(s2)s2.textContent=' · '}}}}catch(e){}})();
+/* The spaced-repetition gate (gate.js) owns the first screen when a lecture he has finished is due
+   for review. The app is hidden here, before the first paint, so the subject picker never flashes
+   behind it: gate.js takes the class off when it paints the round or decides there is nothing to
+   ask, and this timer takes it off by itself if gate.js never arrives at all. */
+(function(){try{
+ var g=S.gate&&S.gate.lec,i,on=false,t=dkey();
+ if(g)for(i in g){if(g[i]&&g[i].d&&g[i].d<=t){on=true;break}}
+ if(!on)return;
+ window.__GATE_PENDING=1;
+ document.documentElement.className+=" gate-wait";
+ setTimeout(function(){if(!window.__GATE_ON){window.__GATE_PENDING=0;document.documentElement.className=document.documentElement.className.replace(/\s*gate-wait/g,"")}},2500);
+}catch(e){}})();
 render();
 /* A finished tour never comes back: the flag lives in the app's own store and, on its own key too,
    so a reset or a schema change to S cannot bring the tour back for someone who already sat it. */
 var tourSeen=(function(){try{return !!(S.tourDone||localStorage.getItem("my3go_tour")==="1")}catch(e){return !!S.tourDone}})();
-if(!tourSeen){setTimeout(function(){if(!cur)tourStart()},700)}
+if(!tourSeen){setTimeout(function(){if(!cur&&!window.__GATE_ON)tourStart()},700)}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!planEdit&&(cur==="plan"||!cur))render()});
 if("serviceWorker" in navigator&&location.protocol==="https:"){(function(){
  var tries=1;
@@ -3663,4 +3679,4 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
 </body>
 </html>
 
-<script src="figs2.js?v=78" defer></script><script src="extra.js?v=75" defer></script><script src="clark.js?v=74" defer></script><script src="tables.js?v=8" defer></script><script src="tapfig.js?v=9" defer></script><script src="tap.js?v=1" defer></script><script src="figload.js?v=5" defer></script><script src="figgen.js?v=1" defer></script><script src="notes-unified.js?v=34" defer></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=1" defer></script><script src="figcaps.js?v=1" defer></script><script src="export-progress.js?v=2" defer></script><script src="planfix.js?v=7" defer></script><script src="planv5.js?v=3" defer></script><script src="sim.js" defer></script>
+<script src="figs2.js?v=78" defer></script><script src="extra.js?v=75" defer></script><script src="clark.js?v=74" defer></script><script src="tables.js?v=8" defer></script><script src="tapfig.js?v=9" defer></script><script src="tap.js?v=1" defer></script><script src="figload.js?v=5" defer></script><script src="figgen.js?v=1" defer></script><script src="notes-unified.js?v=34" defer></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=1" defer></script><script src="figcaps.js?v=1" defer></script><script src="export-progress.js?v=2" defer></script><script src="planfix.js?v=7" defer></script><script src="planv5.js?v=3" defer></script><script src="sim.js" defer></script><script src="gate.js?v=1" defer></script>

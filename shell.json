@@ -1,5 +1,5 @@
 {
- "build": "2026-12-19T1252",
+ "build": "2026-12-19T1257",
  "files": [
   "index.html",
   "sw.js",
@@ -27,6 +27,7 @@
   "planfix.js",
   "planv5.js",
   "sim.js",
+  "gate.js",
   "icon-192.png",
   "icon-512.png",
   "apple-touch-icon.png",
