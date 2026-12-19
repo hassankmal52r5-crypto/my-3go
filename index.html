@@ -504,6 +504,7 @@ html.gate-wait #hdr,html.gate-wait #app{visibility:hidden}
 <div id="tourbg"></div><div id="tourhl"></div>
 <div id="tourcard"><div class="tt" id="tourtext"></div><div class="tn"><button class="skip" onclick="tourEnd()">تخطي</button><button class="next" id="tournext" onclick="tourNext()">التالي</button></div><div class="tcount" id="tourcount"></div></div>
 <script>
+window.__PLAN_OFF=true; /* no study plan in this app any more */
 const LECTURES = {"ct": ["Introduction to CT physics", "CT generations", "CT components: operation 1", "CT components: operation 2", "CT components: operation 3", "Image processing and display 1", "Image processing and display 2", "Image quality 1", "Image quality 2", "Radiation protection practices", "Advanced CT 1", "Advanced CT scanning 2"], "bio": ["Introduction to Radiobiology", "Cell Theory", "Cell Cycle", "DNA Replication", "Transcription", "Biological effects of Ionizing Radiation", "Biological effects of Ionizing Radiation 2", "The Radiobiology of Radiation Therapy", "Radiological concepts (LET, RBE, OER)", "Total Body Irradiation", "Pre-Natal Development", "Pregnancy and Medical Radiation", "Bio dosimetry", "Physician and Hospital Responses to Radiological Incidents"], "photo": ["Introduction and historical background", "X-ray films", "Intensifying screens", "Cassettes", "Processing chemistry 1", "Processing chemistry 2", "Processing chemistry 3", "Automatic processors 1", "Automatic processors 2", "Darkroom", "Image artifacts 1", "Image artifacts 2"], "np": ["Introduction to Nuclear Physics", "Types of radioactive decay", "Calculation of radiation dose", "Mathematics of decay law", "Production of radioisotopes", "Production of radioisotopes (cyclotron)", "Nuclear medicine general concepts", "Nuclear medicine imaging systems", "SPECT", "PET", "Radiation physics and dosimetry (safety)", "Radiation protection in nuclear medicine"], "tech": ["Introduction and course contents", "X-ray equipment features", "Intraoral radiographs", "Paralleling technique", "Abdomen technique", "Abdomen projections and pathology", "Introduction to image review", "Approach to diagnostic imaging", "Image artifacts", "Chest anatomy", "Chest anatomy and technique", "Chest general review", "Skull anatomy", "Skull positioning 1", "Paranasal sinuses and temporal bones", "Skull positioning 2", "Vertebral column anatomy", "Vertebral column techniques 1", "Vertebral column techniques 2"]};
 const DATA = {}; /* filled from lec/*.js by lec/apply.js, listed by lec/manifest.js */
 const SUBJECTS = {"ct": {"name": "Basic CT Radiography", "short": "CT", "titles": ["Introduction, Core Principles, and Historical Evolution of CT", "Digital Image Processing, Reconstruction Algorithms, and System Physics", "CT Instrumentation and System Components", "Helical / Spiral CT and Multislice CT (MSCT)", "CT Image Quality"]}, "bio": {"name": "Radiobiology", "short": "Radio", "titles": ["Radiobiology basics, the human body and the cell", "Types of ionizing radiation, cellular and molecular effects", "Factors modifying radiation effects and tissue radiosensitivity"]}, "np": {"name": "Nuclear Medicine Physics", "short": "NM", "titles": ["Introduction to Nuclear Physics", "Types of radioactive decay", "Calculation of radiation dose", "Mathematics of decay law", "Production of radioisotopes", "Production of radioisotopes (cyclotron)", "Nuclear medicine general concepts", "Nuclear medicine imaging systems", "SPECT", "PET", "Radiation physics and dosimetry (safety)", "Radiation protection in nuclear medicine"]}, "photo": {"name": "Radiographic Photography", "short": "Photo", "titles": ["Introduction and historical background", "X-ray films", "Intensifying screens", "Cassettes", "Processing chemistry 1", "Processing chemistry 2", "Processing chemistry 3", "Automatic processors 1", "Automatic processors 2", "Darkroom", "Image artifacts 1", "Image artifacts 2"]}, "tech": {"name": "Radiographic Technique II", "short": "Tech", "titles": ["Introduction and course contents", "X-ray equipment features", "Intraoral radiographs", "Paralleling technique", "Abdomen technique", "Abdomen projections and pathology", "Introduction to image review", "Approach to diagnostic imaging", "Image artifacts", "Chest anatomy", "Chest anatomy and technique", "Chest general review", "Skull anatomy", "Skull positioning 1", "Paranasal sinuses and temporal bones", "Skull positioning 2", "Vertebral column anatomy", "Vertebral column techniques 1", "Vertebral column techniques 2"]}};
@@ -673,11 +674,6 @@ function home(){
   h+='<div class="card"><h2>مفيش مواد محمّلة</h2><p>Lecture list could not be read. Check your connection and reopen the app.</p></div>';
  }
  let pl={state:"before",pct:0,done:0,total:0};try{pl=planStats()}catch(e){}
- h+=`<button class="card subj" onclick="goPlan()">
-   <h2><span class="ti">${ic("timer")}</span>Study plan - جدول المذاكرة</h2><div class="lec">${pl.state==="before"?"Plan starts Sat "+fmtD(pl.start):(pl.state==="after"?"Plan finished · ":"")+(pl.state==="in"||pl.state==="after"?(pl.today>0?pl.today+(pl.today===1?" session today":" sessions today"):'No sessions today')+" · week "+pl.week+" of "+PLAN_WEEKS:"")}</div>
-   <div class="bar"><div style="width:${pl.pct}%"></div></div>
-   <div class="pct">${pl.done}/${pl.total} sessions done (${pl.pct}%)</div>
- </button>`;
  h+=`<div class="footer-note">Content from your lecture slides only. Every figure is a crop of the slide itself.<br>Progress is saved on this device.</div>`;
  app.innerHTML=h;
 }
@@ -1516,7 +1512,7 @@ function planStats(){
  if(di.state==="in"){const L=lateInfo().at[wk+"|"+di.jsd];if(L)today+=L.length}
  return {done,total,pct:pct(done,total),week:wk,today,state:di.state,start:planStartDate()};
 }
-function goPlan(){cur="plan";planWeek=planStats().week;planFormDay=null;planEdit=null;render();window.scrollTo(0,0)}
+function goPlan(){goHome()} /* the plan screen is removed; anything that still calls this lands home */
 window.goPlan=goPlan;
 function setWeek(w){planWeek=w;planFormDay=null;planEdit=null;render()}
 window.setWeek=setWeek;
@@ -1546,53 +1542,6 @@ function lateInfo(){
 }
 function planToggleLate(w,jsd,i){const p=planState();const it=p[w][jsd][i];it.done=!it.done;if(it.done)delete it.manual;else it.manual=1;save();render()}
 window.planToggleLate=planToggleLate;
-function planView(){
- const p=planState();
- const di=dateInfo();
- const stats=planStats();
- const jsDay=di.jsd;
- let h=`<div class="card"><h3 style="margin-top:0">جدول المذاكرة · Study plan</h3>
-  <p class="small" dir="rtl" style="margin-top:0;text-align:right">خطة مقترحة لكل المواد الخمسة: حوالي 10 محاضرات في الأسبوع من السبت للخميس (بتتوزع على المواد مع بعض)، والجمعة مراجعة الأسبوع. عدّلها زي ما يناسبك: زرار «تعديل اليوم» تحت كل يوم تغيّر بيه عدد المحاضرات وتختار أنهي محاضرات، ومراجعة الجمعة بتتبني من المحاضرات اللي علّمت عليها «تم» (وتقدر تعدّلها). الأسبوع 1 بيبدأ يوم السبت ${fmtD(planStartDate())}، وعلامة «اليوم» بتتحرك لوحدها حسب تاريخ النهارده. والمحاضرة اللي الأسبوع يخلص وانت لسّا مذاكرتهاش بتظهر في الأسبوع اللي بعده جنب محاضرة نفس المادة وعليها علامة «متأخرة» لحد ما تعلّمها «تم».</p>
-  <div class="bar" style="margin:8px 0"><div style="width:${stats.pct}%"></div></div>
-  <div class="pct">${stats.done}/${stats.total} sessions done</div>
-  <button class="btn shplanbtn" style="margin-top:8px;width:100%" onclick="shPlanOpen()">'+ic('upload')+' شارك خطتي · Share my plan</button></div>
-  <div class="card" style="padding:12px"><div class="weekrow">`;
- for(let w=1;w<=PLAN_WEEKS;w++)h+=`<button class="${w===planWeek?'on':''}" onclick="setWeek(${w})">أسبوع ${w}</button>`;
- h+=`</div>`;
- const wp=p[planWeek];
- const LI=lateInfo();
- for(const [jsd,arName,enName] of DAYS){
-  const list=wp[jsd]||[];
-  const isToday=(di.state==="in"&&planWeek===di.week&&jsd===jsDay);
-  h+=`<div class="daycol"><div class="dh"><b>${arName} · ${enName} <small style="font-weight:600;color:#6b7280">${fmtD(dayDate(planWeek,jsd))}</small></b>${isToday?'<span class="today">اليوم</span>':''}<span style="display:flex;gap:6px"><button class="chk editday" style="background:#fef3c7;color:#92400e;border:0;border-radius:8px;padding:5px 10px;font-weight:800;cursor:pointer" onclick="planEditOpen(${jsd})">تعديل اليوم</button><button class="chk" style="background:#eef2ff;color:#3730a3;border:0;border-radius:8px;padding:5px 10px;font-weight:800;cursor:pointer" onclick="planForm(${jsd})">+ إضافة</button></span></div>`;
-  if(planEdit&&planEdit.jsd===jsd)h+=planEditorHTML(jsd);
-  if(planFormDay===jsd){
-   h+=`<div class="addbox"><select id="pf-subj" onchange="planLecOpts()"><option value="ct">Basic CT Radiography</option><option value="bio">Radiobiology</option><option value="np">Nuclear Medicine Physics</option><option value="photo">Radiographic Photography</option><option value="tech">Radiographic Technique II</option><option value="rev">مراجعة / Review</option></select>
-    <select id="pf-lec"></select>
-    <button class="btn" style="margin-top:6px;padding:10px" onclick="planAdd(${jsd})">أضف لليوم دا</button></div>`;
-  }
-  const lateL=LI.at[planWeek+"|"+jsd]||[];
-  lateL.forEach(x=>{
-   const s=x.it,lid=s.s+(s.l+1),inApp=!!DATA[lid];
-   h+=`<div class="sess late"><div class="dot" style="background:#dc2626"></div><div class="si"><span class="ltag">متأخرة</span>${SUBJECTS[s.s].name} - Lec ${s.l+1}: ${LECTURES[s.s][s.l]}<small>من أسبوع ${x.w} · ${DAYS.find(d=>d[0]===x.jd)[1]}</small></div>
-    ${inApp?`<button class="chk" style="background:var(--grad);color:#fff;border:0" onclick="goLec('${lid}')">افتح</button>`:''}
-    <button class="chk" onclick="planToggleLate(${x.w},${x.jd},${x.i})">تم</button></div>`;
-  });
-  if(!list.length&&!lateL.length)h+=`<div class="small" style="margin:8px 0">مفيش جلسات - راحة 😌</div>`;
-  list.forEach((s,i)=>{
-   const label=s.s==="rev"?revLabel(planWeek,s):(SUBJECTS[s.s].name+" - Lec "+(s.l+1)+": "+LECTURES[s.s][s.l]);
-   const lid=s.s+(s.l+1);
-   const inApp=(s.s!=="rev"&&DATA[lid]);
-   h+=`<div class="sess ${s.done?'done':''}"><div class="dot"></div><div class="si">${label}<small>${s.s==="rev"?"مراجعة أسبوعية":(inApp?"موجودة في التطبيق ✅":"")}</small>${(LI.from[planWeek+"|"+jsd+"|"+i]&&!s.done)?`<small class="lnote">متأخرة ← ظاهرة في أسبوع ${LI.from[planWeek+"|"+jsd+"|"+i].w} يوم ${DAYS.find(d=>d[0]===LI.from[planWeek+"|"+jsd+"|"+i].jd)[1]}</small>`:""}</div>
-    ${inApp?`<button class="chk" style="background:var(--grad);color:#fff;border:0" onclick="goLec('${lid}')">افتح</button>`:''}
-    <button class="chk" onclick="planToggle(${jsd},${i})">${s.done?'✓':'تم'}</button>
-    <button class="del" onclick="planDel(${jsd},${i})">حذف</button></div>`;
-  });
-  h+=`</div>`;
- }
- h+=`</div>`;
- return h;
-}
 function planForm(jsd){planEdit=null;planFormDay=(planFormDay===jsd?null:jsd);render();if(planFormDay!==null)planLecOpts()}
 window.planForm=planForm;
 function planLecOpts(){
@@ -1728,11 +1677,7 @@ function renderFallback(e){
 function renderInner(){
  if(!cur){home();return}
  if(cur.startsWith("subj:")){picker(cur.slice(5));return}
- if(cur==="plan"){
-  hdr.innerHTML=`<button class="back" onclick="goHome()">&#8592; All subjects</button><div class="hrow"><h1>Study plan</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p>جدول المذاكرة الأسبوعي</p>`;
-  app.innerHTML=planView();
-  return;
- }
+ if(cur==="plan"){ goHome(); return; }
  headerSubj(cur);
  if(tab==="cards")tab="learn";let body="";
  if(tab==="learn")body=learn(cur);

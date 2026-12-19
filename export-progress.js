@@ -113,7 +113,7 @@
     } catch (e) {}
     t.answers = answers; t.answersCorrect = correct; t.daysActive = days; t.streak = streak;
     try {
-      if (typeof planStats === 'function') {
+      if (typeof planStats === 'function' && !window.__PLAN_OFF) {
         var p = planStats();
         t.planDone = p.done; t.planTotal = p.total; t.planWeek = p.week; t.planState = p.state;
       }

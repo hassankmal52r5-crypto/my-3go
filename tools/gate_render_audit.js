@@ -10,7 +10,8 @@
   window.__gateAllow = function (list) { (list || []).forEach(function (t) { ALLOW.add(String(t).toLowerCase()); }); };
 
   function latinOk(tok) {
-    var t = String(tok).replace(/[^A-Za-z0-9\-\/.]/g, '');
+    /* a full stop after a unit is the sentence's, not the token's: "keV." is the unit keV */
+    var t = String(tok).replace(/[^A-Za-z0-9\-\/.]/g, '').replace(/[.]+$/, '');
     if (!t) return true;
     if (/^\d/.test(t)) return true;                       /* numbers and units */
     if (ALLOW.has(t.toLowerCase())) return true;          /* units, gene names, eponyms */
@@ -171,7 +172,17 @@
         var r = el.getBoundingClientRect();
         var ix = Math.min(pr.right, r.right) - Math.max(pr.left, r.left);
         var iy = Math.min(pr.bottom, r.bottom) - Math.max(pr.top, r.top);
-        if (ix > 2 && iy > 2) push('pill', el, 'overlapped by the timer pill', textOf(el));
+        if (ix > 2 && iy > 2) {
+          /* Geometry alone cannot tell "on top of" from "behind". The timer now lives in an opaque
+             strip at the bottom of the screen, so text that passes behind it is hidden, not covered:
+             ask what is actually painted at the middle of the overlap. If that is the pill or the
+             strip, the text is behind an opaque surface and nothing is over it. */
+          var cx = Math.max(pr.left, r.left) + ix / 2, cy = Math.max(pr.top, r.top) + iy / 2;
+          var top = document.elementFromPoint(cx, cy);
+          var behind = top && (top === pill || pill.contains(top) ||
+            (top.closest && (top.closest('.pmstrip') || top.closest('.pm-bub'))));
+          if (!behind) push('pill', el, 'overlapped by the timer pill', textOf(el));
+        }
       });
     }
 

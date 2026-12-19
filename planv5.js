@@ -14,10 +14,23 @@
      missing or older than this number, the existing plan is brought up to date in place - nothing is
      rebuilt and nothing he set is lost - and then stamped. 6 is the revision that puts Radiobiology
      1 and 2 into the plan. */
-  var PLAN_REV = 6;
+  var PLAN_REV = 7;
   function stamp(){ try { S.__planVer = PLAN_REV; if (typeof save === "function") save(); } catch (e) {} }
   function upToDate(){ return S.__planV5 && S.__planVer === PLAN_REV; }
   if (upToDate()) return;
+  /* Revision 7: he does not want a review plan. Every review and mock row comes out of the plan he
+     already has - nothing else is touched: no lecture row deleted, none reordered, no total edited
+     by hand. The total is whatever rows are left. */
+  if (S.__planV5 && S.plan) {
+    var stripped = 0;
+    Object.keys(S.plan).forEach(function (wk) {
+      [6, 0, 1, 2, 3, 4, 5].forEach(function (d) {
+        var row = S.plan[wk][d] || [];
+        var keep = row.filter(function (it) { return it && it.s !== "rev"; });
+        if (keep.length !== row.length) { stripped += row.length - keep.length; S.plan[wk][d] = keep; }
+      });
+    });
+  }
   if (S.__planV5 && S.plan) {
     /* Bring the plan he already has up to date, in place. Only the two Radiobiology lectures are
        inserted, in front of Radiobiology 3 on whatever day it sits; every other item keeps its day,
@@ -85,37 +98,7 @@
     }
   });
 
-  /* Friday: review of the week, no new lectures */
-  for (w = 1; w <= 5; w++)
-    p[w][5].push({ s: "rev", l: -1, done: false, label: "مراجعة الأسبوع " + w + ": كويز + تسميع على محاضرات الأسبوع" });
-
-  /* week 6 (16-22 Jan): revision of all 53 academic lectures, by subject */
-  var REV = {
-    6: "مراجعة: راديوبايولوجي ١-٥ + التصوير المقطعي ١-٤",
-    0: "مراجعة: الفيزياء النووية ١-٦",
-    1: "مراجعة: الفيزياء النووية ٧-١٢",
-    2: "مراجعة: التصوير الفوتوغرافي ١-٦",
-    3: "مراجعة: التصوير الفوتوغرافي ٧-١٢",
-    4: "مراجعة: التكنيك ١-١٠",
-    5: "مراجعة: التكنيك ١١-١٩ + الرنين المغناطيسي"
-  };
-  Object.keys(REV).forEach(function (d) {
-    p[6][d].push({ s: "rev", l: -1, done: false, label: REV[d] });
-  });
-
-  /* week 7 (23-29 Jan): timed papers, then a light day */
-  var MOCK = {
-    6: "امتحان تجريبي ١: التصوير المقطعي + الرنين المغناطيسي",
-    0: "امتحان تجريبي ٢: راديوبايولوجي + الفيزياء النووية ١-٦",
-    1: "امتحان تجريبي ٣: الفيزياء النووية ٧-١٢",
-    2: "امتحان تجريبي ٤: التصوير الفوتوغرافي",
-    3: "امتحان تجريبي ٥: التكنيك ٢",
-    4: "امتحان تجريبي ٦: امتحان مختلط ٣٠ سؤال",
-    5: "مراجعة خفيفة + إعادة اختبار الفجوات"
-  };
-  Object.keys(MOCK).forEach(function (d) {
-    p[7][d].push({ s: "rev", l: -1, done: false, label: MOCK[d] });
-  });
+  /* Revision 7: no review rows, no mock rows. The plan is lectures only. */
 
   S.plan = p;
   S.planStart = START;

@@ -25,3 +25,22 @@ Becquerel
 Siemens
 Philips
 Toshiba
+# notation and units that belong inside an Arabic sentence
+keV
+MeV
+MV
+kV
+LET
+Gy
+Sv
+hν
+hc/λ
+hc
+ν
+λ
+mc2
+E
+Q
+A
+Z
+Tl
