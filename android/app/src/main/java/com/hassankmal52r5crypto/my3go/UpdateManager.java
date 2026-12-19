@@ -75,6 +75,8 @@ public final class UpdateManager {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private volatile int state = STATE_NONE;
     private volatile boolean busy;
+    /* which copy the app serves: "files" for the staged copy, "assets" for the APK's own bundle */
+    private volatile String baseKind = "assets";
 
     public UpdateManager(Context c) {
         ctx = c.getApplicationContext();
@@ -90,24 +92,40 @@ public final class UpdateManager {
      * The stamps are ISO-8601, so the string comparison is the chronological one.
      */
     private void dropStagedIfOlder() {
-        if (!prefs.getBoolean("active_files", false)) {
+        File live = new File(ctx.getFilesDir(), "www");
+        boolean hasCopy = new File(live, "MANIFEST.json").isFile() || new File(live, "index.html").isFile();
+        if (!hasCopy) {
+            if (prefs.getBoolean("active_files", false)) {
+                prefs.edit().putBoolean("active_files", false).apply();
+            }
+            baseKind = "assets";
             return;
         }
+        // Compare the stamps of the two copies that actually exist, not a preference: a pref can
+        // disagree with the files on disk, and then the older copy keeps winning after an install.
         String bundled = bundledBuild();
-        String staged = prefs.getString("active_build", "");
-        if (bundled.length() == 0 || staged.length() == 0) {
+        String staged = buildOf(live);
+        if (staged.length() == 0) {
+            staged = prefs.getString("active_build", "");
+        }
+        if (bundled.length() == 0) {
+            baseKind = "files";
             return;
         }
-        if (bundled.compareTo(staged) <= 0) {
+        if (staged.length() > 0 && staged.compareTo(bundled) > 0) {
+            // the copy on the phone really is newer than the one inside this APK: keep it
+            baseKind = "files";
             return;
         }
-        deleteTree(new File(ctx.getFilesDir(), "www"));
+        // same stamp, or the APK is newer: the APK's own bundle wins
+        deleteTree(live);
         deleteTree(new File(ctx.getFilesDir(), "www_next"));
         prefs.edit().putBoolean("active_files", false)
                 .putString("active_build", bundled)
                 .putString("launch_build", "")
                 .putString("pending_build", "")
                 .apply();
+        baseKind = "assets";
     }
 
     public boolean ready() {
@@ -121,7 +139,10 @@ public final class UpdateManager {
     /** "assets" for the copy inside the APK, "files" for a copy that a check has updated. */
     public String activeBase() {
         File idx = new File(ctx.getFilesDir(), "www/index.html");
-        return prefs.getBoolean("active_files", false) && idx.isFile() ? "files" : "assets";
+        if (!idx.isFile()) {
+            return "assets";
+        }
+        return "files".equals(baseKind) ? "files" : "assets";
     }
 
     /** The build stamp the running copy belongs to. */
@@ -199,6 +220,8 @@ public final class UpdateManager {
         if (!swapped) {
             deleteTree(prev);
         }
+        // what is served has changed: say so, so the header and every file read agree
+        baseKind = "files";
         state = STATE_NONE;
     }
 
@@ -824,6 +847,13 @@ public final class UpdateManager {
                         apkVersion = remote;
                         apkName = j.optString("versionName", "");
                         post(listener, STATE_APK_AVAILABLE, 0, String.valueOf(remote));
+                        return;
+                    }
+                    // no new package, but the page and lectures may be newer than the copy on the
+                    // phone: offer them the same way, and still do nothing until the bar is tapped
+                    String remoteBuild = j.optString("build", "");
+                    if (remoteBuild.length() > 0 && remoteBuild.compareTo(currentBuild()) > 0) {
+                        post(listener, STATE_APK_AVAILABLE, 0, "content");
                     }
                 } catch (Throwable ignored) {
                     // offline, or the site did not answer: nothing appears
@@ -885,6 +915,11 @@ public final class UpdateManager {
 
     public File apkFile() {
         return apkFile;
+    }
+
+    /** True when the bar was raised for a newer package rather than for newer content. */
+    public boolean apkOffered() {
+        return apkVersion > installedVersionCode();
     }
 
     private volatile boolean apkBusy;

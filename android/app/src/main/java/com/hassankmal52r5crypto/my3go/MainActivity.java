@@ -147,7 +147,8 @@ public final class MainActivity extends Activity {
         updates.markLaunch();
         armProbeTimeout();
 
-        updates.checkInBackground(listener);
+        // Nothing updates on its own any more: no silent content staging at launch. The bar is the
+        // only trigger, and it only ever appears when there is something to take.
         updates.checkApkInBackground(listener);
     }
 
@@ -157,7 +158,13 @@ public final class MainActivity extends Activity {
             installApk(updates.apkFile());
             return;
         }
-        updates.downloadApk(listener);
+        if (updates.apkOffered()) {
+            // a newer package: fetch it, then let the system installer take over
+            updates.downloadApk(listener);
+            return;
+        }
+        // no new package, only newer content: this tap is what starts the download
+        updates.checkInBackground(listener);
     }
 
     private void installApk(java.io.File apk) {
