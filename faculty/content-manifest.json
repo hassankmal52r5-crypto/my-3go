@@ -1,6 +1,6 @@
 {
- "build": "2026-12-19T2031",
- "note": "tech-1: 12 wrong figures out, 3 tech3 text strips out, 5 quiz images in (Lec6-3 pp34-38), tech2_58 dental figure replaced, quiz duplication cut, tech1_25/26 awaiting drawings",
+ "build": "2026-12-19T2042",
+ "note": "tech-1 push B: generated LAO/LPO axial illustrations (image.create) into tech1_25/26 with bilingual captions carrying detector side, ray direction and 45 deg to median plane; diagram-below wording restored",
  "count": 79,
  "files": [
   {
@@ -365,8 +365,8 @@
   },
   {
    "f": "sem2-tech-1.js",
-   "h": "1063bf4809",
-   "b": 9997755
+   "h": "3baf313a98",
+   "b": 10416143
   },
   {
    "f": "sem2-tech-2.js",
