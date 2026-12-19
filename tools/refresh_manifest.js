@@ -6,8 +6,15 @@
    patched lecture kept the old pair: np-09 shipped at 62,310 bytes while the manifest still said
    51,497. This recomputes both from the file on disk for every lecture that has one.
    It writes nothing unless a value actually changed, and it never touches the build stamp.
+
+   It also prunes the "scripts" list. That list names the extra figure packs the loader fetches for
+   a lecture, and nothing ever checked it against the lecture's own "rejected" list: bio2 fetched
+   figs_gen10.js, 202 KB, where every one of the six figures was rejected for that lecture, and bio3
+   fetched figs_gen11.js the same way. A pack whose every key this lecture has rejected cannot draw
+   anything for it, so it is dropped from the list. A pack with even one live key stays, and a pack
+   that cannot be read is left alone rather than guessed at.
    usage: node tools/refresh_manifest.js [--check] */
-const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const CHECK = process.argv.includes('--check');
 const lm = path.join(ROOT, 'lec', 'manifest.js');
@@ -32,6 +39,57 @@ lectures.forEach(L => {
     L.bytes = bytes; L.h = h;
   }
 });
+/* --- the "scripts" list: drop the packs this lecture has rejected in full ---------------------- */
+function packKeys(file) {
+  const p = path.join(ROOT, file);
+  if (!fs.existsSync(p)) return null;
+  const sandbox = {console: {log() {}, error() {}, warn() {}}};
+  sandbox.window = sandbox;
+  sandbox.document = {querySelectorAll: () => [], querySelector: () => null, getElementById: () => null,
+    addEventListener() {}, createElement: () => ({style: {}, appendChild() {}, setAttribute() {}})};
+  sandbox.setTimeout = () => 0; sandbox.setInterval = () => 0; sandbox.addEventListener = () => {};
+  sandbox.PICS = new Proxy({}, {get: (t, k) => (t[k] === undefined ? [] : t[k]), set: (t, k, v) => { t[k] = v; return true; }});
+  vm.createContext(sandbox);
+  try {
+    vm.runInContext(fs.readFileSync(p, 'utf8'), sandbox, {filename: file});
+  } catch (e) {
+    return null;
+  }
+  const F = sandbox.FIGDATA || {};
+  return Object.keys(F).filter(k => typeof F[k] === 'string');
+}
+/* Only a lecture the figure lane has cleared for this is pruned. "Every key rejected" is not enough
+   on its own: bio1 rejects all six bio1n_* keys, yet figs_gen3.js carries a map that draws those
+   keys, and their pixels live in figs_gen1/2/3 - dropping them left bio1 with one figure. A pack
+   can draw a key its own lecture file never names, so each lecture is cleared by hand after the
+   lane has watched it render. Add an id here only with that clearance. */
+const CLEARED = new Set(['bio2', 'bio3']);
+let pruned = 0, prunedBytes = 0;
+const keysOf = {};
+lectures.forEach(L => {
+  if (!L || !Array.isArray(L.scripts) || !L.scripts.length) return;
+  if (!CLEARED.has(L.id)) return;
+  const rejected = new Set(L.rejected || []);
+  const keep = [];
+  L.scripts.forEach(f => {
+    if (!(f in keysOf)) keysOf[f] = packKeys(f);
+    const keys = keysOf[f];
+    const dead = keys && keys.length > 0 && keys.every(k => rejected.has(k));
+    if (dead) {
+      let size = 0;
+      try { size = fs.statSync(path.join(ROOT, f)).size; } catch (e) {}
+      pruned++; prunedBytes += size;
+      console.log('  ' + (L.id || '?').padEnd(8) + ' drop ' + f + ' (' + keys.length + ' key(s), all rejected, ' + Math.round(size / 1024) + ' KB)');
+      return;
+    }
+    keep.push(f);
+  });
+  if (keep.length !== L.scripts.length) {
+    changed++;
+    if (keep.length) L.scripts = keep; else delete L.scripts;
+  }
+});
+if (pruned) console.log('scripts: dropped ' + pruned + ' pack(s), ' + Math.round(prunedBytes / 1024) + ' KB that no lecture could draw');
 console.log('lectures ' + lectures.length + ', updated ' + changed + ', missing files ' + missing);
 if (CHECK) { if (changed) { console.error('refresh_manifest: --check found ' + changed + ' stale entr' + (changed === 1 ? 'y' : 'ies')); process.exit(1); } process.exit(0); }
 if (changed) fs.writeFileSync(lm, raw.slice(0, i) + PREFIX + JSON.stringify(o, null, 1) + ';\n');

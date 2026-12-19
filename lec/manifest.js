@@ -266,9 +266,6 @@ window.__LEC_MANIFEST={
     "bio2n_04.webp",
     "bio2n_05.webp",
     "bio2n_06.webp"
-   ],
-   "scripts": [
-    "figs_gen10.js"
    ]
   },
   {
@@ -292,9 +289,6 @@ window.__LEC_MANIFEST={
     "bio3n_05.webp",
     "bio3n_07.webp",
     "bio3n_08.webp"
-   ],
-   "scripts": [
-    "figs_gen11.js"
    ]
   },
   {
