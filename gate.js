@@ -457,32 +457,38 @@
     } catch (e) {}
   }
 
-  /* Passing the boss is the moment a lecture becomes finished, so that is where it enters the
-     schedule - one day out, so the lecture he just finished is not asked again at the next open.
-     The hook runs after the app's own handler, and only looks at lectures the schedule has not
-     seen yet; it never re-seeds one that is already in the rotation. */
-  function hookBoss() {
+  /* The moment a lecture becomes finished is either the boss that opens the next one, or the
+     opening of that next lecture - whichever comes last, which is usually the opening. Both hooks
+     run after the app's own handler and do the same thing: any finished lecture the schedule has
+     not seen yet enters it one day out, so the lecture he just finished is asked as soon as its
+     first due date comes and not at the next open. A lecture already in the rotation is never
+     re-seeded. */
+  function seedNew() {
     try {
-      var prev = window.labTbNext;
+      var g = store(), ids = lecIds(), i, l, changed = false;
+      for (i = 0; i < ids.length; i++) {
+        l = ids[i];
+        if (g.lec[l] || !finished(l)) continue;
+        seed(l, g, addDays(IV[0]));
+        changed = true;
+      }
+      if (changed) saveStore();
+    } catch (e) {}
+  }
+  function wrapFn(name) {
+    try {
+      var prev = window[name];
       if (typeof prev !== "function" || prev.__gate) return;
       var wrapped = function () {
         var r = prev.apply(this, arguments);
-        try {
-          var g = store(), ids = lecIds(), i, l, changed = false;
-          for (i = 0; i < ids.length; i++) {
-            l = ids[i];
-            if (g.lec[l] || !finished(l)) continue;
-            seed(l, g, addDays(IV[0]));
-            changed = true;
-          }
-          if (changed) saveStore();
-        } catch (e) {}
+        seedNew();
         return r;
       };
       wrapped.__gate = 1;
-      window.labTbNext = wrapped;
+      window[name] = wrapped;
     } catch (e) {}
   }
+  function hookBoss() { wrapFn("labTbNext"); wrapFn("goLec"); }
 
   window.__GATE = {
     due: function () { try { return dueList(); } catch (e) { return []; } },
