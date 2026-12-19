@@ -2794,10 +2794,12 @@ function pmBounds(){
   /* the tab row under the header is part of the top: the bubble never covers Learn/Notes/... */
   var tr=document.querySelector("#app .tabs, #app .tabbar");
   if(tr){var rr=tr.getBoundingClientRect(); if(rr.height&&rr.top<H*0.45)top=Math.max(top,Math.round(rr.bottom)+8)}
-  var bars=document.querySelectorAll(".tabbar,.tabs,.bottomnav");
+  var bars=document.querySelectorAll(".tabbar,.tabs,.bottomnav,.dockbg");
   for(var i=0;i<bars.length;i++){var br=bars[i].getBoundingClientRect();
-   if(br.height&&br.top>H*0.55)bot=Math.min(bot,Math.round(br.top)-8)}
+   if(br.height&&br.top>H*0.55)bot=Math.min(bot,Math.round(br.top)-14)}
  }catch(e){}
+ try{var vv=window.visualViewport;
+  if(vv&&vv.height){var vis=Math.round(vv.offsetTop+vv.height)-8; if(vis<bot)bot=vis;}}catch(e){}
  if(bot-size<top)bot=top+size;
  return {W:W,H:H,size:size,inset:inset,top:top,bot:bot};
 }
@@ -2809,12 +2811,12 @@ function pmBubblePaint(){
  /* The timer is pinned bottom right, clear of the bottom bar and of the card column, so it can
     never sit over a section header or the language switch. The stored side/height no longer moves
     it; the slide is kept only so a saved timer still opens where the user expects it to be seen. */
- var strip=document.getElementById("pmstrip");
- var stripH=strip?strip.getBoundingClientRect().height:60;
- var bx=Math.round(b.W-16-b.size);
+ var bx=u.side==="left"?b.inset:Math.round(b.W-16-b.size);
  /* The timer lives in its own opaque strip at the bottom of the screen: the content column ends
     at the strip's top edge, so no scroll position can put the bubble on top of text. */
- var by=Math.round(b.H-stripH+Math.max(0,(stripH-b.size)/2));
+ /* it floats just above the bottom bar, in the free band, so the six tabs and their labels
+    are never covered at any scroll position */
+ var by=Math.round(b.bot-b.size);
  if(by<b.top)by=b.top;
  pillEl.style.top=by+"px";
  pillEl.style.left=bx+"px";
@@ -2832,39 +2834,15 @@ function pmBubblePaint(){
 })();
 window.addEventListener("resize",function(){try{pmBubblePaint()}catch(e){}});
 window.addEventListener("orientationchange",function(){setTimeout(function(){try{pmBubblePaint()}catch(e){}},250)});
+try{if(window.visualViewport){window.visualViewport.addEventListener("resize",function(){try{pmBubblePaint()}catch(e){}});window.visualViewport.addEventListener("scroll",function(){try{pmBubblePaint()}catch(e){}});}}catch(e){}
 function pmPlace(){
  if(!pillEl)return;
- /* The timer is gone: he does not want it. Nothing floats over the page and nothing sits at the
-    bottom of the screen. The stored session state is left exactly as it is, just not shown. */
- if(pillEl){pillEl.style.display="none";pillEl.classList.remove("pm-bub","pm-idle");}
- document.body.classList.remove("pmfloat","pm-left","pm-right");
- var _strip=document.getElementById("pmstrip"); if(_strip)_strip.remove();
- if(inLecture()){
-  if(!pillEl.classList.contains("pm-bub"))pillEl.classList.add("pm-bub");
-  document.body.classList.add("pmfloat");
-  try{var _pp=(typeof pmLoad==="function"?pmLoad():null);document.body.classList.toggle("pm-left",!!(_pp&&_pp.side==="left"));document.body.classList.toggle("pm-right",!(_pp&&_pp.side==="left"));}catch(e){document.body.classList.add("pm-right");}
-  pmRestoreTomato();
-  if(!document.getElementById("pmstrip")){
-   var strip=document.createElement("div");strip.id="pmstrip";strip.className="pmstrip";
-   document.body.appendChild(strip);
-  }
-  if(pillEl.parentNode!==document.body)document.body.appendChild(pillEl);
-  pmBubblePaint();
-  return;
- }
- pillEl.classList.remove("pm-bub","pm-idle");
- document.body.classList.remove("pmfloat","pm-left","pm-right");
- pillEl.style.top="";pillEl.style.left="";
- if(pillEl)pillEl.style.display="none";
- var row=document.querySelector("#hdr .hrow")||document.querySelector("#hdr p")||document.querySelector(".tabbar")||document.querySelector("#tabs");
- var tomato=row?row.querySelector('button[onclick="pomoOpen()"]'):null;
- if(row){
-  if(tomato){tomato.style.display="none";if(tomato.parentNode===row)row.insertBefore(pillEl,tomato);else row.appendChild(pillEl);}
-  else{var tour=row.querySelector("button.tourbtn");
-   if(tour&&tour.parentNode===row)row.insertBefore(pillEl,tour);else row.appendChild(pillEl);}
-  return}
- var app=document.getElementById("app");
- if(app&&app.parentNode)app.parentNode.insertBefore(pillEl,app);else document.body.appendChild(pillEl);
+ /* the timer floats above the bottom bar on every screen: home, subjects and lectures. Nothing
+    is inset for it and nothing is placed inside the header row. */
+ if(pillEl.parentNode!==document.body)document.body.appendChild(pillEl);
+ if(!pillEl.classList.contains("pm-bub"))pillEl.classList.add("pm-bub");
+ if(pillEl.style.display==="none"||!pillEl.style.display)pillEl.style.display="flex";
+ pmBubblePaint();
 }
 function pmRestoreTomato(){
  try{var t=document.querySelector('#hdr button[onclick="pomoOpen()"]');if(t)t.style.display=""}catch(e){}
@@ -2919,7 +2897,7 @@ function ensureDom(){
  var root=document.body||document.documentElement;
  if(!root)return false;
  var css=document.createElement("style");
- css.textContent="#pm-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;max-width:46vw;height:28px;padding:0 9px;border:0;border-radius:999px;background:#3b2f8f;color:#fff;font:700 11.5px/1 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;vertical-align:middle}#pm-pill.pm-hide{display:none}"+".pm-bub{position:fixed;width:48px;height:48px;border-radius:50%;padding:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:800 12.5px/1.05 inherit;box-shadow:0 8px 22px rgba(40,20,120,.38);z-index:900;touch-action:none;user-select:none;-webkit-user-select:none}"+"#pm-pill.pm-bub .pm-ic{font-size:15px;line-height:1}#pm-pill.pm-bub.pm-scrolling{opacity:.35;transition:opacity .12s linear}"+"#pm-pill.pm-bub{transition:opacity .18s ease}"+"#pm-pill.pm-bub .pm-t{font-variant-numeric:tabular-nums;letter-spacing:.2px}"+"#pm-pill.pm-bub.pm-idle{background:#6d5bd0;opacity:.94}"+"#pm-pill.pm-bub.brk{background:#166534}"
+ css.textContent="#pm-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;max-width:46vw;height:28px;padding:0 9px;border:0;border-radius:999px;background:#3b2f8f;color:#fff;font:700 11.5px/1 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;vertical-align:middle}#pm-pill.pm-hide{display:none}"+".pm-bub{position:fixed;width:48px;height:48px;border-radius:50%;padding:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:800 12.5px/1.05 inherit;box-shadow:0 8px 22px rgba(40,20,120,.38);z-index:900;touch-action:none;user-select:none;-webkit-user-select:none}"+"#pm-pill.pm-bub .pm-ic{font-size:15px;line-height:1}#pm-pill.pm-bub.pm-scrolling{opacity:.35;transition:opacity .12s linear}"+"#pm-pill.pm-bub{width:48px;height:48px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;max-width:none;font:800 12.5px/1.05 inherit;transition:opacity .18s ease}"+"#pm-pill.pm-bub .pm-t{font-variant-numeric:tabular-nums;letter-spacing:.2px}"+"#pm-pill.pm-bub.pm-idle{background:#6d5bd0;opacity:.94}"+"#pm-pill.pm-bub.brk{background:#166534}"
  +"#pm-pill.brk{background:#166534}#pm-pill.offer{background:#5b4bc4;animation:pmPulse 2s infinite}@keyframes pmPulse{50%{box-shadow:0 0 0 8px rgba(91,75,196,.18)}}"
  +"#hdr .hrow{flex-wrap:nowrap;align-items:center}"+"#hdr .hrow h1{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"+"#hdr .hrow>span{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-width:0}"+"#pm-bd{position:fixed;inset:0;background:rgba(10,7,30,.80);backdrop-filter:blur(2px);z-index:990;display:none;touch-action:none;-webkit-tap-highlight-color:transparent}"+"#pm-panel{box-shadow:0 18px 60px rgba(20,10,60,.45);border:1px solid #ece8fb}"+"#pm-panel{position:fixed;bottom:62px;left:50%;transform:translateX(-50%);z-index:991;width:min(330px,92vw);background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(30,10,90,.28);padding:16px 18px;font-family:inherit;direction:rtl;color:#1e293b}"
  +"#pm-panel h3{margin:0 0 6px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid #eef0f6;min-height:26px}"+"#pm-panel h3 .pm-title{display:flex;align-items:center;gap:6px;min-width:0;font-weight:800}"+"#pm-panel h3 .pm-lec{display:none}"
@@ -3029,20 +3007,15 @@ function paint(){
  if(key===lastKey)return;lastKey=key;
  var inLec=inLecture();
  if(!st){
-  if(inLec){
-   /* idle inside a lecture: the bubble stays put, showing the length of a focus round */
-   pill.className="pm-bub pm-idle";
-   pill.innerHTML='<span class="pm-ic">'+ic('tomato')+'</span><span class="pm-t">'+mmss(FOCUS)+'</span>';
-   pill.style.display="flex";pmPlace();
-  }else{pill.style.display="none";pill.className="";pmRestoreTomato()}
+  /* no session yet: the bubble shows the length of a focus round, as it always did */
+  pill.className="pm-bub pm-idle";
+  pill.innerHTML='<span class="pm-ic">'+ic('tomato')+'</span><span class="pm-t">'+mmss(FOCUS)+'</span>';
+  pill.style.display="flex";pmPlace();
  }else{
-  pill.style.display=inLec?"flex":"inline-flex";
-  if(inLec){
-   var bIc=st.mode==="focus"?(st.paused?ic('pause'):ic('tomato')):(st.mode==="short"?ic('coffee'):ic('rest'));
-   pill.className="pm-bub"+(st.mode==="focus"?"":" brk");
-   pill.innerHTML='<span class="pm-ic">'+bIc+'</span><span class="pm-t">'+mmss(left())+'</span>';
-  }else{pill.className=st.mode==="focus"?"":"brk";pill.textContent=pillTxt()}
-  pmPlace();
+  var bIc=st.mode==="focus"?(st.paused?ic('pause'):ic('tomato')):(st.mode==="short"?ic('coffee'):ic('rest'));
+  pill.className="pm-bub"+(st.mode==="focus"?"":" brk");
+  pill.innerHTML='<span class="pm-ic">'+bIc+'</span><span class="pm-t">'+mmss(left())+'</span>';
+  pill.style.display="flex";pmPlace();
  }
  if(!open)return;
  if(!st){
