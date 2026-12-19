@@ -340,6 +340,11 @@ table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar,#vfull .lbl-ar{display:none!important
 /* a table cell can carry the same en/ar label pair the overlay uses, without the overlay wrapper:
    the same toggle has to reach it, and nothing above changes. */
 .sec .lbl-ar{display:none}.show-ar .sec .lbl-en{display:none}.show-ar .sec .lbl-ar{display:inline}.show-ar .lbl-en{display:none}.show-ar .lbl-ar{display:inline}
+/* every Arabic label is hidden unless the switch is on Arabic, whatever wraps it */
+.lbl-ar{display:none}
+.show-ar .lbl-ar{display:inline!important}
+.cap-ar{display:none;direction:rtl}
+.show-ar .cap-ar{display:block;flex-basis:100%}
 .figcap .cap-ar{display:none;direction:rtl}.show-ar .figcap .cap-en{display:none}.show-ar .figcap .cap-ar{display:block}
 .figcap{font-size:max(13px,.88em);color:var(--muted);margin:6px 2px 0;text-align:center;line-height:1.5}
 /* quiz */
