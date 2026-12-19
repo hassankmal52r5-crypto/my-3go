@@ -1,5 +1,5 @@
 {
- "build": "2026-12-19T0723",
+ "build": "2026-12-19T0732",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -263,9 +263,6 @@
     "bio2n_04.webp",
     "bio2n_05.webp",
     "bio2n_06.webp"
-   ],
-   "scripts": [
-    "figs_gen10.js"
    ]
   },
   {
@@ -289,9 +286,6 @@
     "bio3n_05.webp",
     "bio3n_07.webp",
     "bio3n_08.webp"
-   ],
-   "scripts": [
-    "figs_gen11.js"
    ]
   },
   {
