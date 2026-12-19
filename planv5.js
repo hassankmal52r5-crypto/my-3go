@@ -1,8 +1,8 @@
 /* planv5.js - the in-app study plan, rebuilt from scratch to match the sheet he approved.
    Start Saturday 12 Dec 2026 so week 1 runs 12-18 Dec and the first session is Tuesday 15 Dec.
    2 lectures per session, Saturday to Thursday, Friday is review only.
-   Content: the 51 lectures he has not studied yet (Radiobiology 1 and 2 are real history and are
-   left alone; Clark is a reference book and stays out of the plan).
+   Content: 53 lectures - every lecture in the six subjects, Radiobiology 1 and 2 included at his
+   request; Clark is a reference book and stays out of the plan.
    Coverage closes Friday 15 Jan, revision 16-22 Jan, mocks 23-29 Jan, exam 30 Jan 2027.
    Runs after planfix.js; it replaces whatever plan was saved, once. */
 (function () {
@@ -11,11 +11,12 @@
   if (typeof LECTURES === "undefined") return;
   if (S.__planV5) return;
 
-  /* every lecture except Radiobiology 1-2 (already studied) and Clark (a reference book) */
+  /* every lecture except Clark (a reference book). Radiobiology 1 and 2 are in the plan like the
+     rest: he asked for them, so they count towards his percentage instead of sitting outside it. */
   var list = [];
   ["bio", "ct", "np", "photo", "tech", "mri"].forEach(function (k) {
     (LECTURES[k] || []).forEach(function (t, i) {
-      if (k === "bio" && i < 2) return;
+      if (k === "clark") return;
       list.push({ s: k, l: i });
     });
   });
