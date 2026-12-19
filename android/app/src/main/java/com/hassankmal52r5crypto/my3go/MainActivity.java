@@ -376,12 +376,10 @@ public final class MainActivity extends Activity {
         // lecture that arrived with an update can never be shadowed by an older bundled one. What
         // is left - the staged copy, then the APK's own file - is read by open() below. Nothing
         // here goes to the network: the page is served entirely from the phone.
-        if (!document && overlayHas(rel)) {
-            try {
-                return new WebResourceResponse(mime(rel), null, 200, "OK",
-                        new HashMap<String, String>(), new FileInputStream(new File(getFilesDir(), "www/" + rel)));
-            } catch (Throwable ignored) {
-                // fall through to the network and the bundle
+        if (!document && overlayIsCurrent()) {
+            WebResourceResponse staged = fromOverlay(rel);
+            if (staged != null) {
+                return staged;
             }
         }
         // A lecture is never fetched: it is on the phone or it is not. The page asks, gets the
@@ -396,6 +394,12 @@ public final class MainActivity extends Activity {
             } catch (Throwable ignored) {
                 // falls through to the plain miss below
             }
+            if (!document && !overlayIsCurrent()) {
+                WebResourceResponse staged = fromOverlay(rel);
+                if (staged != null) {
+                    return staged;
+                }
+            }
             return new WebResourceResponse("text/javascript", null, 404, "Not on device",
                     new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
         }
@@ -407,6 +411,12 @@ public final class MainActivity extends Activity {
         try {
             InputStream in = open(rel);
             if (in == null) {
+                if (!document && !overlayIsCurrent()) {
+                    WebResourceResponse staged = fromOverlay(rel);
+                    if (staged != null) {
+                        return staged;
+                    }
+                }
                 if (document) {
                     String text = injector.inject(HtmlInjector.read(getAssets().open("www/index.html")));
                     return body("text/html", text.getBytes("UTF-8"));
@@ -439,6 +449,118 @@ public final class MainActivity extends Activity {
     private File cacheFile(String rel) {
         String safe = rel.replace('/', '_').replace("..", "_");
         return new File(new File(getFilesDir(), "net"), safe + "-" + updates.build());
+    }
+
+    /** The staged copy of one file, or null when the updater has not written it. */
+    private WebResourceResponse fromOverlay(String rel) {
+        if (!overlayHas(rel)) {
+            return null;
+        }
+        try {
+            return new WebResourceResponse(mime(rel), null, 200, "OK",
+                    new HashMap<String, String>(), new FileInputStream(new File(getFilesDir(), "www/" + rel)));
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    /* The build stamp each copy of the site carries. A download is only allowed to shadow the
+       bundle when it is at least as new: an update that wrote half a build, or one older than the
+       APK that shipped after it, must never put an old lecture in front of a newer bundled one.
+       That is exactly what happened to np-01 on the phone - the staged copy printed "يقع" and
+       "بالكترون فوت" while the repo, the site and the APK's own pack all had "بتقع" and
+       "بالإلكترون فولت". */
+    private String bundleStamp;
+    private boolean bundleStampRead;
+    private String overlayStamp;
+    private boolean overlayStampRead;
+
+    /** True when the downloaded copy is at least as new as the copy bundled in the APK. */
+    private boolean overlayIsCurrent() {
+        if (!"files".equals(updates.activeBase())) {
+            return false;
+        }
+        if (!bundleStampRead) {
+            bundleStamp = assetStamp();
+            bundleStampRead = true;
+        }
+        if (!overlayStampRead) {
+            overlayStamp = fileStamp(new File(getFilesDir(), "www"));
+            overlayStampRead = true;
+        }
+        if (overlayStamp == null) {
+            return false;
+        }
+        if (bundleStamp == null) {
+            return true;
+        }
+        return overlayStamp.compareTo(bundleStamp) >= 0;
+    }
+
+    private String assetStamp() {
+        try {
+            InputStream in = getAssets().open("www/build.json");
+            try {
+                java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+                byte[] buf = new byte[4096];
+                int n;
+                while ((n = in.read(buf)) > 0) {
+                    out.write(buf, 0, n);
+                }
+                return stampOf(new String(out.toByteArray(), "UTF-8"));
+            } finally {
+                in.close();
+            }
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private String fileStamp(File dir) {
+        try {
+            File f = new File(dir, "build.json");
+            if (!f.isFile()) {
+                return null;
+            }
+            byte[] b = new byte[(int) Math.min(f.length(), 4096L)];
+            FileInputStream in = new FileInputStream(f);
+            try {
+                int n = in.read(b);
+                if (n <= 0) {
+                    return null;
+                }
+                return stampOf(new String(b, 0, n, "UTF-8"));
+            } finally {
+                in.close();
+            }
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** The "build" string out of a build.json, or null when it is not there. */
+    private static String stampOf(String json) {
+        if (json == null) {
+            return null;
+        }
+        int key = json.indexOf("\"build\"");
+        if (key < 0) {
+            return null;
+        }
+        int colon = json.indexOf(':', key);
+        if (colon < 0) {
+            return null;
+        }
+        int open = json.indexOf('"', colon);
+        if (open < 0) {
+            return null;
+        }
+        int close = json.indexOf('"', open + 1);
+        if (close < 0) {
+            return null;
+        }
+        String v = json.substring(open + 1, close).trim();
+        return v.length() == 0 ? null : v;
     }
 
     /** True when the updater has written this file into the copy the app is running from. */
