@@ -1459,7 +1459,46 @@ function revLabel(w,it){
  if(!l.length)return "مراجعة الأسبوع: لساته مفيش محاضرات متعلّم عليها «تم» (أو اختار المحاضرات من تعديل اليوم)";
  return "مراجعة الأسبوع: "+revText(l).join(" + ")+" · "+l.length+(l.length===1?" lecture":" lectures")+" (كويز + تسميع)";
 }
+/* A lecture counts as studied when its boss is passed AND the next lecture in its subject has been
+   opened - the last lecture of a subject has no next one, so there the boss alone is enough. This
+   is his rule, not the app's old "quiz 85%" one: passing the boss is what unlocks the next lecture,
+   and opening it is the evidence that he moved on.
+
+   The plan is then marked from that: every occurrence of the lecture, in every week, because
+   lateInfo carries an unfinished lecture forward into later weeks. A session he un-ticked by hand
+   carries manual:1 and is never touched again. */
+function studiedL(l){
+ try{
+  if(!l||!DATA[l])return false;
+  if(!(window.__bossOK?window.__bossOK(l):false))return false;
+  const m=/^([a-z]+)\d+$/.exec(l);if(!m)return false;
+  const L=builtLecs(m[1]),i=L.indexOf(l);
+  if(i<0||i===L.length-1)return true;            /* last in the subject: the boss is enough */
+  const nx=L[i+1];
+  return !!(window.__opened&&window.__opened(nx));
+ }catch(e){return false}
+}
+window.__studiedL=studiedL;
+let PLANSYNCING=false;
+function planSyncFromProgress(){
+ if(PLANSYNCING)return false;
+ PLANSYNCING=true;
+ let changed=false;
+ try{
+  const p=planState();
+  for(const w of Object.keys(p))for(const d of Object.keys(p[w]))(p[w][d]||[]).forEach(it=>{
+   if(!it||it.s==="rev"||it.done||it.manual)return;
+   const lid=it.s+(it.l+1);
+   if(studiedL(lid)){it.done=true;changed=true}
+  });
+ }catch(e){}
+ PLANSYNCING=false;
+ if(changed){try{save()}catch(e){}}
+ return changed;
+}
+window.planSyncFromProgress=planSyncFromProgress;
 function planStats(){
+ try{planSyncFromProgress()}catch(e){}
  const p=planState();
  let done=0,total=0;
  for(const w of Object.values(p))for(const d of Object.values(w))for(const s of d){total++;if(s.done)done++}
@@ -1497,7 +1536,7 @@ function lateInfo(){
  }
  return {at:at,from:from};
 }
-function planToggleLate(w,jsd,i){const p=planState();p[w][jsd][i].done=!p[w][jsd][i].done;save();render()}
+function planToggleLate(w,jsd,i){const p=planState();const it=p[w][jsd][i];it.done=!it.done;if(it.done)delete it.manual;else it.manual=1;save();render()}
 window.planToggleLate=planToggleLate;
 function planView(){
  const p=planState();
@@ -1604,7 +1643,7 @@ function planEditSave(){
  planEdit=null;save();render();
 }
 window.planEditSet=planEditSet;window.planEditDel=planEditDel;window.planEditAdd=planEditAdd;window.planEditAuto=planEditAuto;window.planEditCancel=planEditCancel;window.planEditSave=planEditSave;
-function planToggle(jsd,i){const p=planState();p[planWeek][jsd][i].done=!p[planWeek][jsd][i].done;save();render()}
+function planToggle(jsd,i){const p=planState();const it=p[planWeek][jsd][i];it.done=!it.done;if(it.done)delete it.manual;else it.manual=1;save();render()}
 window.planToggle=planToggle;
 function planDel(jsd,i){const p=planState();p[planWeek][jsd].splice(i,1);save();render()}
 window.planDel=planDel;
@@ -2614,7 +2653,14 @@ setTimeout(planCardLast,400);
  window.lecDone=doneL;
  window.lecLocked=function(l){if(S.unlockAll)return false;const L=seq(l),i=L.indexOf(l);return i>0&&!doneL(L[i-1])};
  let tt=0;function toast(msg){let b=document.getElementById("lktoast");if(!b){b=document.createElement("div");b.id="lktoast";document.body.appendChild(b)}b.textContent=msg;b.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>b.classList.remove("on"),3800)}
- window.__lkt=toast;const og=window.goLec;window.goLec=function(l,t){if(!window.__tg&&l&&DATA[l]&&window.lecLocked(l)){const L=seq(l),pv=L[L.indexOf(l)-1];toast("🔒 المحاضرة دي مقفولة. "+(function(){const q=st(pv).quizBest||0,n=DATA[pv].lec.replace(/^Lecture /,"محاضرة ");return q>=85?"عدّي البوس 👹 بتاع "+n+" بالدرجة الكاملة (تاب بوس) علشان تتفتح.":"خلّص امتحان "+n+" بـ 85% أو أكتر وعدّي البوس 👹 بتاعها بالدرجة الكاملة (تاب بوس) عشان تتفتح."})());return}og(l,t)};
+ window.__lkt=toast;
+/* Which lectures he has opened. The plan's "studied" rule needs it: a lecture counts as studied
+   when its boss is passed and the next lecture in the sequence has been opened, so the open has to
+   be a recorded fact rather than something inferred from a score. Written here, on the one path
+   every open already goes through, next to the lock and the progress. */
+function markOpened(l){try{if(!l||!DATA[l])return;S.opened=S.opened||{};if(S.opened[l])return;S.opened[l]=1;save()}catch(e){}}
+window.__opened=function(l){try{return !!(S.opened&&S.opened[l])}catch(e){return false}};
+const og=window.goLec;window.goLec=function(l,t){if(!window.__tg&&l&&DATA[l]&&window.lecLocked(l)){const L=seq(l),pv=L[L.indexOf(l)-1];toast("🔒 المحاضرة دي مقفولة. "+(function(){const q=st(pv).quizBest||0,n=DATA[pv].lec.replace(/^Lecture /,"محاضرة ");return q>=85?"عدّي البوس 👹 بتاع "+n+" بالدرجة الكاملة (تاب بوس) علشان تتفتح.":"خلّص امتحان "+n+" بـ 85% أو أكتر وعدّي البوس 👹 بتاعها بالدرجة الكاملة (تاب بوس) عشان تتفتح."})());return}markOpened(l);og(l,t)};
  const ost=window.showTourStep||showTourStep;showTourStep=function(){window.__tg=1;try{ost()}finally{window.__tg=0}};
  const odn=window.labLecDocNext;
  if(odn)window.labLecDocNext=function(){const l=DR&&DR.lid,L=l?seq(l):[],nx=L[L.indexOf(l)+1],was=nx?window.lecLocked(nx):false;odn();if(nx&&was&&!window.lecLocked(nx))toast("🔓 اتفتحت: "+DATA[nx].lec.replace(/^Lecture /,"محاضرة "))};
