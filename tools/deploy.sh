@@ -98,10 +98,13 @@ MY3GO_DEPLOY=1 node tools/set_build.js "$STAMP"
 gate "node tools/gate_stamp.js" node tools/gate_stamp.js --expect "$STAMP"
 
 # 3c. what a lecture actually looks like on a phone: broken image, mixed script in one sentence,
-# clipped text, a label outside its card, a duplicated block, the timer over text. Baseline gate:
-# a finding already accepted in tools/gate_render_baseline.json is reported, a new one stops the
-# run here - before the commit and before the push. Nothing publishes without it exiting 0.
-gate "node tools/gate_render.js" node tools/gate_render.js --dir .
+# clipped text, a label outside its card, a duplicated block, the timer over text. The gate itself
+# takes minutes over 54 lectures, so it runs as batches and tools/gate_render_finalize.js merges
+# them into tools/gate_render_last.json. This step requires that result: clean over every lecture,
+# and newer than every file the gate reads - a lecture or index.html edited after the pass makes it
+# stale and stops the publish here, before the commit and before the push. Nothing publishes
+# without it exiting 0.
+gate "node tools/gate_render_check.js" node tools/gate_render_check.js
 
 # 4. commit and push, only now
 CURRENT="git commit"
