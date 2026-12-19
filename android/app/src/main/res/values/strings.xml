@@ -7,6 +7,6 @@
     <string name="update_ready">نسخة جديدة جاهزة — اضغط للتحديث</string>
     <string name="update_failed">تعذّر تنزيل التحديث (%1$s) — اضغط للمحاولة</string>
     <string name="update_downloading_mb">جارٍ تنزيل نسخة جديدة… %1$d م.ب</string>
-    <string name="update_new_apk">نسخة جديدة متاحة</string>
+    <string name="update_new_apk">A new version is available</string>
     <string name="update_action">تحديث · Update</string>
 </resources>

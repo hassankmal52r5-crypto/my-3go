@@ -346,6 +346,11 @@ table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar,#vfull .lbl-ar{display:none!important
 .cap-ar{display:none;direction:rtl}
 .show-ar .cap-ar{display:block;flex-basis:100%}
 .figcap .cap-ar{display:none;direction:rtl}.show-ar .figcap .cap-en{display:none}.show-ar .figcap .cap-ar{display:block}
+/* Arabic prose can also arrive as a plain paragraph outside any block, from a lecture's own picsFor
+   shim. It carries .ar-prose and follows the same switch: hidden while the switch is on English,
+   shown in Arabic mode exactly where it already sat. */
+.ar-prose{display:none}
+.show-ar .ar-prose{display:block}
 .figcap{font-size:max(13px,.88em);color:var(--muted);margin:6px 2px 0;text-align:center;line-height:1.5}
 /* quiz */
 .q{font-size:16px;font-weight:800;line-height:1.5;margin-bottom:12px}
