@@ -1663,6 +1663,10 @@ var TR_TERMS=[
 ["tip","تيب"],
 ["eu","يو"],
 ];
+/* The 1,035 term regexes used to be built inside the per-segment loop: every Arabic string paid
+   1,035 RegExp constructions. They are built once here instead. Same patterns, same order, same
+   replacement - only the construction moves out of the loop. */
+var TR_RX=(function(){var out=[];for(var q=0;q<TR_TERMS.length;q++){var a=TR_TERMS[q][0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&');out.push([new RegExp('(?<![A-Za-z])'+a+'(?![A-Za-z])','g'),TR_TERMS[q][1]])}return out})();
 function trFix(v){
 if(typeof v!=='string')return v;
 var t=v.trim(); if(TR_FULL.hasOwnProperty(t))return TR_FULL[t];
@@ -1682,7 +1686,7 @@ for(var p2=0;p2<parts.length;p2++){
   continue;}
  if(skip>0||!seg)continue;
  var r=seg;
- for(var i=0;i<TR_TERMS.length;i++){var a=TR_TERMS[i][0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&');r=r.replace(new RegExp('(?<![A-Za-z])'+a+'(?![A-Za-z])','g'),TR_TERMS[i][1]);}
+ for(var i=0;i<TR_RX.length;i++){r=r.replace(TR_RX[i][0],TR_RX[i][1]);}
  parts[p2]=r;}
 return parts.join('');}
 function trWalk(o){if(!o||typeof o!=='object')return;
