@@ -4,11 +4,14 @@ import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,6 +20,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -44,7 +48,9 @@ public final class MainActivity extends Activity {
     private static final int BAR_BG = 0xFF4F46E5;
 
     private WebView web;
+    private LinearLayout barBox;
     private TextView bar;
+    private TextView pill;
     private UpdateManager updates;
     private HtmlInjector injector;
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -62,31 +68,75 @@ public final class MainActivity extends Activity {
         updates.purgeCacheIfBuildChanged();
         injector = new HtmlInjector(this);
 
-        LinearLayout column = new LinearLayout(this);
-        column.setOrientation(LinearLayout.VERTICAL);
+        FrameLayout root = new FrameLayout(this);
 
         web = new WebView(this);
-        column.addView(web, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        root.addView(web, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        // The update bar. It appears only when the site advertises a newer package than the one
-        // installed, and tapping it downloads that package and hands it to the system installer.
-        bar = new TextView(this);
-        bar.setTextColor(0xFFFFFFFF);
-        bar.setBackgroundColor(BAR_BG);
-        bar.setGravity(android.view.Gravity.CENTER);
-        bar.setTextSize(14f);
-        bar.setPadding(24, 26, 24, 26);
-        bar.setVisibility(View.GONE);
-        bar.setOnClickListener(new View.OnClickListener() {
+        // The update bar. It appears only when the site advertises something newer than what is on
+        // the phone, and tapping it is what starts the update - nothing else ever does. It is the
+        // compact purple bar the app used to show: the words on the left, a white pill on the right
+        // carrying the action and the download arrow, floating over the bottom of the page.
+        barBox = new LinearLayout(this);
+        barBox.setOrientation(LinearLayout.HORIZONTAL);
+        barBox.setGravity(Gravity.CENTER_VERTICAL);
+        // Left to right whatever the phone's language is, so the words are always on the left and
+        // the pill always on the right.
+        barBox.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        GradientDrawable barBg = new GradientDrawable();
+        barBg.setColor(BAR_BG);
+        barBg.setCornerRadius(dp(14));
+        barBox.setBackground(barBg);
+        barBox.setPadding(dp(14), dp(11), dp(14), dp(11));
+        barBox.setElevation(dp(8));
+        barBox.setVisibility(View.GONE);
+        barBox.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 onBarTap();
             }
         });
-        column.addView(bar, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        setContentView(column);
+
+        bar = new TextView(this);
+        bar.setTextColor(0xFFFFFFFF);
+        bar.setTypeface(Typeface.DEFAULT_BOLD);
+        bar.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
+        bar.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        bar.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+        bar.setMaxLines(2);
+        bar.setLineSpacing(dp(1), 1f);
+        bar.setEllipsize(TextUtils.TruncateAt.END);
+        barBox.addView(bar, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        pill = new TextView(this);
+        GradientDrawable pillBg = new GradientDrawable();
+        pillBg.setColor(0xFFFFFFFF);
+        pillBg.setCornerRadius(dp(999));
+        pill.setBackground(pillBg);
+        pill.setTextColor(0xFF4338CA);
+        pill.setTypeface(Typeface.DEFAULT_BOLD);
+        pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        pill.setGravity(Gravity.CENTER);
+        pill.setSingleLine(true);
+        pill.setText(R.string.update_action);
+        pill.setPadding(dp(10), dp(5), dp(10), dp(5));
+        Drawable arrow = getResources().getDrawable(R.drawable.ic_update_arrow, getTheme());
+        arrow.setBounds(0, 0, dp(13), dp(13));
+        pill.setCompoundDrawables(arrow, null, null, null);
+        pill.setCompoundDrawablePadding(dp(5));
+        LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        pillLp.setMarginStart(dp(10));
+        barBox.addView(pill, pillLp);
+
+        FrameLayout.LayoutParams barLp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        barLp.gravity = Gravity.BOTTOM;
+        barLp.setMargins(dp(10), 0, dp(10), dp(12));
+        root.addView(barBox, barLp);
+        setContentView(root);
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -289,14 +339,16 @@ public final class MainActivity extends Activity {
             return;
         }
         bar.setText(text);
-        bar.setClickable(clickable);
-        bar.setVisibility(View.VISIBLE);
+        barBox.setClickable(clickable);
+        // The pill is the button; a state with nothing to tap says so by fading, not by vanishing.
+        pill.setAlpha(clickable ? 1f : 0.55f);
+        barBox.setVisibility(View.VISIBLE);
         barShown = true;
     }
 
     private void hideBar() {
         bar.setText("");
-        bar.setVisibility(View.GONE);
+        barBox.setVisibility(View.GONE);
         barShown = false;
     }
 
