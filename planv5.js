@@ -9,7 +9,55 @@
   var START = "2026-12-12", WEEKS = 7, DAYS = [6, 0, 1, 2, 3, 4];
   if (typeof S === "undefined" || !S) return;
   if (typeof LECTURES === "undefined") return;
-  if (S.__planV5) return;
+  /* Plan revision. A phone that already built a plan keeps it, so a change to the plan's contents
+     never reaches an install that has one. The marker below is what lets a new revision in: if it is
+     missing or older than this number, the existing plan is brought up to date in place - nothing is
+     rebuilt and nothing he set is lost - and then stamped. 6 is the revision that puts Radiobiology
+     1 and 2 into the plan. */
+  var PLAN_REV = 6;
+  function stamp(){ try { S.__planVer = PLAN_REV; if (typeof save === "function") save(); } catch (e) {} }
+  function upToDate(){ return S.__planV5 && S.__planVer === PLAN_REV; }
+  if (upToDate()) return;
+  if (S.__planV5 && S.plan) {
+    /* Bring the plan he already has up to date, in place. Only the two Radiobiology lectures are
+       inserted, in front of Radiobiology 3 on whatever day it sits; every other item keeps its day,
+       its order, its done tick, its manual:1 mark and any edit he made with تعديل اليوم. */
+    var has = {};
+    var days = [6, 0, 1, 2, 3, 4, 5];
+    Object.keys(S.plan).forEach(function (wk) {
+      days.forEach(function (d) {
+        (S.plan[wk][d] || []).forEach(function (it) { has[it.s + it.l] = 1; });
+      });
+    });
+    var need = [];
+    if (!has["bio0"]) need.push({ s: "bio", l: 0 });
+    if (!has["bio1"]) need.push({ s: "bio", l: 1 });
+    if (need.length) {
+      var placed = false;
+      for (var wk = 1; wk <= WEEKS && !placed; wk++) {
+        for (var di = 0; di < days.length && !placed; di++) {
+          var row = S.plan[wk] && S.plan[wk][days[di]];
+          if (!row) continue;
+          for (var ri = 0; ri < row.length; ri++) {
+            if (row[ri].s === "bio" && row[ri].l === 2) {
+              row.splice.apply(row, [ri, 0].concat(need.map(function (x) { return { s: x.s, l: x.l, done: false }; })));
+              placed = true;
+              break;
+            }
+          }
+        }
+      }
+      /* no Radiobiology 3 in his plan (he moved or removed it): put them at the head of week 1 */
+      if (!placed && S.plan[1]) {
+        var d0 = days.filter(function (d) { return (S.plan[1][d] || []).length; })[0];
+        if (d0 === undefined) d0 = 2;
+        S.plan[1][d0] = need.map(function (x) { return { s: x.s, l: x.l, done: false }; }).concat(S.plan[1][d0] || []);
+      }
+    }
+    stamp();
+    try { if (typeof render === "function") render(); } catch (e) {}
+    return;
+  }
 
   /* every lecture except Clark (a reference book). Radiobiology 1 and 2 are in the plan like the
      rest: he asked for them, so they count towards his percentage instead of sitting outside it. */
@@ -73,6 +121,7 @@
   S.planStart = START;
   S.planV = 5; /* planv5 owns the plan: both other builders skip planV 5, so nothing rebuilds over it */
   S.__planV5 = 1;
+  S.__planVer = PLAN_REV;
   try { if (typeof save === "function") save(); } catch (e) {}
   try { if (typeof render === "function") render(); } catch (e) {}
 })();
