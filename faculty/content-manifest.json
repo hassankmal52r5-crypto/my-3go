@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0311",
- "note": "sem2-prot-3: survey meter caption no longer quotes a reading the display does not show",
+ "build": "2026-12-20T0313",
+ "note": "s1-fund: fund1_discovery#7 recaptioned from the image, 51 bare-topic captions written, all captions normalised to end in a bare type term",
  "count": 70,
  "files": [
   {
@@ -65,8 +65,8 @@
   },
   {
    "f": "s1-fund.js",
-   "h": "9318168da5",
-   "b": 18031457
+   "h": "4a322814f1",
+   "b": 18037892
   },
   {
    "f": "s1-path.js",
