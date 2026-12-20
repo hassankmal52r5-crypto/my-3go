@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The window is painted before the WebView has anything to draw, and the light theme painted it
+         white: that was the first half of the white flash on a cold open. This theme is the light one
+         with a single change, the window background, so nothing else about the app moves. -->
+    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowBackground">#0a0818</item>
+    </style>
+</resources>

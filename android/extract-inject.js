@@ -13,7 +13,18 @@ function grab(name) {
   return new Function("BUILD", "return (" + m[1] + ")")(BUILD);
 }
 
-const MASK = grab("MASK");
+/* The worker used to carry a MASK fragment: a near-white cover with "Preparing your lectures..."
+   and html.jl-loading body{visibility:hidden}. It was removed from sw.js, and the app no longer
+   needs one - the window is dark from the theme and the page's own boot screen covers the rest.
+   HtmlInjector still wants eight fragments, so when the worker has no MASK the first one is a
+   dark, silent stand-in that only keeps jlReady defined for lec/loader.js. */
+const DARKMASK =
+  '<style id="jl-mask-css">html.jl-loading,html.jl-loading body{background:#0a0818}</style>' +
+  '<script id="jl-mask-boot">(function(){var d=document.documentElement;d.className+=" jl-loading";' +
+  'var done=false;window.jlReady=function(){if(done)return;done=true;d.className=d.className.replace(/\\s*jl-loading/g,"")};' +
+  'window.addEventListener("load",function(){setTimeout(window.jlReady,400)});setTimeout(window.jlReady,15000)})();</script>';
+let MASK;
+try { MASK = grab("MASK"); } catch (e) { MASK = DARKMASK; }
 const TAG = grab("TAG");
 const GENTAG = grab("GENTAG");
 const TAPTAG = grab("TAPTAG");
