@@ -7,7 +7,11 @@
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 
 const root = path.resolve(__dirname, "..");
-const SKIP_DIRS = new Set([".git", ".github", ".well-known", "android", "apk", "tools", "node_modules"]);
+/* faculty/ is a separate app with its own APK and its own installer. Its files stay on the site at
+   /my-3go/faculty/ where the installed college app reads them, but they are not part of this app, so
+   they are not in this app's update list: listed here, every my-3go content update tried to pull
+   142 MB of the college app into a phone that already had it. */
+const SKIP_DIRS = new Set([".git", ".github", ".well-known", "android", "apk", "tools", "node_modules", "faculty"]);
 /* sw.js is listed nowhere on purpose. The app never fetches it: MainActivity.serve() answers every
    sw.js request itself with an empty script, because the files are already on the phone and a worker
    would only risk serving a previous copy. Listing it here made the updater download a file it would
