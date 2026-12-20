@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0251",
- "note": "sem2-tech-4b: tech10_8#2 label corrected to a drawing",
+ "build": "2026-12-20T0252",
+ "note": "sem2-tech-1: 7 Arabic type labels corrected; all four technique files closed",
  "count": 70,
  "files": [
   {
@@ -325,8 +325,8 @@
   },
   {
    "f": "sem2-tech-1.js",
-   "h": "83b338d770",
-   "b": 10416500
+   "h": "63f917f862",
+   "b": 10416492
   },
   {
    "f": "sem2-tech-2.js",
