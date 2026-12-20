@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0220",
- "note": "tech-2 first batch: two slide-template strips out of tech5_1 and tech5_3, tech5_1 now text-only with its orphan caption gone",
+ "build": "2026-12-20T0229",
+ "note": "s1-fund-b: 4 slide screenshots out, 40 Arabic type labels corrected to the actual modality",
  "count": 79,
  "files": [
   {
@@ -100,8 +100,8 @@
   },
   {
    "f": "s1-fund-b.js",
-   "h": "406e452a98",
-   "b": 8162111
+   "h": "2794c3e40d",
+   "b": 7840282
   },
   {
    "f": "s1-fund.js",
