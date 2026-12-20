@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0329",
- "note": "s1-anat-b: 6 figures removed from the sinus and urinary sections, none relocated",
+ "build": "2026-12-20T0331",
+ "note": "final caption pass: 68 captions written from the images across 8 files",
  "count": 70,
  "files": [
   {
@@ -60,13 +60,13 @@
   },
   {
    "f": "s1-fund-b.js",
-   "h": "0b3ec9277c",
-   "b": 7211688
+   "h": "4b58fe244e",
+   "b": 7213500
   },
   {
    "f": "s1-fund.js",
-   "h": "0151e6e2e5",
-   "b": 18038978
+   "h": "1968f00be4",
+   "b": 18039247
   },
   {
    "f": "s1-path.js",
@@ -300,8 +300,8 @@
   },
   {
    "f": "sem2-sect-1.js",
-   "h": "35b6c2ae96",
-   "b": 1697490
+   "h": "998698d13e",
+   "b": 1698269
   },
   {
    "f": "sem2-sect-2.js",
@@ -320,23 +320,23 @@
   },
   {
    "f": "sem2-sect-5.js",
-   "h": "22621be25a",
-   "b": 2358398
+   "h": "3caba54ea0",
+   "b": 2358695
   },
   {
    "f": "sem2-tech-1.js",
-   "h": "0168c39f24",
-   "b": 10416174
+   "h": "fe12aa8d71",
+   "b": 10418430
   },
   {
    "f": "sem2-tech-2.js",
-   "h": "aba9c28690",
-   "b": 13132519
+   "h": "b34921d37b",
+   "b": 13142027
   },
   {
    "f": "sem2-tech-3.js",
-   "h": "cdd4993a06",
-   "b": 17778711
+   "h": "cf2658000e",
+   "b": 17782678
   },
   {
    "f": "sem2-tech-4.js",
