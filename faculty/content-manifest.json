@@ -1,6 +1,6 @@
 {
  "build": "2026-12-20T0344",
- "note": "last three: sect1_a title card out, body-planes caption written, tech7_36#4 recaptioned as a lateral sternum",
+ "note": "sem2-tech-4b: 26 spine figures removed from the foot and ankle sections",
  "count": 70,
  "files": [
   {
@@ -345,8 +345,8 @@
   },
   {
    "f": "sem2-tech-4b.js",
-   "h": "cfa72de12b",
-   "b": 16135597
+   "h": "165a9e86cf",
+   "b": 11558588
   },
   {
    "f": "sw.js",
