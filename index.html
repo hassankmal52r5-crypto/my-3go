@@ -3,6 +3,205 @@
 <head>
 <style id="m3lock-css">html.m3lock body{visibility:hidden!important}</style><script id="m3lock-boot">try{if(!window.My3goNative&&!localStorage.getItem("m3go.acc"))document.documentElement.className+=" m3lock"}catch(e){}</script><script src="access.js?v=1" defer></script><meta name="google" content="notranslate">
 <meta charset="utf-8">
+<style id="nightCss">
+/* page: deep navy under a strong violet-to-blue wash, never pure black */
+html[data-theme="night"][data-booting]{background:#0a0818;color-scheme:dark}
+html[data-theme="night"][data-booting] body{background-color:#0d0a20;background-image:radial-gradient(140% 70% at 50% -6%,rgba(109,40,217,.85) 0%,rgba(37,99,235,.38) 34%,rgba(24,12,60,.55) 62%,rgba(13,10,32,0) 100%);background-repeat:no-repeat}
+html[data-theme="night"]:has(body #app > .subjc){background:#0a0818;color-scheme:dark}
+html[data-theme="night"] body:has(#app > .subjc) {background-color:#0d0a20;background-image:radial-gradient(140% 70% at 50% -6%,rgba(109,40,217,.85) 0%,rgba(37,99,235,.38) 34%,rgba(24,12,60,.55) 62%,rgba(13,10,32,0) 100%);background-repeat:no-repeat;color:#e8e3ff;--bg:#0d0a20;--card:#171137;--ink:#e8e3ff;--muted:#a9a3c9;--line:#2b2350}
+/* header: the brand gradient, kept, with a violet halo */
+html[data-theme="night"] body:has(#app > .subjc) #hdr{background:linear-gradient(135deg,#2b2a7a,#4c1d95);box-shadow:inset 0 -1px 0 rgba(167,139,250,.55),0 0 44px rgba(139,92,246,.55),0 12px 38px rgba(109,40,217,.65)}
+/* plain cards: a violet ring and a purple lift, no layout change */
+html[data-theme="night"] body:has(#app > .subjc) .card{box-shadow:0 0 0 1px rgba(139,92,246,.22),0 0 26px rgba(109,40,217,.30),0 10px 28px rgba(23,8,60,.55)}
+/* ct */
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-ct{background:linear-gradient(180deg,#151a45,#111434)!important;border-color:rgba(99,102,241,.62);border-inline-start-color:#6366f1;box-shadow:0 0 0 1px rgba(99,102,241,.30),0 0 34px rgba(99,102,241,.45),0 10px 30px rgba(12,4,32,.65)}
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-ct h2{color:#a5b4fc;text-shadow:0 0 10px rgba(99,102,241,.85),0 0 28px rgba(99,102,241,.55)}
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-ct .stile{background:#1b2154;border-color:rgba(99,102,241,.75);color:#a5b4fc;box-shadow:0 0 30px rgba(99,102,241,.85),0 0 62px rgba(99,102,241,.45),inset 0 0 14px rgba(99,102,241,.35)}
+/* bio */
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-bio{background:linear-gradient(180deg,#1e1546,#171034)!important;border-color:rgba(139,92,246,.62);border-inline-start-color:#8b5cf6;box-shadow:0 0 0 1px rgba(139,92,246,.30),0 0 34px rgba(139,92,246,.45),0 10px 30px rgba(12,4,32,.65)}
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-bio h2{color:#c4b5fd;text-shadow:0 0 10px rgba(139,92,246,.85),0 0 28px rgba(139,92,246,.55)}
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-bio .stile{background:#251a55;border-color:rgba(139,92,246,.75);color:#c4b5fd;box-shadow:0 0 30px rgba(139,92,246,.85),0 0 62px rgba(139,92,246,.45),inset 0 0 14px rgba(139,92,246,.35)}
+/* np */
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-np{background:linear-gradient(180deg,#0d2b2b,#0a2222)!important;border-color:rgba(20,184,166,.62);border-inline-start-color:#14b8a6;box-shadow:0 0 0 1px rgba(20,184,166,.30),0 0 34px rgba(20,184,166,.45),0 10px 30px rgba(12,4,32,.65)}
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-np h2{color:#5eead4;text-shadow:0 0 10px rgba(20,184,166,.85),0 0 28px rgba(20,184,166,.55)}
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-np .stile{background:#103331;border-color:rgba(20,184,166,.75);color:#5eead4;box-shadow:0 0 30px rgba(20,184,166,.85),0 0 62px rgba(20,184,166,.45),inset 0 0 14px rgba(20,184,166,.35)}
+/* photo */
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-photo{background:linear-gradient(180deg,#2a1230,#20101f)!important;border-color:rgba(244,63,94,.62);border-inline-start-color:#f43f5e;box-shadow:0 0 0 1px rgba(244,63,94,.30),0 0 34px rgba(244,63,94,.45),0 10px 30px rgba(12,4,32,.65)}
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-photo h2{color:#fda4af;text-shadow:0 0 10px rgba(244,63,94,.85),0 0 28px rgba(244,63,94,.55)}
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-photo .stile{background:#34152a;border-color:rgba(244,63,94,.75);color:#fda4af;box-shadow:0 0 30px rgba(244,63,94,.85),0 0 62px rgba(244,63,94,.45),inset 0 0 14px rgba(244,63,94,.35)}
+/* tech */
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-tech{background:linear-gradient(180deg,#2a2110,#211a0d)!important;border-color:rgba(245,158,11,.62);border-inline-start-color:#f59e0b;box-shadow:0 0 0 1px rgba(245,158,11,.30),0 0 34px rgba(245,158,11,.45),0 10px 30px rgba(12,4,32,.65)}
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-tech h2{color:#fcd34d;text-shadow:0 0 10px rgba(245,158,11,.85),0 0 28px rgba(245,158,11,.55)}
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-tech .stile{background:#332a15;border-color:rgba(245,158,11,.75);color:#fcd34d;box-shadow:0 0 30px rgba(245,158,11,.85),0 0 62px rgba(245,158,11,.45),inset 0 0 14px rgba(245,158,11,.35)}
+/* mri */
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-mri{background:linear-gradient(180deg,#2a1a10,#21150d)!important;border-color:rgba(249,115,22,.62);border-inline-start-color:#f97316;box-shadow:0 0 0 1px rgba(249,115,22,.30),0 0 34px rgba(249,115,22,.45),0 10px 30px rgba(12,4,32,.65)}
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-mri h2{color:#fdba74;text-shadow:0 0 10px rgba(249,115,22,.85),0 0 28px rgba(249,115,22,.55)}
+html[data-theme="night"] body:has(#app > .subjc) .subj.s-mri .stile{background:#332013;border-color:rgba(249,115,22,.75);color:#fdba74;box-shadow:0 0 30px rgba(249,115,22,.85),0 0 62px rgba(249,115,22,.45),inset 0 0 14px rgba(249,115,22,.35)}
+/* pressed card: the glow comes up, nothing moves */
+html[data-theme="night"] body:has(#app > .subjc) .subj:active{filter:brightness(1.14) saturate(1.08)}
+
+/* the first-run tour card sits on the same screen: dark surface, light ink, never light-on-light */
+html[data-theme="night"] body:has(#app > .subjc) #tourcard{background:#171137;box-shadow:0 0 0 1px rgba(139,92,246,.45),0 0 40px rgba(109,40,217,.45),0 18px 44px rgba(0,0,0,.62)}
+html[data-theme="night"] body:has(#app > .subjc) #tourcard .tt{color:#e8e3ff}
+html[data-theme="night"] body:has(#app > .subjc) #tourcard .skip{background:#241a4d;color:#c4b5fd}
+html[data-theme="night"] body:has(#app > .subjc) #tourcard .tcount{color:#a9a3c9}
+html[data-theme="night"] body:has(#app > .subjc) #tourcard .next{color:#fff}
+
+/* the floating dock, same six tints, same shapes, lit from inside */
+html[data-theme="night"] body:has(#app > .subjc) .dockbg{background:rgba(19,15,45,.97);border-color:rgba(139,92,246,.45);box-shadow:0 0 0 1px rgba(139,92,246,.22),0 0 34px rgba(109,40,217,.40),0 12px 34px rgba(10,4,32,.65)}
+html[data-theme="night"] body:has(#app > .subjc) .dockbg .dock{background:#241a4d!important;border-color:rgba(139,92,246,.62)!important;color:#c4b5fd!important;box-shadow:0 0 24px rgba(139,92,246,.60),inset 0 0 10px rgba(139,92,246,.22)!important}
+html[data-theme="night"] body:has(#app > .subjc) .dockbg .chest{background:#2a2110!important;border-color:rgba(245,158,11,.62)!important;color:#fcd34d!important;box-shadow:0 0 24px rgba(245,158,11,.60),inset 0 0 10px rgba(245,158,11,.22)!important}
+html[data-theme="night"] body:has(#app > .subjc) .dockbg .dexbtn{background:#0d2b2b!important;border-color:rgba(20,184,166,.62)!important;color:#5eead4!important;box-shadow:0 0 24px rgba(20,184,166,.60),inset 0 0 10px rgba(20,184,166,.22)!important}
+html[data-theme="night"] body:has(#app > .subjc) .dockbg .weakbtn{background:#2a1230!important;border-color:rgba(244,63,94,.62)!important;color:#fda4af!important;box-shadow:0 0 24px rgba(244,63,94,.60),inset 0 0 10px rgba(244,63,94,.22)!important}
+html[data-theme="night"] body:has(#app > .subjc) .dockbg .bossbtn{background:#151a45!important;border-color:rgba(99,102,241,.62)!important;color:#a5b4fc!important;box-shadow:0 0 24px rgba(99,102,241,.60),inset 0 0 10px rgba(99,102,241,.22)!important}
+html[data-theme="night"] body:has(#app > .subjc) .dockbg .heatbtn{background:#2a1a10!important;border-color:rgba(249,115,22,.62)!important;color:#fdba74!important;box-shadow:0 0 24px rgba(249,115,22,.60),inset 0 0 10px rgba(249,115,22,.22)!important}
+html[data-theme="night"] body:has(#app > .subjc) .dockbg .dock:active{background:#2f2260!important}
+html[data-theme="night"] body:has(#app > .subjc) .dockbg .chest:active{background:#332a15!important}
+html[data-theme="night"] body:has(#app > .subjc) .dockbg .dexbtn:active{background:#103331!important}
+html[data-theme="night"] body:has(#app > .subjc) .dockbg .weakbtn:active{background:#34152a!important}
+html[data-theme="night"] body:has(#app > .subjc) .dockbg .bossbtn:active{background:#1b2154!important}
+html[data-theme="night"] body:has(#app > .subjc) .dockbg .heatbtn:active{background:#332013!important}
+</style>
+<script id="night-boot">
+/* night.js — automatic night mode for my-3go.
+
+   What it does: the page is dark between sunset and sunrise, light between sunrise and sunset,
+   Khartoum time. Nothing to tap, no setting, no switch: the sun decides. Sunrise and sunset are
+   computed from the date with the standard NOAA solar equations (same maths as SunCalc), so the
+   times move through the year by themselves — nothing is hardcoded.
+
+   No flash: the stylesheet below is part of the page, and this script runs at the very top of
+   <head>, before the app's own blocking scripts, so the theme attribute is already set when the
+   first pixel is painted. Nothing is fetched to decide the theme.
+
+   Device preference: the time rule is the whole rule. The app does not read prefers-color-scheme,
+   so a phone set to dark does not turn a Khartoum afternoon dark, and a phone set to light does not
+   keep the app bright at midnight. So the browser's own chrome cannot silently disagree, the
+   <meta name="theme-color"> follows the theme, and color-scheme:dark is declared only while the
+   dark subject list is actually on screen — never globally, because a global dark color-scheme
+   flips the default text colour of every unstyled form control in the app.
+
+   Look: not flat black. The page is deep navy under a violet-to-blue wash, each subject card keeps
+   its own hue with a soft glow in that hue, and the accent elements (icon tiles, dock buttons, card
+   titles) carry a low-intensity neon edge. The glow is deliberately weak: it sits on borders,
+   shadows and short headings, never behind body text, and captions keep more contrast than they
+   have in the day theme (--muted on the night card is ~6.3:1 at worst, against 4.3:1 in day).
+
+   Scope: the colours below are the subject list only (the screen whose #app holds .subjc cards).
+   Any other screen keeps its current look untouched; :has() is supported in the WebView and in
+   Chrome, and where it is not the rules simply do not match — no night mode, nothing broken.
+*/
+(function () {
+  "use strict";
+
+  var LAT = 15.5007, LON = 32.5599, TZ = "Africa/Khartoum";
+  var DAY = 86400000, RAD = Math.PI / 180;
+  var J1970 = 2440588, J2000 = 2451545;
+
+  function toDays(ms) { return ms / DAY - 0.5 + J1970 - J2000; }
+  function fromJulian(j) { return new Date((j + 0.5 - J1970) * DAY); }
+  function solarMeanAnomaly(d) { return RAD * (357.5291 + 0.98560028 * d); }
+  function eclipticLongitude(M) {
+    var C = RAD * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M));
+    return M + C + RAD * 102.9372 + Math.PI;
+  }
+  function declination(L) { return Math.asin(Math.sin(L) * Math.sin(RAD * 23.4397)); }
+
+  /* Sunrise and sunset (UTC instants) for the solar day around `ref`. */
+  function sunTimes(ref) {
+    var lw = -LON * RAD, phi = LAT * RAD, d = toDays(ref.getTime());
+    var n = Math.round(d - 0.0009 - lw / (2 * Math.PI));
+    var ds = 0.0009 + lw / (2 * Math.PI) + n;
+    var M = solarMeanAnomaly(ds), L = eclipticLongitude(M), dec = declination(L);
+    var Jnoon = J2000 + ds + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
+    var cosH = (Math.sin(-0.833 * RAD) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec));
+    if (cosH > 1 || cosH < -1) return null;
+    var w = Math.acos(cosH);
+    var a = 0.0009 + (w + lw) / (2 * Math.PI) + n;
+    var Jset = J2000 + a + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
+    return { rise: fromJulian(Jnoon - (Jset - Jnoon)), set: fromJulian(Jset) };
+  }
+
+  /* The civil date in Khartoum right now (UTC+2, no daylight saving), so "today's" sun is the sun
+     over Khartoum even when the device is set to another timezone. */
+  function khDate(now) {
+    try {
+      var parts = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
+      var o = {};
+      for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
+      return { y: +o.year, m: +o.month, d: +o.day };
+    } catch (e) {
+      var t = new Date(now.getTime() + 2 * 3600000);
+      return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+    }
+  }
+  function noonUTC(y, m, d) { return new Date(Date.UTC(y, m - 1, d, 12, 0, 0)); }
+
+  /* night? and the instant the answer next changes. */
+  function state(now) {
+    var k = khDate(now), today = sunTimes(noonUTC(k.y, k.m, k.d));
+    if (!today) return { night: false, next: null };
+    if (now.getTime() < today.rise.getTime()) return { night: true, next: today.rise };
+    if (now.getTime() < today.set.getTime()) return { night: false, next: today.set };
+    var tomorrow = sunTimes(new Date(noonUTC(k.y, k.m, k.d).getTime() + DAY));
+    return { night: true, next: tomorrow ? tomorrow.rise : null };
+  }
+
+  /* the theme-color meta is parsed later in the head, so it is looked up on every apply */
+  var dayColor = "#7c3aed";
+  var NIGHT_COLOR = "#14112a";
+
+  var booted = false, mo = null;
+  function firstScreen() {
+    if (booted) return;
+    var app = document.getElementById("app");
+    if (!app || !app.firstElementChild) return;
+    booted = true;
+    document.documentElement.removeAttribute("data-booting");
+    try { mo.disconnect(); } catch (e) {}
+  }
+  try {
+    mo = new MutationObserver(firstScreen);
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+
+  function apply(night) {
+    var de = document.documentElement;
+    var v = night ? "night" : "day";
+    if (de.getAttribute("data-theme") !== v) de.setAttribute("data-theme", v);
+    if (night && !booted) de.setAttribute("data-booting", "1");
+    if (!night) de.removeAttribute("data-booting");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      if (!meta.getAttribute("data-day")) meta.setAttribute("data-day", meta.getAttribute("content") || dayColor);
+      meta.setAttribute("content", night ? NIGHT_COLOR : (meta.getAttribute("data-day") || dayColor));
+    }
+  }
+
+  var timer = null;
+  function arm(next, now) {
+    if (timer) clearTimeout(timer);
+    var ms = next ? next.getTime() - now.getTime() : 900000;
+    if (ms < 1000) ms = 1000;
+    if (ms > 21600000) ms = 21600000; /* never sleep longer than six hours: clock changes, device sleep */
+    timer = setTimeout(tick, ms);
+  }
+  function tick() {
+    var now = new Date(), s = state(now);
+    apply(s.night);
+    arm(s.next, now);
+  }
+
+  tick();
+  try {
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
+    window.addEventListener("pageshow", tick);
+    window.addEventListener("focus", tick);
+  } catch (e) {}
+})();
+
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="sc.js" defer></script>
 <style id="jl-mask-css">.qtime{display:inline-block;margin-inline-start:8px;padding:1px 8px;border-radius:999px;background:#eef2ff;color:#4338ca;font-weight:800;font-size:11.5px;font-variant-numeric:tabular-nums}
 .qtime.hot{background:#fee2e2;color:#b91c1c}
