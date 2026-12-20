@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0344",
- "note": "sem2-tech-4b: 26 spine figures removed from the foot and ankle sections",
+ "build": "2026-12-20T0356",
+ "note": "sem2-sect-1: the two drifted captions in sect1_a rewritten to their own pictures",
  "count": 70,
  "files": [
   {
@@ -300,8 +300,8 @@
   },
   {
    "f": "sem2-sect-1.js",
-   "h": "264be769b8",
-   "b": 1686880
+   "h": "02b4f4d5dd",
+   "b": 1686808
   },
   {
    "f": "sem2-sect-2.js",
