@@ -1,7 +1,7 @@
 {
- "build": "2026-12-20T0229",
- "note": "s1-fund-b: 4 slide screenshots out, 40 Arabic type labels corrected to the actual modality",
- "count": 79,
+ "build": "2026-12-20T0241",
+ "note": "S4+S1 sweep batch 1: 352-figure sweep, deletions and Arabic label corrections across 22 files",
+ "count": 70,
  "files": [
   {
    "f": "15-sem2-core.js",
@@ -10,8 +10,8 @@
   },
   {
    "f": "16-sem2-path2-1.js",
-   "h": "da6d6d44fe",
-   "b": 1532119
+   "h": "9a1fa04d0a",
+   "b": 1134292
   },
   {
    "f": "17-sem2-path2-2.js",
@@ -24,11 +24,6 @@
    "b": 3071
   },
   {
-   "f": "content-config.json",
-   "h": "b04997fa2c",
-   "b": 241
-  },
-  {
    "f": "content-sync.js",
    "h": "14f6f579f2",
    "b": 4960
@@ -37,41 +32,6 @@
    "f": "figs.js",
    "h": "b29f8f0466",
    "b": 2128063
-  },
-  {
-   "f": "icon-192.svg",
-   "h": "eba9ccbc7f",
-   "b": 687
-  },
-  {
-   "f": "icon-512.svg",
-   "h": "ad5352b6a3",
-   "b": 687
-  },
-  {
-   "f": "icon-maskable-512.svg",
-   "h": "6babc03c1f",
-   "b": 684
-  },
-  {
-   "f": "index.html",
-   "h": "a955de59b9",
-   "b": 1167489
-  },
-  {
-   "f": "main/sem2-phys-3.js",
-   "h": "dc8ede95d9",
-   "b": 10925
-  },
-  {
-   "f": "main/sem2-phys-4.js",
-   "h": "d8a7ace674",
-   "b": 14149
-  },
-  {
-   "f": "manifest.webmanifest",
-   "h": "e4d2474731",
-   "b": 732
   },
   {
    "f": "s1-anat-b.js",
@@ -85,8 +45,8 @@
   },
   {
    "f": "s1-care-b.js",
-   "h": "1d03136936",
-   "b": 2780729
+   "h": "9e6a93cd8c",
+   "b": 2486969
   },
   {
    "f": "s1-care.js",
@@ -95,23 +55,23 @@
   },
   {
    "f": "s1-elec.js",
-   "h": "bf2d81e01e",
-   "b": 5647273
+   "h": "5dce87f3e1",
+   "b": 5615051
   },
   {
    "f": "s1-fund-b.js",
-   "h": "2794c3e40d",
-   "b": 7840282
+   "h": "662a6d72fc",
+   "b": 7212241
   },
   {
    "f": "s1-fund.js",
-   "h": "978a5bdea1",
-   "b": 20457181
+   "h": "8d7bacfc6c",
+   "b": 17990213
   },
   {
    "f": "s1-path.js",
-   "h": "126c55390a",
-   "b": 7135363
+   "h": "d1f94c48bc",
+   "b": 7015354
   },
   {
    "f": "s1-physics-01.js",
@@ -125,8 +85,8 @@
   },
   {
    "f": "s1-physics-03.js",
-   "h": "cc8d282e69",
-   "b": 141808
+   "h": "e3f25b94b6",
+   "b": 119578
   },
   {
    "f": "s1-physics-04.js",
@@ -135,13 +95,13 @@
   },
   {
    "f": "s1-physics-05.js",
-   "h": "57ca02e3f2",
-   "b": 278303
+   "h": "f86af959ca",
+   "b": 23880
   },
   {
    "f": "s1-physics-06.js",
-   "h": "f55aa88a7a",
-   "b": 99623
+   "h": "2dd0a31ef6",
+   "b": 51056
   },
   {
    "f": "s1-physics-07.js",
@@ -160,8 +120,8 @@
   },
   {
    "f": "s1-physics-10.js",
-   "h": "ae24afc0f0",
-   "b": 88763
+   "h": "b87e96f59d",
+   "b": 44099
   },
   {
    "f": "s1-physics-11.js",
@@ -175,8 +135,8 @@
   },
   {
    "f": "s1-physics-13.js",
-   "h": "f4920bef57",
-   "b": 58582
+   "h": "fbb004be1e",
+   "b": 24594
   },
   {
    "f": "s1-physics-14.js",
@@ -185,8 +145,8 @@
   },
   {
    "f": "s1-physics-15.js",
-   "h": "456cecbc5c",
-   "b": 339363
+   "h": "40ca7db2ea",
+   "b": 134482
   },
   {
    "f": "s1-physics-16.js",
@@ -200,8 +160,8 @@
   },
   {
    "f": "s1-physio-b.js",
-   "h": "572d1dfe39",
-   "b": 588640
+   "h": "576c862ff8",
+   "b": 552276
   },
   {
    "f": "s1-physio.js",
@@ -230,13 +190,13 @@
   },
   {
    "f": "sem2-instr-1.js",
-   "h": "d5b5623440",
-   "b": 919403
+   "h": "a905758326",
+   "b": 795613
   },
   {
    "f": "sem2-instr-2.js",
-   "h": "9d8881dbb2",
-   "b": 621985
+   "h": "3e7035ed15",
+   "b": 325422
   },
   {
    "f": "sem2-path2-3.js",
@@ -245,13 +205,13 @@
   },
   {
    "f": "sem2-path2-4.js",
-   "h": "dbb4723493",
-   "b": 382415
+   "h": "55d6643739",
+   "b": 312734
   },
   {
    "f": "sem2-phys-01.js",
-   "h": "bf6d6cb2ce",
-   "b": 286721
+   "h": "98e2835a37",
+   "b": 174487
   },
   {
    "f": "sem2-phys-02.js",
@@ -280,8 +240,8 @@
   },
   {
    "f": "sem2-phys-07.js",
-   "h": "bf44571f64",
-   "b": 122325
+   "h": "4ae473c0e9",
+   "b": 63087
   },
   {
    "f": "sem2-phys-08.js",
@@ -300,8 +260,8 @@
   },
   {
    "f": "sem2-phys-11.js",
-   "h": "1c5f26bd02",
-   "b": 246655
+   "h": "4627ab34e3",
+   "b": 219948
   },
   {
    "f": "sem2-phys-12.js",
@@ -315,8 +275,8 @@
   },
   {
    "f": "sem2-prot-2.js",
-   "h": "17b9273b35",
-   "b": 1562140
+   "h": "36c2897bca",
+   "b": 1018044
   },
   {
    "f": "sem2-prot-3.js",
@@ -330,13 +290,13 @@
   },
   {
    "f": "sem2-prot-5.js",
-   "h": "4af651ad7b",
-   "b": 1068847
+   "h": "158b8e29ab",
+   "b": 606027
   },
   {
    "f": "sem2-prot-6.js",
-   "h": "7e9a02d8e7",
-   "b": 1421591
+   "h": "57eae2690b",
+   "b": 1233026
   },
   {
    "f": "sem2-sect-1.js",
@@ -387,11 +347,6 @@
    "f": "sem2-tech-4b.js",
    "h": "1c58e21cee",
    "b": 17459386
-  },
-  {
-   "f": "splash-icon.png",
-   "h": "1c2bfa036c",
-   "b": 27397
   },
   {
    "f": "sw.js",
