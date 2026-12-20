@@ -24,6 +24,13 @@
   function jset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function prog() { try { if (typeof S !== "undefined" && S) return S; } catch (e) {} return jget("my3go_v1", {}); }
   function dta(lid) { try { if (typeof DATA !== "undefined" && DATA[lid]) return DATA[lid]; } catch (e) {} return null; }
+  /* A lecture file arrives the first time it is opened, so until then DATA holds a stub with the right
+     number of questions and no options in them. A stub must never reach a sitting: it has nothing to
+     draw and no answer to mark. */
+  function loaded(lid) {
+    var d = dta(lid);
+    return !!(d && !d.lazy && d.quiz && d.quiz.length && d.quiz[0] && d.quiz[0].o && d.quiz[0].o.length);
+  }
   function curId() { try { if (typeof cur !== "undefined") return cur; } catch (e) {} return null; }
   function subjOfPage() { var c = curId(); return (typeof c === "string" && c.indexOf("subj:") === 0) ? c.slice(5) : null; }
 
@@ -145,6 +152,7 @@
       finishDay(lid);
       var m = meta(), st = dueStages(lid, m);
       if (!st.length) continue;
+      if (!loaded(lid)) continue;             /* the file is not here yet; ask for it, do not guess */
       var pool = wrongPool(S, lid);
       if (!pool.length) continue;      /* nothing he got wrong there, so nothing to bring back */
       out.push({ lid: lid, stages: st, pool: pool });
@@ -158,8 +166,8 @@
     for (var i = 0; i < due.length; i++) {
       var d = dta(due[i].lid), a = [];
       for (var j = 0; j < due[i].pool.length; j++) {
-        var x = due[i].pool[j];
-        if (d && d.quiz && d.quiz[x.qi]) a.push({ k: due[i].lid + "|q|" + x.qi, lid: due[i].lid, qi: x.qi, p: x.w });
+        var x = due[i].pool[j], qq = d && d.quiz && d.quiz[x.qi];
+        if (qq && qq.o && qq.o.length) a.push({ k: due[i].lid + "|q|" + x.qi, lid: due[i].lid, qi: x.qi, p: x.w });
       }
       if (a.length) lists.push({ lid: due[i].lid, a: a, i: 0, stages: due[i].stages });
     }
@@ -385,14 +393,30 @@
     var h = '<div class="cr-body">' +
       '<span class="cr-tag">محاضرة ' + lecNo(key.lid) + '</span>' +
       '<div class="cr-q">' + q.q + '</div><div class="cr-opts">';
-    for (var i = 0; i < ord.length; i++) h += optHtml(q.o, ord, i, chosen, ansAt, locked);
+    /* After the tap the list is rebuilt, not greyed, exactly as the Doctor tab does it: a right
+       pick leaves that one option on screen and nothing else; a wrong pick leaves two, the one he
+       chose and the correct one. The other options are not rendered at all. */
+    var right = locked && chosen === ansAt;
+    for (var i = 0; i < ord.length; i++) {
+      if (locked) {
+        if (right) { if (i !== chosen) continue; }
+        else { if (i !== chosen && i !== ansAt) continue; }
+      }
+      h += optHtml(q.o, ord, i, chosen, ansAt, locked);
+    }
     h += "</div>";
     if (locked) {
-      var ok = chosen === ansAt;
-      h += '<div class="cr-fb ' + (ok ? "good" : "bad") + '"><b>' + (ok ? "صح" : "غلط") + "</b>";
-      if (!ok && Array.isArray(q.wx) && q.wx[ord[chosen]]) h += '<span class="cr-why">' + q.wx[ord[chosen]] + "</span>";
-      if (q.w) h += '<span class="cr-why">' + q.w + "</span>";
-      h += "</div>";
+      /* right: nothing under the option. wrong: the reason his own pick was wrong, taken from that
+         option's line in the lecture, never invented. */
+      if (!right) {
+        /* the same reading of the lecture's own line that the Doctor tab uses: drop a leading
+           "Correct:"/"Wrong:" label, and fall back to the question's explanation when the line is
+           too short to say anything */
+        var clean = function (t) { return String(t || "").replace(/^\s*(correct|right|wrong|not quite)\s*:\s*/i, ""); };
+        var pickLine = function (t) { var c = clean(t); return (c && c.replace(/[.\s]/g, "").length > 10) ? c : (q.w || c); };
+        var why = (Array.isArray(q.wx) && q.wx[ord[chosen]]) ? pickLine(q.wx[ord[chosen]]) : (q.w || "");
+        if (why) h += '<div class="cr-fb bad"><b>ليه إجابتك غلط</b><span class="cr-why">' + why + "</span></div>";
+      }
       h += '<button class="cr-btn" data-next="1">' + (s.i >= s.keys.length - 1 ? "النتيجة" : "التالي") + "</button>";
     }
     return h + "</div>";
@@ -571,6 +595,19 @@
   }
 
   var queued = false;
+  var asked = {};      /* lid -> when we last asked for that file, so one cold start cannot loop */
+  function needFiles(subj) {
+    var ls = finished(subj), now = Date.now(), out = [];
+    for (var i = 0; i < ls.length; i++) {
+      var lid = ls[i];
+      if (loaded(lid)) continue;
+      if (asked[lid] && now - asked[lid] < 30000) continue;
+      asked[lid] = now;
+      out.push(lid);
+    }
+    return out;
+  }
+
   function decorate() {
     queued = false;
     var app = document.getElementById("app");
@@ -581,6 +618,15 @@
       if (!subj || cards[i].getAttribute("data-cr") !== subj) { cards[i].parentNode.removeChild(cards[i]); }
     }
     if (!subj) return;
+    /* a finished lecture whose file is not on the device yet is fetched here, with the app's own
+       retry, so the card is drawn from real questions a moment later instead of from a stub */
+    var need = needFiles(subj);
+    if (need.length) {
+      for (var q = 0; q < need.length; q++) { try { if (window.lecRetry) window.lecRetry(need[q]); } catch (e) {} }
+      var stale = app.querySelector('.cr-card[data-cr="' + subj + '"]');
+      if (stale) stale.parentNode.removeChild(stale);
+      return;
+    }
     var fresh = card(subj);
     if (!fresh) {
       var gone = app.querySelector('.cr-card[data-cr="' + subj + '"]');
