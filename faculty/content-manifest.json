@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0310",
- "note": "s1-fund: fund1_discovery#7 recaptioned as a drawing; l5_take#0 and l11_handling#1 share one caption",
+ "build": "2026-12-20T0311",
+ "note": "sem2-prot-3: survey meter caption no longer quotes a reading the display does not show",
  "count": 70,
  "files": [
   {
@@ -280,8 +280,8 @@
   },
   {
    "f": "sem2-prot-3.js",
-   "h": "89c4262992",
-   "b": 844338
+   "h": "f3bbe52315",
+   "b": 844364
   },
   {
    "f": "sem2-prot-4.js",
