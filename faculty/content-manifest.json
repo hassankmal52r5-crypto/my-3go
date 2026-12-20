@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0321",
- "note": "s1-physio: three captions rewritten from the images, two phone screenshots removed",
+ "build": "2026-12-20T0329",
+ "note": "structural fixes: 2 empty sections dropped, 3 dangling figure references rewritten, 3 empty figure slots removed",
  "count": 70,
  "files": [
   {
@@ -130,8 +130,8 @@
   },
   {
    "f": "s1-physics-12.js",
-   "h": "6b5583c032",
-   "b": 60851
+   "h": "99e2b0db83",
+   "b": 60706
   },
   {
    "f": "s1-physics-13.js",
@@ -270,8 +270,8 @@
   },
   {
    "f": "sem2-prot-1.js",
-   "h": "70958736fb",
-   "b": 176208
+   "h": "51bbf6dcfb",
+   "b": 176219
   },
   {
    "f": "sem2-prot-2.js",
@@ -300,8 +300,8 @@
   },
   {
    "f": "sem2-sect-1.js",
-   "h": "20fc19dd87",
-   "b": 1697492
+   "h": "35b6c2ae96",
+   "b": 1697490
   },
   {
    "f": "sem2-sect-2.js",
@@ -320,13 +320,13 @@
   },
   {
    "f": "sem2-sect-5.js",
-   "h": "4d784d032a",
-   "b": 2358399
+   "h": "22621be25a",
+   "b": 2358398
   },
   {
    "f": "sem2-tech-1.js",
-   "h": "63f917f862",
-   "b": 10416492
+   "h": "0168c39f24",
+   "b": 10416174
   },
   {
    "f": "sem2-tech-2.js",
@@ -345,8 +345,8 @@
   },
   {
    "f": "sem2-tech-4b.js",
-   "h": "23abebff6e",
-   "b": 16135538
+   "h": "cfa72de12b",
+   "b": 16135597
   },
   {
    "f": "sw.js",
