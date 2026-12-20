@@ -78,10 +78,12 @@
     "#rvScrim .rv-top{display:flex;align-items:flex-start;gap:10px;padding:16px 16px 12px;border-bottom:1px solid #f1eefb}",
     "#rvScrim .rv-kick{font:800 11.5px/1.4 system-ui,sans-serif;color:#8b7fb0;letter-spacing:.04em}",
     "#rvScrim h3{display:block;margin:3px 0 0;padding:0;border:0;font-size:16.5px;line-height:1.55;color:#2e1065;font-weight:800;text-align:right}",
-    "#rvScrim .rv-x{margin-inline-start:auto;flex:none;width:34px;height:34px;border:0;border-radius:11px;background:#f4f1fd;",
-    "color:#5b21b6;font-size:16px;font-weight:800;line-height:1;cursor:pointer}",
-    "#rvScrim .rv-sub{margin:5px 0 0;font-size:11.5px;color:#9aa0ac;font-weight:600;text-align:right;text-align-last:right}",
-    "#rvScrim .rv-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 16px 20px}",
+        "#rvScrim .rv-sub{margin:5px 0 0;font-size:11.5px;color:#9aa0ac;font-weight:600;text-align:right;text-align-last:right}",
+    "#rvScrim .rv-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 16px 18px}",
+    "#rvScrim .rv-back{flex:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #f1eefb;background:#fff}",
+    "#rvScrim .rv-back button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;border:0;border-radius:14px;background:#5b21b6;color:#fff;font:800 15px system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}",
+    "#rvScrim .rv-back button:active{background:#4c1d95}",
+    "#rvScrim .rv-back svg{width:17px;height:17px;flex:none}",
     "#rvScrim .rv-list{list-style:none;margin:0;padding:0;counter-reset:rv}",
     "#rvScrim .rv-list li{counter-increment:rv;position:relative;padding-inline-start:31px;margin-top:10px;",
     "font-size:13px;line-height:1.7;color:#4b5563}",
@@ -92,7 +94,7 @@
     "#rvScrim .rv-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}",
     "#rvScrim .rv-foot{margin-top:16px;padding-top:11px;border-top:1px dashed #e7e2f6;font-size:11.5px;color:#9aa0ac;text-align:center}",
     "@media (prefers-color-scheme:dark){#rvScrim .rv-sheet{background:#151329}#rvScrim h3{color:#e9e3ff}",
-    "#rvScrim .rv-top{border-bottom-color:#2a2547}#rvScrim .rv-list li{color:#cfcbe0}#rvScrim .rv-list li.big{color:#eee9ff}}"
+    "#rvScrim .rv-top,#rvScrim .rv-back{border-color:#2a2547}#rvScrim .rv-back{background:#151329}#rvScrim .rv-back button{background:#7c3aed}#rvScrim .rv-list li{color:#cfcbe0}#rvScrim .rv-list li.big{color:#eee9ff}}"
   ].join("");
 
   function style() {
@@ -102,6 +104,8 @@
     s.textContent = CSS;
     document.head.appendChild(s);
   }
+
+  var BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
   var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
 
@@ -138,12 +142,12 @@
     scrim.setAttribute("dir", "rtl");
     scrim.innerHTML =
       '<div class="rv-sheet" role="dialog" aria-modal="true" aria-label="مراجعة المحاضرة">' +
-        '<div class="rv-top"><div><div class="rv-kick">' + esc(sh.kicker) + "</div><h3>" + rich(sh.title) + '</h3><p class="rv-sub">' + esc(items.length + " نقاط مرتبة حسب وزنها في الامتحان") + "</p></div>" +
-        '<button class="rv-x" aria-label="إغلاق">✕</button></div>' +
+        '<div class="rv-top"><div><div class="rv-kick">' + esc(sh.kicker) + "</div><h3>" + rich(sh.title) + '</h3><p class="rv-sub">' + esc(items.length + " نقاط مرتبة حسب وزنها في الامتحان") + "</p></div></div>" +
         '<div class="rv-body">' + bodyHtml(items) + "</div>" +
+        '<div class="rv-back"><button type="button" id="rvBack" aria-label="رجوع للمحاضرات">' + BACK + "<span>رجوع للمحاضرات</span></button></div>" +
       "</div>";
     document.body.appendChild(scrim);
-    scrim.querySelector(".rv-x").addEventListener("click", function (e) { e.stopPropagation(); close(); });
+    scrim.querySelector("#rvBack").addEventListener("click", function (e) { e.stopPropagation(); close(); });
     scrim.addEventListener("click", function (e) { if (e.target === scrim) close(); });
     document.addEventListener("keydown", onKey);
   }
