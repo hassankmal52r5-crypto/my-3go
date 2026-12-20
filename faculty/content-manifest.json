@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0248",
- "note": "label fixes in s1-fund, type terms appended to written captions, five caption-only sections removed",
+ "build": "2026-12-20T0250",
+ "note": "s1-anat title/numeral/bullet/quiz slides out, s1-anat-b 189 deleted and 206 captioned, l4_movement#2 reverted to photograph",
  "count": 70,
  "files": [
   {
@@ -35,13 +35,13 @@
   },
   {
    "f": "s1-anat-b.js",
-   "h": "9cde58cf71",
-   "b": 5322859
+   "h": "2d07211c6e",
+   "b": 5307705
   },
   {
    "f": "s1-anat.js",
-   "h": "c69bbf3992",
-   "b": 6500894
+   "h": "7740821a76",
+   "b": 5926576
   },
   {
    "f": "s1-care-b.js",
@@ -65,8 +65,8 @@
   },
   {
    "f": "s1-fund.js",
-   "h": "47a606b2de",
-   "b": 17990305
+   "h": "ce5dd198fc",
+   "b": 17990315
   },
   {
    "f": "s1-path.js",
