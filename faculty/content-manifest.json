@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0316",
- "note": "s1-fund: type terms added to the last 38 captions; file closed",
+ "build": "2026-12-20T0321",
+ "note": "s1-physio: three captions rewritten from the images, two phone screenshots removed",
  "count": 70,
  "files": [
   {
@@ -165,8 +165,8 @@
   },
   {
    "f": "s1-physio.js",
-   "h": "ef109bf958",
-   "b": 1472895
+   "h": "fed9d1d8b2",
+   "b": 1369988
   },
   {
    "f": "sem2-boot.js",
