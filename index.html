@@ -478,6 +478,37 @@ header p{margin:4px 0 0;opacity:.85;font-size:13px}
 .tourbtn{flex-shrink:0;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer;margin-left:6px}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 150px}
 .card{background:var(--card);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(30,27,75,.06)}
+/* recall flash card: an ordinary in-flow card that turns over in 3D. Deliberately never .fcard -
+   that class is the full-screen modal. One rotateY on the inner wrapper, both faces hidden from
+   behind, and a clipping stage so the near edge stays inside the card at every angle. Every name
+   here is rc-prefixed: bare .back/.front already belong to the header and the learn cards. */
+.rc{position:relative;margin:14px 0;border-radius:18px;box-shadow:0 2px 10px rgba(30,27,75,.06);overflow:hidden;transition:background .25s ease,box-shadow .3s ease}
+.rc-clip{perspective:1200px}
+.rc-in{display:grid;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.05,.2,1);will-change:transform}
+.rc-fr,.rc-bk{grid-area:1/1;display:flex;flex-direction:column;min-height:226px;padding:18px;border-radius:18px;background:var(--card);color:var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rc-bk{transform:rotateY(180deg)}
+.rc-flip .rc-in{transform:rotateY(180deg)}
+.rc:not(.rc-flip) .rc-bk,.rc-flip .rc-fr{pointer-events:none}
+.rc-prog{font-size:12px;color:var(--muted);margin-bottom:8px}
+.rc-q{font-size:16px;font-weight:800;line-height:1.5}
+.rc-qb{font-size:14.5px;font-weight:800;line-height:1.45;margin-bottom:10px}
+.rc-hint{margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.rc-a{background:rgba(124,58,237,.06);border-radius:12px;padding:12px;font-size:14.5px;line-height:1.6;overflow-wrap:anywhere}
+.rc-btns{display:flex;gap:10px;margin-top:14px}
+.rc-b{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:14px;padding:12px 8px;font-family:inherit;font-size:15px;font-weight:800;color:#fff;cursor:pointer;direction:ltr}
+.rc-b.rc-ok{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 6px 16px rgba(22,163,74,.26)}
+.rc-b.rc-no{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 6px 16px rgba(220,38,38,.24)}
+.rc-i{width:17px;height:17px;flex:0 0 auto}
+.rc-stamp{display:none;margin-top:18px;align-items:center;justify-content:center;gap:9px;font-size:20px;font-weight:800;direction:ltr}
+.rc-graded .rc-btns{display:none}
+.rc-graded .rc-stamp{display:flex}
+.rc.rc-ok{background:linear-gradient(160deg,#22c55e,#16a34a);box-shadow:0 0 16px rgba(34,197,94,.70),0 0 44px rgba(34,197,94,.45),0 0 96px rgba(34,197,94,.26),0 12px 28px rgba(6,60,30,.35),inset 0 0 40px rgba(200,255,216,.30)}
+.rc.rc-no{background:linear-gradient(160deg,#ef4444,#dc2626);box-shadow:0 0 16px rgba(239,68,68,.70),0 0 44px rgba(239,68,68,.45),0 0 96px rgba(239,68,68,.26),0 12px 28px rgba(60,6,6,.35),inset 0 0 40px rgba(255,206,206,.30)}
+.rc-ok .rc-fr,.rc-ok .rc-bk,.rc-no .rc-fr,.rc-no .rc-bk{background:transparent;color:#fff}
+.rc-ok .rc-prog,.rc-no .rc-prog{color:rgba(255,255,255,.85)}
+.rc-ok .rc-a,.rc-no .rc-a{background:rgba(255,255,255,.16);color:#fff}
+html[data-theme="night"] .rc:not(.rc-ok):not(.rc-no){box-shadow:0 0 0 1px rgba(139,92,246,.20),0 10px 28px rgba(10,4,32,.55)}
+html[data-theme="night"] .rc-a{background:rgba(139,92,246,.16)}
 .shov{position:fixed;inset:0;background:rgba(20,10,40,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:14px}.shbox{background:#fff;border-radius:18px;padding:16px;width:100%;max-width:420px;max-height:88vh;overflow:auto}.shbox h3{margin:0 0 8px}.shbox pre{white-space:pre-wrap;font-size:12px;background:#f4eefa;border-radius:10px;padding:10px;margin:0;font-family:inherit}.shrow{display:flex;gap:8px}.shrow .btn{margin-top:10px;padding:11px}
 .rcbadge{display:inline-block;margin:0 8px;padding:2px 9px;border-radius:12px;background:#b46acb;color:#fff;font-size:12px;font-weight:700;vertical-align:middle;direction:rtl}
 .subj{cursor:pointer;display:block;width:100%;text-align:left;border:0}
@@ -1369,6 +1400,13 @@ window.restartQuiz=restartQuiz;
 
 /* ---------- recall ---------- */
 function getRdeck(sid){ if(!rdeck){rdeck=DATA[sid].recall.map((c,i)=>i)} return rdeck; }
+/* The recall card is an ordinary card in the page flow that turns over in 3D. Both faces sit in
+   one grid cell inside a clipping stage, so the card is exactly as tall as its taller face and the
+   near edge can never poke outside it mid-turn. Every class name is rc-prefixed: .fcard is the
+   full-screen modal and bare .back/.front already belong to the header and the learn cards. */
+const RC_TICK='<svg class="rc-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+const RC_X='<svg class="rc-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const RC_FLIP='<svg class="rc-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12l-2.6-2.6M20 15H8l2.6 2.6"/></svg>';
 function recall(sid){
  const d=DATA[sid], s=st(sid);
  const dk=getRdeck(sid);
@@ -1380,17 +1418,31 @@ function recall(sid){
   <button class="btn" onclick="restartRecall()">Start over</button></div>`;
  }
  const c=d.recall[dk[ri]];
- let h=`<div class="card"><div class="prog">Recall ${ri+1}/${dk.length} · answered right ${done}/${d.recall.length}</div>
-  <div class="q">${c.q}</div>
-  <p class="small">Answer out loud or in your head, then show the model answer and grade yourself honestly.</p>`;
- if(rshown){
-  h+=`<div class="model">${c.a}<span class="ar" style="display:block;direction:rtl;text-align:right;margin-top:6px;color:#57534e">${c.w}</span></div>
-   <div class="fnav"><button class="no" onclick="recallAns('${sid}',false)">غلط / مش متأكد</button><button class="yes" onclick="recallAns('${sid}',true)">صح ✓</button></div>`;
- }else{
-  h+=`<button class="btn ghost" onclick="showRecall()">Show model answer</button>`;
- }
- return h+`</div>`;
+ const prog=`Recall ${ri+1}/${dk.length} · answered right ${done}/${d.recall.length}`;
+ return `<div class="rc${rshown?" rc-flip":""}" id="rcCard"><div class="rc-clip"><div class="rc-in">
+  <div class="rc-fr" onclick="rcFlip()">
+   <div class="rc-prog">${prog}</div>
+   <div class="rc-q">${c.q}</div>
+   <div class="rc-hint">${RC_FLIP}<span>Tap to flip</span></div>
+  </div>
+  <div class="rc-bk">
+   <div class="rc-prog">${prog}</div>
+   <div class="rc-qb">${c.q}</div>
+   <div class="rc-a">${c.a}</div>
+   <div class="rc-btns"><button class="rc-b rc-no" onclick="rcGrade('${sid}',false)">${RC_X}<span>معرفتهاش</span></button><button class="rc-b rc-ok" onclick="rcGrade('${sid}',true)"><span>عرفتها</span>${RC_TICK}</button></div>
+   <div class="rc-stamp"></div>
+  </div>
+ </div></div></div>`;
 }
+function rcFlip(){ const c=document.getElementById("rcCard"); if(!c||c.className.indexOf("rc-flip")>-1)return; c.className+=" rc-flip"; rshown=true; }
+window.rcFlip=rcFlip;
+function rcGrade(sid,ok){ const c=document.getElementById("rcCard"); if(!c||c.className.indexOf("rc-graded")>-1)return;
+ const sp=c.querySelector(".rc-stamp");
+ if(sp)sp.innerHTML=(ok?RC_TICK:RC_X)+"<span>"+(ok?"عرفتها":"معرفتهاش")+"</span>";
+ c.className+=(ok?" rc-ok":" rc-no")+" rc-graded";
+ setTimeout(function(){ rshown=false; const f=window.recallAns||recallAns; f(sid,ok); },640);
+}
+window.rcGrade=rcGrade;
 function showRecall(){rshown=true;render()}
 window.showRecall=showRecall;
 function recallAns(sid,ok){ const s=st(sid);const dk=getRdeck(sid); s.recall[dk[ri]]=ok;save(); ri++;rshown=false;render(); }
