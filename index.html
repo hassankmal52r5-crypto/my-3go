@@ -128,6 +128,116 @@ html[data-theme="night"] .srhit .srs{color:#d9d4f0}
 html[data-theme="night"] .srhit mark{background:#4a3a10;color:#fde68a}
 html[data-theme="night"] .srchhit{background:#2a2110;outline-color:#f59e0b}
 </style>
+<style id="neonCss">
+/* ============================================================
+   NEON — one light for the whole app, two settings.
+   Night: the surface itself is lit: a bright edge and a real bloom.
+   Day:   the same edge and the same bloom at a fraction of the light.
+   The colour is the screen's own accent (--nA): the subject's colour
+   inside a subject, the app's violet on the home screen.
+   Nothing is laid on top of the app: every glow is the surface's own
+   shadow, so no new layer, frame or badge is introduced anywhere.
+   ============================================================ */
+:root{--nA:124,58,237}
+body[data-subj="ct"]{--nA:99,102,241}
+body[data-subj="bio"]{--nA:139,92,246}
+body[data-subj="np"]{--nA:20,184,166}
+body[data-subj="photo"]{--nA:244,63,94}
+body[data-subj="tech"]{--nA:245,158,11}
+body[data-subj="mri"]{--nA:249,115,22}
+.s-ct{--nA:99,102,241}
+.s-bio{--nA:139,92,246}
+.s-np{--nA:20,184,166}
+.s-photo{--nA:244,63,94}
+.s-tech{--nA:245,158,11}
+.s-mri{--nA:249,115,22}
+
+/* ---- night: the light is on ---- */
+html[data-theme="night"] body{background-image:radial-gradient(140% 72% at 50% -6%,rgba(var(--nA),.60) 0%,rgba(var(--nA),.22) 34%,rgba(13,10,32,0) 72%)}
+html[data-theme="night"] body .card,html[data-theme="night"] .rc:not(.rc-ok):not(.rc-no){background-image:linear-gradient(180deg,rgba(var(--nA),.13),rgba(var(--nA),.03) 46%,rgba(var(--nA),0) 100%);box-shadow:0 0 0 1px rgba(var(--nA),.80),0 0 6px rgba(var(--nA),.65),0 0 26px rgba(var(--nA),.45),0 0 72px rgba(var(--nA),.26),0 0 150px rgba(var(--nA),.12),inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 50px rgba(var(--nA),.09),0 16px 40px rgba(6,3,22,.60)}
+html[data-theme="night"] #hdr{box-shadow:inset 0 -1px 0 rgba(255,255,255,.30),inset 0 1px 0 rgba(255,255,255,.22),0 0 60px rgba(var(--nA),.70),0 0 130px rgba(var(--nA),.30),0 16px 44px rgba(8,4,30,.66)}
+html[data-theme="night"] .card h2,html[data-theme="night"] .card h3,html[data-theme="night"] .sec h3{text-shadow:0 0 4px rgba(var(--nA),.85),0 0 18px rgba(var(--nA),.65),0 0 46px rgba(var(--nA),.40)}
+html[data-theme="night"] .btn:not(.ghost){box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 0 24px rgba(124,58,237,.75),0 0 62px rgba(37,99,235,.38),0 10px 26px rgba(6,3,22,.55)}
+html[data-theme="night"] .btn.ghost{box-shadow:0 0 0 1px rgba(var(--nA),.50),0 0 22px rgba(var(--nA),.32),inset 0 1px 0 rgba(255,255,255,.07)}
+html[data-theme="night"] .tabs{box-shadow:0 0 0 1px rgba(var(--nA),.26),0 0 26px rgba(var(--nA),.20),0 10px 26px rgba(6,3,22,.50)}
+html[data-theme="night"] .tabs button.on{box-shadow:0 0 22px rgba(124,58,237,.80),0 0 54px rgba(37,99,235,.40),inset 0 1px 0 rgba(255,255,255,.26)}
+html[data-theme="night"] .chip,html[data-theme="night"] .badge,html[data-theme="night"] .stile{box-shadow:0 0 0 1px rgba(var(--nA),.50),0 0 20px rgba(var(--nA),.34)}
+html[data-theme="night"] .bar div{box-shadow:0 0 14px rgba(124,58,237,.85),0 0 34px rgba(37,99,235,.45)}
+html[data-theme="night"] .svgfig,html[data-theme="night"] .viewer,html[data-theme="night"] .figimg{border-color:rgba(var(--nA),.60);box-shadow:0 0 0 1px rgba(var(--nA),.55),0 0 34px rgba(var(--nA),.34),0 14px 34px rgba(4,2,16,.62)}
+html[data-theme="night"] .opt.ok{box-shadow:0 0 0 1px rgba(34,197,94,.70),0 0 30px rgba(34,197,94,.55),inset 0 0 24px rgba(34,197,94,.18)}
+html[data-theme="night"] .opt.bad{box-shadow:0 0 0 1px rgba(248,113,113,.65),0 0 30px rgba(220,38,38,.50),inset 0 0 24px rgba(220,38,38,.18)}
+html[data-theme="night"] .lbtn{box-shadow:0 0 0 1px rgba(var(--nA),.50),0 0 22px rgba(var(--nA),.34)}
+html[data-theme="night"] .dockbg{box-shadow:0 0 0 1px rgba(var(--nA),.40),0 0 44px rgba(var(--nA),.55),0 14px 36px rgba(10,4,32,.65)}
+html[data-theme="night"] #pm-panel{box-shadow:0 0 0 1px rgba(var(--nA),.55),0 0 50px rgba(var(--nA),.45),0 18px 50px rgba(0,0,0,.60)}
+html[data-theme="night"] .shbox,html[data-theme="night"] .chpick{box-shadow:0 0 0 1px rgba(var(--nA),.50),0 0 50px rgba(var(--nA),.40),0 18px 50px rgba(0,0,0,.60)}
+html[data-theme="night"] #rvScrim .rv-sheet{box-shadow:0 -6px 30px rgba(0,0,0,.55),0 0 0 1px rgba(var(--nA),.45),0 -6px 50px rgba(var(--nA),.34)}
+html[data-theme="night"] #rvScrim .rv-list li::before{box-shadow:0 0 16px rgba(var(--nA),.55)}
+html[data-theme="night"] .score-big{filter:drop-shadow(0 0 20px rgba(124,58,237,.75))}
+html[data-theme="night"] .model{background:rgba(139,92,246,.14);color:#e8e3ff}
+
+
+/* ---- night: the words carry light too ----
+   Labels and names glow; sentences and paragraphs do not. */
+html[data-theme="night"] #hdr h1{text-shadow:0 0 8px rgba(255,255,255,.60),0 0 22px rgba(255,255,255,.32),0 0 48px rgba(var(--nA),.85)}
+html[data-theme="night"] #hdr p{text-shadow:0 0 8px rgba(var(--nA),.90),0 0 20px rgba(var(--nA),.50)}
+html[data-theme="night"] #hdr .back{text-shadow:0 0 10px rgba(255,255,255,.75),0 0 22px rgba(var(--nA),.70)}
+html[data-theme="night"] .tabs button{text-shadow:0 0 9px rgba(var(--nA),.95),0 0 22px rgba(var(--nA),.50)}
+html[data-theme="night"] .tabs button[data-tab="learn"]{text-shadow:0 0 9px rgba(196,181,253,.95),0 0 22px rgba(139,92,246,.65)}
+html[data-theme="night"] .tabs button[data-tab="notes"]{text-shadow:0 0 9px rgba(94,234,212,.95),0 0 22px rgba(20,184,166,.65)}
+html[data-theme="night"] .tabs button[data-tab="quiz"]{text-shadow:0 0 9px rgba(253,164,175,.95),0 0 22px rgba(244,63,94,.65)}
+html[data-theme="night"] .tabs button[data-tab="recall"]{text-shadow:0 0 9px rgba(253,186,116,.95),0 0 22px rgba(249,115,22,.65)}
+html[data-theme="night"] .tabs button[data-tab="err"]{text-shadow:0 0 9px rgba(165,180,252,.95),0 0 22px rgba(99,102,241,.65)}
+html[data-theme="night"] .tabs button[data-tab="tb"]{text-shadow:0 0 9px rgba(252,165,165,.95),0 0 22px rgba(248,113,113,.65)}
+html[data-theme="night"] .tabs button[data-tab="prog"]{text-shadow:0 0 9px rgba(203,213,225,.90),0 0 22px rgba(148,163,184,.60)}
+html[data-theme="night"] .tabs button.on{text-shadow:0 0 10px rgba(255,255,255,.90),0 0 24px rgba(255,255,255,.50),0 0 44px rgba(var(--nA),.75)}
+html[data-theme="night"] .card .lec,html[data-theme="night"] .card .pct,html[data-theme="night"] .figcap,html[data-theme="night"] .rv-kick,html[data-theme="night"] .rc-prog,html[data-theme="night"] .chip,html[data-theme="night"] .badge,html[data-theme="night"] .stile,html[data-theme="night"] .rv-badge{text-shadow:0 0 8px rgba(var(--nA),.85),0 0 18px rgba(var(--nA),.40)}
+html[data-theme="night"] .card .lec{color:#cfc8ec}
+html[data-theme="night"] .dockbg button .dl{text-shadow:0 0 8px rgba(255,255,255,.50),0 0 16px rgba(var(--nA),.60)}
+html[data-theme="night"] .ltime,html[data-theme="night"] .rc-q,html[data-theme="night"] .rc-qb,html[data-theme="night"] .q{text-shadow:0 0 10px rgba(var(--nA),.55),0 0 26px rgba(var(--nA),.28)}
+html[data-theme="night"] .pm-title,html[data-theme="night"] .pm-t{text-shadow:0 0 10px rgba(var(--nA),.70)}
+
+/* the pomodoro panel is an id (#pm-panel); the night block styled .pm-panel, a class that
+   never matches it, so the panel stayed a white sheet on the dark app. Cut it for the night. */
+html[data-theme="night"] #pm-panel{background:#171137;background-image:linear-gradient(180deg,rgba(var(--nA),.16),rgba(var(--nA),0) 60%);border-color:rgba(var(--nA),.45);color:#e8e3ff}
+html[data-theme="night"] #pm-panel h3{border-bottom-color:#2b2350}
+html[data-theme="night"] #pm-panel .pm-time{color:#c4b5fd;text-shadow:0 0 18px rgba(var(--nA),.70),0 0 44px rgba(var(--nA),.35)}
+html[data-theme="night"] #pm-panel .pm-time.brk{color:#6ee7b7;text-shadow:0 0 18px rgba(16,185,129,.65),0 0 44px rgba(16,185,129,.32)}
+html[data-theme="night"] #pm-panel .pm-sub{color:#a9a3c9}
+html[data-theme="night"] #pm-panel .pm-rounds i{background:#2a2350;border-color:#3b2f6b}
+html[data-theme="night"] #pm-panel .pm-ghost{background:#241a4d;color:#c4b5fd;border-color:#3b2f6b}
+html[data-theme="night"] #pm-panel .pm-note{color:#a9a3c9}
+html[data-theme="night"] #pm-panel .pm-stop{color:#8b83b8}
+html[data-theme="night"] #pm-panel .pm-x{background:#241a4d;color:#c4b5fd}
+html[data-theme="night"] #pm-panel .pm-dial{background:radial-gradient(120% 90% at 50% 0%,rgba(var(--nA),.30) 0%,rgba(var(--nA),.07) 62%,rgba(var(--nA),.02) 100%);border-color:rgba(var(--nA),.42)}
+html[data-theme="night"] #pm-panel .pm-dial.brk{background:radial-gradient(120% 90% at 50% 0%,rgba(16,185,129,.30) 0%,rgba(16,185,129,.07) 62%,rgba(16,185,129,.02) 100%);border-color:rgba(16,185,129,.42)}
+html[data-theme="night"] #pm-panel .pm-mode,html[data-theme="night"] #pm-panel .pm-t{color:#a9a3c9}
+html[data-theme="night"] #pm-panel .pm-title{color:#e8e3ff}
+html[data-theme="night"] #pm-panel .pm-lec{color:#8b83b8}
+
+/* ---- day: the same light, kept quiet ----
+   On a light page a wide bloom goes grey, so the day does not use one.
+   It reads as light instead: a saturated edge, a tight ring that hugs the
+   surface, and a shallow coloured pool directly under the card. */
+html[data-theme="day"] body .card,html[data-theme="day"] .rc:not(.rc-ok):not(.rc-no){box-shadow:0 0 0 1px rgba(var(--nA),.85),0 0 0 3px rgba(var(--nA),.22),0 0 10px rgba(var(--nA),.34),0 3px 8px -1px rgba(var(--nA),.45),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 24px rgba(var(--nA),.08)}
+html[data-theme="day"] .subj{box-shadow:0 0 0 1px rgba(var(--nA),.85),0 0 0 3px rgba(var(--nA),.24),0 0 14px rgba(var(--nA),.40),0 4px 10px -1px rgba(var(--nA),.48)}
+html[data-theme="day"] #hdr{box-shadow:0 0 0 1px rgba(var(--nA),.45),0 4px 12px rgba(var(--nA),.50),0 0 34px rgba(var(--nA),.34)}
+html[data-theme="day"] .card h2,html[data-theme="day"] .card h3,html[data-theme="day"] .sec h3{text-shadow:0 0 6px rgba(var(--nA),.65),0 0 16px rgba(var(--nA),.30)}
+html[data-theme="day"] .btn:not(.ghost){box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 0 0 1px rgba(124,58,237,.40),0 2px 7px rgba(124,58,237,.42),0 0 16px rgba(37,99,235,.24)}
+html[data-theme="day"] .btn.ghost{box-shadow:0 0 0 1px rgba(var(--nA),.45),0 0 0 3px rgba(var(--nA),.09),0 2px 6px rgba(var(--nA),.22)}
+html[data-theme="day"] .tabs button.on{box-shadow:0 0 0 1px rgba(124,58,237,.35),0 2px 7px rgba(124,58,237,.40),0 0 16px rgba(124,58,237,.24),inset 0 1px 0 rgba(255,255,255,.34)}
+html[data-theme="day"] .chip,html[data-theme="day"] .badge,html[data-theme="day"] .stile{box-shadow:0 0 0 1px rgba(var(--nA),.42),0 1px 4px rgba(var(--nA),.26),0 0 10px rgba(var(--nA),.16)}
+html[data-theme="day"] .bar div{box-shadow:0 0 8px rgba(124,58,237,.60),0 0 18px rgba(37,99,235,.26)}
+html[data-theme="day"] .svgfig,html[data-theme="day"] .viewer,html[data-theme="day"] .figimg{box-shadow:0 0 0 1px rgba(var(--nA),.50),0 0 0 4px rgba(var(--nA),.10),0 2px 8px rgba(var(--nA),.26)}
+html[data-theme="day"] .opt.ok{box-shadow:0 0 0 1px rgba(22,163,74,.60),0 0 0 4px rgba(22,163,74,.12),0 2px 8px rgba(22,163,74,.30)}
+html[data-theme="day"] .opt.bad{box-shadow:0 0 0 1px rgba(220,38,38,.60),0 0 0 4px rgba(220,38,38,.12),0 2px 8px rgba(220,38,38,.30)}
+html[data-theme="day"] .lbtn{box-shadow:0 0 0 1px rgba(var(--nA),.45),0 2px 6px rgba(var(--nA),.24),0 0 12px rgba(var(--nA),.16)}
+html[data-theme="day"] .dockbg{box-shadow:0 0 0 1px rgba(var(--nA),.30),0 3px 10px rgba(var(--nA),.34),0 0 24px rgba(var(--nA),.20)}
+html[data-theme="day"] #pm-panel{box-shadow:0 0 0 1px rgba(var(--nA),.45),0 0 0 5px rgba(var(--nA),.09),0 4px 14px rgba(var(--nA),.32),0 0 30px rgba(var(--nA),.20)}
+html[data-theme="day"] .shbox,html[data-theme="day"] .chpick{box-shadow:0 0 0 1px rgba(var(--nA),.45),0 0 0 5px rgba(var(--nA),.09),0 4px 14px rgba(var(--nA),.30)}
+html[data-theme="day"] #rvScrim .rv-sheet{box-shadow:0 0 0 1px rgba(var(--nA),.45),0 -3px 14px rgba(var(--nA),.30),0 -1px 3px rgba(30,10,90,.14)}
+html[data-theme="day"] .score-big{filter:drop-shadow(0 0 8px rgba(124,58,237,.50))}
+
+</style>
 <script id="night-boot">
 /* night.js — automatic night mode for my-3go.
 
