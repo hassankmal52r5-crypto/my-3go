@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0250",
- "note": "s1-anat title/numeral/bullet/quiz slides out, s1-anat-b 189 deleted and 206 captioned, l4_movement#2 reverted to photograph",
+ "build": "2026-12-20T0251",
+ "note": "sem2-tech-3: 58 Arabic type labels corrected against the images",
  "count": 70,
  "files": [
   {
@@ -335,8 +335,8 @@
   },
   {
    "f": "sem2-tech-3.js",
-   "h": "d8003bc608",
-   "b": 17779197
+   "h": "cdd4993a06",
+   "b": 17778711
   },
   {
    "f": "sem2-tech-4.js",
