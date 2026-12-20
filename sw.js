@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-20T1900";
+const BUILD = "2026-12-20T2000";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "access.js?v=1", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
@@ -40,7 +40,7 @@ function pool(items, fn) {
 }
 // Everything the app can ask for: the shell (from a URL the CDN cannot have cached), every script
 // and stylesheet the page references with its exact ?v=, and every lecture the manifest lists.
-const EXTRA = ["summ.js", "dict_ar.json", "ne-clark.js", "tables.js?v=" + BUILD];
+const EXTRA = ["summ.js", "dict_ar.json", "ne-clark.js", "tables.js?v=" + BUILD, "stickers-all-1.js", "stickers-all-2.js"];
 async function fill(cache) {
   let urls = CORE.slice();
   let html = "";
@@ -204,7 +204,8 @@ const SWFIX = '<script>(function(){'
   + 'document.addEventListener("visibilitychange",function(){if(!document.hidden)probe()});'
   + 'window.addEventListener("online",probe);'
     + '})()</' + 'script>';
-const MASK = "<style id=\"jl-mask-css\">html.jl-loading body{visibility:hidden!important}html.jl-loading::before{content:\"\";position:fixed;inset:0;background:#f7f9fc;z-index:2147483000}html.jl-loading::after{content:\"Preparing your lectures...\";position:fixed;top:45%;left:0;right:0;text-align:center;font:600 17px/1.5 system-ui,-apple-system,sans-serif;color:#334155;z-index:2147483001;animation:jlpulse 1.3s ease-in-out infinite}@keyframes jlpulse{0%,100%{opacity:.35}50%{opacity:1}}</style><script id=\"jl-mask-boot\">(function(){var d=document.documentElement;d.className+=\" jl-loading\";var done=false;window.jlReady=function(){if(done)return;done=true;d.className=d.className.replace(/\\s*jl-loading/g,\"\")};window.addEventListener(\"load\",function(){setTimeout(window.jlReady,400)});setTimeout(window.jlReady,15000)})();</script>";
+/* The old loading mask is gone: the page now carries its own boot screen (index.html,
+   #boot), which paints before any script and needs nothing injected to show. */
 const FIXSTYLE = '<style>.pic{padding-top:36px}.pic .vexp{top:0;right:10px}.trfade{opacity:.55;font-size:.92em}</style>';
 function inject(res, req) {
   if (!res || !res.ok || req.mode !== "navigate") return Promise.resolve(res);
@@ -213,7 +214,6 @@ function inject(res, req) {
   const h = res.headers;
   return res.text().then((html) => {
     // loading mask first: it must be in the document before anything paints
-    if (!html.includes("jl-mask-css") && /<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (m) { return m + MASK; });
     const out = html.includes("figs2.js") ? html : (html.includes("</body>") ? html.replace("</body>", TAG + "</body>") : html + TAG);
     const out2 = out.includes("summ.js") ? out : out.replace("</body>", '<script src="summ.js" defer></' + 'script></body>');
   const out3 = out2.includes("hk-credit") ? out2 : (out2.includes("</body>") ? out2.replace("</body>", CREDIT + "</body>") : out2 + CREDIT);

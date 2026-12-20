@@ -1,7 +1,49 @@
 <!DOCTYPE html>
 <html translate="no" lang="en">
 <head>
-<style id="m3lock-css">html.m3lock body{visibility:hidden!important}</style><script id="m3lock-boot">try{if(!window.My3goNative&&!localStorage.getItem("m3go.acc"))document.documentElement.className+=" m3lock"}catch(e){}</script><script src="access.js?v=1" defer></script><meta name="google" content="notranslate">
+<style id="boot-css">
+/* The boot screen. It is part of the page, not something a script draws, so it is the first thing
+   painted and it stays until the app has a screen to show. Before this, a cold open was a blank
+   light page (or the service worker's "Preparing your lectures..." mask) for as long as the shell
+   and the lecture files took. Nothing here waits on a script, a font or a network request. */
+#boot{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 32px 96px;
+ background-color:#0a0818;
+ background-image:radial-gradient(115% 50% at 50% -6%,rgba(124,58,237,.55) 0%,rgba(37,99,235,.18) 40%,rgba(10,8,24,0) 74%),radial-gradient(70% 32% at 50% 52%,rgba(139,92,246,.16) 0%,rgba(10,8,24,0) 72%),radial-gradient(80% 34% at 50% 110%,rgba(56,189,248,.10) 0%,rgba(10,8,24,0) 70%),linear-gradient(180deg,#120a2c 0%,#0c0820 52%,#0a0818 100%);
+ color:#efeaff;font-family:-apple-system,'Segoe UI',Roboto,'Noto Sans Arabic',sans-serif;transition:opacity .32s ease}
+#boot.out{opacity:0}
+#boot .bt{display:flex;flex-direction:column;align-items:center;gap:15px;direction:ltr}
+#boot .bn{font-size:34px;font-weight:600;letter-spacing:1px;color:#f8f5ff;text-shadow:0 0 14px rgba(167,139,250,.50),0 0 40px rgba(99,102,241,.34),0 0 80px rgba(124,58,237,.22)}
+#boot .bn b{font-weight:600;color:#cbbcff;text-shadow:0 0 16px rgba(167,139,250,.85),0 0 48px rgba(99,102,241,.5)}
+#boot .br{width:58px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(139,92,246,0),#a78bfa 35%,#60a5fa 65%,rgba(96,165,250,0));box-shadow:0 0 12px rgba(167,139,250,.9),0 0 28px rgba(99,102,241,.55)}
+#boot .bs{font-size:10.5px;letter-spacing:3.6px;text-transform:uppercase;color:#9d96bd;direction:ltr}
+#boot .bd{margin-top:34px;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',serif;font-size:22px;line-height:1.7;text-align:center;color:#ded6ff;max-width:330px;text-wrap:balance;text-shadow:0 0 14px rgba(167,139,250,.30)}
+#boot .bm{margin-top:22px;line-height:0}
+#beads{display:block;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bbeads circle{transition:fill .18s ease,stroke .18s ease,opacity .18s ease}
+#bbeads circle.next{animation:bbreath 1.7s ease-in-out infinite}
+@keyframes bbreath{0%,100%{opacity:.28}50%{opacity:.95}}
+#boot .bph{margin-top:22px;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',serif;font-size:23px;line-height:1.6;text-align:center;color:#f4f0ff;transition:color .35s ease,text-shadow .35s ease;text-shadow:0 0 2px rgba(255,255,255,.18),0 0 18px rgba(167,139,250,.42),0 0 44px rgba(124,58,237,.30)}
+#boot .bph.gold{color:#fde9b8;text-shadow:0 0 2px rgba(255,255,255,.20),0 0 18px rgba(251,191,36,.45),0 0 44px rgba(245,158,11,.30)}
+#boot .bhi{margin-top:12px;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',serif;font-size:12.5px;color:#8f88ad;letter-spacing:.3px}
+#boot .bb{position:absolute;bottom:52px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:18px}
+#boot .bp{width:118px;height:2px;border-radius:2px;background:rgba(167,139,250,.16);overflow:hidden;position:relative}
+#boot .bp i{position:absolute;top:0;bottom:0;width:38%;border-radius:2px;background:linear-gradient(90deg,#8b5cf6,#60a5fa);box-shadow:0 0 10px rgba(139,92,246,.95),0 0 24px rgba(96,165,250,.55);animation:bootrun 1.5s ease-in-out infinite}
+@keyframes bootrun{0%{left:-40%}100%{left:100%}}
+#boot .bf{font-size:10px;letter-spacing:1.1px;color:#736c92;direction:ltr}
+/* the day palette: same screen, lit for daylight */
+html:not([data-theme="night"]) #boot{background-color:#f2f0fb;
+ background-image:radial-gradient(115% 50% at 50% -6%,rgba(124,58,237,.20) 0%,rgba(37,99,235,.08) 42%,rgba(242,240,251,0) 74%),radial-gradient(80% 34% at 50% 110%,rgba(56,189,248,.10) 0%,rgba(242,240,251,0) 70%),linear-gradient(180deg,#f7f5ff 0%,#f2f0fb 55%,#eeeaf9 100%);color:#2e1065}
+html:not([data-theme="night"]) #boot .bn{color:#3b1d70;text-shadow:0 0 14px rgba(124,58,237,.22),0 0 40px rgba(99,102,241,.14)}
+html:not([data-theme="night"]) #boot .bn b{color:#6d28d9;text-shadow:0 0 16px rgba(124,58,237,.40),0 0 44px rgba(99,102,241,.22)}
+html:not([data-theme="night"]) #boot .bs{color:#6b6489}
+html:not([data-theme="night"]) #boot .bd{color:#4a3080;text-shadow:0 0 14px rgba(124,58,237,.16)}
+html:not([data-theme="night"]) #boot .bph{color:#2e1065;text-shadow:0 0 2px rgba(255,255,255,.5),0 0 18px rgba(124,58,237,.22)}
+html:not([data-theme="night"]) #boot .bph.gold{color:#7c4a03;text-shadow:0 0 2px rgba(255,255,255,.5),0 0 18px rgba(217,119,6,.28)}
+html:not([data-theme="night"]) #boot .bhi{color:#7a7396}
+html:not([data-theme="night"]) #boot .bp{background:rgba(124,58,237,.14)}
+html:not([data-theme="night"]) #boot .bf{color:#8b84a8}
+@media (prefers-reduced-motion:reduce){#boot .bp i{animation:none;left:0;width:100%;opacity:.65}}
+</style><style id="m3lock-css">html.m3lock body{visibility:hidden!important}</style><script id="m3lock-boot">try{if(!window.My3goNative&&!localStorage.getItem("m3go.acc"))document.documentElement.className+=" m3lock"}catch(e){}</script><script src="access.js?v=1" defer></script><meta name="google" content="notranslate">
 <meta charset="utf-8">
 <style id="nightCss">
 /* ---- base: the whole app, not one screen ---- */
@@ -516,12 +558,19 @@ h2 .ti .ic{width:18px;height:18px;stroke-width:1.7}
 body.pmfloat .sec .svgfig,body.pmfloat .sec table{max-width:100%}
 </style>
 <script src="lec/manifest.js"></script>
-<script>/* Start the lecture files downloading before the app's ~26 MB of figures are asked for, so a
- lecture has its text the moment it is opened. lec/loader.js awaits window.__LECLOAD, which is set
- here synchronously, so there is exactly one download of each file and nothing races the loader.
+<script>/* The lecture files are not downloaded or compiled at launch any more.
+
+ That was the 15-20 seconds: every cold open asked for all 54 files (4.8 MB) at once and compiled
+ each one on the main thread before the app could answer a tap. The subject list never needed
+ them - lec/manifest.js already carries every lecture's id, title, slides, quiz and recall counts,
+ and applyManifest seeds DATA from it - so the list is drawn from the manifest alone and answers a
+ tap immediately.
+
+ Now: the lecture he opens is fetched and compiled on its own, at that moment (window.__lecWant,
+ called from renderInner); the rest fill in quietly one file at a time a moment after the app is
+ up, so the subject-wide screens (search, Doctor over a whole subject) still see every lecture.
  Every file that arrives is merged into DATA the moment it lands (window.__lecOne), and the open
- lecture re-renders then: a file that arrives after the loader has finished used to be dropped, and
- the lecture stayed on the "loading" card for good. */
+ lecture re-renders then. */
 (function(){var m=window.__LEC_MANIFEST;if(!m||!m.lectures)return;
 window.__LECQ=window.__LECQ||{};
 window.__LECGOT={};
@@ -552,8 +601,47 @@ function one(L){
   });
  }).catch(function(){return false}).then(function(ok){return ok?true:viaScript()});
 }
-function start(){var out=[];for(var i=0;i<m.lectures.length;i++)out.push(one(m.lectures[i]));return Promise.all(out)}
-window.__LECLOAD=start();
+var BY={},i=0;for(;i<m.lectures.length;i++)BY[m.lectures[i].id]=m.lectures[i];
+var ASKED={};
+/* one file, once: a second ask for the same lecture joins the first instead of fetching again */
+function want(L){
+ if(!L)return Promise.resolve(false);
+ if(window.__LECGOT[L.id])return Promise.resolve(true);
+ if(ASKED[L.id])return ASKED[L.id];
+ ASKED[L.id]=one(L).then(function(ok){if(!ok)delete ASKED[L.id];return ok},function(){delete ASKED[L.id];return false});
+ return ASKED[L.id];
+}
+window.__lecWant=function(id){return want(BY[id])};
+/* the rest, one at a time, only once the app is up: a tap is never queued behind more than one
+ file, and a lecture that is already in never costs anything. */
+function rest(){var live=0;
+ /* the subject he has open goes first: the screens that read every lecture of a subject (the
+    boss deck, a search inside a subject) are complete the moment he is on that subject, not
+    after the whole set has streamed in. */
+ function nextLec(){
+  var curSubj=null,tryCur=true;
+  try{if(typeof cur!=="undefined"&&cur)curSubj=String(cur).indexOf("subj:")===0?String(cur).slice(5):String(cur).replace(/\d+$/,"")}catch(e){tryCur=false}
+  var fallback=null,i=0;
+  for(;i<m.lectures.length;i++){
+   var L=m.lectures[i];
+   if(window.__LECGOT[L.id]||ASKED[L.id])continue;
+   if(tryCur&&curSubj&&L.subj===curSubj)return L;
+   if(!fallback)fallback=L;
+  }
+  return fallback;
+ }
+ function pump(){
+  while(live<3){
+   var L=nextLec();
+   if(!L)return;
+   live++;
+   want(L).then(function(){live--;setTimeout(pump,70)},function(){live--;setTimeout(pump,70)});
+  }
+ }
+ setTimeout(pump,1800);
+}
+if(document.readyState==="complete")rest();else window.addEventListener("load",rest);
+window.__LECLOAD=Promise.resolve(true);
 })();</script>
 <script src="lec/loader.js" defer></script>
 <title>My 3go</title>
@@ -906,6 +994,96 @@ html.gate-wait #hdr,html.gate-wait #app{visibility:hidden}
 #hdr p{font-size:9.4px;white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:0}#hdr p #verline{font-size:9.4px!important}</style>
 </head>
 <body>
+<div id="boot">
+<div class="bt"><div class="bn">My <b>3go</b></div><div class="br"></div><div class="bs">Semester 1 · Radiography</div></div>
+<div class="bd" id="bootdua">اللهم لا سهل إلا ما جعلته سهلاً</div>
+<div class="bm"><svg id="beads" viewBox="0 0 240 296" width="240" height="296" aria-label="المسبحة: دوس في النص">
+<defs><filter id="bsoft" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<circle cx="120" cy="118" r="92" fill="none" stroke="rgba(167,139,250,.16)" stroke-width="1.5"/>
+<g id="bglow" pointer-events="none"></g><g id="bbeads" pointer-events="none"></g><g id="bwaves" pointer-events="none"></g>
+<circle id="btap" cx="120" cy="118" r="52" fill="rgba(167,139,250,0.001)" stroke="none" style="cursor:pointer"/>
+<path d="M120 210 v20" stroke="rgba(167,139,250,.40)" stroke-width="1.4" pointer-events="none"/>
+<ellipse cx="120" cy="240" rx="6.5" ry="10.5" fill="#d7ccff" opacity=".55" pointer-events="none"/>
+<path d="M113 254 q-3 8 -4 18M120 254 q0 8 0 18M127 254 q3 8 4 18" stroke="rgba(203,188,255,.28)" stroke-width="1.3" fill="none" pointer-events="none"/>
+</svg></div>
+<div class="bph" id="bootphrase">سبحان الله وبحمده</div>
+<div class="bb"><div class="bp"><i></i></div><div class="bf">Faculty of Radiography</div></div></div>
+<script id="boot-lines">/* one line per open, never the same one twice in a row: the pick is remembered, so the next
+   open can avoid it. Every entry is a real verse or dua, all short enough for one screen. */
+(function(){var P=["وقل رب زدني علماً","اللهم إني أسألك علماً نافعاً","رب اشرح لي صدري ويسر لي أمري","اللهم لا سهل إلا ما جعلته سهلاً","حسبي الله ونعم الوكيل","لا حول ولا قوة إلا بالله"];
+var p=-1;try{p=parseInt(localStorage.getItem("m3go.dua"),10)}catch(e){}
+var n=0;do{n=Math.floor(Math.random()*P.length)}while(P.length>1&&n===p);
+try{localStorage.setItem("m3go.dua",String(n))}catch(e){}
+window.__BOOT0=Date.now();
+var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</script>
+<script id="boot-misbaha">/* The misbaha gate: ten beads for ten «سبحان الله وبحمده», and an eleventh press that turns
+   all ten gold and is the salah. He taps the middle of the ring, never the beads - the beads only
+   show what is done. Each press lights the next bead and sends two rings outward from it; the ring
+   is the count, there is no number anywhere. The app loads behind this screen and opens on the
+   eleventh press. */
+(function(){
+var NS="http://www.w3.org/2000/svg",N=10,CX=120,CY=118,R=92;
+var g=document.getElementById("bbeads"),glow=document.getElementById("bglow"),waves=document.getElementById("bwaves"),
+ tapEl=document.getElementById("btap"),ph=document.getElementById("bootphrase");
+if(!g)return;
+var TASBIH="سبحان الله وبحمده",SALAH="اللهم صل وسلم على سيدنا محمد";
+var beads=[],halos=[],pos=[],i=0;
+for(;i<N;i++){
+ var a=(-90+i*360/N)*Math.PI/180,x=CX+R*Math.cos(a),y=CY+R*Math.sin(a);
+ pos.push([x,y]);
+ var h=document.createElementNS(NS,"circle");
+ h.setAttribute("cx",x.toFixed(1));h.setAttribute("cy",y.toFixed(1));h.setAttribute("r","19");
+ h.setAttribute("fill","#8b5cf6");h.setAttribute("opacity","0");h.setAttribute("filter","url(#bsoft)");
+ glow.appendChild(h);halos.push(h);
+ var c=document.createElementNS(NS,"circle");
+ c.setAttribute("cx",x.toFixed(1));c.setAttribute("cy",y.toFixed(1));c.setAttribute("r","10");
+ c.setAttribute("fill","#150f2e");c.setAttribute("stroke","rgba(167,139,250,.34)");c.setAttribute("stroke-width","1.2");
+ g.appendChild(c);beads.push(c);
+}
+var n=0,open=false;
+function setBead(k,on,gold){
+ beads[k].setAttribute("fill",on?(gold?"#fbbf24":"#a78bfa"):"#150f2e");
+ beads[k].setAttribute("stroke",on?(gold?"#fde9b8":"rgba(255,255,255,.55)"):"rgba(167,139,250,.34)");
+ halos[k].setAttribute("fill",gold?"#f59e0b":"#8b5cf6");
+ halos[k].setAttribute("opacity",on?"0.24":"0");
+}
+/* two rings out from the bead that was just marked, fading as they go */
+function wave(k){
+ var p=pos[k];
+ [[34,0.55,0.75],[48,0.30,1.0]].forEach(function(spec){
+  var c=document.createElementNS(NS,"circle");
+  c.setAttribute("cx",p[0].toFixed(1));c.setAttribute("cy",p[1].toFixed(1));
+  c.setAttribute("r","10");c.setAttribute("fill","none");c.setAttribute("stroke","#c4b5fd");
+  c.setAttribute("stroke-width",spec[0]>40?"1.1":"1.6");c.setAttribute("opacity",String(spec[1]));
+  var an=document.createElementNS(NS,"animate");
+  an.setAttribute("attributeName","r");an.setAttribute("from","10");an.setAttribute("to",String(spec[0]));
+  an.setAttribute("dur",spec[2]+"s");an.setAttribute("fill","freeze");
+  var ao=document.createElementNS(NS,"animate");
+  ao.setAttribute("attributeName","opacity");ao.setAttribute("from",String(spec[1]));ao.setAttribute("to","0");
+  ao.setAttribute("dur",spec[2]+"s");ao.setAttribute("fill","freeze");
+  c.appendChild(an);c.appendChild(ao);waves.appendChild(c);
+  setTimeout(function(){try{waves.removeChild(c)}catch(e){}},spec[2]*1000+120);
+ });
+}
+function tap(){
+ if(open)return;
+ if(n<N){
+  setBead(n,true,false);wave(n);n++;
+  try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}
+  return;
+ }
+ /* the eleventh: nothing new lights, the whole ring turns gold */
+ open=true;
+ for(var k=0;k<N;k++)setBead(k,true,true);
+ ph.textContent=SALAH;ph.className="bph gold";
+ try{if(navigator.vibrate)navigator.vibrate([18,40,26])}catch(e){}
+ window.__bootDone=1;
+ setTimeout(function(){try{if(window.bootOff)window.bootOff()}catch(e){}},620);
+}
+function onTap(e){if(e&&e.preventDefault)e.preventDefault();tap()}
+if(tapEl){tapEl.addEventListener("click",onTap);tapEl.addEventListener("touchstart",onTap,{passive:false})}
+ph.textContent=TASBIH;
+})();</script>
 <header id="hdr"></header>
 <div class="wrap" id="app"></div>
 <div id="tourbg"></div><div id="tourhl"></div>
@@ -1496,7 +1674,7 @@ function quiz(sid){
  }
  return h+`</div>`;
 }
-function stkAny(){const a=window.STK_ALL||[];if(a.length){window.__sb=window.__sb&&window.__sb.length?window.__sb:a.map((_,i)=>i).sort(()=>Math.random()-.5);return a[window.__sb.pop()]}const n=(window.STK&&STK.no)||[];return n.length?n[Math.floor(Math.random()*n.length)]:""}
+function stkAny(){try{if(window.__stkAllLoad)window.__stkAllLoad()}catch(e){}const a=window.STK_ALL||[];if(a.length){window.__sb=window.__sb&&window.__sb.length?window.__sb:a.map((_,i)=>i).sort(()=>Math.random()-.5);return a[window.__sb.pop()]}const n=(window.STK&&STK.no)||[];return n.length?n[Math.floor(Math.random()*n.length)]:""}
 window.stkAny=stkAny;
 function stkPick(ok){const a=(window.STK&&(ok?STK.yes:STK.no))||[];return a.length?a[Math.floor(Math.random()*a.length)]:""}
 window.stkPick=stkPick;
@@ -2093,8 +2271,17 @@ function planCardLast(){
   if(last!==plan){if(note)a.insertBefore(plan,note);else a.appendChild(plan)}
  }catch(e){}
 }
+/* The boot screen leaves as soon as a real screen is on the page. It is held for a beat so a fast
+   open does not flash it, and it fades rather than cutting. */
+window.__appPainted=0;
+function bootOff(){var b=document.getElementById("boot");if(!b||b.__off)return;
+ /* two conditions, in either order: the app has a screen behind this one, and he has finished
+    the eleven beads. Whichever lands last takes the boot screen away. */
+ if(!window.__bootDone||!window.__appPainted)return;
+ b.__off=1;b.className="out";
+ setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},380);}
 function render(){
- try{return renderInner()}catch(e){renderFallback(e)}
+ try{var r=renderInner();window.__appPainted=1;bootOff();return r}catch(e){renderFallback(e);window.__appPainted=1;bootOff()}
 }
 function renderFallback(e){
  try{console.error('render failed',e)}catch(_){}
@@ -2107,6 +2294,18 @@ function renderInner(){
  if(cur.startsWith("subj:")){picker(cur.slice(5));return}
  if(cur==="plan"){ goHome(); return; }
  headerSubj(cur);
+ /* A lecture the app has not read yet (the files load one at a time now, not all at launch):
+    ask for that one file, show a short line where the lecture will be, and let __lecOne redraw
+    the moment it lands. Without this the tab would draw an empty lecture from the manifest seed. */
+ var _lid=cur,_dl=DATA[_lid];
+ if(_dl&&_dl.lazy&&!(_dl.sections&&_dl.sections.length)){
+  try{if(window.__lecWant)window.__lecWant(_lid)}catch(e){}
+  app.innerHTML='<div class="card center" dir="rtl"><p class="small" id="lecmsg">بجهّز المحاضرة…</p></div>';
+  clearTimeout(window.__lecT);
+  window.__lecT=setTimeout(function(){var e=document.getElementById("lecmsg");
+   if(e&&typeof cur!=="undefined"&&cur===_lid&&DATA[_lid]&&DATA[_lid].lazy)e.textContent="مش قادر أحمّل المحاضرة. اتأكد من النت وجرب تاني.";},9000);
+  return;
+ }
  if(tab==="cards")tab="learn";let body="";
  if(tab==="learn")body=learn(cur);
  
@@ -4034,7 +4233,18 @@ jlNet();jlUpdate();
 </script>
 <script src="bossdef.js?v=1"></script>
 <script src="figs.js?v=2" defer></script>
-<script src="stickers.js" defer></script><script src="stickers-all-1.js" defer></script><script src="stickers-all-2.js" defer></script>
+<script src="stickers.js" defer></script><script>/* The 2.6 MB of celebration stickers used to be two script tags, so every cold open downloaded and
+ parsed them before the app was usable, for something only a right answer ever shows. They now
+ load once, after the app is up or the first time a sticker is asked for; until then stkAny()
+ falls back to the small sticker set in stickers.js, so nothing waits on them. */
+window.__stkAllLoad=function(){if(window.__stkP)return window.__stkP;
+ var a=["stickers-all-1.js","stickers-all-2.js"];
+ window.__stkP=a.reduce(function(p,s){return p.then(function(){return new Promise(function(r){
+  var t=document.createElement("script");t.src=s;t.async=true;t.onload=r;t.onerror=r;
+  (document.head||document.documentElement).appendChild(t);})})},Promise.resolve());
+ return window.__stkP;};
+if(window.requestIdleCallback)requestIdleCallback(function(){window.__stkAllLoad()},{timeout:5000});
+else setTimeout(window.__stkAllLoad,3000);</script>
 <script>/* broken or missing images (offline, a stale cache) must never leave a placeholder or alt
    text sitting on the screen: hide the element instead of showing a broken box. */
 document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"){t.style.display="none";t.setAttribute("data-broke","1")}},true);

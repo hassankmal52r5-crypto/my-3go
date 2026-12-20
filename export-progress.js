@@ -321,20 +321,8 @@
     } catch (e) {}
   }
 
-  var orig = window.render;
-  if (typeof orig === 'function' && !orig.__exportProg) {
-    var wrapped = function () {
-      try {
-        if (typeof cur !== 'undefined' && cur === 'export') { renderScreen(); return; }
-      } catch (e) {}
-      var r = orig.apply(this, arguments);
-      try { addCard(); } catch (e) {}
-      return r;
-    };
-    wrapped.__exportProg = 1;
-    window.render = wrapped;
-  }
+  /* No card on the home screen any more: he asked for it off the app entirely, and home opens
+     straight onto the subjects. The export screen and exportProgress() stay in the file so the
+     function still exists, but nothing puts it in his way. */
   addCss();
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { addCss(); addCard(); });
-  else addCard();
 })();
