@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0356",
- "note": "sem2-sect-1: the two drifted captions in sect1_a rewritten to their own pictures",
+ "build": "2026-12-20T0402",
+ "note": "placement pass: 65 figures removed that duplicate a properly-titled section, 6 kept as the only illustration of their subject",
  "count": 70,
  "files": [
   {
@@ -35,18 +35,18 @@
   },
   {
    "f": "s1-anat-b.js",
-   "h": "211d9c68f4",
-   "b": 5061725
+   "h": "79e12ff3bf",
+   "b": 4854934
   },
   {
    "f": "s1-anat.js",
-   "h": "5b08d0c072",
-   "b": 5928522
+   "h": "0037cb1346",
+   "b": 5737854
   },
   {
    "f": "s1-care-b.js",
-   "h": "9e6a93cd8c",
-   "b": 2486969
+   "h": "3518c58bc3",
+   "b": 2422661
   },
   {
    "f": "s1-care.js",
@@ -295,8 +295,8 @@
   },
   {
    "f": "sem2-prot-6.js",
-   "h": "57eae2690b",
-   "b": 1233026
+   "h": "9b8f6eb923",
+   "b": 1202891
   },
   {
    "f": "sem2-sect-1.js",
@@ -320,8 +320,8 @@
   },
   {
    "f": "sem2-sect-5.js",
-   "h": "3caba54ea0",
-   "b": 2358695
+   "h": "7fb261d944",
+   "b": 2106900
   },
   {
    "f": "sem2-tech-1.js",
@@ -330,13 +330,13 @@
   },
   {
    "f": "sem2-tech-2.js",
-   "h": "b34921d37b",
-   "b": 13142027
+   "h": "74aa7de014",
+   "b": 12866578
   },
   {
    "f": "sem2-tech-3.js",
-   "h": "faa4b8bec8",
-   "b": 17782609
+   "h": "9216a822bf",
+   "b": 15159378
   },
   {
    "f": "sem2-tech-4.js",
@@ -345,8 +345,8 @@
   },
   {
    "f": "sem2-tech-4b.js",
-   "h": "165a9e86cf",
-   "b": 11558588
+   "h": "176a0f3ca1",
+   "b": 10002219
   },
   {
    "f": "sw.js",
