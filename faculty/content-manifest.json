@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0256",
- "note": "s1-anat: 12 written captions replace the Lecture NN, slide NN references",
+ "build": "2026-12-20T0304",
+ "note": "s1-anat-b: the error-toast figure and the speaker-icon tile removed",
  "count": 70,
  "files": [
   {
@@ -35,8 +35,8 @@
   },
   {
    "f": "s1-anat-b.js",
-   "h": "2d07211c6e",
-   "b": 5307705
+   "h": "7e09912082",
+   "b": 5252145
   },
   {
    "f": "s1-anat.js",
