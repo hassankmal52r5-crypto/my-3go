@@ -17,10 +17,10 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-20T2345";
+const BUILD = "2026-12-20T2350";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
-const CORE = ["./", "index.html", "access.js?v=1", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
+const CORE = ["./", "index.html", "access.js?v=2", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
 const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "sim.js", "gate.js?v=1", "stickers.js", "stickers-all-1.js", "stickers-all-2.js", "extra.js?v=75", "planfix.js?v=7", "figs2.js", "clark.js", "review.js?v=1", , "summ.js", "notes-unified.js?v=34", "appextras.js", "lbloverlay.js", "figcaps.js?v=1", "export-progress.js", "tables.js", "tapfig.js", "tap.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
 // Cache each file on its own. addAll() is all-or-nothing: one failed fetch (a phone on a
 // flaky connection, a 26 MB app) killed the whole install and the new worker never activated,
@@ -158,7 +158,7 @@ const CREDIT = '<div id="hk-credit" style="display:block;text-align:center;font-
    worker's scope is never touched. */
 const GATE = '<style id="m3lock-css">html.m3lock body{visibility:hidden!important}</style>'
   + '<script id="m3lock-boot">try{if(!window.My3goNative&&!localStorage.getItem("m3go.acc"))document.documentElement.className+=" m3lock"}catch(e){}</script>'
-  + '<script src="' + new URL("access.js?v=1", self.registration.scope).href + '" defer></' + 'script>';
+  + '<script src="' + new URL("access.js?v=2", self.registration.scope).href + '" defer></' + 'script>';
 function isAppShellHtml(html) { return html.indexOf("lec/manifest.js") > -1; }
 const TAG = '<script src="figs2.js" defer></' + 'script>' + '<script src="extra.js" defer></' + 'script>' + '<script src="clark.js" defer></' + 'script>' + '<script src="summ.js" defer></' + 'script>';
 const GENTAG = '<script src="figs_gen1.js" defer></' + 'script><script src="figs_gen2.js" defer></' + 'script><script src="figs_gen3.js" defer></' + 'script><script src="figs_gen4.js" defer></' + 'script><script src="figs_gen5.js" defer></' + 'script><script src="figs_gen6.js" defer></' + 'script><script src="figs_gen7.js" defer></' + 'script><script src="figs_gen8.js" defer></' + 'script><script src="figs_gen9.js" defer></' + 'script><script src="figs_gen10.js" defer></' + 'script><script src="figs_gen11.js" defer></' + 'script><script src="figs_gen12.js" defer></' + 'script>' + '<script src="figs_gen13.js" defer></' + 'script><script src="figs_gen14.js" defer></' + 'script><script src="figs_gen15.js" defer></' + 'script><script src="figs_gen16.js" defer></' + 'script><script src="figs_gen17.js" defer></' + 'script><script src="figs_gen18.js" defer></' + 'script><script src="figs_gen19.js" defer></' + 'script><script src="figs_gen20.js" defer></' + 'script><script src="figs_gen21.js" defer></' + 'script><script src="figs_gen22.js" defer></' + 'script><script src="figs_gen23.js" defer></' + 'script><script src="figs_gen24.js" defer></' + 'script><script src="figs_gen25.js" defer></' + 'script><script src="figs_gen26.js" defer></' + 'script><script src="figs_gen27.js" defer></' + 'script><script src="figs_gen28.js" defer></' + 'script><script src="figs_gen29.js" defer></' + 'script><script src="figs_gen30.js" defer></' + 'script><script src="figs_gen31.js" defer></' + 'script><script src="figs_gen32.js" defer></' + 'script><script src="figs_gen33.js" defer></' + 'script>' + '<script src="tables.js?v=' + BUILD + '" defer></' + 'script>';

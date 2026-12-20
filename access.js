@@ -61,9 +61,13 @@
       b.innerHTML = '<p>' + T.sub + '</p>'
         + '<input id="m3gn" placeholder="اسمك" autocomplete="name">'
         + '<textarea id="m3gwhy" placeholder="مين حضرتك أو ليه محتاج التطبيق؟ (اختياري)"></textarea>'
-        + '<button id="m3gs">اطلب الدخول</button>';
-      b.querySelector("#m3gs").onclick = send;
-      b.querySelector("#m3gn").focus();
+        + '<button id="m3gs" disabled>اطلب الدخول</button>';
+      var ni = b.querySelector("#m3gn"), sb = b.querySelector("#m3gs");
+      // no name, no request: the button only works once there is something to identify him by
+      ni.oninput = function () { sb.disabled = ni.value.trim().length < 2; };
+      sb.onclick = send;
+      ni.focus();
+      ls(RQ, "");
     } else if (state === "wait") {
       b.innerHTML = '<p class="ok">تم إرسال الطلب ✅<br>مستني موافقة صاحب التطبيق. الصفحة هتفتح لوحدها أول ما يوافق.</p>';
     } else if (state === "denied") {
@@ -79,15 +83,15 @@
     var n = wrap.querySelector("#m3gn").value.trim();
     var why = wrap.querySelector("#m3gwhy").value.trim();
     var m = wrap.querySelector("#m3gm");
-    if (n.length < 2) { m.textContent = "اكتب اسمك الأول"; return; }
     var btn = wrap.querySelector("#m3gs");
+    if (n.length < 2) { m.textContent = "اكتب اسمك الأول"; btn.disabled = true; return; }
     btn.disabled = true; btn.textContent = "بيتبعت…";
     post("/req", { name: n, note: why, dev: dev(), app: APP }).then(function (r) {
       if (r && r.id) { ls(RQ, r.id); show("wait"); poll(); }
       else if (r && r.status === "approved" && r.tok) { unlock(r.tok); }
-      else { btn.disabled = false; btn.textContent = "اطلب الدخول"; m.textContent = "حصلت مشكلة، جرب تاني"; }
+      else { btn.disabled = wrap.querySelector("#m3gn").value.trim().length < 2; btn.textContent = "اطلب الدخول"; m.textContent = "حصلت مشكلة، جرب تاني"; }
     }).catch(function () {
-      btn.disabled = false; btn.textContent = "اطلب الدخول"; m.textContent = "مش قادر أوصل للسيرفر";
+      btn.disabled = wrap.querySelector("#m3gn").value.trim().length < 2; btn.textContent = "اطلب الدخول"; m.textContent = "مش قادر أوصل للسيرفر";
     });
   }
 
@@ -102,6 +106,7 @@
           if (!r) return;
           if (r.status === "approved" && r.tok) { clearInterval(timer); unlock(r.tok); }
           else if (r.status === "denied") { clearInterval(timer); show("denied"); }
+          else if (r.status !== "pending") { clearInterval(timer); ls(RQ, ""); show("form"); }
         }).catch(function () {});
     }, 4000);
   }
@@ -119,15 +124,36 @@
     }
   }
 
+  /* a request id in storage is a claim, not a fact: ask the server before telling anyone
+     their request was sent, and never open on a token the server has since revoked */
+  function resume() {
+    var rid = ls(RQ);
+    if (!rid) { show("form"); return; }
+    fetch(API + "/req/" + encodeURIComponent(rid) + "?dev=" + encodeURIComponent(dev()))
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (r && r.status === "pending") { show("wait"); poll(); return; }
+        if (r && r.status === "denied") { show("denied"); return; }
+        if (r && r.status === "approved" && r.tok) {
+          post("/check", { tok: r.tok, dev: dev() }).then(function (c) {
+            if (c && c.status === "ok") { unlock(r.tok); return; }
+            ls(RQ, ""); show("form");
+          }).catch(function () { ls(RQ, ""); show("form"); });
+          return;
+        }
+        ls(RQ, ""); show("form");
+      })
+      .catch(function () { show("offline"); });
+  }
+
   var tok = ls(TK);
   if (tok) {
     // already approved on this browser: open straight away (offline included), verify quietly
     post("/check", { tok: tok, dev: dev() }).then(function (r) {
-      if (r && r.status === "no") { ls(TK, ""); host.className += " m3lock"; show("form"); }
+      if (r && r.status === "no") { ls(TK, ""); host.className += " m3lock"; resume(); }
     }).catch(function () {});
   } else {
     if (host.className.indexOf("m3lock") < 0) host.className += " m3lock";
-    var rid = ls(RQ);
-    if (rid) { show("wait"); poll(); } else { show("form"); }
+    resume();
   }
 })();
