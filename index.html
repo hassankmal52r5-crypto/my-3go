@@ -6,26 +6,36 @@
    painted and it stays until the app has a screen to show. Before this, a cold open was a blank
    light page (or the service worker's "Preparing your lectures..." mask) for as long as the shell
    and the lecture files took. Nothing here waits on a script, a font or a network request. */
-#boot{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 32px 96px;
+#boot{position:fixed;inset:0;z-index:2147483647;display:block;padding:0;
  background-color:#0a0818;
  background-image:radial-gradient(115% 50% at 50% -6%,rgba(124,58,237,.55) 0%,rgba(37,99,235,.18) 40%,rgba(10,8,24,0) 74%),radial-gradient(70% 32% at 50% 52%,rgba(139,92,246,.16) 0%,rgba(10,8,24,0) 72%),radial-gradient(80% 34% at 50% 110%,rgba(56,189,248,.10) 0%,rgba(10,8,24,0) 70%),linear-gradient(180deg,#120a2c 0%,#0c0820 52%,#0a0818 100%);
  color:#efeaff;font-family:-apple-system,'Segoe UI',Roboto,'Noto Sans Arabic',sans-serif;transition:opacity .32s ease}
 #boot.out{opacity:0}
-#boot .bt{display:flex;flex-direction:column;align-items:center;gap:15px;direction:ltr}
+#boot .bt{position:absolute;top:46px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:11px;direction:ltr}
 #boot .bn{font-size:34px;font-weight:600;letter-spacing:1px;color:#f8f5ff;text-shadow:0 0 14px rgba(167,139,250,.50),0 0 40px rgba(99,102,241,.34),0 0 80px rgba(124,58,237,.22)}
 #boot .bn b{font-weight:600;color:#cbbcff;text-shadow:0 0 16px rgba(167,139,250,.85),0 0 48px rgba(99,102,241,.5)}
 #boot .br{width:58px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(139,92,246,0),#a78bfa 35%,#60a5fa 65%,rgba(96,165,250,0));box-shadow:0 0 12px rgba(167,139,250,.9),0 0 28px rgba(99,102,241,.55)}
 #boot .bs{font-size:10.5px;letter-spacing:3.6px;text-transform:uppercase;color:#9d96bd;direction:ltr}
-#boot .bd{margin-top:34px;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',serif;font-size:22px;line-height:1.7;text-align:center;color:#ded6ff;max-width:330px;text-wrap:balance;text-shadow:0 0 14px rgba(167,139,250,.30)}
-#boot .bm{margin-top:22px;line-height:0}
+#boot .bd{position:absolute;bottom:calc(50% + 118px);left:24px;right:24px;margin:0;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',serif;font-size:19px;line-height:1.6;text-align:center;color:#ded6ff;text-wrap:balance;text-shadow:0 0 14px rgba(167,139,250,.30)}
+#boot .bm{margin:0;line-height:0}
+#bfx{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+#bfx .rip{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;
+ border:2px solid #c4b5fd;box-shadow:0 0 10px rgba(196,181,253,.75);
+ animation:ripx .4s cubic-bezier(.2,.7,.3,1) forwards}
+#bfx .rip.b{width:52px;height:52px;margin:-26px 0 0 -26px;border-width:2px;animation-duration:.5s;animation-delay:.05s;opacity:.85}
+#bfx .core{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;
+ background:radial-gradient(circle,rgba(237,233,254,.95) 0%,rgba(196,181,253,.55) 45%,rgba(167,139,250,0) 70%);
+ animation:ripx2 .3s ease-out forwards}
+@keyframes ripx{0%{transform:scale(.25);opacity:1}70%{opacity:.6}100%{transform:scale(1);opacity:0}}
+@keyframes ripx2{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
 #beads{display:block;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #bbeads circle{transition:fill .18s ease,stroke .18s ease,opacity .18s ease}
 #bbeads circle.next{animation:bbreath 1.7s ease-in-out infinite}
 @keyframes bbreath{0%,100%{opacity:.28}50%{opacity:.95}}
-#boot .bph{margin-top:22px;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',serif;font-size:23px;line-height:1.6;text-align:center;color:#f4f0ff;transition:color .35s ease,text-shadow .35s ease;text-shadow:0 0 2px rgba(255,255,255,.18),0 0 18px rgba(167,139,250,.42),0 0 44px rgba(124,58,237,.30)}
+#boot .bph{position:absolute;top:calc(50% + 132px);left:18px;right:18px;margin:0;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',serif;font-size:22px;line-height:1.55;text-align:center;color:#f4f0ff;transition:color .35s ease,text-shadow .35s ease;text-shadow:0 0 2px rgba(255,255,255,.18),0 0 18px rgba(167,139,250,.42),0 0 44px rgba(124,58,237,.30)}
 #boot .bph.gold{color:#fde9b8;text-shadow:0 0 2px rgba(255,255,255,.20),0 0 18px rgba(251,191,36,.45),0 0 44px rgba(245,158,11,.30)}
 #boot .bhi{margin-top:12px;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',serif;font-size:12.5px;color:#8f88ad;letter-spacing:.3px}
-#boot .bb{position:absolute;bottom:52px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:18px}
+#boot .bb{position:absolute;bottom:40px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:14px}
 #boot .bp{width:118px;height:2px;border-radius:2px;background:rgba(167,139,250,.16);overflow:hidden;position:relative}
 #boot .bp i{position:absolute;top:0;bottom:0;width:38%;border-radius:2px;background:linear-gradient(90deg,#8b5cf6,#60a5fa);box-shadow:0 0 10px rgba(139,92,246,.95),0 0 24px rgba(96,165,250,.55);animation:bootrun 1.5s ease-in-out infinite}
 @keyframes bootrun{0%{left:-40%}100%{left:100%}}
@@ -997,15 +1007,8 @@ html.gate-wait #hdr,html.gate-wait #app{visibility:hidden}
 <div id="boot">
 <div class="bt"><div class="bn">My <b>3go</b></div><div class="br"></div><div class="bs">Semester 1 · Radiography</div></div>
 <div class="bd" id="bootdua">اللهم لا سهل إلا ما جعلته سهلاً</div>
-<div class="bm"><svg id="beads" viewBox="0 0 240 296" width="240" height="296" aria-label="المسبحة: دوس في النص">
-<defs><filter id="bsoft" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="6"/></filter></defs>
-<circle cx="120" cy="118" r="92" fill="none" stroke="rgba(167,139,250,.16)" stroke-width="1.5"/>
-<g id="bglow" pointer-events="none"></g><g id="bbeads" pointer-events="none"></g><g id="bwaves" pointer-events="none"></g>
-<circle id="btap" cx="120" cy="118" r="52" fill="rgba(167,139,250,0.001)" stroke="none" style="cursor:pointer"/>
-<path d="M120 210 v20" stroke="rgba(167,139,250,.40)" stroke-width="1.4" pointer-events="none"/>
-<ellipse cx="120" cy="240" rx="6.5" ry="10.5" fill="#d7ccff" opacity=".55" pointer-events="none"/>
-<path d="M113 254 q-3 8 -4 18M120 254 q0 8 0 18M127 254 q3 8 4 18" stroke="rgba(203,188,255,.28)" stroke-width="1.3" fill="none" pointer-events="none"/>
-</svg></div>
+<div id="bfx" aria-hidden="true"></div>
+<div class="bm"><svg id="beads" aria-hidden="true"><defs><filter id="bsoft" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="6"/></filter></defs><g id="bbeads"></g><g id="btassel"></g></svg></div>
 <div class="bph" id="bootphrase">سبحان الله وبحمده</div>
 <div class="bb"><div class="bp"><i></i></div><div class="bf">Faculty of Radiography</div></div></div>
 <script id="boot-lines">/* one line per open, never the same one twice in a row: the pick is remembered, so the next
@@ -1016,72 +1019,101 @@ var n=0;do{n=Math.floor(Math.random()*P.length)}while(P.length>1&&n===p);
 try{localStorage.setItem("m3go.dua",String(n))}catch(e){}
 window.__BOOT0=Date.now();
 var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</script>
-<script id="boot-misbaha">/* The misbaha gate: ten beads for ten «سبحان الله وبحمده», and an eleventh press that turns
-   all ten gold and is the salah. He taps the middle of the ring, never the beads - the beads only
-   show what is done. Each press lights the next bead and sends two rings outward from it; the ring
-   is the count, there is no number anywhere. The app loads behind this screen and opens on the
-   eleventh press. */
+<script id="boot-misbaha">/* The misbaha gate, assembled by his taps.
+   The screen opens with nothing of the misbaha on it. Every tap anywhere sends a ripple out from
+   the finger and spawns a bead there; the bead flies to the exact centre of the screen, pauses,
+   then drops into its slot in the ring. Ten taps and the ring is whole. The eleventh turns all ten
+   gold and is the salah, then the app opens. Nothing is pre-drawn: no outline, no ghost slot. */
 (function(){
-var NS="http://www.w3.org/2000/svg",N=10,CX=120,CY=118,R=92;
-var g=document.getElementById("bbeads"),glow=document.getElementById("bglow"),waves=document.getElementById("bwaves"),
- tapEl=document.getElementById("btap"),ph=document.getElementById("bootphrase");
-if(!g)return;
+var NS="http://www.w3.org/2000/svg",N=10;
+var boot=document.getElementById("boot"),svg=document.getElementById("beads"),
+    gBeads=document.getElementById("bbeads"),gWaves=document.getElementById("bfx"),gTassel=document.getElementById("btassel"),
+    ph=document.getElementById("bootphrase");
+if(!boot||!svg||!gBeads)return;
 var TASBIH="سبحان الله وبحمده",SALAH="اللهم صل وسلم على سيدنا محمد";
-var beads=[],halos=[],pos=[],i=0;
-for(;i<N;i++){
- var a=(-90+i*360/N)*Math.PI/180,x=CX+R*Math.cos(a),y=CY+R*Math.sin(a);
- pos.push([x,y]);
- var h=document.createElementNS(NS,"circle");
- h.setAttribute("cx",x.toFixed(1));h.setAttribute("cy",y.toFixed(1));h.setAttribute("r","19");
- h.setAttribute("fill","#8b5cf6");h.setAttribute("opacity","0");h.setAttribute("filter","url(#bsoft)");
- glow.appendChild(h);halos.push(h);
- var c=document.createElementNS(NS,"circle");
- c.setAttribute("cx",x.toFixed(1));c.setAttribute("cy",y.toFixed(1));c.setAttribute("r","10");
- c.setAttribute("fill","#150f2e");c.setAttribute("stroke","rgba(167,139,250,.34)");c.setAttribute("stroke-width","1.2");
- g.appendChild(c);beads.push(c);
+var W=window.innerWidth,H=window.innerHeight,CX=W/2,CY=H*0.5,R=Math.min(92,W*0.235);
+var slots=[],i=0;
+for(;i<N;i++){var a=(-90+i*360/N)*Math.PI/180;slots.push([CX+R*Math.cos(a),CY+R*Math.sin(a)])}
+function fit(){W=window.innerWidth;H=window.innerHeight;CX=W/2;CY=H*0.5;R=Math.min(92,W*0.235);
+ svg.setAttribute("viewBox","0 0 "+W+" "+H);
+ svg.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1";
+ slots=[];for(var k=0;k<N;k++){var an=(-90+k*360/N)*Math.PI/180;slots.push([CX+R*Math.cos(an),CY+R*Math.sin(an)])}}
+fit();window.addEventListener("resize",fit);
+
+function el(n,at){var c=document.createElementNS(NS,n);for(var k in at)c.setAttribute(k,at[k]);return c}
+
+/* the ripple: two thick rings and a bright core, all from the point he pressed */
+function ripple(x,y){
+ var core=document.createElement("div");core.className="core";
+ core.style.left=x+"px";core.style.top=y+"px";gWaves.appendChild(core);
+ var r1=document.createElement("div");r1.className="rip";
+ r1.style.left=x+"px";r1.style.top=y+"px";gWaves.appendChild(r1);
+ var r2=document.createElement("div");r2.className="rip b";
+ r2.style.left=x+"px";r2.style.top=y+"px";gWaves.appendChild(r2);
+ setTimeout(function(){[core,r1,r2].forEach(function(e){try{gWaves.removeChild(e)}catch(x){}})},700);
 }
-var n=0,open=false;
-function setBead(k,on,gold){
- beads[k].setAttribute("fill",on?(gold?"#fbbf24":"#a78bfa"):"#150f2e");
- beads[k].setAttribute("stroke",on?(gold?"#fde9b8":"rgba(255,255,255,.55)"):"rgba(167,139,250,.34)");
- halos[k].setAttribute("fill",gold?"#f59e0b":"#8b5cf6");
- halos[k].setAttribute("opacity",on?"0.24":"0");
+
+var beads=[],n=0,busy=false,open=false;
+function tassel(){
+ if(gTassel.childNodes.length)return;
+ var b=slots[5]||[CX,CY+R];
+ gTassel.appendChild(el("path",{d:"M"+b[0]+" "+(b[1]+9)+" v8",stroke:"rgba(167,139,250,.40)","stroke-width":1.4}));
+ gTassel.appendChild(el("ellipse",{cx:b[0],cy:b[1]+19,rx:4.5,ry:6,fill:"#d7ccff",opacity:.5}));
+ gTassel.appendChild(el("path",{d:"M"+(b[0]-4)+" "+(b[1]+26)+" q-2 5 -3 9M"+b[0]+" "+(b[1]+26)+" q0 5 0 9M"+(b[0]+4)+" "+(b[1]+26)+" q2 5 3 9",
+  stroke:"rgba(203,188,255,.26)","stroke-width":1.2,fill:"none"}));
 }
-/* two rings out from the bead that was just marked, fading as they go */
-function wave(k){
- var p=pos[k];
- [[34,0.55,0.75],[48,0.30,1.0]].forEach(function(spec){
-  var c=document.createElementNS(NS,"circle");
-  c.setAttribute("cx",p[0].toFixed(1));c.setAttribute("cy",p[1].toFixed(1));
-  c.setAttribute("r","10");c.setAttribute("fill","none");c.setAttribute("stroke","#c4b5fd");
-  c.setAttribute("stroke-width",spec[0]>40?"1.1":"1.6");c.setAttribute("opacity",String(spec[1]));
-  var an=document.createElementNS(NS,"animate");
-  an.setAttribute("attributeName","r");an.setAttribute("from","10");an.setAttribute("to",String(spec[0]));
-  an.setAttribute("dur",spec[2]+"s");an.setAttribute("fill","freeze");
-  var ao=document.createElementNS(NS,"animate");
-  ao.setAttribute("attributeName","opacity");ao.setAttribute("from",String(spec[1]));ao.setAttribute("to","0");
-  ao.setAttribute("dur",spec[2]+"s");ao.setAttribute("fill","freeze");
-  c.appendChild(an);c.appendChild(ao);waves.appendChild(c);
-  setTimeout(function(){try{waves.removeChild(c)}catch(e){}},spec[2]*1000+120);
- });
+
+function spawn(x,y){
+ var k=n;
+ var c=el("circle",{cx:0,cy:0,r:10,fill:"#a78bfa",stroke:"rgba(255,255,255,.55)","stroke-width":1,
+  opacity:0,style:"transform:translate("+x+"px,"+y+"px);transition:transform .26s cubic-bezier(.4,0,.2,1),opacity .12s ease"});
+ gBeads.appendChild(c);beads.push(c);
+ var halo=el("circle",{cx:0,cy:0,r:19,fill:"#8b5cf6",opacity:0,filter:"url(#bsoft)",
+  style:"transform:translate("+x+"px,"+y+"px);transition:transform .26s cubic-bezier(.4,0,.2,1),opacity .2s ease"});
+ gBeads.appendChild(halo);
+ requestAnimationFrame(function(){c.setAttribute("opacity","1")});
+ /* move one: from the finger to the exact centre, then it pauses there */
+ setTimeout(function(){
+  var t="translate("+CX+"px,"+CY+"px)";
+  c.style.transform=t;halo.style.transform=t;
+ },120);
+ /* move two: the drop into its slot, after the pause */
+ setTimeout(function(){
+  var sl=slots[k];
+  var t2="translate("+sl[0]+"px,"+sl[1]+"px)";
+  c.style.transform=t2;halo.style.transform=t2;
+  halo.setAttribute("opacity","0.22");
+ },120+260+170);
+ setTimeout(function(){
+  n=k+1;busy=false;
+  if(n===N)tassel();
+  if(n===N){/* the ring is whole; the eleventh press is the salah */}
+ },120+260+170+240);
 }
-function tap(){
- if(open)return;
- if(n<N){
-  setBead(n,true,false);wave(n);n++;
-  try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}
-  return;
- }
- /* the eleventh: nothing new lights, the whole ring turns gold */
+function finish(){
  open=true;
- for(var k=0;k<N;k++)setBead(k,true,true);
+ for(var k=0;k<N;k++){beads[k].setAttribute("fill","#fbbf24");beads[k].setAttribute("stroke","#fde9b8");
+  var h=gBeads.children[k*2+1];if(h){h.setAttribute("fill","#f59e0b");h.setAttribute("opacity","0.30")}}
  ph.textContent=SALAH;ph.className="bph gold";
  try{if(navigator.vibrate)navigator.vibrate([18,40,26])}catch(e){}
  window.__bootDone=1;
  setTimeout(function(){try{if(window.bootOff)window.bootOff()}catch(e){}},620);
 }
-function onTap(e){if(e&&e.preventDefault)e.preventDefault();tap()}
-if(tapEl){tapEl.addEventListener("click",onTap);tapEl.addEventListener("touchstart",onTap,{passive:false})}
+function tap(ev){
+ if(open)return;
+ var x,y;
+ if(ev&&ev.touches&&ev.touches[0]){x=ev.touches[0].clientX;y=ev.touches[0].clientY}
+ else if(ev&&typeof ev.clientX==="number"&&(ev.clientX||ev.clientY)){x=ev.clientX;y=ev.clientY}
+ else {x=CX;y=CY}
+ if(ev&&ev.preventDefault)ev.preventDefault();
+ ripple(x,y);
+ try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}
+ if(n<N){if(busy)return;busy=true;spawn(x,y);return}
+ if(busy)return;
+ finish();
+}
+boot.addEventListener("click",tap);
+boot.addEventListener("touchstart",tap,{passive:false});
 ph.textContent=TASBIH;
 })();</script>
 <header id="hdr"></header>
