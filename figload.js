@@ -20,6 +20,7 @@
    Both clear themselves the moment the value arrives. */
 (function () {
   var STATE = {};          // pack -> "loading" | "done" | "fail"
+  var AUTOTRY = {};        // pack/lecture -> how many times a failure has been retried on its own
   /* A pack the page already put in the DOM as a script tag - the injected gen tags do this at
      launch - has already been fetched and executed by the browser. Loading it again is a second
      fetch and a second execution of the same bytes for nothing. No scan, no extra read: the tag
@@ -90,7 +91,20 @@
          here, on the load event, rather than on a timer that may fire before or after the render */
       try { if (window.__upgradeCodeCards) window.__upgradeCodeCards(); } catch (e) {}
       paint(); };
-    s.onerror = function () { STATE[name] = 'fail'; paint(); };
+    s.onerror = function () { STATE[name] = 'fail'; paint();
+      /* a pack that errors once must not stay failed for the whole session: on a phone busy with
+         an update the first fetch often loses. Three silent tries, then the manual button. */
+      AUTOTRY[name] = (AUTOTRY[name] || 0) + 1;
+      if (AUTOTRY[name] > 3) return;
+      var wait = AUTOTRY[name] === 1 ? 1500 : (AUTOTRY[name] === 2 ? 5000 : 12000);
+      setTimeout(function () {
+        if (STATE[name] !== 'fail') return;
+        delete STATE[name];
+        BUST++;                      /* a retry must be a different URL */
+        try { load(name); } catch (e) {}
+        paint();
+      }, wait);
+    };
     (document.head || document.documentElement).appendChild(s);
     return 'loading';
   }
@@ -264,6 +278,18 @@
       if (!lid) return;
       var ps = packsFor(lid);
       for (var i = 0; i < ps.length; i++) if (STATE[ps[i]] === 'loading') { paint(); return; }
+      /* every pack has settled, yet a slot still shows the failed box: ask again on its own,
+         once after three seconds and once after twenty, then leave it to the button */
+      if (document.querySelector('.pic.figfailed') && !AUTOTRY[lid + ':pending']) {
+        AUTOTRY[lid] = (AUTOTRY[lid] || 0) + 1;
+        if (AUTOTRY[lid] <= 2) {
+          AUTOTRY[lid + ':pending'] = 1;
+          setTimeout(function () {
+            delete AUTOTRY[lid + ':pending'];
+            try { if (document.querySelector('.pic.figfailed')) retry(lid); } catch (e) {}
+          }, AUTOTRY[lid] === 1 ? 3000 : 20000);
+        }
+      }
     } catch (e) {}
   }, 1000);
 

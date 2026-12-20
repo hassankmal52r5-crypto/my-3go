@@ -827,6 +827,11 @@ table.artbl,table.tbl{border-radius:10px;overflow:hidden}
 .figimg{position:relative}
 .figimg .lbl-ar{display:none}.show-ar .figimg .lbl-en{display:none}.show-ar .figimg .lbl-ar{display:inline}
 .show-ar table.artbl{direction:rtl}
+/* night mode: the lecture tables carry an inline color:#1e1b4b, right on the light card and
+   invisible on the night card. The header cells keep the dark text: their own background is
+   the yellow one. */
+[data-theme="night"] .artbl,[data-theme="night"] .artbl td,[data-theme="night"] table.tbl,[data-theme="night"] table.tbl td,[data-theme="night"] table.slidetbl,[data-theme="night"] table.slidetbl td{color:#e9e6fb !important}
+[data-theme="night"] .artbl th,[data-theme="night"] table.tbl th,[data-theme="night"] table.slidetbl th{color:#1e1b4b !important}
 /* a card that ships a separate drawing per language: one shown at a time, same toggle */
 .fig-ar{display:none}.show-ar .fig-en{display:none}.show-ar .fig-ar{display:block}
 .blk .arb:empty{display:none}.show-ar .lblov .lbl-en{display:none}.show-ar .lblov .lbl-ar{display:inline}
