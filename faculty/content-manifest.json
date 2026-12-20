@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0931",
- "note": "s1-elec: inline mathematics moved out of running text into its own left-to-right blocks (elec1-8), and the four slide-screenshot figures in elec1_cells/elec1_resistor cropped to the symbol with the baked-in words removed",
+ "build": "2026-12-20T0938",
+ "note": "s1-elec: inline mathematics moved into left-to-right blocks and four slide-screenshot figures cropped to the symbol; sw.js BUILD bumped so the new lecture lands on the first open instead of the one after",
  "count": 70,
  "files": [
   {
@@ -350,7 +350,7 @@
   },
   {
    "f": "sw.js",
-   "h": "91e52e7653",
+   "h": "d09ef273fe",
    "b": 11565
   }
  ]
