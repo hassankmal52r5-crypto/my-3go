@@ -175,14 +175,18 @@ async function main() {
   const t0 = Date.now();
   await S('Page.navigate', { url: base + 'index.html?gate=' + Date.now() });
   // every lecture the manifest lists, in memory
+  /* Lectures arrive one file at a time now, on the first open, so "every lecture is in memory" is a
+     state the app never reaches: waiting for it is waiting forever. What the gate needs before it
+     starts is the shell - the manifest, DATA and a page that is no longer behind the boot screen -
+     and then each lecture it opens waits for its own file inside __gateLecture. */
   let ready = false;
   for (let i = 0; i < Math.ceil(TIMEOUT / 250); i++) {
-    ready = await ev("(function(){try{return !!(typeof DATA!=='undefined'&&window.__LEC_STATE&&window.__LEC_STATE.missing&&window.__LEC_STATE.missing.length===0)}catch(e){return false}})()");
+    ready = await ev("(function(){try{return !!(typeof DATA!=='undefined'&&window.__LEC_MANIFEST&&(window.__LEC_MANIFEST.lectures||[]).length&&document.readyState==='complete'&&!document.documentElement.hasAttribute('data-booting'))}catch(e){return false}})()");
     if (ready) break;
     await new Promise(r => setTimeout(r, 250));
   }
   if (!ready) {
-    console.error('gate: the site never finished loading its lectures');
+    console.error('gate: the app shell never came up');
     process.exit(2);
   }
   const lectures = await ev("JSON.stringify((window.__LEC_MANIFEST&&window.__LEC_MANIFEST.lectures||[]).map(function(l){return l.id}))");

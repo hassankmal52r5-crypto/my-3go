@@ -1,11 +1,12 @@
 {
- "build": "2026-12-19T1734",
+ "build": "2026-12-20T2130",
  "files": [
   "index.html",
   "sw.js",
   "build.json",
   "lec/manifest.js",
   "manifest.webmanifest",
+  "access.js",
   "sc.js",
   "lec/loader.js",
   "bossdef.js",
@@ -28,20 +29,13 @@
   "planv5.js",
   "sim.js",
   "gate.js",
+  "review.js",
+  "cumul.js",
   "icon-192.png",
   "icon-512.png",
   "apple-touch-icon.png",
   "favicon-32.png",
   "icon-quiz-192.png"
  ],
- "skipped": [
-  {
-   "file": "stickers-all-1.js",
-   "bytes": 1254779
-  },
-  {
-   "file": "stickers-all-2.js",
-   "bytes": 1341319
-  }
- ]
+ "skipped": []
 }

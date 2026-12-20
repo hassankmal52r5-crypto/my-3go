@@ -74,6 +74,19 @@
   window.__gateLecture = async function (sid, lang) {
     try {
       if (typeof S !== 'undefined') { S.unlockAll = 1; if (!S.lang) S.lang = {}; }
+      /* A lecture's file is fetched the first time it is opened. Open it the way the app opens it,
+         and wait for that one lecture rather than for all of them: DATA holds a stub until then, and
+         auditing a stub would fail the gate on a lecture that is perfectly fine. */
+      if (!(DATA[sid] && DATA[sid].sections && DATA[sid].sections.length)) {
+        try { window.goLec(sid, 'learn'); } catch (e) {}
+        for (var w = 0; w < 120; w++) {
+          if (DATA[sid] && DATA[sid].sections && DATA[sid].sections.length) break;
+          await new Promise(function (r) { setTimeout(r, 100); });
+        }
+      }
+      if (!(DATA[sid] && DATA[sid].sections && DATA[sid].sections.length)) {
+        return JSON.stringify([{ check: 'load', sec: '', el: '', detail: 'the lecture file never arrived', text: '' }]);
+      }
       if (lang === 'ar') {
         (DATA[sid].sections || []).forEach(function (s) { S.lang[s.id] = true; });
       } else {
