@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0241",
- "note": "S3+S2 sweep batch 2: duplicates, slide and page-scan deletions plus label corrections across 23 files",
+ "build": "2026-12-20T0244",
+ "note": "l22_exposure: Arabic type labels normalised to the bare vocabulary term",
  "count": 70,
  "files": [
   {
@@ -60,8 +60,8 @@
   },
   {
    "f": "s1-fund-b.js",
-   "h": "662a6d72fc",
-   "b": 7212241
+   "h": "0b3ec9277c",
+   "b": 7211688
   },
   {
    "f": "s1-fund.js",
