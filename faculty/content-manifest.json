@@ -1,6 +1,6 @@
 {
  "build": "2026-12-20T0251",
- "note": "sem2-tech-3: 58 Arabic type labels corrected against the images",
+ "note": "sem2-tech-2: 33 Arabic type labels corrected; tech-2 and tech-3 label batch now 91 corrections",
  "count": 70,
  "files": [
   {
@@ -330,8 +330,8 @@
   },
   {
    "f": "sem2-tech-2.js",
-   "h": "e873bb4865",
-   "b": 13132768
+   "h": "aba9c28690",
+   "b": 13132519
   },
   {
    "f": "sem2-tech-3.js",
