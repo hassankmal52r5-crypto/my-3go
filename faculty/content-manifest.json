@@ -1,6 +1,6 @@
 {
- "build": "2026-12-19T2357",
- "note": "tech2_59 and tech2_60: answer lines restored from Lec6-3 (Developer Spots p28, Water spot p29/p23), same shape as tech2_56-58",
+ "build": "2026-12-20T0220",
+ "note": "tech-2 first batch: two slide-template strips out of tech5_1 and tech5_3, tech5_1 now text-only with its orphan caption gone",
  "count": 79,
  "files": [
   {
@@ -370,8 +370,8 @@
   },
   {
    "f": "sem2-tech-2.js",
-   "h": "173a844db2",
-   "b": 13173910
+   "h": "e873bb4865",
+   "b": 13132768
   },
   {
    "f": "sem2-tech-3.js",
