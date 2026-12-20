@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0252",
- "note": "sem2-tech-1: 7 Arabic type labels corrected; all four technique files closed [probe]",
+ "build": "2026-12-20T0256",
+ "note": "s1-anat: 12 written captions replace the Lecture NN, slide NN references",
  "count": 70,
  "files": [
   {
@@ -40,8 +40,8 @@
   },
   {
    "f": "s1-anat.js",
-   "h": "7740821a76",
-   "b": 5926576
+   "h": "5b08d0c072",
+   "b": 5928522
   },
   {
    "f": "s1-care-b.js",
