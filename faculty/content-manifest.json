@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0244",
- "note": "l22_exposure: Arabic type labels normalised to the bare vocabulary term",
+ "build": "2026-12-20T0246",
+ "note": "18 written captions applied to s1-physio-b, 16-sem2-path2-1 and sem2-path2-4",
  "count": 70,
  "files": [
   {
@@ -10,8 +10,8 @@
   },
   {
    "f": "16-sem2-path2-1.js",
-   "h": "9a1fa04d0a",
-   "b": 1134292
+   "h": "cb4b5f4403",
+   "b": 1136917
   },
   {
    "f": "17-sem2-path2-2.js",
@@ -160,8 +160,8 @@
   },
   {
    "f": "s1-physio-b.js",
-   "h": "576c862ff8",
-   "b": 552276
+   "h": "960c26f1be",
+   "b": 553438
   },
   {
    "f": "s1-physio.js",
@@ -205,8 +205,8 @@
   },
   {
    "f": "sem2-path2-4.js",
-   "h": "55d6643739",
-   "b": 312734
+   "h": "b0fab36e8c",
+   "b": 312959
   },
   {
    "f": "sem2-phys-01.js",
