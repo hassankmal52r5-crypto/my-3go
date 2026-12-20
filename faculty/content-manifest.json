@@ -1,6 +1,6 @@
 {
  "build": "2026-12-20T0329",
- "note": "structural fixes: 2 empty sections dropped, 3 dangling figure references rewritten, 3 empty figure slots removed",
+ "note": "s1-anat-b: 6 figures removed from the sinus and urinary sections, none relocated",
  "count": 70,
  "files": [
   {
@@ -35,8 +35,8 @@
   },
   {
    "f": "s1-anat-b.js",
-   "h": "7e09912082",
-   "b": 5252145
+   "h": "211d9c68f4",
+   "b": 5061725
   },
   {
    "f": "s1-anat.js",
