@@ -355,7 +355,12 @@
       '</div><div class="cr-bar"><i style="width:' + p + '%"></i></div></div>';
   }
 
-  function optHtml(o, i, chosen, correct, locked) {
+  /* The sitting shuffles the options once, when it is built, and stores that order in key.ord with
+     the correct answer as a position in it (key.a). So the screen has to draw option i as
+     o[ord[i]]: i, key.a, s.ans and the wx lookup are all positions in the shuffled order, and the
+     original index is only ever ord[i]. Drawing o[i] here marks whichever original option happens to
+     sit at the shuffled correct position — the wrong answer marked right. */
+  function optHtml(o, ord, i, chosen, correct, locked) {
     var c = "cr-opt";
     if (locked) {
       if (i === correct) c += " ok";
@@ -363,7 +368,7 @@
       else c += " gone";
     }
     return '<button class="' + c + '" ' + (locked ? "disabled" : "") + ' data-i="' + i + '">' +
-      '<span class="cr-l">' + "ABCD"[i] + '</span><span>' + o[i] + '</span></button>';
+      '<span class="cr-l">' + "ABCD"[i] + '</span><span>' + o[ord[i]] + '</span></button>';
   }
 
   function runView(s) {
@@ -371,15 +376,21 @@
     if (!q) return '<div class="cr-body"><div class="cr-fb bad">السؤال ده مش موجود في المحاضرة دلوقتي.</div></div>';
     var chosen = typeof s.ans[s.i] === "number" ? s.ans[s.i] : null;
     var locked = chosen !== null;
+    /* a sitting saved before an app update can carry an order that no longer fits the question;
+       then the question is drawn in its own order and the answer is read the same way, so the
+       screen and the marking still agree */
+    var ord = (key.ord && key.ord.length === q.o.length) ? key.ord : null;
+    var ansAt = ord ? key.a : q.a;
+    if (!ord) { ord = []; for (var z = 0; z < q.o.length; z++) ord.push(z); }
     var h = '<div class="cr-body">' +
       '<span class="cr-tag">محاضرة ' + lecNo(key.lid) + '</span>' +
       '<div class="cr-q">' + q.q + '</div><div class="cr-opts">';
-    for (var i = 0; i < key.ord.length; i++) h += optHtml(q.o, i, chosen, key.a, locked);
+    for (var i = 0; i < ord.length; i++) h += optHtml(q.o, ord, i, chosen, ansAt, locked);
     h += "</div>";
     if (locked) {
-      var ok = chosen === key.a;
+      var ok = chosen === ansAt;
       h += '<div class="cr-fb ' + (ok ? "good" : "bad") + '"><b>' + (ok ? "صح" : "غلط") + "</b>";
-      if (!ok && Array.isArray(q.wx) && q.wx[key.ord[chosen]]) h += '<span class="cr-why">' + q.wx[key.ord[chosen]] + "</span>";
+      if (!ok && Array.isArray(q.wx) && q.wx[ord[chosen]]) h += '<span class="cr-why">' + q.wx[ord[chosen]] + "</span>";
       if (q.w) h += '<span class="cr-why">' + q.w + "</span>";
       h += "</div>";
       h += '<button class="cr-btn" data-next="1">' + (s.i >= s.keys.length - 1 ? "النتيجة" : "التالي") + "</button>";
