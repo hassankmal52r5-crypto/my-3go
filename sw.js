@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-20T2330";
+const BUILD = "2026-12-20T2345";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "access.js?v=1", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
@@ -151,6 +151,15 @@ self.addEventListener("activate", (e) => {
 });
 // inject the extra.js loader into served HTML (no index.html edit needed)
 const CREDIT = '<div id="hk-credit" style="display:block;text-align:center;font-size:10px;font-family:system-ui,sans-serif;opacity:.45;pointer-events:none;direction:ltr;line-height:1.4;margin:18px 0 26px">Designed by R.t:Hassan kmal</div><script>document.addEventListener("DOMContentLoaded",function(){var c=document.getElementById("hk-credit"),a=document.getElementById("app");if(c&&a&&c.parentNode!==a)a.appendChild(c);});</'+'script>';
+/* The access gate, injected into the served page so a shell cached before the gate existed cannot
+   open the app without a request. It is the same three lines index.html carries. The boot line
+   leaves the installed Android app alone: its WebView exposes My3goNative. Only the app shell is
+   gated, recognised by the page itself (isAppShellHtml below), so another app sitting inside this
+   worker's scope is never touched. */
+const GATE = '<style id="m3lock-css">html.m3lock body{visibility:hidden!important}</style>'
+  + '<script id="m3lock-boot">try{if(!window.My3goNative&&!localStorage.getItem("m3go.acc"))document.documentElement.className+=" m3lock"}catch(e){}</script>'
+  + '<script src="' + new URL("access.js?v=1", self.registration.scope).href + '" defer></' + 'script>';
+function isAppShellHtml(html) { return html.indexOf("lec/manifest.js") > -1; }
 const TAG = '<script src="figs2.js" defer></' + 'script>' + '<script src="extra.js" defer></' + 'script>' + '<script src="clark.js" defer></' + 'script>' + '<script src="summ.js" defer></' + 'script>';
 const GENTAG = '<script src="figs_gen1.js" defer></' + 'script><script src="figs_gen2.js" defer></' + 'script><script src="figs_gen3.js" defer></' + 'script><script src="figs_gen4.js" defer></' + 'script><script src="figs_gen5.js" defer></' + 'script><script src="figs_gen6.js" defer></' + 'script><script src="figs_gen7.js" defer></' + 'script><script src="figs_gen8.js" defer></' + 'script><script src="figs_gen9.js" defer></' + 'script><script src="figs_gen10.js" defer></' + 'script><script src="figs_gen11.js" defer></' + 'script><script src="figs_gen12.js" defer></' + 'script>' + '<script src="figs_gen13.js" defer></' + 'script><script src="figs_gen14.js" defer></' + 'script><script src="figs_gen15.js" defer></' + 'script><script src="figs_gen16.js" defer></' + 'script><script src="figs_gen17.js" defer></' + 'script><script src="figs_gen18.js" defer></' + 'script><script src="figs_gen19.js" defer></' + 'script><script src="figs_gen20.js" defer></' + 'script><script src="figs_gen21.js" defer></' + 'script><script src="figs_gen22.js" defer></' + 'script><script src="figs_gen23.js" defer></' + 'script><script src="figs_gen24.js" defer></' + 'script><script src="figs_gen25.js" defer></' + 'script><script src="figs_gen26.js" defer></' + 'script><script src="figs_gen27.js" defer></' + 'script><script src="figs_gen28.js" defer></' + 'script><script src="figs_gen29.js" defer></' + 'script><script src="figs_gen30.js" defer></' + 'script><script src="figs_gen31.js" defer></' + 'script><script src="figs_gen32.js" defer></' + 'script><script src="figs_gen33.js" defer></' + 'script>' + '<script src="tables.js?v=' + BUILD + '" defer></' + 'script>';
 const TAPTAG = '<script src="tapfig.js?v=' + BUILD + '" defer></' + 'script><script src="tap.js?v=' + BUILD + '" defer></' + 'script>';
@@ -233,7 +242,11 @@ function inject(res, req) {
     const out6 = outT2.includes("updateViaCache") ? outT2 : (outT2.includes("</body>") ? outT2.replace("</body>", SWFIX + "</body>") : outT2 + SWFIX);
     const NATAG = '<script src="notes-unified.js?v=34" defer></' + 'script><script src="appextras.js?v=9" defer></' + 'script><script src="export-progress.js?v=2" defer></' + 'script><script src="planfix.js?v=7" defer></' + 'script><script src="planv5.js?v=3" defer></' + 'script>';
     const out7 = outT2.includes("notes-unified.js?v=34") ? out6 : (out6.includes("</body>") ? out6.replace("</body>", NATAG + "</body>") : out6 + NATAG);
-    return new Response(out7, { status: res.status, statusText: res.statusText, headers: h });
+    // the gate last, so it is in the document before anything paints, network copy or cached copy
+    const outG = (isAppShellHtml(out7) && !out7.includes("m3lock-boot"))
+      ? (/<head[^>]*>/i.test(out7) ? out7.replace(/<head[^>]*>/i, (m) => m + GATE) : GATE + out7)
+      : out7;
+    return new Response(outG, { status: res.status, statusText: res.statusText, headers: h });
   });
 }
 // cache first: a cold open renders from the offline copy with no connection at all; the network is
