@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0246",
- "note": "18 written captions applied to s1-physio-b, 16-sem2-path2-1 and sem2-path2-4",
+ "build": "2026-12-20T0248",
+ "note": "label fixes in s1-fund, type terms appended to written captions, five caption-only sections removed",
  "count": 70,
  "files": [
   {
@@ -10,8 +10,8 @@
   },
   {
    "f": "16-sem2-path2-1.js",
-   "h": "cb4b5f4403",
-   "b": 1136917
+   "h": "adfb159ca2",
+   "b": 1137205
   },
   {
    "f": "17-sem2-path2-2.js",
@@ -65,8 +65,8 @@
   },
   {
    "f": "s1-fund.js",
-   "h": "8d7bacfc6c",
-   "b": 17990213
+   "h": "47a606b2de",
+   "b": 17990305
   },
   {
    "f": "s1-path.js",
@@ -130,13 +130,13 @@
   },
   {
    "f": "s1-physics-12.js",
-   "h": "4259d76444",
-   "b": 61796
+   "h": "6b5583c032",
+   "b": 60851
   },
   {
    "f": "s1-physics-13.js",
-   "h": "fbb004be1e",
-   "b": 24594
+   "h": "99e8ab1d5c",
+   "b": 23684
   },
   {
    "f": "s1-physics-14.js",
@@ -160,8 +160,8 @@
   },
   {
    "f": "s1-physio-b.js",
-   "h": "960c26f1be",
-   "b": 553438
+   "h": "6e0eebe264",
+   "b": 553534
   },
   {
    "f": "s1-physio.js",
@@ -205,8 +205,8 @@
   },
   {
    "f": "sem2-path2-4.js",
-   "h": "b0fab36e8c",
-   "b": 312959
+   "h": "80c224ddcd",
+   "b": 312983
   },
   {
    "f": "sem2-phys-01.js",
