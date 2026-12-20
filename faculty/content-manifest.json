@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0313",
- "note": "s1-fund: fund1_discovery#7 recaptioned from the image, 51 bare-topic captions written, all captions normalised to end in a bare type term",
+ "build": "2026-12-20T0316",
+ "note": "s1-fund: type terms added to the last 38 captions; file closed",
  "count": 70,
  "files": [
   {
@@ -65,8 +65,8 @@
   },
   {
    "f": "s1-fund.js",
-   "h": "4a322814f1",
-   "b": 18037892
+   "h": "0151e6e2e5",
+   "b": 18038978
   },
   {
    "f": "s1-path.js",
