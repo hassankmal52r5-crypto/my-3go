@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0331",
- "note": "final caption pass: 68 captions written from the images across 8 files",
+ "build": "2026-12-20T0344",
+ "note": "last three: sect1_a title card out, body-planes caption written, tech7_36#4 recaptioned as a lateral sternum",
  "count": 70,
  "files": [
   {
@@ -300,8 +300,8 @@
   },
   {
    "f": "sem2-sect-1.js",
-   "h": "998698d13e",
-   "b": 1698269
+   "h": "264be769b8",
+   "b": 1686880
   },
   {
    "f": "sem2-sect-2.js",
@@ -335,8 +335,8 @@
   },
   {
    "f": "sem2-tech-3.js",
-   "h": "cf2658000e",
-   "b": 17782678
+   "h": "faa4b8bec8",
+   "b": 17782609
   },
   {
    "f": "sem2-tech-4.js",
