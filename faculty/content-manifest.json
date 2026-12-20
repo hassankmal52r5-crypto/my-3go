@@ -1,6 +1,6 @@
 {
- "build": "2026-12-20T0306",
- "note": "s1-fund: 77 written captions from batches 1 and 2 of 4",
+ "build": "2026-12-20T0309",
+ "note": "s1-fund: 163 written bilingual captions from all four batches",
  "count": 70,
  "files": [
   {
@@ -65,8 +65,8 @@
   },
   {
    "f": "s1-fund.js",
-   "h": "099f36fba2",
-   "b": 18011746
+   "h": "5d58e98f80",
+   "b": 18031643
   },
   {
    "f": "s1-path.js",
