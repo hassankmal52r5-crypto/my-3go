@@ -1209,6 +1209,12 @@ var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</scrip
  function tick(){
   if(out)return;
   var b=document.getElementById("boot");if(!b||b.__off){out=1;return}
+  if(window.__bootBusy&&!window.__bootShown){
+   /* a download is running: the verse stays while bytes are moving, and lets go the moment it
+      stops reporting or runs long, so a dead connection can never hold him out */
+   var last=window.__bootLastP||t0;
+   if(Date.now()-last<10000&&Date.now()-t0<90000){setTimeout(tick,250);return}
+  }
   if(window.__appPainted)return lift();
   if(Date.now()-t0>=12000)return lift();
   setTimeout(tick,250);
@@ -2443,13 +2449,15 @@ window.__bootSetProgress=function(pc){try{
  var v=Math.max(0,Math.min(100,Math.round(+pc||0)));
  var b=document.querySelector("#boot .bp i");
  if(b){b.style.animation="none";b.style.left="0";b.style.width=v+"%"}
- /* a download in flight is the only reason this screen exists: nothing to fetch means he never
-    sees it at all, and the app is there from the first frame */
- if(v<100){var g=document.getElementById("boot");if(g&&!g.__off&&g.className.indexOf("show")<0)g.className="show"}
+ /* A download that is really moving is the only reason this screen is ever seen. Nothing to fetch,
+    no network, a failed check and a stalled answer all report 0 and are treated the same way: the
+    app opens at once and the download, if there is one, runs behind it. */
+ if(v>0&&v<100){window.__bootBusy=1;window.__bootLastP=Date.now();
+  var g=document.getElementById("boot");if(g&&!g.__off&&g.className.indexOf("show")<0)g.className="show"}
 }catch(e){}};
-window.__bootRelease=function(){try{window.__bootSetProgress(100)}catch(e){}
+window.__bootRelease=function(){try{window.__bootBusy=0;window.__bootShown=1}catch(e){}try{window.__bootSetProgress(100)}catch(e){}
  window.__bootReady=true;try{window.bootOff&&window.bootOff()}catch(e){}};
-window.__bootFail=function(msg){try{
+window.__bootFail=function(msg){try{window.__bootBusy=0;window.__bootShown=1}catch(e){}try{
  var b=document.getElementById("boot");if(!b)return;
  var d=document.getElementById("bootfail");
  if(!d){d=document.createElement("div");d.id="bootfail";
@@ -2464,6 +2472,7 @@ window.__bootFail=function(msg){try{
  bt.onclick=function(e){e.preventDefault();e.stopPropagation();window.__bootRelease()};
 }catch(e){}};
 function bootOff(){var b=document.getElementById("boot");if(!b||b.__off)return;
+ if(window.__bootBusy&&!window.__bootShown)return;
  if(!window.__bootReady)return;
  /* two conditions, in either order: the app has a screen behind this one, and he has finished
     the eleven beads. Whichever lands last takes the boot screen away. */
