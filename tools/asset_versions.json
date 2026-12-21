@@ -8,7 +8,7 @@
   "sha256": "3bbd8fbe59cb7c7a4a9dd11bdb005a5c4ac3e361be5cebbaead73e94f6310ab3"
  },
  "autopsy.js": {
-  "v": "2",
+  "v": "3",
   "sha256": "31b518f43d85e3bc651a58a46c44678e862eb09f6304c307bc62ff310bc6126c"
  },
  "bossdef.js": {
@@ -20,7 +20,7 @@
   "sha256": "90c5874e1d5e4d3aca93516263542e8cf32d45d9b9d32623947648b12c862189"
  },
  "cumul.js": {
-  "v": "2",
+  "v": "3",
   "sha256": "743cc9a0d86ef360f61191020eccb77e128342cb7ac390413e1f9b3ca5c1a6cf"
  },
  "export-progress.js": {
@@ -76,11 +76,11 @@
   "sha256": "93d8c7a269d88c51243e3ce7583fd5d0061de1e4f060ddc23c50de1d0adc28f6"
  },
  "review.js": {
-  "v": "2",
+  "v": "3",
   "sha256": "71d169d6241ab61fd7c00d1995bd097d2a6d5babb279b754ce26467afc7d7ed8"
  },
  "rival.js": {
-  "v": "2",
+  "v": "3",
   "sha256": "4e892d67ae3654b923e96685b428be7646fbf719fc6436151b7486d1dc7c9521"
  },
  "tables.js": {
