@@ -1034,7 +1034,8 @@ html.gate-wait #hdr,html.gate-wait #app{visibility:hidden}
    var h=ensure(),els=[],i;
    var core=document.createElement("i");core.className="pm-core";
    var r1=document.createElement("i");r1.className="pm-r";
-   els=[core,r1];
+   var r2=document.createElement("i");r2.className="pm-r pm-b";
+   els=[core,r1,r2];
    for(i=0;i<els.length;i++){els[i].style.left=x+"px";els[i].style.top=y+"px";h.appendChild(els[i])}
    setTimeout(function(){for(var k=0;k<els.length;k++){try{els[k].parentNode&&els[k].parentNode.removeChild(els[k])}catch(e){}}},760);
   }catch(e){}
@@ -1042,7 +1043,7 @@ html.gate-wait #hdr,html.gate-wait #app{visibility:hidden}
  window.__m3goPress=press;
  var sx=0,sy=0;
  function start(e){
-  if(e.type==="mousedown"&&Date.now()-lastTouch<1200)return; /* the click a touch throws off afterwards */
+  if(e.type==="mousedown"&&lastTouch)return; /* a phone draws on touchstart only: the mousedown a touch throws off afterwards would be a second marker */
   var t=(e.touches&&e.touches[0])||e;
   if(!t||typeof t.clientX!=="number")return;
   if(e.type==="touchstart")lastTouch=Date.now();
@@ -1431,7 +1432,7 @@ function shFb(t){const a=document.createElement("textarea");a.value=t;a.style.cs
 
 /* ---- drawn UI icons. One language: 24x24 viewBox, stroke 2, round caps and joins, currentColor,
    so an icon takes the colour and size of the slot it sits in. No emoji stands in for an icon. ---- */
-const ICV=function(inner,extra){return '<svg class="ic '+(extra||'')+'" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg>'};
+const ICV=function(inner,extra){return '<svg class="ic '+(extra||'')+'" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg>'};
 const IC={
  lock:function(){return ICV('<rect x="4.6" y="10.4" width="14.8" height="9.9" rx="2.6"/><path d="M8.1 10.4V7.7a3.9 3.9 0 0 1 7.8 0v2.7"/><circle cx="12" cy="14.6" r="1.35" fill="currentColor" stroke="none"/><path d="M12 15.7v2.1"/>')},
  unlock:function(){return ICV('<rect x="4.6" y="10.4" width="14.8" height="9.9" rx="2.6"/><path d="M8.1 10.4V7.7a3.9 3.9 0 0 1 7.4-1.6"/><circle cx="12" cy="14.6" r="1.35" fill="currentColor" stroke="none"/><path d="M12 15.7v2.1"/>')},
