@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-21T1630";
+const BUILD = "2026-12-21T1650";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "access.js?v=2", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
@@ -178,7 +178,7 @@ async function fill(cache) {
   if (ok) { await cache.put("__fill", new Response(String(mustHave) + "/" + String(must.length) + " must, " + String(have) + "/" + String(want) + " all")).catch(() => {}); }
   /* the map this build's bytes were checked against, kept for the next build to compare with */
   try { if (sha) await cache.put("__sha.json", new Response(JSON.stringify(sha), { headers: { "content-type": "application/json" } })); } catch (e) {}
-  return { ok: ok, have: have, want: want, shell: shell, reused: reused };
+  return { ok: ok, have: have, want: want, shell: shell, must: must.length, mustHave: mustHave };
 }
 // current cache first, then any older cache of this app, and the same path with the query ignored
 // (a file cached under one ?v= still answers a request for another)
