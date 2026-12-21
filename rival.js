@@ -262,7 +262,6 @@
     "direction:rtl;text-align:right;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}",
     ".rv-h{display:flex;align-items:center;gap:8px}",
     ".rv-n{font:900 12.5px/1.2 system-ui,sans-serif;color:#5b21b6}",
-    ".rv-s{margin-inline-start:auto;font:800 11.5px/1.2 system-ui,sans-serif;color:#8b7fb0;font-variant-numeric:tabular-nums}",
     ".rv-q{margin-top:6px;font:700 13px/1.7 system-ui,sans-serif;color:#3f3a5c}",
     ".rv-mark{flex:none;width:16px;height:16px;display:flex;align-items:center;justify-content:center;color:#059669}",
     ".rv-mark.no{color:#8d87a8}",
@@ -286,7 +285,6 @@
     ".rv-bar.rv-compact .rv-q{display:none}",
     'html[data-theme="night"] .rv-bar{background:#171137;border-color:rgba(139,92,246,.3)}',
     'html[data-theme="night"] .rv-n{color:#c4b5fd}',
-    'html[data-theme="night"] .rv-s{color:#a9a3c9}',
     'html[data-theme="night"] .rv-q{color:#e5e1f5}',
     'html[data-theme="night"] .rv-day{background:#171137;border-color:rgba(139,92,246,.3);box-shadow:none}'
   ].join("");
@@ -327,8 +325,9 @@
     var mark = (mine === 0 || mine === 1)
       ? '<span class="rv-mark' + (mine ? "" : " no") + '" title="' + (mine ? "جاوبها صح" : "غلطها هو كمان") + '">' + (mine ? TICK : X) + "</span>"
       : "";
-    b.innerHTML = '<div class="rv-h">' + mark + '<span class="rv-n">' + NAME + "</span>" +
-      '<span class="rv-s">' + (s.him.r || 0) + " صح · " + (s.him.n || 0) + " سؤال</span></div>" +
+    /* no counter on the bar: a wrong number is worse than no number, and he does not want one. The
+       row is his name and the mark on the question in front of him, nothing else. */
+    b.innerHTML = '<div class="rv-h">' + mark + '<span class="rv-n">' + NAME + "</span></div>" +
       '<div class="rv-q">' + esc(said) + "</div>";
     return b;
   }
