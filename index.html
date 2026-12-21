@@ -189,6 +189,16 @@ html[data-theme="night"] .srhit .srl b{color:#c4b5fd}
 html[data-theme="night"] .srhit .srs{color:#d9d4f0}
 html[data-theme="night"] .srhit mark{background:#4a3a10;color:#fde68a}
 html[data-theme="night"] .srchhit{background:#2a2110;outline-color:#f59e0b}
+/* The sun decides the theme, but it decides at an instant: at sunset one attribute turns ~800
+   rules over in the same frame, gradients included, and a gradient cannot be transitioned - that
+   is the jump. Two ways to land the same switch smoothly, in the order the device supports them:
+   1. a view transition (WebView/Chrome 111+): the paint already on screen cross-fades into the new
+      one. One compositor animation, gradients and all, and the DOM is not touched.
+   2. everywhere else, .theming is added for half a second and the surfaces that carry the screen
+      fade their own colours. Only on during the flip, so nothing pays for it the rest of the time. */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.46s;animation-timing-function:ease-in-out}
+html.theming,html.theming body,html.theming #hdr,html.theming .card,html.theming .subj,html.theming .stile,html.theming .chip,html.theming .badge,html.theming .tabs,html.theming .tabs button,html.theming .opt,html.theming .btn,html.theming .lbtn,html.theming .dockbg,html.theming .dockbg button,html.theming .naar,html.theming .ph,html.theming .pp,html.theming .rc,html.theming .srchbox,html.theming .srhit,html.theming .fcard,html.theming .dxc,html.theming .fb,html.theming .fbr,html.theming table.tbl,html.theming table.tbl th,html.theming table.tbl td,html.theming table.artbl,html.theming table.artbl td{transition:background-color .45s ease,color .45s ease,border-color .45s ease,box-shadow .45s ease,fill .45s ease}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation-duration:0s}html.theming,html.theming *{transition:none!important}}
 </style>
 <style id="neonCss">
 /* ============================================================
@@ -403,6 +413,10 @@ html[data-theme="day"] .score-big{filter:drop-shadow(0 0 8px rgba(124,58,237,.50
     mo.observe(document.documentElement, { childList: true, subtree: true });
   } catch (e) {}
 
+  /* The theme itself: one attribute on <html>, plus the browser chrome colour that follows it.
+     Nothing else is touched. No render, no reload, no re-mount: the screen he is on keeps its DOM,
+     its question number, its selected answer and its scroll position, because this function only
+     writes an attribute the CSS already keys off. */
   function apply(night) {
     var de = document.documentElement;
     var v = night ? "night" : "day";
@@ -416,7 +430,26 @@ html[data-theme="day"] .score-big{filter:drop-shadow(0 0 8px rgba(124,58,237,.50
     }
   }
 
-  var timer = null;
+  var FADE = 460;
+
+  /* The flip, made gradual. At sunset one attribute turns ~800 rules over in a single frame,
+     gradients included, and a gradient cannot be transitioned - that is the jump he sees. Two ways
+     to land it smoothly instead, in the order the device supports them:
+     1. a view transition (WebView/Chrome 111+): the paint that is on screen cross-fades into the
+        new one, one compositor animation, gradients and all. The DOM is not touched.
+     2. otherwise the .theming class lets the surfaces that carry the screen fade their own colours
+        for 450ms, and is removed again, so nothing pays for a transition the rest of the time. */
+  function flip(night) {
+    if (document.startViewTransition) {
+      try { document.startViewTransition(function () { apply(night); }); return; } catch (e) {}
+    }
+    var de = document.documentElement;
+    try { de.classList.add("theming"); } catch (e) {}
+    apply(night);
+    setTimeout(function () { try { de.classList.remove("theming"); } catch (e) {} }, FADE + 40);
+  }
+
+  var timer = null, started = false;
   function arm(next, now) {
     if (timer) clearTimeout(timer);
     var ms = next ? next.getTime() - now.getTime() : 900000;
@@ -426,9 +459,23 @@ html[data-theme="day"] .score-big{filter:drop-shadow(0 0 8px rgba(124,58,237,.50
   }
   function tick() {
     var now = new Date(), s = state(now);
-    apply(s.night);
+    var want = s.night ? "night" : "day";
+    if (!started) {
+      /* the first run, at the top of <head>, before the first pixel: nothing to fade from */
+      started = true;
+      apply(s.night);
+    } else if (document.documentElement.getAttribute("data-theme") !== want) {
+      flip(s.night);
+    }
     arm(s.next, now);
   }
+
+  /* for anything that wants to ask or to force the switch: no render, no reload */
+  window.__theme = {
+    now: function () { return document.documentElement.getAttribute("data-theme"); },
+    flip: flip,
+    tick: tick
+  };
 
   tick();
   try {
@@ -4330,7 +4377,57 @@ function jlUpdate(){if(!("serviceWorker" in navigator)||!navigator.onLine)return
 window.addEventListener("online",function(){jlNet();jlUpdate()});
 window.addEventListener("offline",jlNet);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)jlUpdate()});
-if("serviceWorker" in navigator){(function(){var had=!!navigator.serviceWorker.controller;function busy(){try{var ae=document.activeElement;if(ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA"||ae.isContentEditable))return true;if(typeof qlock!=="undefined"&&qlock)return true;if(typeof tab!=="undefined"&&(tab==="quiz"||tab==="recall")){if((typeof qi!=="undefined"&&qi>0)||(typeof qscore!=="undefined"&&qscore>0)||(typeof ri!=="undefined"&&ri>0)||(typeof rshown!=="undefined"&&rshown))return true}}catch(e){}return false}function go(){/* the misbaha gate is his eleven taps: a reload that lands while #boot is still up resets them, so wait for the gate */var _b=document.getElementById("boot");if(_b&&!window.__bootDone){setTimeout(go,1500);return}var k="jl_rl",t=+sessionStorage.getItem(k)||0;if(Date.now()-t<30000)return;if(busy()){setTimeout(go,4000);return}try{sessionStorage.setItem(k,String(Date.now()))}catch(e){}location.reload()}navigator.serviceWorker.addEventListener("controllerchange",function(){if(had)go()})})()}
+/* One rule for "is he in the middle of something a reload would take away from him", used by every
+   path that reloads this page. A reload that lands while he is reading a lecture or sitting on a
+   question costs him his place, and today three of them landed while he was studying. */
+window.__m3last = Date.now();
+try {
+  ["pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach(function (ev) {
+    document.addEventListener(ev, function () { window.__m3last = Date.now(); }, { passive: true, capture: true });
+  });
+} catch (e) {}
+window.__m3idle = function () { return Date.now() - (window.__m3last || Date.now()); };
+window.__m3busy = function () {
+  try {
+    var ae = document.activeElement;
+    if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.isContentEditable)) return true;
+    if (document.querySelector('[contenteditable="true"]')) return true;
+    if (typeof qlock !== "undefined" && qlock) return true;
+    if (typeof qi !== "undefined" && qi > 0) return true;
+    if (typeof tab !== "undefined" && (tab === "quiz" || tab === "recall") && typeof qscore !== "undefined" && qscore > 0) return true;
+    if (window.__GATE && typeof window.__GATE.state === "function") {
+      var g = window.__GATE.state();
+      if (g && (g.on || g.lock)) return true;
+    }
+    /* a lecture is open: cur is the lecture id, not the home list, the subject list, the lab or the plan */
+    if (typeof cur !== "undefined" && cur && !/^(subj:|lab|plan)/.test(String(cur))) return true;
+    /* the lab run: any question in progress, answered or not yet */
+    if (typeof cur !== "undefined" && cur === "lab:run") return true;
+  } catch (e) {}
+  return false;
+};
+
+if ("serviceWorker" in navigator) {
+  (function () {
+    var had = !!navigator.serviceWorker.controller, held = 0;
+    function go() {
+      /* the misbaha gate is his eleven taps: a reload that lands while #boot is still up resets them, so wait for the gate */
+      var _b = document.getElementById("boot");
+      if (_b && !window.__bootDone) { setTimeout(go, 1500); return; }
+      var k = "jl_rl", t = +sessionStorage.getItem(k) || 0;
+      if (Date.now() - t < 30000) return;
+      if (window.__m3busy()) {
+        /* hold it for a screen change, and never longer than three minutes once he stops */
+        if (!held) held = Date.now();
+        if (!(document.hidden || (window.__m3idle() >= 90000 && Date.now() - held >= 180000))) { setTimeout(go, 4000); return; }
+      }
+      held = 0;
+      try { sessionStorage.setItem(k, String(Date.now())); } catch (e) {}
+      location.reload();
+    }
+    navigator.serviceWorker.addEventListener("controllerchange", function () { if (had) go(); });
+  })();
+}
 jlNet();jlUpdate();
 /* The installed app must not sit on an old shell. A new deploy changes build.json, and the service
    worker only swaps caches when the browser happens to notice a new worker; on a phone that keeps
@@ -4397,40 +4494,44 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
    swaps it in, but the page that is running keeps the build it loaded, so the header stayed on the
    old stamp until he closed and reopened the app. This watches the served build.json - in the app
    that is the copy on the phone, which after a swap is the new one - and reloads once when the
-   stamp moves. It never interrupts a question, an answer or a note he is typing, and it reloads at
-   most once per new stamp, so it cannot loop. */
+   stamp moves.
+
+   When it reloads is the point. It used to fire the moment the stamp changed, and a deploy that
+   landed while he was reading a lecture put him back on the boot screen with his place gone. Now
+   it takes the update at the first moment that costs him nothing: while the app is in the
+   background, or on the screen after this one (window.__m3busy says when he is mid-something),
+   and it never holds an update longer than three minutes once he has stopped touching the screen.
+   One reload per new stamp, so it cannot loop. */
 (function () {
   if (!window.fetch) return;
   var seen = window.__STAMP || "";
   var KEY = "my3go_live_reload";
-  function busy() {
+  var due = null;          /* a stamp that moved while he was in the middle of something */
+  var IDLE_MS = 90000;     /* untouched for a minute and a half */
+  var HOLD_MAX = 180000;   /* but an update is never held longer than three minutes */
+
+  function busy() { try { return !!(window.__m3busy && window.__m3busy()); } catch (e) { return false; } }
+  function idle() { try { return window.__m3idle ? window.__m3idle() : 0; } catch (e) { return 0; } }
+
+  function take(stamp) {
     try {
-      var ae = document.activeElement;
-      if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.isContentEditable)) return true;
-      if (document.querySelector('[contenteditable="true"]')) return true;
-      if (typeof qlock !== "undefined" && qlock) return true;
-      if (typeof qi !== "undefined" && qi > 0) return true;
-      if (typeof tab !== "undefined" && (tab === "quiz" || tab === "recall") && typeof qscore !== "undefined" && qscore > 0) return true;
-      if (window.__GATE && typeof window.__GATE.state === "function") {
-        var g = window.__GATE.state();
-        if (g && (g.on || g.lock)) return true;
-      }
-    } catch (e) {}
-    return false;
+      if (sessionStorage.getItem(KEY) === stamp) return;
+      sessionStorage.setItem(KEY, stamp);
+    } catch (e) { return; }
+    location.reload();
   }
+
   function tick() {
-    fetch("build.json?r=" + Date.now(), {cache: "no-store"}).then(function (r) {
+    fetch("build.json?r=" + Date.now(), { cache: "no-store" }).then(function (r) {
       return r && r.ok ? r.json() : null;
     }).then(function (j) {
       if (!j || !j.build) return;
       if (!seen) { seen = j.build; return; }
-      if (j.build === seen) return;
-      if (busy()) return;
-      try {
-        if (sessionStorage.getItem(KEY) === j.build) return;
-        sessionStorage.setItem(KEY, j.build);
-      } catch (e) { return; }
-      location.reload();
+      if (j.build === seen) { due = null; return; }
+      if (document.hidden) { take(j.build); return; }     /* he is not looking: the cheapest moment there is */
+      if (!busy()) { take(j.build); return; }              /* between screens, or a question he has finished */
+      if (!due || due.stamp !== j.build) due = { stamp: j.build, at: Date.now() };
+      if (idle() >= IDLE_MS && Date.now() - due.at >= HOLD_MAX) take(j.build);
     }).catch(function () {});
   }
   setInterval(tick, 18000);
