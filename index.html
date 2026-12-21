@@ -771,29 +771,29 @@ html[data-theme="night"] .rc-a{background:rgba(139,92,246,.16)}
 /* ---- white cards in the night theme. A card that is white on paper becomes dark here, and its own
    ink becomes light; nothing outside the card changes, so the screen itself is not tinted. The
    keyword term goes blue: the app's accent is violet, and violet on violet is invisible. ---- */
-html[data-theme="night"] .note{background:#191338;border-left-color:#6366f1;box-shadow:0 1px 0 rgba(167,139,250,.12)}
+html[data-theme="night"] .note{background:#1d1745;border-left-color:var(--purple);box-shadow:0 1px 0 rgba(167,139,250,.12)}
 html[data-theme="night"] .note.t1{background:#241a12;border-left-color:#f59e0b}
-html[data-theme="night"] .note.t2{background:#191338;border-left-color:#6366f1}
+html[data-theme="night"] .note.t2{background:#1d1745;border-left-color:var(--purple)}
 html[data-theme="night"] .note .nq{color:#ece8ff}
 html[data-theme="night"] .note .na{color:#c3bce0}
 html[data-theme="night"] .note .ntag{background:#3a2a10;color:#fcd34d}
 html[data-theme="night"] .ntier{color:#a5b4fc}
 html[data-theme="night"] .nterm b{color:#7dd3fc}
 html[data-theme="night"] .nterm .ar{color:#a9a3c9}
-html[data-theme="night"] .termdef{background:#191338;color:#e6e1ff;border-color:#2b2350}
+html[data-theme="night"] .termdef{background:#1d1745;color:#e6e1ff;border-color:#2b2350}
 html[data-theme="night"] .termdef .ar{color:#7dd3fc}
-html[data-theme="night"] .missed{background:#191338;border-right-color:#f43f5e;color:#e6e1ff}
+html[data-theme="night"] .missed{background:#1d1745;border-right-color:#f43f5e;color:#e6e1ff}
 html[data-theme="night"] .missed b{color:#f3f0ff}
 html[data-theme="night"] .missed .ar{color:#c3bce0}
-html[data-theme="night"] .sess{background:#191338;color:#e6e1ff;border-color:#2b2350}
+html[data-theme="night"] .sess{background:#1d1745;color:#e6e1ff;border-color:#2b2350}
 html[data-theme="night"] .sess.late{background:#2a1520;border-color:#7f1d1d}
-html[data-theme="night"] .labrow{background:#171137;color:#e6e1ff;border-color:#2b2350}
-html[data-theme="night"] .daycol{background:#171137;color:#e6e1ff;border-color:#2b2350}
-html[data-theme="night"] .addbox{background:#171137;color:#e6e1ff}
+html[data-theme="night"] .labrow{background:#1d1745;color:#e6e1ff;border-color:#2b2350}
+html[data-theme="night"] .daycol{background:#1d1745;color:#e6e1ff;border-color:#2b2350}
+html[data-theme="night"] .addbox{background:#1d1745;color:#e6e1ff}
 html[data-theme="night"] .addbox select{background:#1d1745;color:#e6e1ff;border-color:#2b2350}
 html[data-theme="night"] .blk .arb{background:#1d1745;color:#e6e1ff}
-html[data-theme="night"] .xf .xr{background:#171137;color:#e6e1ff}
-html[data-theme="night"] .xf .xr:nth-child(6n+1){background:#191338}
+html[data-theme="night"] .xf .xr{background:#1d1745;color:#e6e1ff}
+html[data-theme="night"] .xf .xr:nth-child(6n+1){background:#1d1745}
 html[data-theme="night"] .xf .xr:nth-child(6n+2){background:#241a12}
 html[data-theme="night"] .xf .xr:nth-child(6n+4){background:#2a1520}
 html[data-theme="night"] .xf .xr:nth-child(6n+5){background:#171c3d}
@@ -802,9 +802,15 @@ html[data-theme="night"] .subjc .stile{background:#1d1745;color:#e6e1ff;border-c
 html[data-theme="night"] .qtime{background:#1d1745;color:#c7d2fe}
 html[data-theme="night"] .readbtn.done{background:#132a22;color:#6ee7b7}
 html[data-theme="night"] .weekrow button.on{background:#1d1745;color:#e6e1ff}
-/* the drawn figure keeps its white paper (its own strokes are dark ink and would vanish on a dark
-   box), so the one caption that sits on that paper is darkened instead of lightened */
-html[data-theme="night"] .svgfig .cap-en,html[data-theme="night"] .svgfig .figcap{color:#0f766e}
+/* The drawn figure is a card like any other: its paper goes dark at night. The drawing inside is
+   re-inked rather than hidden - the whole svg is inverted and its hue rotated back, so dark ink
+   becomes light ink and the red and blue arrows stay red and blue. A photograph inside a drawing is
+   inverted twice, which puts it back exactly as it was: real pictures are never touched. */
+html[data-theme="night"] .svgfig{background:#1d1745}
+html[data-theme="night"] .svgfig svg,html[data-theme="night"] #vfull .svgsc svg{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="night"] .svgfig svg image,html[data-theme="night"] #vfull .svgsc svg image{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="night"] #vfull .svgsc{background:#171137}
+html[data-theme="night"] .figimg{background:#171137}
 .shov{position:fixed;inset:0;background:rgba(20,10,40,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:14px}.shbox{background:#fff;border-radius:18px;padding:16px;width:100%;max-width:420px;max-height:88vh;overflow:auto}.shbox h3{margin:0 0 8px}.shbox pre{white-space:pre-wrap;font-size:12.5px;background:#f4eefa;border-radius:14px;padding:10px;margin:0;font-family:inherit}.shrow{display:flex;gap:8px}.shrow .btn{margin-top:10px;padding:11px}
 .rcbadge{display:inline-block;margin:0 8px;padding:2px 9px;border-radius:14px;background:#b46acb;color:#fff;font-size:12.5px;font-weight:700;vertical-align:middle;direction:rtl}
 .subj{cursor:pointer;display:block;width:100%;text-align:left;border:0}
