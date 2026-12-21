@@ -67,8 +67,8 @@ public final class UpdateManager {
     private static final String AGENT = "My3goApp/1.3.0 (Android)";
 
     private static final int CONNECT_TIMEOUT = 20000;
-    private static final int READ_TIMEOUT = 60000;
-    private static final int RETRIES = 1;
+    private static final int READ_TIMEOUT = 15000;
+    private static final int RETRIES = 2;
 
     private final Context ctx;
     private final SharedPreferences prefs;
@@ -447,6 +447,15 @@ public final class UpdateManager {
             throw e;
         }
         int total = files.size();
+        // the manifest carries a byte count per file, so the bar can show real bytes instead of
+        // one jump per finished file
+        long totalBytes = 0;
+        for (int q = 0; q < total; q++) {
+            JSONObject e = wanted.optJSONObject(files.get(q));
+            totalBytes += e == null ? 0 : e.optLong("bytes", 0);
+        }
+        final long tb = totalBytes;
+        final long[] got = new long[]{0};
         try {
             for (int i = 0; i < total; i++) {
                 String rel = files.get(i);
@@ -463,9 +472,17 @@ public final class UpdateManager {
                 }
                 boolean ok = false;
                 String last = "no answer";
+                final long fileBase = got[0];
                 for (int attempt = 0; attempt <= RETRIES && !ok; attempt++) {
                     try {
-                        ok = downloadTo(base() + rel, out);
+                        ok = downloadTo(base() + rel, out, tb > 0 ? new Progress() {
+                            @Override
+                            public void on(long read) {
+                                got[0] = fileBase + read;
+                                int pc = (int) Math.min(99, got[0] * 100 / tb);
+                                post(listener, STATE_DOWNLOADING, pc, null);
+                            }
+                        } : null);
                         if (!ok) {
                             last = "empty";
                         }
@@ -594,7 +611,14 @@ public final class UpdateManager {
         }
     }
 
+    /** Told how many bytes have arrived so far, so the splash bar can move inside a file. */
+    interface Progress { void on(long read); }
+
     private boolean downloadTo(String url, File out) throws Exception {
+        return downloadTo(url, out, null);
+    }
+
+    private boolean downloadTo(String url, File out, Progress prog) throws Exception {
         HttpURLConnection c = null;
         InputStream in = null;
         OutputStream os = null;
@@ -618,6 +642,9 @@ public final class UpdateManager {
             while ((n = in.read(buf)) > 0) {
                 os.write(buf, 0, n);
                 read += n;
+                if (prog != null) {
+                    prog.on(read);
+                }
             }
             os.flush();
             if (read == 0) {

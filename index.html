@@ -2476,7 +2476,31 @@ function planCardLast(){
 /* The boot screen leaves as soon as a real screen is on the page. It is held for a beat so a fast
    open does not flash it, and it fades rather than cutting. */
 window.__appPainted=0;
+/* The bar on this screen is the download: the app under it drives it from the phone, and the
+   screen does not leave until that driver says the copy on the device is current. Opened in a
+   browser there is no driver, and the flag starts true so the page behaves as it always did. */
+window.__bootReady=true;
+window.__bootGate=function(){window.__bootReady=false;};
+window.__bootSetProgress=function(pc){try{var b=document.querySelector("#boot .bp i");if(!b)return;
+ b.style.animation="none";b.style.left="0";b.style.width=Math.max(0,Math.min(100,pc))+"%"}catch(e){}};
+window.__bootRelease=function(){try{window.__bootSetProgress(100)}catch(e){}
+ window.__bootReady=true;try{window.bootOff&&window.bootOff()}catch(e){}};
+window.__bootFail=function(msg){try{
+ var b=document.getElementById("boot");if(!b)return;
+ var d=document.getElementById("bootfail");
+ if(!d){d=document.createElement("div");d.id="bootfail";
+  d.style.cssText="position:fixed;left:18px;right:18px;bottom:70px;text-align:center;font-size:13px;line-height:1.9;z-index:3";
+  b.appendChild(d);}
+ d.textContent=msg||"تعذّر تنزيل التحديث";
+ var bt=document.getElementById("bootopen");
+ if(!bt){bt=document.createElement("button");bt.id="bootopen";
+  bt.style.cssText="display:block;margin:12px auto 0;padding:11px 20px;border-radius:14px;border:0;font:inherit;font-weight:700;background:#7c3aed;color:#fff";
+  d.appendChild(bt);}
+ bt.textContent="افتح النسخة الحالية";
+ bt.onclick=function(e){e.preventDefault();e.stopPropagation();window.__bootRelease()};
+}catch(e){}};
 function bootOff(){var b=document.getElementById("boot");if(!b||b.__off)return;
+ if(!window.__bootReady)return;
  /* two conditions, in either order: the app has a screen behind this one, and he has finished
     the eleven beads. Whichever lands last takes the boot screen away. */
  if(!window.__bootDone||!window.__appPainted)return;

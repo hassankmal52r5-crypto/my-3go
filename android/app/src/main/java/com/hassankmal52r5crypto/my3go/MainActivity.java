@@ -179,6 +179,12 @@ public final class MainActivity extends Activity {
                 if (!showingFallback) {
                     updates.markStartOk();
                 }
+                // the splash owns the download from here: hold it, then replay whatever the pull
+                // has already reported, because the page may have finished after it started
+                js("window.__bootGate&&window.__bootGate()");
+                if (bootProg >= 0) {
+                    js("window.__bootSetProgress&&window.__bootSetProgress(" + bootProg + ")");
+                }
             }
 
             @Override
@@ -204,6 +210,11 @@ public final class MainActivity extends Activity {
         // Nothing updates on its own any more: no silent content staging at launch. The bar is the
         // only trigger, and it only ever appears when there is something to take.
         updates.checkApkInBackground(listener);
+        // A page or lecture delta must not wait for a tap nobody knows to make: it is staged at
+        // launch now. The bar stays the manual trigger for a new package. The staged copy still has
+        // to draw a page before it takes over (armProbeTimeout), and a copy that fails is rolled
+        // back, so staging at launch cannot leave him on a broken page.
+        updates.checkInBackground(listener);
     }
 
     /** A newer package is waiting: download it, then let the system installer take over. */
@@ -287,14 +298,37 @@ public final class MainActivity extends Activity {
         }
     }
 
+    private int bootProg = -1;
+
     private void renderBar(int state, int progress, String reason) {
         if (state == UpdateManager.STATE_READY) {
-            // the page copy updated itself silently; the next launch runs it
+            // the copy is on the phone: hand it over and let the splash finish
             try {
                 updates.activate();
             } catch (Throwable ignored) {
                 // nothing to do; the next launch tries again
             }
+            bootProg = 100;
+            js("window.__bootRelease&&window.__bootRelease()");
+            return;
+        }
+        if (state == UpdateManager.STATE_NONE) {
+            // nothing to fetch: the splash opens at once
+            bootProg = 100;
+            js("window.__bootRelease&&window.__bootRelease()");
+            return;
+        }
+        if (state == UpdateManager.STATE_DOWNLOADING) {
+            // real bytes from the pull, drawn on the splash bar; the bottom bar is not the trigger
+            bootProg = Math.max(0, Math.min(100, progress));
+            js("window.__bootSetProgress&&window.__bootSetProgress(" + bootProg + ")");
+            return;
+        }
+        if (state == UpdateManager.STATE_FAILED) {
+            // one short line and one way in, never a bar that sits there
+            String why = reason == null ? "" : reason;
+            js("window.__bootFail&&window.__bootFail('تعذّر تنزيل التحديث')");
+            bootProg = -1;
             return;
         }
         if (state == UpdateManager.STATE_APK_AVAILABLE) {
@@ -334,6 +368,22 @@ public final class MainActivity extends Activity {
             }, 9000);
         } else {
             hideBar();
+        }
+    }
+
+    /** Runs a line of page script on the UI thread. Nothing here may block the update thread. */
+    private void js(final String code) {
+        try {
+            web.post(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        web.evaluateJavascript(code, null);
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+        } catch (Throwable ignored) {
         }
     }
 
