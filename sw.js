@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-21T1510";
+const BUILD = "2026-12-21T1530";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "access.js?v=2", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
@@ -25,23 +25,82 @@ const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "s
 // Cache each file on its own. addAll() is all-or-nothing: one failed fetch (a phone on a
 // flaky connection, a 26 MB app) killed the whole install and the new worker never activated,
 // so the old build kept being served. A miss now costs one file, never the install.
-function keep(cache, url) {
-  return fetch(new Request(url, { cache: "reload" }))
-    .then((r) => (r && r.ok ? cache.put(url, r).catch(() => {}) : null))
-    .catch(() => null);
+// A file whose bytes did not change since the last build is copied out of the previous cache
+// instead of being downloaded again. manifest.json carries a sha1 for every file, so "unchanged" is
+// a fact read from the build, not a guess: a path the new manifest gives the same sha1 as the old
+// one keeps the old bytes, and everything else (a changed file, a new file, a path the old manifest
+// never listed) is fetched exactly as before. Until this, every deploy opened an empty new cache
+// and pulled the whole 99 MB again on the phone, which is what kept the app crawling for minutes
+// after each update. The map is written into the cache at the end of the fill, so the next build
+// has something to compare against; with no map (a first install, a failed read) nothing is reused
+// and the fill behaves as it always did.
+async function shaMap() {
+  try {
+    const r = await fetch("manifest.json?b=" + BUILD, { cache: "no-store" });
+    if (!r || !r.ok) return null;
+    const m = await r.json();
+    if (!m || !m.files) return null;
+    const out = {};
+    for (const p in m.files) { const f = m.files[p]; out[p] = (f && f.sha1) || ""; }
+    return out;
+  } catch (e) { return null; }
+}
+async function previousCache() {
+  try {
+    const keys = await caches.keys();
+    for (const k of keys.filter((x) => x !== CACHE && x.startsWith(PREFIX))) {
+      const c = await caches.open(k);
+      const r = await c.match("__sha.json");
+      if (!r) continue;
+      const old = await r.json().catch(() => null);
+      if (old && typeof old === "object") return { cache: c, old: old };
+    }
+  } catch (e) {}
+  return null;
+}
+async function reuse(cache, url, prev, sha) {
+  try {
+    if (!prev || !sha) return false;
+    const p = url.split("?")[0].replace(/^\.\//, "");
+    if (!p || !sha[p] || !prev.old[p] || prev.old[p] !== sha[p]) return false;
+    const hit = await prev.cache.match(p, { ignoreSearch: true });
+    if (!hit) return false;
+    await cache.put(url, hit.clone());
+    return true;
+  } catch (e) { return false; }
+}
+function keep(cache, url, prev, sha) {
+  /* true means the file is in this cache at the end of the call, whether it came from the previous
+     cache by sha1 or from the network. The fill guard counts this answer, so a reused file has to
+     report true or a delta deploy would look like a partial one and never take over. */
+  return reuse(cache, url, prev, sha).then((done) => {
+    if (done) return true;
+    return fetch(new Request(url, { cache: "reload" }))
+      .then((r) => (r && r.ok ? cache.put(url, r).then(() => true).catch(() => false) : false))
+      .catch(() => false);
+  }).catch(() => false);
 }
 function pool(items, fn) {
   let i = 0;
-  const run = () => (i >= items.length ? Promise.resolve()
-    : Promise.resolve(fn(items[i++])).catch(() => {}).then(run));
+  const out = new Array(items.length);
+  const run = () => {
+    if (i >= items.length) return Promise.resolve();
+    const at = i++;
+    return Promise.resolve(fn(items[at]))
+      .then((ok) => { out[at] = ok === true; })
+      .catch(() => { out[at] = false; })
+      .then(run);
+  };
   const lanes = [];
   for (let n = 0; n < Math.min(6, items.length); n++) lanes.push(run());
-  return Promise.all(lanes);
+  return Promise.all(lanes).then(() => out);
 }
 // Everything the app can ask for: the shell (from a URL the CDN cannot have cached), every script
 // and stylesheet the page references with its exact ?v=, and every lecture the manifest lists.
 const EXTRA = ["summ.js", "dict_ar.json", "ne-clark.js", "tables.js?v=" + BUILD, "stickers-all-1.js", "stickers-all-2.js"];
 async function fill(cache) {
+  const sha = await shaMap();
+  const prev = await previousCache();
   let urls = CORE.slice();
   let html = "";
   try {
@@ -86,7 +145,21 @@ async function fill(cache) {
   } catch (e) {}
   const seen = new Set(), list = [];
   for (const u of urls) { if (!seen.has(u)) { seen.add(u); list.push(u); } }
-  await pool(list, (u) => keep(cache, u));
+  const got = await pool(list, (u) => keep(cache, u, prev, sha));
+  const have = got.filter(Boolean).length;
+  const want = list.length;
+  const reused = got.filter(Boolean).length; // reused files already counted as present above
+  const shell = !!(await cache.match("index.html").catch(() => null));
+  /* A cache is "filled" only when the shell is there and nearly every file is in it - reused by sha1
+     or fetched. keep() never throws, so without this count an install finished "successfully" with
+     half a cache, took over, and let activate delete the previous cache; the page could then open
+     new-shell-with-old-or-missing-assets. Reused files count here, which is what keeps a delta
+     deploy from being mistaken for a partial one. */
+  const ok = shell && want > 0 && have >= Math.ceil(want * 0.95);
+  if (ok) { await cache.put("__fill", new Response(String(have) + "/" + String(want))).catch(() => {}); }
+  /* the map this build's bytes were checked against, kept for the next build to compare with */
+  try { if (sha) await cache.put("__sha.json", new Response(JSON.stringify(sha), { headers: { "content-type": "application/json" } })); } catch (e) {}
+  return { ok: ok, have: have, want: want, shell: shell, reused: reused };
 }
 // current cache first, then any older cache of this app, and the same path with the query ignored
 // (a file cached under one ?v= still answers a request for another)
@@ -120,7 +193,10 @@ async function lookup(key) {
   return null;
 }
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => fill(c)).catch(() => {}).then(() => {
+  e.waitUntil(caches.open(CACHE).then((c) => fill(c)).catch(() => null).then((r) => {
+    /* A partial fill does not take over: without skipWaiting the previous worker keeps serving its
+       complete cache, so a flaky connection costs the update, never the offline copy. */
+    if (!r || !r.ok) { return; }
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (err) {}
     /* Take over as soon as the new cache is full, on a first install and on an update alike. The fill
        above has already finished, so the old cache is never dropped before there is something to serve.
@@ -139,9 +215,10 @@ self.addEventListener("activate", (e) => {
     try {
       const c = await caches.open(CACHE);
       const shell = await c.match("index.html");
-      // Drop this app's older caches only, and only once the new cache can serve the shell: the old
-      // code dropped them first, which left nothing to open offline if the refill did not finish.
-      if (shell) {
+      // Drop this app's older caches only when this cache finished its fill - the __fill marker is
+      // written last, and only when the count passed - and can serve the shell.
+      const done = await c.match("__fill");
+      if (shell && done) {
         const keys = await caches.keys();
         await Promise.all(keys.filter((k) => k !== CACHE && k.startsWith(PREFIX)).map((k) => caches.delete(k)));
       }
