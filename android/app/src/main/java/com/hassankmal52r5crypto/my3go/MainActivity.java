@@ -181,7 +181,6 @@ public final class MainActivity extends Activity {
                 }
                 // the splash owns the download from here: hold it, then replay whatever the pull
                 // has already reported, because the page may have finished after it started
-                js("window.__bootGate&&window.__bootGate()");
                 if (bootProg >= 0) {
                     js("window.__bootSetProgress&&window.__bootSetProgress(" + bootProg + ")");
                 }
@@ -319,16 +318,21 @@ public final class MainActivity extends Activity {
             return;
         }
         if (state == UpdateManager.STATE_DOWNLOADING) {
-            // real bytes from the pull, drawn on the splash bar; the bottom bar is not the trigger
+            // the same byte figure in both places: the splash bar while it is up, and a small
+            // percentage in the bottom bar once the app is open, so he can always see where it is
             bootProg = Math.max(0, Math.min(100, progress));
             js("window.__bootSetProgress&&window.__bootSetProgress(" + bootProg + ")");
+            if (progress > 0) {
+                showBar(getString(R.string.update_downloading_pct, progress), false);
+            } else {
+                showBar(getString(R.string.update_downloading), false);
+            }
             return;
         }
         if (state == UpdateManager.STATE_FAILED) {
-            // one short line and one way in, never a bar that sits there
-            String why = reason == null ? "" : reason;
-            js("window.__bootFail&&window.__bootFail('تعذّر تنزيل التحديث')");
+            // the app is already open, so this is only a line in the bottom bar
             bootProg = -1;
+            js("window.__bootSetProgress&&window.__bootSetProgress(0)");
             return;
         }
         if (state == UpdateManager.STATE_APK_AVAILABLE) {

@@ -434,7 +434,9 @@ public final class UpdateManager {
     /** Downloads the changed files into www_next. Throws on the first one that will not arrive. */
     private void stage(List<String> files, JSONObject wanted, String manifest, Listener listener) throws Exception {
         File staged = stageOverride != null ? stageOverride : new File(ctx.getFilesDir(), "www_next");
-        deleteTree(staged);
+        // The stage is not wiped any more: a file that already landed with the right bytes stays,
+        // so a bad line costs one file on the next attempt instead of the whole set. Nothing here
+        // can be activated early - pending_build is only written after every file is correct.
         if (!staged.mkdirs() && !staged.isDirectory()) {
             throw new Exception("no storage");
         }
@@ -463,6 +465,16 @@ public final class UpdateManager {
                     throw new Exception("bad path");
                 }
                 File out = new File(staged, rel);
+                JSONObject pre = wanted.optJSONObject(rel);
+                String preWant = pre == null ? "" : pre.optString("sha1", "");
+                if (out.isFile() && preWant.length() > 0 && preWant.equals(sha1(out))) {
+                    // already here from an earlier attempt: keep it, count it, do not fetch it
+                    got[0] += pre == null ? 0 : pre.optLong("bytes", 0);
+                    if (tb > 0) {
+                        post(listener, STATE_DOWNLOADING, (int) Math.min(99, got[0] * 100 / tb), null);
+                    }
+                    continue;
+                }
                 if (out.exists()) {
                     out.delete();
                 }
@@ -506,7 +518,7 @@ public final class UpdateManager {
             out.write(manifest.getBytes("UTF-8"));
             out.close();
         } catch (Exception e) {
-            deleteTree(staged);
+            // the stage is kept on purpose: the next attempt resumes from the files that are right
             throw e;
         }
     }
@@ -536,6 +548,11 @@ public final class UpdateManager {
                 }
                 linkTree(k, out);
             } else {
+                // a file already in the stage came from a previous, unfinished pull and may be
+                // newer than the live copy: leave it alone
+                if (out.isFile()) {
+                    continue;
+                }
                 try {
                     android.system.Os.link(k.getAbsolutePath(), out.getAbsolutePath());
                 } catch (Throwable t) {
