@@ -1822,8 +1822,8 @@ function getRdeck(sid){ if(!rdeck){rdeck=DATA[sid].recall.map((c,i)=>i)} return 
    one grid cell inside a clipping stage, so the card is exactly as tall as its taller face and the
    near edge can never poke outside it mid-turn. Every class name is rc-prefixed: .fcard is the
    full-screen modal and bare .back/.front already belong to the header and the learn cards. */
-const RC_TICK='<svg class="rc-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
-const RC_X='<svg class="rc-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const RC_TICK='<svg class="rc-i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+const RC_X='<svg class="rc-i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 const RC_FLIP='<svg class="rc-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12l-2.6-2.6M20 15H8l2.6 2.6"/></svg>';
 function recall(sid){
  const d=DATA[sid], s=st(sid);

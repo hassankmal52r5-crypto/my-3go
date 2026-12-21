@@ -339,8 +339,8 @@
     'html[data-theme="night"] #crScrim .cr-miss .cr-ma{color:#6ee7b7}'
   ].join("");
 
-  var LAYERS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 3.4 7.6 12 12l8.6-4.4z"/><path d="M3.4 12.4 12 16.8l8.6-4.4"/><path d="M3.4 17.2 12 21.6l8.6-4.4"/></svg>';
-  var PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 4.4 19.4 12 6.6 19.6z"/></svg>';
+  var LAYERS = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 3.4 7.6 12 12l8.6-4.4z"/><path d="M3.4 12.4 12 16.8l8.6-4.4"/><path d="M3.4 17.2 12 21.6l8.6-4.4"/></svg>';
+  var PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 4.4 19.4 12 6.6 19.6z"/></svg>';
 
   function style() {
     if (document.getElementById("crCss")) return;
@@ -561,7 +561,7 @@
   /* ---------- the card in the lecture list ---------- */
   function nAr(n) { return n === 1 ? "محاضرة واحدة" : n === 2 ? "2 محاضرات" : n + " محاضرات"; }
 
-  var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>';
+  var CHEV = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>';
 
   /* the card answers one question: is anything due, and what is waiting. One slim line, nothing else. */
   function facts(subj) {
