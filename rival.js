@@ -453,12 +453,20 @@
     var qEl = card.querySelector(".q");
     var ap = card.querySelector("[data-ap]");
     if (ap) want.className = "rv-bar rv-compact";
+    /* the Doctor card has no mood face any more: the slot it used to hold at the top of the card is
+       his now, so his bar opens the card and the question follows it */
+    var topSlot = card.classList.contains("doccard");
     var have = card.querySelector(".rv-bar");
     if (have) {
       if (have.innerHTML !== want.innerHTML) { have.parentNode.replaceChild(want, have); have = want; }
+      if (topSlot) {
+        if (card.firstElementChild !== have) card.insertBefore(have, card.firstElementChild);
+        return;
+      }
       if (qEl && qEl.parentNode && have.nextElementSibling !== qEl) qEl.parentNode.insertBefore(have, qEl);
       return;
     }
+    if (topSlot) { card.insertBefore(want, card.firstChild); return; }
     if (qEl && qEl.parentNode) { qEl.parentNode.insertBefore(want, qEl); return; }
     card.insertBefore(want, card.firstChild);
   }
