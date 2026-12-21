@@ -2510,11 +2510,10 @@ window.__bootSetProgress=function(pc){try{
  var b=document.querySelector("#boot .bp i");
  if(b){b.style.animation="none";b.style.left="0";b.style.width=v+"%"}
  var t=document.getElementById("bootpct");
- if(!t){var bb=document.querySelector("#boot .bb");if(!bb)return;
+ if(!t){var box=document.getElementById("boot");if(!box)return;
   t=document.createElement("div");t.id="bootpct";
-  /* it belongs with the thin line at the bottom, above it, not in the middle of the dhikr */
-  t.style.cssText="font-size:26px;font-weight:800;letter-spacing:.5px;line-height:1;color:#f4f0ff;direction:ltr;pointer-events:none";
-  bb.insertBefore(t,bb.firstChild);}
+  t.style.cssText="position:fixed;left:0;right:0;bottom:calc(50% - 118px);text-align:center;font-size:30px;font-weight:800;letter-spacing:.5px;opacity:.92;z-index:2;pointer-events:none";
+  box.appendChild(t);}
  t.textContent=v+"%";
 }catch(e){}};
 window.__bootRelease=function(){try{window.__bootSetProgress(100)}catch(e){}
