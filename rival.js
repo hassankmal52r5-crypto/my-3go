@@ -151,9 +151,60 @@
     if (mine && (s.me.r - s.him.r) >= 3) cat = "ahead";
     s.cur = { key: key, u: mine, h: his, cat: cat, say: line(cat) };
     save(s);
+    if (mine) tlClear(); else tlStart(key);   /* the beats belong to a wrong answer and to nothing else */
     decorate();
   }
   window.__rvAnswer = onAnswer;
+
+  /* ---------- the three beats after a wrong answer ----------
+     He cannot read three things at once. The two options and the reason come first and hold for
+     5.5s, then the reason steps aside and his line holds alone for 6.5s, then his line goes and the
+     four answers arrive. The stage rides on <html data-rvstage>, so a re-render of the card cannot
+     reset it, and it is dropped the moment the question under him changes or he leaves the card.
+     One wrong answer, one run: the beats start in onAnswer, which only a real answer reaches. */
+  var TL = { key: null, q: null, t: [], stage: 0 };
+  function questionText() {
+    var app = document.getElementById("app");
+    var q = app && app.querySelector(".card .q");
+    return q ? String(q.textContent || "").replace(/\s+/g, " ").trim() : null;
+  }
+  function stageSet(n) {
+    TL.stage = n;
+    try {
+      if (n) document.documentElement.setAttribute("data-rvstage", String(n));
+      else document.documentElement.removeAttribute("data-rvstage");
+    } catch (e) {}
+  }
+  function tlClear() {
+    for (var i = 0; i < TL.t.length; i++) clearTimeout(TL.t[i]);
+    TL.t = []; TL.key = null; TL.q = null;
+    if (TL.stage) stageSet(0);
+  }
+  function tlStart(key) {
+    tlClear();
+    TL.key = key;
+    TL.q = questionText();
+    stageSet(1);
+    TL.t.push(setTimeout(function () {
+      if (TL.key !== key) return;
+      stageSet(2);
+      schedule();
+    }, 5500));
+    TL.t.push(setTimeout(function () {
+      if (TL.key !== key) return;
+      /* with the autopsy off there is no fourth answer to show, so the reason simply comes back */
+      stageSet(window.__nmOn && window.__nmOn("autopsy") ? 3 : 4);
+      schedule();
+    }, 12000));
+  }
+  /* he picked one of the four: the reason comes back into view with everything else */
+  window.__rvStage4 = function () {
+    if (!TL.key) return;
+    for (var i = 0; i < TL.t.length; i++) clearTimeout(TL.t[i]);
+    TL.t = [];
+    stageSet(4);
+    schedule();
+  };
 
   /* ---------- the bar under the question ---------- */
   var CSS = [
@@ -173,6 +224,12 @@
     ".rv-day .rv-q{margin-top:5px;font-size:13.5px}",
     /* while the four answers are open his line goes to one compact row, so his line, the four
        answers and the app's Next button all fit a phone screen without scrolling */
+    /* the three beats he asked for: the reason alone, then his line alone, then the four answers */
+    'html[data-rvstage="1"] .rv-bar,html[data-rvstage="3"] .rv-bar{display:none!important}',
+    'html[data-rvstage="2"] #app .fb.bad,html[data-rvstage="3"] #app .fb.bad{display:none!important}',
+    /* his beat is the one where his line has to be read: the bar keeps its line even when it is
+       the compact one that sits above the four answers */
+    'html[data-rvstage="2"] .rv-bar.rv-compact .rv-q{display:block!important}',
     ".rv-bar.rv-compact{padding:7px 10px}",
     ".rv-bar.rv-compact{padding:6px 10px}",
     ".rv-bar.rv-compact .rv-h{display:flex}",
@@ -289,6 +346,9 @@
     if (!app) return;
     if (!window.__nmOn || !window.__nmOn("rival")) { strip(app); return; }
     style();
+    /* the beats belong to the question they started on: another question, or no question at all,
+       ends them where they are */
+    if (TL.key && questionText() !== TL.q) tlClear();
     var s = st();
 
     /* home: the day he let slide */

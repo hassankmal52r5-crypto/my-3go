@@ -283,6 +283,9 @@
        four answers. Each one is hidden until its beat, and nothing needs a tap. */
     "html.ap-on .ap-s1 .rv-bar,html.ap-on .ap-s1 [data-ap]{display:none!important}",
     "html.ap-on .ap-s2 [data-ap]{display:none!important}",
+    /* the four answers wait for their beat: فوزي's line has the screen to itself first (rival.js
+       runs the clock and puts the stage on <html>) */
+    "html[data-rvstage='1'] [data-ap],html[data-rvstage='2'] [data-ap]{display:none!important}",
     /* the app's own reason line keeps a light-theme grey inside the red box, which disappears on
        the night theme; this only touches that one line, and only in the dark */
     'html.ap-on[data-theme="night"] .fb.bad .ar{color:#ffd9e0}',
@@ -917,6 +920,8 @@
   window.__apPick = function (cause) {
     if (!pending || !pending.key) return;
     pending.stage = 3;
+    /* the reason he just read comes back into view with his answer */
+    try { if (window.__rvStage4) window.__rvStage4(); } catch (e) {}
     if (CAUSE.indexOf(cause) < 0) cause = "forgot";
     var key = pending.key;
     var s = st();
