@@ -430,25 +430,19 @@
     if (!card) { strip(app); return; }
     var key = screenKey();
     var want = barNode(s, key);
+    /* one place for him on every screen that carries a question: directly above the question
+       itself, whatever else the card grows underneath - answers, the autopsy block, buttons. */
+    var qEl = card.querySelector(".q");
+    var ap = card.querySelector("[data-ap]");
+    if (ap) want.className = "rv-bar rv-compact";
     var have = card.querySelector(".rv-bar");
     if (have) {
-      if (have.innerHTML !== want.innerHTML) have.parentNode.replaceChild(want, have);
-      /* the four answers mount a beat after him: when they are there he goes above them and drops to
-         one row, so the questions and the app's Next button are both on the screen */
-      var ap2 = card.querySelector("[data-ap]");
-      if (ap2 && ap2.parentNode) {
-        have.className = "rv-bar rv-compact";
-        if (have.nextElementSibling !== ap2) ap2.parentNode.insertBefore(have, ap2);
-      } else if (have.className !== "rv-bar") have.className = "rv-bar";
+      if (have.innerHTML !== want.innerHTML) { have.parentNode.replaceChild(want, have); have = want; }
+      if (qEl && qEl.parentNode && have.nextElementSibling !== qEl) qEl.parentNode.insertBefore(have, qEl);
       return;
     }
-    /* above the four answers when they are open, so his line and the questions are both on a phone
-       screen; otherwise under the reason, above the app's Next button */
-    var ap = card.querySelector("[data-ap]");
-    if (ap && ap.parentNode) { want.className = "rv-bar rv-compact"; ap.parentNode.insertBefore(want, ap); return; }
-    var nx = card.querySelector('button[onclick*="labDocNext"],button[onclick*="nextQ"]');
-    if (nx && nx.parentNode) { nx.parentNode.insertBefore(want, nx); return; }
-    card.appendChild(want);
+    if (qEl && qEl.parentNode) { qEl.parentNode.insertBefore(want, qEl); return; }
+    card.insertBefore(want, card.firstChild);
   }
 
   function schedule() {
