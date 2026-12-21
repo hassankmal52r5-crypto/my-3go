@@ -17,8 +17,8 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-21T2321";
-const CACHE = "my3go-" + BUILD + "-r2";   /* bumped so a phone that cached the reverted build installs a fresh cache */
+const BUILD = "2026-12-22T0058";
+const CACHE = "my3go-" + BUILD + "-r3";   /* bumped so a phone that cached the reverted build installs a fresh cache */
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "access.js?v=2", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
 const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "gate.js?v=1", "stickers.js", "stickers-all-1.js", "stickers-all-2.js", "extra.js?v=75", "planfix.js?v=7", "figs2.js", "review.js?v=1", "summ.js", "notes-unified.js?v=34", "appextras.js", "lbloverlay.js", "figcaps.js?v=1", "export-progress.js", "tables.js", "tapfig.js", "tap.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
