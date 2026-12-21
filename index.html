@@ -2838,8 +2838,8 @@ function docView(){
   if(DR.lock){if(_dr){if(i!==it.a)return;c+=" ok"}else{if(i!==it.a&&i!==DR.sel)return;c+=(i===it.a)?" ok":" bad"}}
   h+=`<button class="${c}" ${DR.lock?"disabled":""} onclick="labDocAns(${i})">${op}</button>`});
  if(DR.lock){const ok=DR.sel===it.a;const wx=Array.isArray(it.wx)?it.wx:null;const cln=s=>String(s||"").replace(/^\s*(correct|right|wrong|not quite)\s*:\s*/i,"");const pick=(s)=>{const t=cln(s);return t&&t.replace(/[.\s]/g,"").length>10?t:(it.w||t)};const my=wx&&DR.sel>=0?pick(wx[DR.sel]):"";const ry=wx?pick(wx[it.a]):(it.w||"");
-  if(!ok)h+=`<div class="fb bad">${ic('cross')} ${DR.sel<0?"\u23f1 Time up":"Why yours is wrong"}<span class="ar" dir="auto">${my||ry}</span></div>`;
-  h+=`<button class="btn" onclick="labDocNext()">${DR.k>=DR.q.length-1?"النتيجة":"التالي"}</button>`}
+  if(!ok){h+=`<div class="fb bad">${ic('cross')} ${DR.sel<0?"\u23f1 Time up":"Why yours is wrong"}<span class="ar" dir="auto">${my||ry}</span></div>`;
+  h+=`<button class="btn" onclick="labDocNext()">${DR.k>=DR.q.length-1?"النتيجة":"التالي"}</button>`}}
  return h+`</div>`}
 
 /* per-question timer: visible while answering, and running out locks the question as a miss */
@@ -2858,7 +2858,17 @@ window.labDocAns=function(i){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=i===i
 
  {let c=null;const V=window.VX;if(V){if(ok&&DR.streak>=3)c=V.pick(V.melt(DR.streak),"melt"+DR.streak);else if(ok){if(Math.random()<.5)c=V.pick(V.ids(/^R/),"right")}else{const w=DR.wrun;if(w>=2)c=V.pick(V.angry(w),"ang"+w);else if(was>=3&&Math.random()<.5)c=V.pick(V.ids(/^C/),"gotcha");else c=V.pick(V.ids(/^G/),"glee")}}
  if(c){DR.say=c.t+((ok&&DR.streak>=3)||(ok)?"":" "+LG.doc("wrong"));c.play()}}
- DR.rs=ok?stkPick(true):stkAny();render()};
+ DR.rs=ok?stkPick(true):stkAny();render();
+ /* a right answer moves on by itself: the green holds 800ms and the next question comes, with no
+    التالي to press. A wrong answer keeps its button, فوزي and the four answers as they are. */
+ if(ok){const _s=DR,_k=_s.k,_q=String(it.q||"").trim();setTimeout(function(){
+   try{
+     if(DR!==_s||_s.k!==_k||_s.sel!==i||!DR.lock)return;          /* he moved on already */
+     var el=document.querySelector('#app .card .q');
+     if(!el||String(el.textContent||"").trim()!==_q)return;        /* the card is not this question any more */
+     labDocNext();
+   }catch(e){}
+ },800)}};
 window.labDocNext=function(){DR.k++;DR.lock=false;DR.sel=null;DR.stk=null;docStartQ();if(DR.k>=DR.q.length){DR.done=true;if(DR.pts/DR.q.length>=0.6)ach("docPass");if(DR.lid){const s=st(DR.lid),p=DR.ownN?Math.round((DR.ownPts||0)*100/DR.ownN):pct(DR.pts,DR.q.length);if(p>s.quizBest)s.quizBest=p;s.quizAtt++}save()}else{DR.rs=(DR.wrun||0)>0?stkAny():stkPick(true);DR.say=LG.next((DR.streak||0)>=3);if((DR.streak||0)<3){DR.face=null;DR.melt=false;DR.glee=false}}render();window.scrollTo(0,0)};
 /* one Doctor round: the question order and the option order change every attempt, so a repeat cannot be
    answered from memory of "the right one was the second". A lecture's exam asks only that lecture's own
