@@ -162,7 +162,7 @@
      four answers arrive. The stage rides on <html data-rvstage>, so a re-render of the card cannot
      reset it, and it is dropped the moment the question under him changes or he leaves the card.
      One wrong answer, one run: the beats start in onAnswer, which only a real answer reaches. */
-  var TL = { key: null, q: null, t: [], stage: 0 };
+  var TL = { key: null, q: null, t: [], stage: 0, arm: 0 };
   function questionText() {
     var app = document.getElementById("app");
     var q = app && app.querySelector(".card .q");
@@ -180,23 +180,64 @@
     TL.t = []; TL.key = null; TL.q = null;
     if (TL.stage) stageSet(0);
   }
+  /* how long his line holds the screen: five seconds a word, so the line he actually says decides
+     it - 9 words is 45s, 13 words 65s - with 6s as the floor for the shortest. He asked for that in
+     so many words: long enough to read the line, and never cut short by what comes after him. */
+  function holdMs(say) {
+    var w = String(say || "").trim().split(/\s+/).filter(function (x) { return x; }).length;
+    return Math.max(6000, w * 5000);
+  }
+  window.__rvHold = holdMs;
   function tlStart(key) {
     tlClear();
     TL.key = key;
     TL.q = questionText();
     stageSet(1);
+    var s0 = st();
+    var hold = holdMs(s0.cur && s0.cur.key === key ? s0.cur.say : "");
     TL.t.push(setTimeout(function () {
       if (TL.key !== key) return;
+      TL.arm = nowMs();
       stageSet(2);
       schedule();
     }, 5500));
     TL.t.push(setTimeout(function () {
       if (TL.key !== key) return;
-      /* with the autopsy off there is no fourth answer to show, so the reason simply comes back */
+      /* the four answers wait for him, not the other way round: the beat after his line is his
+         reading time, measured from the moment his line goes up */
       stageSet(window.__nmOn && window.__nmOn("autopsy") ? 3 : 4);
       schedule();
-    }, 12000));
+    }, 5500 + hold));
   }
+  /* A tap during his hold goes straight to the four answers: he reads as long as he likes, but the
+     screen never holds him. A gesture that began before his beat started is ignored, so the tap that
+     answered the question cannot dismiss him, and التالي keeps its own job. */
+  function skipNow() {
+    if (TL.stage !== 2) return;
+    for (var i = 0; i < TL.t.length; i++) clearTimeout(TL.t[i]);
+    TL.t = [];
+    stageSet(window.__nmOn && window.__nmOn("autopsy") ? 3 : 4);
+    schedule();
+  }
+  /* event.timeStamp and performance.now() share one origin; Date.now() does not, which is why the
+     arm stamp is taken from nowMs() */
+  function nowMs() {
+    try { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+    catch (e) { return Date.now(); }
+  }
+  function onSkipTap(e) {
+    if (TL.stage !== 2) return;
+    try {
+      var ts = (e && typeof e.timeStamp === "number") ? e.timeStamp : nowMs();
+      /* a gesture that began before his beat started, or in its first third of a second, is not a
+         tap on him: the tap that answered the question cannot dismiss him */
+      if (TL.arm && (ts < TL.arm || nowMs() - TL.arm < 350)) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('button[onclick*="labDocNext"]')) return;
+    } catch (err) {}
+    skipNow();
+  }
+  window.__rvSkip = skipNow;
   /* he picked one of the four: the reason comes back into view with everything else */
   window.__rvStage4 = function () {
     if (!TL.key) return;
@@ -441,6 +482,11 @@
     /* the body, not #app: the app replaces #app itself on a cold open, which would leave an
        observer on a node that is no longer on the page */
     if (window.MutationObserver) new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    /* the tap that skips his hold: on the document, so it works on a card that was redrawn */
+    try {
+      document.addEventListener("pointerdown", onSkipTap, true);
+      document.addEventListener("click", onSkipTap, true);
+    } catch (e) {}
     try { window.addEventListener("nm:change", function () { schedule(); }); } catch (e) {}
     schedule();
   }
