@@ -1,0 +1,384 @@
+/* rival.js — فوزي بك: المنافس.
+
+   Additive by design, the same discipline as review.js and cumul.js:
+   - its own file, its own styles (every class prefixed rv-), its own storage key, its own nodes;
+   - it replaces no render function and writes no progress key of the app's;
+   - it hangs off window.labRec, which is the one funnel every answering path in the app already
+     goes through (the Doctor, the lab runner, the mock, the weak-ten drill), so he takes exactly
+     the questions the user takes without touching a single one of them.
+
+   Entirely offline and canned: no model call, no network, no dependency. Every line he says is in
+   SAY below, and his own answer is a stable hash of the question key and the day, so the same
+   question gives him the same answer twice in the same day.
+
+   He is off unless the switch in newmodes.js is on. Off means: no bar, no line, no write. */
+(function () {
+  "use strict";
+  if (window.__rvFawzy) return;
+  window.__rvFawzy = true;
+
+  var KEY = "my3go.rival.v1";      /* the only key this file ever writes */
+  var NAME = "فوزي بك";
+
+  /* ---------- his lines ----------
+     He addresses the room, never the user. A statement, a decision, an announcement. He is the
+     champion when he wins and the victim when he loses, nothing is his fault, and a wrong answer
+     is a scandal with a committee behind it. No line here just says "correct". */
+  var SAY = {
+    /* the user got one wrong. He asked for teeth: the Mortada register, sharp and funny, and never
+       about anything real — no slurs, nothing sexual, no threats, nothing about his family. */
+    miss: [
+      "غلط. أنا كنت شامم الغلطة دي من بدري.",
+      "إيه ده؟ إنت بتحفظ ولا بتتفرج؟ أنا هعمل مؤتمر صحفي على الغلطة دي.",
+      "خايب. أنا مش عارف إنت بتفتح المحاضرة ليه أصلاً.",
+      "فاشل؟ لأ، فاشل شتيمة. إنت أسوأ من كده بشويّة.",
+      "إنت بتبص في السقف ولا بتذاكر؟ السقف بيذاكر أكتر منك.",
+      "مش بتحفظ. مش بتفهم. بس عندك ثقة. دي الحاجة الوحيدة اللي عندك.",
+      "إنت بتذاكر بالمزاج، والمزاج مش بيحل أسئلة.",
+      "أنا مش هقول إنك بتغلط كتير. أنا هقول إنك بتغلط بشكل منظم.",
+      "الغلطة دي هتتقرا في البيان، واسمك في أول سطر.",
+      "أنا عندي لجنة بتحلل أداءك. اللجنة قالت: مفيش.",
+      "غلطة زي دي بتتحسب على الحكم، مش عليّا. بس أنا هسيبها تعدي النهاردة.",
+      "قوم ذاكر. أنا مش هعلّق على اللي شفته ده."
+    ],
+    /* the user got one right */
+    right: [
+      "جاوبت؟ أنا جاوبت قبلك وأنا واقف.",
+      "حظ. المرة الجاية هتشوف.",
+      "كله بفضل تدريبي. أنا صبرت عليك، والنتيجة دي بتاعتي.",
+      "واحد صح مش بيغير حاجة. أنا لسه الرقم اللي بيتقاس عليه."
+    ],
+    /* he got it wrong and the user got it right */
+    his: [
+      "السؤال ده فيه غلط في الصياغة. أنا مش بغلط.",
+      "أنا قلت الإجابة الصح في دماغي، واللجنة كتبتها غلط. الحكاية واضحة.",
+      "ده مش سؤال. ده كمين. وأنا هروح أشتكي."
+    ],
+    /* the user is clearly ahead, so he backs off into the victim */
+    ahead: [
+      "ماشي، إنت كسبان دلوقتي. بس أنا مش بحب ألعب مع حد أحسن مني، ده مش عدل.",
+      "أنا مش بتفوّق. أنا الحقيقة. واللي يقول غير كده يروح يشتكي.",
+      "خد النتيجة. أنا مش طالب منك حاجة. أنا بس عايز اللجنة تشوف اللي بيحصل ده."
+    ],
+    /* a full day went by with nothing done */
+    day: [
+      "يوم كامل ومفيش حاجة؟ أنا هبعتلك إنذار رسمي على الجدول.",
+      "إمبارح كله كان قاعد. الملعب فاضي وأنا بدرب لوحدي.",
+      "يوم ضاع. أنا مش زعلان على المذاكرة، أنا زعلان على الوقت اللي اتحرق."
+    ],
+    /* the same, when the user is clearly ahead: he stops pushing */
+    daySoft: [
+      "إنت سايب الملعب من امبارح. أنا مش هزعّق، بس أنا شايف.",
+      "مفيش مذاكرة من امبارح. خلاص، أنا مش هتكلم."
+    ],
+    /* nothing answered on the question in front of him yet */
+    wait: [
+      "أنا جاوبت. مستنيك.",
+      "خد وقتك. أنا مش مستعجل، أنا كاسب أصلاً."
+    ]
+  };
+
+  /* ---------- state ---------- */
+  function blank() { return { me: { r: 0, n: 0 }, him: { r: 0, n: 0 }, last: {}, cur: null, nag: "", v: {} }; }
+  function st() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { s = null; }
+    if (!s || typeof s !== "object") s = blank();
+    if (!s.me || typeof s.me !== "object") s.me = { r: 0, n: 0 };
+    if (!s.him || typeof s.him !== "object") s.him = { r: 0, n: 0 };
+    if (!s.last || typeof s.last !== "object") s.last = {};
+    if (!s.v || typeof s.v !== "object") s.v = {};
+    if (typeof s.nag !== "string") s.nag = "";
+    return s;
+  }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+
+  function dayKey(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function dayNum(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5) : null; }
+  function today() { return dayKey(); }
+
+  /* a line that is not the one he said last time in the same situation */
+  function line(cat) {
+    var a = SAY[cat] || SAY.miss, s = st(), last = s.last[cat];
+    var i = Math.floor(Math.random() * a.length);
+    if (a.length > 1 && i === last) i = (i + 1) % a.length;
+    s.last[cat] = i; save(s);
+    return a[i];
+  }
+
+  /* ---------- his own answer ----------
+     Stable for a question on a given day. He is sharper on a question the app already knows the user
+     fell for, and on one he has marked as a trap; he drops off when the user is clearly ahead, which
+     is the only way he ever backs off. */
+  function hash(s) { var h = 2166136261, i; for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; }
+  function chance(key, s) {
+    var p = 0.6;
+    try { var tr = (S.lab && S.lab.traps) || {}; if (tr[key]) p += 0.18; } catch (e) {}
+    try { var sr = (S.lab && S.lab.srs) || {}; if (sr[key] && sr[key].w > 0) p += 0.1; } catch (e) {}
+    var lead = (s.me.r || 0) - (s.him.r || 0);
+    if (lead >= 3) p -= 0.2;
+    if (lead <= -5) p -= 0.1;
+    return Math.max(0.15, Math.min(0.9, p));
+  }
+  function hisAnswer(key) { var s = st(); return hash(key + "|" + today()) < chance(key, s) ? 1 : 0; }
+
+  /* the line he says while the question is still unanswered: fixed for the day, so redrawing the
+     bar cannot change it, and a redraw cannot redraw itself in a loop */
+  function waitLine() {
+    var s = st();
+    if (!s.wait) { s.wait = line("wait"); save(s); }
+    return s.wait;
+  }
+
+  /* ---------- what happens on one answer ---------- */
+  function onAnswer(key, ok) {
+    if (!window.__nmOn || !window.__nmOn("rival")) return;   /* off means off: not one byte of his score */
+    if (!key || typeof ok !== "boolean") return;
+    if (String(key).indexOf("|q|") < 0) return;    /* a flashcard or a recall card is not his game */
+    var s = st();
+    var mine = ok ? 1 : 0;
+    var his = hisAnswer(key);
+    s.me.n++; s.me.r += mine;
+    s.him.n++; s.him.r += his;
+    s.v[key] = his;
+    /* the verdict map is for the bar on the question in front of him; keep it small */
+    var ks = Object.keys(s.v);
+    if (ks.length > 300) { for (var i = 0; i < ks.length - 200; i++) delete s.v[ks[i]]; }
+    var cat;
+    if (!mine) cat = "miss";
+    else if (!his) cat = "his";
+    else cat = "right";
+    if (mine && (s.me.r - s.him.r) >= 3) cat = "ahead";
+    s.cur = { key: key, u: mine, h: his, cat: cat, say: line(cat) };
+    save(s);
+    decorate();
+  }
+  window.__rvAnswer = onAnswer;
+
+  /* ---------- the bar under the question ---------- */
+  var CSS = [
+    ".rv-bar{margin-top:12px;padding:10px 12px;border-radius:13px;background:#f7f4ff;border:1px solid #ece5fb;",
+    "direction:rtl;text-align:right;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}",
+    ".rv-h{display:flex;align-items:center;gap:8px}",
+    ".rv-n{font:900 12.5px/1.2 system-ui,sans-serif;color:#5b21b6}",
+    ".rv-s{margin-inline-start:auto;font:800 11.5px/1.2 system-ui,sans-serif;color:#8b7fb0;font-variant-numeric:tabular-nums}",
+    ".rv-q{margin-top:6px;font:700 13px/1.7 system-ui,sans-serif;color:#3f3a5c}",
+    ".rv-mark{flex:none;width:16px;height:16px;display:flex;align-items:center;justify-content:center;color:#059669}",
+    ".rv-mark.no{color:#8d87a8}",
+    ".rv-mark svg{width:15px;height:15px}",
+    ".rv-day{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #f0e7fb;",
+    "box-shadow:0 1px 3px rgba(30,27,75,.05);direction:rtl;text-align:right;",
+    "font-family:system-ui,-apple-system,'Segoe UI',sans-serif}",
+    ".rv-day .rv-n{font-size:13px}",
+    ".rv-day .rv-q{margin-top:5px;font-size:13.5px}",
+    /* while the four answers are open his line goes to one compact row, so his line, the four
+       answers and the app's Next button all fit a phone screen without scrolling */
+    ".rv-bar.rv-compact{padding:7px 10px}",
+    ".rv-bar.rv-compact{padding:6px 10px}",
+    ".rv-bar.rv-compact .rv-h{display:flex}",
+    ".rv-bar.rv-compact .rv-q{display:none}",
+    'html[data-theme="night"] .rv-bar{background:#171137;border-color:rgba(139,92,246,.3)}',
+    'html[data-theme="night"] .rv-n{color:#c4b5fd}',
+    'html[data-theme="night"] .rv-s{color:#a9a3c9}',
+    'html[data-theme="night"] .rv-q{color:#e5e1f5}',
+    'html[data-theme="night"] .rv-day{background:#171137;border-color:rgba(139,92,246,.3);box-shadow:none}'
+  ].join("");
+
+  function style() {
+    if (document.getElementById("rvCss")) return;
+    var s = document.createElement("style");
+    s.id = "rvCss";
+    s.textContent = CSS;
+    document.head.appendChild(s);
+  }
+
+  var TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 12.6l4.6 4.6L19.2 7.4"/></svg>';
+  var X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 6.6l10.8 10.8M17.4 6.6 6.6 17.4"/></svg>';
+
+  /* the question on screen, so his verdict belongs to the question in front of him and not to the
+     last one he happened to see */
+  function screenKey() {
+    var app = document.getElementById("app");
+    if (!app) return null;
+    var q = app.querySelector(".card .q");
+    if (!q) return null;
+    var t = (q.textContent || "").trim();
+    if (!t) return null;
+    return window.__apKeyOfText ? window.__apKeyOfText(t) : null;
+  }
+
+  function strip(app) {
+    var a = app.querySelectorAll("[data-fawzy]");
+    for (var i = 0; i < a.length; i++) if (a[i].parentNode) a[i].parentNode.removeChild(a[i]);
+  }
+
+  function barNode(s, key) {
+    var b = document.createElement("div");
+    b.className = "rv-bar"; b.setAttribute("data-fawzy", "bar"); b.setAttribute("dir", "rtl");
+    var said = s.cur && key && s.cur.key === key ? s.cur.say : waitLine();
+    var mine = key && s.cur && s.cur.key === key ? s.cur.h : (key && s.v[key]);
+    var mark = (mine === 0 || mine === 1)
+      ? '<span class="rv-mark' + (mine ? "" : " no") + '" title="' + (mine ? "جاوبها صح" : "غلطها هو كمان") + '">' + (mine ? TICK : X) + "</span>"
+      : "";
+    b.innerHTML = '<div class="rv-h">' + mark + '<span class="rv-n">' + NAME + "</span>" +
+      '<span class="rv-s">' + (s.him.r || 0) + " صح · " + (s.him.n || 0) + " سؤال</span></div>" +
+      '<div class="rv-q">' + esc(said) + "</div>";
+    return b;
+  }
+  function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  /* ---------- the day he did nothing ---------- */
+  function lastActiveDay() {
+    var best = null;
+    try {
+      var act = (S && S.act) || {};
+      for (var k in act) {
+        var a = act[k];
+        if (!a) continue;
+        var any = (a.q || 0) + (a.c || 0) + (a.f || 0) + (a.r || 0) + (a.b || 0);
+        if (any > 0 && (best === null || dayNum(k) > dayNum(best))) best = k;
+      }
+    } catch (e) {}
+    return best;
+  }
+
+  window.__rvLast = lastActiveDay;
+  window.__rvDecorate = function () { decorate(); };
+
+  function dayNode(txt) {
+    var b = document.createElement("div");
+    b.className = "rv-day"; b.setAttribute("data-fawzy", "day"); b.setAttribute("dir", "rtl");
+    b.innerHTML = '<div class="rv-n">' + NAME + "</div><div class=\"rv-q\">" + esc(txt) + "</div>";
+    return b;
+  }
+
+  /* ---------- the day he did nothing ---------- */
+  function lastActiveDay() {
+    var best = null;
+    try {
+      var act = (S && S.act) || {};
+      for (var k in act) {
+        var a = act[k];
+        if (!a) continue;
+        var any = (a.q || 0) + (a.c || 0) + (a.f || 0) + (a.r || 0) + (a.b || 0);
+        if (any > 0 && (best === null || dayNum(k) > dayNum(best))) best = k;
+      }
+    } catch (e) {}
+    return best;
+  }
+
+  function dayLine(s) {
+    var last = lastActiveDay();
+    if (!last) return "";                          /* nothing recorded at all: nothing to nag about */
+    var t = dayNum(today()), l = dayNum(last);
+    if (l === null || t === null) return "";
+    if (t - l < 2) return "";                      /* a day has to be gone, not a night */
+    if (s.nagDay === today() && s.nag) return s.nag;
+    var lead = (s.me.r || 0) - (s.him.r || 0);
+    s.nag = line(lead >= 3 ? "daySoft" : "day");
+    s.nagDay = today();
+    save(s);
+    return s.nag;
+  }
+
+  /* ---------- mount ---------- */
+  var queued = false;
+  function decorate() {
+    queued = false;
+    var app = document.getElementById("app");
+    if (!app) return;
+    if (!window.__nmOn || !window.__nmOn("rival")) { strip(app); return; }
+    style();
+    var s = st();
+
+    /* home: the day he let slide */
+    var onHome = true;
+    try { onHome = (typeof cur === "undefined" || !cur); } catch (e) { onHome = true; }
+    if (onHome) {
+      var txt = dayLine(s);
+      var had = app.querySelector("[data-fawzy='day']");
+      if (!txt) { if (had && had.parentNode) had.parentNode.removeChild(had); }
+      else if (!had) {
+        var d = dayNode(txt);
+        d.setAttribute("data-say", txt);
+        app.insertBefore(d, app.firstChild);
+      } else if (had.getAttribute("data-say") !== txt) {
+        had.setAttribute("data-say", txt);
+        var qq = had.querySelector(".rv-q");
+        if (qq) qq.textContent = txt;
+      }
+      var old = app.querySelector(".rv-bar");
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      return;
+    }
+
+    var dayCard = app.querySelector("[data-fawzy='day']");
+    if (dayCard && dayCard.parentNode) dayCard.parentNode.removeChild(dayCard);
+
+    /* a question on screen: his verdict sits under it */
+    var card = null, qs = app.querySelectorAll(".card");
+    for (var i = 0; i < qs.length; i++) { if (qs[i].querySelector(".q")) { card = qs[i]; break; } }
+    if (!card) { strip(app); return; }
+    var key = screenKey();
+    var want = barNode(s, key);
+    var have = card.querySelector(".rv-bar");
+    if (have) {
+      if (have.innerHTML !== want.innerHTML) have.parentNode.replaceChild(want, have);
+      /* the four answers mount a beat after him: when they are there he goes above them and drops to
+         one row, so the questions and the app's Next button are both on the screen */
+      var ap2 = card.querySelector("[data-ap]");
+      if (ap2 && ap2.parentNode) {
+        have.className = "rv-bar rv-compact";
+        if (have.nextElementSibling !== ap2) ap2.parentNode.insertBefore(have, ap2);
+      } else if (have.className !== "rv-bar") have.className = "rv-bar";
+      return;
+    }
+    /* above the four answers when they are open, so his line and the questions are both on a phone
+       screen; otherwise under the reason, above the app's Next button */
+    var ap = card.querySelector("[data-ap]");
+    if (ap && ap.parentNode) { want.className = "rv-bar rv-compact"; ap.parentNode.insertBefore(want, ap); return; }
+    var nx = card.querySelector('button[onclick*="labDocNext"],button[onclick*="nextQ"]');
+    if (nx && nx.parentNode) { nx.parentNode.insertBefore(want, nx); return; }
+    card.appendChild(want);
+  }
+
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    (window.requestAnimationFrame || function (f) { setTimeout(f, 16); })(decorate);
+  }
+
+  /* ---------- hook: the app's own recorder ----------
+     window.labRec is rec(): every answering path in the app calls it with the question key and
+     whether the answer was right. Wrapping it is how he takes the same questions; nothing else
+     about the app changes. */
+  function hook() {
+    if (!window.labRec || window.labRec.__rv) return;
+    var o = window.labRec;
+    var w = function (key, ok) {
+      var r = o.apply(this, arguments);
+      try { if (!window.__apInternal) onAnswer(key, !!ok); } catch (e) {}
+      return r;
+    };
+    w.__rv = true;
+    window.labRec = w;
+  }
+  hook();
+  /* newmodes.js loads first, but the app's own scripts are inline and finish before us; if the
+     funnel is not there yet, take it as soon as it is */
+  var tries = 0, iv = setInterval(function () {
+    hook();
+    if (window.labRec && window.labRec.__rv) { clearInterval(iv); }
+    if (++tries > 40) clearInterval(iv);
+  }, 250);
+
+  function begin() {
+    /* the body, not #app: the app replaces #app itself on a cold open, which would leave an
+       observer on a node that is no longer on the page */
+    if (window.MutationObserver) new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    try { window.addEventListener("nm:change", function () { schedule(); }); } catch (e) {}
+    schedule();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", begin);
+  else begin();
+})();
