@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-21T1530";
+const BUILD = "2026-12-21T1550";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "access.js?v=2", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
@@ -102,6 +102,7 @@ async function fill(cache) {
   const sha = await shaMap();
   const prev = await previousCache();
   let urls = CORE.slice();
+  let optional = new Set(CORE);          /* the hand-kept lists: best effort, never a reason to refuse */
   let html = "";
   try {
     const r = await fetch("./index.html?b=" + BUILD, { cache: "no-store" });
@@ -121,7 +122,8 @@ async function fill(cache) {
   } catch (e) {}
   // If the page could not be read, fall back to the old hand-kept list, so a bad connection during
   // install still leaves a working offline copy.
-  if (!html) urls = urls.concat(REST);
+  if (!html) { urls = urls.concat(REST); REST.forEach((u) => optional.add(u)); }
+  EXTRA.forEach((u) => optional.add(u));
   urls = urls.concat(EXTRA);
   // one file per lecture, with the hash the manifest gives it
   try {
@@ -145,18 +147,22 @@ async function fill(cache) {
   } catch (e) {}
   const seen = new Set(), list = [];
   for (const u of urls) { if (!seen.has(u)) { seen.add(u); list.push(u); } }
+  /* './' and 'index.html' are put into the cache directly above, not through keep(), so they count
+     as present here instead of being fetched again and judged. */
+  const direct = new Set(["./", "index.html"]);
   const got = await pool(list, (u) => keep(cache, u, prev, sha));
-  const have = got.filter(Boolean).length;
+  const have = got.filter(Boolean).length + list.filter((u) => direct.has(u)).length;
   const want = list.length;
-  const reused = got.filter(Boolean).length; // reused files already counted as present above
   const shell = !!(await cache.match("index.html").catch(() => null));
-  /* A cache is "filled" only when the shell is there and nearly every file is in it - reused by sha1
-     or fetched. keep() never throws, so without this count an install finished "successfully" with
-     half a cache, took over, and let activate delete the previous cache; the page could then open
-     new-shell-with-old-or-missing-assets. Reused files count here, which is what keeps a delta
-     deploy from being mistaken for a partial one. */
-  const ok = shell && want > 0 && have >= Math.ceil(want * 0.95);
-  if (ok) { await cache.put("__fill", new Response(String(have) + "/" + String(want))).catch(() => {}); }
+  /* Only what MUST be there decides: the shell, and every file the served page references or the
+     manifest names. The hand-kept CORE/REST/EXTRA entries are best effort - they never make a fill
+     read as short, because one optional file that is not served must not stop every future update.
+     A reused file counts as present, so a delta deploy is never mistaken for a partial one. */
+  const must = list.filter((u) => !optional.has(u));
+  const mustHave = must.filter((u) => direct.has(u) || got[list.indexOf(u)] === true).length;
+  const slack = Math.max(1, Math.floor(must.length * 0.02));
+  const ok = shell && must.length > 0 && mustHave >= must.length - slack;
+  if (ok) { await cache.put("__fill", new Response(String(mustHave) + "/" + String(must.length) + " must, " + String(have) + "/" + String(want) + " all")).catch(() => {}); }
   /* the map this build's bytes were checked against, kept for the next build to compare with */
   try { if (sha) await cache.put("__sha.json", new Response(JSON.stringify(sha), { headers: { "content-type": "application/json" } })); } catch (e) {}
   return { ok: ok, have: have, want: want, shell: shell, reused: reused };
