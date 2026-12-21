@@ -37,6 +37,10 @@ function walk(dir) {
       continue;
     }
     if (SKIP_FILES.has(name)) continue;
+    /* Clark is gone: the user deleted the lectures, the subject list has six entries and nothing in
+       the UI can open a Clark file. Its files stay in the repo until the removal is verified, but
+       they are not part of this app's update list - 24 MB that no screen can reach. */
+    if (/clark/i.test(rel) || rel === "sim.js") continue;
     if (!KEEP.has(path.extname(name).toLowerCase())) continue;
     if (st.size === 0) continue;
     const sha = crypto.createHash("sha1").update(fs.readFileSync(abs)).digest("hex");

@@ -1,5 +1,5 @@
 {
- "build": "2026-12-21T2045",
+ "build": "2026-12-21T2130",
  "files": [
   "index.html",
   "sw.js",
@@ -14,7 +14,6 @@
   "stickers.js",
   "figs2.js",
   "extra.js",
-  "clark.js",
   "tables.js",
   "tapfig.js",
   "tap.js",
@@ -27,7 +26,6 @@
   "export-progress.js",
   "planfix.js",
   "planv5.js",
-  "sim.js",
   "gate.js",
   "review.js",
   "cumul.js",
