@@ -1,0 +1,98 @@
+{
+ "access.js": {
+  "v": "2",
+  "sha256": "c92f1113354fcd6d5a0df39948255ab24ebf52cdde764d0ca1055d2a16d2a649"
+ },
+ "appextras.js": {
+  "v": "9",
+  "sha256": "3bbd8fbe59cb7c7a4a9dd11bdb005a5c4ac3e361be5cebbaead73e94f6310ab3"
+ },
+ "autopsy.js": {
+  "v": "2",
+  "sha256": "31b518f43d85e3bc651a58a46c44678e862eb09f6304c307bc62ff310bc6126c"
+ },
+ "bossdef.js": {
+  "v": "1",
+  "sha256": "0d0ab4a57cac7a89edad7763c166e00761d78d16e2fffceecc2e9337078dc99a"
+ },
+ "clark.js": {
+  "v": "74",
+  "sha256": "90c5874e1d5e4d3aca93516263542e8cf32d45d9b9d32623947648b12c862189"
+ },
+ "cumul.js": {
+  "v": "2",
+  "sha256": "743cc9a0d86ef360f61191020eccb77e128342cb7ac390413e1f9b3ca5c1a6cf"
+ },
+ "export-progress.js": {
+  "v": "2",
+  "sha256": "7e0c8461517c3da4b714f4f73110b0eb2a18652b5da2a832eaf594d307e39cc4"
+ },
+ "extra.js": {
+  "v": "75",
+  "sha256": "8df98920393da6cf24dc9d6eba9304fbbc9fc46cf20b17bf1731ddaac71f0545"
+ },
+ "figcaps.js": {
+  "v": "1",
+  "sha256": "711d871d947962baf203f9c03373c50932608e2af0ecdf29266823aea196754e"
+ },
+ "figgen.js": {
+  "v": "1",
+  "sha256": "00eee1ef8220901bd4afa29fb6bd5fd6cb9e6fa0e5cb778b6de50260b7cb9697"
+ },
+ "figload.js": {
+  "v": "5",
+  "sha256": "eee79893bea822decb3413c89c37f466dda9ef7f75bc78fd3ca31db8af2a29b1"
+ },
+ "figs.js": {
+  "v": "2",
+  "sha256": "6dea6e7ed74673075e7bd0eca5f0a3c9ac0b54287f6539e0ce049a950f410ce5"
+ },
+ "figs2.js": {
+  "v": "78",
+  "sha256": "5a60e8b39904fc1d76724649f5389ab0bc07cbc614c0d11966463a71ecb3c897"
+ },
+ "gate.js": {
+  "v": "1",
+  "sha256": "75cc955b4ab88cd7f3c3390ca815779b1429ac2eafd1a84b09c131aa6888f645"
+ },
+ "lbloverlay.js": {
+  "v": "1",
+  "sha256": "83bc28e0894a5feb3f346ba10853284ea1af70c51493783793b862060a8b36ad"
+ },
+ "newmodes.js": {
+  "v": "2",
+  "sha256": "740b4c24159561707feb9bd89685006599267f574659eb7976d85191f774a541"
+ },
+ "notes-unified.js": {
+  "v": "34",
+  "sha256": "950e8fa492d1a51c6a3fa737a4ecca0258dfe1fd4f0a837a4015bc67dafdea9c"
+ },
+ "planfix.js": {
+  "v": "7",
+  "sha256": "523ea2e30b3cb947e7ade5eeca70793e198d81b9ab1f04ea6e9759b176d5a502"
+ },
+ "planv5.js": {
+  "v": "3",
+  "sha256": "93d8c7a269d88c51243e3ce7583fd5d0061de1e4f060ddc23c50de1d0adc28f6"
+ },
+ "review.js": {
+  "v": "2",
+  "sha256": "71d169d6241ab61fd7c00d1995bd097d2a6d5babb279b754ce26467afc7d7ed8"
+ },
+ "rival.js": {
+  "v": "2",
+  "sha256": "4e892d67ae3654b923e96685b428be7646fbf719fc6436151b7486d1dc7c9521"
+ },
+ "tables.js": {
+  "v": "8",
+  "sha256": "3247bc06f8dadf091a205292cd2665dc4cd79b6948e8b36aeaecc03b7aa1e926"
+ },
+ "tap.js": {
+  "v": "1",
+  "sha256": "b0f3c5165671f4be76173c011d6d95c39beedb4302f4e0456dd5d68bf2cc2e6d"
+ },
+ "tapfig.js": {
+  "v": "9",
+  "sha256": "6ef65a911bb37bfa6485abdcce7f5811390d6386616d7ec521e04d0f26403fb2"
+ }
+}

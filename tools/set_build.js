@@ -13,6 +13,15 @@ if (process.env.MY3GO_DEPLOY !== '1') {
 }
 
 const ROOT = path.resolve(__dirname, '..');
+/* A script whose bytes moved while the ?v= that names it stayed put is invisible in every other
+   gate: the build looks right and the phone, whose worker cache answers scripts cache first, keeps
+   the old file and runs old code under the new stamp. Refuse to stamp that build. */
+try {
+  cp.execFileSync('node', [path.join(__dirname, 'gate_versions.js')], { cwd: ROOT, stdio: 'inherit' });
+} catch (e) {
+  console.error('set_build.js: refuse. A versioned script changed without its ?v= moving; nothing was stamped.');
+  process.exit(3);
+}
 /* With no argument the stamp is derived from the clock, so it always moves: a build stamp that
    can be typed twice by hand is not a build stamp. Pass one only to reproduce an existing build. */
 const arg = process.argv[2] && !process.argv[2].startsWith('-') ? process.argv[2] : null;
