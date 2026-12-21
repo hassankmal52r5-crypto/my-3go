@@ -3008,7 +3008,14 @@ window.labDocAns=function(i){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=i===i
      window.__docAdvance=null;
      labDocNext();
    }catch(e){}
- };window.__docAdvance=adv;setTimeout(adv,ok?7000:docReadMs())}};
+ };
+  /* A wrong answer waits for تشريح الغلط: the sheet is the next thing on that card, so the card is
+     not advanced on a timer here. autopsy.js arms this the moment he answers the sheet. If this
+     build has no sheet, the old timer stands; the long timer below is only a backstop so a card
+     can never be stuck with no way on. */
+  if(ok){window.__docAdvance=adv;setTimeout(adv,7000)}
+  else if(!window.__apPick){window.__docAdvance=adv;setTimeout(adv,docReadMs())}
+  else{setTimeout(adv,90000)}}};
 window.labDocNext=function(){DR.k++;DR.lock=false;DR.sel=null;DR.stk=null;docStartQ();if(DR.k>=DR.q.length){DR.done=true;if(DR.pts/DR.q.length>=0.6)ach("docPass");if(DR.lid){const s=st(DR.lid),p=DR.ownN?Math.round((DR.ownPts||0)*100/DR.ownN):pct(DR.pts,DR.q.length);if(p>s.quizBest)s.quizBest=p;s.quizAtt++}save()}else{DR.rs=(DR.wrun||0)>0?stkAny():stkPick(true);DR.say=LG.next((DR.streak||0)>=3);if((DR.streak||0)<3){DR.face=null;DR.melt=false;DR.glee=false}}render();window.scrollTo(0,0)};
 /* one Doctor round: the question order and the option order change every attempt, so a repeat cannot be
    answered from memory of "the right one was the second". A lecture's exam asks only that lecture's own
@@ -4662,4 +4669,4 @@ html[data-theme="day"] .dxc.off small{color:#4b5563}
 <script src="cumul.js?v=3" defer></script>
 <script src="newmodes.js?v=2" defer></script>
 <script src="fawzy-lines.js?v=2" defer></script><script src="rival.js?v=5" defer></script>
-<script src="autopsy.js?v=4" defer></script>
+<script src="autopsy.js?v=5" defer></script>

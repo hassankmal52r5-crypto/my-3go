@@ -932,6 +932,9 @@
     if (cause === "forgot") pullForward(key);
     treat[key] = cause;
     schedule();
+    /* the sheet has been answered: the card may move on now, on the app's own read timer, and a tap
+       on the card still ends that wait early */
+    try { if (window.armDocAdvance) window.armDocAdvance(); } catch (e) {}
     /* the answer to «غلطت ليه؟» can be taller than what is left of the screen: bring its end,
        and the button under it, into view so he never has to hunt for the way out */
     setTimeout(function () {
