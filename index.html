@@ -996,7 +996,7 @@ table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar,#vfull .lbl-ar{display:none!important
 .prog{font-size:12.5px;color:var(--muted);margin-bottom:8px}
 .score-big{font-size:46px;font-weight:900;text-align:center;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .center{text-align:center}
-.missed .ar{color:#57534e}
+.missed .ar{color:#57534e;text-align:start}
 .missed{text-align:left;font-size:12.5px;background:#fafafa;border-radius:14px;padding:10px 12px;margin:8px 0;border-right:3px solid var(--bad)}
 .model{background:#f8f7ff;border-radius:14px;padding:12px;font-size:14px;line-height:1.6;margin-top:10px}
 .prow{display:flex;align-items:center;gap:10px;margin:10px 0}
@@ -1872,7 +1872,7 @@ function quiz(sid){
    <p class="small">Best score: ${s.quizBest}% · attempts: ${s.quizAtt}</p>
    <button class="btn" onclick="restartQuiz()">حاول تاني · Retry</button></div>`;
   if(qmiss.length){
-   h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+qmiss.map(m=>`<div class="missed"><b>${m.q}</b><br>Correct: ${m.o[m.a]}<span class="ar" style="display:block;direction:rtl;text-align:right">${m.w}</span></div>`).join("")+`</div>`;
+   h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+qmiss.map(m=>`<div class="missed"><b>${m.q}</b><br>Correct: ${m.o[m.a]}<span class="ar" dir="auto" style="display:block">${m.w}</span></div>`).join("")+`</div>`;
   }
   return h;
  }
@@ -2662,7 +2662,7 @@ function runView(){
   let h=`<div class="card center"><div class="score-big">${R.score}/${R.n}</div><p><b>${p}%</b> · ${R.n?(p>=80?"جامد جوي 🔥":p>=60?"كويس، كمّل 👌":"محتاج مراجعة، بس هتظبط 💪"):"لساته ما جاوبتش حاجة"}</p>`;
   if(R.mode==="blitz")h+=`<p>${R.newBest?"🏆 رقم قياسي جديد!":"أفضل رقم ليك"}: <b>${LB().best60[R.sj]||0}</b> إجابة صح في 60 ثانية</p>`;
   h+=`<button class="btn" onclick="labAgain()">كمان مرة</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`;
-  if(R.wrong.length){h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+R.wrong.map(it=>`<div class="missed"><b>${it.q}</b><br>${it.o?"Correct: "+it.o[it.a]:it.ans}${it.w?`<span class="ar" style="display:block;direction:rtl;text-align:right">${it.w}</span>`:""}</div>`).join("")+`</div>`}
+  if(R.wrong.length){h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+R.wrong.map(it=>`<div class="missed"><b>${it.q}</b><br>${it.o?"Correct: "+it.o[it.a]:it.ans}${it.w?`<span class="ar" dir="auto" style="display:block">${it.w}</span>`:""}</div>`).join("")+`</div>`}
   return h}
  const it=itemOf(R.keys[R.k]);
  const _bp=R.mode==="boss"?R.keys[R.k].split("|"):null;
@@ -3044,7 +3044,7 @@ function lecDocDone(){const r=DR.pts/DR.q.length,cat=r>=0.85?"top":r>=0.6?"pass"
  if(DR.pts===DR.q.length)DR.fm="جامد جوي يا جينو 🔥 درجة كاملة!";else if(!DR.fm)DR.fm=msg;
  if(DR.fun===undefined){DR.fun=null;try{const L=builtLecs(DR.lid.replace(/\d+$/,"")),i=L.indexOf(DR.lid);let n=0;for(let k=i-1;k>=0&&(st(L[k]).quizBest||0)>=85;k--)n++;if(r<0.85&&(s.quizBest||0)<85&&n>=1)DR.fun={n:n,t:LG.fun(n)}}catch(e){}}
  let h=`<div class="card center"><div class="score-big">${DR.pts}/${DR.q.length}</div><p><b>${pct(DR.pts,DR.q.length)}%</b> · Best score: ${s.quizBest}% · attempts: ${s.quizAtt}</p>${DR.fun?`<div class="card center" style="background:#1f1d2b;color:#fff;margin:10px 0"><div style="font-size:44px">🪦</div><div class="small" style="color:#fbbf24">ستريك ${DR.fun.n} 🔥 ماتت</div><img class="stk-react" src="${DR.funS=DR.funS||stkAny()}" alt=""></div>`:""}<button class="btn" onclick="labLecDocNew()">كمان مرة</button></div>`;
- if(DR.miss.length)h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+DR.miss.map(m=>`<div class="missed"><b>${DR.lid&&m.lid!==DR.lid?"["+DATA[m.lid].lec+"] ":""}${m.q}</b><br>Correct: ${m.o[m.a]}<span class="ar" style="display:block;direction:rtl;text-align:right">${m.w||""}</span></div>`).join("")+`</div>`;
+ if(DR.miss.length)h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+DR.miss.map(m=>`<div class="missed"><b>${DR.lid&&m.lid!==DR.lid?"["+DATA[m.lid].lec+"] ":""}${m.q}</b><br>Correct: ${m.o[m.a]}<span class="ar" dir="auto" style="display:block">${m.w||""}</span></div>`).join("")+`</div>`;
  return h}
 window.labLecErr=function(lid){if(!ER||ER.lid!==lid){const cards=[];DATA[lid].flash.forEach(c=>{if(/\d/.test(c.b)&&c.b.length<260)cards.push({lid:lid,f:c.f,b:c.b})});
  if(cards.length<2)return `<div class="card center" dir="rtl">المحاضرة دي مفيهاش معلومات فيها أرقام كفاية للعبة دي. جرّب لعبة «امسك الغلطة» في المعمل لمادة كاملة.</div>`;
@@ -3071,7 +3071,7 @@ function mockView(){
   h+=`<div class="tn2"><button class="btn ghost" ${MK.k?"":"disabled"} onclick="labMockGo(-1)">السابق</button>${MK.k<MK.qs.length-1?`<button class="btn" onclick="labMockGo(1)">التالي</button>`:`<button class="btn" onclick="labMockSubmit()">سلّم الامتحان</button>`}</div><div class="qgrid">`+MK.qs.map((_,j)=>`<button class="qn ${MK.ans[j]!==undefined?"dn":""} ${j===MK.k?"on":""}" onclick="labMockJump(${j})">${j+1}</button>`).join("")+`</div><button class="btn ghost" onclick="if(confirm('تسلّم الامتحان دلوأتي؟'))labMockSubmit()">سلّم دلوك</button></div>`;return h}
  const R=MK.res;let h=`<div class="card center"><div class="score-big">${R.c}/${R.n}</div><p><b>${R.p}%</b> · ${R.p>=80?"ممتاز 🔥":R.p>=60?"ناجح 👌":"محتاج مراجعة 💪"}</p><p class="small" dir="rtl">حد النجاح 60% افتراضي مني، مش من الكلية. وقت الحل: ${R.mins} دقيقة. ${R.un?`سؤال من غير إجابة: ${R.un}.`:""}</p><button class="btn" onclick="labMockSetup('${MK.sj}')">امتحان جديد</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`;
  h+=`<div class="card"><b>تحليل المحاضرات:</b>`+R.per.map(o=>`<div class="mrow"><div dir="ltr" style="text-align:left"><b>${DATA[o.l].lec}</b><div class="small">${o.c}/${o.n} صح</div></div><div class="bar"><div style="width:${pct(o.c,o.n)}%;background:${pct(o.c,o.n)>=60?"#22c55e":"#ef4444"}"></div></div></div>`).join("")+`</div>`;
- if(R.wrong.length)h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+R.wrong.map(it=>`<div class="missed"><b>${it.q.q}</b><br>${it.pick===undefined?"<i>من غير إجابة</i>":"إجابتك: "+it.q.o[it.pick]}<br>Correct: ${it.q.o[it.q.a]}${it.q.w?`<span class="ar" style="display:block;direction:rtl;text-align:right">${it.q.w}</span>`:""}</div>`).join("")+`</div>`;
+ if(R.wrong.length)h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+R.wrong.map(it=>`<div class="missed"><b>${it.q.q}</b><br>${it.pick===undefined?"<i>من غير إجابة</i>":"إجابتك: "+it.q.o[it.pick]}<br>Correct: ${it.q.o[it.q.a]}${it.q.w?`<span class="ar" dir="auto" style="display:block">${it.q.w}</span>`:""}</div>`).join("")+`</div>`;
  return h}
 window.labMockAns=function(i){MK.ans[MK.k]=i;render();
  /* the paper still says nothing about right or wrong until it is submitted; this only moves on.
