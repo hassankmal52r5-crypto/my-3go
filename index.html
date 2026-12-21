@@ -2916,7 +2916,7 @@ window.fmtLeft=function(d){if(!d||d.lock||!d.tend)return "";const s=Math.max(0,M
 window.docTick=function(){if(!DR||DR.lock||!DR.tend){if(DQ){clearInterval(DQ);DQ=null}return}const el=document.getElementById("dqtime");const s=Math.max(0,Math.ceil((DR.tend-Date.now())/1000));if(el){el.textContent=pad2(Math.floor(s/60))+":"+pad2(s%60);el.classList.toggle("hot",s<=10)}if(s<=0)labDocTimeout()};
 /* how long فوزي's explanation gets: the same seven seconds a right answer gets, plus time for every
    word past a short line, so a long explanation is never cut off and a short one never drags. */
-window.docReadMs=function(){try{var parts=[];var a=document.querySelector('#app .card .fb.bad .ar'),b=document.querySelector('#app .card .rv-q');if(a)parts.push(a.textContent||'');if(b)parts.push(b.textContent||'');var w=parts.join(' ').trim().split(/\s+/).filter(Boolean).length;if(!w)w=12;return Math.max(7000,Math.min(30000,7000+(w-12)*450))}catch(e){return 7000}};
+window.docReadMs=function(){try{var parts=[];var a=document.querySelector('#app .card .fb'),b=document.querySelector('#app .card .rv-q');if(a)parts.push(a.textContent||'');if(b)parts.push(b.textContent||'');var w=parts.join(' ').trim().split(/\s+/).filter(Boolean).length;if(!w)w=12;return Math.max(7000,Math.min(30000,7000+(w-12)*450))}catch(e){return 7000}};
 function armDocAdvance(){const _s=DR,_k=_s.k,_q=String((_s.q[_k]||{}).q||'').trim();const adv=function(){try{
   if(DR!==_s||_s.k!==_k||!DR.lock)return;
   var el=document.querySelector('#app .card .q');if(!el||String(el.textContent||'').trim()!==_q)return;
@@ -3088,7 +3088,10 @@ function errView(){
  if(ER.ans===null)h+=`<div class="tn2"><button class="btn" onclick="labErrAns(0)">${ic('check')} المعلومة صح</button><button class="btn ghost" onclick="labErrAns(1)">${ic('mistake')} فيها غلط</button></div>`;
  else{const ok=(ER.ans===1)===!!o.pl;h+=`<div class="fb ${ok?"ok":"bad"}" dir="rtl">${ok?"✅ ":"❌ "}<br>${o.pl?"فيها غلطة مزروعة: الرقم اتغير من <b>"+o.pl.was+"</b> إلى <b>"+o.pl.now+"</b>.":"المعلومة دي سليمة ومتغيرتش."}</div><div class="small" dir="ltr" style="text-align:left;margin:6px 0">الأصل من السلايد: ${o.c.b}</div><button class="btn" onclick="labErrNext()">${ER.k>=ER.it.length-1?"النتيجة":"التالي"}</button>`}
  return h+`</div>`}
-window.labErrAns=function(a){const o=ER.it[ER.k];ER.ans=a;const okk=(a===1)===!!o.pl;ER.say=okk?LG.err("r"):(o.pl?LG.err("m"):LG.err("f"));ER.face=okk?MOOD[3]:MOOD[0];if(okk){ER.score++;addXP(1)}logAct("f",(a===1)===!!o.pl,o.c.lid);render()};
+window.labErrAns=function(a){const o=ER.it[ER.k];ER.ans=a;const okk=(a===1)===!!o.pl;ER.say=okk?LG.err("r"):(o.pl?LG.err("m"):LG.err("f"));ER.face=okk?MOOD[3]:MOOD[0];if(okk){ER.score++;addXP(1)}logAct("f",(a===1)===!!o.pl,o.c.lid);render();
+ /* the same rule as the Doctor card: the explanation gets read, then it moves on by itself, and a
+    tap on the card ends the wait. One rule for the two screens that react to an answer. */
+ window.__docAdvance=null;{const _e=ER,_k=_e.k;const adv=function(){try{if(ER!==_e||_e.k!==_k)return;window.__docAdvance=null;labErrNext()}catch(e){}};window.__docAdvance=adv;setTimeout(adv,docReadMs())}};
 window.labErrNext=function(){ER.k++;ER.ans=null;if(ER.k>=ER.it.length){ER.done=true;if(ER.score===ER.it.length)ach("errPerfect");save()}render();window.scrollTo(0,0)};
 
 /* ===== teach-back BOSS inside every lecture (اشرحها بدماغك) ===== */
