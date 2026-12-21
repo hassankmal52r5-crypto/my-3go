@@ -1034,8 +1034,7 @@ html.gate-wait #hdr,html.gate-wait #app{visibility:hidden}
    var h=ensure(),els=[],i;
    var core=document.createElement("i");core.className="pm-core";
    var r1=document.createElement("i");r1.className="pm-r";
-   var r2=document.createElement("i");r2.className="pm-r pm-b";
-   els=[core,r1,r2];
+   els=[core,r1];
    for(i=0;i<els.length;i++){els[i].style.left=x+"px";els[i].style.top=y+"px";h.appendChild(els[i])}
    setTimeout(function(){for(var k=0;k<els.length;k++){try{els[k].parentNode&&els[k].parentNode.removeChild(els[k])}catch(e){}}},760);
   }catch(e){}
@@ -1043,7 +1042,7 @@ html.gate-wait #hdr,html.gate-wait #app{visibility:hidden}
  window.__m3goPress=press;
  var sx=0,sy=0;
  function start(e){
-  if(e.type==="mousedown"&&Date.now()-lastTouch<500)return; /* the click a touch throws off afterwards */
+  if(e.type==="mousedown"&&Date.now()-lastTouch<1200)return; /* the click a touch throws off afterwards */
   var t=(e.touches&&e.touches[0])||e;
   if(!t||typeof t.clientX!=="number")return;
   if(e.type==="touchstart")lastTouch=Date.now();
@@ -1061,6 +1060,42 @@ html.gate-wait #hdr,html.gate-wait #app{visibility:hidden}
  document.addEventListener("touchstart",start,{capture:true,passive:true});
  document.addEventListener("mousedown",start,true);
  document.addEventListener("touchmove",move,{capture:true,passive:true});
+
+ /* The lost tap. A finger goes down on a control and, before it comes up, the card under it
+    re-renders or the page scrolls: the browser then delivers the click to whatever is at the
+    point now, or to a common ancestor, and the control never hears it. He taps again, and the
+    first tap is simply gone. So the control under the finger is remembered at touchstart, and if
+    a tap that did not travel produces no click at all, that control is clicked here instead.
+    Only when no click arrived, so a tap can never fire twice; a scroll is not a tap. */
+ var tapEl=null,tapX=0,tapY=0,tapAt=0,clickSeen=false;
+ function ctlOf(t){
+  while(t&&t.nodeType===1){
+   if(t.matches&&t.matches("button,[onclick],a[href],input,select,textarea,label,summary"))return t;
+   t=t.parentNode;
+  }
+  return null;
+ }
+ function onDown(e){
+  clickSeen=false;tapEl=null;
+  if(!e.touches||e.touches.length!==1)return;
+  tapEl=ctlOf(e.target);tapX=e.touches[0].clientX;tapY=e.touches[0].clientY;tapAt=Date.now();
+ }
+ function onUp(e){
+  var el=tapEl;tapEl=null;
+  if(!el||Date.now()-tapAt>900)return;
+  var t=e.changedTouches&&e.changedTouches[0];
+  if(t&&(Math.abs(t.clientX-tapX)>12||Math.abs(t.clientY-tapY)>12))return;
+  setTimeout(function(){
+   if(clickSeen||!el.isConnected||el.disabled)return;
+   try{el.click()}catch(err){}
+  },120);
+ }
+ document.addEventListener("touchstart",onDown,{capture:true,passive:true});
+ document.addEventListener("touchend",onUp,{capture:true,passive:true});
+ document.addEventListener("touchcancel",function(){tapEl=null},{capture:true,passive:true});
+ document.addEventListener("click",function(e){
+  if(tapEl&&tapEl.contains&&e.target&&tapEl.contains(e.target))clickSeen=true;
+ },true);
 })();</script>
 <div id="boot">
 <div class="bt"><div class="bn">My <b>3go</b></div><div class="br"></div><div class="bs">Semester 1 · Radiography</div></div>
