@@ -21,23 +21,23 @@ html.jl-loading::after{content:none}
 #boot .bd{position:absolute;bottom:calc(50% + 118px);left:24px;right:24px;margin:0;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',serif;font-size:19px;line-height:1.6;text-align:center;color:#ded6ff;text-wrap:balance;text-shadow:0 0 14px rgba(167,139,250,.30)}
 #boot .bm{margin:0;line-height:0}
 
-/* the press marker: two rings and a bright core wherever he touches, on every screen. It lives on
-   <body> rather than inside the boot gate, which is removed once the app paints, and it is drawn
-   above everything (boot, tour, sheets) and takes no touches. The ring is a dark violet with a thin
-   white outline outside it and a soft shadow under it, so it separates from a white card and still
-   reads on the dark header; the core is a solid dot, not a wash. */
+/* the press marker: a small ripple wherever he touches, on every screen of the app - the boot gate,
+   the home screen, a lecture, a sheet. One listener on the document draws it, so a screen that
+   re-renders #app cannot lose it. It takes no touches and sits above everything. He asked for it to
+   be discreet, not a badge: a small violet dot with a thin ring that widens a little and fades, a
+   tight glow, and a low peak opacity so it never announces itself. */
 #m3go-press-dots{position:fixed;inset:0;pointer-events:none;z-index:2147483647;overflow:hidden}
 #m3go-press-dots i{position:absolute;display:block;border-radius:50%;pointer-events:none}
-#m3go-press-dots .pm-core{width:18px;height:18px;margin:-9px 0 0 -9px;
- background:#5b21b6;border:0;box-shadow:0 0 0 2px rgba(255,255,255,.95),0 2px 10px rgba(76,29,149,.55);
- animation:pmcore .34s ease-out forwards}
-#m3go-press-dots .pm-r{width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #4c1d95;
- box-shadow:0 0 0 2px rgba(255,255,255,.92),0 3px 14px rgba(76,29,149,.55),0 0 0 4px rgba(76,29,149,.22);
- animation:pmring .46s cubic-bezier(.2,.7,.3,1) forwards}
-#m3go-press-dots .pm-r.pm-b{width:58px;height:58px;margin:-29px 0 0 -29px;border-width:3px;
- animation-duration:.56s;animation-delay:.05s;opacity:.95}
-@keyframes pmring{0%{transform:scale(.22);opacity:1}72%{opacity:.9}100%{transform:scale(1);opacity:0}}
-@keyframes pmcore{0%{transform:scale(.45);opacity:1}100%{transform:scale(1.5);opacity:0}}
+#m3go-press-dots .pm-core{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;
+ background:rgba(91,33,182,.82);border:0;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 1px 4px rgba(76,29,149,.35);
+ animation:pmcore .26s ease-out forwards}
+#m3go-press-dots .pm-r{width:18px;height:18px;margin:-9px 0 0 -9px;border:1.5px solid rgba(76,29,149,.55);
+ box-shadow:0 0 0 1px rgba(255,255,255,.45),0 2px 7px rgba(76,29,149,.25);
+ animation:pmring .34s cubic-bezier(.2,.7,.3,1) forwards}
+#m3go-press-dots .pm-r.pm-b{width:30px;height:30px;margin:-15px 0 0 -15px;border-width:1.5px;
+ animation-duration:.4s;animation-delay:.04s;opacity:.75}
+@keyframes pmring{0%{transform:scale(.3);opacity:.7}70%{opacity:.4}100%{transform:scale(1);opacity:0}}
+@keyframes pmcore{0%{transform:scale(.5);opacity:.85}100%{transform:scale(1.35);opacity:0}}100%{transform:scale(1.5);opacity:0}}
 #beads{display:block;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #bbeads circle{transition:fill .18s ease,stroke .18s ease,opacity .18s ease}
 #bbeads circle.next{animation:bbreath 1.7s ease-in-out infinite}
