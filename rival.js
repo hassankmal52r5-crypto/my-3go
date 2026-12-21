@@ -353,7 +353,12 @@
      whether the answer was right. Wrapping it is how he takes the same questions; nothing else
      about the app changes. */
   function hook() {
-    if (!window.labRec || window.labRec.__rv) return;
+    /* Once per page. autopsy.js wraps this same funnel after us, which puts its own wrapper in
+       front and hides __rv, and the interval below would then take it as unhooked and wrap again;
+       two rival wrappers in one chain count every answer twice. The flag is on the page, not on
+       the funnel, so no later wrapper can hide it. */
+    if (!window.labRec || window.__rvHooked) return;
+    window.__rvHooked = true;
     var o = window.labRec;
     var w = function (key, ok) {
       var r = o.apply(this, arguments);
@@ -368,7 +373,7 @@
      funnel is not there yet, take it as soon as it is */
   var tries = 0, iv = setInterval(function () {
     hook();
-    if (window.labRec && window.labRec.__rv) { clearInterval(iv); }
+    if (window.__rvHooked) { clearInterval(iv); }
     if (++tries > 40) clearInterval(iv);
   }, 250);
 

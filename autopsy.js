@@ -1154,7 +1154,11 @@
   }
 
   function hook() {
-    if (window.labRec && !window.labRec.__ap) {
+    /* Once per page, on the page and not on the funnel: rival.js wraps labRec after us, which puts
+       its wrapper in front and hides __ap, and the interval below would take that as unhooked and
+       wrap a second time. One flag per funnel, because __trapRec can arrive later than labRec. */
+    if (window.labRec && !window.__apLabRec) {
+      window.__apLabRec = true;
       var o = window.labRec;
       var w = function (key, ok) {
         var r = o.apply(this, arguments);
@@ -1184,7 +1188,7 @@
   hook();
   var tries = 0, iv = setInterval(function () {
     hook();
-    if (window.labRec && window.labRec.__ap && window.__trapRec && window.__trapRec.__ap) clearInterval(iv);
+    if (window.__apLabRec && window.__trapRec && window.__trapRec.__ap) clearInterval(iv);
     if (++tries > 40) clearInterval(iv);
   }, 250);
 

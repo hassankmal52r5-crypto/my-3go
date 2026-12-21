@@ -9,8 +9,7 @@
    are already inside the Doctor tab, so a third place listing them was one too many. What stays is
    the switch the other files ask about: __nmOn("rival") and __nmOn("autopsy").
 
-   The flag lives in its own key, so turning a mode off cannot touch his progress, and turning it back
-   on finds everything where he left it. */
+   The key still holds his `ar` choice and nothing else. */
 (function () {
   "use strict";
   if (window.__nmSw) return;
@@ -18,23 +17,24 @@
 
   var KEY = "my3go.newmodes.v1";   /* the only key this file ever writes */
 
-  /* A key that was never written means a fresh install or a cleared cache, and both modes read on
-     there: there is no switch left to turn them on with. A key that is there is obeyed exactly, so
-     an explicit 0 stays off. */
+  /* The two modes are on, full stop. The key is no longer a switch: it is read for `ar` and written
+     for `ar`, and the rival and autopsy fields are neither read nor written. That is what frees a
+     phone still holding rival:0 from the build that had the switch: nothing reads that value, so
+     nothing can keep فوزي off. */
   function get() {
-    var v = null, fresh = false;
+    var v = null;
     try { v = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { v = null; }
-    if (!v || typeof v !== "object") { v = {}; fresh = true; }
-    return { rival: fresh ? true : v.rival === 1, autopsy: fresh ? true : v.autopsy === 1, ar: v.ar === 1 };
+    if (!v || typeof v !== "object") v = {};
+    return { rival: true, autopsy: true, ar: v.ar === 1 };
   }
-  function save(v) { try { localStorage.setItem(KEY, JSON.stringify({ rival: v.rival ? 1 : 0, autopsy: v.autopsy ? 1 : 0, ar: v.ar ? 1 : 0 })); } catch (e) {} }
+  function save(v) { try { localStorage.setItem(KEY, JSON.stringify({ ar: v.ar ? 1 : 0 })); } catch (e) {} }
   function fire() {
     try { window.dispatchEvent(new CustomEvent("nm:change", { detail: get() })); } catch (e) {}
   }
   function set(k, on) {
-    if (k !== "rival" && k !== "autopsy" && k !== "ar") return;
+    if (k !== "ar") return;   /* there is no switch for the two modes any more */
     var v = get();
-    v[k] = !!on;
+    v.ar = !!on;
     save(v);
     fire();
   }
