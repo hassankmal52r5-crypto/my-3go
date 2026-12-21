@@ -972,8 +972,7 @@
     }
     if (chosen !== null && chosen !== q.a && q.w) h += '<div class="ap-p tip"><b>ليه</b><span class="ap-en">' + esc(q.w) + "</span></div>";
     if (chosen !== null && chosen === q.a) h += '<div class="ap-p ok"><b>كده صح</b>السؤال اتسجل صح في الدكتور، وهيرجعلك في معاده.</div>';
-    h += '<button class="ap-b ghost" onclick="__apDone(\'' + key + '\')">تمام</button>';
-    box.innerHTML = h;
+    box.innerHTML = h;   /* no "تمام" button: the card reads the explanation out and moves on by itself */
   }
   window.__apRe = function (key, i) {
     var it = quizOf(key);

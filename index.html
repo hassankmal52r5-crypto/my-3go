@@ -1013,7 +1013,7 @@ table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar,#vfull .lbl-ar{display:none!important
 .prow2{border-top:1px solid #e5e7eb;padding:10px 0;direction:rtl;text-align:right}.prow3{display:flex;justify-content:space-between;align-items:center;margin-top:6px}.prow3 .btn{width:auto;padding:6px 14px}
 .sec .jitem{background:#faf5ff;border:1px solid #e9d5ff;border-radius:12px;padding:10px 12px;margin-top:12px}
 .lvbig{font-size:18px;margin:6px 0}.bgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.badge{border:1px solid #e5e7eb;border-radius:12px;padding:8px;text-align:center;opacity:.55;background:#f9fafb}.badge.on{opacity:1;background:#faf5ff;border-color:#c4b5fd}.badge b{display:block;font-size:13px}.badge span{font-size:11px;color:#6b7280}
-.docrow{display:flex;gap:10px;align-items:center;margin-bottom:8px}.docface{font-size:44px}.docbub{background:#fef3c7;border-radius:14px;padding:10px 12px;font-weight:700;flex:1}
+.docrow{display:flex;gap:10px;align-items:center;margin-bottom:8px}.docface{font-size:44px}.docface.solo{display:block;text-align:center;font-size:62px;line-height:1.05;margin:2px auto 8px}.docbub{background:#fef3c7;border-radius:14px;padding:10px 12px;font-weight:700;flex:1}
 .stepbox{background:#faf5ff;border-radius:14px;padding:14px;margin-bottom:10px}.stepno{font-weight:800;color:var(--purple);margin-bottom:6px}.steptxt{font-size:16px;line-height:1.7}
 .qgrid{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.qn{width:34px;height:34px;border-radius:8px;border:1px solid #d1d5db;background:#fff;font-family:inherit;cursor:pointer}.qn.dn{background:#ede9fe;border-color:#a78bfa}.qn.on{outline:2px solid var(--purple)}
 .opt.pk2{background:#ede9fe;border-color:#7c3aed}mark{background:#fde68a;border-radius:3px;padding:0 2px}
@@ -2876,16 +2876,15 @@ window.labDoc=function(sj){const p=shuf(qpool(sj)).slice(0,8).map(shufQ);if(!p.l
 function docView(){
  if(!DR)return `<div class="card center">مفيش جلسة.</div>`;
  if(DR.done){if(DR.lid)return lecDocDone();const r=DR.pts/DR.q.length,cat=r>=0.85?"top":r>=0.6?"pass":r>=0.3?"low":"zero",msg=VX.vv(DR,cat,bagPick("fin_"+cat,FINAL[cat])),pass=r>=0.6;
-  return `<div class="card center"><div style="font-size:54px">${pass?"😤➡️🙂":"😡"}</div><div class="score-big">${DR.pts}/${DR.q.length}</div><img class="stk-react" src="${DR.fin=DR.fin||(pass?stkPick(true):stkAny())}" alt=""><button class="btn" onclick="labDoc('${DR.sj}')">كمان مرة</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`}
+  return `<div class="card center"><div style="font-size:54px">${pass?"😤➡️🙂":"😡"}</div><div class="score-big">${DR.pts}/${DR.q.length}</div><button class="btn" onclick="labDoc('${DR.sj}')">كمان مرة</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`}
  const it=DR.q[DR.k];
- let h=`<div class="card"><div class="docrow"><div class="docface${DR.melt?" melt":""}${DR.glee?" glee":""}">${DR.face||MOOD[DR.mood]}</div><div class="docbub" style="text-align:center"><img class="stk-react" style="margin:0 auto" src="${DR.rs=DR.rs||stkAny()}" alt=""></div></div><div class="small">سؤال ${DR.k+1}/${DR.q.length}${(DR.lid&&it.lid===DR.lid)?"":" · "+DATA[it.lid].lec} <span class="qtime" id="dqtime">${DR.lock?"":fmtLeft(DR)}</span></div><div class="q" style="margin-top:8px">${it.q}</div>`;
+ let h=`<div class="card"><div class="docface solo${DR.melt?" melt":""}${DR.glee?" glee":""}">${DR.face||MOOD[DR.mood]}</div><div class="small">سؤال ${DR.k+1}/${DR.q.length}${(DR.lid&&it.lid===DR.lid)?"":" · "+DATA[it.lid].lec} <span class="qtime" id="dqtime">${DR.lock?"":fmtLeft(DR)}</span></div><div class="q" style="margin-top:8px">${it.q}</div>`;
  const _dr=DR.lock&&DR.sel===it.a;
  it.o.forEach((op,i)=>{let c="opt";
   if(DR.lock){if(_dr){if(i!==it.a)return;c+=" ok"}else{if(i!==it.a&&i!==DR.sel)return;c+=(i===it.a)?" ok":" bad"}}
   h+=`<button class="${c}" ${DR.lock?"disabled":""} onclick="labDocAns(${i})">${op}</button>`});
  if(DR.lock){const ok=DR.sel===it.a;const wx=Array.isArray(it.wx)?it.wx:null;const cln=s=>String(s||"").replace(/^\s*(correct|right|wrong|not quite)\s*:\s*/i,"");const pick=(s)=>{const t=cln(s);return t&&t.replace(/[.\s]/g,"").length>10?t:(it.w||t)};const my=wx&&DR.sel>=0?pick(wx[DR.sel]):"";const ry=wx?pick(wx[it.a]):(it.w||"");
-  if(!ok){h+=`<div class="fb bad">${ic('cross')} ${DR.sel<0?"\u23f1 Time up":"Why yours is wrong"}<span class="ar" dir="auto">${my||ry}</span></div>`;
-  h+=`<button class="btn" onclick="labDocNext()">${DR.k>=DR.q.length-1?"النتيجة":"التالي"}</button>`}}
+  if(!ok){h+=`<div class="fb bad">${ic('cross')} ${DR.sel<0?"\u23f1 Time up":"Why yours is wrong"}<span class="ar" dir="auto">${my||ry}</span></div>`;}}
  return h+`</div>`}
 
 /* per-question timer: visible while answering, and running out locks the question as a miss */
@@ -2894,7 +2893,17 @@ window.qtimer=qtimer;
 window.docStartQ=function(){if(!DR)return;const it=DR.q[DR.k];DR.tq=/^clark/.test((it&&it.lid)||DR.lid||"")?20:qtimer(it);DR.tend=Date.now()+DR.tq*1000;docTick();if(DQ)clearInterval(DQ);DQ=setInterval(docTick,500)};
 window.fmtLeft=function(d){if(!d||d.lock||!d.tend)return "";const s=Math.max(0,Math.ceil((d.tend-Date.now())/1000));return pad2(Math.floor(s/60))+":"+pad2(s%60)};
 window.docTick=function(){if(!DR||DR.lock||!DR.tend){if(DQ){clearInterval(DQ);DQ=null}return}const el=document.getElementById("dqtime");const s=Math.max(0,Math.ceil((DR.tend-Date.now())/1000));if(el){el.textContent=pad2(Math.floor(s/60))+":"+pad2(s%60);el.classList.toggle("hot",s<=10)}if(s<=0)labDocTimeout()};
-window.labDocTimeout=function(){if(!DR||DR.lock)return;const it=DR.q[DR.k];DR.lock=true;DR.sel=-1;DR.miss=DR.miss||[];DR.miss.push(it);if(window.labRec)labRec(it.k,false);if(window.__trapRec)window.__trapRec(it.k,-1,false);logAct("q",false,it.lid);DR.say=LG.doc("wrong");DR.rs=stkAny();if(DQ){clearInterval(DQ);DQ=null}render()};
+/* how long فوزي's explanation gets: the same seven seconds a right answer gets, plus time for every
+   word past a short line, so a long explanation is never cut off and a short one never drags. */
+window.docReadMs=function(){try{var parts=[];var a=document.querySelector('#app .card .fb.bad .ar'),b=document.querySelector('#app .card .rv-q');if(a)parts.push(a.textContent||'');if(b)parts.push(b.textContent||'');var w=parts.join(' ').trim().split(/\s+/).filter(Boolean).length;if(!w)w=12;return Math.max(7000,Math.min(30000,7000+(w-12)*450))}catch(e){return 7000}};
+function armDocAdvance(){const _s=DR,_k=_s.k,_q=String((_s.q[_k]||{}).q||'').trim();const adv=function(){try{
+  if(DR!==_s||_s.k!==_k||!DR.lock)return;
+  var el=document.querySelector('#app .card .q');if(!el||String(el.textContent||'').trim()!==_q)return;
+  window.__docAdvance=null;labDocNext();}catch(e){}};window.__docAdvance=adv;setTimeout(adv,docReadMs());}
+window.armDocAdvance=armDocAdvance;
+/* a tap on the card ends the wait early: the card is the button, and a real button still wins */
+document.addEventListener('click',function(e){var f=window.__docAdvance;if(!f)return;var t=e.target;if(t&&t.closest&&(t.closest('button')||t.closest('.opt')))return;if(t&&t.closest&&t.closest('#app .card')){window.__docAdvance=null;try{f()}catch(x){}}},true);
+window.labDocTimeout=function(){if(!DR||DR.lock)return;const it=DR.q[DR.k];DR.lock=true;DR.sel=-1;DR.miss=DR.miss||[];DR.miss.push(it);if(window.labRec)labRec(it.k,false);if(window.__trapRec)window.__trapRec(it.k,-1,false);logAct("q",false,it.lid);DR.say=LG.doc("wrong");if(DQ){clearInterval(DQ);DQ=null}render();armDocAdvance()};
 var DQ=null;
 function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 window.labDocAns=function(i){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=i===it.a;DR.lock=true;DR.sel=i;DR.stk=ok?stkPick(true):stkAny();if(!ok&&DR.miss)DR.miss.push(it);if(window.labRec)labRec(it.k,ok);if(window.__trapRec)window.__trapRec(it.k,it.orig?it.orig[i]:i,ok);logAct("q",ok,it.lid);
@@ -2905,10 +2914,10 @@ window.labDocAns=function(i){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=i===i
  {let c=null;const V=window.VX;if(V){if(ok&&DR.streak>=3)c=V.pick(V.melt(DR.streak),"melt"+DR.streak);else if(ok){if(Math.random()<.5)c=V.pick(V.ids(/^R/),"right")}else{const w=DR.wrun;if(w>=2)c=V.pick(V.angry(w),"ang"+w);else if(was>=3&&Math.random()<.5)c=V.pick(V.ids(/^C/),"gotcha");else c=V.pick(V.ids(/^G/),"glee")}}
  if(c){DR.say=c.t+((ok&&DR.streak>=3)||(ok)?"":" "+LG.doc("wrong"));c.play()}}
  DR.rs=ok?stkPick(true):stkAny();render();
- /* a right answer moves on by itself after seven seconds, so his line can be read, and a tap ends
-    that early. A wrong answer keeps its button, فوزي and the four answers as they are. */
+ /* after the answer is in, the card reads itself out: a right answer for seven seconds, a wrong one
+    for as long as فوزي's explanation takes to read, and a tap on the card ends the wait either way. */
  window.__docAdvance=null;
- if(ok){const _s=DR,_k=_s.k,_q=String(it.q||"").trim();const adv=function(){
+ {const _s=DR,_k=_s.k,_q=String(it.q||"").trim();const adv=function(){
    try{
      if(DR!==_s||_s.k!==_k||_s.sel!==i||!DR.lock)return;          /* he moved on already */
      var el=document.querySelector('#app .card .q');
@@ -2916,7 +2925,7 @@ window.labDocAns=function(i){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=i===i
      window.__docAdvance=null;
      labDocNext();
    }catch(e){}
- };window.__docAdvance=adv;setTimeout(adv,7000)}};
+ };window.__docAdvance=adv;setTimeout(adv,ok?7000:docReadMs())}};
 window.labDocNext=function(){DR.k++;DR.lock=false;DR.sel=null;DR.stk=null;docStartQ();if(DR.k>=DR.q.length){DR.done=true;if(DR.pts/DR.q.length>=0.6)ach("docPass");if(DR.lid){const s=st(DR.lid),p=DR.ownN?Math.round((DR.ownPts||0)*100/DR.ownN):pct(DR.pts,DR.q.length);if(p>s.quizBest)s.quizBest=p;s.quizAtt++}save()}else{DR.rs=(DR.wrun||0)>0?stkAny():stkPick(true);DR.say=LG.next((DR.streak||0)>=3);if((DR.streak||0)<3){DR.face=null;DR.melt=false;DR.glee=false}}render();window.scrollTo(0,0)};
 /* one Doctor round: the question order and the option order change every attempt, so a repeat cannot be
    answered from memory of "the right one was the second". A lecture's exam asks only that lecture's own
@@ -4564,4 +4573,4 @@ html[data-theme="day"] .dxc.off small{color:#4b5563}
 <script src="cumul.js?v=3" defer></script>
 <script src="newmodes.js?v=2" defer></script>
 <script src="rival.js?v=3" defer></script>
-<script src="autopsy.js?v=3" defer></script>
+<script src="autopsy.js?v=4" defer></script>

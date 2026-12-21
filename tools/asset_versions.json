@@ -8,16 +8,12 @@
   "sha256": "3bbd8fbe59cb7c7a4a9dd11bdb005a5c4ac3e361be5cebbaead73e94f6310ab3"
  },
  "autopsy.js": {
-  "v": "3",
-  "sha256": "31b518f43d85e3bc651a58a46c44678e862eb09f6304c307bc62ff310bc6126c"
+  "v": "4",
+  "sha256": "8299af881ca2a865208f7c418e24069c9330ed78aff637e581e714e3b1fc08df"
  },
  "bossdef.js": {
   "v": "1",
   "sha256": "0d0ab4a57cac7a89edad7763c166e00761d78d16e2fffceecc2e9337078dc99a"
- },
- "clark.js": {
-  "v": "74",
-  "sha256": "90c5874e1d5e4d3aca93516263542e8cf32d45d9b9d32623947648b12c862189"
  },
  "cumul.js": {
   "v": "3",
