@@ -137,6 +137,7 @@ html[data-theme="night"] .opt:active{background:#251d4a}
 html[data-theme="night"] .opt.tb-ok{background:#166534!important;border-color:#166534!important;color:#fff!important}
 html[data-theme="night"] .opt.tb-bad{background:#7f1d1d!important;border-color:#7f1d1d!important;color:#fff!important}
 html[data-theme="night"] .fb.bad{background:#3a1522;border-color:#7f2233;color:#ffd9e0}
+html[data-theme="night"] .fb.ok{background:#0d2b23;border-color:#065f46;color:#a7f3d0}
 html[data-theme="night"] .fbr.ok2{color:#6ee7b7}
 html[data-theme="night"] .btn.ghost{background:#1d1839;color:#e8e3ff;border-color:#3b2f6b}
 html[data-theme="night"] .srchbox{background:#1d1839;border-color:#3b2f6b}
@@ -2890,7 +2891,7 @@ const ERR_MISS=["ازاي ماشفتهاش؟! الرقم كان متغير وع�
 const ERR_FALSE=["المعلومة سليمة وإنت قلت فيها غلط؟ بتتخيل غلطات من نفسك!","إنذار كاذب! المعلومة تمام وإنت اللي مش تمام.","شككت في معلومة صح؟ ثقتك في المحاضرة تحت الصفر.","لأ دا انت بتشوف أشباح في الأرقام. المعلومة سليمة.","إنذار كاذب! المعلومة تمام وإنت شككت. 🚨","ماتشككش في كل حاجة، المحاضرة صح هنا.","اتخيلت غلط مش موجود. ركّز على اللي في السلايد.","المعلومة دي سليمة. إنت بتشوف أشباح. 👻","شكيت في الصح؟ ثقتك محتاجة شوية مذاكرة.","دا مش غلط، دا نفس الرقم اللي في المحاضرة.","كنت متوتر وشايف عدو في كل رقم. اهدى. 😮‍💨","ماتبقاش أكتر نظام شك من اللازم.","غلطة عكسية: المعلومة صح وإنت قلت غلط.","شكلك قررت إن كل حاجة فخ. مش كل حاجة. 🕵️"];
 const ANGRY=["😏","😈","😡","👹","💀"];const FREAK=["😳","🤨"];
 const ANGRY_L=["غلطتين ورا بعض؟ أنا بدأت أتعصب! 😤","تلاتة غلط ورا بعض!! أنا هتجنن 🤬","أربعة؟! مافيش فايدة فيك!!! 👹","كل غلطة بتقصّر عمري 💀"];
-const MOOD=["😡","😠","😐","🙂","😊"];
+const MOOD=["😡","😠","😐","😊","😊"];
 let DR=null;window.__DR=function(){return DR};
 window.labDoc=function(sj){const p=shuf(qpool(sj)).slice(0,8).map(shufQ);if(!p.length){alert("مفيش أسئلة للمادة دي");return}DR={sj:sj,q:p,k:0,mood:1,pts:0,sel:null,lock:false,say:LG.open(),done:false,last:{}};goLabTo("lab2:doc")};
 function docView(){
@@ -2967,7 +2968,7 @@ window.labLecDocNew=function(){const l=DR.lid;DR=null;render();window.scrollTo(0
 function lecDocDone(){const r=DR.pts/DR.q.length,cat=r>=0.85?"top":r>=0.6?"pass":r>=0.3?"low":"zero",msg=VX.vv(DR,cat,bagPick("fin_"+cat,FINAL[cat])),pass=r>=0.6,s=st(DR.lid);
  if(DR.pts===DR.q.length)DR.fm="جامد جوي يا جينو 🔥 درجة كاملة!";else if(!DR.fm)DR.fm=msg;
  if(DR.fun===undefined){DR.fun=null;try{const L=builtLecs(DR.lid.replace(/\d+$/,"")),i=L.indexOf(DR.lid);let n=0;for(let k=i-1;k>=0&&(st(L[k]).quizBest||0)>=85;k--)n++;if(r<0.85&&(s.quizBest||0)<85&&n>=1)DR.fun={n:n,t:LG.fun(n)}}catch(e){}}
- let h=`<div class="card center"><div style="font-size:54px">${pass?"😤➡️🙂":"😡"}</div><div class="score-big">${DR.pts}/${DR.q.length}</div><img class="stk-react" src="${DR.fin=DR.fin||(pass?stkPick(true):stkAny())}" alt=""><p><b>${pct(DR.pts,DR.q.length)}%</b> · Best score: ${s.quizBest}% · attempts: ${s.quizAtt}</p>${DR.fun?`<div class="card center" style="background:#1f1d2b;color:#fff;margin:10px 0"><div style="font-size:44px">🪦</div><div class="small" style="color:#fbbf24">ستريك ${DR.fun.n} 🔥 ماتت</div><img class="stk-react" src="${DR.funS=DR.funS||stkAny()}" alt=""></div>`:""}<button class="btn" onclick="labLecDocNew()">كمان مرة</button></div>`;
+ let h=`<div class="card center"><div style="font-size:54px">${pass?"😤➡️🙂":"😡"}</div><div class="score-big">${DR.pts}/${DR.q.length}</div><p><b>${pct(DR.pts,DR.q.length)}%</b> · Best score: ${s.quizBest}% · attempts: ${s.quizAtt}</p>${DR.fun?`<div class="card center" style="background:#1f1d2b;color:#fff;margin:10px 0"><div style="font-size:44px">🪦</div><div class="small" style="color:#fbbf24">ستريك ${DR.fun.n} 🔥 ماتت</div><img class="stk-react" src="${DR.funS=DR.funS||stkAny()}" alt=""></div>`:""}<button class="btn" onclick="labLecDocNew()">كمان مرة</button></div>`;
  if(DR.miss.length)h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+DR.miss.map(m=>`<div class="missed"><b>${DR.lid&&m.lid!==DR.lid?"["+DATA[m.lid].lec+"] ":""}${m.q}</b><br>Correct: ${m.o[m.a]}<span class="ar" style="display:block;direction:rtl;text-align:right;color:#57534e">${m.w||""}</span></div>`).join("")+`</div>`;
  return h}
 window.labLecErr=function(lid){if(!ER||ER.lid!==lid){const cards=[];DATA[lid].flash.forEach(c=>{if(/\d/.test(c.b)&&c.b.length<260)cards.push({lid:lid,f:c.f,b:c.b})});
@@ -3083,11 +3084,11 @@ function errView(){
  if(ER.done&&ER.lid)return `<div class="card center"><div class="score-big">${ER.score}/${ER.it.length}</div><p><b>${ER.score===ER.it.length?"عينك ما بتفوتهاش حاجة 🕵️":ER.score>=7?"عين حلوة 👌":"محتاج تركّز أكتر في الأرقام 💪"}</b></p><p class="small" dir="rtl">الأخطاء المزروعة أرقام متغيرة بس في معلومات من المحاضرة دي.</p><button class="btn" onclick="labLecErrNew()">كمان مرة</button></div>`;
  if(ER.done)return `<div class="card center"><div class="score-big">${ER.score}/${ER.it.length}</div><p><b>${ER.score===ER.it.length?"عينك ما بتفوتهاش حاجة 🕵️":ER.score>=7?"عين حلوة 👌":"محتاج تركّز أكتر في الأرقام 💪"}</b></p><p class="small" dir="rtl">الأخطاء المزروعة هنا أرقام متغيرة بس (التطبيق بيبدّل رقم في معلومة من المحاضرة)، فدي بتدرّبك على حفظ الأرقام.</p><button class="btn" onclick="labErr('${ER.sj}')">كمان مرة</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`;
  const o=ER.it[ER.k];
- let h=`<div class="card">${ER.ans!==null&&ER.rs?`<img class="stk-react" src="${ER.rs}" alt="">`:""}<div class="ltop"><b>${ic('mistake')} امسك الغلطة${ER.lid?"":" · "+SUBJECTS[ER.sj].short}</b><span class="small">${ER.k+1}/${ER.it.length}</span></div><div class="small">${ER.lid?"":DATA[o.c.lid].lec}</div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b>: ${ER.ans===null?(o.pl?o.pl.html.replace(/<\/?mark>/g,""):o.c.b):(o.pl?o.pl.html:o.c.b)}</div>`;
+ let h=`<div class="card">${ER.ans!==null?`<div class="docface solo">${ER.face||MOOD[3]}</div>`:""}<div class="ltop"><b>${ic('mistake')} امسك الغلطة${ER.lid?"":" · "+SUBJECTS[ER.sj].short}</b><span class="small">${ER.k+1}/${ER.it.length}</span></div><div class="small">${ER.lid?"":DATA[o.c.lid].lec}</div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b>: ${ER.ans===null?(o.pl?o.pl.html.replace(/<\/?mark>/g,""):o.c.b):(o.pl?o.pl.html:o.c.b)}</div>`;
  if(ER.ans===null)h+=`<div class="tn2"><button class="btn" onclick="labErrAns(0)">${ic('check')} المعلومة صح</button><button class="btn ghost" onclick="labErrAns(1)">${ic('mistake')} فيها غلط</button></div>`;
  else{const ok=(ER.ans===1)===!!o.pl;h+=`<div class="fb ${ok?"ok":"bad"}" dir="rtl">${ok?"✅ ":"❌ "}<br>${o.pl?"فيها غلطة مزروعة: الرقم اتغير من <b>"+o.pl.was+"</b> إلى <b>"+o.pl.now+"</b>.":"المعلومة دي سليمة ومتغيرتش."}</div><div class="small" dir="ltr" style="text-align:left;margin:6px 0">الأصل من السلايد: ${o.c.b}</div><button class="btn" onclick="labErrNext()">${ER.k>=ER.it.length-1?"النتيجة":"التالي"}</button>`}
  return h+`</div>`}
-window.labErrAns=function(a){const o=ER.it[ER.k];ER.ans=a;const okk=(a===1)===!!o.pl;ER.say=okk?LG.err("r"):(o.pl?LG.err("m"):LG.err("f"));ER.rs=okk?stkPick(true):stkAny();if(okk){ER.score++;addXP(1)}logAct("f",(a===1)===!!o.pl,o.c.lid);render()};
+window.labErrAns=function(a){const o=ER.it[ER.k];ER.ans=a;const okk=(a===1)===!!o.pl;ER.say=okk?LG.err("r"):(o.pl?LG.err("m"):LG.err("f"));ER.face=okk?MOOD[3]:MOOD[0];if(okk){ER.score++;addXP(1)}logAct("f",(a===1)===!!o.pl,o.c.lid);render()};
 window.labErrNext=function(){ER.k++;ER.ans=null;if(ER.k>=ER.it.length){ER.done=true;if(ER.score===ER.it.length)ach("errPerfect");save()}render();window.scrollTo(0,0)};
 
 /* ===== teach-back BOSS inside every lecture (اشرحها بدماغك) ===== */
