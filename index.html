@@ -2542,6 +2542,37 @@ function bootOff(){var b=document.getElementById("boot");if(!b||b.__off)return;
 function render(){
  try{var r=renderInner();window.__appPainted=1;bootOff();return r}catch(e){renderFallback(e);window.__appPainted=1;bootOff()}
 }
+/* A boot screen must never be able to keep him out of the app. On the night of the sheet fix it
+   did: the eleven beads were done, the line sat at 100%, and the screen stayed, because the exit
+   waited on signals that can go missing (the app painting behind it, the shell reporting a
+   finished download). The screen now also lifts by itself: three seconds after the eleventh bead,
+   and unconditionally a minute after the page loads, whatever the page or the native shell did or
+   did not report. The app is drawn first, so nothing is lost by lifting. */
+(function(){
+ var t0=Date.now(),doneAt=0,out=0;
+ function lift(){
+  if(out)return;
+  var b=document.getElementById("boot");
+  if(!b||b.__off){out=1;return}
+  out=1;
+  try{if(!window.__appPainted&&typeof render==="function")render()}catch(e){}
+  try{window.__bootReady=true}catch(e){}
+  try{window.__bootSetProgress&&window.__bootSetProgress(100)}catch(e){}
+  try{var g=document.getElementById("boot");
+   if(g&&!g.__off){g.__off=1;g.className="out";
+    setTimeout(function(){if(g.parentNode)g.parentNode.removeChild(g)},380)}}catch(e){}
+ }
+ function tick(){
+  if(out)return;
+  var b=document.getElementById("boot");
+  if(!b||b.__off){out=1;return}
+  if(window.__bootDone&&!doneAt)doneAt=Date.now();
+  if(doneAt&&Date.now()-doneAt>=3000)return lift();
+  if(Date.now()-t0>=60000)return lift();
+  setTimeout(tick,400);
+ }
+ setTimeout(tick,400);
+})();
 function renderFallback(e){
  try{console.error('render failed',e)}catch(_){}
  try{hdr.innerHTML='<div class="hrow"><h1>My 3go</h1></div>'}catch(_){}
@@ -4569,7 +4600,13 @@ jlNet();jlUpdate();
           }).catch(function(){});
         });
       },Promise.resolve());
-    }).then(function(){location.reload()});
+    }).then(function(){
+      /* never reload over the splash: a reload resets the eleven beads, so a new shell waits
+         until the boot screen is gone or he has finished the beads */
+      (function w(){var b=document.getElementById("boot");
+       if(b&&!b.__off&&!window.__bootDone){setTimeout(w,1200);return}
+       location.reload()})();
+    });
   }).catch(function(){});
 })();
 
