@@ -1,6 +1,6 @@
 {
- "versionCode": 44,
- "versionName": "1.5.9",
- "apk": "apk/my3-go-1.5.9-vc44.apk",
- "note": "the package carries the whole app; updates after this one arrive quietly"
+ "versionCode": 45,
+ "versionName": "1.6.0",
+ "apk": "apk/my3-go-1.6.0-vc45.apk",
+ "note": "no Clark, 24 MB lighter; updates arrive quietly"
 }
