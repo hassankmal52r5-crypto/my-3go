@@ -182,7 +182,7 @@ function scData(sid){
 
 function scMne(sid){
  const m=SC_MNE[sid];if(!m||!m.length)return "";
- return `<div class="card"><div class="ntier" style="margin-top:0">${ICO('bulb')} حيل للحفظ · Memory tricks</div>`+m.map((x,i)=>`<div class="note t2"><div class="nq"><span class="nn">${i+1}</span>${x[0]}</div><div dir="ltr" style="text-align:left;margin:4px 0;padding:6px 8px;border-radius:8px;background:rgba(255,200,0,.14);font-weight:700">${x[1]}</div><div class="na">${x[2]}</div></div>`).join("")+`</div>`;
+ return `<div class="card"><div class="ntier" style="margin-top:0">${ICO('bulb')} حيل للحفظ · Memory tricks</div>`+m.map((x,i)=>`<div class="note t2"><div class="nq"><span class="nn">${i+1}</span>${x[0]}</div><div dir="ltr" class="hl" style="text-align:left;margin:4px 0;padding:6px 8px;font-weight:700">${x[1]}</div><div class="na">${x[2]}</div></div>`).join("")+`</div>`;
 }
 
 function shortcuts(sid){

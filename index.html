@@ -802,6 +802,22 @@ html[data-theme="night"] .subjc .stile{background:#1d1745;color:#e6e1ff;border-c
 html[data-theme="night"] .qtime{background:#1d1745;color:#c7d2fe}
 html[data-theme="night"] .readbtn.done{background:#132a22;color:#6ee7b7}
 html[data-theme="night"] .weekrow button.on{background:#1d1745;color:#e6e1ff}
+/* three more surfaces he picked out: the language switch, the figure's Zoom button, and the
+   slides/sections chip under the lecture title. The switch track goes dark but the knob keeps its
+   own light fill, so it still reads as a knob sitting on the track. */
+html[data-theme="night"] .langbtn{background:#1d1745;border-color:#7c5cf0}
+html[data-theme="night"] .langbtn .knob{background:#a78bfa;color:#160f2e}
+html[data-theme="night"] .langbtn.on .knob{background:#f4f0ff;color:#4c1d95}
+html[data-theme="night"] .svgfig .vexp,html[data-theme="night"] .pic .vexp{background:#2a2350;border-color:#4c3f86;color:#e6e1ff}
+html[data-theme="night"] .hchip{background:#1d1745;color:#c7d2fe}
+/* the last day values left anywhere: the progress track, the highlight wash, the disabled cell, the
+   photo mat, and two warning inks that were picked for white paper */
+html[data-theme="night"] .bar{background:#2a2350}
+html[data-theme="night"] .hl{background:rgba(245,158,11,.16);color:#fde9b8}
+html[data-theme="night"] .warnink{color:#fbbf24}
+html[data-theme="night"] .badink{color:#f87171}
+html[data-theme="night"] .hcell{background:#241c46}
+html[data-theme="night"] .vimg{background:#1d1745}
 /* The drawn figure is a card like any other: its paper goes dark at night. The drawing inside is
    re-inked rather than hidden - the whole svg is inverted and its hue rotated back, so dark ink
    becomes light ink and the red and blue arrows stay red and blue. A photograph inside a drawing is
@@ -817,6 +833,11 @@ html[data-theme="night"] .figimg{background:#171137}
 .subj h2{margin:0 0 2px;font-size:16px}
 .subj .lec{color:var(--muted);font-size:12.5px;margin-bottom:10px}
 .bar{height:9px;background:#ececf6;border-radius:999px;overflow:hidden}
+.hl{background:rgba(255,200,0,.14);border-radius:8px}
+.warnink{color:#b45309}
+.badink{color:#dc2626}
+.hcell{background:#f1f5f9}
+.vimg{background:#fff}
 .bar div{height:100%;background:var(--grad);border-radius:999px;transition:width .4s}
 .pct{font-size:12.5px;color:var(--muted);margin-top:6px}
 .tabs{display:flex;gap:6px;margin:14px 0;position:sticky;top:8px;z-index:5;background:var(--bg);padding:8px 2px;border-radius:14px;box-shadow:0 6px 14px rgba(30,27,75,.06)}
@@ -827,6 +848,7 @@ html[data-theme="night"] .figimg{background:#171137}
 .sechead{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px}
 .sec-ar-title{width:100%;font-size:12.5px;color:var(--muted);direction:rtl;text-align:right;display:none;margin:2px 0 0}
 .show-ar .sec-ar-title{display:block}
+.hchip{background:#fff;color:#5b3fa8}
 .langbtn{width:54px;height:30px;border-radius:999px;border:2px solid var(--purple);background:#fff;position:relative;cursor:pointer;padding:0;flex-shrink:0;transition:background .18s ease}
 .langbtn .knob{position:absolute;top:1px;left:2px;width:24px;height:24px;border-radius:50%;background:var(--grad);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;transition:left .18s ease;font-family:inherit}
 .langbtn.on{background:var(--purple)}
@@ -1419,7 +1441,7 @@ function verHtml(){var v=verText();if(!v)return '';
   }catch(e){}
  }).catch(function(){});})();
 function headerHome(){ try{hdr.removeAttribute("data-subj");document.body.removeAttribute("data-subj")}catch(e){} hdr.innerHTML=`<div class="hrow"><h1>My 3go</h1><span><button class="tourbtn" onclick="tourStart()">؟ جولة</button></span></div><p>${verHtml()}Semester 1 · Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span></p>`; }
-function headerSubj(sid){ const d=DATA[sid]; const subj=sid.replace(/\d+$/,''); try{hdr.setAttribute("data-subj",subj);document.body.setAttribute("data-subj",subj)}catch(e){} const nsec=(d.sections||[]).length, nsl=Number(d.slides)>0?Number(d.slides):nsec; hdr.innerHTML=`<button class="back" onclick="goSubj('${subj}')">&#8592; Lectures</button><div class="hrow"><h1>${d.name}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0"><span style="min-width:0;overflow-wrap:anywhere">${d.lec}</span><span dir="rtl" style="flex:0 0 auto;background:#fff;color:#5b3fa8;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap">${nsl} سلايد · ${nsec} سكشن</span></p>`; }
+function headerSubj(sid){ const d=DATA[sid]; const subj=sid.replace(/\d+$/,''); try{hdr.setAttribute("data-subj",subj);document.body.setAttribute("data-subj",subj)}catch(e){} const nsec=(d.sections||[]).length, nsl=Number(d.slides)>0?Number(d.slides):nsec; hdr.innerHTML=`<button class="back" onclick="goSubj('${subj}')">&#8592; Lectures</button><div class="hrow"><h1>${d.name}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0"><span style="min-width:0;overflow-wrap:anywhere">${d.lec}</span><span dir="rtl" class="hchip" style="flex:0 0 auto;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap">${nsl} سلايد · ${nsec} سكشن</span></p>`; }
 
 window.__BUILD=window.__BUILD||null;
 (function(){
@@ -1666,7 +1688,7 @@ function picsFor(sid,i){
 function openPic(src){
  if(fullV)return;
  const o=document.createElement("div");o.id="vfull";
- o.innerHTML=`<div class="vfh"><div class="vft">Slide</div><button class="vfx" onclick="closeFull()">${ic('close')} Close</button></div><div class="svgsc"><div class="svgin"><img src="${(window.FIGDATA||{})[src]||''}" style="width:100%;display:block;border-radius:8px;background:#fff"></div></div><div class="svgz"><button onclick="picZ(-1)">−</button><button onclick="picZ(1)">+</button></div><div class="vfhint">Drag to pan · use + / − to zoom</div>`;
+ o.innerHTML=`<div class="vfh"><div class="vft">Slide</div><button class="vfx" onclick="closeFull()">${ic('close')} Close</button></div><div class="svgsc"><div class="svgin"><img src="${(window.FIGDATA||{})[src]||''}" class="vimg" style="width:100%;display:block;border-radius:8px"></div></div><div class="svgz"><button onclick="picZ(-1)">−</button><button onclick="picZ(1)">+</button></div><div class="vfhint">Drag to pan · use + / − to zoom</div>`;
  document.body.appendChild(o);window.__vfull=1;history.pushState({vfull:1},"");
  fullV={V:null,o:o,z:1};picZ(0);
 }
@@ -2646,7 +2668,7 @@ function runView(){
  const _bp=R.mode==="boss"?R.keys[R.k].split("|"):null;
  const _pos=_bp?` · سؤال ${(+_bp[2])+1} من ${DATA[it.lid].quiz.length}`:"";
  let h=`<div class="card">`+cardTop()+`<div class="small">${DATA[it.lid].name} · ${DATA[it.lid].lec}${_pos}</div><div class="q">${it.q}</div>`;
- {const tp=(LB().traps||{})[R.keys[R.k]];if(tp&&!R.lock)h+=`<div class="small" dir="rtl" style="margin:4px 0;color:#b45309">🪤 سؤال فخ: وقعت فيه قبل إكده. ركّز!</div>`;if(tp&&R.lock&&it.o&&tp.p!==it.a&&R.sel!==tp.p)h+=`<div class="small" dir="rtl" style="color:#b45309">الفخ كان: «${it.o[tp.p]}»</div>`}
+ {const tp=(LB().traps||{})[R.keys[R.k]];if(tp&&!R.lock)h+=`<div class="small" dir="rtl" class="warnink" style="margin:4px 0">🪤 سؤال فخ: وقعت فيه قبل إكده. ركّز!</div>`;if(tp&&R.lock&&it.o&&tp.p!==it.a&&R.sel!==tp.p)h+=`<div class="small" dir="rtl" class="warnink">الفخ كان: «${it.o[tp.p]}»</div>`}
  if(it.t==="q"){
   const _right=R.lock&&R.sel===it.a;
   it.o.forEach((op,i)=>{let c="opt";
@@ -2655,7 +2677,7 @@ function runView(){
   if(R.lock){const right=_right;
    if(!right){const wx=(it.wx&&it.wx[R.sel])?it.wx[R.sel]:(it.w||"");
     if(wx)h+=`<div class="fb bad">${ic('cross')} Why yours is wrong<span class="ar" dir="auto">${wx}</span></div>`;
-    h+=`<div class="small" dir="rtl" style="color:#b45309;margin-top:4px">🪤 اتسجل في بنك الفخاخ، هيرجعلك بعد يوم.</div>`}
+    h+=`<div class="small" dir="rtl" class="warnink" style="margin-top:4px">🪤 اتسجل في بنك الفخاخ، هيرجعلك بعد يوم.</div>`}
    if(R.mode!=="blitz")h+=`<button class="btn" onclick="labNext()">${R.k>=R.q.length-1?"النتيجة":"التالي"}</button>`}
  }else{
   if(!R.show)h+=`<button class="btn" onclick="labShow()">اعرض الإجابة</button>`;
@@ -3472,15 +3494,15 @@ var _stTB=setTab;setTab=function(t){if(t!=="tb"&&TB&&TB.boss)TB=null;_stTB(t)};
 const ASSETS=["./","index.html","manifest.webmanifest","figs.js","fawzy-lines.js","stickers.js","stickers-all-1.js","stickers-all-2.js","icon-192.svg","icon-512.svg","icon-maskable-512.svg","icon-quiz-192.png"];
 async function cname(){const ks=await caches.keys();return ks.filter(k=>k.indexOf("my3go")===0)[0]}
 window.labOffCheck=async function(){const o=document.getElementById("offres");o.innerHTML="بفحص...";
- try{if(!("caches" in window))throw new Error("المتصفح مش بيدعم التخزين الأوفلاين");const n=await cname();if(!n){o.innerHTML=`<div class="small" style="color:#dc2626" dir="rtl">لساته مفيش نسخة متخزنة. افتح التطبيق مرة وهو أونلاين وسيبه ثواني، وبعدين افحص تاني.</div>`;return}
+ try{if(!("caches" in window))throw new Error("المتصفح مش بيدعم التخزين الأوفلاين");const n=await cname();if(!n){o.innerHTML=`<div class="small" class="badink" dir="rtl">لساته مفيش نسخة متخزنة. افتح التطبيق مرة وهو أونلاين وسيبه ثواني، وبعدين افحص تاني.</div>`;return}
   const c=await caches.open(n);let ok=0,miss=[];for(const a of ASSETS){const r=await c.match(a);if(r)ok++;else miss.push(a)}
   let est="";try{const e=await navigator.storage.estimate();est=" · المساحة المستخدمة حوالي "+Math.round(e.usage/1048576*10)/10+" ميجا"}catch(e){}
   let per="";try{if(navigator.storage.persisted)per=(await navigator.storage.persisted())?" · التخزين دائم ✅":" · التخزين مش مثبّت (ممكن المتصفح يمسحه لو المساحة قلّت)"}catch(e){}
-  o.innerHTML=`<div class="small" dir="rtl">${ok===ASSETS.length?"✅ كل الملفات ("+ok+"/"+ASSETS.length+") متخزنة. التطبيق هيشتغل من غير نت بكل المحاضرات والصور (الصور جوّه ملف figs.js).":"⚠️ متخزن "+ok+" من "+ASSETS.length+". الناقص: "+miss.join(", ")+". دوس «حدّث» وانت أونلاين."}${est}${per}<br>نسخة الكاش: ${n}</div>`}catch(e){o.innerHTML=`<div class="small" style="color:#dc2626" dir="rtl">مقدرتش أفحص: ${e.message}</div>`}};
+  o.innerHTML=`<div class="small" dir="rtl">${ok===ASSETS.length?"✅ كل الملفات ("+ok+"/"+ASSETS.length+") متخزنة. التطبيق هيشتغل من غير نت بكل المحاضرات والصور (الصور جوّه ملف figs.js).":"⚠️ متخزن "+ok+" من "+ASSETS.length+". الناقص: "+miss.join(", ")+". دوس «حدّث» وانت أونلاين."}${est}${per}<br>نسخة الكاش: ${n}</div>`}catch(e){o.innerHTML=`<div class="small" class="badink" dir="rtl">مقدرتش أفحص: ${e.message}</div>`}};
 window.labOffRefresh=async function(){const o=document.getElementById("offres");o.innerHTML="بحمّل...";
  try{const n=await cname()||"my3go-manual";const c=await caches.open(n);for(const a of ASSETS){const r=await fetch(new Request(a,{cache:"reload"}));if(r.ok)await c.put(a,r)}
   let p="";try{if(navigator.storage.persist)p=(await navigator.storage.persist())?" وطلبت تخزين دائم وانقبل.":" وطلبت تخزين دائم والمتصفح مارضيش."}catch(e){}
-  o.innerHTML=`<div class="small" dir="rtl">✅ اتحدّثت كل الملفات.${p}</div>`;}catch(e){o.innerHTML=`<div class="small" style="color:#dc2626" dir="rtl">فشل التحميل (محتاج نت): ${e.message}</div>`}};
+  o.innerHTML=`<div class="small" dir="rtl">✅ اتحدّثت كل الملفات.${p}</div>`;}catch(e){o.innerHTML=`<div class="small" class="badink" dir="rtl">فشل التحميل (محتاج نت): ${e.message}</div>`}};
 window.__s2=function(){return{CH:CH,MK:MK,DR:DR,ER:ER,ST:ST}};
 /* ===== hub additions + router ===== */
 function hub2(){
@@ -3650,7 +3672,7 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
  window.heatOpen=function(){
   let rows="";
   ['ct','bio','np','photo','tech'].forEach(function(sj){const d=SUBJECTS[sj];let cells="";
-   d.titles.forEach(function(t,i){const lid=sj+(i+1);if(!DATA[lid]){cells+=`<span class="hcell" style="background:#f1f5f9;opacity:.5">${i+1}</span>`;return}
+   d.titles.forEach(function(t,i){const lid=sj+(i+1);if(!DATA[lid]){cells+=`<span class="hcell" class="hcell" style="opacity:.5">${i+1}</span>`;return}
     const s=stat(lid);if(window.lecLocked(lid)){cells+=`<span class="hcell" style="background:#e2e8f0;opacity:.6">${ic("lock")}</span>`;return}cells+=`<button class="hcell" style="background:${col(s)}" onclick="ovClose('heatov');goLec('${lid}')" aria-label="${d.short} ${i+1}">${i+1}</button>`});
    rows+=`<div class="hrow2"><b>${d.short||sj}</b><div class="hcells">${cells}</div></div>`});
   ovOpen("heatov",`<h3>${ic('heat')} خريطة قوتك</h3><div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">اللون من إجاباتك المسجلة في الدكتور والأسئلة: أخضر = بتجاوب صح، أحمر = بتغلط، رمادي = لسّا مافيش إجابات. دوس على رقم يفتح المحاضرة.</div>${rows}<div style="display:flex;gap:8px;justify-content:center;font-size:11px;margin-top:10px"><span class="hcell sm" style="background:#e2e8f0"></span>مفيش <span class="hcell sm" style="background:hsl(0,70%,66%)"></span>ضعيف <span class="hcell sm" style="background:hsl(60,70%,66%)"></span>نص نص <span class="hcell sm" style="background:hsl(120,70%,62%)"></span>جوي</div><button class="fb" onclick="ovClose('heatov')">قفل</button>`)};
