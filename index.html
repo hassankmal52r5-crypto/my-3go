@@ -93,11 +93,6 @@ html[data-theme="night"] .subj.s-mri h2{color:#fdba74;text-shadow:0 0 10px rgba(
 html[data-theme="night"] .subj.s-mri .stile{background:#332013;border-color:rgba(249,115,22,.75);color:#fdba74;box-shadow:0 0 30px rgba(249,115,22,.85),0 0 62px rgba(249,115,22,.45),inset 0 0 14px rgba(249,115,22,.35)}
 html[data-theme="night"] .subj:active{filter:brightness(1.14) saturate(1.08)}
 /* ---- tour ---- */
-html[data-theme="night"] #tourcard{background:#171137;box-shadow:0 0 0 1px rgba(139,92,246,.45),0 0 40px rgba(109,40,217,.45),0 18px 44px rgba(0,0,0,.62)}
-html[data-theme="night"] #tourcard .tt{color:#e8e3ff}
-html[data-theme="night"] #tourcard .skip{background:#241a4d;color:#c4b5fd}
-html[data-theme="night"] #tourcard .tcount{color:#a9a3c9}
-html[data-theme="night"] #tourcard .next{color:#fff}
 /* ---- dock ---- */
 html[data-theme="night"] .dockbg{background:#13102d;border-color:rgba(139,92,246,.45);box-shadow:0 0 0 1px rgba(139,92,246,.22),0 0 34px rgba(109,40,217,.40),0 12px 34px rgba(10,4,32,.65)}
 html[data-theme="night"] .dockbg .dock{background:#241a4d!important;border-color:rgba(139,92,246,.62)!important;color:#c4b5fd!important;box-shadow:0 0 24px rgba(139,92,246,.60),inset 0 0 10px rgba(139,92,246,.22)!important}
@@ -222,7 +217,7 @@ body[data-subj="mri"]{--nA:249,115,22}
 html[data-theme="night"] body{background-image:radial-gradient(140% 72% at 50% -6%,rgba(var(--nA),.60) 0%,rgba(var(--nA),.22) 34%,rgba(13,10,32,0) 72%)}
 html[data-theme="night"] body .card,html[data-theme="night"] .rc:not(.rc-ok):not(.rc-no){background-image:linear-gradient(180deg,rgba(var(--nA),.13),rgba(var(--nA),.03) 46%,rgba(var(--nA),0) 100%);box-shadow:0 0 0 1px rgba(var(--nA),.80),0 0 6px rgba(var(--nA),.65),0 0 26px rgba(var(--nA),.45),0 0 72px rgba(var(--nA),.26),0 0 150px rgba(var(--nA),.12),inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 50px rgba(var(--nA),.09),0 16px 40px rgba(6,3,22,.60)}
 html[data-theme="night"] #hdr{box-shadow:inset 0 -1px 0 rgba(255,255,255,.30),inset 0 1px 0 rgba(255,255,255,.22),0 0 60px rgba(var(--nA),.70),0 0 130px rgba(var(--nA),.30),0 16px 44px rgba(8,4,30,.66)}
-html[data-theme="night"] .card h2,html[data-theme="night"] .card h3,html[data-theme="night"] .sec h3{text-shadow:0 0 4px rgba(var(--nA),.85),0 0 18px rgba(var(--nA),.65),0 0 46px rgba(var(--nA),.40)}
+html[data-theme="night"] .card h2,html[data-theme="night"] .card h3,html[data-theme="night"] .sec h3{text-shadow:0 0 3px rgba(var(--nA),.50),0 0 12px rgba(var(--nA),.22)}
 html[data-theme="night"] .btn:not(.ghost){box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 0 24px rgba(124,58,237,.75),0 0 62px rgba(37,99,235,.38),0 10px 26px rgba(6,3,22,.55)}
 html[data-theme="night"] .btn.ghost{box-shadow:0 0 0 1px rgba(var(--nA),.50),0 0 22px rgba(var(--nA),.32),inset 0 1px 0 rgba(255,255,255,.07)}
 html[data-theme="night"] .tabs{box-shadow:0 0 0 1px rgba(var(--nA),.26),0 0 26px rgba(var(--nA),.20),0 10px 26px rgba(6,3,22,.50)}
@@ -498,7 +493,6 @@ html[data-theme="day"] .score-big{filter:drop-shadow(0 0 8px rgba(124,58,237,.50
 /* colour identity: the two header buttons and one tint per dock item (colour only, same shapes) */
 .tourbtn{color:#fff!important;border:0!important;box-shadow:0 4px 12px rgba(15,10,40,.22)}
 .tourbtn[onclick*="pomoOpen"]{background:linear-gradient(135deg,#10b981,#0d9488)!important}
-.tourbtn[onclick*="tourStart"]{background:linear-gradient(135deg,#f59e0b,#ea580c)!important}
 .tourbtn:active{filter:brightness(.94)}
 .dockbg button .dl{color:inherit!important}
 .dockbg .dock{color:#7c3aed!important;background:#f5f3ff!important;border:1px solid #ddd6fe!important}
@@ -568,7 +562,7 @@ body[data-subj="np"]{--sc:#0d9488;--sc-soft:#ecfdf5;--sc-line:#99f6e4;--sc-ink:#
 body[data-subj="photo"]{--sc:#be123c;--sc-soft:#fff1f2;--sc-line:#fecdd3;--sc-ink:#9f1239}
 body[data-subj="tech"]{--sc:#b45309;--sc-soft:#fffbeb;--sc-line:#fde68a;--sc-ink:#92400e}
 body[data-subj="mri"]{--sc:#c2410c;--sc-soft:#fff7ed;--sc-line:#fed7aa;--sc-ink:#9a3412}
-body[data-subj] .sechead h3{color:var(--sc)}
+body[data-subj] .sechead h3{color:var(--sc-ink)}
 body[data-subj] .sec-ar-title{color:var(--sc-ink);opacity:.85}
 body[data-subj] .chip{background:var(--sc-soft);border-color:var(--sc-line);color:var(--sc-ink)}
 body[data-subj] .arb{background:var(--sc-soft);border-right-color:var(--sc);color:var(--sc-ink)}
@@ -844,15 +838,15 @@ html[data-theme="night"] .figimg{background:#171137}
 .tabs button{flex:1;border:0;background:#fff;color:var(--muted);border-radius:14px;padding:9px 2px;font-size:12.5px;font-weight:700;box-shadow:0 2px 8px rgba(30,27,75,.08);cursor:pointer}
 .tabs button.on{background:var(--grad);color:#fff}
 .back{background:none;border:0;color:#fff;font-size:14px;font-weight:700;padding:0 0 8px;cursor:pointer;opacity:.9}
-.sec h3{margin:0;font-size:17px;color:var(--purple);flex:1}
+.sec h3{margin:0;font-size:17px;color:var(--sc-ink,var(--purple));flex:1}
 .sechead{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px}
 .sec-ar-title{width:100%;font-size:12.5px;color:var(--muted);direction:rtl;text-align:right;display:none;margin:2px 0 0}
 .show-ar .sec-ar-title{display:block}
 .hchip{background:#fff;color:#5b3fa8}
-body[data-subj="np"] .langbtn .knob,body[data-subj="tech"] .langbtn .knob{color:#0b1020}
+body[data-subj="np"] .langbtn .knob{color:#0b1020}
 .langbtn{width:54px;height:30px;border-radius:999px;border:2px solid var(--sc);background:#fff;position:relative;cursor:pointer;padding:0;flex-shrink:0;transition:background .18s ease}
 .langbtn .knob{position:absolute;top:1px;left:2px;width:24px;height:24px;border-radius:50%;background:var(--sc);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;transition:left .18s ease;font-family:inherit}
-.langbtn.on{background:var(--purple)}
+.langbtn.on{background:var(--sc-soft,#ede9fe)}
 .langbtn.on .knob{left:24px;background:#fff;color:var(--sc)}
 /* The pill stays 54x30, but the area that answers a tap is 44x44: a light tap a few pixels off used
    to fall through to the card and do nothing. */
@@ -1030,15 +1024,6 @@ table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar,#vfull .lbl-ar{display:none!important
 .addbox{background:#f5f3ff;border:1.5px dashed #c7d2fe;border-radius:14px;padding:10px;margin:8px 0}
 .addbox select{width:100%;padding:9px;border-radius:9px;border:1.5px solid #c7d2fe;font:inherit;font-size:12.5px;margin:5px 0;background:#fff}
 /* tour */
-#tourbg{position:fixed;inset:0;background:rgba(15,10,40,.72);z-index:80;display:none}
-#tourhl{position:fixed;z-index:81;border:3px solid #fbbf24;border-radius:14px;box-shadow:0 0 0 4000px rgba(15,10,40,.55),0 0 24px #fbbf24;display:none;pointer-events:none}
-#tourcard{position:fixed;z-index:82;left:16px;right:16px;background:#fff;border-radius:14px;padding:16px;display:none;box-shadow:0 14px 40px rgba(0,0,0,.45)}
-#tourcard .tt{direction:rtl;text-align:right;font-size:14px;line-height:1.7;color:var(--ink)}
-#tourcard .tn{display:flex;gap:8px;margin-top:12px}
-#tourcard .tn button{flex:1;border:0;border-radius:14px;padding:10px;font-weight:800;font-size:12.5px;cursor:pointer}
-#tourcard .next{background:var(--grad);color:#fff}
-#tourcard .skip{background:#f3f4f6;color:var(--muted)}
-#tourcard .tcount{font-size:11px;color:var(--muted);text-align:center;margin-top:8px}
 
 .nhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .nhead .btn{display:inline-block;width:auto;flex:none;white-space:nowrap;padding:8px 14px;font-size:12.5px}
@@ -1290,8 +1275,6 @@ var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</scrip
 })();</script>
 <header id="hdr"></header>
 <div class="wrap" id="app"></div>
-<div id="tourbg"></div><div id="tourhl"></div>
-<div id="tourcard"><div class="tt" id="tourtext"></div><div class="tn"><button class="skip" onclick="tourEnd()">تخطي</button><button class="next" id="tournext" onclick="tourNext()">التالي</button></div><div class="tcount" id="tourcount"></div></div>
 <script>
 window.__PLAN_OFF=true; /* no study plan in this app any more */
 const LECTURES = {"ct": ["Introduction to CT physics", "CT generations", "CT components: operation 1", "CT components: operation 2", "CT components: operation 3", "Image processing and display 1", "Image processing and display 2", "Image quality 1", "Image quality 2", "Radiation protection practices", "Advanced CT 1", "Advanced CT scanning 2"], "bio": ["Introduction to Radiobiology", "Cell Theory", "Cell Cycle", "DNA Replication", "Transcription", "Biological effects of Ionizing Radiation", "Biological effects of Ionizing Radiation 2", "The Radiobiology of Radiation Therapy", "Radiological concepts (LET, RBE, OER)", "Total Body Irradiation", "Pre-Natal Development", "Pregnancy and Medical Radiation", "Bio dosimetry", "Physician and Hospital Responses to Radiological Incidents"], "photo": ["Introduction and historical background", "X-ray films", "Intensifying screens", "Cassettes", "Processing chemistry 1", "Processing chemistry 2", "Processing chemistry 3", "Automatic processors 1", "Automatic processors 2", "Darkroom", "Image artifacts 1", "Image artifacts 2"], "np": ["Introduction to Nuclear Physics", "Types of radioactive decay", "Calculation of radiation dose", "Mathematics of decay law", "Production of radioisotopes", "Production of radioisotopes (cyclotron)", "Nuclear medicine general concepts", "Nuclear medicine imaging systems", "SPECT", "PET", "Radiation physics and dosimetry (safety)", "Radiation protection in nuclear medicine"], "tech": ["Introduction and course contents", "X-ray equipment features", "Intraoral radiographs", "Paralleling technique", "Abdomen technique", "Abdomen projections and pathology", "Introduction to image review", "Approach to diagnostic imaging", "Image artifacts", "Chest anatomy", "Chest anatomy and technique", "Chest general review", "Skull anatomy", "Skull positioning 1", "Paranasal sinuses and temporal bones", "Skull positioning 2", "Vertebral column anatomy", "Vertebral column techniques 1", "Vertebral column techniques 2"]};
@@ -1441,8 +1424,8 @@ function verHtml(){var v=verText();if(!v)return '';
    }
   }catch(e){}
  }).catch(function(){});})();
-function headerHome(){ try{hdr.removeAttribute("data-subj");document.body.removeAttribute("data-subj")}catch(e){} hdr.innerHTML=`<div class="hrow"><h1>My 3go</h1><span><button class="tourbtn" onclick="tourStart()">؟ جولة</button></span></div><p>${verHtml()}Semester 1 · Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span></p>`; }
-function headerSubj(sid){ const d=DATA[sid]; const subj=sid.replace(/\d+$/,''); try{hdr.setAttribute("data-subj",subj);document.body.setAttribute("data-subj",subj)}catch(e){} const nsec=(d.sections||[]).length, nsl=Number(d.slides)>0?Number(d.slides):nsec; hdr.innerHTML=`<button class="back" onclick="goSubj('${subj}')">&#8592; Lectures</button><div class="hrow"><h1>${d.name}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0"><span style="min-width:0;overflow-wrap:anywhere">${d.lec}</span><span dir="rtl" class="hchip" style="flex:0 0 auto;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap">${nsl} سلايد · ${nsec} سكشن</span></p>`; }
+function headerHome(){ try{hdr.removeAttribute("data-subj");document.body.removeAttribute("data-subj")}catch(e){} hdr.innerHTML=`<div class="hrow"><h1>My 3go</h1></div><p>${verHtml()}Semester 1 · Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span></p>`; }
+function headerSubj(sid){ const d=DATA[sid]; const subj=sid.replace(/\d+$/,''); try{hdr.setAttribute("data-subj",subj);document.body.setAttribute("data-subj",subj)}catch(e){} const nsec=(d.sections||[]).length, nsl=Number(d.slides)>0?Number(d.slides):nsec; hdr.innerHTML=`<button class="back" onclick="goSubj('${subj}')">&#8592; Lectures</button><div class="hrow"><h1>${d.name}</h1></div><p style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0"><span style="min-width:0;overflow-wrap:anywhere">${d.lec}</span><span dir="rtl" class="hchip" style="flex:0 0 auto;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap">${nsl} سلايد · ${nsec} سكشن</span></p>`; }
 
 window.__BUILD=window.__BUILD||null;
 (function(){
@@ -1461,9 +1444,9 @@ function goHome(){cur=null;render()}
 window.goHome=goHome;
 function goSubj(subj){cur="subj:"+subj;render();window.scrollTo(0,0)}
 window.goSubj=goSubj;
-function goLec(lid,t){if(!window.lecLocked||!window.lecLocked(lid))rbAnchor(lid);cur=lid;tab=t||"learn";qi=0;qscore=0;qmiss=[];fi=0;flipped=false;deck=null;ri=0;rshown=false;rdeck=null;render();window.scrollTo(0,0)}
+function goLec(lid,t){if(!window.lecLocked||!window.lecLocked(lid))rbAnchor(lid);cur=lid;tabScroll=0;tab=t||"learn";qi=0;qscore=0;qmiss=[];fi=0;flipped=false;deck=null;ri=0;rshown=false;rdeck=null;render();tabReveal();window.scrollTo(0,0)}
 window.goLec=goLec;
-function setTab(t){tab=t;qi=0;qscore=0;qmiss=[];qlock=false;fi=0;flipped=false;deck=null;deckMode="all";ri=0;rshown=false;rdeck=null;render()}
+function setTab(t){tab=t;qi=0;qscore=0;qmiss=[];qlock=false;fi=0;flipped=false;deck=null;deckMode="all";ri=0;rshown=false;rdeck=null;render();tabReveal()}
 window.setTab=setTab;
 
 function home(){
@@ -1564,7 +1547,7 @@ window.ic=ic;
 const LCK=ic('lock');
 function picker(subj){
  const d=SUBJECTS[subj];
- hdr.innerHTML=`<button class="back" onclick="goHome()">&#8592; All subjects</button><div class="hrow"><h1>${d.name}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p>اختار المحاضرة · pick a lecture</p>`;
+ hdr.innerHTML=`<button class="back" onclick="goHome()">&#8592; All subjects</button><div class="hrow"><h1>${d.name}</h1></div><p>اختار المحاضرة · pick a lecture</p>`;
  let h=srchCard(subj),stk=0;
  d.titles.forEach((t,i)=>{
   const lid=subj+(i+1), built=!!DATA[lid];
@@ -1590,9 +1573,23 @@ function picker(subj){
 const TAB_ICON={learn:"book",notes:"pencil",quiz:"pill",recall:"refresh",err:"mistake",tb:"boss",prog:"star"};
 function tabsHtml(sid){
  const t=[["learn","Learn"],["notes","Notes"],["quiz","Doctor"],["recall","Recall"],["err","Mistake"],["tb","بوس"],["prog","Progress"]];
- return `<div class="tabs">`+t.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}" onclick="setTab('${k}')"><span class="ti">${ic(TAB_ICON[k]||"cards")}</span>${l}</button>`).join("")+`</div>`;
+ return `<div class="tabs" id="tabstrip">`+t.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}" onclick="setTab('${k}')"><span class="ti">${ic(TAB_ICON[k]||"cards")}</span>${l}</button>`).join("")+`</div>`;
 }
 
+
+/* The tab strip scrolls sideways on a phone. Every tab change re-renders #app, which used to build a
+   fresh strip at scrollLeft 0 and throw away the tab the user had dragged to. The strip now remembers
+   its own scroll position, and the selected tab is brought into view only when it is off screen. */
+var tabScroll=0;
+function tabStripEl(){return document.getElementById("tabstrip")}
+function tabKeep(){var s=tabStripEl();if(s)tabScroll=s.scrollLeft}
+function tabRestore(){var s=tabStripEl();if(!s)return;s.scrollLeft=tabScroll;s.addEventListener("scroll",tabKeep,{passive:true})}
+function tabReveal(){var s=tabStripEl();if(!s)return;var b=s.querySelector("button.on");if(!b)return;
+ var l=b.offsetLeft,w=b.offsetWidth,vw=s.clientWidth;
+ if(l>=s.scrollLeft&&l+w<=s.scrollLeft+vw)return;
+ var target=l-(vw-w)/2;
+ s.scrollLeft=Math.max(0,Math.min(s.scrollWidth-vw,target));tabScroll=s.scrollLeft}
+window.tabReveal=tabReveal;
 function figHtml(fid){
  if(SVGS[fid])return `<div class="svgfig" data-svg="${fid}" onclick="openSvg(this.dataset.svg)"><button class="vexp" type="button">${ic('zoom')} Zoom</button>${SVGS[fid]}</div><div class="figcap">${SVG_CAPS[fid]||""}</div>`;
  if(SCENES[fid])return `<div class="viewer" data-scene="${fid}"><div class="vtitle">${SCENES[fid].title}</div><div class="vhint">Drag to rotate · pinch to zoom · tap Zoom for full screen</div></div><div class="figcap">${FIG_META[fid]||""}</div>`;
@@ -1965,7 +1962,7 @@ function showRecall(){rshown=true;render()}
 window.showRecall=showRecall;
 function recallAns(sid,ok){ const s=st(sid);const dk=getRdeck(sid); s.recall[dk[ri]]=ok;save(); ri++;rshown=false;render(); }
 window.recallAns=recallAns;
-function restartRecall(){ri=0;rshown=false;rdeck=null;render()}
+function restartRecall(){ri=0;rshown=false;rdeck=null;render();tabReveal()}
 window.restartRecall=restartRecall;
 
 
@@ -2441,51 +2438,7 @@ window.planToggle=planToggle;
 function planDel(jsd,i){const p=planState();p[planWeek][jsd].splice(i,1);save();render()}
 window.planDel=planDel;
 
-/* ---------- guided tour ---------- */
-const TOUR=[
- {go:null,sel:null,text:"أهلاً بيك في My 3go. التطبيق فيه محاضراتك كاملة: شرح عربي وإنجليزي، كويز، وتسميع. الجولة دي خمس خطوات بس."},
- {go:"home",sel:".subj",text:"كل بطاقة مادة فيها محاضراتها. دوس على المادة تشوف المحاضرات، وكل محاضرة تفتح بعد ما تخلّص امتحان اللي قبلها."},
- {go:"bio1",sel:".card.sec",text:"المحاضرة سكاشن بالترتيب: عنوان بنفسجي، تحته سطر عربي، وكل بلوك إنجليزي تحته العربي بتاعه في بوكس، وفي آخر السكشن كلمات مفتاحية تتفتح بالدوس."},
- {go:"ct1",sel:".card",text:"فوق في التابات: Notes للملاحظات، اختصارات للمصطلحات، Doctor للامتحان، وRecall للتسميع. الامتحان هو اللي بيفتح المحاضرة اللي بعدها."},
- {go:"home",sel:".dockbg",text:"تقدمك محفوظ على الموبايل: النقط والستريك والشارات تحت في الشريط. تقدر ترجع تكمل من أي وقت."}
-];
-let tourI=0;
-function tourStart(){tourI=0;showTourStep()}
-window.tourStart=tourStart;
-function showTourStep(){
- const s=TOUR[tourI];
- if(s.go){if(s.go==="home"){if(cur)goHome()}else if(s.go==="plan"){if(cur!=="plan")goPlan()}else if(typeof s.go==="string"&&s.go.indexOf("lab")===0){if(cur!==s.go)goLabTo(s.go)}else if(typeof s.go==="string"){if(cur!==s.go)goSubj(s.go.slice(5))}else if(cur!==s.go[0]||tab!==s.go[1])goLec(s.go[0],s.go[1]);}
- setTimeout(()=>{
-  $("#tourbg").style.display="block";
-  const card=$("#tourcard");
-  $("#tourtext").textContent=s.text;
-  $("#tourcount").textContent=(tourI+1)+" / "+TOUR.length;
-  $("#tournext").textContent=tourI===TOUR.length-1?"خلاص":"التالي";
-  card.style.display="block";
-  const hl=$("#tourhl");
-  const el=s.sel?document.querySelector(s.sel):null;
-  if(el){
-   el.scrollIntoView({block:"center"});
-   setTimeout(()=>{
-    const r=el.getBoundingClientRect();
-    hl.style.display="block";
-    hl.style.left=(r.left-6)+"px";hl.style.top=(r.top-6)+"px";
-    hl.style.width=(r.width+12)+"px";hl.style.height=(r.height+12)+"px";
-    const ch=card.offsetHeight;
-    let top=r.bottom+14;
-    if(top+ch>window.innerHeight-10)top=Math.max(10,r.top-ch-14);
-    card.style.top=top+"px";
-   },420);
-  }else{
-   hl.style.display="none";
-   card.style.top="30%";
-  }
- },s.go?380:60);
-}
-function tourNext(){tourI++;if(tourI>=TOUR.length){tourEnd();return}showTourStep()}
-window.tourNext=tourNext;
-function tourEnd(){$("#tourbg").style.display="none";$("#tourhl").style.display="none";$("#tourcard").style.display="none";S.tourDone=true;save();try{localStorage.setItem("my3go_tour","1")}catch(e){}goHome()}
-window.tourEnd=tourEnd;
+
 
 /* The study plan card is always the last card on the home screen. The MRI card is added by its own script after this markup is written, so its position is enforced after every
    render instead of being assumed from the order the markup happens to be in. */
@@ -2547,7 +2500,7 @@ function bootOff(){var b=document.getElementById("boot");if(!b||b.__off)return;
  b.__off=1;b.className="out";
  setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},380);}
 function render(){
- try{var r=renderInner();window.__appPainted=1;bootOff();return r}catch(e){renderFallback(e);window.__appPainted=1;bootOff()}
+ try{var r=renderInner();window.__appPainted=1;tabRestore();bootOff();return r}catch(e){renderFallback(e);window.__appPainted=1;bootOff()}
 }
 function renderFallback(e){
  try{console.error('render failed',e)}catch(_){}
@@ -2807,7 +2760,7 @@ function examView(){
   h+=`</div>`}
  return h+`</div>`}
 /* ---------- render ---------- */
-function labHdr(t,sub){hdr.innerHTML=`<button class="back" onclick="${cur==="lab"?"goHome()":"goLab()"}">&#8592; ${cur==="lab"?"All subjects":"المعمل"}</button><div class="hrow"><h1>${t}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p>${sub}</p>`}
+function labHdr(t,sub){hdr.innerHTML=`<button class="back" onclick="${cur==="lab"?"goHome()":"goLab()"}">&#8592; ${cur==="lab"?"All subjects":"المعمل"}</button><div class="hrow"><h1>${t}</h1></div><p>${sub}</p>`}
 function labRender(){
  const c=cur;
  if(c==="lab"){labHdr("My 3go","أدوات مذاكرة تجريبية");app.innerHTML=hub()}
@@ -3512,7 +3465,7 @@ function hub2(){
  h+=`<div class="card lab-err"><h3 style="margin-top:0">${ic('mistake')} مناظرة: امسك الغلطة</h3><p class="small" dir="rtl">معلومة من السلايدات، ساعات بتتغير فيها رقم عمدًا. قول صح ولا فيها غلط.</p>${subjBtns("labErr")}</div>`;
   h+=`<div class="card lab-off"><h3 style="margin-top:0">${ic('offline')} جاهز أوفلاين؟</h3><p class="small" dir="rtl">افحص إن التطبيق متخزن على موبايلك ويشتغل من غير نت. التحديث بيحتاج نت.</p><div class="tn2"><button class="btn" onclick="labOffCheck()">افحص</button><button class="btn ghost" onclick="labOffRefresh()">حدّث التخزين</button></div><div id="offres"></div></div>`;
  return h}
-function s2hdr(t){hdr.innerHTML=`<button class="back" onclick="goLab()">&#8592; المعمل</button><div class="hrow"><h1>${t}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p></p>`}
+function s2hdr(t){hdr.innerHTML=`<button class="back" onclick="goLab()">&#8592; المعمل</button><div class="hrow"><h1>${t}</h1></div><p></p>`}
 function s2render(){const c=cur;
  if(c==="lab2:doc"){s2hdr("الدكتور الغاضب");app.innerHTML=docView()}
  else if(c==="lab2:mock"){s2hdr("امتحان تجريبي");app.innerHTML=mockView()}
@@ -3541,7 +3494,6 @@ setTimeout(planCardLast,400);
 function markOpened(l){try{if(!l||!DATA[l])return;S.opened=S.opened||{};if(S.opened[l])return;S.opened[l]=1;save()}catch(e){}}
 window.__opened=function(l){try{return !!(S.opened&&S.opened[l])}catch(e){return false}};
 const og=window.goLec;window.goLec=function(l,t){if(!window.__tg&&l&&DATA[l]&&window.lecLocked(l)){const L=seq(l),pv=L[L.indexOf(l)-1];toast("🔒 المحاضرة دي مقفولة. "+(function(){const q=st(pv).quizBest||0,n=DATA[pv].lec.replace(/^Lecture /,"محاضرة ");return q>=85?"عدّي البوس 👹 بتاع "+n+" بالدرجة الكاملة (تاب بوس) علشان تتفتح.":"خلّص امتحان "+n+" بـ 85% أو أكتر وعدّي البوس 👹 بتاعها بالدرجة الكاملة (تاب بوس) عشان تتفتح."})());return}markOpened(l);og(l,t)};
- const ost=window.showTourStep||showTourStep;showTourStep=function(){window.__tg=1;try{ost()}finally{window.__tg=0}};
  const odn=window.labLecDocNext;
  if(odn)window.labLecDocNext=function(){const l=DR&&DR.lid,L=l?seq(l):[],nx=L[L.indexOf(l)+1],was=nx?window.lecLocked(nx):false;odn();if(nx&&was&&!window.lecLocked(nx))toast("🔓 اتفتحت: "+DATA[nx].lec.replace(/^Lecture /,"محاضرة "))};
 })();
@@ -3824,8 +3776,8 @@ function ensureDom(){
  var root=document.body||document.documentElement;
  if(!root)return false;
  var css=document.createElement("style");
- css.textContent="#pm-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;max-width:46vw;height:28px;padding:0 9px;border:0;border-radius:999px;background:#3b2f8f;color:#fff;font:700 11px/1 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;vertical-align:middle}#pm-pill.pm-hide{display:none}"+".pm-bub{position:fixed;width:48px;height:48px;border-radius:50%;padding:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:800 12.5px/1.05 inherit;box-shadow:0 8px 22px rgba(40,20,120,.38);z-index:900;touch-action:none;user-select:none;-webkit-user-select:none}"+"#pm-pill.pm-bub .pm-ic{font-size:14px;line-height:1}#pm-pill.pm-bub.pm-scrolling{opacity:.35;transition:opacity .12s linear}"+"#pm-pill.pm-bub{width:48px;height:48px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;max-width:none;font:800 12.5px/1.05 inherit;transition:opacity .18s ease}"+"#pm-pill.pm-bub .pm-t{font-variant-numeric:tabular-nums;letter-spacing:.2px}"+"#pm-pill.pm-bub.pm-idle{background:#6d5bd0;opacity:.94}"+"#pm-pill.pm-bub.brk{background:#166534}"
- +"#pm-pill.brk{background:#166534}#pm-pill.offer{background:#5b4bc4;animation:pmPulse 2s infinite}@keyframes pmPulse{50%{box-shadow:0 0 0 8px rgba(91,75,196,.18)}}"
+ css.textContent="#pm-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;max-width:46vw;height:28px;padding:0 9px;border:0;border-radius:999px;background:var(--sc,#3b2f8f);color:#fff;font:700 11px/1 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;vertical-align:middle}#pm-pill.pm-hide{display:none}"+".pm-bub{position:fixed;width:48px;height:48px;border-radius:50%;padding:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:800 12.5px/1.05 inherit;box-shadow:0 8px 22px rgba(40,20,120,.38);z-index:900;touch-action:none;user-select:none;-webkit-user-select:none}"+"#pm-pill.pm-bub .pm-ic{font-size:14px;line-height:1}#pm-pill.pm-bub.pm-scrolling{opacity:.35;transition:opacity .12s linear}"+"#pm-pill.pm-bub{width:48px;height:48px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;max-width:none;font:800 12.5px/1.05 inherit;transition:opacity .18s ease}"+"#pm-pill.pm-bub .pm-t{font-variant-numeric:tabular-nums;letter-spacing:.2px}"+"#pm-pill.pm-bub.pm-idle{background:var(--sc,#6d5bd0);opacity:.94}"+"#pm-pill.pm-bub.brk{background:#166534}"
+ +"#pm-pill.brk{background:#166534}#pm-pill.offer{background:var(--sc,#5b4bc4);animation:pmPulse 2s infinite}@keyframes pmPulse{50%{box-shadow:0 0 0 8px rgba(91,75,196,.18)}}"+"body[data-subj=\"np\"] #pm-pill{color:#0b1020}html[data-theme=\"night\"] #pm-pill.pm-bub{color:#160f2e}"
  +"#hdr .hrow{flex-wrap:nowrap;align-items:center}"+"#hdr .hrow h1{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"+"#hdr .hrow>span{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-width:0}"+"#pm-bd{position:fixed;inset:0;background:rgba(10,7,30,.80);backdrop-filter:blur(2px);z-index:990;display:none;touch-action:none;-webkit-tap-highlight-color:transparent}"+"#pm-panel{box-shadow:0 18px 60px rgba(20,10,60,.45);border:1px solid #ece8fb}"+"#pm-panel{position:fixed;bottom:62px;left:50%;transform:translateX(-50%);z-index:991;width:min(330px,92vw);background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(30,10,90,.28);padding:16px 18px;font-family:inherit;direction:rtl;color:#1e293b}"
  +"#pm-panel h3{margin:0 0 6px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid #eef0f6;min-height:26px}"+"#pm-panel h3 .pm-title{display:flex;align-items:center;gap:6px;min-width:0;font-weight:800}"+"#pm-panel h3 .pm-lec{display:none}"
  +"#pm-panel .pm-x{border:0;background:#f1f5f9;border-radius:50%;width:28px;height:28px;line-height:1;font-size:16px;color:#475569;cursor:pointer;flex:0 0 auto;display:flex;align-items:center;justify-content:center}"
@@ -4456,8 +4408,6 @@ function srchGoto(sec,b,n){
 render();
 /* A finished tour never comes back: the flag lives in the app's own store and, on its own key too,
    so a reset or a schema change to S cannot bring the tour back for someone who already sat it. */
-var tourSeen=(function(){try{return !!(S.tourDone||localStorage.getItem("my3go_tour")==="1")}catch(e){return !!S.tourDone}})();
-if(!tourSeen){setTimeout(function(){if(!cur&&!window.__GATE_ON)tourStart()},700)}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!planEdit&&(cur==="plan"||!cur))render()});
 if("serviceWorker" in navigator&&location.protocol==="https:"){(function(){
  var tries=1;
