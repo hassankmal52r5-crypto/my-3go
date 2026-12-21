@@ -2998,7 +2998,10 @@ function mockView(){
  h+=`<div class="card"><b>تحليل المحاضرات:</b>`+R.per.map(o=>`<div class="mrow"><div dir="ltr" style="text-align:left"><b>${DATA[o.l].lec}</b><div class="small">${o.c}/${o.n} صح</div></div><div class="bar"><div style="width:${pct(o.c,o.n)}%;background:${pct(o.c,o.n)>=60?"#22c55e":"#ef4444"}"></div></div></div>`).join("")+`</div>`;
  if(R.wrong.length)h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+R.wrong.map(it=>`<div class="missed"><b>${it.q.q}</b><br>${it.pick===undefined?"<i>من غير إجابة</i>":"إجابتك: "+it.q.o[it.pick]}<br>Correct: ${it.q.o[it.q.a]}${it.q.w?`<span class="ar" style="display:block;direction:rtl;text-align:right">${it.q.w}</span>`:""}</div>`).join("")+`</div>`;
  return h}
-window.labMockAns=function(i){MK.ans[MK.k]=i;render()};
+window.labMockAns=function(i){MK.ans[MK.k]=i;render();
+ /* the paper still says nothing about right or wrong until it is submitted; this only moves on.
+    A moment to see the choice, then the next question, and a tap on the card ends the wait. */
+ window.__docAdvance=null;{const _m=MK,_k=_m.k;const adv=function(){try{if(MK!==_m||_m.k!==_k||_m.phase!=="run")return;window.__docAdvance=null;labMockGo(1)}catch(e){}};if(MK.k<MK.qs.length-1){window.__docAdvance=adv;setTimeout(adv,1600)}}};
 window.labMockGo=function(d){MK.k=Math.max(0,Math.min(MK.qs.length-1,MK.k+d));render();window.scrollTo(0,0)};
 window.labMockJump=function(j){MK.k=j;render();window.scrollTo(0,0)};
 window.labMockSubmit=function(){if(!MK||MK.phase!=="run")return;stopT();let c=0,un=0;const per={},wrong=[];
