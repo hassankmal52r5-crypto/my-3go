@@ -864,8 +864,11 @@
         if (stage >= 1 && stage <= 3) c.classList.add("ap-s" + stage);
       } catch (e) {}
     }
+    /* nothing to say until he has answered this question: with no pending answer for this key and
+       no treatment recorded for it, the block does not belong on the screen at all */
+    var answered = !!(treat[key] || (pending && pending.key === key));
     var ready = stage === 0 || stage >= 3;
-    if (!on() || !c || !key || (!ready && !treat[key])) {
+    if (!on() || !c || !key || !answered || (!ready && !treat[key])) {
       if (have && have.parentNode) have.parentNode.removeChild(have);
       return;
     }
