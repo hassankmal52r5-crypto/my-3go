@@ -768,6 +768,27 @@ header p{margin:4px 0 0;opacity:.85;font-size:12.5px}
 .rc-ok .rc-a,.rc-no .rc-a{background:rgba(255,255,255,.16);color:#fff}
 html[data-theme="night"] .rc:not(.rc-ok):not(.rc-no){box-shadow:0 0 0 1px rgba(139,92,246,.20),0 10px 28px rgba(10,4,32,.55)}
 html[data-theme="night"] .rc-a{background:rgba(139,92,246,.16)}
+/* ---- the shortcuts cards were built for the light theme and never carried into the night one:
+   white note cards, a cream highlight with the night ink inherited into it, and keyword terms in a
+   violet that was picked for white paper. Routed through the theme here, by component, so a new
+   card that uses .note / .nterm / .hl cannot bring the light colours back. ---- */
+html[data-theme="night"] .note{background:#191338;border-left-color:#6366f1;box-shadow:0 1px 0 rgba(167,139,250,.12)}
+html[data-theme="night"] .note.t1{background:#241a12;border-left-color:#f59e0b}
+html[data-theme="night"] .note.t2{background:#191338;border-left-color:#6366f1}
+html[data-theme="night"] .note .nq{color:#ece8ff}
+html[data-theme="night"] .note .na{color:#c3bce0}
+html[data-theme="night"] .note .nn{background:#5b4bd6;color:#fff}
+html[data-theme="night"] .note .ntag{background:#3a2a10;color:#fcd34d}
+html[data-theme="night"] .ntier{color:#a5b4fc}
+html[data-theme="night"] .nterm{border-bottom-color:#2b2350}
+html[data-theme="night"] .nterm b{color:#a5b4fc}
+html[data-theme="night"] .nterm .ar{color:#a9a3c9}
+html[data-theme="night"] .hl{background:#2a2110;color:#fde9b8}
+html[data-theme="night"] .rc-a{background:#1f1845;color:#f3f0ff}
+/* the drawn figures are white paper on purpose, so their own ink has to stay dark inside them */
+html[data-theme="night"] .svgfig,html[data-theme="night"] .svgsc{color:#1f2937}
+html[data-theme="night"] .svgfig text,html[data-theme="night"] .svgfig tspan,html[data-theme="night"] .svgsc text,html[data-theme="night"] .svgsc tspan{fill:#1f2937}
+html[data-theme="night"] .svgfig .cap-en,html[data-theme="night"] .svgfig .figcap,html[data-theme="night"] .svgsc .cap-en{color:#0f766e}
 .shov{position:fixed;inset:0;background:rgba(20,10,40,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:14px}.shbox{background:#fff;border-radius:18px;padding:16px;width:100%;max-width:420px;max-height:88vh;overflow:auto}.shbox h3{margin:0 0 8px}.shbox pre{white-space:pre-wrap;font-size:12.5px;background:#f4eefa;border-radius:14px;padding:10px;margin:0;font-family:inherit}.shrow{display:flex;gap:8px}.shrow .btn{margin-top:10px;padding:11px}
 .rcbadge{display:inline-block;margin:0 8px;padding:2px 9px;border-radius:14px;background:#b46acb;color:#fff;font-size:12.5px;font-weight:700;vertical-align:middle;direction:rtl}
 .subj{cursor:pointer;display:block;width:100%;text-align:left;border:0}
@@ -982,6 +1003,7 @@ table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar,#vfull .lbl-ar{display:none!important
 .note .na{color:#374151;font-size:12.5px;line-height:1.5}
 .note .nn{display:inline-block;background:#4f46e5;color:#fff;border-radius:9px;font-size:11px;font-weight:800;padding:1px 7px;margin-right:6px}
 .note .ntag{display:inline-block;font-size:11px;color:#92400e;background:#fef3c7;border-radius:8px;padding:1px 7px;margin-top:6px}
+.hl{background:rgba(255,200,0,.14);border-radius:8px}
 .nterm{padding:7px 2px;border-bottom:1px solid #e5e7eb;font-size:12.5px}.nterm b{color:#3730a3}.nterm .ar{display:block;direction:rtl;text-align:right;color:#57534e;font-size:12.5px}
 .sess.late{border-color:#fca5a5;background:#fef2f2}.sess .ltag{display:inline-block;background:#dc2626;color:#fff;border-radius:8px;font-size:11px;font-weight:800;padding:1px 7px;margin-right:6px}.sess .lnote{display:block;color:#b91c1c;font-size:11px}
 
