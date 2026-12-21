@@ -97,13 +97,31 @@
   function dayNum(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5) : null; }
   function today() { return dayKey(); }
 
-  /* a line that is not the one he said last time in the same situation */
+  /* ---------- his lines: a bank dealt like a deck ----------
+     The bank is data (fawzy-lines.js); this only decides which line comes out. Each situation gets
+     its own shuffled deck per screen, so:
+       - a line is never seen twice until its deck has run out, which kills the short cycle;
+       - the line that just played is pushed back and another drawn, so nothing repeats back to back;
+       - the deck is per screen, so the Doctor and امسك الغلطة do not read the same list in step;
+       - a new session reshuffles, so the order is not the same from one session to the next. */
+  var DECKS = {};
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
   function line(cat) {
-    var a = SAY[cat] || SAY.miss, s = st(), last = s.last[cat];
-    var i = Math.floor(Math.random() * a.length);
-    if (a.length > 1 && i === last) i = (i + 1) % a.length;
-    s.last[cat] = i; save(s);
-    return a[i];
+    var bank = (window.FAWZY_LINES && window.FAWZY_LINES[cat]) || SAY[cat] || SAY.miss;
+    if (!bank || !bank.length) return "";
+    var scr = "";
+    try { scr = screenKey(); } catch (e) {}
+    var k = scr + "|" + cat, d = DECKS[k];
+    if (!d || !d.length) d = DECKS[k] = shuffle(bank.map(function (_, i) { return i; }));
+    var s = st(), prev = (s.lastLine && s.lastLine[k]) || "";
+    var pick = bank[d.pop()];
+    if (pick === prev && d.length) { var alt = d.pop(); d.push(bank.indexOf(pick)); pick = bank[alt]; }
+    s.lastLine = s.lastLine || {};
+    s.lastLine[k] = pick; save(s);
+    return pick;
   }
 
   /* ---------- his own answer ----------

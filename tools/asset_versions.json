@@ -27,6 +27,10 @@
   "v": "75",
   "sha256": "8df98920393da6cf24dc9d6eba9304fbbc9fc46cf20b17bf1731ddaac71f0545"
  },
+ "fawzy-lines.js": {
+  "v": "1",
+  "sha256": "799a73d37b5491b75bebaf83ad60a6d90114f2a89aab82738daf2ac152579c83"
+ },
  "figcaps.js": {
   "v": "1",
   "sha256": "711d871d947962baf203f9c03373c50932608e2af0ecdf29266823aea196754e"
@@ -76,8 +80,8 @@
   "sha256": "71d169d6241ab61fd7c00d1995bd097d2a6d5babb279b754ce26467afc7d7ed8"
  },
  "rival.js": {
-  "v": "4",
-  "sha256": "3c3b891ada8701c74fa4682c92401f8f5235dcd82a9a594bb1a5bcd75e95828f"
+  "v": "5",
+  "sha256": "298073c749dd978403fb5c2974eefeb68fc70c8de2651dc9b56abee55bbb9550"
  },
  "tables.js": {
   "v": "8",

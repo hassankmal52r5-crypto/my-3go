@@ -3421,7 +3421,7 @@ window.labTbNext=function(){TB.k++;TB.ans=null;if(TB.k>=TB.it.length){TB.done=tr
 window.__tb={pool:tbSubjPool,make:tbMake,st:function(){return TB}};
 var _stTB=setTab;setTab=function(t){if(t!=="tb"&&TB&&TB.boss)TB=null;_stTB(t)};
 /* ===== offline (#19) ===== */
-const ASSETS=["./","index.html","manifest.webmanifest","figs.js","stickers.js","stickers-all-1.js","stickers-all-2.js","icon-192.svg","icon-512.svg","icon-maskable-512.svg","icon-quiz-192.png"];
+const ASSETS=["./","index.html","manifest.webmanifest","figs.js","fawzy-lines.js","stickers.js","stickers-all-1.js","stickers-all-2.js","icon-192.svg","icon-512.svg","icon-maskable-512.svg","icon-quiz-192.png"];
 async function cname(){const ks=await caches.keys();return ks.filter(k=>k.indexOf("my3go")===0)[0]}
 window.labOffCheck=async function(){const o=document.getElementById("offres");o.innerHTML="بفحص...";
  try{if(!("caches" in window))throw new Error("المتصفح مش بيدعم التخزين الأوفلاين");const n=await cname();if(!n){o.innerHTML=`<div class="small" style="color:#dc2626" dir="rtl">لساته مفيش نسخة متخزنة. افتح التطبيق مرة وهو أونلاين وسيبه ثواني، وبعدين افحص تاني.</div>`;return}
@@ -4604,5 +4604,5 @@ html[data-theme="day"] .dxc.off small{color:#4b5563}
 <script src="review.js?v=3" defer></script>
 <script src="cumul.js?v=3" defer></script>
 <script src="newmodes.js?v=2" defer></script>
-<script src="rival.js?v=4" defer></script>
+<script src="fawzy-lines.js?v=1" defer></script><script src="rival.js?v=5" defer></script>
 <script src="autopsy.js?v=4" defer></script>
