@@ -3438,7 +3438,7 @@ function tbView(){
      first strong character so the Arabic half lays out on the correct edge. */
   if(TB.ans!==null&&p.ok&&p.full&&p.full!==p.html)h+=`<div class="small tb-full" dir="auto">${p.full}</div>`;
   if(TB.ans!==null&&!p.ok&&i===TB.ans){const w=p.w;h+=`<div class="small tb-why" dir="rtl">${w.k==="other"?"دا شرح «"+w.of+"» مش «"+o.c.f+"».":(w.k==="num"?"الرقم اتغيّر من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.":"الكلمة اتغيّرت من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.")}</div>`}});
- if(TB.ans!==null){const ok=o.opts[TB.ans].ok;h+=`<div class="fb ${ok?"ok":"bad"}" dir="rtl">${ok?"✅ صح، دا الشرح اللي في السلايد.":"❌ غلط، الصح هو الأخضر."}</div><button class="btn" onclick="labTbNext()">${TB.k>=TB.it.length-1?"النتيجة":"التالي"}</button>${ok?`<p class="small" dir="rtl">السؤال اللي بعده بعد <b id="tbqleft">10</b> ثواني · أو دوس «التالي» دلوقتي.</p>`:""}`}
+ if(TB.ans!==null){const ok=o.opts[TB.ans].ok;h+=`<button class="btn" onclick="labTbNext()">${TB.k>=TB.it.length-1?"النتيجة":"التالي"}</button>${ok?`<p class="small" dir="rtl">السؤال اللي بعده بعد <b id="tbqleft">10</b> ثواني · أو دوس «التالي» دلوقتي.</p>`:""}`}
  return h+`</div>`}
 /* Two clocks live on the Boss, and they are deliberately different from the Doctor's:
    a right answer moves on by itself after ten seconds, a wrong one waits for his press.
