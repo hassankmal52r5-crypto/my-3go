@@ -795,6 +795,10 @@ html[data-theme="night"] .rc-a{background:rgba(139,92,246,.16)}
 .langbtn .knob{position:absolute;top:1px;left:2px;width:24px;height:24px;border-radius:50%;background:var(--grad);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;transition:left .18s ease;font-family:inherit}
 .langbtn.on{background:var(--purple)}
 .langbtn.on .knob{left:24px;background:#fff;color:var(--purple)}
+/* The pill stays 54x30, but the area that answers a tap is 44x44: a light tap a few pixels off used
+   to fall through to the card and do nothing. */
+.langbtn::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;
+ transform:translate(-50%,-50%);border-radius:999px}
 .sec p,.sec li{font-size:14px;line-height:1.65}
 .sec ul{padding-left:20px}
 .blk .arb{display:none;direction:rtl;text-align:right;background:#f5f3ff;border-radius:14px;padding:8px 12px;margin:4px 0 10px;font-size:14px;line-height:1.7;border-right:3px solid var(--purple)}
@@ -1121,7 +1125,7 @@ html.gate-wait #hdr,html.gate-wait #app{visibility:hidden}
     first tap is simply gone. So the control under the finger is remembered at touchstart, and if
     a tap that did not travel produces no click at all, that control is clicked here instead.
     Only when no click arrived, so a tap can never fire twice; a scroll is not a tap. */
- var tapEl=null,tapX=0,tapY=0,tapAt=0,clickSeen=false;
+ var tapEl=null,tapX=0,tapY=0,tapAt=0,clickSeen=false,pendingEl=null;
  function ctlOf(t){
   while(t&&t.nodeType===1){
    if(t.matches&&t.matches("button,[onclick],a[href],input,select,textarea,label,summary"))return t;
@@ -1137,18 +1141,29 @@ html.gate-wait #hdr,html.gate-wait #app{visibility:hidden}
  function onUp(e){
   var el=tapEl;tapEl=null;
   if(!el||Date.now()-tapAt>900)return;
+  pendingEl=el;
   var t=e.changedTouches&&e.changedTouches[0];
   if(t&&(Math.abs(t.clientX-tapX)>12||Math.abs(t.clientY-tapY)>12))return;
+  /* 120ms was shorter than a real click takes to arrive on a busy phone, so this fired a click of
+     its own and the real one landed after it: two toggles per tap, which reads as a switch that
+     opens and closes. The wait is now longer than any real click can take, and a click that does
+     arrive cancels it, so a tap produces exactly one. */
   setTimeout(function(){
+   if(pendingEl===el)pendingEl=null;
    if(clickSeen||!el.isConnected||el.disabled)return;
    try{el.click()}catch(err){}
-  },120);
+  },420);
  }
  document.addEventListener("touchstart",onDown,{capture:true,passive:true});
  document.addEventListener("touchend",onUp,{capture:true,passive:true});
  document.addEventListener("touchcancel",function(){tapEl=null},{capture:true,passive:true});
  document.addEventListener("click",function(e){
-  if(tapEl&&tapEl.contains&&e.target&&tapEl.contains(e.target))clickSeen=true;
+  /* tapEl is cleared the moment the finger lifts, so testing it alone never saw the real click:
+     clickSeen stayed false, the shim clicked too, and every touch tap on a toggle fired twice.
+     pendingEl is the control whose click is still owed, and it is what the real click must match. */
+  if(!e.target)return;
+  if(tapEl&&tapEl.contains&&tapEl.contains(e.target))clickSeen=true;
+  else if(pendingEl&&pendingEl.contains&&pendingEl.contains(e.target))clickSeen=true;
  },true);
 })();</script>
 <div id="boot">
@@ -1578,7 +1593,13 @@ function figHtml(fid){
  return "";
 }
 
+/* One tap is one change: a second toggle for the same section inside 350ms is the same gesture
+   arriving twice, not a man changing his mind. */
+var __langAt={};
 function toggleLang(btn,secid){
+ var _t=Date.now();
+ if(__langAt[secid]&&_t-__langAt[secid]<350)return;
+ __langAt[secid]=_t;
  S.lang[secid]=!S.lang[secid];save();
  const card=btn.closest(".sec");
  card.classList.toggle("show-ar",S.lang[secid]);
