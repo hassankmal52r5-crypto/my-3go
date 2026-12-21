@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-21T1610";
+const BUILD = "2026-12-21T1630";
 const CACHE = "my3go-" + BUILD;
 const PREFIX = "my3go-";
 const CORE = ["./", "index.html", "access.js?v=2", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
@@ -104,6 +104,16 @@ async function fill(cache) {
   let urls = CORE.slice();
   let optional = new Set(CORE);          /* the hand-kept lists: best effort, never a reason to refuse */
   let html = "";
+  /* The file list the site publishes is the authority. Reading it first means the fill does not
+     depend on one fetch of the page: when that fetch fails, the worker still knows every file it
+     owes the app, so a deploy stays a delta instead of falling back to the hand-kept list. */
+  if (sha) {
+    for (const p in sha) {
+      if (!sha[p]) continue;
+      if (p === "index.html" || p === "./") continue;
+      urls.push(p);
+    }
+  }
   try {
     const r = await fetch("./index.html?b=" + BUILD, { cache: "no-store" });
     if (r && r.ok) {
@@ -122,7 +132,10 @@ async function fill(cache) {
   } catch (e) {}
   // If the page could not be read, fall back to the old hand-kept list, so a bad connection during
   // install still leaves a working offline copy.
-  if (!html) { urls = urls.concat(REST); REST.forEach((u) => optional.add(u)); }
+  /* REST is the last resort: only when there is neither the page nor the published file list. With
+     a manifest in hand the worker knows every file it owes, so one failed page fetch must not drag
+     the whole hand-kept list back in and turn a delta deploy into a full re-pull. */
+  if (!html && !sha) { urls = urls.concat(REST); REST.forEach((u) => optional.add(u)); }
   EXTRA.forEach((u) => optional.add(u));
   urls = urls.concat(EXTRA);
   // one file per lecture, with the hash the manifest gives it
