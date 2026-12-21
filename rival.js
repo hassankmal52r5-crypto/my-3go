@@ -444,7 +444,11 @@
 
     /* a question on screen: his verdict sits under it */
     var card = null, qs = app.querySelectorAll(".card");
-    for (var i = 0; i < qs.length; i++) { if (qs[i].querySelector(".q")) { card = qs[i]; break; } }
+    for (var i = 0; i < qs.length; i++) {
+      /* the Boss has no فوزي: he is the Doctor's rival, and his bar must not open the Boss card */
+      if (qs[i].classList.contains("bosscard")) { strip(qs[i]); continue; }
+      if (qs[i].querySelector(".q")) { card = qs[i]; break; }
+    }
     if (!card) { strip(app); return; }
     var key = screenKey();
     var want = barNode(s, key);

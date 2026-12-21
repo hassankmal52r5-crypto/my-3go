@@ -1096,7 +1096,7 @@ html[data-theme="night"] .qn.dn{background:#2a1f55;border-color:#6d28d9;color:#d
 /*CSS:heat*/.hrow2{display:flex;align-items:flex-start;gap:8px;margin:6px 0;direction:ltr}.hrow2>b{width:42px;text-align:left;font-size:12.5px;padding-top:6px}
 .hcells{display:flex;flex-wrap:wrap;gap:4px;flex:1}
 .hcell{width:30px;height:30px;border-radius:8px;border:0;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;font-family:inherit;color:#1e1b4b}.hcell.sm{width:14px;height:14px;border-radius:4px}
-.tb-opt{display:block;width:100%;margin:8px 0 2px;text-align:left;white-space:normal;line-height:1.45;font-weight:500}.tb-ok{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}.tb-bad{background:#dc2626!important;color:#fff!important;border-color:#dc2626!important}.tb-why{margin:0 0 6px;color:#b91c1c}.tb-full{margin:0 0 8px;padding:2px 4px;color:#4b5563;font-size:12.5px;line-height:1.5}.tb-opt mark{background:#fde68a;color:#111}
+.tb-opt{display:block;width:100%;margin:8px 0 2px;text-align:left;white-space:normal;line-height:1.45;font-weight:500}.tb-ok{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}.tb-bad{background:#dc2626!important;color:#fff!important;border-color:#dc2626!important}.tb-why{margin:3px 4px 10px;color:#b91c1c;line-height:1.5;font-size:12.5px}.tb-full{margin:0 0 8px;padding:2px 4px;color:#4b5563;font-size:12.5px;line-height:1.5}.tb-opt mark{background:#fde68a;color:#111}
 /* search inside a subject */
 .srchcard{margin:0 0 10px}
 .srchbox{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #ddd6fe;border-radius:14px;padding:9px 12px;box-shadow:0 2px 10px rgba(30,27,75,.06)}
@@ -3429,21 +3429,37 @@ function tbView(){
   const qOk=(st(TB.lid).quizBest||0)>=85;
   return `<div class="card center" dir="rtl"><div style="font-size:54px">${pass?"🏆":"👹"}</div><div class="score-big">${TB.score}/${n}</div><p><b>${p}%</b></p><p>${pass?"قتلت البوس! 🎉":"البوس كسبك المرة دي. المطلوب "+tbNeed(n)+" من "+n+". جرّب تاني بأسئلة جديدة."}</p>
   ${pass?(nx?(qOk?`<p class="small">🔓 المحاضرة اللي بعدها اتفتحت.</p>`:`<p class="small">لسّا محتاج امتحان الدكتور ${TB_NEED}% عشان المحاضرة اللي بعدها تتفتح.</p>`):""):""}
-  ${pass?"":`<button class="btn" onclick="labTbBoss('${TB.lid}')">جرّب تاني 👹</button>`}<button class="btn ghost" onclick="TB=null;setTab('learn')">رجوع للمحاضرة</button></div>`}
+  ${pass?`<p class="small" dir="rtl">هترجع لليستة المحاضرات لوحدها بعد <b id="tbleft">7</b> ثواني.</p>`:`<button class="btn" onclick="labTbBoss('${TB.lid}')">جرّب تاني 👹</button><button class="btn ghost" onclick="TB=null;setTab('learn')">رجوع للمحاضرة</button>`}</div>`}
  const o=TB.it[TB.k];
- let h=`<div class="card"><div class="ltop"><b>${ic('boss')} البوس</b><span class="small">${TB.k+1}/${TB.it.length}</span></div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b></div><p class="small" dir="rtl">أنهي شرح من التلاتة هو الصح؟</p>`;
+ let h=`<div class="card bosscard"><div class="ltop"><b>${ic('boss')} البوس</b><span class="small">${TB.k+1}/${TB.it.length}</span></div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b></div><p class="small" dir="rtl">أنهي شرح من التلاتة هو الصح؟</p>`;
  o.opts.forEach((p,i)=>{let cls="btn ghost";if(TB.ans!==null){if(p.ok)cls="btn tb-ok";else if(i===TB.ans)cls="btn tb-bad"}
   h+=`<button class="${cls} tb-opt" dir="ltr" ${TB.ans!==null?"disabled":""} onclick="labTbAns(${i})">${TB.ans===null?p.html.replace(/<\/?mark>/g,""):p.html}</button>`;
   /* The revealed answer keeps its full bilingual line: neutral colour, and direction from its own
      first strong character so the Arabic half lays out on the correct edge. */
   if(TB.ans!==null&&p.ok&&p.full&&p.full!==p.html)h+=`<div class="small tb-full" dir="auto">${p.full}</div>`;
-  if(TB.ans!==null&&!p.ok){const w=p.w;h+=`<div class="small tb-why" dir="rtl">${w.k==="other"?"دا شرح «"+w.of+"» مش «"+o.c.f+"».":(w.k==="num"?"الرقم اتغيّر من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.":"الكلمة اتغيّرت من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.")}</div>`}});
- if(TB.ans!==null){const ok=o.opts[TB.ans].ok;h+=`<div class="fb ${ok?"ok":"bad"}" dir="rtl">${ok?"✅ صح، دا الشرح اللي في السلايد.":"❌ غلط، الصح هو الأخضر."}</div><button class="btn" onclick="labTbNext()">${TB.k>=TB.it.length-1?"النتيجة":"التالي"}</button>`}
+  if(TB.ans!==null&&!p.ok&&i===TB.ans){const w=p.w;h+=`<div class="small tb-why" dir="rtl">${w.k==="other"?"دا شرح «"+w.of+"» مش «"+o.c.f+"».":(w.k==="num"?"الرقم اتغيّر من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.":"الكلمة اتغيّرت من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.")}</div>`}});
+ if(TB.ans!==null){const ok=o.opts[TB.ans].ok;h+=`<div class="fb ${ok?"ok":"bad"}" dir="rtl">${ok?"✅ صح، دا الشرح اللي في السلايد.":"❌ غلط، الصح هو الأخضر."}</div><button class="btn" onclick="labTbNext()">${TB.k>=TB.it.length-1?"النتيجة":"التالي"}</button>${ok?`<p class="small" dir="rtl">السؤال اللي بعده بعد <b id="tbqleft">10</b> ثواني · أو دوس «التالي» دلوقتي.</p>`:""}`}
  return h+`</div>`}
-window.labTbAns=function(i){if(!TB||TB.ans!==null)return;const o=TB.it[TB.k];TB.ans=i;const ok=o.opts[i].ok;const z=tbZ(),k=tbKey(o.c.lid,o.c);z.tbok=z.tbok||{};if(ok){TB.score++;addXP(1);z.tbok[k]=(z.tbok[k]||0)+1}else{z.tbw=z.tbw||{};z.tbw[k]=(z.tbw[k]||0)+1;z.tbok[k]=0}save();logAct("f",ok,o.c.lid);render()};
-window.labTbNext=function(){TB.k++;TB.ans=null;if(TB.k>=TB.it.length){TB.done=true;const p=Math.round(TB.score*100/TB.it.length);if(p>=TB_NEED){const z=tbZ();z.tbp[TB.lid]=1;ach("tbBoss");if(p===100)ach("tbPerfect")}save()}render();window.scrollTo(0,0)};
+/* Two clocks live on the Boss, and they are deliberately different from the Doctor's:
+   a right answer moves on by itself after ten seconds, a wrong one waits for his press.
+   Both are cancelled the moment the card under them is gone, so leaving the screen first can
+   never fire them, and arming again cancels the previous one so nothing fires twice. */
+var tbNextT=null,tbExitT=null;
+function tbNextCancel(){if(tbNextT){clearTimeout(tbNextT.to);clearInterval(tbNextT.iv);tbNextT=null}}
+function tbExitCancel(){if(tbExitT){clearTimeout(tbExitT.to);clearInterval(tbExitT.iv);tbExitT=null}}
+window.tbNextCancel=tbNextCancel;window.tbExitCancel=tbExitCancel;
+function tbAutoNext(){
+ tbNextCancel();var left=10;
+ tbNextT={to:setTimeout(function(){tbNextCancel();try{const it=TB&&TB.it&&TB.it[TB.k];if(it&&TB.ans!==null&&it.opts[TB.ans]&&it.opts[TB.ans].ok)labTbNext()}catch(e){}},10000),
+  iv:setInterval(function(){var n=document.getElementById("tbqleft");if(!n){tbNextCancel();return}left--;if(left>=0)n.textContent=left;if(left<=0)tbNextCancel()},1000)}}
+function tbAutoExit(){
+ tbExitCancel();var left=7;
+ tbExitT={to:setTimeout(function(){tbExitCancel();var lid=TB&&TB.lid;if(!document.getElementById("tbleft"))return;TB=null;if(lid)goSubj(String(lid).replace(/\d+$/,""));else goHome()},7000),
+  iv:setInterval(function(){var n=document.getElementById("tbleft");if(!n){tbExitCancel();return}left--;if(left>=0)n.textContent=left;if(left<=0)tbExitCancel()},1000)}}
+window.labTbAns=function(i){if(!TB||TB.ans!==null)return;const o=TB.it[TB.k];TB.ans=i;const ok=o.opts[i].ok;const z=tbZ(),k=tbKey(o.c.lid,o.c);z.tbok=z.tbok||{};if(ok){TB.score++;addXP(1);z.tbok[k]=(z.tbok[k]||0)+1}else{z.tbw=z.tbw||{};z.tbw[k]=(z.tbw[k]||0)+1;z.tbok[k]=0}save();logAct("f",ok,o.c.lid);render();if(ok)tbAutoNext();else tbNextCancel()};
+window.labTbNext=function(){tbNextCancel();TB.k++;TB.ans=null;if(TB.k>=TB.it.length){TB.done=true;const p=Math.round(TB.score*100/TB.it.length);if(p>=TB_NEED){const z=tbZ();z.tbp[TB.lid]=1;ach("tbBoss");if(p===100)ach("tbPerfect")}save()}render();window.scrollTo(0,0);if(TB&&TB.done&&(TB.score*100/TB.it.length)>=TB_NEED)tbAutoExit()};
 window.__tb={pool:tbSubjPool,make:tbMake,st:function(){return TB}};
-var _stTB=setTab;setTab=function(t){if(t!=="tb"&&TB&&TB.boss)TB=null;_stTB(t)};
+var _stTB=setTab;setTab=function(t){if(t!=="tb"&&TB&&TB.boss){tbNextCancel();tbExitCancel();TB=null}_stTB(t)};
 /* ===== offline (#19) ===== */
 const ASSETS=["./","index.html","manifest.webmanifest","figs.js","fawzy-lines.js","stickers.js","stickers-all-1.js","stickers-all-2.js","icon-192.svg","icon-512.svg","icon-maskable-512.svg","icon-quiz-192.png"];
 async function cname(){const ks=await caches.keys();return ks.filter(k=>k.indexOf("my3go")===0)[0]}
@@ -3777,7 +3793,7 @@ function ensureDom(){
  if(!root)return false;
  var css=document.createElement("style");
  css.textContent="#pm-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;max-width:46vw;height:28px;padding:0 9px;border:0;border-radius:999px;background:var(--sc,#3b2f8f);color:#fff;font:700 11px/1 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;vertical-align:middle}#pm-pill.pm-hide{display:none}"+".pm-bub{position:fixed;width:48px;height:48px;border-radius:50%;padding:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:800 12.5px/1.05 inherit;box-shadow:0 8px 22px rgba(40,20,120,.38);z-index:900;touch-action:none;user-select:none;-webkit-user-select:none}"+"#pm-pill.pm-bub .pm-ic{font-size:14px;line-height:1}#pm-pill.pm-bub.pm-scrolling{opacity:.35;transition:opacity .12s linear}"+"#pm-pill.pm-bub{width:48px;height:48px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;max-width:none;font:800 12.5px/1.05 inherit;transition:opacity .18s ease}"+"#pm-pill.pm-bub .pm-t{font-variant-numeric:tabular-nums;letter-spacing:.2px}"+"#pm-pill.pm-bub.pm-idle{background:var(--sc,#6d5bd0);opacity:.94}"+"#pm-pill.pm-bub.brk{background:#166534}"
- +"#pm-pill.brk{background:#166534}#pm-pill.offer{background:var(--sc,#5b4bc4);animation:pmPulse 2s infinite}@keyframes pmPulse{50%{box-shadow:0 0 0 8px rgba(91,75,196,.18)}}"+"body[data-subj=\"np\"] #pm-pill{color:#0b1020}html[data-theme=\"night\"] #pm-pill.pm-bub{color:#160f2e}"
+ +"#pm-pill.brk{background:#166534}#pm-pill.offer{background:var(--sc,#5b4bc4);animation:pmPulse 2s infinite}@keyframes pmPulse{50%{box-shadow:0 0 0 8px rgba(91,75,196,.18)}}"+"body[data-subj=\"np\"] #pm-pill{color:#0b1020}html[data-theme=\"night\"] #pm-pill{color:#160f2e}"
  +"#hdr .hrow{flex-wrap:nowrap;align-items:center}"+"#hdr .hrow h1{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"+"#hdr .hrow>span{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-width:0}"+"#pm-bd{position:fixed;inset:0;background:rgba(10,7,30,.80);backdrop-filter:blur(2px);z-index:990;display:none;touch-action:none;-webkit-tap-highlight-color:transparent}"+"#pm-panel{box-shadow:0 18px 60px rgba(20,10,60,.45);border:1px solid #ece8fb}"+"#pm-panel{position:fixed;bottom:62px;left:50%;transform:translateX(-50%);z-index:991;width:min(330px,92vw);background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(30,10,90,.28);padding:16px 18px;font-family:inherit;direction:rtl;color:#1e293b}"
  +"#pm-panel h3{margin:0 0 6px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid #eef0f6;min-height:26px}"+"#pm-panel h3 .pm-title{display:flex;align-items:center;gap:6px;min-width:0;font-weight:800}"+"#pm-panel h3 .pm-lec{display:none}"
  +"#pm-panel .pm-x{border:0;background:#f1f5f9;border-radius:50%;width:28px;height:28px;line-height:1;font-size:16px;color:#475569;cursor:pointer;flex:0 0 auto;display:flex;align-items:center;justify-content:center}"
@@ -4631,5 +4647,5 @@ html[data-theme="day"] .dxc.off small{color:#4b5563}
 <script src="review.js?v=3" defer></script>
 <script src="cumul.js?v=3" defer></script>
 <script src="newmodes.js?v=2" defer></script>
-<script src="fawzy-lines.js?v=2" defer></script><script src="rival.js?v=6" defer></script>
+<script src="fawzy-lines.js?v=2" defer></script><script src="rival.js?v=7" defer></script>
 <script src="autopsy.js?v=5" defer></script>
