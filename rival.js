@@ -45,20 +45,20 @@
     right: [
       "جاوبت؟ أنا جاوبت قبلك وأنا واقف.",
       "حظ. المرة الجاية هتشوف.",
-      "كله بفضل تدريبي. أنا صبرت عليك، والنتيجة دي بتاعتي.",
-      "واحد صح مش بيغير حاجة. أنا لسه الرقم اللي بيتقاس عليه."
+      "كله بفضل تدريبي. أنا صبرت عليك.",
+      "واحد صح مش بيغير حاجة."
     ],
     /* he got it wrong and the user got it right */
     his: [
-      "السؤال ده فيه غلط في الصياغة. أنا مش بغلط.",
-      "أنا قلت الإجابة الصح في دماغي، واللجنة كتبتها غلط. الحكاية واضحة.",
+      "فيه غلط في الصياغة. أنا مش بغلط.",
+      "أنا قلت الصح في دماغي. اللجنة كتبتها غلط.",
       "ده مش سؤال. ده كمين. وأنا هروح أشتكي."
     ],
     /* the user is clearly ahead, so he backs off into the victim */
     ahead: [
-      "ماشي، إنت كسبان دلوقتي. بس أنا مش بحب ألعب مع حد أحسن مني، ده مش عدل.",
-      "أنا مش بتفوّق. أنا الحقيقة. واللي يقول غير كده يروح يشتكي.",
-      "خد النتيجة. أنا مش طالب منك حاجة. أنا بس عايز اللجنة تشوف اللي بيحصل ده."
+      "ماشي، إنت كسبان دلوقتي. بس ده مش عدل.",
+      "أنا الحقيقة، واللي يقول غير كده يشتكي.",
+      "خد النتيجة. أنا مش طالب منك حاجة."
     ],
     /* a full day went by with nothing done */
     day: [
@@ -151,7 +151,10 @@
     if (mine && (s.me.r - s.him.r) >= 3) cat = "ahead";
     s.cur = { key: key, u: mine, h: his, cat: cat, say: line(cat) };
     save(s);
-    if (mine) tlClear(); else tlStart(key);   /* the beats belong to a wrong answer and to nothing else */
+    /* a wrong answer gets the three beats; a right one gets his line and nothing hidden, held for
+       its reading time, and a tap there moves the round on */
+    if (mine) { tlClear(); TL.correct = true; TL.arm = nowMs(); }
+    else tlStart(key);
     decorate();
   }
   window.__rvAnswer = onAnswer;
@@ -162,7 +165,7 @@
      four answers arrive. The stage rides on <html data-rvstage>, so a re-render of the card cannot
      reset it, and it is dropped the moment the question under him changes or he leaves the card.
      One wrong answer, one run: the beats start in onAnswer, which only a real answer reaches. */
-  var TL = { key: null, q: null, t: [], stage: 0, arm: 0 };
+  var TL = { key: null, q: null, t: [], stage: 0, arm: 0, correct: false };
   function questionText() {
     var app = document.getElementById("app");
     var q = app && app.querySelector(".card .q");
@@ -177,7 +180,7 @@
   }
   function tlClear() {
     for (var i = 0; i < TL.t.length; i++) clearTimeout(TL.t[i]);
-    TL.t = []; TL.key = null; TL.q = null;
+    TL.t = []; TL.key = null; TL.q = null; TL.correct = false;
     if (TL.stage) stageSet(0);
   }
   /* how long his line holds the screen: five seconds a word, so the line he actually says decides
@@ -226,7 +229,7 @@
     catch (e) { return Date.now(); }
   }
   function onSkipTap(e) {
-    if (TL.stage !== 2) return;
+    if (!TL.correct && TL.stage !== 2) return;
     try {
       var ts = (e && typeof e.timeStamp === "number") ? e.timeStamp : nowMs();
       /* a gesture that began before his beat started, or in its first third of a second, is not a
@@ -235,6 +238,12 @@
       var t = e.target;
       if (t && t.closest && t.closest('button[onclick*="labDocNext"]')) return;
     } catch (err) {}
+    if (TL.correct) {
+      /* on a correct answer a tap ends his hold and lets the round move on */
+      TL.correct = false;
+      try { if (window.__docAdvance) window.__docAdvance(); } catch (e2) {}
+      return;
+    }
     skipNow();
   }
   window.__rvSkip = skipNow;
