@@ -2610,7 +2610,7 @@ function runView(){
    if(!right){const wx=(it.wx&&it.wx[R.sel])?it.wx[R.sel]:(it.w||"");
     if(wx)h+=`<div class="fb bad">${ic('cross')} Why yours is wrong<span class="ar" dir="auto">${wx}</span></div>`;
     h+=`<div class="small" dir="rtl" style="color:#b45309;margin-top:4px">🪤 اتسجل في بنك الفخاخ، هيرجعلك بعد يوم.</div>`}
-   if(R.mode!=="blitz")h+=`<button class="btn" onclick="labNext()">التالي</button>`}
+   if(R.mode!=="blitz")h+=`<button class="btn" onclick="labNext()">${R.k>=R.q.length-1?"النتيجة":"التالي"}</button>`}
  }else{
   if(!R.show)h+=`<button class="btn" onclick="labShow()">اعرض الإجابة</button>`;
   else h+=`<div class="fb ok" style="direction:ltr;text-align:left">${it.ans}${it.w?`<span class="ar">${it.w}</span>`:""}</div><div class="tn2"><button class="btn" onclick="labGrade(1)">عرفتها ✅</button><button class="btn ghost" onclick="labGrade(0)">ماعرفتهاش ❌</button></div>`;
