@@ -4333,6 +4333,26 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
   setInterval(tick, 18000);
 })();
 </script>
+<style id="m3go-contrast-night">
+/* The sheet and its tiles were the only paper-white surfaces in the app that never got a night
+   palette, so the night ink (#e8e3ff) and muted (#a9a3c9) landed on white: the Radi-dex card name
+   measured 1.14:1, its «خلّص المحاضرة» label 2.19:1, the Radi-dex heading 1.25:1, and the two
+   dialogs' headings and body lines the same. These give them the surface the pomodoro panel and the
+   review sheet already use in night, so every colour inside them keeps its own night value. Day
+   keeps its white sheet untouched. */
+html[data-theme="night"] .fcard{background:#171137;box-shadow:0 0 0 1px rgba(var(--nA),.45),0 18px 50px rgba(0,0,0,.62)}
+html[data-theme="night"] .dxc{background:#1d1839;border-color:#3b2f6b;color:#e8e3ff}
+html[data-theme="night"] .dxc.on{background:linear-gradient(160deg,#241a4d,#2a1230);border-color:rgba(var(--nA),.80)}
+html[data-theme="night"] .dxc small{color:#a9a3c9}
+html[data-theme="night"] .dxt{background:#1d1839;color:#e8e3ff}
+/* A card for a lecture that is not finished yet was dimmed whole at .55, which took its label with
+   it: the 10.5px «خلّص المحاضرة» measured 2.06:1 on the day card and 3.1:1 on the night one. Dim the
+   lock, not the words, and give that label a grey that carries at 10.5px. */
+html[data-theme="day"] .dxc.off,html[data-theme="night"] .dxc.off{opacity:1}
+html[data-theme="day"] .dxc.off .dxi{opacity:.40}
+html[data-theme="night"] .dxc.off .dxi{opacity:.45}
+html[data-theme="day"] .dxc.off small{color:#4b5563}
+</style>
 </body>
 </html>
 

@@ -243,6 +243,9 @@ if(window.__bk)return;
 window.__bk=1;
 var mem=window.__bkMem;
 var trail=[],idx=0,pop=0,lastKey=null;
+/* the overlays that are open right now, the entries each was given, and the two counters that keep
+   one close from taking a second entry with it */
+var bkOpen=[],bkGuard=0,bkSkip=0,bkGuardT=0;
 
 function keyOf(){return cur===null?"null":String(cur)}
 function keep(){try{var k=keyOf(),m=mem[k]||(mem[k]={y:0,t:"learn"});m.y=Math.round(window.scrollY||0);m.t=tab}catch(e){}}
@@ -266,14 +269,24 @@ window.__bkSync=function(){
  try{history.pushState({s:n},"")}catch(e){}
 };
 
-function closeTop(){var o=[function(){var t=document.getElementById("tourcard");if(t&&getComputedStyle(t).display!=="none"){tourEnd();return true}},
+function closeTop(){
+ /* One press closes one thing, top-most first: the fullscreen figure or 3D viewer, then a dialog
+    or the share sheet, then the cumulative review, the word sheet and the pomodoro panel. The tour
+    is last because it only runs on its own, over an otherwise empty screen. The review sheet and
+    the figure viewer carry entries of their own and close themselves, so neither is listed here. */
+ var o=[function(){if(typeof fullV!=="undefined"&&fullV){killFull();return true}},
  function(){var e=document.querySelector(".fov,.shov");if(e){e.remove();return true}},
- function(){if(typeof fullV!=="undefined"&&fullV){killFull();return true}}];
+ function(){var c=document.getElementById("crScrim");if(c&&getComputedStyle(c).display!=="none"){if(window.__crClose)window.__crClose();else c.remove();return true}},
+ function(){var s=document.getElementById("sp-sheet");if(s&&getComputedStyle(s).display!=="none"){var d=document.getElementById("sp-dim");if(d)d.dispatchEvent(new MouseEvent("click",{bubbles:true}));return true}},
+ function(){var p=document.getElementById("pm-panel");if(p&&getComputedStyle(p).display!=="none"){if(window.pomoOpen)window.pomoOpen(false);return true}},
+ function(){var t=document.getElementById("tourcard");if(t&&getComputedStyle(t).display!=="none"){tourEnd();return true}}];
  for(var i=0;i<o.length;i++){try{if(o[i]())return true}catch(e){}}return false}
 
 addEventListener("popstate",function(){
+ if(bkGuard>0){bkGuard--;return}    /* a close took back the entry it had pushed: nothing to close */
  var st=history.state||{},k=(typeof st.s==="string")?st.s:null;
  if(closeTop()){
+  bkSkip++;                         /* the overlay this press closed must not take a second entry */
   /* the press closed something that was open on top. A fullscreen figure carries an entry of its
      own, so the entry we landed on is the screen underneath: that is the screen we are on. */
   if(k!==null){var c=trail.lastIndexOf(k);if(c>=0){idx=c;trail.length=c+1;lastKey=k}}
@@ -284,6 +297,51 @@ addEventListener("popstate",function(){
  pop=1;try{show(k)}finally{pop=0}
  idx=j;trail.length=j+1;lastKey=k;
 });
+
+/* An overlay that opens over the app is given a history entry of its own, so the phone's back
+   button closes it and he stays exactly where he was. Before this, on the app's first entry there
+   was nothing to take away and the button left the app instead of closing the sheet in front of
+   him. Closing an overlay by its own button takes its entry back with it, so the two stay in step
+   and no dead press is left behind. Nothing is pushed from inside the popstate handler: the entry
+   is pushed here, from the change that opened the overlay. */
+(function(){
+ var IDS={crScrim:1,"pm-panel":1,"sp-sheet":1};
+ function isOv(n){return !!(n&&n.nodeType===1&&((n.classList&&(n.classList.contains("fov")||n.classList.contains("shov")))||IDS[n.id]))}
+ function overlays(){
+  var out=[],a=document.querySelectorAll(".fov,.shov"),i,e;
+  for(i=0;i<a.length;i++)out.push(a[i]);
+  for(i in IDS){e=document.getElementById(i);
+   if(e&&getComputedStyle(e).display!=="none"&&e.getClientRects().length)out.push(e)}
+  return out}
+ function scan(){
+  var now=overlays(),i,j,e,hit;
+  for(i=bkOpen.length-1;i>=0;i--){
+   hit=false;for(j=0;j<now.length;j++)if(now[j]===bkOpen[i].el)hit=true;
+   if(hit)continue;
+   e=bkOpen.splice(i,1)[0];
+   if(!e.pushed)continue;
+   if(bkSkip>0){bkSkip--;continue}
+   bkGuard++;clearTimeout(bkGuardT);
+   bkGuardT=setTimeout(function(){bkGuard=0},900);
+   try{history.back()}catch(x){bkGuard--}}
+  for(i=0;i<now.length;i++){
+   hit=false;for(j=0;j<bkOpen.length;j++)if(bkOpen[j].el===now[i])hit=true;
+   if(hit)continue;
+   var rec={el:now[i],pushed:false};
+   try{history.pushState({s:keyOf(),o:1},"");rec.pushed=true}catch(x){}
+   bkOpen.push(rec)}}
+ function relevant(ms){
+  for(var i=0;i<ms.length;i++){var m=ms[i],a,r,j;
+   if(m.type==="childList"){
+    a=m.addedNodes;for(j=0;j<a.length;j++)if(isOv(a[j]))return true;
+    r=m.removedNodes;for(j=0;j<r.length;j++)if(isOv(r[j]))return true}
+   else if(m.target&&IDS[m.target.id])return true}
+  return false}
+ try{
+  new MutationObserver(function(ms){if(relevant(ms))scan()})
+   .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["style","class"]});
+ }catch(e){}
+})();
 
 /* The app's own way up walks the same entries: back one, back two, however far the screen it is
    going to sits below. A screen that was never visited has no entry, so it is shown in place and
