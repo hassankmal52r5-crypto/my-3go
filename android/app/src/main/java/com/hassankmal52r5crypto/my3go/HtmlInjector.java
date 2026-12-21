@@ -15,6 +15,35 @@ final class HtmlInjector {
 
     private static final String SEP = "\n----FRAG----\n";
 
+    /* The buzz, injected by the app and not read from the page. The app serves whichever copy of
+       index.html is newest on the phone, and a copy the updater staged before the bridge existed
+       calls navigator.vibrate and nothing else: on this WebView that request never reaches the
+       motor. Injecting the buzz here means it does not depend on which page build wins - the app's
+       own code puts it in front of every document it serves.
+       - asks My3goHaptic (the Vibrator, with the permission) first,
+       - keeps the Vibration API as the fallback,
+       - and buzzes the misbaha gate's own tap even if the page never asks for a buzz at all. */
+    private static final String BUZZ =
+        "<script id=\"m3go-buzz-native\">(function(){"
+      + "if(window.__m3goBuzzInjected)return;window.__m3goBuzzInjected=1;"
+      + "var orig=null;try{orig=navigator.vibrate?navigator.vibrate.bind(navigator):null}catch(e){}"
+      + "var last=0;"
+      + "function buzz(p){var t=Date.now(),wave=Array.isArray(p);"
+      + "if(!wave&&t-last<60)return;last=t;"
+      + "var b=null;try{b=window.My3goHaptic||null}catch(e){}"
+      + "if(b&&b.vibrate){try{b.vibrate(wave?p.join(\",\"):String(p));return}catch(e){}}"
+      + "if(orig){try{orig(p)}catch(e){}}}"
+      + "if(!window.__m3goBuzz)window.__m3goBuzz=buzz;"
+      + "try{navigator.vibrate=function(p){buzz(p);return true}}catch(e){}"
+      + "function up(){var g=document.getElementById(\"boot\");if(!g||window.__bootDone)return false;"
+      + "try{var s=getComputedStyle(g);if(s.display===\"none\"||s.visibility===\"hidden\"||s.opacity===\"0\")return false}catch(e){}return true}"
+      + "function tap(){if(!up())return;if(window.__m3goBuzz&&window.__m3goBuzz!==buzz)return;"
+      + "setTimeout(function(){if(Date.now()-last>120)buzz(18)},0)}"
+      + "document.addEventListener(\"touchstart\",tap,{capture:true,passive:true});"
+      + "document.addEventListener(\"mousedown\",tap,true);"
+      + "document.addEventListener(\"click\",tap,true);"
+      + "})();</script>";
+
     private final String[] frag;
 
     HtmlInjector(Context ctx) {
@@ -27,7 +56,15 @@ final class HtmlInjector {
     }
 
     String inject(String html) {
-        if (html == null || frag.length < 8) {
+        if (html == null) {
+            return html;
+        }
+        /* Before the fragment check: the buzz is not one of the site's fragments and must go in
+           even if inject.txt is missing or short. */
+        if (!html.contains("m3go-buzz-native")) {
+            html = beforeHeadEnd(html, BUZZ);
+        }
+        if (frag.length < 8) {
             return html;
         }
         String mask = frag[0], tag = frag[1], credit = frag[2], fixStyle = frag[3],
@@ -73,6 +110,11 @@ final class HtmlInjector {
         }
         int j = html.indexOf('>', i);
         return j < 0 ? html : html.substring(0, j + 1) + add + html.substring(j + 1);
+    }
+
+    private static String beforeHeadEnd(String html, String add) {
+        int i = html.indexOf("</head>");
+        return i < 0 ? add + html : html.substring(0, i) + add + html.substring(i);
     }
 
     private static String beforeBodyEnd(String html, String add) {

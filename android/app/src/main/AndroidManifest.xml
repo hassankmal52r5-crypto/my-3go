@@ -4,6 +4,11 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
+    <!-- The misbaha's buzz. The page asks with navigator.vibrate, and a WebView passes that to the
+         motor only when the app declares this: without it Chromium drops the request silently, which
+         is a tap that looks handled and makes no sound and no movement. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"

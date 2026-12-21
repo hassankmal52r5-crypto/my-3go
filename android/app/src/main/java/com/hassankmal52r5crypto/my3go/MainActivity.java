@@ -147,8 +147,12 @@ public final class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
 
-        // the only thing the page can ask Android for: write the export file and open the share sheet
+        // the only things the page can ask Android for: write the export file and open the share
+        // sheet, and buzz. The buzz has to come through here rather than navigator.vibrate, which a
+        // WebView will not turn into a vibration unless the app holds android.permission.VIBRATE and
+        // the ringer is not on silent.
         web.addJavascriptInterface(new ShareBridge(this), "My3goNative");
+        web.addJavascriptInterface(new Haptics(this, web), "My3goHaptic");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
