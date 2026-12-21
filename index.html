@@ -3432,7 +3432,7 @@ function tbView(){
   ${pass?`<p class="small" dir="rtl">هترجع لليستة المحاضرات لوحدها بعد <b id="tbleft">7</b> ثواني.</p>`:`<button class="btn" onclick="labTbBoss('${TB.lid}')">جرّب تاني 👹</button><button class="btn ghost" onclick="TB=null;setTab('learn')">رجوع للمحاضرة</button>`}</div>`}
  const o=TB.it[TB.k];
  let h=`<div class="card bosscard"><div class="ltop"><b>${ic('boss')} البوس</b><span class="small">${TB.k+1}/${TB.it.length}</span></div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b></div><p class="small" dir="rtl">أنهي شرح من التلاتة هو الصح؟</p>`;
- o.opts.forEach((p,i)=>{let cls="btn ghost";if(TB.ans!==null){if(p.ok)cls="btn tb-ok";else if(i===TB.ans)cls="btn tb-bad"}
+ o.opts.forEach((p,i)=>{if(TB.ans!==null&&!p.ok&&i!==TB.ans)return;/* answered: the untouched options leave the screen */let cls="btn ghost";if(TB.ans!==null){if(p.ok)cls="btn tb-ok";else if(i===TB.ans)cls="btn tb-bad"}
   h+=`<button class="${cls} tb-opt" dir="ltr" ${TB.ans!==null?"disabled":""} onclick="labTbAns(${i})">${TB.ans===null?p.html.replace(/<\/?mark>/g,""):p.html}</button>`;
   /* The revealed answer keeps its full bilingual line: neutral colour, and direction from its own
      first strong character so the Arabic half lays out on the correct edge. */
