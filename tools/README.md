@@ -67,6 +67,57 @@ python3 tools/check_lecture.py bio-04.pdf lec/bio-04.js --skip 1,2,4,32
 Skippable, and only these, each listed in the file's `skipped` array: title page, prepared-by,
 objectives, contents, references, thank-you / END.
 
+## Adding a lecture: `tools/lecture_onboard.js`
+
+This is the one path a lecture takes into the app. A lecture that does not pass it does not ship:
+`tools/deploy.sh` runs it after `refresh_manifest.js`, and it refuses by name and lists what is
+missing. Do not add a lecture any other way - not by hand in the manifest, not by dropping a file
+into `lec/` and hoping the app finds it.
+
+His rule (Telegram 222870518, then 222892502): a new lecture is wired into the system the working
+lectures already use and takes the shape, the features and everything else from one of them - and
+its numbers and tabs read from the one store at render, so whatever changes on the device shows up
+everywhere. Not a parallel copy, not a hardcoded list.
+
+```
+node tools/lecture_onboard.js --id mri2           # one lecture, nothing excused
+node tools/lecture_onboard.js --add lec/x-01.js   # the derivable steps, then the check
+node tools/lecture_onboard.js                     # every lecture, against the recorded backlog
+node tools/lecture_onboard.js --json              # the same, machine readable
+node tools/lecture_onboard.js --update            # rewrite the baseline (old gaps only)
+```
+
+What it asks, and where each answer comes from:
+
+| check | the question |
+|---|---|
+| id | is the id `<subject><number>`, is the subject in the manifest, and does any other lecture claim the same id or the same number? |
+| file | does `lec/<subject>-<nn>.js` exist, is it keyed by that id, and does the file's own `Lecture N - title` agree with the manifest? |
+| manifest | does the entry carry every field the app reads, and are `secs`, `quiz`, `recall`, `slides`, `bytes` and `h` recomputed from the file rather than remembered? |
+| picker | does `subjects[].titles[]` put this lecture on the card the picker draws for it (`subj + index + 1`)? This is the check that catches a card showing another lecture's title. |
+| shape | `tools/lecture_contract.js`: the same sections, blocks, term triples, quiz, recall, flash and notes as the reference lecture, every section carrying a note topic, a recall question and a flashcard |
+| colour | does the subject carry `--sc`, `--sc-soft`, `--sc-line` and `--sc-ink` in day and in night? (the same scan `gate_colors.js` runs, so the rule is written once) |
+| tabs | do learn, notes, quiz, recall and flashcards all have something in them, and does the lecture have a slide count the header can read from data? |
+| review | does `review.js` hold the lecture's sheet in the settled shape - `title`, `kicker`, `quiz`, `recall`, `items[]` of `{w, t}` - with numbers that agree with the lecture's own counts, because the sheet ranks itself from them at render? |
+| store | is the lecture's progress the one store's key, and is it absent from no list that enumerates the lectures? A script that keeps its own list of lecture ids beside `lec/manifest.js` is the parallel copy he ruled out, and a lecture missing from it is a lecture that list's feature skips |
+| precache | does the entry carry a content hash (the cache-busting token `sw.js` fills the offline cache with), and does every pack and extra script it names exist in the repo? |
+| features | does the lecture carry what a working lecture carries: a summary in `summ.js`, memory tricks in `sc.js`, a Boss map in `bossdef.js`? |
+
+A lecture already in `tools/lecture_onboard_baseline.json` may only repeat what is recorded there;
+anything new fails. `--update` rewrites the baseline - use it only to record a gap that is old and
+known, never to get a lecture through, because a new lecture is not in the baseline and that is the
+whole point.
+
+Its first run, recorded so nobody has to rediscover it:
+
+- the nine new lectures (mri2, mri3, mri4, mri5, inst1..inst5) have no review sheet, no summary,
+  no memory tricks and no Boss map, and none of them is in the `extra.js` translation list;
+- three manifest entries named a figure pack the repo no longer held (`figs_bio1_dna.js`,
+  `figs_tech10_sternum.js`, `figs_tech17_spine.js`) - `refresh_manifest.js` now drops any name the
+  repo does not hold, and those three are gone;
+- `photo10` carries `num: 0` while its id ends in 10, so every Photography card from 1 to 10 shows
+  another lecture's title. It is recorded in the baseline, not fixed here.
+
 ## The deploy chain: `tools/deploy.sh`
 
 There is one way a build is stamped and pushed, and this is it. There is no list to run by hand
@@ -93,7 +144,8 @@ order is written down:
 | 6 | `tools/gate_edges.js` | a label painted outside its canvas |
 | 7 | `tools/gate_pics.js` | a payload whose recorded heading is gone from the lecture |
 | 8 | `tools/gate_lectures.py` | a lecture that fails `check_lecture.py`: shape for all 55, source PDF for every lecture mapped in `tools/sources.json` |
-| 9 | `tools/set_build.js` | nothing - it writes the stamp. `MY3GO_DEPLOY=1` is set by `deploy.sh` and by nothing else, so the stamp cannot be moved without a gate run |
+| 9 | `tools/lecture_onboard.js` | a lecture missing any part of the one path in: the file, the manifest entry and its numbers, the picker card, the shape, the subject's colours, the tabs, the review sheet, the one store, the offline cache, the features |
+| 10 | `tools/set_build.js` | nothing - it writes the stamp. `MY3GO_DEPLOY=1` is set by `deploy.sh` and by nothing else, so the stamp cannot be moved without a gate run |
 | 10 | `tools/gate_stamp.js` | two files naming different builds, or a shipped file setting a build number of its own |
 
 `tools/gate_build.js` is not in the chain. It reads the served site, so it can only answer after

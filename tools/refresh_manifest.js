@@ -94,6 +94,23 @@ lectures.forEach(L => {
   }
 });
 if (pruned) console.log('scripts: dropped ' + pruned + ' pack(s), ' + Math.round(prunedBytes / 1024) + ' KB that no lecture could draw');
+/* A name the repo does not hold cannot draw anything, whatever the clearance rules say about
+   pruning a live pack: there is no file to fetch. bio1, tech10 and tech17 still named one pack
+   each that an earlier consolidation had removed, so three lectures asked the loader for a 404
+   on every open. This is not a judgement about keys, so it is not behind CLEARED. */
+let gone = 0;
+lectures.forEach(L => {
+  ['packs', 'scripts'].forEach(k => {
+    if (!Array.isArray(L[k]) || !L[k].length) return;
+    const keep = L[k].filter(f => fs.existsSync(path.join(ROOT, f)));
+    if (keep.length === L[k].length) return;
+    L[k].forEach(f => { if (!fs.existsSync(path.join(ROOT, f))) console.log('  ' + String(L.id || '?').padEnd(8) + ' drop ' + k + ' ' + f + ' (not in the repo)'); });
+    gone += L[k].length - keep.length;
+    changed++;
+    if (keep.length) L[k] = keep; else delete L[k];
+  });
+});
+if (gone) console.log('names: dropped ' + gone + ' file(s) the repo does not hold');
 console.log('lectures ' + lectures.length + ', updated ' + changed + ', missing files ' + missing);
 if (CHECK) { if (changed) { console.error('refresh_manifest: --check found ' + changed + ' stale entr' + (changed === 1 ? 'y' : 'ies')); process.exit(1); } process.exit(0); }
 if (changed) fs.writeFileSync(lm, raw.slice(0, i) + PREFIX + JSON.stringify(o, null, 1) + ';\n');

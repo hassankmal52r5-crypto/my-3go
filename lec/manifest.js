@@ -259,8 +259,7 @@ window.__LEC_MANIFEST={
    "scripts": [
     "figs_gen1.js",
     "figs_gen2.js",
-    "figs_gen3.js",
-    "figs_bio1_dna.js"
+    "figs_gen3.js"
    ],
    "slides": 30,
    "packs": [
@@ -938,9 +937,6 @@ window.__LEC_MANIFEST={
     "figs_lec_tech10.js",
     "figs_lec_tech10_2.js"
    ],
-   "scripts": [
-    "figs_tech10_sternum.js"
-   ],
    "slides": 43
   },
   {
@@ -1059,9 +1055,6 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_tech17.js",
     "figs_lec_tech17_2.js"
-   ],
-   "scripts": [
-    "figs_tech17_spine.js"
    ],
    "slides": 23
   },

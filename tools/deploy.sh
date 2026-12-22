@@ -92,6 +92,11 @@ gate "node tools/gate_images.js" node tools/gate_images.js
 #     being shipped: a patched lecture whose entry kept its old size and hash describes a file that
 #     no longer exists, and the hash is the cache-busting token in every lecture URL.
 gate "node tools/refresh_manifest.js" node tools/refresh_manifest.js
+# 2c. the one path a lecture takes into the app: the file, the manifest entry and its numbers, the
+#     card the picker draws for it, the shape, the subject's colours, the tabs, the review sheet in
+#     the settled shape, the one store, the offline cache and the features a working lecture has.
+#     A lecture that is missing any of them is refused here, by name, before it can ship.
+gate "node tools/lecture_onboard.js" node tools/lecture_onboard.js
 
 # 3. the stamp, written here and nowhere else
 CURRENT="the build stamp"
