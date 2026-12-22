@@ -1513,7 +1513,7 @@ function runView(){
    if(!right){const wx=(it.wx&&it.wx[R.sel])?it.wx[R.sel]:(it.w||"");
     if(wx)h+=`<div class="fb bad">${ic('cross')} Why yours is wrong<span class="ar" dir="auto">${wx}</span></div>`;
     h+=`<div class="small" dir="rtl" class="warnink" style="margin-top:4px">🪤 اتسجل في بنك الفخاخ، هيرجعلك بعد يوم.</div>`}
-   if(R.mode!=="blitz"&&window.__tapAdv)window.__tapAdv.set(labNext);}
+   if(R.mode!=="blitz")h+=`<button class="btn" onclick="labNext()">${R.k>=R.q.length-1?"النتيجة":"التالي"}</button>`}
  }else{
   if(!R.show)h+=`<button class="btn" onclick="labShow()">اعرض الإجابة</button>`;
   else h+=`<div class="fb ok" style="direction:ltr;text-align:left">${it.ans}${it.w?`<span class="ar">${it.w}</span>`:""}</div><div class="tn2"><button class="btn" onclick="labGrade(1)">عرفتها ✅</button><button class="btn ghost" onclick="labGrade(0)">ماعرفتهاش ❌</button></div>`;
@@ -1929,7 +1929,7 @@ function mockView(){
  if(MK.phase==="run"){const q=MK.qs[MK.k],left=Math.max(0,Math.ceil((MK.end-Date.now())/1000));
   let h=`<div class="card"><div class="ltop"><b>امتحان ${SUBJECTS[MK.sj].short}</b><span id="mktime" class="ltime">${pad2(Math.floor(left/60))+":"+pad2(left%60)}</span></div><div class="small">سؤال ${MK.k+1}/${MK.qs.length} · اتجاوب ${Object.keys(MK.ans).length}</div><div class="q">${q.q}</div>`;
   q.o.forEach((op,i)=>{h+=`<button class="opt ${MK.ans[MK.k]===i?"pk2":""}" onclick="labMockAns(${i})">${op}</button>`});
-  h+=`<div class="tn2"><button class="btn ghost" ${MK.k?"":"disabled"} onclick="labMockGo(-1)">السابق</button>${MK.k>=MK.qs.length-1?`<button class="btn" onclick="labMockSubmit()">سلّم الامتحان</button>`:``}</div><div class="qgrid">`+MK.qs.map((_,j)=>`<button class="qn ${MK.ans[j]!==undefined?"dn":""} ${j===MK.k?"on":""}" onclick="labMockJump(${j})">${j+1}</button>`).join("")+`</div><button class="btn ghost" onclick="if(confirm('تسلّم الامتحان دلوأتي؟'))labMockSubmit()">سلّم دلوك</button></div>`;if(MK.k<MK.qs.length-1&&window.__tapAdv)window.__tapAdv.set(function(){labMockGo(1)});return h}
+  h+=`<div class="tn2"><button class="btn ghost" ${MK.k?"":"disabled"} onclick="labMockGo(-1)">السابق</button>${MK.k<MK.qs.length-1?`<button class="btn" onclick="labMockGo(1)">التالي</button>`:`<button class="btn" onclick="labMockSubmit()">سلّم الامتحان</button>`}</div><div class="qgrid">`+MK.qs.map((_,j)=>`<button class="qn ${MK.ans[j]!==undefined?"dn":""} ${j===MK.k?"on":""}" onclick="labMockJump(${j})">${j+1}</button>`).join("")+`</div><button class="btn ghost" onclick="if(confirm('تسلّم الامتحان دلوأتي؟'))labMockSubmit()">سلّم دلوك</button></div>`;return h}
  const R=MK.res;let h=`<div class="card center"><div class="score-big">${R.c}/${R.n}</div><p><b>${R.p}%</b> · ${R.p>=80?"ممتاز 🔥":R.p>=60?"ناجح 👌":"محتاج مراجعة 💪"}</p><p class="small" dir="rtl">حد النجاح 60% افتراضي مني، مش من الكلية. وقت الحل: ${R.mins} دقيقة. ${R.un?`سؤال من غير إجابة: ${R.un}.`:""}</p><button class="btn" onclick="labMockSetup('${MK.sj}')">امتحان جديد</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`;
  h+=`<div class="card"><b>تحليل المحاضرات:</b>`+R.per.map(o=>`<div class="mrow"><div dir="ltr" style="text-align:left"><b>${DATA[o.l].lec}</b><div class="small">${o.c}/${o.n} صح</div></div><div class="bar"><div style="width:${pct(o.c,o.n)}%;background:${pct(o.c,o.n)>=60?"#22c55e":"#ef4444"}"></div></div></div>`).join("")+`</div>`;
  if(R.wrong.length)h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+R.wrong.map(it=>`<div class="missed"><b>${it.q.q}</b><br>${it.pick===undefined?"<i>من غير إجابة</i>":"إجابتك: "+it.q.o[it.pick]}<br>Correct: ${it.q.o[it.q.a]}${it.q.w?`<span class="ar" dir="auto" style="display:block">${it.q.w}</span>`:""}</div>`).join("")+`</div>`;
@@ -2025,12 +2025,12 @@ function errView(){
  const o=ER.it[ER.k];
  let h=`<div class="card">${ER.ans!==null?`<div class="docface solo">${ER.face||MOOD[3]}</div>`:""}<div class="ltop"><b>${ic('mistake')} امسك الغلطة${ER.lid?"":" · "+SUBJECTS[ER.sj].short}</b><span class="small">${ER.k+1}/${ER.it.length}</span></div><div class="small">${ER.lid?"":DATA[o.c.lid].lec}</div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b>: ${ER.ans===null?(o.pl?o.pl.html.replace(/<\/?mark>/g,""):o.c.b):(o.pl?o.pl.html:o.c.b)}</div>`;
  if(ER.ans===null)h+=`<div class="tn2"><button class="btn" onclick="labErrAns(0)">${ic('check')} المعلومة صح</button><button class="btn ghost" onclick="labErrAns(1)">${ic('mistake')} فيها غلط</button></div>`;
- else{const ok=(ER.ans===1)===!!o.pl;h+=`<div class="fb ${ok?"ok":"bad"}" dir="rtl">${ok?"✅ ":"❌ "}<br>${o.pl?"فيها غلطة مزروعة: الرقم اتغير من <b>"+o.pl.was+"</b> إلى <b>"+o.pl.now+"</b>.":"المعلومة دي سليمة ومتغيرتش."}</div><div class="small" dir="ltr" style="text-align:left;margin:6px 0">الأصل من السلايد: ${o.c.b}</div>`}
+ else{const ok=(ER.ans===1)===!!o.pl;h+=`<div class="fb ${ok?"ok":"bad"}" dir="rtl">${ok?"✅ ":"❌ "}<br>${o.pl?"فيها غلطة مزروعة: الرقم اتغير من <b>"+o.pl.was+"</b> إلى <b>"+o.pl.now+"</b>.":"المعلومة دي سليمة ومتغيرتش."}</div><div class="small" dir="ltr" style="text-align:left;margin:6px 0">الأصل من السلايد: ${o.c.b}</div><button class="btn" onclick="labErrNext()">${ER.k>=ER.it.length-1?"النتيجة":"التالي"}</button>`}
  return h+`</div>`}
 window.labErrAns=function(a){const o=ER.it[ER.k];ER.ans=a;const okk=(a===1)===!!o.pl;ER.say=okk?LG.err("r"):(o.pl?LG.err("m"):LG.err("f"));ER.face=okk?MOOD[3]:MOOD[0];if(okk){ER.score++;addXP(1)}logAct("f",(a===1)===!!o.pl,o.c.lid);render();
  /* the same rule as the Doctor card: the explanation gets read, then it moves on by itself, and a
     tap on the card ends the wait. One rule for the two screens that react to an answer. */
- window.__docAdvance=null;{const _e=ER,_k=_e.k;const adv=function(){try{if(ER!==_e||_e.k!==_k)return;window.__docAdvance=null;labErrNext()}catch(e){}};window.__docAdvance=adv;if(window.__tapAdv)window.__tapAdv.set(adv);setTimeout(adv,docReadMs())}};
+ window.__docAdvance=null;{const _e=ER,_k=_e.k;const adv=function(){try{if(ER!==_e||_e.k!==_k)return;window.__docAdvance=null;labErrNext()}catch(e){}};window.__docAdvance=adv;setTimeout(adv,docReadMs())}};
 window.labErrNext=function(){ER.k++;ER.ans=null;if(ER.k>=ER.it.length){ER.done=true;if(ER.score===ER.it.length)ach("errPerfect");save()}render();window.scrollTo(0,0)};
 
 /* ===== teach-back BOSS inside every lecture (اشرحها بدماغك) ===== */
