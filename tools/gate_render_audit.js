@@ -7,7 +7,27 @@
   var LAT = /[A-Za-z]/;
   var ALLOW = new Set();
 
-  window.__gateAllow = function (list) { (list || []).forEach(function (t) { ALLOW.add(String(t).toLowerCase()); }); };
+  /* A term of two words ("spin echo", "null point") is one term, and the checker used to test single
+     tokens against this list, so a phrase on it could never match and every use of it read as mixed
+     script. The phrases are kept aside and removed from the sentence before it is tokenised, so a
+     listed phrase is allowed as a phrase and nothing else is widened by it. */
+  var PHRASES = [];
+  window.__gateAllow = function (list) {
+    PHRASES.length = 0;
+    (list || []).forEach(function (t) {
+      var k = String(t).toLowerCase().trim();
+      if (!k) return;
+      ALLOW.add(k);
+      if (k.indexOf(' ') > 0) PHRASES.push(k);
+    });
+  };
+  function stripPhrases(s) {
+    for (var i = 0; i < PHRASES.length; i++) {
+      var rx = new RegExp('\\b' + PHRASES[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+') + '\\b', 'gi');
+      s = s.replace(rx, ' ');
+    }
+    return s;
+  }
 
   function latinOk(tok) {
     /* a full stop after a unit is the sentence's, not the token's: "keV." is the unit keV */
@@ -155,6 +175,7 @@
           /* what is left after the parenthesised parts, the citations and the single-letter axis
              names are removed is English written into an Arabic sentence, which is the defect */
           var bare = s.replace(/\([^)]*\)/g, ' ').replace(/\b[A-Z][a-z]+,\s?[A-Z]\.?/g, ' ');
+          bare = stripPhrases(bare);
           var toks = (bare.match(/[A-Za-z][A-Za-z0-9\-.]*/g) || []).filter(function (t) { return t.replace(/[^A-Za-z]/g, '').length > 1; });
           var bad = toks.filter(function (t) { return !latinOk(t); });
           if (bad.length) push('mixed', host, 'latin: ' + bad.slice(0, 4).join(', '), s.slice(0, 110));
