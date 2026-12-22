@@ -1034,7 +1034,7 @@
     var s = st();
     var keys = s.drill.slice(0);
     if (!keys.length) {
-      ovOpen("apov", "<h3>تدريب السرعة</h3><div class=\"ap-miss\">مفيش أسئلة هنا لسه. لما تغلط وتقول استعجلت، السؤال بييجي هنا.</div><button class=\"ap-b\" onclick=\"__apClose()\">تمام</button>");
+      ovOpen("apov",ovBack("apov")+ "<h3>تدريب السرعة</h3><div class=\"ap-miss\">مفيش أسئلة هنا لسه. لما تغلط وتقول استعجلت، السؤال بييجي هنا.</div><button class=\"ap-b\" onclick=\"__apClose()\">تمام</button>");
       return;
     }
     D = { keys: keys, i: 0, right: 0, n: 0, miss: [], sel: null, left: 10, ord: {} };
@@ -1080,7 +1080,7 @@
         }
       }
       h += '<button class="ap-b" onclick="__apDrill()">كمان مرة</button><button class="ap-b ghost" onclick="__apClose()">تمام</button>';
-      ovOpen("apov", h);
+      ovOpen("apov",ovBack("apov")+ h);
       return;
     }
     var key = D.keys[D.i], it = quizOf(key);
@@ -1096,7 +1096,7 @@
       if (D.sel !== null) { if (i === at) c += " ok"; else if (i === D.sel) c += " bad"; else continue; }
       h2 += '<button class="' + c + '" ' + (D.sel !== null ? "disabled" : "") + ' onclick="__apDa(' + i + ')">' + esc(q.o[ord[i]]) + "</button>";
     }
-    ovOpen("apov", h2);
+    ovOpen("apov",ovBack("apov")+ h2);
   }
   window.__apDa = function (i) { drillAnswer(i); };
   function drillAnswer(i) {
@@ -1132,7 +1132,7 @@
         (g.why ? "<small>" + esc(g.why) + "</small>" : "") + "</div>";
     }
     h += '<button class="ap-b ghost" onclick="__apClose()">تمام</button>';
-    ovOpen("apov", h);
+    ovOpen("apov",ovBack("apov")+ h);
   };
 
   window.__apCount = function () { var s = st(); return { drill: s.drill.length, gloss: s.gloss.length }; };

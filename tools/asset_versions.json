@@ -8,16 +8,16 @@
   "sha256": "c91dfeb000426071544155c827e0d45952d9806aef75e100b1a5f87815f60a2f"
  },
  "app-features.js": {
-  "v": "9",
-  "sha256": "fe2b34265fa271942d69de8ae37cc829f4d3a74dc9560412b98255782603f769"
+  "v": "10",
+  "sha256": "4251d24807301e4751ca38c7f73c63b7ea9fdd661fdee6479a76a3e13322081d"
  },
  "appextras.js": {
   "v": "9",
   "sha256": "cab9a0d8e2a3894259961ebe02cff00784c6408d1abc63f084cb391a7736343f"
  },
  "autopsy.js": {
-  "v": "5",
-  "sha256": "3182fee911de98fb396e69c5970ce0674f9bd116e8a1344f74d09e9be65b4ec3"
+  "v": "6",
+  "sha256": "ecc3cd0ea185fb4b01af79ae1172e6c5791f86dc744bb3446f36239f5b4a35d1"
  },
  "bossdef.js": {
   "v": "1",

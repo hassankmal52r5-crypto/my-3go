@@ -110,6 +110,10 @@ try{setInterval(function(){try{window.__achFire()}catch(e){}},4000)}catch(e){}
 
 window.ovOpen=function(id,html){let o=document.getElementById(id);if(!o){o=document.createElement("div");o.id=id;o.className="fov";document.body.appendChild(o)}o.innerHTML=`<div class="fcard">${html}</div>`;o.onclick=function(e){if(e.target===o)o.remove()};return o};
 window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()};
+/* One step back, the same row on every overlay. Five overlays already carried a .fbar row with a
+   .fback button at the top of the card; the rest had none, so the only way out was the button at
+   the bottom of a long scroll. The markup here is the same row, the same button, the same place. */
+window.ovBack=function(id){return '<div class="fbar"><button class="fback" onclick="ovClose(\''+id+'\')" aria-label="رجوع">'+ic2('back')+'</button></div>'};
 /*END*/
 
 /*FEAT:exam*/
@@ -134,7 +138,7 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
  };
  window.__examLocked=function(s){
   var e=entry(s),d=e?e.d:"",nm=(SUBJECTS[s]&&SUBJECTS[s].name)||s;
-  ovOpen("exov",'<h3>'+ic('lock')+' '+nm+'</h3><p dir="rtl" style="margin:6px 0 2px">'+(d?'الامتحان كان '+d+' · المادة دي خرجت من وضع الامتحان.':'المادة دي في وضع الامتحان من غير تاريخ.')+'</p><p class="small" dir="rtl">التحكم كله في الإعدادات · وضع الامتحان.</p><button class="fb" onclick="ovClose(\'exov\')">تمام</button>');
+  ovOpen("exov",ovBack("exov")+'<h3>'+ic('lock')+' '+nm+'</h3><p dir="rtl" style="margin:6px 0 2px">'+(d?'الامتحان كان '+d+' · المادة دي خرجت من وضع الامتحان.':'المادة دي في وضع الامتحان من غير تاريخ.')+'</p><p class="small" dir="rtl">التحكم كله في الإعدادات · وضع الامتحان.</p><button class="fb" onclick="ovClose(\'exov\')">تمام</button>');
  };
  var _lk=window.lecLocked;
  window.lecLocked=function(l){
@@ -179,7 +183,7 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
  window.__pomoScreen=function(){
   var c=window.__pomoCfgGet?window.__pomoCfgGet():{focus:25,short:5,rounds:4};
   var row=function(lab,id,v,min,max){return '<div class="setrow"><div><div class="sl">'+lab+'</div></div><div class="sv"><input class="setnum" id="'+id+'" type="number" min="'+min+'" max="'+max+'" value="'+v+'" style="font:800 15px/1 inherit;width:74px;text-align:center;padding:9px 6px;border-radius:12px;border:1px solid rgba(124,58,237,.35);background:transparent;color:inherit"></div></div>'};
-  ovOpen("pomoov",'<h3>'+ic('tomato')+' البومودورو</h3><p class="small" dir="rtl">نفس القيم اللي الفقاعة العايمة بتقرأها، فالتغيير بيسري على الجلسة الجديدة.</p>'
+  ovOpen("pomoov",ovBack("pomoov")+'<h3>'+ic('tomato')+' البومودورو</h3><p class="small" dir="rtl">نفس القيم اللي الفقاعة العايمة بتقرأها، فالتغيير بيسري على الجلسة الجديدة.</p>'
    +row('مدة الشغل (دقيقة)','pmF',c.focus,5,90)+row('مدة الراحة (دقيقة)','pmS',c.short,1,30)+row('عدد الجلسات','pmR',c.rounds,1,12)
    +'<div id="pmMsg" class="sd" style="text-align:center;margin-top:6px"></div>'
    +'<div class="setfoot"><button class="fb" onclick="(function(){var r=window.__pomoCfgSet(document.getElementById(\'pmF\').value,document.getElementById(\'pmS\').value,document.getElementById(\'pmR\').value);document.getElementById(\'pmMsg\').textContent=\'اتحفظ · \'+r.focus+\' / \'+r.short+\' / \'+r.rounds})()">حفظ</button></div>');
@@ -318,7 +322,7 @@ window.__profileSave=function(){
   return ids.slice(0,3).map(id=>id==="word"?{id:id,w:pickWord()}:{id:id})}
  function prizeLine(p){const d=PR[p.id];return p.id==="word"&&p.w?`<div style="font-size:19px;font-weight:800;direction:ltr">${p.w}</div><div style="font-size:17px">${GLOS[p.w][0]}</div>${GLOS[p.w][1]?`<div style="color:var(--muted);font-size:12.5px;direction:ltr">${GLOS[p.w][1]}</div>`:""}`:`<div style="font-size:16px;font-weight:800">${d.t}</div><div style="color:var(--muted);font-size:12.5px;margin-top:4px">${d.d}</div>`}
  function foot(){const c=C(),have=Object.keys(c.got).filter(x=>GLOS[x]).length;return `<div style="margin-top:12px;font-size:12.5px;color:var(--muted)">⭐ ${c.xp} XP${x2()?" · ×2 شغال":""} · 🛡️ ${c.prot} · 💡 ${c.hint} · 📖 ${have}/${terms().length} · أيام ورا بعض: ${c.streak}</div>`}
- function done(p,fresh){const d=PR[p.id];ovOpen("chestov",`<h3>${ic('gift')} صندوق النهارده</h3><div class="big">${d.e}</div>${prizeLine(p)}${fresh?"":`<div style="font-size:12.5px;color:var(--muted);margin-top:6px">دا اللي اخترته النهارده</div>`}${foot()}<button class="fb" onclick="ovClose('chestov')">تمام</button>`)}
+ function done(p,fresh){const d=PR[p.id];ovOpen("chestov",ovBack("chestov")+`<h3>${ic('gift')} صندوق النهارده</h3><div class="big">${d.e}</div>${prizeLine(p)}${fresh?"":`<div style="font-size:12.5px;color:var(--muted);margin-top:6px">دا اللي اخترته النهارده</div>`}${foot()}<button class="fb" onclick="ovClose('chestov')">تمام</button>`)}
  window.chestClaim=function(i){const c=C(),o=window.__chOpts;if(!o||c.last===dkey())return;const p=o[i],t=dkey(),y=dback(1);
   if(c.last===y)c.streak++;else if(c.last===dback(2)&&c.prot>0){c.prot--;c.streak++}else c.streak=1;
   c.last=t;c.n++;c.pick=p;
@@ -328,7 +332,7 @@ window.__profileSave=function(){
   if(c.last===t&&!c.pick&&c.today&&GLOS[c.today])c.pick={id:"word",w:c.today};
   if(c.last===t&&c.pick){done(c.pick,false);return}
   const o=window.__chOpts=roll();
-  ovOpen("chestov",`<h3>${ic('gift')} صندوق النهارده</h3><div style="color:var(--muted);margin-bottom:10px">اختار واحدة من التلاتة</div>${o.map((p,i)=>`<button class="chpick" onclick="chestClaim(${i})"><span class="big" style="font-size:34px">${p.id==="word"?"📖":PR[p.id].e}</span><b>${PR[p.id].t}</b></button>`).join("")}${foot()}<button class="fb" onclick="ovClose('chestov')">بعدين</button>`)};
+  ovOpen("chestov",ovBack("chestov")+`<h3>${ic('gift')} صندوق النهارده</h3><div style="color:var(--muted);margin-bottom:10px">اختار واحدة من التلاتة</div>${o.map((p,i)=>`<button class="chpick" onclick="chestClaim(${i})"><span class="big" style="font-size:34px">${p.id==="word"?"📖":PR[p.id].e}</span><b>${PR[p.id].t}</b></button>`).join("")}${foot()}<button class="fb" onclick="ovClose('chestov')">بعدين</button>`)};
  /* XP hooks */
  (function(){
   const oa=window.ans;if(oa)window.ans=function(sid,i){const q=DATA[sid].quiz[qi],was=qlock;oa(sid,i);if(!was&&q&&i===q.a)addXP(10)};
@@ -365,10 +369,10 @@ window.__profileSave=function(){
   const cards=L.map(function(lid){const dn=window.lecDone(lid),m=/^([a-z]+)(\d+)$/.exec(lid),sj=SUBJECTS[m[1]]?(SUBJECTS[m[1]].short||m[1]):m[1];if(dn)n++;
    return `<button class="dxc ${dn?"on":"off"}" ${dn?`onclick="dexCard('${lid}')"`:""}><span class="dxi">${dn?ic("check"):ic("lock")}</span><b>${sj} ${m[2]}</b><small>${dn?T[lid].length+" كلمات":"خلّص المحاضرة"}</small></button>`}).join("");
   const c=S.chest,w=c?Object.keys(c.got).filter(k=>GLOS[k]).length:0;
-  ovOpen("dexov",`<h3>${ic('dna')} Radi-dex</h3><div style="font-size:14px;color:var(--muted);margin-bottom:8px">كارت لكل محاضرة بتخلصها · ${n} من ${L.length} · كلمات الصندوق: ${w}</div><div class="dxg">${cards}</div><button class="fb" onclick="ovClose('dexov')" aria-label="رجوع">'+ic('back')+'</button>`);
+  ovOpen("dexov",ovBack("dexov")+`<h3>${ic('dna')} Radi-dex</h3><div style="font-size:14px;color:var(--muted);margin-bottom:8px">كارت لكل محاضرة بتخلصها · ${n} من ${L.length} · كلمات الصندوق: ${w}</div><div class="dxg">${cards}</div>`);
  };
  window.dexCard=function(lid){const T=termsFor()[lid],d=DATA[lid];
-  ovOpen("dexov",`<h3>${ic('dna')} ${d.name}</h3><div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;direction:ltr">${d.lec}</div>${T.map(k=>`<div class="dxt"><b style="direction:ltr;display:block">${k}</b>${GLOS[k][0]}<small style="display:block;direction:ltr;color:var(--muted)">${GLOS[k][1]||""}</small></div>`).join("")||"مافيش كلمات"}<button class="fb" onclick="dexOpen()">رجوع</button>`)};
+  ovOpen("dexov",ovBack("dexov")+`<h3>${ic('dna')} ${d.name}</h3><div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;direction:ltr">${d.lec}</div>${T.map(k=>`<div class="dxt"><b style="direction:ltr;display:block">${k}</b>${GLOS[k][0]}<small style="display:block;direction:ltr;color:var(--muted)">${GLOS[k][1]||""}</small></div>`).join("")||"مافيش كلمات"}<button class="fb" onclick="dexOpen()">رجوع</button>`)};
 })();
 /*END*/
 
@@ -386,7 +390,7 @@ window.__profileSave=function(){
   if(!W)return;const left=Math.max(0,Math.ceil((W.end-Date.now())/1000));
   if(W.k>=W.q.length||left<=0){return fin()}
   const it=W.q[W.k];
-  ovOpen("weakov",`<div style="display:flex;justify-content:space-between;font-weight:800"><span>${W.k+1}/10</span><span id="wkt" style="color:${left<=10?"#dc2626":"inherit"}">⏱️ ${left}</span><span>✅ ${W.c}</span></div><div style="margin:10px 0;font-weight:700;direction:ltr;text-align:left">${it.q}</div>${it.o.map((o,i)=>`<button class="opt" style="width:100%;direction:ltr;text-align:left;margin:5px 0" onclick="weakAns(${i})">${o}</button>`).join("")}`);
+  ovOpen("weakov",ovBack("weakov")+`<div style="display:flex;justify-content:space-between;font-weight:800"><span>${W.k+1}/10</span><span id="wkt" style="color:${left<=10?"#dc2626":"inherit"}">⏱️ ${left}</span><span>✅ ${W.c}</span></div><div style="margin:10px 0;font-weight:700;direction:ltr;text-align:left">${it.q}</div>${it.o.map((o,i)=>`<button class="opt" style="width:100%;direction:ltr;text-align:left;margin:5px 0" onclick="weakAns(${i})">${o}</button>`).join("")}`);
   const ov=document.getElementById("weakov");if(ov)ov.onclick=null}
  function tick(){const e=document.getElementById("wkt");if(!W||!e){return}const left=Math.max(0,Math.ceil((W.end-Date.now())/1000));e.textContent="⏱️ "+left;if(left<=10)e.style.color="#dc2626";if(left<=0&&!W.lock)fin()}
  window.weakAns=function(i){if(!W||W.lock)return;const it=W.q[W.k],ok=i===it.a;W.lock=true;if(ok){W.c++;addXP(10)}else W.miss.push(it);
@@ -394,11 +398,11 @@ window.__profileSave=function(){
   const bs=[...document.querySelectorAll("#weakov .opt")];bs.forEach((b,j)=>{b.disabled=true;if(j===it.a)b.classList.add("ok");else if(j===i)b.classList.add("bad")});
   setTimeout(function(){if(!W)return;W.lock=false;W.k++;show()},ok?550:1300)};
  function fin(){clearInterval(tmr);const w=W;W=null;if(!w)return;const n=w.k;
-  ovOpen("weakov",`<h3>⏱️ خلصت</h3><div class="big">${w.c}/${w.q.length}</div><div style="color:var(--muted);font-size:12.5px">جاوبت ${n} سؤال${w.c===w.q.length?" · كلهم صح":""}</div>${w.miss.length?`<div style="text-align:right;margin-top:10px;font-weight:700">اللي غلطت فيه:</div>`+w.miss.map(it=>`<div class="dxt" style="direction:ltr;text-align:left">${it.q}<br><b>${ic('check')} ${it.o[it.a]}</b></div>`).join(""):""}<button class="fb" onclick="weakStart()">كمان مرة</button> <button class="fb" style="background:#64748b" onclick="ovClose('weakov')" aria-label="رجوع">'+ic('back')+'</button>`)}
+  ovOpen("weakov",ovBack("weakov")+`<h3>⏱️ خلصت</h3><div class="big">${w.c}/${w.q.length}</div><div style="color:var(--muted);font-size:12.5px">جاوبت ${n} سؤال${w.c===w.q.length?" · كلهم صح":""}</div>${w.miss.length?`<div style="text-align:right;margin-top:10px;font-weight:700">اللي غلطت فيه:</div>`+w.miss.map(it=>`<div class="dxt" style="direction:ltr;text-align:left">${it.q}<br><b>${ic('check')} ${it.o[it.a]}</b></div>`).join(""):""}<button class="fb" onclick="weakStart()">كمان مرة</button> <button class="fb" style="background:#64748b" onclick="ovClose('weakov')" aria-label="رجوع">'+ic('back')+'</button>`)}
  window.weakStart=function(){const p=pick();if(!p.q.length)return;
   W={q:p.q,k:0,c:0,miss:[],lock:false,end:Date.now()+60000};clearInterval(tmr);tmr=setInterval(tick,250);
   const note=p.fill?`<div style="font-size:12.5px;color:var(--muted);margin:8px 0">عندك ${p.weak} سؤال ضعيف متسجل. كملنا ${p.fill} من أسئلة عشوائية.</div>`:`<div style="font-size:12.5px;color:var(--muted);margin:8px 0">10 أسئلة من أضعف أسئلتك.</div>`;
-  ovOpen("weakov",`<h3>⏱️ أضعف 10 في دقيقة</h3>${note}<div style="margin:10px 0">عندك 60 ثانية تجاوب 10 أسئلة.</div><button class="fb" onclick="window.__weakGo()">يلا</button> <button class="fb" style="background:#64748b" onclick="weakStop()">إلغاء</button>`)};
+  ovOpen("weakov",ovBack("weakov")+`<h3>⏱️ أضعف 10 في دقيقة</h3>${note}<div style="margin:10px 0">عندك 60 ثانية تجاوب 10 أسئلة.</div><button class="fb" onclick="window.__weakGo()">يلا</button> <button class="fb" style="background:#64748b" onclick="weakStop()">إلغاء</button>`)};
  window.__weakGo=function(){if(!W)return;W.end=Date.now()+60000;show()};
  window.weakStop=function(){clearInterval(tmr);W=null;ovClose("weakov")};
  HTB.push(function(){const b=window.bossStat?window.bossStat():{n:0,lec:0,sub:0};
@@ -416,7 +420,7 @@ window.__profileSave=function(){
    d.titles.forEach(function(t,i){const lid=sj+(i+1);if(!DATA[lid]){cells+=`<span class="hcell" class="hcell" style="opacity:.5">${i+1}</span>`;return}
     const s=stat(lid);if(window.lecLocked(lid)){cells+=`<span class="hcell" style="background:#e2e8f0;opacity:.6">${ic("lock")}</span>`;return}cells+=`<button class="hcell" style="background:${col(s)}" onclick="ovClose('heatov');goLec('${lid}')" aria-label="${d.short} ${i+1}">${i+1}</button>`});
    rows+=`<div class="hrow2"><b>${d.short||sj}</b><div class="hcells">${cells}</div></div>`});
-  ovOpen("heatov",`<h3>${ic('heat')} خريطة قوتك</h3><div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">اللون من إجاباتك المسجلة في الدكتور والأسئلة: أخضر = بتجاوب صح، أحمر = بتغلط، رمادي = لسّا مافيش إجابات. دوس على رقم يفتح المحاضرة.</div>${rows}<div style="display:flex;gap:8px;justify-content:center;font-size:11px;margin-top:10px"><span class="hcell sm" style="background:#e2e8f0"></span>مفيش <span class="hcell sm" style="background:hsl(0,70%,66%)"></span>ضعيف <span class="hcell sm" style="background:hsl(60,70%,66%)"></span>نص نص <span class="hcell sm" style="background:hsl(120,70%,62%)"></span>جوي</div><button class="fb" onclick="ovClose('heatov')" aria-label="رجوع">'+ic('back')+'</button>`)};
+  ovOpen("heatov",ovBack("heatov")+`<h3>${ic('heat')} خريطة قوتك</h3><div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">اللون من إجاباتك المسجلة في الدكتور والأسئلة: أخضر = بتجاوب صح، أحمر = بتغلط، رمادي = لسّا مافيش إجابات. دوس على رقم يفتح المحاضرة.</div>${rows}<div style="display:flex;gap:8px;justify-content:center;font-size:11px;margin-top:10px"><span class="hcell sm" style="background:#e2e8f0"></span>مفيش <span class="hcell sm" style="background:hsl(0,70%,66%)"></span>ضعيف <span class="hcell sm" style="background:hsl(60,70%,66%)"></span>نص نص <span class="hcell sm" style="background:hsl(120,70%,62%)"></span>جوي</div>`)};
 })();
 /*END*/
 
