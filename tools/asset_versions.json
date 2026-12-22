@@ -3,6 +3,10 @@
   "v": "2",
   "sha256": "c92f1113354fcd6d5a0df39948255ab24ebf52cdde764d0ca1055d2a16d2a649"
  },
+ "angry.js": {
+  "v": "1",
+  "sha256": "ebeccbd32065f0af67b41abb710c823af1d0cf9818a8c6fc116efa9f4a91f146"
+ },
  "app-core.js": {
   "v": "8",
   "sha256": "2586cf10bc3de96c59714a5274774c5b37fb5572656d9f6be94bcc2f88a99bc7"
@@ -16,8 +20,8 @@
   "sha256": "cab9a0d8e2a3894259961ebe02cff00784c6408d1abc63f084cb391a7736343f"
  },
  "autopsy.js": {
-  "v": "6",
-  "sha256": "ecc3cd0ea185fb4b01af79ae1172e6c5791f86dc744bb3446f36239f5b4a35d1"
+  "v": "99",
+  "sha256": "1b119702c07d69c97ba14548f6c7b77124a7ce36beb7e7dda30626103bfafbaa"
  },
  "bossdef.js": {
   "v": "1",

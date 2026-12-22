@@ -1,5 +1,5 @@
 {
- "build": "2026-12-22T1457",
+ "build": "2026-12-22T1501",
  "files": [
   "index.html",
   "sw.js",
@@ -35,6 +35,7 @@
   "rival-lines.js",
   "rival.js",
   "autopsy.js",
+  "angry.js",
   "icon-192.png",
   "icon-512.png",
   "apple-touch-icon.png",
