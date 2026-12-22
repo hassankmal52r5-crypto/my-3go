@@ -1,6 +1,6 @@
 {
- "versionCode": 49,
- "versionName": "1.6.4",
- "apk": "apk/my3-go-1.6.4-vc49.apk",
- "note": "signed v1+v2; Clark out; quiet updates"
+ "versionCode": 51,
+ "versionName": "1.6.6",
+ "apk": "apk/my3-go-1.6.6-vc51.apk",
+ "note": "signed v1+v2+v3; Clark out; quiet updates"
 }
