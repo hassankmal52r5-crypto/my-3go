@@ -354,6 +354,9 @@
       if (st.layer && st.layer.parentNode) st.layer.parentNode.removeChild(st.layer);
       if (st.word && st.word.parentNode) st.word.parentNode.removeChild(st.word);
       ST = null;
+      /* the card is whole again, so the tap that moves on has to be armed again: the break clears
+         it when it starts, and without this a wrong answer had no way forward at all */
+      try { if (window.armDocAdvance) window.armDocAdvance(); } catch (e) {}
       if (typeof st.go === "function") { try { st.go(); } catch (e) {} }
     }, 1260);
   }
