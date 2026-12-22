@@ -381,6 +381,11 @@
     if (!ST) return;
     if (!alive()) { drop(); return; }
     try { e.stopPropagation(); e.preventDefault(); } catch (x) {}
+    /* the card is whole again, so this tap is the one that moves on: one tap puts it back, the next
+       takes him to the next question. While it is still broken the tap only reassembles it. */
+    if (ST.phase !== "broken") {
+      try { if (window.__docAdvance) window.__docAdvance(); } catch (x) {}
+    }
   }
   try {
     document.addEventListener("pointerdown", onDown, true);
