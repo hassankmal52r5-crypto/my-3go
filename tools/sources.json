@@ -44,6 +44,10 @@
   },
   "mri1": {
    "pdf": "Magnetic Resonance Imaging MRI.pdf"
+  },
+  "mri2": {
+   "pdf": "MRI_Pulse_Sequences_Narrated.pdf",
+   "skip": "1,2,3,30"
   }
  }
 }

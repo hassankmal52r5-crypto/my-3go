@@ -98,7 +98,8 @@ window.__LEC_MANIFEST={
    "name": "MRI Physics",
    "short": "MRI",
    "titles": [
-    "Introduction to MRI physics"
+    "Introduction to MRI physics",
+    "Pulse sequences mechanisms"
    ]
   }
  ],
@@ -1094,6 +1095,19 @@ window.__LEC_MANIFEST={
     "mri1g_precess.webp",
     "mri1g_water.webp"
    ]
+  },
+  {
+   "id": "mri2",
+   "subj": "mri",
+   "num": 2,
+   "file": "lec/mri-02.js",
+   "title": "Pulse sequences mechanisms",
+   "slides": 26,
+   "secs": 7,
+   "quiz": 10,
+   "recall": 5,
+   "bytes": 29905,
+   "h": "ac7cbd"
   }
  ]
 };
