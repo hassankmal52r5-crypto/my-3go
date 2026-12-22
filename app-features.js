@@ -130,13 +130,17 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   var pic='<img class="pfimg pfbig" src="'+(p.pic||DEF_AV)+'" alt="">';
   ovOpen("profov",'<div class="fbar"><button class="fgear" onclick="ovClose(\'profov\');window.__settingsOpen()" aria-label="الإعدادات">'+ic('gear')+'</button><button class="fback" onclick="ovClose(\'profov\')" aria-label="رجوع">'+ic('back')+'</button></div>'+pic
    +'<label class="setnav" style="justify-content:center;cursor:pointer"><span>اختار صورة</span><input type="file" accept="image/*" style="display:none" onchange="window.__profilePic(this)"></label>'
-   +'<div class="setrow"><div><div class="sl">الاسم</div></div><div class="sv"><input id="pfN" type="text" value="'+(p.name||"").replace(/"/g,"&quot;")+'" placeholder="اسمك" style="font:700 14px/1 inherit;padding:9px 10px;border-radius:12px;border:1px solid rgba(124,58,237,.35);background:transparent;color:inherit;width:170px;text-align:right"></div></div>'
+   +'<div class="setrow"><div><div class="sl">الاسم</div></div><div class="sv"><input id="pfN" type="text" oninput="window.__pfName(this.value)" value="'+(p.name||"").replace(/"/g,"&quot;")+'" placeholder="اسمك" style="font:700 14px/1 inherit;padding:9px 10px;border-radius:12px;border:1px solid rgba(124,58,237,.35);background:transparent;color:inherit;width:170px;text-align:right"></div></div>'
    +'<div class="setrow"><div><div class="sl">محاضرات خلصتها</div></div><div class="sv"><b>'+done+'</b></div></div>'
    +'<div class="setrow"><div><div class="sl">البوس</div><div class="sd">أسئلة غلطت فيها ولسه محتاجة مراجعة</div></div><div class="sv"><b>'+boss+'</b></div></div>'
    +'<div class="setrow"><div><div class="sl">ستريك الأيام</div></div><div class="sv"><span class="stfl">'+ic('flame')+'</span><b>'+streak+'</b></div></div>'
-   +'<div class="setfoot"><button class="fb" onclick="window.__profileSave()">حفظ</button></div>');
+);
  };
- window.__profileSave=function(){
+ window.__pfName=function(v){clearTimeout(window.__pfNameT);window.__pfNameT=setTimeout(function(){
+ var p={};try{p=JSON.parse(localStorage.getItem("my3go.profile")||"{}")}catch(e){}
+ p.name=String(v||"");try{localStorage.setItem("my3go.profile",JSON.stringify(p))}catch(e){}
+ try{render()}catch(e){}},250)};
+window.__profileSave=function(){
   var p={};try{p=JSON.parse(localStorage.getItem("my3go.profile")||"{}")}catch(e){}
   p.name=(document.getElementById("pfN")||{}).value||"";
   try{localStorage.setItem("my3go.profile",JSON.stringify(p))}catch(e){}
@@ -164,10 +168,16 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   var pc=(typeof window.__pomoCfgGet==='function')?window.__pomoCfgGet():{focus:25,short:5,rounds:4};
   var exN=(typeof window.__examList==='function')?window.__examList().length:0;
   var vibOn=(typeof window.__vibOn==='function')?!!window.__vibOn():true;
+  var mkSw=function(on,fn){return '<button class="setseg" style="border:0;background:none;padding:0" onclick="event.stopPropagation();'+fn+'" aria-label="مفتاح"><span style="display:inline-flex;width:52px;height:28px;border-radius:999px;background:'+(on?"#7c3aed":"#cbd5e1")+';align-items:center;padding:2px;justify-content:'+(on?"flex-end":"flex-start")+'"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></span></button>'};
+  var rvOn=!!(window.__nmOn&&window.__nmOn("rival")),apOn=!!(window.__nmOn&&window.__nmOn("autopsy"));
+  var swRival=mkSw(rvOn,'window.__nmSet(\'rival\','+(!rvOn)+');window.__settingsOpen()');
+  var swAutopsy=mkSw(apOn,'window.__nmSet(\'autopsy\','+(!apOn)+');window.__settingsOpen()');
   var swVib='<button class="setseg" style="border:0;background:none;padding:0" onclick="event.stopPropagation();window.__vibSet('+(!vibOn)+')" aria-label="الاهتزاز"><span style="display:inline-flex;width:52px;height:28px;border-radius:999px;background:'+(vibOn?"#7c3aed":"#cbd5e1")+';align-items:center;padding:2px;justify-content:'+(vibOn?"flex-end":"flex-start")+';box-sizing:border-box"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></span></button>';
   var h='<h3>'+ic('gear')+' الإعدادات</h3>'
    +'<div class="setrow"><div><div class="sl">الليل والنهار</div><div class="sd">'+(night?"ليلي دلوقتي · التبديل التلقائي شغّال زي ما هو":"نهاري دلوقتي · التبديل التلقائي شغّال زي ما هو")+'</div></div><div class="sv">'+thm+'</div></div>'
    +'<button class="setnav" onclick="ovClose(\'setov\');goLab()"><span>'+ic('lab')+' المعمل</span><span class="sd" style="margin:0">افتح</span></button>'
+   +'<div class="setrow"><div><div class="sl">المنافس</div></div><div class="sv">'+swRival+'</div></div>'
+   +'<div class="setrow"><div><div class="sl">تشريح الغلط</div></div><div class="sv">'+swAutopsy+'</div></div>'
    +'<div class="setrow settap" onclick="window.__examScreen()"><div><div class="sl">وضع الامتحان</div><div class="sd">'+(exN?(exN+' مادة في القائمة'):'مفيش مواد · أضف مادة')+'</div></div><div class="sv"><span class="setdiv"></span>'+swExam+'</div></div>'
    +'<div class="setrow settap" onclick="window.__pomoScreen()"><div><div class="sl">البومودورو</div><div class="sd">مدة الشغل · الراحة · عدد الجلسات</div></div><div class="sv"><span class="sd" style="margin:0;direction:ltr">'+pc.focus+' / '+pc.short+' / '+pc.rounds+'</span></div></div>'
    +'<div class="setrow"><div><div class="sl">الاهتزاز</div><div class="sd">'+(window.__vibOn&&window.__vibOn()?"شغّال":"مقفول")+'</div></div><div class="sv">'+swVib+'</div></div>'

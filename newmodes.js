@@ -25,16 +25,18 @@
     var v = null;
     try { v = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { v = null; }
     if (!v || typeof v !== "object") v = {};
-    return { rival: true, autopsy: true, ar: v.ar === 1 };
+    return { rival: v.rival !== 0, autopsy: v.autopsy !== 0, ar: v.ar === 1 };
   }
-  function save(v) { try { localStorage.setItem(KEY, JSON.stringify({ ar: v.ar ? 1 : 0 })); } catch (e) {} }
+  function save(v) {
+    try { localStorage.setItem(KEY, JSON.stringify({ ar: v.ar ? 1 : 0, rival: v.rival ? 1 : 0, autopsy: v.autopsy ? 1 : 0 })); } catch (e) {}
+  }
   function fire() {
     try { window.dispatchEvent(new CustomEvent("nm:change", { detail: get() })); } catch (e) {}
   }
   function set(k, on) {
-    if (k !== "ar") return;   /* there is no switch for the two modes any more */
+    if (k !== "ar" && k !== "rival" && k !== "autopsy") return;
     var v = get();
-    v.ar = !!on;
+    v[k] = !!on;
     save(v);
     fire();
   }

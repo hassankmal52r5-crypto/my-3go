@@ -1,4 +1,4 @@
-/* rival.js — فوزي بك: المنافس.
+/* rival.js — المنافس.
 
    Additive by design, the same discipline as review.js and cumul.js:
    - its own file, its own styles (every class prefixed rv-), its own storage key, its own nodes;
@@ -18,7 +18,7 @@
   window.__rvFawzy = true;
 
   var KEY = "my3go.rival.v1";      /* the only key this file ever writes */
-  var NAME = "فوزي بك";
+  var NAME = "المنافس";
 
   /* ---------- his lines ----------
      He addresses the room, never the user. A statement, a decision, an announcement. He is the
@@ -445,7 +445,7 @@
     /* a question on screen: his verdict sits under it */
     var card = null, qs = app.querySelectorAll(".card");
     for (var i = 0; i < qs.length; i++) {
-      /* the Boss has no فوزي: he is the Doctor's rival, and his bar must not open the Boss card */
+      /* the Boss has no rival bar: it is the Doctor's, and must not open the Boss card */
       if (qs[i].classList.contains("bosscard")) { strip(qs[i]); continue; }
       if (qs[i].querySelector(".q")) { card = qs[i]; break; }
     }

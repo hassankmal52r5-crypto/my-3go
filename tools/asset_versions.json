@@ -4,12 +4,12 @@
   "sha256": "c92f1113354fcd6d5a0df39948255ab24ebf52cdde764d0ca1055d2a16d2a649"
  },
  "app-core.js": {
-  "v": "4",
-  "sha256": "cbf919e74fe1758c29ed39b3a5c0efda8e073367902c0c9720b2b01534a78ae9"
+  "v": "5",
+  "sha256": "13b30bf07a4df155d148078d908b727cf9746bc4676f6f672f0b7338ea2cfe01"
  },
  "app-features.js": {
-  "v": "5",
-  "sha256": "d80d61fbcbca4a5b70c067121e4a401cd4d08a232354971ee4fb6a1fb3b29c04"
+  "v": "6",
+  "sha256": "57eae88534663f737ca2731d88f0b971a7bd11e8289892d19760a95bc363437f"
  },
  "appextras.js": {
   "v": "9",
@@ -68,8 +68,8 @@
   "sha256": "83bc28e0894a5feb3f346ba10853284ea1af70c51493783793b862060a8b36ad"
  },
  "newmodes.js": {
-  "v": "2",
-  "sha256": "740b4c24159561707feb9bd89685006599267f574659eb7976d85191f774a541"
+  "v": "3",
+  "sha256": "555da05b67360574808261de176ad4b1a4e4aeb4ff3c7742c5906a4aa6a9b421"
  },
  "notes-unified.js": {
   "v": "34",
@@ -88,8 +88,8 @@
   "sha256": "2ec726875a58acbedce92e97c30744987474f8a30ef2ef9804796cee5d262e4d"
  },
  "rival.js": {
-  "v": "7",
-  "sha256": "3fb3daf63ae3098282ac182eb9cd8d6601b5cd6bd4369de9f24215123ec8e7cb"
+  "v": "8",
+  "sha256": "d35e4e1c5927c734c6d7d0ae73a574794c5aff4467302bb9824b5a70964d869b"
  },
  "tables.js": {
   "v": "8",
