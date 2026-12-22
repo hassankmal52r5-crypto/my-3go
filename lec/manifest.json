@@ -1,5 +1,5 @@
 {
- "build": "2026-12-22T1757",
+ "build": "2026-12-22T1815",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -98,8 +98,8 @@
     "Introduction to MRI physics",
     "Magnetic resonance imaging instrumentation",
     "Pulse sequences mechanisms",
-    "MRI artifacts",
-    "Principle of image production"
+    "MRI artifact",
+    "MRI principle of image production"
    ]
   },
   {
@@ -1116,49 +1116,13 @@
    "title": "Magnetic resonance imaging instrumentation",
    "secs": 9,
    "quiz": 10,
-   "recall": 8,
-   "slides": 29,
+   "recall": 13,
    "bytes": 47215,
-   "h": "000000"
-  },
-  {
-   "id": "mri3",
-   "subj": "mri",
-   "num": 3,
-   "file": "lec/mri-03.js",
-   "title": "Pulse sequences mechanisms",
-   "secs": 7,
-   "quiz": 10,
-   "recall": 8,
-   "slides": 26,
-   "bytes": 94437,
-   "h": "000000"
-  },
-  {
-   "id": "mri4",
-   "subj": "mri",
-   "num": 4,
-   "file": "lec/mri-04.js",
-   "title": "MRI artifacts",
-   "secs": 11,
-   "quiz": 10,
-   "recall": 8,
-   "slides": 31,
-   "bytes": 38325,
-   "h": "000000"
-  },
-  {
-   "id": "mri5",
-   "subj": "mri",
-   "num": 5,
-   "file": "lec/mri-05.js",
-   "title": "Principle of image production",
-   "secs": 11,
-   "quiz": 10,
-   "recall": 8,
-   "slides": 29,
-   "bytes": 38712,
-   "h": "000000"
+   "h": "72466d",
+   "packs": [
+    "figs_lec_mri2.js"
+   ],
+   "slides": 29
   },
   {
    "id": "inst1",
@@ -1166,12 +1130,12 @@
    "num": 1,
    "file": "lec/inst-01.js",
    "title": "Specialized x-ray equipment",
+   "slides": 26,
    "secs": 11,
    "quiz": 10,
-   "recall": 8,
-   "slides": 26,
+   "recall": 13,
    "bytes": 35934,
-   "h": "000000"
+   "h": "b1dedd"
   },
   {
    "id": "inst2",
@@ -1179,12 +1143,12 @@
    "num": 2,
    "file": "lec/inst-02.js",
    "title": "Specialized x-ray equipment 2",
+   "slides": 44,
    "secs": 19,
    "quiz": 10,
-   "recall": 8,
-   "slides": 44,
+   "recall": 13,
    "bytes": 51912,
-   "h": "000000"
+   "h": "71c591"
   },
   {
    "id": "inst3",
@@ -1192,12 +1156,12 @@
    "num": 3,
    "file": "lec/inst-03.js",
    "title": "Pulse sequences",
+   "slides": 26,
    "secs": 7,
    "quiz": 10,
    "recall": 8,
-   "slides": 26,
-   "bytes": 94476,
-   "h": "000000"
+   "bytes": 94062,
+   "h": "184854"
   },
   {
    "id": "inst4",
@@ -1205,12 +1169,12 @@
    "num": 4,
    "file": "lec/inst-04.js",
    "title": "Ultrasound equipment",
+   "slides": 20,
    "secs": 8,
    "quiz": 10,
-   "recall": 8,
-   "slides": 20,
+   "recall": 13,
    "bytes": 36319,
-   "h": "000000"
+   "h": "2dda44"
   },
   {
    "id": "inst5",
@@ -1218,12 +1182,51 @@
    "num": 5,
    "file": "lec/inst-05.js",
    "title": "Computed tomography components",
+   "slides": 53,
    "secs": 20,
    "quiz": 10,
-   "recall": 8,
-   "slides": 53,
+   "recall": 13,
    "bytes": 59637,
-   "h": "000000"
+   "h": "534d3e"
+  },
+  {
+   "id": "mri3",
+   "subj": "mri",
+   "num": 3,
+   "file": "lec/mri-03.js",
+   "title": "Pulse sequences mechanisms",
+   "slides": 26,
+   "secs": 7,
+   "quiz": 10,
+   "recall": 8,
+   "bytes": 94023,
+   "h": "1d8415"
+  },
+  {
+   "id": "mri4",
+   "subj": "mri",
+   "num": 4,
+   "file": "lec/mri-04.js",
+   "title": "MRI artifact",
+   "slides": 31,
+   "secs": 11,
+   "quiz": 10,
+   "recall": 13,
+   "bytes": 38325,
+   "h": "ca5af1"
+  },
+  {
+   "id": "mri5",
+   "subj": "mri",
+   "num": 5,
+   "file": "lec/mri-05.js",
+   "title": "MRI principle of image production",
+   "slides": 29,
+   "secs": 11,
+   "quiz": 10,
+   "recall": 13,
+   "bytes": 38712,
+   "h": "37179b"
   }
  ]
 }

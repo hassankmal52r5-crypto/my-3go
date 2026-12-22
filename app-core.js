@@ -1008,10 +1008,9 @@ function backLadder(){
  }catch(e){return false}
 }
 window.__m3goBack=backLadder;
-try{history.replaceState({m3go:1},"");history.pushState({m3go:1},"")}catch(e){}
-window.addEventListener("popstate",function(){
- if(backLadder()){try{history.pushState({m3go:1},"")}catch(e){}}
-});
+/* No history entry of our own: pushing one made the app's own popstate traffic (the figure viewer
+   uses history) run the ladder, and a lecture screen came back as its subject list instead of
+   home. Android's back asks __m3goBack directly; the browser's back button keeps its own meaning. */
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeFull()});
 window.openFull=openFull;window.closeFull=closeFull;
 function initViewers(){
