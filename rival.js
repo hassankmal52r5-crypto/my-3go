@@ -226,7 +226,11 @@
   var IDLE_FIRST = 5 * 36e5;      /* five hours after he closes */
   var IDLE_STEP = 36e5;           /* then one an hour */
   var IDLE_FIRES = 48;            /* how far the chain reaches: five hours plus forty-seven = 52h */
-  function idleId(k) { return "rv-idle-" + k; }
+  /* one id a fire, so every one that arrives stays in the shade as its own entry - the pile he
+     asked for. The prefix is deliberately not "rv-idle-": that prefix is the one the installed
+     shell collapses to a single notification id, and keeping out of it is what makes this a page
+     change rather than another rebuild. */
+  function idleId(k) { return "rvi-" + k; }
   window.__rvArm = function () {
     if (!window.__nmOn || !window.__nmOn("rival")) return;
     var s = st(), now = Date.now();
