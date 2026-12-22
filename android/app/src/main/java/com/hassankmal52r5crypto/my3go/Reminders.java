@@ -337,6 +337,51 @@ public final class Reminders {
         }
     }
 
+    /**
+     * The app's own icon, for the right-hand side of the notification.
+     *
+     * Read from the installed package rather than shipped as a second copy of the artwork, so it
+     * stays the icon he has even if it is ever changed: PackageManager hands back the launcher
+     * drawable, and an adaptive icon comes back already masked, with transparent corners.
+     *
+     * The small icon stays the monochrome bell. Android tints that one flat and draws it in the
+     * status bar, where the full-colour launcher would come out as a grey blob; the large icon is
+     * the one that carries the app's face.
+     */
+    private static android.graphics.Bitmap appIcon;
+    private static boolean appIconRead;
+
+    private static android.graphics.Bitmap appIcon(Context ctx) {
+        synchronized (Reminders.class) {
+            if (appIconRead) {
+                return appIcon;
+            }
+            appIconRead = true;
+            try {
+                android.content.pm.PackageManager pm = ctx.getPackageManager();
+                android.graphics.drawable.Drawable d = pm.getApplicationIcon(ctx.getApplicationInfo());
+                int size = Math.round(64f * ctx.getResources().getDisplayMetrics().density);
+                // the shade draws the large icon at 64dp; a little more keeps it sharp when the
+                // notification is expanded, and never more than the slot can use
+                if (size < 96) {
+                    size = 96;
+                }
+                if (size > 192) {
+                    size = 192;
+                }
+                android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(
+                        size, size, android.graphics.Bitmap.Config.ARGB_8888);
+                android.graphics.Canvas c = new android.graphics.Canvas(b);
+                d.setBounds(0, 0, size, size);
+                d.draw(c);
+                appIcon = b;
+            } catch (Throwable t) {
+                appIcon = null;
+            }
+            return appIcon;
+        }
+    }
+
     /** Shows the reminder. Returns false when the phone would not let it through. */
     static boolean post(Context ctx, Item it) {
         if (it == null) {
@@ -359,6 +404,11 @@ public final class Reminders {
                     .setAutoCancel(true)
                     .setCategory(Notification.CATEGORY_REMINDER)
                     .setContentIntent(openIntent(ctx, it.id));
+            // the app's face on the right; without it that side of the notification is empty
+            android.graphics.Bitmap face = appIcon(ctx);
+            if (face != null) {
+                b.setLargeIcon(face);
+            }
             if (it.body.length() > 0) {
                 b.setStyle(new Notification.BigTextStyle().bigText(it.body));
             }
