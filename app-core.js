@@ -1712,7 +1712,12 @@ function armDocAdvance(){const _s=DR,_k=_s.k,_q=String((_s.q[_k]||{}).q||'').tri
   window.__docAdvance=null;labDocNext();}catch(e){}};window.__docAdvance=adv;setTimeout(adv,docReadMs());}
 window.armDocAdvance=armDocAdvance;
 /* a tap on the card ends the wait early: the card is the button, and a real button still wins */
-document.addEventListener('click',function(e){var f=window.__docAdvance;if(!f)return;var t=e.target;if(t&&t.closest&&(t.closest('button')||t.closest('.opt')))return;if(t&&t.closest&&t.closest('#app .card')){window.__docAdvance=null;try{f()}catch(x){}}},true);
+/* a tap anywhere in the app ends the wait, not only a tap inside the card: the card shrinks the
+   moment the answer lands (four options become two plus the explanation), so the spot his finger
+   is on ends up in the strip below the card, where a tap used to do nothing and he pressed again.
+   The autopsy sheet is left out of it as a whole, body and buttons, so تشريح الغلط stays readable
+   instead of being dismissed by a stray tap; the header, the tabs and the timer are out too. */
+document.addEventListener('click',function(e){var f=window.__docAdvance;if(!f)return;var t=e.target;if(t&&t.closest&&(t.closest('button')||t.closest('.opt')||t.closest('.ap-in')))return;if(t&&t.closest&&(t.closest('#app')||t.closest('.wrap'))){window.__docAdvance=null;try{f()}catch(x){}}},true);
 window.labDocTimeout=function(){if(!DR||DR.lock)return;const it=DR.q[DR.k];DR.lock=true;DR.sel=-1;DR.miss=DR.miss||[];DR.miss.push(it);if(window.labRec)labRec(it.k,false);if(window.__trapRec)window.__trapRec(it.k,-1,false);logAct("q",false,it.lid);DR.say=LG.doc("wrong");if(DQ){clearInterval(DQ);DQ=null}render();armDocAdvance()};
 var DQ=null;
 function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
@@ -1742,7 +1747,10 @@ window.labDocAns=function(i){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=i===i
      can never be stuck with no way on. */
   if(ok){window.__docAdvance=adv;setTimeout(adv,7000)}
   else if(!window.__apPick){window.__docAdvance=adv;setTimeout(adv,docReadMs())}
-  else{setTimeout(adv,90000)}}};
+  /* a wrong answer with the sheet keeps the long backstop, and it is armed too: a card that does
+     nothing when he presses it is the bug he reported. The sheet's own buttons still take their
+     taps first, because the listener above ignores anything inside a button. */
+  else{window.__docAdvance=adv;setTimeout(adv,90000)}}};
 window.labDocNext=function(){DR.k++;DR.lock=false;DR.sel=null;DR.stk=null;docStartQ();if(DR.k>=DR.q.length){DR.done=true;if(DR.pts/DR.q.length>=0.6)ach("docPass");if(DR.lid){const s=st(DR.lid),p=DR.ownN?Math.round((DR.ownPts||0)*100/DR.ownN):pct(DR.pts,DR.q.length);if(p>s.quizBest)s.quizBest=p;s.quizAtt++}save()}else{DR.rs=(DR.wrun||0)>0?stkAny():stkPick(true);DR.say=LG.next((DR.streak||0)>=3);if((DR.streak||0)<3){DR.face=null;DR.melt=false;DR.glee=false}}render();window.scrollTo(0,0)};
 /* one Doctor round: the question order and the option order change every attempt, so a repeat cannot be
    answered from memory of "the right one was the second". A lecture's exam asks only that lecture's own
