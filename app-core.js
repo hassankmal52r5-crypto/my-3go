@@ -32,7 +32,7 @@ function applyManifest(m){
    without a new build. Any key the page knows but the manifest does not is kept at the end. */
 /* One drawn icon per subject, the way his faculty app does it: the card says what the subject is
    before you read the name. Keys match the subject keys, and a new subject falls back to cards. */
-const SUBJ_ICON={ct:"lab",bio:"heat",np:"bolt",photo:"zoom",tech:"timer",mri:"target"};
+const SUBJ_ICON={ct:"lab",bio:"heat",np:"bolt",photo:"zoom",tech:"timer",mri:"target",inst:"gear"};
 function subjKeys(){var o=(window.__SUBJORDER||[]).filter(function(k){return SUBJECTS[k]});
  Object.keys(SUBJECTS).forEach(function(k){if(o.indexOf(k)<0)o.push(k)});return o;}
 /* The page ships a bundled manifest so the first paint is right offline. This refetches the live one

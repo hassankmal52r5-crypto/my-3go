@@ -91,6 +91,9 @@ html[data-theme="night"] .subj.s-tech .stile{background:#332a15;border-color:rgb
 html[data-theme="night"] .subj.s-mri{background:linear-gradient(180deg,#2a1a10,#21150d)!important;border-color:rgba(249,115,22,.62);border-inline-start-color:#f97316;box-shadow:0 0 0 1px rgba(249,115,22,.30),0 0 34px rgba(249,115,22,.45),0 10px 30px rgba(12,4,32,.65)}
 html[data-theme="night"] .subj.s-mri h2{color:#fdba74;text-shadow:0 0 10px rgba(249,115,22,.85),0 0 28px rgba(249,115,22,.55)}
 html[data-theme="night"] .subj.s-mri .stile{background:#332013;border-color:rgba(249,115,22,.75);color:#fdba74;box-shadow:0 0 30px rgba(249,115,22,.85),0 0 62px rgba(249,115,22,.45),inset 0 0 14px rgba(249,115,22,.35)}
+html[data-theme="night"] .subj.s-inst{background:linear-gradient(180deg,#0a1a24,#08141c)!important;border-color:rgba(14,165,233,.62);border-inline-start-color:#0ea5e9;box-shadow:0 0 0 1px rgba(14,165,233,.30),0 0 34px rgba(14,165,233,.45),0 10px 30px rgba(12,4,32,.65)}
+html[data-theme="night"] .subj.s-inst h2{color:#7dd3fc;text-shadow:0 0 10px rgba(14,165,233,.85),0 0 28px rgba(14,165,233,.55)}
+html[data-theme="night"] .subj.s-inst .stile{background:#0b2231;border-color:rgba(14,165,233,.75);color:#7dd3fc;box-shadow:0 0 30px rgba(14,165,233,.85),0 0 62px rgba(14,165,233,.45),inset 0 0 14px rgba(14,165,233,.35)}
 html[data-theme="night"] .subj:active{filter:brightness(1.14) saturate(1.08)}
 /* ---- tour ---- */
 /* ---- dock ---- */
@@ -206,12 +209,14 @@ body[data-subj="np"]{--nA:20,184,166}
 body[data-subj="photo"]{--nA:244,63,94}
 body[data-subj="tech"]{--nA:245,158,11}
 body[data-subj="mri"]{--nA:249,115,22}
+body[data-subj="inst"]{--nA:14,165,233}
 .s-ct{--nA:99,102,241}
 .s-bio{--nA:139,92,246}
 .s-np{--nA:20,184,166}
 .s-photo{--nA:244,63,94}
 .s-tech{--nA:245,158,11}
 .s-mri{--nA:249,115,22}
+.s-inst{--nA:14,165,233}
 
 /* ---- night: the light is on ---- */
 html[data-theme="night"] body{background-image:radial-gradient(140% 72% at 50% -6%,rgba(var(--nA),.60) 0%,rgba(var(--nA),.22) 34%,rgba(13,10,32,0) 72%)}
@@ -584,6 +589,8 @@ html[data-theme="night"] .thmsw .knob .kmoon{display:inline}
 .subj.s-tech h2{color:#92400e}
 .subj.s-mri{background:linear-gradient(180deg,#fffaf5,#fff7ed)!important;border:1px solid #fed7aa;border-inline-start:4px solid #c2410c}
 .subj.s-mri h2{color:#9a3412}
+.subj.s-inst{background:linear-gradient(180deg,#f5fbff,#eff8ff)!important;border:1px solid #bae6fd;border-inline-start:4px solid #0369a1}
+.subj.s-inst h2{color:#075985}
 #hdr[data-subj="ct"]{background:linear-gradient(135deg,#4338ca,#312e81)}
 #hdr[data-subj="bio"]{background:linear-gradient(135deg,#7c3aed,#5b21b6)}
 #hdr[data-subj="np"]{background:linear-gradient(135deg,#0d9488,#0f766e)}
@@ -650,6 +657,7 @@ body[data-subj] .termdef{border-color:var(--sc-line)}
 .subj.s-photo .stile{background:#ffe4e6;border-color:#fecdd3;color:#be123c}
 .subj.s-tech .stile{background:#fef3c7;border-color:#fde68a;color:#b45309}
 .subj.s-mri .stile{background:#ffedd5;border-color:#fed7aa;color:#c2410c}
+.subj.s-inst .stile{background:#e0f2fe;border-color:#bae6fd;color:#0369a1}
 
 .tabs .ti{display:inline-flex;align-items:center;margin-right:5px}
 .tabs .ti .ic{width:16px;height:16px;vertical-align:0;stroke-width:1.7}
@@ -1446,7 +1454,7 @@ var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</scrip
 })();</script>
 <header id="hdr"></header>
 <div class="wrap" id="app"></div>
-<script src="app-core.js?v=13"></script>
+<script src="app-core.js?v=14"></script>
 <script src="app-features.js?v=13"></script>
 <script src="examnet.js?v=1" defer></script>
 <script src="bossdef.js?v=1"></script>
