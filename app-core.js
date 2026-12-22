@@ -176,6 +176,24 @@ window.goLec=goLec;
 function setTab(t){tab=t;qi=0;qscore=0;qmiss=[];qlock=false;fi=0;flipped=false;deck=null;deckMode="all";ri=0;rshown=false;rdeck=null;render();tabReveal()}
 window.setTab=setTab;
 
+/* The home screen's own subject blocks, drawn again for the profile sheet: same markup, same class,
+   same colour source (s-<subj>), same icon, same count. The profile does not get a second design -
+   if the home block changes colour or shape, this changes with it. */
+window.__pfBlocks=function(){
+ var out="";
+ var keys=subjKeys();
+ for(var i=0;i<keys.length;i++){
+  var subj=keys[i];
+  try{
+   var d=SUBJECTS[subj]||{name:subj,titles:[]}, nT=(d.titles||[]).length, done=0;
+   var L=[];try{L=builtLecs(subj)}catch(e){L=[]}
+   for(var j=0;j<L.length;j++){if(window.lecDone&&window.lecDone(L[j]))done++}
+   out+='<div class="card subj subjc s-'+subj+'" data-subj="'+subj+'">'
+    +'<span class="stile">'+ic(SUBJ_ICON[subj]||"cards")+'</span>'
+    +'<span class="stxt"><h2>'+(d.name||subj)+'</h2><div class="lec">'+done+' من '+(nT||L.length)+'</div></span></div>';
+  }catch(e){}
+ }
+ return out};
 function home(){
  headerHome();
  let h="";try{h=wrappedCard()}catch(e){h="";}

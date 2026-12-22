@@ -129,9 +129,9 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   var streak=0;try{streak=(window.__streak?window.__streak():0);if(!streak)streak=((S.chest&&S.chest.streak)||0)}catch(e){}
   var pic='<img class="pfimg pfbig" src="'+(p.pic||DEF_AV)+'" alt="">';
   ovOpen("profov",'<div class="fbar"><button class="fgear" onclick="ovClose(\'profov\');window.__settingsOpen()" aria-label="الإعدادات">'+ic('gear')+'</button><button class="fback" onclick="ovClose(\'profov\')" aria-label="رجوع">'+ic('back')+'</button></div>'+pic
-   +'<label class="setnav" style="justify-content:center;cursor:pointer"><span>اختار صورة</span><input type="file" accept="image/*" style="display:none" onchange="window.__profilePic(this)"></label>'
    +'<div class="setrow"><div><div class="sl">الاسم</div></div><div class="sv"><input id="pfN" type="text" oninput="window.__pfName(this.value)" value="'+(p.name||"").replace(/"/g,"&quot;")+'" placeholder="اسمك" style="font:700 14px/1 inherit;padding:9px 10px;border-radius:12px;border:1px solid rgba(124,58,237,.35);background:transparent;color:inherit;width:170px;text-align:right"></div></div>'
    +'<div class="setrow"><div><div class="sl">محاضرات خلصتها</div></div><div class="sv"><b>'+done+'</b></div></div>'
+   +'<div class="pfblocks">'+(window.__pfBlocks?window.__pfBlocks():'')+'</div>'
    +'<div class="setrow"><div><div class="sl">البوس</div><div class="sd">أسئلة غلطت فيها ولسه محتاجة مراجعة</div></div><div class="sv"><b>'+boss+'</b></div></div>'
    +'<div class="setrow"><div><div class="sl">ستريك الأيام</div></div><div class="sv"><span class="stfl">'+ic('flame')+'</span><b>'+streak+'</b></div></div>'
 );

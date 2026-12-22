@@ -4,12 +4,12 @@
   "sha256": "c92f1113354fcd6d5a0df39948255ab24ebf52cdde764d0ca1055d2a16d2a649"
  },
  "app-core.js": {
-  "v": "5",
-  "sha256": "13b30bf07a4df155d148078d908b727cf9746bc4676f6f672f0b7338ea2cfe01"
+  "v": "6",
+  "sha256": "c91dfeb000426071544155c827e0d45952d9806aef75e100b1a5f87815f60a2f"
  },
  "app-features.js": {
-  "v": "7",
-  "sha256": "d2e89a478d8264a11219f73caad92602ac38980806b0e2b39c2106488860111e"
+  "v": "8",
+  "sha256": "0302b188e34069e07bbbfb909d8596b5f82ab6f3875ffcb6910f511134fa6ef5"
  },
  "appextras.js": {
   "v": "9",
