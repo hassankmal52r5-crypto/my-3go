@@ -151,7 +151,7 @@ function verHtml(){var v=verText();if(!v)return '';
    }
   }catch(e){}
  }).catch(function(){});})();
-function headerHome(){ try{hdr.removeAttribute("data-subj");document.body.removeAttribute("data-subj")}catch(e){} hdr.innerHTML=`<div class="hrow"><h1>My 3go</h1><button class="setbtn pfp" type="button" onclick="window.__profileScreen()" aria-label="البروفايل">${window.__pfAvatar?window.__pfAvatar():ic('cards')}</button></div><p>${verHtml()}Semester 1 · Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span></p>`; }
+function headerHome(){ try{hdr.removeAttribute("data-subj");document.body.removeAttribute("data-subj")}catch(e){} hdr.innerHTML=`<div class="hrow"><h1>My 3go</h1><button class="setbtn pfp" type="button" onclick="window.__profileScreen()" aria-label="البروفايل">${window.__pfAvatar?window.__pfAvatar():'<img class="pfimg" src="avatar-default.jpg" alt="">'}</button></div><p>${verHtml()}Semester 1 · Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span></p>`; }
 function headerSubj(sid){ const d=DATA[sid]; const subj=sid.replace(/\d+$/,''); try{hdr.setAttribute("data-subj",subj);document.body.setAttribute("data-subj",subj)}catch(e){} const nsec=(d.sections||[]).length, nsl=Number(d.slides)>0?Number(d.slides):nsec; hdr.innerHTML=`<button class="back" onclick="goSubj('${subj}')">&#8592; Lectures</button><div class="hrow"><h1>${d.name}</h1></div><p style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0"><span style="min-width:0;overflow-wrap:anywhere">${d.lec}</span><span dir="rtl" class="hchip" style="flex:0 0 auto;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap">${nsl} سلايد · ${nsec} سكشن</span></p>`; }
 
 window.__BUILD=window.__BUILD||null;
@@ -1298,6 +1298,14 @@ function renderInner(){
 /* ---------- fun pack: streak, boss, wrapped ---------- */
 function dkey(d){d=d||new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
 function dback(n){const d=new Date();d.setDate(d.getDate()-n);return dkey(d)}
+/* The streak, counted off the per-day activity log rather than off any award: consecutive days with
+   an entry, ending today or yesterday. A day he studied is a fact in S.act; the chest that used to
+   count it is gone, so the log is the source. */
+window.__streak=function(){try{const a=S.act||{},pad=function(n){return (n<10?"0":"")+n};
+ const key=function(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+ let n=0,d=new Date(),miss=0;for(let g=0;g<400;g++){if(a[key(d)]){n++;d.setDate(d.getDate()-1)}
+  else if(!miss){miss=1;d.setDate(d.getDate()-1)}else break}
+ return n}catch(e){return 0}};
 function actDay(){if(!S.act)S.act={};const k=dkey();if(!S.act[k])S.act[k]={q:0,c:0,f:0,r:0,b:0,l:{}};return S.act[k]}
 function logAct(kind,ok,lid){const a=actDay();if(kind==="q"){a.q++;if(ok)a.c++}else a[kind]=(a[kind]||0)+1;if(lid){a.l[lid]=(a.l[lid]||0)+1}save()}
 function weekStats(){
@@ -2155,20 +2163,44 @@ function tbBuildable(lid,pool){
 /* A round must open with at least TB_MIN questions, and every question in it is one of the lecture's
    own cards: a Boss round never borrows a question from another lecture, however short that leaves
    the round. */
-window.labTbBoss=function(lid){if((st(lid).quizBest||0)<TB_OPEN)return;const sj=lid.replace(/\d+$/,"");const pool=tbSubjPool(sj);
+window.labTbBoss=function(lid){if((window.__lecBest?window.__lecBest(lid):(st(lid).quizBest||0))<TB_OPEN)return;const sj=lid.replace(/\d+$/,"");const pool=tbSubjPool(sj);
  const mine=tbBuildable(lid,pool).slice();
  const picked=tbPickW(mine.map(function(c){return {c:c,w:1}}),TB_N).map(function(c){return c});
  const items=picked.map(c=>tbMake(c,pool)).filter(Boolean);
  TB={boss:1,lid:lid,it:items,k:0,score:0,ans:null,done:false,short:items.length<TB_MIN};render();window.scrollTo(0,0)};
 function tbZ(){const z=Z2();if(!z.tbp)z.tbp={};if(!z.tbg)z.tbg={};return z}
 function tbAct(l){const s=st(l);return !!(s.quizAtt>0||(s.read&&s.read.length)||Object.keys(s.flash||{}).length||Object.keys(s.recall||{}).length)}
-function tbMig(){const z=tbZ();if(z.rst1&&!z.rst2){z.rst2=1;z.tbpOld=z.tbp||{};z.tbp={};save();return}if(z.rst1)return;z.rst2=1;z.rst1=1;z.tbg={};z.tbp={};
-  Object.keys(S).forEach(k=>{const o=S[k];if(o&&typeof o==="object"&&typeof o.quizBest==="number"&&o.quizBest>=85){o.quizBestOld=o.quizBest;o.quizBest=0}});save()}
-window.__bossOK=function(l){tbMig();return !!tbZ().tbp[l]};
+/* The one-time Boss reset, made safe.
+
+   What it was: on the first device load it emptied the Boss map and set every lecture's quizBest to
+   0 (keeping a copy in quizBestOld), and it kept no copy of the map it deleted. Every "finished"
+   reading came from quizBest, so a phone that ran it lost the number behind its own progress, and
+   there was no second run to blame it on.
+
+   What it is now: versioned, backed up before it touches anything, idempotent, and it no longer
+   zeroes a score at all. The Boss map is what the rebuilt Boss invalidated, so the map is what
+   resets; a score he earned is not the migration's to delete. A device that already ran the old
+   version has rst1 set: it is marked current and nothing is touched again. A device that has never
+   run it gets the Boss reset, with the old map kept in tbpOld. Either way the backup it writes first
+   holds the scores and maps exactly as they were, so a migration can never again be the only copy. */
+const TB_MIG_V=2;
+function tbMig(){const z=tbZ();
+ if((z.migV||0)>=TB_MIG_V)return;
+ const bak={v:TB_MIG_V,at:new Date().toISOString(),tbp:z.tbp||{},tbg:z.tbg||{},scores:{}};
+ Object.keys(S).forEach(function(k){const o=S[k];if(o&&typeof o==="object"&&typeof o.quizBest==="number")bak.scores[k]={quizBest:o.quizBest,quizBestOld:o.quizBestOld,quizAtt:o.quizAtt||0}});
+ try{z.migBak=z.migBak||[];z.migBak.push(bak);if(z.migBak.length>3)z.migBak=z.migBak.slice(-3)}catch(e){}
+ if(!z.rst1){z.tbpOld=z.tbp||{};z.tbg={};z.tbp={};z.rst1=1;z.rst2=1}
+ else if(!z.rst2){z.tbpOld=z.tbp||{};z.tbp={};z.rst2=1}
+ z.migV=TB_MIG_V;save()}
+/* A Boss pass is a recorded fact: the live map, or the map the migration set aside. */
+window.__bossOK=function(l){tbMig();const z=tbZ();return !!(z.tbp[l]||(z.tbpOld&&z.tbpOld[l]))};
+/* The best score a lecture actually has, from what the store still holds. The migration that zeroed
+   quizBest kept the old best in quizBestOld, so a lecture he passed before it is still evidence. */
+window.__lecBest=function(l){try{const s=st(l);return Math.max(s.quizBest||0,s.quizBestOld||0)}catch(e){return 0}};
 try{tbMig()}catch(e){}
 window.labLecTb=function(lid){
  if(TB&&TB.boss&&TB.lid===lid)return tbView();
- const z=tbZ();window.__bossOK(lid);const s=st(lid),q=s.quizBest||0,got=!!z.tbp[lid],old=false;
+ const z=tbZ();const bp=window.__bossOK(lid);const s=st(lid),q=window.__lecBest?window.__lecBest(lid):(s.quizBest||0),got=bp,old=!bp&&(s.quizBestOld||0)>=TB_OPEN;
  const forgot=Object.keys(z.tbw||{}).filter(k=>k.split("|")[0]===lid&&z.tbw[k]>0).length;
  const L=builtLecs(lid.replace(/\d+$/,"")),nx=L[L.indexOf(lid)+1];
  const _pool=tbSubjPool(lid.replace(/\d+$/,""));
@@ -2256,7 +2288,13 @@ setTimeout(planCardLast,400);
 /* ===== lecture lock: lectures open in order per subject ===== */
 (function(){
  const NEED=85;window.flameTap=function(n,el){try{el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");setTimeout(function(){el.classList.remove("pop")},600)}catch(e){}window.__lkt&&window.__lkt("🔥 ستريك "+n+(n>1?" محاضرات":" محاضرة")+" ورا بعض بامتحان 85% أو أكتر. كل محاضرة جديدة بتخلصها بتكبّر النار!")};
- function doneL(l){return !!(DATA[l]&&(st(l).quizBest||0)>=NEED&&(window.__bossOK?window.__bossOK(l):true))}
+/* Finished is computed from evidence every time it is asked, so no removed surface can stop it:
+     best score >= NEED, from quizBest or the quizBestOld the migration set aside, and a Boss pass -
+     or, for a lecture whose Boss map the same migration wiped, a pre-migration passing score, which
+     only exists because he had already passed the lecture under the old rule. */
+ function doneL(l){if(!DATA[l])return false;const b=window.__lecBest?window.__lecBest(l):(st(l).quizBest||0);
+  if(b<NEED)return false;if(window.__bossOK&&window.__bossOK(l))return true;
+  return !!((st(l).quizBestOld||0)>=NEED)}
  function seq(l){const m=/^([a-z]+)\d+$/.exec(l);return m?builtLecs(m[1]):[]}
  window.lecDone=doneL;
  window.lecLocked=function(l){if(S.unlockAll)return false;const L=seq(l),i=L.indexOf(l);return i>0&&!doneL(L[i-1])};

@@ -114,19 +114,26 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   r.readAsText(f);
  };
  window.__pfGet=function(){try{return JSON.parse(localStorage.getItem("my3go.profile")||"{}")}catch(e){return {}}};
- window.__pfAvatar=function(){var p=window.__pfGet();if(p.pic)return '<img src="'+p.pic+'" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block">';return ic('cards')};
+ var DEF_AV='avatar-default.jpg';
+ window.__pfAvatar=function(){var p=window.__pfGet();var src=p.pic||DEF_AV;
+  return '<img class="pfimg" src="'+src+'" alt="" onerror="this.style.display=\'none\'">'};
  window.__profileScreen=function(){
   var p={};try{p=JSON.parse(localStorage.getItem("my3go.profile")||"{}")}catch(e){}
-  var done=0;try{var L=lids();L.forEach(function(l){if(window.lecDone(l))done++})}catch(e){}
+  /* The count is computed here, from the lectures the app knows and the one derived rule for
+     "finished". It used to call lids(), which lives inside the Radi-dex block's own closure: the call
+     threw, the catch swallowed it, and the profile printed 0 for every device no matter what he had
+     finished. Nothing outside this block owns this number. */
+  var done=0;try{var L=Object.keys(DATA||{}).filter(function(l){return /^[a-z]+\d+$/.test(l)});
+   L.forEach(function(l){if(window.lecDone(l))done++})}catch(e){}
   var boss=0;try{boss=(window.bossStat?window.bossStat().n:0)}catch(e){}
-  var streak=0;try{streak=(S.streak||0)}catch(e){}
-  var pic=p.pic?'<img src="'+p.pic+'" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 10px">':'<div style="width:96px;height:96px;border-radius:50%;background:rgba(124,58,237,.15);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;color:#7c3aed">'+ic('cards')+'</div>';
+  var streak=0;try{streak=(window.__streak?window.__streak():0);if(!streak)streak=((S.chest&&S.chest.streak)||0)}catch(e){}
+  var pic='<img class="pfimg pfbig" src="'+(p.pic||DEF_AV)+'" alt="">';
   ovOpen("profov",'<div class="fbar"><button class="fgear" onclick="ovClose(\'profov\');window.__settingsOpen()" aria-label="الإعدادات">'+ic('gear')+'</button><button class="fback" onclick="ovClose(\'profov\')" aria-label="رجوع">'+ic('back')+'</button></div>'+pic
    +'<label class="setnav" style="justify-content:center;cursor:pointer"><span>اختار صورة</span><input type="file" accept="image/*" style="display:none" onchange="window.__profilePic(this)"></label>'
    +'<div class="setrow"><div><div class="sl">الاسم</div></div><div class="sv"><input id="pfN" type="text" value="'+(p.name||"").replace(/"/g,"&quot;")+'" placeholder="اسمك" style="font:700 14px/1 inherit;padding:9px 10px;border-radius:12px;border:1px solid rgba(124,58,237,.35);background:transparent;color:inherit;width:170px;text-align:right"></div></div>'
    +'<div class="setrow"><div><div class="sl">محاضرات خلصتها</div></div><div class="sv"><b>'+done+'</b></div></div>'
-   +'<div class="setrow"><div><div class="sl">البوس</div><div class="sd">أخطاء مسجّلة</div></div><div class="sv"><b>'+boss+'</b></div></div>'
-   +'<div class="setrow"><div><div class="sl">ستريك الأيام</div></div><div class="sv"><b>'+streak+'</b></div></div>'
+   +'<div class="setrow"><div><div class="sl">البوس</div><div class="sd">أسئلة غلطت فيها ولسه محتاجة مراجعة</div></div><div class="sv"><b>'+boss+'</b></div></div>'
+   +'<div class="setrow"><div><div class="sl">ستريك الأيام</div></div><div class="sv"><span class="stfl">'+ic('flame')+'</span><b>'+streak+'</b></div></div>'
    +'<div class="setfoot"><button class="fb" onclick="window.__profileSave()">حفظ</button></div>');
  };
  window.__profileSave=function(){

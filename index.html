@@ -1165,6 +1165,24 @@ html.gate-wait #hdr,html.gate-wait #app{visibility:hidden}
 .hrow .setbtn{flex-shrink:0;margin-inline-start:auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0}
 .hrow .setbtn .gearc{font-size:17px;line-height:1;display:block}
 .hrow .setbtn svg{width:19px;height:19px}
+
+/* ---- every sheet reads the theme, in both modes ---- */
+html[data-theme="night"] .fcard{background:#1b1533;color:#e8e3ff;border-color:rgba(139,92,246,.45)}
+html[data-theme="night"] .fcard h3{color:#f3eeff}
+html[data-theme="night"] .setrow{border-bottom-color:rgba(196,181,253,.22)}
+html[data-theme="night"] .setrow .sd,html[data-theme="night"] .setnav .sd{color:#b9b1dd}
+html[data-theme="night"] .setnav{background:#241a4d;color:#e6e0ff;border-color:rgba(139,92,246,.5)}
+html[data-theme="night"] .setnav:active{background:#2c2158}
+html[data-theme="night"] .setrow input,html[data-theme="night"] .setnav input{background:#120e26;color:#e8e3ff;border-color:rgba(139,92,246,.55)}
+html[data-theme="day"] .setrow input,html[data-theme="day"] .setnav input{background:#fff;color:#2b2350;border-color:rgba(124,58,237,.28)}
+.pfimg{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.stfl{display:inline-flex;align-items:center;margin-inline-end:5px;color:#f97316}
+.stfl svg{width:15px;height:15px;display:block}
+.pfbig{width:96px;height:96px;margin:0 auto 10px;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+html[data-theme="day"] .pfbig{box-shadow:0 0 0 2px rgba(76,29,149,.18)}
+.hrow .setbtn.pfp{box-shadow:0 0 0 1px rgba(255,255,255,.45)}
+html[data-theme="day"] .hrow .setbtn.pfp{box-shadow:0 0 0 1px rgba(76,29,149,.22)}
+
 .subj{position:relative}
 .exlock{opacity:.66}
 .exlk{position:absolute;top:7px;left:7px;color:#f59e0b;display:flex;opacity:.95}

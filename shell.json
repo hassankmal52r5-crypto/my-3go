@@ -1,5 +1,5 @@
 {
- "build": "2026-12-22T0824",
+ "build": "2026-12-22T0828",
  "files": [
   "index.html",
   "sw.js",
@@ -9,6 +9,8 @@
   "access.js",
   "sc.js",
   "lec/loader.js",
+  "app-core.js",
+  "app-features.js",
   "bossdef.js",
   "figs.js",
   "stickers.js",

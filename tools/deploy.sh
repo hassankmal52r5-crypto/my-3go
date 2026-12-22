@@ -106,6 +106,10 @@ gate "node tools/gate_stamp.js" node tools/gate_stamp.js --expect "$STAMP"
 # without it exiting 0.
 gate "node tools/gate_render_check.js" node tools/gate_render_check.js
 
+# 3d. the full gate: every lecture opens in both themes, the counts, every reachable screen, no
+#     console exception, and the stamp reads what the server serves. Nothing publishes without it.
+gate "python3 tools/gate_full.py" python3 tools/gate_full.py --dir .
+
 # 4. commit and push, only now
 CURRENT="git commit"
 git add -A
