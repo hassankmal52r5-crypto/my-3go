@@ -57,11 +57,16 @@ window.__achBanner=function(a){
      :'<path d="M7.2 4.6h9.6v4.2a4.8 4.8 0 0 1-9.6 0z"/><path d="M7.2 5.6H4.6v1.6a3 3 0 0 0 3 3M16.8 5.6h2.6v1.6a3 3 0 0 1-3 3"/><path d="M12 13.6v3.2M8.6 20.4h6.8"/>')+'</svg>';
   var label=a.kind==="five"?"خلصت 5 محاضرات":a.kind==="half"?"خلصت نص المادة":"خلصت المادة كلها";
   var b=document.createElement("div");b.id="achbn";
-  b.style.cssText="position:fixed;left:12px;right:12px;top:64px;z-index:900;display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:16px;background:linear-gradient(180deg,rgba(124,58,237,.97),rgba(91,33,182,.97));box-shadow:0 8px 26px -8px rgba(124,58,237,.85);color:#fbf7ff;transform:translateY(-14px);opacity:0;transition:opacity .35s,transform .35s";
-  b.innerHTML='<span style="display:flex;width:38px;height:38px;border-radius:12px;align-items:center;justify-content:center;background:rgba(255,255,255,.18)">'+ic+'</span>'
-   +'<div style="flex:1"><div style="font:800 13.5px/1.2 inherit">إنجاز جديد</div><div style="font:600 12.5px/1.3 inherit;opacity:.95">'+label+' · '+a.name+'</div></div>'
-   +'<span style="font:700 11px/1 inherit;opacity:.85">قاعة المشاهير ›</span>';
-  b.onclick=function(){try{b.remove();window.__hallScreen()}catch(e){}};
+  b.style.cssText="position:fixed;left:12px;right:12px;top:58px;z-index:900;display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:15px;background:linear-gradient(180deg,rgba(124,58,237,.97),rgba(91,33,182,.97));box-shadow:0 8px 26px -8px rgba(124,58,237,.85);color:#fbf7ff;transform:translateY(-14px);opacity:0;transition:opacity .35s,transform .35s";
+  /* One row, so it cannot sit on the tabs or the card. The label never wraps, and the subject name
+     follows it on the same line rather than breaking across two: a name broken mid-way reads as a
+     typo. The way into the hall is the chevron on its own, a real tap target, not the tail of a
+     sentence. */
+  b.innerHTML='<span style="display:flex;width:32px;height:32px;border-radius:10px;align-items:center;justify-content:center;background:rgba(255,255,255,.18);flex:0 0 auto">'+ic+'</span>'
+   +'<span style="flex:1;min-width:0;font:700 12.5px/1.25 inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+label+' · '+a.name+'</span>'
+   +'<button id="achbnGo" type="button" aria-label="قاعة المشاهير" style="flex:0 0 auto;width:34px;height:34px;border-radius:11px;border:0;background:rgba(255,255,255,.18);color:#fbf7ff;font:700 17px/1 inherit">›</button>';
+  var go=b.querySelector("#achbnGo");
+  if(go)go.onclick=function(ev){try{if(ev&&ev.stopPropagation)ev.stopPropagation();b.remove();window.__hallScreen()}catch(e){}};
   document.body.appendChild(b);
   setTimeout(function(){b.style.opacity="1";b.style.transform="translateY(0)"},30);
   setTimeout(function(){b.style.opacity="0";b.style.transform="translateY(-14px)";setTimeout(function(){b.remove()},400)},4200);
@@ -69,6 +74,9 @@ window.__achBanner=function(a){
 };
 
 window.__hallScreen=function(){
+ /* the banner is what opened the hall, so opening the hall dismisses it: it must never sit on top of
+    the thing it just opened */
+ try{var bn=document.getElementById("achbn");if(bn)bn.remove()}catch(e){}
  var list=window.__achList();
  var ic=function(k,on){var p=k==="five"?'<rect x="3.2" y="7.4" width="12.6" height="12.4" rx="2.4"/><path d="M7.6 7.4V5.6a2.4 2.4 0 0 1 2.4-2.4h8.4a2.4 2.4 0 0 1 2.4 2.4v8.4a2.4 2.4 0 0 1-2.4 2.4h-1.8"/><path d="M6.8 13.6l2 2 3.6-3.8"/>'
   :k==="half"?'<circle cx="12" cy="12" r="8.4"/><path d="M12 3.6a8.4 8.4 0 0 1 0 16.8z" fill="currentColor" stroke="none"/>'
