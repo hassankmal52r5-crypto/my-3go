@@ -1240,7 +1240,15 @@
 
   /* {{...}} marks a run that must keep its own left-to-right order inside an Arabic line:
      numbers, ranges and latin terms. Everything else is plain text. */
-  function rich(t) {
+  /* An RTL line holding a Latin title puts that title against the Arabic word before it and strands
+   the colon between the two. Each run of Latin text is wrapped in a bdi set to ltr, so it reads
+   left to right on its own and the Arabic around it keeps its own order. */
+function ltrTitle(t) {
+  return String(t == null ? "" : t).replace(/[A-Za-z][A-Za-z0-9 .&\/+\-()']*[A-Za-z0-9)]/g, function (m) {
+    return '<bdi dir="ltr">' + m + "</bdi>";
+  });
+}
+function rich(t) {
     return esc(t)
       .replace(/الـ /g, "الـ&nbsp;")   /* the article never gets stranded at the end of a line */
       .replace(/\n/g, "<br>")          /* one sentence per line: the data carries its own breaks */
@@ -1275,7 +1283,7 @@
     scrim.setAttribute("dir", "rtl");
     scrim.innerHTML =
       '<div class="rv-sheet" role="dialog" aria-modal="true" aria-label="مراجعة المحاضرة">' +
-        '<div class="rv-top"><button class="rv-x" type="button" aria-label="رجوع" id="rvX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div><div class="rv-kick">' + esc(sh.kicker) + "</div><h3>" + rich(sh.title) + '</h3><p class="rv-sub">' + esc(items.length + " نقاط مرتبة حسب وزنها في الامتحان") + "</p></div></div>" +
+        '<div class="rv-top"><button class="rv-x" type="button" aria-label="رجوع" id="rvX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div><div class="rv-kick">' + esc(sh.kicker) + "</div><h3>" + ltrTitle(rich(sh.title)) + '</h3><p class="rv-sub">' + esc(items.length + " نقاط مرتبة حسب وزنها في الامتحان") + "</p></div></div>" +
         '<div class="rv-body">' + bodyHtml(items) + "</div>" +
       "</div>";
     document.body.appendChild(scrim);
@@ -1344,8 +1352,13 @@
   }
 
   var queued = false;
+  /* The badge in the lecture list is app-core's, not this file's. app-core draws the strip he
+     approved and calls __rvOpen; this file used to append a second one of its own, so a finished
+     lecture would carry two. The sheet is what this file is for now: the badge stays where he
+     approved it and only one is ever drawn. */
   function decorate() {
     queued = false;
+    if (window.__rvBadgeOwnedByApp) return;
     var app = document.getElementById("app");
     if (!app) return;
     var cards = app.querySelectorAll("button[onclick]");

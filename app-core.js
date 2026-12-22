@@ -244,13 +244,21 @@ function rbSt(){S.rb=S.rb||{};return S.rb}
 function rbAnchor(lid){const r=rbSt();if(!r[lid]){r[lid]={a:Date.now(),n:0};save()}}
 function rbDue(lid){const r=rbSt()[lid];if(!r||r.n>=RB_IV.length)return false;return Date.now()>=r.a+RB_IV[r.n]*864e5}
 function rbDone(lid){const r=rbSt()[lid];if(!r||!rbDue(lid))return;r.n++;while(r.n<RB_IV.length&&Date.now()>=r.a+RB_IV[r.n]*864e5)r.n++;save()}
-function rbGo(lid,ev){ev.stopPropagation();goLec(lid,"recall")}
+/* The strip opens the review sheet, which is what he asked for and what the sheet in review.js is:
+   the lecture's numbered review points. If that file has not landed yet the tap still does something
+   useful and opens the lecture's Recall tab, so the strip is never a dead control. */
+function rbGo(lid,ev){if(ev){ev.stopPropagation();ev.preventDefault()}
+ if(typeof window.__rvOpen==="function"){window.__rvOpen(lid,ev);return}
+ goLec(lid,"recall")}
+window.rbGo=rbGo;
+/* The strip in the lecture list is this file's, so review.js must not draw a second one. */
+window.__rvBadgeOwnedByApp=1;
 /* The strip sits inside the card, and the card is itself a button, so the strip cannot be a second
    <button>: a button inside a button is invalid and the browser breaks the layout around it. What
    makes it pressable for a keyboard and a screen reader is the role, the tab stop and the keys
    handling the press - the same action the tap runs, on Enter or Space, with the card's own press
    kept out of the way. */
-function rbKey(ev,lid){if(ev.key==="Enter"||ev.key===" "||ev.key==="Spacebar"){ev.preventDefault();ev.stopPropagation();goLec(lid,"recall")}}
+function rbKey(ev,lid){if(ev.key==="Enter"||ev.key===" "||ev.key==="Spacebar"){ev.preventDefault();ev.stopPropagation();rbGo(lid,null)}}
 window.rbGo=rbGo;
 /* ===== share my plan: text only, nothing is sent anywhere ===== */
 function shPlanText(){
