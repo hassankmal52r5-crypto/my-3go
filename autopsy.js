@@ -1173,7 +1173,10 @@
           try {
             if (!ok) {
               /* __trapRec runs in the same tick, right after this, with the option he picked */
-              setTimeout(function () { fire(key, false, LASTPICK[key]); }, 0);
+              setTimeout(function () {
+                var go = function () { fire(key, false, LASTPICK[key]); };
+                if (window.__agHold) window.__agHold(key, go); else go();
+              }, 0);
             }
           } catch (e) {}
         }
