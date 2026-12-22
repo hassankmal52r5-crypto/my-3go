@@ -686,12 +686,22 @@ public final class MainActivity extends Activity {
         return "application/octet-stream";
     }
 
+    /* Back belongs to the page first: it steps up one screen and answers "true". Only when the page
+       says there is nothing above home does the press leave the app, so a screen the web view has no
+       history entry for can no longer drop the user out of the app. */
     @Override
     public void onBackPressed() {
+        if (web == null) { exitApp(); return; }
+        web.evaluateJavascript(
+            "(function(){try{return window.__m3goBack?window.__m3goBack():false}catch(e){return false}})()",
+            value -> { if (!"true".equals(value)) exitApp(); });
+    }
+
+    private void exitApp() {
         if (web != null && web.canGoBack()) {
             web.goBack();
         } else {
-            super.onBackPressed();
+            MainActivity.super.onBackPressed();
         }
     }
 }

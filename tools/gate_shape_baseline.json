@@ -1,0 +1,199 @@
+{
+ "ct1": [
+  "shape lecture missing figs,skipped",
+  "shape flashcard missing sec"
+ ],
+ "ct2": [
+  "shape lecture missing figs,skipped",
+  "shape flashcard missing sec"
+ ],
+ "ct3": [
+  "shape lecture missing figs,skipped",
+  "shape flashcard missing sec"
+ ],
+ "ct4": [
+  "shape lecture missing short",
+  "shape flashcard missing sec"
+ ],
+ "ct5": [
+  "shape lecture missing short,figs",
+  "shape flashcard missing sec"
+ ],
+ "bio1": [
+  "shape lecture missing figs,skipped"
+ ],
+ "bio2": [
+  "shape lecture missing figs,skipped"
+ ],
+ "bio3": [
+  "shape lecture missing skipped"
+ ],
+ "bio4": [
+  "shape lecture missing figs,skipped"
+ ],
+ "bio5": [
+  "shape lecture missing short,figs,skipped"
+ ],
+ "np11": [
+  "shape lecture missing figs,skipped"
+ ],
+ "photo1": [
+  "shape lecture missing figs",
+  "shape section missing figs"
+ ],
+ "photo2": [
+  "shape lecture missing figs",
+  "shape section missing figs"
+ ],
+ "photo3": [
+  "shape lecture missing figs",
+  "shape section missing figs"
+ ],
+ "photo4": [
+  "shape lecture missing figs",
+  "shape section missing figs"
+ ],
+ "photo5": [
+  "shape lecture missing figs",
+  "shape section missing figs"
+ ],
+ "photo6": [
+  "shape lecture missing figs",
+  "shape section missing figs"
+ ],
+ "photo7": [
+  "shape lecture missing figs",
+  "shape section missing figs"
+ ],
+ "photo8": [
+  "shape lecture missing figs",
+  "shape section missing figs",
+  "shape flashcard missing sec",
+  "shape recall card missing sec",
+  "shape note missing sec"
+ ],
+ "photo9": [
+  "shape lecture missing figs"
+ ],
+ "photo10": [
+  "shape lecture missing figs",
+  "shape section missing figs"
+ ],
+ "photo11": [
+  "shape lecture missing figs",
+  "shape section missing figs",
+  "shape flashcard missing sec",
+  "shape recall card missing sec",
+  "shape note missing sec"
+ ],
+ "photo12": [
+  "shape lecture missing figs",
+  "shape section missing figs"
+ ],
+ "tech1": [
+  "shape lecture missing figs"
+ ],
+ "tech3": [
+  "shape lecture missing figs"
+ ],
+ "tech4": [
+  "shape lecture missing figs"
+ ],
+ "tech5": [
+  "shape lecture missing figs"
+ ],
+ "tech7": [
+  "shape lecture missing figs"
+ ],
+ "tech9": [
+  "shape lecture missing figs"
+ ],
+ "tech10": [
+  "shape section missing terms"
+ ],
+ "tech11": [
+  "shape lecture missing figs",
+  "shape section missing figs"
+ ],
+ "tech12": [
+  "shape lecture missing figs",
+  "shape section missing figs"
+ ],
+ "tech13": [
+  "shape section missing figs"
+ ],
+ "tech14": [
+  "shape lecture missing figs",
+  "shape section missing figs"
+ ],
+ "tech15": [
+  "shape lecture missing figs"
+ ],
+ "tech16": [
+  "shape lecture missing figs",
+  "shape quiz item missing wx"
+ ],
+ "tech17": [
+  "shape lecture missing figs",
+  "shape quiz item missing wx"
+ ],
+ "tech18": [
+  "shape lecture missing figs",
+  "shape quiz item missing wx"
+ ],
+ "tech19": [
+  "shape lecture missing figs",
+  "shape quiz item missing wx"
+ ],
+ "mri1": [
+  "shape lecture missing short,figs,skipped"
+ ],
+ "mri2": [
+  "shape lecture missing short,figs",
+  "shape flashcard missing f,b,sec",
+  "shape recall card missing sec",
+  "shape note missing sec"
+ ],
+ "inst1": [
+  "shape lecture missing short,figs",
+  "shape flashcard missing f,b,sec",
+  "shape recall card missing sec",
+  "shape note missing sec"
+ ],
+ "inst2": [
+  "shape lecture missing short,figs",
+  "shape flashcard missing f,b,sec",
+  "shape recall card missing sec",
+  "shape note missing sec"
+ ],
+ "inst3": [
+  "shape lecture missing short,figs"
+ ],
+ "inst4": [
+  "shape lecture missing short,figs",
+  "shape flashcard missing f,b,sec",
+  "shape recall card missing sec",
+  "shape note missing sec"
+ ],
+ "inst5": [
+  "shape lecture missing short,figs",
+  "shape flashcard missing f,b,sec",
+  "shape recall card missing sec",
+  "shape note missing sec"
+ ],
+ "mri3": [
+  "shape lecture missing short,figs"
+ ],
+ "mri4": [
+  "shape lecture missing short,figs",
+  "shape flashcard missing f,b,sec",
+  "shape recall card missing sec",
+  "shape note missing sec"
+ ],
+ "mri5": [
+  "shape lecture missing short,figs",
+  "shape flashcard missing f,b,sec",
+  "shape recall card missing sec",
+  "shape note missing sec"
+ ]
+}

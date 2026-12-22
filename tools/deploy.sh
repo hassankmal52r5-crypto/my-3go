@@ -83,6 +83,7 @@ gate "python3 tools/check_figs.py" python3 tools/check_figs.py
 gate "node tools/gate_edges.js" node tools/gate_edges.js
 gate "node tools/gate_pics.js" node tools/gate_pics.js
 gate "python3 tools/gate_lectures.py" python3 tools/gate_lectures.py ${LEC_ARGS[@]+"${LEC_ARGS[@]}"}
+gate "node tools/gate_shape.js" node tools/gate_shape.js
 
 # 2b. the manifest's own record of each lecture (bytes and content hash) recomputed from the files
 #     being shipped: a patched lecture whose entry kept its old size and hash describes a file that

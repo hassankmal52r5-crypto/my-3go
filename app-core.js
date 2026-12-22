@@ -987,7 +987,28 @@ function svgZ(d){if(!fullV)return;fullV.z=Math.max(1,Math.min(3,fullV.z+d*0.5));
     overlay to pan it against. fullV.base is set only by openSvgNode. */
  const base=fullV.base||620; i.style.width=(fullV.z*base)+"px";}
 function killFull(){if(!fullV)return;if(fullV.V)fullV.V.destroy();fullV.o.remove();fullV=null;window.__vfull=0}
-window.addEventListener("popstate",killFull);
+/* One press of Android's back: the app steps up a level instead of leaving it. A figure closes, an
+   overlay closes, a lecture goes to its subject, a subject goes home - and home is the only screen
+   where a press leaves the app. Native asks this first (MainActivity.onBackPressed); the browser's
+   own back runs the same ladder through popstate, and a sentinel entry keeps the page in the app. */
+function backLadder(){
+ try{
+  if(fullV){killFull();return true}
+  const ovs=document.querySelectorAll(".fov");
+  if(ovs.length){if(window.ovClose)window.ovClose(ovs[ovs.length-1].id);else ovs[ovs.length-1].remove();return true}
+  if(cur){
+   if(cur.indexOf("subj:")===0){goHome();return true}
+   for(const k in SUBJECTS){if(builtLecs(k).indexOf(cur)>=0){goSubj(k);return true}}
+   goHome();return true;
+  }
+  return false;              /* home: nothing left inside the app */
+ }catch(e){return false}
+}
+window.__m3goBack=backLadder;
+try{history.replaceState({m3go:1},"");history.pushState({m3go:1},"")}catch(e){}
+window.addEventListener("popstate",function(){
+ if(backLadder()){try{history.pushState({m3go:1},"")}catch(e){}}
+});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeFull()});
 window.openFull=openFull;window.closeFull=closeFull;
 function initViewers(){
@@ -1689,10 +1710,13 @@ function totals(){const L=S.lab||{},srs=L.srs||{};let c=0;const subs={};Object.k
     print two different numbers for the same thing. */
  const chest=(S.chest&&S.chest.xp)||0;
  return{c:c,xp:c+z.xp+chest,best:b,subs:Object.keys(subs).length}}
+/* The subject count is read, never typed: a badge that says five while the app has seven is a
+   badge that can never be earned. */
+function subjTotal(){try{return (window.__SUBJORDER&&window.__SUBJORDER.length)||Object.keys(SUBJECTS).length||0}catch(e){return 0}}
 const BADGES=[
  ["أول 10 صح","10 إجابات صح",t=>t.c>=10],["100 إجابة صح","100 إجابة صح",t=>t.c>=100],["500 إجابة صح","500 إجابة صح",t=>t.c>=500],
  ["⚡ 10 في دقيقة","10 صح في تحدي الـ60 ثانية",t=>t.best>=10],["🚀 20 في دقيقة","20 صح في تحدي الـ60 ثانية",t=>t.best>=20],
- ["كل المواد","جاوب في المواد الخمسة",t=>t.subs>=5],
+ ["كل المواد",()=>"جاوب في كل المواد ("+subjTotal()+")",t=>t.subs>=subjTotal()],
  ["📝 خلصت امتحان","امتحان تجريبي كامل",t=>Z2().ach.mock>=1],["🎯 امتحان 80%+","درجة 80% أو أكتر في امتحان تجريبي",t=>Z2().ach.mock80>=1],
  ["🕵️ مناظرة نضيفة","10/10 في مناظرة الغلطة",t=>Z2().ach.errPerfect>=1],["👨‍⚕️ عدّيت الدكتور","عدّيت امتحان الدكتور الغاضب",t=>Z2().ach.docPass>=1]];
 /* the one number the chest and the level card both print */
@@ -1702,7 +1726,8 @@ function lvlCard(){
  const cur0=LV[li],nxt=LV[li+1],pc=nxt?Math.round((t.xp-cur0[0])/(nxt[0]-cur0[0])*100):100;
  let si=0;SPD.forEach((x,i)=>{if(t.best>=x[0])si=i});
  let h=`<div class="card lab-lvl"><h3 style="margin-top:0">${ic('medal')} مستواك وأوسمتك</h3><div class="lvbig"><b>المستوى ${li+1}</b> · ${cur0[1]}</div><div class="small" dir="rtl" style="margin:2px 0 6px">${cur0[2]}</div><div class="bar"><div style="width:${pc}%"></div></div><div class="small" dir="rtl">${t.xp} نقطة${nxt?" · باقي "+(nxt[0]-t.xp)+" على "+nxt[1]:" · وصلت لآخر مستوى"}</div><div class="small" dir="rtl" style="margin-top:6px">مستوى السرعة: <b>${SPD[si][1]}</b> (أفضل تحدي 60 ثانية: ${t.best})</div><div class="small" dir="rtl" style="margin-top:4px">النقط = إجاباتك الصح + نقط الألعاب. الأوسمة بتتفتح لوحدها.</div><div class="bgrid">`;
- BADGES.forEach(b=>{const on=b[2](t);h+=`<div class="badge ${on?"on":""}" title="${b[1]}"><b>${b[0]}</b><span>${on?"✅":b[1]}</span></div>`});
+ BADGES.forEach(b=>{const on=b[2](t);const why=(typeof b[1]==="function"?b[1]():b[1]);
+  h+=`<div class="badge ${on?"on":""}" title="${why}"><b>${b[0]}</b><span>${on?"✅":why}</span></div>`});
  return h+`</div></div>`}
 /* ===== angry doctor (#7) ===== */
 const LINES={
