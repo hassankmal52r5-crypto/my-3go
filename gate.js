@@ -255,7 +255,8 @@
       }
       h += '<div class="fb ' + (ok ? "ok" : "bad") + '">' + (ok ? icon("check") + " صح" : (G.sel < 0 ? icon("refresh") + " خلص الوقت" : icon("cross") + " غلط")) +
         (why ? '<span class="ar" dir="auto">' + esc(why) + "</span>" : "") + "</div>" +
-        '<button class="btn" onclick="__GATE.next()">' + (G.k >= G.qs.length - 1 ? "النتيجة" : "التالي") + "</button>";
+        '';
+      if (window.__tapAdv) window.__tapAdv.set(__GATE.next);
     } else {
       h += '<div class="small" dir="rtl" style="text-align:right;margin-top:10px">اختار إجابة واحدة. لو الوقت خلص بتتحسب غلط والباقي بيكمّل.</div>';
     }

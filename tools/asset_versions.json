@@ -8,8 +8,8 @@
   "sha256": "391f2c746d710971007800b382302f04da7b6f15a44fee5e0152ade921d6697b"
  },
  "app-core.js": {
-  "v": "35",
-  "sha256": "663797fab8f1ae216554739876acc76839bdb9075c688666c25658356ccb3bcf"
+  "v": "36",
+  "sha256": "27c8f51aaf592e4008c25d344f443fdc0a292b64c2fa213c389691944396accf"
  },
  "app-features.js": {
   "v": "13",
@@ -28,8 +28,8 @@
   "sha256": "901f5aada475dee353e47008c768d46019752570830c52d99999d5589822708f"
  },
  "cumul.js": {
-  "v": "3",
-  "sha256": "743cc9a0d86ef360f61191020eccb77e128342cb7ac390413e1f9b3ca5c1a6cf"
+  "v": "4",
+  "sha256": "5de776efda9faa3d187274da04655379b4cc130b0ff581be02f4208d6400c122"
  },
  "examnet.js": {
   "v": "1",
@@ -64,8 +64,8 @@
   "sha256": "5a60e8b39904fc1d76724649f5389ab0bc07cbc614c0d11966463a71ecb3c897"
  },
  "gate.js": {
-  "v": "2",
-  "sha256": "a7b5a0c824ce075d9ceb8619ff25295f4afed96fae9cfddf7021e82a448d3392"
+  "v": "3",
+  "sha256": "f9c98b43b0322cdf4cc7652c9be0c1b82f9c645982a08eabcfc28e87c6907dcb"
  },
  "lbloverlay.js": {
   "v": "1",
@@ -106,6 +106,10 @@
  "tap.js": {
   "v": "1",
   "sha256": "b0f3c5165671f4be76173c011d6d95c39beedb4302f4e0456dd5d68bf2cc2e6d"
+ },
+ "tapadv.js": {
+  "v": "1",
+  "sha256": "139d54ed810905c1ce29c3d5e66bec69b50af559f2fa4b100d740065df283ed3"
  },
  "tapfig.js": {
   "v": "9",

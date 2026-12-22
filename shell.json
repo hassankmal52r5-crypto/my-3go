@@ -1,5 +1,5 @@
 {
- "build": "2026-12-23T0045",
+ "build": "2026-12-23T0100",
  "files": [
   "index.html",
   "sw.js",
@@ -25,6 +25,7 @@
   "figcaps.js",
   "planfix.js",
   "gate.js",
+  "tapadv.js",
   "review.js",
   "cumul.js",
   "newmodes.js",

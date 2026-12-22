@@ -417,7 +417,6 @@
         var why = (Array.isArray(q.wx) && q.wx[ord[chosen]]) ? pickLine(q.wx[ord[chosen]]) : (q.w || "");
         if (why) h += '<div class="cr-fb bad"><b>ليه إجابتك غلط</b><span class="cr-why">' + why + "</span></div>";
       }
-      h += '<button class="cr-btn" data-next="1">' + (s.i >= s.keys.length - 1 ? "النتيجة" : "التالي") + "</button>";
     }
     return h + "</div>";
   }
@@ -488,12 +487,13 @@
         paint();
       });
     }
-    var nx = w.querySelector("[data-next]");
-    if (nx) nx.addEventListener("click", function () {
+    /* his instruction: the next question comes by tapping the screen, not by a button */
+    var advance = function () {
       if (s.i >= s.keys.length - 1) { s.done = true; serve(s); }
       else { s.i++; }
       putSitting(s); paint();
-    });
+    };
+    if (window.__tapAdv) window.__tapAdv.set(advance);
     var ag = w.querySelector("[data-again]");
     if (ag) ag.addEventListener("click", function () {
       var ns = newSitting(s.subj);
