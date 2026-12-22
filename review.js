@@ -1105,7 +1105,10 @@
   function plan(sh) {
     var want = Math.round((sh.quiz || 0) / 2 + (sh.recall || 0) / 4);
     want = Math.max(6, Math.min(16, want));
-    var items = sh.items.slice().sort(function (a, b) { return (b.w || 0) - (a.w || 0); }).slice(0, want);
+    /* Every point the sheet carries is shown. The weight sort stays, so the heaviest lead, but
+       nothing is cut: the old slice kept only `want` of them and every one of the 54 sheets was
+       written longer than it rendered (633 written, 488 shown, 145 dropped). */
+    var items = sh.items.slice().sort(function (a, b) { return (b.w || 0) - (a.w || 0); });
     var big = Math.max(3, Math.round(items.length / 3));
     for (var i = 0; i < items.length; i++) items[i].big = i < big;
     return items;

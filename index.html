@@ -1613,7 +1613,7 @@ function figInk(){
     var x=c.getContext('2d');x.drawImage(im,0,0,w,h);
     var d=x.getImageData(0,0,w,h).data,sum=0,n=0;
     for(var p=0;p<d.length;p+=4){sum+=(0.2126*d[p]+0.7152*d[p+1]+0.0722*d[p+2])/255;n++}
-    if(n&&sum/n>0.82)im.classList.add("figwhite");
+    if(n&&sum/n>0.62)im.classList.add("figwhite");
    }catch(e){}
   }
   if(im.complete&&im.naturalWidth)go(); else im.addEventListener("load",go);
