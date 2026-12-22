@@ -1186,6 +1186,12 @@ html[data-theme="day"] .hrow .setbtn{background:rgba(76,29,149,.08);border-color
 html[data-theme="night"] .setnav{background:#241a4d;color:#ddd6fe;border-color:rgba(139,92,246,.48)}
 .setnav:active{filter:brightness(.96)}
 .setfoot{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.settap{cursor:pointer}
+.setdiv{width:1px;height:26px;background:rgba(124,58,237,.28);margin:0 10px}
+html[data-theme="night"] .setdiv{background:rgba(196,181,253,.35)}
+.setplus{width:26px;height:26px;border-radius:50%;background:rgba(124,58,237,.14);color:#7c3aed;display:flex;align-items:center;justify-content:center;font:800 17px/1 system-ui}
+html[data-theme="night"] .setplus{background:rgba(139,92,246,.25);color:#ddd6fe}
+.setx{border:0;background:none;color:#dc2626;display:flex;align-items:center;padding:4px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -3623,27 +3629,24 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
  var ON="my3go.exam.on";
  function on(){try{return localStorage.getItem(ON)==="1"}catch(e){return false}}
  window.__examOn=on;
- window.__examSet=function(v){try{localStorage.setItem(ON,v?"1":"0")}catch(e){}try{render()}catch(e){}try{window.__settingsOpen()}catch(e){}};
- function store(){S.lab=S.lab||{};S.lab.exam=S.lab.exam||{};S.lab.examSel=S.lab.examSel||{};return S.lab}
- function dateOf(s){try{return (store().exam||{})[s]||""}catch(e){return ""}}
- function selOf(s){try{var x=store().examSel;return x[s]===undefined?!!dateOf(s):!!x[s]}catch(e){return false}}
- window.__examDate=dateOf;window.__examSel=selOf;
+ function store(){S.lab=S.lab||{};if(!Array.isArray(S.lab.examList))S.lab.examList=[];return S.lab}
+ window.__examList=function(){return store().examList};
+ window.__examSet=function(v){try{localStorage.setItem(ON,v?"1":"0")}catch(e){}try{render()}catch(e){}try{window.__examScreen()}catch(e){}};
+ function entry(s){var L=store().examList;for(var i=0;i<L.length;i++)if(L[i].s===s)return L[i];return null}
+ window.__examAdd=function(s){var L=store().examList;if(entry(s))return;L.push({s:s,d:""});save();window.__examScreen()};
+ window.__examDel=function(s){var L=store().examList;store().examList=L.filter(function(x){return x.s!==s});save();try{render()}catch(e){}window.__examScreen()};
+ window.__examDateSet=function(s,v){var e=entry(s);if(!e)return;e.d=v||"";save();try{render()}catch(e){}window.__examScreen()};
  window.__examState=function(s){
   if(!on())return {state:"off"};
-  var d=dateOf(s);
-  if(!selOf(s)||!d)return {state:"locked",date:d};
-  var t=dkey();
+  var e=entry(s);if(!e)return {state:"off"};
+  var d=e.d,t=dkey();
+  if(!d)return {state:"locked",date:""};
   if(d>t){var n=Math.round((new Date(d+"T00:00:00")-new Date(t+"T00:00:00"))/864e5);return {state:"open",date:d,days:n}}
   return {state:"locked",date:d};
  };
- window.__examPick=function(s,v){var st=store();st.examSel[s]=v?1:0;save();try{window.__examSheet()}catch(e){}};
- window.__examDateSet=function(s,v){var st=store();st.exam[s]=v||"";if(v)st.examSel[s]=1;save();try{render()}catch(e){}try{window.__examSheet()}catch(e){}};
  window.__examLocked=function(s){
-  var d=dateOf(s),nm=(SUBJECTS[s]&&SUBJECTS[s].name)||s;
-  ovOpen("exov",'<h3>'+ic('lock')+' '+nm+'</h3>'
-   +'<p dir="rtl" style="margin:6px 0 2px">'+(d?'الامتحان كان '+d+' · المادة دي خرجت من وضع الامتحان.':'المادة دي مش متحددة في وضع الامتحان.')+'</p>'
-   +'<p class="small" dir="rtl">التحكم كله في الإعدادات · وضع الامتحان: مفتاح، وبعده المواد وتواريخ الامتحان.</p>'
-   +'<button class="fb" onclick="ovClose(\'exov\')">تمام</button>');
+  var e=entry(s),d=e?e.d:"",nm=(SUBJECTS[s]&&SUBJECTS[s].name)||s;
+  ovOpen("exov",'<h3>'+ic('lock')+' '+nm+'</h3><p dir="rtl" style="margin:6px 0 2px">'+(d?'الامتحان كان '+d+' · المادة دي خرجت من وضع الامتحان.':'المادة دي في وضع الامتحان من غير تاريخ.')+'</p><p class="small" dir="rtl">التحكم كله في الإعدادات · وضع الامتحان.</p><button class="fb" onclick="ovClose(\'exov\')">تمام</button>');
  };
  var _lk=window.lecLocked;
  window.lecLocked=function(l){
@@ -3660,28 +3663,38 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
  /* One sheet, opened by the gear that took the theme switch's place in the header. The theme switch
     moved in here whole: same control, same behaviour, same aria state. Nothing else in the app is
     touched by opening it. */
- window.__examSheet=function(){
-  var rows='';
-  var keys=(typeof SUBJ!=='undefined'&&SUBJ)?SUBJ:Object.keys(SUBJECTS||{});
-  for(var i=0;i<keys.length;i++){
-   var sj=keys[i],nm=(SUBJECTS[sj]&&SUBJECTS[sj].name)||sj,d=window.__examDate(sj),sel=window.__examSel(sj);
-   var line=d?(d<dkey()?'الامتحان كان '+d:(d===dkey()?'امتحان النهاردة':'امتحان '+d)):'مفيش تاريخ';
-   rows+='<div class="setrow"><div><div class="sl">'+nm+'</div><div class="sd">'+line+'</div></div>'
-    +'<div class="sv"><input type="date" value="'+d+'" onchange="window.__examDateSet(\''+sj+'\',this.value)" style="font:700 12px/1 inherit;padding:6px 8px;border-radius:10px;border:1px solid rgba(124,58,237,.35);background:transparent;color:inherit">'
-    +'<button class="setseg" style="border:0;background:none;padding:0" onclick="window.__examPick(\''+sj+'\','+(!sel)+')" aria-label="اختار المادة"><span style="display:inline-flex;width:40px;height:24px;border-radius:999px;background:'+(sel?"#7c3aed":"#cbd5e1")+';align-items:center;padding:2px;justify-content:'+(sel?"flex-end":"flex-start")+';box-sizing:border-box"><span style="width:20px;height:20px;border-radius:50%;background:#fff;display:block"></span></span></button></div></div>';
+ window.__examScreen=function(){
+  var exOn=!!window.__examOn(),L=window.__examList?window.__examList():[];
+  var sw=function(v,fn){return '<button class="setseg" style="border:0;background:none;padding:0" onclick="event.stopPropagation();'+fn+'" aria-label="مفتاح"><span style="display:inline-flex;width:52px;height:28px;border-radius:999px;background:'+(v?"#7c3aed":"#cbd5e1")+';align-items:center;padding:2px;justify-content:'+(v?"flex-end":"flex-start")+';box-sizing:border-box"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></span></button>'};
+  var rows='<div class="setrow"><div><div class="sl">مفعّل</div><div class="sd">'+(exOn?'وضع الامتحان شغّال':'وضع الامتحان مقفول')+'</div></div><div class="sv">'+sw(exOn,"window.__examSet("+(!exOn)+")")+'</div></div>';
+  rows+='<div class="setrow settap" onclick="window.__examAddPick()"><div><div class="sl">إضافة مادة</div><div class="sd">اختار المادة واكتب تاريخ امتحانها</div></div><div class="sv"><span class="setplus">+</span></div></div>';
+  for(var i=0;i<L.length;i++){
+   var it=L[i],nm=(SUBJECTS[it.s]&&SUBJECTS[it.s].name)||it.s;
+   var d=it.d,st=d?(d<dkey()?'الامتحان كان '+d:(d===dkey()?'امتحان النهاردة':'امتحان '+d)):'اكتب التاريخ';
+   rows+='<div class="setrow"><div><div class="sl">'+nm+'</div><div class="sd">'+st+'</div></div><div class="sv">'
+    +'<input type="date" value="'+d+'" onchange="window.__examDateSet(\''+it.s+'\',this.value)" style="font:700 12px/1 inherit;padding:6px 8px;border-radius:10px;border:1px solid rgba(124,58,237,.35);background:transparent;color:inherit">'
+    +'<button class="setx" onclick="event.stopPropagation();window.__examDel(\''+it.s+'\')" aria-label="شيل">'+ic('cross')+'</button></div></div>';
   }
-  ovOpen("exsheetov",'<h3>'+ic('clipboard')+' المواد وتواريخ الامتحان</h3><p class="small" dir="rtl">اختار المادة بمفتاحها واكتب تاريخ امتحانها. المختارة اللي تاريخها لسّه جاي بتفتح كل محاضراتها، واللي تاريخها عدّى بترجع مقفولة وبتفضل محتفظة بالتاريخ.</p>'+rows+'<div class="setfoot"><button class="fb" onclick="ovClose(\'exsheetov\');window.__settingsOpen()">تمام</button></div>');
+  if(!L.length)rows+='<div class="setrow"><div><div class="sd">مفيش مواد في وضع الامتحان. أي مادة مش في القائمة دي بتفتح بالترتيب العادي.</div></div></div>';
+  ovOpen("exov2",'<h3>'+ic('lock')+' وضع الامتحان</h3>'+rows+'<div class="setfoot"><button class="fb" onclick="ovClose(\'exov2\')">تمام</button></div>');
+ };
+ window.__examAddPick=function(){
+  var keys=Object.keys(SUBJECTS||{}),have={},L=window.__examList();
+  for(var i=0;i<L.length;i++)have[L[i].s]=1;
+  var h='<h3>'+ic('clipboard')+' إضافة مادة</h3>';
+  for(var j=0;j<keys.length;j++){var k=keys[j];if(have[k])continue;h+='<button class="setnav" onclick="window.__examAdd(\''+k+'\')"><span>'+((SUBJECTS[k]&&SUBJECTS[k].name)||k)+'</span><span class="sd" style="margin:0">أضف</span></button>'}
+  h+='<div class="setfoot"><button class="fb" style="background:#64748b" onclick="ovClose(\'exov3\')">قفل</button></div>';
+  ovOpen("exov3",h);
  };
  window.__settingsOpen=function(){
   var night=document.documentElement.getAttribute("data-theme")==="night";
   var thm='<button class="thmsw" type="button" role="switch" aria-checked="'+night+'" onclick="window.__theme.toggle();setTimeout(window.__settingsOpen,80)" aria-label="بدّل بين الليل والنهار"><span class="e moon">\u263e</span><span class="e sun">\u2600</span><span class="knob"><span class="ksun">\u2600</span><span class="kmoon">\u263e</span></span></button>';
   var exOn=!!(window.__examOn&&window.__examOn());
-  var swExam='<button class="setseg" style="border:0;background:none;padding:0" onclick="window.__examSet('+(!exOn)+')" aria-label="وضع الامتحان"><span style="display:inline-flex;width:52px;height:28px;border-radius:999px;background:'+(exOn?"#7c3aed":"#cbd5e1")+';align-items:center;padding:2px;justify-content:'+(exOn?"flex-end":"flex-start")+';box-sizing:border-box"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></span></button>';
+  var swExam='<button class="setseg" style="border:0;background:none;padding:0" onclick="event.stopPropagation();window.__examSet('+(!exOn)+')" aria-label="وضع الامتحان"><span style="display:inline-flex;width:52px;height:28px;border-radius:999px;background:'+(exOn?"#7c3aed":"#cbd5e1")+';align-items:center;padding:2px;justify-content:'+(exOn?"flex-end":"flex-start")+';box-sizing:border-box"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></span></button>';
   var h='<h3>'+ic('gear')+' الإعدادات</h3>'
    +'<div class="setrow"><div><div class="sl">الليل والنهار</div><div class="sd">'+(night?"ليلي دلوقتي · التبديل التلقائي شغّال زي ما هو":"نهاري دلوقتي · التبديل التلقائي شغّال زي ما هو")+'</div></div><div class="sv">'+thm+'</div></div>'
    +'<button class="setnav" onclick="ovClose(\'setov\');goLab()"><span>'+ic('lab')+' المعمل</span><span class="sd" style="margin:0">افتح</span></button>'
-   +'<div class="setrow"><div><div class="sl">وضع الامتحان</div><div class="sd">'+(exOn?"شغّال · المواد المختارة بتفتح كل محاضراتها":"مقفول · المواد بتفتح بالترتيب زي ما هو")+'</div></div><div class="sv">'+swExam+'</div></div>'
-   +'<button class="setnav" onclick="window.__examSheet()"><span>'+ic('clipboard')+' المواد وتواريخ الامتحان</span><span class="sd" style="margin:0">اختار واكتب</span></button>';
+   +'<div class="setrow settap" onclick="window.__examScreen()"><div><div class="sl">وضع الامتحان</div><div class="sd">'+((window.__examList&&window.__examList().length)?(window.__examList().length+' مادة في القائمة'):'مفيش مواد · أضف مادة')+'</div></div><div class="sv"><span class="setdiv"></span>'+swExam+'</div></div>';
   ovOpen("setov",h+'<div class="setfoot"><button class="fb" style="background:#64748b" onclick="ovClose(\'setov\')">قفل</button></div>');
  };
 })();
