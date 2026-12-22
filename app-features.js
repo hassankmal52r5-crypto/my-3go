@@ -136,7 +136,15 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
    +'<div class="setrow"><div><div class="sl">ستريك الأيام</div></div><div class="sv"><span class="stfl">'+ic('flame')+'</span><b>'+streak+'</b></div></div>'
 );
  };
- window.__pfName=function(v){clearTimeout(window.__pfNameT);window.__pfNameT=setTimeout(function(){
+ /* one tap, a notification five seconds later. In a plain browser the bridge is not there, so the
+   row does nothing at all: no alert, no noise, no error. */
+window.__notifTest=function(){
+ try{ if(window.My3goNotify&&window.My3goNotify.test){window.My3goNotify.test();return}
+  if(window.My3goNotify&&window.My3goNotify.schedule){
+   window.My3goNotify.schedule("probe-"+Date.now(),"My 3go","الإشعارات شغّالة",Date.now()+5000);return}
+ }catch(e){}
+};
+window.__pfName=function(v){clearTimeout(window.__pfNameT);window.__pfNameT=setTimeout(function(){
  var p={};try{p=JSON.parse(localStorage.getItem("my3go.profile")||"{}")}catch(e){}
  p.name=String(v||"");try{localStorage.setItem("my3go.profile",JSON.stringify(p))}catch(e){}
  try{render()}catch(e){}},250)};
@@ -178,6 +186,7 @@ window.__profileSave=function(){
    +'<button class="setnav" onclick="ovClose(\'setov\');goLab()"><span>'+ic('lab')+' المعمل</span><span class="sd" style="margin:0">افتح</span></button>'
    +'<div class="setrow"><div><div class="sl">المنافس</div></div><div class="sv">'+swRival+'</div></div>'
    +'<div class="setrow"><div><div class="sl">تشريح الغلط</div></div><div class="sv">'+swAutopsy+'</div></div>'
+   +'<div class="setrow settap" onclick="window.__notifTest()"><div><div class="sl">تجربة الإشعار</div></div><div class="sv"><span class="setplus">›</span></div></div>'
    +'<div class="setrow settap" onclick="window.__examScreen()"><div><div class="sl">وضع الامتحان</div><div class="sd">'+(exN?(exN+' مادة في القائمة'):'مفيش مواد · أضف مادة')+'</div></div><div class="sv"><span class="setdiv"></span>'+swExam+'</div></div>'
    +'<div class="setrow settap" onclick="window.__pomoScreen()"><div><div class="sl">البومودورو</div><div class="sd">مدة الشغل · الراحة · عدد الجلسات</div></div><div class="sv"><span class="sd" style="margin:0;direction:ltr">'+pc.focus+' / '+pc.short+' / '+pc.rounds+'</span></div></div>'
    +'<div class="setrow"><div><div class="sl">الاهتزاز</div><div class="sd">'+(window.__vibOn&&window.__vibOn()?"شغّال":"مقفول")+'</div></div><div class="sv">'+swVib+'</div></div>'
