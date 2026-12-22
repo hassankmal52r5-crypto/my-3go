@@ -1727,7 +1727,11 @@ window.docReadMs=function(){try{var parts=[];var a=document.querySelector('#app 
 function armDocAdvance(){const _s=DR,_k=_s.k,_q=String((_s.q[_k]||{}).q||'').trim();const adv=function(){try{
   if(DR!==_s||_s.k!==_k||!DR.lock)return;
   var el=document.querySelector('#app .card .q');if(!el||String(el.textContent||'').trim()!==_q)return;
-  window.__docAdvance=null;labDocNext();}catch(e){}};window.__docAdvance=adv;setTimeout(adv,docReadMs());}
+  window.__docAdvance=null;labDocNext();}catch(e){}};window.__docAdvance=adv;
+  /* no timer: the card waits for him. He asked for that in as many words - he does not want the
+     question moving on by itself after he answers, he wants to tap the screen and move it himself.
+     The tap is the shim below, which takes a tap anywhere in the app, not a button he has to find. */
+ }
 window.armDocAdvance=armDocAdvance;
 /* a tap on the card ends the wait early: the card is the button, and a real button still wins */
 /* a tap anywhere in the app ends the wait, not only a tap inside the card: the card shrinks the
@@ -1763,8 +1767,11 @@ window.labDocAns=function(i){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=i===i
      not advanced on a timer here. autopsy.js arms this the moment he answers the sheet. If this
      build has no sheet, the old timer stands; the long timer below is only a backstop so a card
      can never be stuck with no way on. */
-  if(ok){window.__docAdvance=adv;setTimeout(adv,7000)}
-  else if(!window.__apPick){window.__docAdvance=adv;setTimeout(adv,docReadMs())}
+  /* no timer on either answer: a right answer and a wrong one both wait for his tap, which is the
+     shim below and takes a tap anywhere in the app. He asked for exactly that - nothing moves on
+     by itself, he moves it. */
+  if(ok){window.__docAdvance=adv}
+  else if(!window.__apPick){window.__docAdvance=adv}
   /* a wrong answer with the sheet keeps the long backstop, and it is armed too: a card that does
      nothing when he presses it is the bug he reported. The sheet's own buttons still take their
      taps first, because the listener above ignores anything inside a button. */

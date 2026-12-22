@@ -75,7 +75,7 @@
       "@keyframes agCrack{0%{opacity:0;transform:scaleX(.12)}14%{opacity:1;transform:scaleX(1)}100%{opacity:0}}" +
       "@keyframes agWord{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:none}}" +
       ".ag-glass{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:visible;perspective:700px}" +
-      ".ag-shard{position:absolute;inset:0;background:linear-gradient(102deg,rgba(255,255,255,0) 33%,rgba(255,255,255,.62) 47%,rgba(255,255,255,0) 61%),linear-gradient(150deg,rgba(255,255,255,.24) 0%,rgba(255,222,222,.18) 24%,rgba(220,38,38,.26) 56%,rgba(255,255,255,.20) 100%);box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.98),inset 0 0 0 2.6px rgba(220,38,38,.22),inset 0 -2px 0 rgba(190,26,26,.30),inset 0 0 26px rgba(255,255,255,.18);animation:agFall 1.3s cubic-bezier(.42,.01,.72,.42) forwards;will-change:transform,opacity;backface-visibility:hidden}" +
+      ".ag-shard{position:absolute;inset:0;background:linear-gradient(102deg,rgba(255,255,255,0) 33%,rgba(255,255,255,.62) 47%,rgba(255,255,255,0) 61%),linear-gradient(150deg,rgba(255,255,255,.24) 0%,rgba(255,222,222,.18) 24%,rgba(220,38,38,.26) 56%,rgba(255,255,255,.20) 100%);box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.98),inset 0 0 0 2.6px rgba(220,38,38,.22),inset 0 -2px 0 rgba(190,26,26,.30),inset 0 0 26px rgba(255,255,255,.18);animation:agFall 2.6s cubic-bezier(.34,.02,.78,.36) forwards;will-change:transform,opacity;backface-visibility:hidden}" +
       ".ag-line{position:absolute;height:1.6px;transform-origin:0 50%;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,.98),rgba(255,255,255,.62) 62%,rgba(255,255,255,.10));box-shadow:0 0 2px rgba(220,38,38,.55),0 0 7px rgba(255,255,255,.45);opacity:0;transform:rotate(var(--agrot,0deg)) scaleX(0);animation:agLineR .34s cubic-bezier(.2,.72,.3,1) forwards;pointer-events:none;z-index:7}" +
       ".ag-word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#7f1d1d!important;letter-spacing:.2px;pointer-events:none;z-index:8;animation:agWord .2s ease-out both;transition:opacity .18s ease-out}" +
       ".ag-broken>*:not(.ag-glass):not(.ag-word){visibility:hidden!important}" +
@@ -278,6 +278,15 @@
       if (getComputedStyle(card).position === "static") card.style.position = "relative";
     } catch (e) { card.style.position = "relative"; }
 
+    /* the phone buzzes as it breaks. The shell exposes its own vibrator (My3goHaptic.vibrate) because
+       navigator.vibrate inside a WebView does not reach the motor on this phone; the browser call is
+       the fallback for the web build, and the vibration setting is respected when it exists. */
+    try {
+      if (!window.__vibOn || window.__vibOn()) {
+        if (window.My3goHaptic && typeof window.My3goHaptic.vibrate === "function") window.My3goHaptic.vibrate("18,55,26");
+        else if (navigator.vibrate) navigator.vibrate([18, 55, 26]);
+      }
+    } catch (e) {}
     var hidden = hideContent(card);
     card.classList.add("ag-red");          /* the wrong answer's own red, and it stays red */
     var layer = layerFor(card);
@@ -293,14 +302,15 @@
     word.className = why ? "ag-word ag-why" : "ag-word";
     word.setAttribute("dir", "auto");
     word.textContent = why || WORD;
-    word.style.animationDelay = (CRACK_MS + 1380) + "ms";
+    word.style.animationDelay = (CRACK_MS + 2600) + "ms";
     card.appendChild(word);
 
     /* the advance is off while the card is broken: one tap puts the card back and does nothing else */
     try { window.__docAdvance = null; } catch (e) {}
 
     ST = { card: card, layer: layer, word: word, hidden: hidden, go: go, phase: "broken", armed: false };
-    ST.timer = setTimeout(reassemble, wait || 3900);
+    /* no timer: the card stays broken until he taps it, and the tap is what puts it back. He asked
+       for that in as many words - nothing reassembles on its own. */
     setTimeout(function () { if (ST && ST.card === card) ST.armed = true; }, 80);
     /* the card's red leaves with the glass, so what is left standing is the message */
     setTimeout(function () {

@@ -4,12 +4,12 @@
   "sha256": "c92f1113354fcd6d5a0df39948255ab24ebf52cdde764d0ca1055d2a16d2a649"
  },
  "angry.js": {
-  "v": "1",
-  "sha256": "ebeccbd32065f0af67b41abb710c823af1d0cf9818a8c6fc116efa9f4a91f146"
+  "v": "3",
+  "sha256": "cfc87665202ea6c858af8b83b162534c26efd8a99600572afca3ba23205c4826"
  },
  "app-core.js": {
-  "v": "8",
-  "sha256": "2586cf10bc3de96c59714a5274774c5b37fb5572656d9f6be94bcc2f88a99bc7"
+  "v": "9",
+  "sha256": "265defd131bb8b6581269a5af5cb33bdb8a1880ee1381418a077fd4a5ef96867"
  },
  "app-features.js": {
   "v": "10",
