@@ -126,7 +126,9 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   var done=0;try{var L=Object.keys(DATA||{}).filter(function(l){return /^[a-z]+\d+$/.test(l)});
    L.forEach(function(l){if(window.lecDone(l))done++})}catch(e){}
   var boss=0;try{boss=(window.bossStat?window.bossStat().n:0)}catch(e){}
-  var streak=0;try{streak=(window.__streak?window.__streak():0);if(!streak)streak=((S.chest&&S.chest.streak)||0)}catch(e){}
+  /* Counted only from days the log can prove. No fallback to the old chest counter: that number
+     claimed days nothing records, and a streak he cannot verify is worse than a short one. */
+  var streak=0;try{streak=(window.__streak?window.__streak():0)}catch(e){}
   var pic='<img class="pfimg pfbig" src="'+(p.pic||DEF_AV)+'" alt="">';
   ovOpen("profov",'<div class="fbar"><button class="fgear" onclick="ovClose(\'profov\');window.__settingsOpen()" aria-label="الإعدادات">'+ic('gear')+'</button><button class="fback" onclick="ovClose(\'profov\')" aria-label="رجوع">'+ic('back')+'</button></div>'+pic
    +'<label class="setnav" style="justify-content:center;cursor:pointer"><span>اختار صورة</span><input type="file" accept="image/*" style="display:none" onchange="window.__profilePic(this)"></label>'
