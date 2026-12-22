@@ -1,5 +1,11 @@
-const fs=require('fs'),path=require('path');
-const ROOT='/tmp/my3go-push';
+const fs = require('fs'), path = require('path');
+/* The figure index the publish gate reads: every .webp payload a figs*.js pack carries, with its
+   pixel size. It used to scan a fixed scratch directory (/tmp/my3go-push) that only existed on the
+   machine the gate was written on, so on any other checkout lint.js stopped with "imgindex.js is
+   missing or unreadable beside lint.js" and no lecture could be gated at all. The packs live in the
+   repository itself, so the index is built from the checkout the gate is running in; a directory
+   passed as argv[2] still wins, for anyone who keeps the packs somewhere else. */
+const ROOT = process.argv[2] || path.resolve(__dirname, '..');
 function sizeOf(b64){
   const b=Buffer.from(b64,'base64');
   if(b.length<30) return null;
@@ -18,7 +24,7 @@ fs.readdirSync(ROOT).filter(f=>/^figs.*\.js$/.test(f)).forEach(f=>{
 module.exports=idx;
 if(require.main===module){
   const keys=Object.keys(idx);
-  console.log('indexed',keys.length,'figures');
+  console.log('indexed',keys.length,'figures from',ROOT);
   ['tech1p_8.webp','tech1p_18.webp','tech1p_23.webp'].forEach(k=>{
     const cand=[k,k.replace(/^tech(\d+)p_/,'t$1_'),k.replace(/^tech(\d+)p_/,'tech$1_')];
     const hit=cand.find(c=>idx[c]);

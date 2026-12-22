@@ -30,6 +30,7 @@ def lecture_counts(path):
     return {"secs": len(obj.get("sections") or []),
             "quiz": len(obj.get("quiz") or []),
             "recall": len(obj.get("recall") or []),
+            "slides": obj.get("slides") if isinstance(obj.get("slides"), int) else None,
             "bytes": os.path.getsize(path)}
 
 
@@ -48,6 +49,8 @@ def main():
             continue
         c = lecture_counts(f)
         for k, v in c.items():
+            if v is None:
+                continue
             old = lec.get(k)
             if old is not None and old != v:
                 drift.append("%s %s: manifest %s, file %s" % (lec.get("id"), k, old, v))

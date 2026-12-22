@@ -10,9 +10,12 @@ const css = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const rules = [
   ['.show-ar .lbl-en{display:none}', 'Arabic mode hides the English label layer'],
   ['.show-ar .lbl-ar{display:inline}', 'Arabic mode shows the Arabic label layer'],
-  ['.figcap .cap-ar{display:none', 'English mode hides the Arabic caption'],
-  ['.show-ar .figcap .cap-en{display:none}', 'Arabic mode hides the English caption span'],
-  ['.show-ar .figcap .cap-ar{display:block}', 'Arabic mode shows the Arabic caption span'],
+  /* A figure caption is English only in both modes: the Arabic of the slide already shows once in
+     the block's own box, so the caption never repeats it. The rule is written with !important so
+     the Arabic switch cannot bring it back. */
+  ['.cap-ar{display:none!important', 'the Arabic caption is hidden everywhere'],
+  ['.show-ar .cap-ar{display:none!important', 'the Arabic switch does not bring it back'],
+  ['.show-ar .figcap .cap-en{display:block}', 'the English caption stays visible in Arabic mode'],
   ['.figcap .cap-en{', 'the caption spans are styled at all'],
   ['.show-ar .sec .lbl-en{display:none}', 'the per-section label swap is still there'],
   ['.show-ar .figimg .lbl-en{display:none}', 'the drawing label swap is still there']

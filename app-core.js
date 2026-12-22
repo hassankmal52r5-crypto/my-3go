@@ -92,6 +92,9 @@ function st(sid){ if(!S[sid])S[sid]={read:[],flash:{},quizBest:0,quizAtt:0,recal
 // migrate pilot single-lecture progress to per-lecture keys
 if(S.ct&&!S.ct1){S.ct1=S.ct;delete S.ct}
 if(S.bio&&!S.bio1){S.bio1=S.bio;delete S.bio}
+/* Pulse Sequences moved from position 2 to position 3 when the MRI physics set grew to five
+   lectures, so its saved progress travels with it instead of being lost. */
+if(S.mri2&&!S.mri3){S.mri3=S.mri2;delete S.mri2}
 if(!S.lang)S.lang={};
 
 let cur=null, tab="learn", qi=0, qscore=0, qmiss=[], qlock=false;

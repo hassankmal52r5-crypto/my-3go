@@ -6,7 +6,7 @@ const fs=require('fs'),path=require('path');
 const ROOT=path.resolve(__dirname,'..');
 const dir=path.join(ROOT,'lec');
 const only=process.argv[2]&&!process.argv[2].startsWith('-')?process.argv[2]:null;
-const files=fs.readdirSync(dir).filter(f=>/^(ct|bio|np|photo|tech|mri|clark)-\d+\.js$/.test(f)).sort()
+const files=fs.readdirSync(dir).filter(f=>/^(ct|bio|np|photo|tech|mri|inst|clark)-\d+\.js$/.test(f)).sort()
   .filter(f=>!only||f===only||f.startsWith(only));
 global.window={};global.setInterval=()=>0;global.setTimeout=()=>0;
 for(const f of files){try{require(path.join(dir,f))}catch(e){console.log('LOAD-ERROR',f,e.message)}}

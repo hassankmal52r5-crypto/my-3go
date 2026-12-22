@@ -1037,9 +1037,13 @@ table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar,#vfull .lbl-ar{display:none!important
 /* every Arabic label is hidden unless the switch is on Arabic, whatever wraps it */
 .lbl-ar{display:none}
 .show-ar .lbl-ar{display:inline!important}
-.cap-ar{display:none;direction:rtl}
-.show-ar .cap-ar{display:block;flex-basis:100%}
-.figcap .cap-ar{display:none;direction:rtl}.show-ar .figcap .cap-en{display:none}.show-ar .figcap .cap-ar{display:block}
+/* A figure's caption is English only: the Arabic of the same slide already shows once, in the
+   block's own box (the "ar" key), so printing it again under the drawing says the same thing twice.
+   Hidden here rather than deleted from the data: delete this one rule and the Arabic captions come
+   back on every lecture at once. */
+.cap-ar{display:none!important;direction:rtl}
+.show-ar .cap-ar{display:none!important}
+.figcap .cap-ar{display:none!important}.show-ar .figcap .cap-en{display:block}.show-ar .figcap .cap-ar{display:none!important}
 /* Arabic prose can also arrive as a plain paragraph outside any block, from a lecture's own picsFor
    shim. It carries .ar-prose and follows the same switch: hidden while the switch is on English,
    shown in Arabic mode exactly where it already sat. */
@@ -1442,7 +1446,7 @@ var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</scrip
 })();</script>
 <header id="hdr"></header>
 <div class="wrap" id="app"></div>
-<script src="app-core.js?v=11"></script>
+<script src="app-core.js?v=12"></script>
 <script src="app-features.js?v=13"></script>
 <script src="examnet.js?v=1" defer></script>
 <script src="bossdef.js?v=1"></script>
@@ -1570,7 +1574,7 @@ html[data-theme="day"] .dxc.off small{color:#4b5563}
 </body>
 </html>
 
-<script src="figs2.js?v=78" defer></script><script type="text/plain" data-later="extra.js?v=75"></script><script src="tables.js?v=9" defer></script><script src="tapfig.js?v=9" defer></script><script src="tap.js?v=1" defer></script><script src="figload.js?v=5" defer></script><script src="figgen.js?v=1" defer></script><script type="text/plain" data-later="notes-unified.js?v=34"></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=1" defer></script><script src="figcaps.js?v=1" defer></script><script type="text/plain" data-later="export-progress.js?v=2"></script><script src="planfix.js?v=7" defer></script><script type="text/plain" data-later="planv5.js?v=3"></script><script src="gate.js?v=2" defer></script>
+<script src="figs2.js?v=78" defer></script><script type="text/plain" data-later="extra.js?v=75"></script><script src="tables.js?v=9" defer></script><script src="tapfig.js?v=9" defer></script><script src="tap.js?v=1" defer></script><script src="figload.js?v=5" defer></script><script src="figgen.js?v=1" defer></script><script type="text/plain" data-later="notes-unified.js?v=35"></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=1" defer></script><script src="figcaps.js?v=1" defer></script><script type="text/plain" data-later="export-progress.js?v=2"></script><script src="planfix.js?v=7" defer></script><script type="text/plain" data-later="planv5.js?v=3"></script><script src="gate.js?v=2" defer></script>
 <script type="text/plain" data-later="review.js?v=6"></script>
 <script src="cumul.js?v=3" defer></script>
 <script src="newmodes.js?v=3" defer></script>
