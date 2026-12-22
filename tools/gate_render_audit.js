@@ -120,6 +120,17 @@
        6 is deliberately strict: a lowercase start only counts when the sentence before it ended
        with a full stop. A line that follows a colon, a comma or a dash is a continuation of the
        same sentence, and flagging those buries the real dropped words. */
+    /* Latin run, Arabic run, Latin run, Arabic run: at least two pairs in one line is a glossary. */
+    function glossaryRow(s) {
+      var runs = s.match(/[\u0600-\u06FF]+|[A-Za-z][A-Za-z0-9\-\.\/]*/g) || [];
+      var prev = null, flips = 0, ar = 0, la = 0;
+      runs.forEach(function (r) {
+        var isAr = /[\u0600-\u06FF]/.test(r);
+        if (prev !== null && isAr !== prev) flips++;
+        prev = isAr; if (isAr) ar++; else la++;
+      });
+      return flips >= 3 && ar >= 2 && la >= 2;
+    }
     var walker = document.createTreeWalker(app, NodeFilter.SHOW_TEXT, null);
     var node, block = null, cardSeen = null, lastEnd = '.';
     while ((node = walker.nextNode())) {
@@ -131,9 +142,16 @@
       var cardNow = host.closest('.card');
       if (cardNow !== cardSeen) { cardSeen = cardNow; lastEnd = '.'; }
       block = blk;
-      var sentences = raw.split(/(?<=[.!?؟])\s+/).map(norm).filter(function (s) { return s.length > 1; });
+      /* An abbreviation is not the end of a sentence: "e.g." and "i.e." end with a full stop, and
+         splitting there turns the rest of a perfectly good sentence into a "sentence" that starts
+         lowercase. The abbreviations are masked before the split and restored after it. */
+      var masked = raw.replace(/\b(e\.g|i\.e|vs|etc|cf|approx|resp|Fig|fig|No|no|Dr|Mr|Mrs|Ms|al)\./g, '$1\u0001');
+      var sentences = masked.split(/(?<=[.!?؟])\s+/).map(function (s) { return norm(s.replace(/\u0001/g, '.')) }).filter(function (s) { return s.length > 1; });
       sentences.forEach(function (s) {
-        if (AR.test(s) && LAT.test(s)) {
+        /* a glossary row is a term and its translation side by side: Latin, Arabic, Latin, Arabic.
+           That alternation is the intended shape of a vocabulary table, not mixed prose, and it is
+           recognised by the alternation itself rather than by which tag the table happens to use. */
+        if (AR.test(s) && LAT.test(s) && !host.closest('td,th') && !glossaryRow(s)) {
           /* what is left after the parenthesised parts, the citations and the single-letter axis
              names are removed is English written into an Arabic sentence, which is the defect */
           var bare = s.replace(/\([^)]*\)/g, ' ').replace(/\b[A-Z][a-z]+,\s?[A-Z]\.?/g, ' ');
