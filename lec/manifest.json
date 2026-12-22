@@ -1,5 +1,5 @@
 {
- "build": "2026-12-22T1815",
+ "build": "2026-12-22T1826",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -127,9 +127,7 @@
    "recall": 15,
    "bytes": 68127,
    "h": "e1707b",
-   "packs": [
-    "figs_lec_ct1.js"
-   ],
+   "packs": [],
    "rejected": [
     "ct1n_02.webp",
     "ct1n_03.webp",
@@ -155,9 +153,7 @@
    "recall": 14,
    "bytes": 72984,
    "h": "f6993c",
-   "packs": [
-    "figs_lec_ct2.js"
-   ],
+   "packs": [],
    "rejected": [
     "ct2n_01.webp",
     "ct2n_02.webp",
@@ -183,9 +179,7 @@
    "recall": 17,
    "bytes": 74266,
    "h": "52a828",
-   "packs": [
-    "figs_lec_ct3.js"
-   ],
+   "packs": [],
    "rejected": [
     "ct3n_02.webp",
     "ct3n_03.webp",
@@ -258,7 +252,10 @@
     "figs_gen3.js",
     "figs_bio1_dna.js"
    ],
-   "slides": 30
+   "slides": 30,
+   "packs": [
+    "figs_lec_bio1.js"
+   ]
   },
   {
    "id": "bio2",
@@ -296,7 +293,6 @@
    "bytes": 97907,
    "h": "d5add9",
    "packs": [
-    "figs_lec_shared.js",
     "figs_lec_bio3.js"
    ],
    "rejected": [
@@ -353,10 +349,7 @@
    "recall": 13,
    "bytes": 155363,
    "h": "97100f",
-   "packs": [
-    "figs_lec_shared.js",
-    "figs_lec_np1.js"
-   ],
+   "packs": [],
    "rejected": [
     "np1g_decay.webp"
    ],
@@ -389,10 +382,7 @@
    "recall": 18,
    "bytes": 178832,
    "h": "1b0d2f",
-   "packs": [
-    "figs_lec_shared.js",
-    "figs_lec_np3.js"
-   ],
+   "packs": [],
    "rejected": [
     "np3g_ladder.webp"
    ],
@@ -409,9 +399,7 @@
    "recall": 12,
    "bytes": 74095,
    "h": "2767c9",
-   "packs": [
-    "figs_lec_np4.js"
-   ],
+   "packs": [],
    "slides": 12
   },
   {
@@ -426,7 +414,6 @@
    "bytes": 86631,
    "h": "b4e8c0",
    "packs": [
-    "figs_lec_shared.js",
     "figs_lec_np5.js"
    ],
    "slides": 19
@@ -459,8 +446,7 @@
    "bytes": 101396,
    "h": "e006cc",
    "packs": [
-    "figs_lec_np7.js",
-    "figs_lec_np7_2.js"
+    "figs_lec_np7.js"
    ],
    "rejected": [
     "np7g_dualhead.webp",
@@ -542,9 +528,7 @@
    "recall": 12,
    "bytes": 40030,
    "h": "601e64",
-   "packs": [
-    "figs_lec_shared.js"
-   ],
+   "packs": [],
    "slides": 16
   },
   {
@@ -580,8 +564,7 @@
    "bytes": 91124,
    "h": "ae570e",
    "packs": [
-    "figs_lec_photo1.js",
-    "figs_lec_photo1_2.js"
+    "figs_lec_photo1.js"
    ],
    "slides": 24
   },
@@ -597,8 +580,7 @@
    "bytes": 134633,
    "h": "941ea8",
    "packs": [
-    "figs_lec_photo2.js",
-    "figs_lec_photo2_2.js"
+    "figs_lec_photo2.js"
    ],
    "slides": 30
   },
@@ -631,8 +613,7 @@
    "h": "1e9fc3",
    "packs": [
     "figs_lec_photo4.js",
-    "figs_lec_photo4_2.js",
-    "figs_lec_photo4_3.js"
+    "figs_lec_photo4_2.js"
    ],
    "slides": 36
   },
@@ -712,9 +693,7 @@
    "recall": 10,
    "bytes": 88821,
    "h": "db6aae",
-   "packs": [
-    "figs_lec_photo9.js"
-   ],
+   "packs": [],
    "slides": 22
   },
   {
@@ -747,8 +726,7 @@
    "packs": [
     "figs_lec_photo11.js",
     "figs_lec_photo11_2.js",
-    "figs_lec_photo11_3.js",
-    "figs_lec_photo11_4.js"
+    "figs_lec_photo11_3.js"
    ],
    "slides": 25
   },
@@ -891,9 +869,7 @@
    "recall": 9,
    "bytes": 44267,
    "h": "0fcc1e",
-   "packs": [
-    "figs_lec_tech8.js"
-   ],
+   "packs": [],
    "slides": 17
   },
   {
@@ -946,8 +922,7 @@
    "bytes": 127135,
    "h": "3f8027",
    "packs": [
-    "figs_lec_tech11.js",
-    "figs_lec_tech11_2.js"
+    "figs_lec_tech11.js"
    ],
    "slides": 25
   },
@@ -981,8 +956,7 @@
    "packs": [
     "figs_lec_tech13.js",
     "figs_lec_tech13_2.js",
-    "figs_lec_tech13_3.js",
-    "figs_lec_tech13_4.js"
+    "figs_lec_tech13_3.js"
    ],
    "slides": 40
   },
@@ -1119,9 +1093,7 @@
    "recall": 13,
    "bytes": 47215,
    "h": "72466d",
-   "packs": [
-    "figs_lec_mri2.js"
-   ],
+   "packs": [],
    "slides": 29
   },
   {
@@ -1161,7 +1133,10 @@
    "quiz": 10,
    "recall": 8,
    "bytes": 94062,
-   "h": "184854"
+   "h": "184854",
+   "packs": [
+    "figs_lec_inst3.js"
+   ]
   },
   {
    "id": "inst4",
@@ -1200,7 +1175,10 @@
    "quiz": 10,
    "recall": 8,
    "bytes": 94023,
-   "h": "1d8415"
+   "h": "1d8415",
+   "packs": [
+    "figs_lec_mri3.js"
+   ]
   },
   {
    "id": "mri4",

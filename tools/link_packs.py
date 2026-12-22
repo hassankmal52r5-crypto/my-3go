@@ -36,7 +36,9 @@ def main():
             continue
         src = open(f, encoding="utf-8", errors="replace").read()
         want = set(re.findall(r'<img[^>]*data-f=\\?"([^"\\]+)\\?"', src))
-        need = sorted(p for p, keys in packs.items() if want & keys)
+        # a lecture's list is what it already had plus whatever its own images need: a pack can be
+        # listed for reasons the <img> tags do not show, so this never takes one away
+        need = sorted(set(L.get("packs") or []) | {p for p, keys in packs.items() if want & keys})
         for k in sorted(want):
             if not any(k in keys for keys in packs.values()):
                 missing.append("%s: %s" % (L["id"], k))

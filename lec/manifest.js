@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-22T1815",
+ "build": "2026-12-22T1757",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -130,7 +130,9 @@ window.__LEC_MANIFEST={
    "recall": 15,
    "bytes": 68127,
    "h": "e1707b",
-   "packs": [],
+   "packs": [
+    "figs_lec_ct1.js"
+   ],
    "rejected": [
     "ct1n_02.webp",
     "ct1n_03.webp",
@@ -156,7 +158,9 @@ window.__LEC_MANIFEST={
    "recall": 14,
    "bytes": 72984,
    "h": "f6993c",
-   "packs": [],
+   "packs": [
+    "figs_lec_ct2.js"
+   ],
    "rejected": [
     "ct2n_01.webp",
     "ct2n_02.webp",
@@ -182,7 +186,9 @@ window.__LEC_MANIFEST={
    "recall": 17,
    "bytes": 74266,
    "h": "52a828",
-   "packs": [],
+   "packs": [
+    "figs_lec_ct3.js"
+   ],
    "rejected": [
     "ct3n_02.webp",
     "ct3n_03.webp",
@@ -210,7 +216,8 @@ window.__LEC_MANIFEST={
    "recall": 7,
    "bytes": 189164,
    "h": "81f940",
-   "slides": 36
+   "slides": 36,
+   "packs": []
   },
   {
    "id": "ct5",
@@ -282,7 +289,8 @@ window.__LEC_MANIFEST={
    "scripts": [
     "figs_gen10.js"
    ],
-   "slides": 32
+   "slides": 32,
+   "packs": []
   },
   {
    "id": "bio3",
@@ -296,6 +304,7 @@ window.__LEC_MANIFEST={
    "bytes": 97907,
    "h": "d5add9",
    "packs": [
+    "figs_lec_shared.js",
     "figs_lec_bio3.js"
    ],
    "rejected": [
@@ -352,7 +361,10 @@ window.__LEC_MANIFEST={
    "recall": 13,
    "bytes": 155363,
    "h": "97100f",
-   "packs": [],
+   "packs": [
+    "figs_lec_shared.js",
+    "figs_lec_np1.js"
+   ],
    "rejected": [
     "np1g_decay.webp"
    ],
@@ -385,7 +397,10 @@ window.__LEC_MANIFEST={
    "recall": 18,
    "bytes": 178832,
    "h": "1b0d2f",
-   "packs": [],
+   "packs": [
+    "figs_lec_shared.js",
+    "figs_lec_np3.js"
+   ],
    "rejected": [
     "np3g_ladder.webp"
    ],
@@ -402,7 +417,9 @@ window.__LEC_MANIFEST={
    "recall": 12,
    "bytes": 74095,
    "h": "2767c9",
-   "packs": [],
+   "packs": [
+    "figs_lec_np4.js"
+   ],
    "slides": 12
   },
   {
@@ -417,6 +434,7 @@ window.__LEC_MANIFEST={
    "bytes": 86631,
    "h": "b4e8c0",
    "packs": [
+    "figs_lec_shared.js",
     "figs_lec_np5.js"
    ],
    "slides": 19
@@ -449,7 +467,8 @@ window.__LEC_MANIFEST={
    "bytes": 101396,
    "h": "e006cc",
    "packs": [
-    "figs_lec_np7.js"
+    "figs_lec_np7.js",
+    "figs_lec_np7_2.js"
    ],
    "rejected": [
     "np7g_dualhead.webp",
@@ -531,7 +550,9 @@ window.__LEC_MANIFEST={
    "recall": 12,
    "bytes": 40030,
    "h": "601e64",
-   "packs": [],
+   "packs": [
+    "figs_lec_shared.js"
+   ],
    "slides": 16
   },
   {
@@ -567,7 +588,8 @@ window.__LEC_MANIFEST={
    "bytes": 91124,
    "h": "ae570e",
    "packs": [
-    "figs_lec_photo1.js"
+    "figs_lec_photo1.js",
+    "figs_lec_photo1_2.js"
    ],
    "slides": 24
   },
@@ -583,7 +605,8 @@ window.__LEC_MANIFEST={
    "bytes": 134633,
    "h": "941ea8",
    "packs": [
-    "figs_lec_photo2.js"
+    "figs_lec_photo2.js",
+    "figs_lec_photo2_2.js"
    ],
    "slides": 30
   },
@@ -616,7 +639,8 @@ window.__LEC_MANIFEST={
    "h": "1e9fc3",
    "packs": [
     "figs_lec_photo4.js",
-    "figs_lec_photo4_2.js"
+    "figs_lec_photo4_2.js",
+    "figs_lec_photo4_3.js"
    ],
    "slides": 36
   },
@@ -696,7 +720,9 @@ window.__LEC_MANIFEST={
    "recall": 10,
    "bytes": 88821,
    "h": "db6aae",
-   "packs": [],
+   "packs": [
+    "figs_lec_photo9.js"
+   ],
    "slides": 22
   },
   {
@@ -729,7 +755,8 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_photo11.js",
     "figs_lec_photo11_2.js",
-    "figs_lec_photo11_3.js"
+    "figs_lec_photo11_3.js",
+    "figs_lec_photo11_4.js"
    ],
    "slides": 25
   },
@@ -859,7 +886,8 @@ window.__LEC_MANIFEST={
    "recall": 9,
    "bytes": 195022,
    "h": "0c1d9a",
-   "slides": 11
+   "slides": 11,
+   "packs": []
   },
   {
    "id": "tech8",
@@ -872,7 +900,9 @@ window.__LEC_MANIFEST={
    "recall": 9,
    "bytes": 44267,
    "h": "0fcc1e",
-   "packs": [],
+   "packs": [
+    "figs_lec_tech8.js"
+   ],
    "slides": 17
   },
   {
@@ -925,7 +955,8 @@ window.__LEC_MANIFEST={
    "bytes": 127135,
    "h": "3f8027",
    "packs": [
-    "figs_lec_tech11.js"
+    "figs_lec_tech11.js",
+    "figs_lec_tech11_2.js"
    ],
    "slides": 25
   },
@@ -959,7 +990,8 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_tech13.js",
     "figs_lec_tech13_2.js",
-    "figs_lec_tech13_3.js"
+    "figs_lec_tech13_3.js",
+    "figs_lec_tech13_4.js"
    ],
    "slides": 40
   },
@@ -1083,7 +1115,8 @@ window.__LEC_MANIFEST={
     "mri1g_precess.webp",
     "mri1g_water.webp"
    ],
-   "slides": 14
+   "slides": 14,
+   "packs": []
   },
   {
    "id": "mri2",
@@ -1096,7 +1129,9 @@ window.__LEC_MANIFEST={
    "recall": 13,
    "bytes": 47215,
    "h": "72466d",
-   "packs": [],
+   "packs": [
+    "figs_lec_mri2.js"
+   ],
    "slides": 29
   },
   {
@@ -1110,7 +1145,8 @@ window.__LEC_MANIFEST={
    "quiz": 10,
    "recall": 13,
    "bytes": 35934,
-   "h": "b1dedd"
+   "h": "b1dedd",
+   "packs": []
   },
   {
    "id": "inst2",
@@ -1123,7 +1159,8 @@ window.__LEC_MANIFEST={
    "quiz": 10,
    "recall": 13,
    "bytes": 51912,
-   "h": "71c591"
+   "h": "71c591",
+   "packs": []
   },
   {
    "id": "inst3",
@@ -1152,7 +1189,8 @@ window.__LEC_MANIFEST={
    "quiz": 10,
    "recall": 13,
    "bytes": 36319,
-   "h": "2dda44"
+   "h": "2dda44",
+   "packs": []
   },
   {
    "id": "inst5",
@@ -1165,7 +1203,8 @@ window.__LEC_MANIFEST={
    "quiz": 10,
    "recall": 13,
    "bytes": 59637,
-   "h": "534d3e"
+   "h": "534d3e",
+   "packs": []
   },
   {
    "id": "mri3",
@@ -1194,7 +1233,8 @@ window.__LEC_MANIFEST={
    "quiz": 10,
    "recall": 13,
    "bytes": 38325,
-   "h": "ca5af1"
+   "h": "ca5af1",
+   "packs": []
   },
   {
    "id": "mri5",
@@ -1207,7 +1247,8 @@ window.__LEC_MANIFEST={
    "quiz": 10,
    "recall": 13,
    "bytes": 38712,
-   "h": "37179b"
+   "h": "37179b",
+   "packs": []
   }
  ]
 };
