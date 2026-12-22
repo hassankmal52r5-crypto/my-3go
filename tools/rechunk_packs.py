@@ -125,7 +125,12 @@ def main():
                 ln = b'FIGDATA["%s"]="%s";' % (m.group(1), m.group(2))
                 k = m.group(1).decode()
                 if k in after:
-                    twice.append(k)
+                    # Two lectures can legitimately carry the same figure (inst3 reuses mri3's
+                    # slides). Identical bytes are the same picture named twice, not a conflict;
+                    # only two different payloads under one key are a real collision.
+                    if after[k] != ln:
+                        twice.append(k)
+                    continue
                 after[k] = ln
     lost = sorted(k for k in before if k not in after)
     if lost:
