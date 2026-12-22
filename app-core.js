@@ -17,11 +17,17 @@ function applyManifest(m){
  window.__SUBJORDER=m.subjects.map(function(s){return s.key});
  for(var i=0;i<m.subjects.length;i++){var s=m.subjects[i];
   if(!SUBJECTS[s.key])SUBJECTS[s.key]={name:s.name,short:s.short,titles:[]};
-  SUBJECTS[s.key].name=s.name;SUBJECTS[s.key].short=s.short;SUBJECTS[s.key].titles=s.titles.slice();
-  LECTURES[s.key]=s.titles.slice();}
- /* Seed every lecture with its manifest counts so the home screen and the lecture list are right
-    from the first paint, before the lecture files arrive. lec/loader.js swaps in the real data. */
+  SUBJECTS[s.key].name=s.name;SUBJECTS[s.key].short=s.short;}
+ /* The lecture list is the manifest's own lecture entries, in their order, and nothing else. The
+    subjects[].titles array was a second hand-typed copy of the same list and it drifted: photo
+    carried 13 titles for 12 lectures, so every card from the fifth on showed the title of the one
+    before it and its count belonged to another lecture. One list, read once, cannot disagree with
+    itself. */
  var LS=m.lectures||[],BY={};
+ for(var q=0;q<m.subjects.length;q++)LECTURES[m.subjects[q].key]=[];
+ for(var q2=0;q2<LS.length;q2++){var Lq=LS[q2];if(!Lq||!Lq.subj)continue;if(!LECTURES[Lq.subj])LECTURES[Lq.subj]=[];
+  LECTURES[Lq.subj].push(String(Lq.title||Lq.id).trim()||Lq.id);}
+ for(var q3=0;q3<m.subjects.length;q3++)SUBJECTS[m.subjects[q3].key].titles=LECTURES[m.subjects[q3].key].slice();
  function fill(n){var a=[],i=0;for(;i<(n||0);i++)a.push({});return a}
  for(var k=0;k<m.subjects.length;k++)BY[m.subjects[k].key]=m.subjects[k];
  for(var j=0;j<LS.length;j++){var x=LS[j];if(DATA[x.id])continue;var sj=BY[x.subj]||{};
@@ -239,6 +245,12 @@ function rbAnchor(lid){const r=rbSt();if(!r[lid]){r[lid]={a:Date.now(),n:0};save
 function rbDue(lid){const r=rbSt()[lid];if(!r||r.n>=RB_IV.length)return false;return Date.now()>=r.a+RB_IV[r.n]*864e5}
 function rbDone(lid){const r=rbSt()[lid];if(!r||!rbDue(lid))return;r.n++;while(r.n<RB_IV.length&&Date.now()>=r.a+RB_IV[r.n]*864e5)r.n++;save()}
 function rbGo(lid,ev){ev.stopPropagation();goLec(lid,"recall")}
+/* The strip sits inside the card, and the card is itself a button, so the strip cannot be a second
+   <button>: a button inside a button is invalid and the browser breaks the layout around it. What
+   makes it pressable for a keyboard and a screen reader is the role, the tab stop and the keys
+   handling the press - the same action the tap runs, on Enter or Space, with the card's own press
+   kept out of the way. */
+function rbKey(ev,lid){if(ev.key==="Enter"||ev.key===" "||ev.key==="Spacebar"){ev.preventDefault();ev.stopPropagation();goLec(lid,"recall")}}
 window.rbGo=rbGo;
 /* ===== share my plan: text only, nothing is sent anywhere ===== */
 function shPlanText(){
@@ -327,7 +339,7 @@ function picker(subj){
    const dd=DATA[lid], p=lecProgress(lid);
    const lk=window.lecLocked(lid),dn=window.lecDone(lid);if(dn)stk++;if(!lk&&typeof tbAct==='function'&&tbAct(lid))rbAnchor(lid);/* Two different things, two badges: "مراجعة" belongs to a lecture he has finished and is there the
    moment it is finished, while "فيه ريكول" is the spaced-recall reminder and keeps its own dates. */
-   const rev=!lk&&dn?`<span class="rcbadge revbadge" role="button" onclick="rbGo('${lid}',event)">${ic("refresh")} مراجعة</span>`:"";
+   const rev=!lk&&dn?`<span class="rcbadge revbadge" role="button" tabindex="0" onclick="rbGo('${lid}',event)" onkeydown="rbKey(event,'${lid}')">${ic("refresh")} مراجعة</span>`:"";
    const rb=!lk&&rbDue(lid)?`<span class="rcbadge" role="button" onclick="rbGo('${lid}',event)">${ic("refresh")} فيه ريكول</span>`:"";
    h+=`<button class="card subj${lk?" locked":""}${dn?" done":""}" onclick="goLec('${lid}')">
      <h2>${lk?LCK+" ":dn?`<span class="flame f${Math.min(5,Math.ceil(stk/2))}" style="font-size:${Math.min(54,20+stk*5)}px" onclick="event.stopPropagation();flameTap(${stk},this)" role="button" aria-label="streak ${stk}">${ic("flame")}</span> `:""}Lecture ${i+1}${rb}</h2><div class="lec">${t}</div>

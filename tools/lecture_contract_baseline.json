@@ -1,0 +1,255 @@
+{
+ "ct1": [
+  "shape lecture missing figs,skipped",
+  "shape flashcard missing sec",
+  "complete no recall question for 5/20 section(s): ct1_1 ct1_5 ct1_15 ct1_16",
+  "complete no flashcard for 20/20 section(s): ct1_1 ct1_2 ct1_3 ct1_4",
+  "complete 14 card(s) attached to no section: flash flash flash flash"
+ ],
+ "ct2": [
+  "shape lecture missing figs,skipped",
+  "shape flashcard missing sec",
+  "complete no recall question for 9/23 section(s): ct2_1 ct2_3 ct2_5 ct2_6",
+  "complete no flashcard for 23/23 section(s): ct2_1 ct2_2 ct2_3 ct2_4",
+  "complete 16 card(s) attached to no section: flash flash flash flash"
+ ],
+ "ct3": [
+  "shape lecture missing figs,skipped",
+  "shape flashcard missing sec",
+  "complete no recall question for 6/23 section(s): ct3_3 ct3_4 ct3_5 ct3_15",
+  "complete no flashcard for 23/23 section(s): ct3_1 ct3_2 ct3_3 ct3_4",
+  "complete 16 card(s) attached to no section: flash flash flash flash"
+ ],
+ "ct4": [
+  "shape lecture missing short",
+  "shape flashcard missing sec",
+  "complete no recall question for 3/10 section(s): ct4_2 ct4_3 ct4_6",
+  "complete no flashcard for 10/10 section(s): ct4_1 ct4_2 ct4_3 ct4_4",
+  "complete 14 card(s) attached to no section: flash flash flash flash"
+ ],
+ "ct5": [
+  "shape lecture missing short,figs",
+  "shape flashcard missing sec",
+  "complete no recall question for 4/10 section(s): ct5_3 ct5_4 ct5_8 ct5_9",
+  "complete no flashcard for 10/10 section(s): ct5_1 ct5_2 ct5_3 ct5_4",
+  "complete 14 card(s) attached to no section: flash flash flash flash"
+ ],
+ "bio1": [
+  "shape lecture missing figs,skipped",
+  "complete 92 card(s) attached to no section: note note note note"
+ ],
+ "bio2": [
+  "shape lecture missing figs,skipped",
+  "complete 92 card(s) attached to no section: note note note note"
+ ],
+ "bio3": [
+  "shape lecture missing skipped",
+  "complete 92 card(s) attached to no section: note note note note"
+ ],
+ "bio4": [
+  "shape lecture missing figs,skipped",
+  "complete 92 card(s) attached to no section: note note note note"
+ ],
+ "bio5": [
+  "shape lecture missing short,figs,skipped",
+  "complete 92 card(s) attached to no section: note note note note"
+ ],
+ "np11": [
+  "shape lecture missing figs,skipped",
+  "terms np11_1[0] no Arabic; np11_1[1] no Arabic; np11_1[2] no Arabic; np11_1[3] no Arabic (+12)"
+ ],
+ "photo1": [
+  "shape lecture missing figs",
+  "shape section missing figs",
+  "complete 60 card(s) attached to no section: note note note note"
+ ],
+ "photo2": [
+  "shape lecture missing figs",
+  "shape section missing figs",
+  "complete 60 card(s) attached to no section: note note note note"
+ ],
+ "photo3": [
+  "shape lecture missing figs",
+  "shape section missing figs",
+  "complete 62 card(s) attached to no section: note note note note"
+ ],
+ "photo4": [
+  "shape lecture missing figs",
+  "shape section missing figs",
+  "complete 60 card(s) attached to no section: note note note note"
+ ],
+ "photo5": [
+  "shape lecture missing figs",
+  "shape section missing figs",
+  "complete 60 card(s) attached to no section: note note note note"
+ ],
+ "photo6": [
+  "shape lecture missing figs",
+  "shape section missing figs",
+  "complete 60 card(s) attached to no section: note note note note"
+ ],
+ "photo7": [
+  "shape lecture missing figs",
+  "shape section missing figs",
+  "complete 60 card(s) attached to no section: note note note note"
+ ],
+ "photo8": [
+  "shape lecture missing figs",
+  "shape section missing figs",
+  "shape flashcard missing sec",
+  "shape recall card missing sec",
+  "shape note missing sec",
+  "complete no note topic for 11/11 section(s): photo8_1 photo8_2 photo8_3 photo8_4",
+  "complete no recall question for 11/11 section(s): photo8_1 photo8_2 photo8_3 photo8_4",
+  "complete no flashcard for 11/11 section(s): photo8_1 photo8_2 photo8_3 photo8_4",
+  "complete 64 card(s) attached to no section: note note note note"
+ ],
+ "photo9": [
+  "shape lecture missing figs",
+  "complete 60 card(s) attached to no section: note note note note"
+ ],
+ "photo10": [
+  "shape lecture missing figs",
+  "shape section missing figs",
+  "complete 60 card(s) attached to no section: note note note note"
+ ],
+ "photo11": [
+  "shape lecture missing figs",
+  "shape section missing figs",
+  "shape flashcard missing sec",
+  "shape recall card missing sec",
+  "shape note missing sec",
+  "complete no note topic for 11/11 section(s): photo11_1 photo11_2 photo11_3 photo11_4",
+  "complete no recall question for 11/11 section(s): photo11_1 photo11_2 photo11_3 photo11_4",
+  "complete no flashcard for 11/11 section(s): photo11_1 photo11_2 photo11_3 photo11_4",
+  "complete 70 card(s) attached to no section: note note note note"
+ ],
+ "photo12": [
+  "shape lecture missing figs",
+  "shape section missing figs",
+  "complete 60 card(s) attached to no section: note note note note"
+ ],
+ "tech1": [
+  "shape lecture missing figs",
+  "complete 58 card(s) attached to no section: note note note note"
+ ],
+ "tech2": [
+  "complete 58 card(s) attached to no section: note note note note"
+ ],
+ "tech3": [
+  "shape lecture missing figs",
+  "complete 58 card(s) attached to no section: note note note note"
+ ],
+ "tech4": [
+  "shape lecture missing figs",
+  "complete 58 card(s) attached to no section: note note note note"
+ ],
+ "tech5": [
+  "shape lecture missing figs",
+  "complete 58 card(s) attached to no section: note note note note"
+ ],
+ "tech6": [
+  "complete 58 card(s) attached to no section: note note note note"
+ ],
+ "tech7": [
+  "shape lecture missing figs",
+  "complete 58 card(s) attached to no section: note note note note"
+ ],
+ "tech8": [
+  "complete 58 card(s) attached to no section: note note note note"
+ ],
+ "tech9": [
+  "shape lecture missing figs",
+  "complete 60 card(s) attached to no section: note note note note"
+ ],
+ "tech10": [
+  "shape section missing terms",
+  "complete 74 card(s) attached to no section: note note note note"
+ ],
+ "tech11": [
+  "shape lecture missing figs",
+  "shape section missing figs",
+  "complete 48 card(s) attached to no section: note note note note"
+ ],
+ "tech12": [
+  "shape lecture missing figs",
+  "shape section missing figs",
+  "complete 58 card(s) attached to no section: note note note note"
+ ],
+ "tech13": [
+  "shape section missing figs",
+  "complete 58 card(s) attached to no section: note note note note"
+ ],
+ "tech14": [
+  "shape lecture missing figs",
+  "shape section missing figs",
+  "complete 114 card(s) attached to no section: note note note note"
+ ],
+ "tech15": [
+  "shape lecture missing figs",
+  "complete 58 card(s) attached to no section: note note note note"
+ ],
+ "tech16": [
+  "shape lecture missing figs",
+  "shape quiz item missing wx",
+  "terms tech16_1[0] 2 field(s); tech16_1[1] 2 field(s); tech16_1[2] 2 field(s); tech16_1[3] 2 field(s) (+26)",
+  "complete 58 card(s) attached to no section: note note note note"
+ ],
+ "tech17": [
+  "shape lecture missing figs",
+  "shape quiz item missing wx",
+  "terms tech17_1[0] 2 field(s); tech17_1[1] 2 field(s); tech17_1[2] 2 field(s); tech17_1[3] 2 field(s) (+26)",
+  "complete 58 card(s) attached to no section: note note note note"
+ ],
+ "tech18": [
+  "shape lecture missing figs",
+  "shape quiz item missing wx",
+  "terms tech18_1[0] 2 field(s); tech18_1[1] 2 field(s); tech18_1[2] 2 field(s); tech18_1[3] 2 field(s) (+50)",
+  "complete 38 card(s) attached to no section: note note note note"
+ ],
+ "tech19": [
+  "shape lecture missing figs",
+  "shape quiz item missing wx",
+  "terms tech19_1[0] 2 field(s); tech19_1[1] 2 field(s); tech19_1[2] 2 field(s); tech19_1[3] 2 field(s) (+68)",
+  "complete 40 card(s) attached to no section: note note note note"
+ ],
+ "mri1": [
+  "shape lecture missing short,figs,skipped",
+  "complete 36 card(s) attached to no section: note note note note"
+ ],
+ "mri2": [
+  "shape lecture missing short,figs"
+ ],
+ "inst1": [
+  "shape lecture missing short,figs"
+ ],
+ "inst2": [
+  "shape lecture missing short,figs",
+  "complete no note topic for 1/19 section(s): inst2_19",
+  "complete no recall question for 6/19 section(s): inst2_4 inst2_7 inst2_10 inst2_13"
+ ],
+ "inst3": [
+  "shape lecture missing short,figs",
+  "complete no recall question for 3/7 section(s): inst3_2 inst3_3 inst3_4",
+  "complete 44 card(s) attached to no section: note note note note"
+ ],
+ "inst4": [
+  "shape lecture missing short,figs"
+ ],
+ "inst5": [
+  "shape lecture missing short,figs",
+  "complete no note topic for 2/20 section(s): inst5_10 inst5_20",
+  "complete no recall question for 7/20 section(s): inst5_3 inst5_6 inst5_9 inst5_12"
+ ],
+ "mri3": [
+  "shape lecture missing short,figs",
+  "complete no recall question for 3/7 section(s): mri3_2 mri3_3 mri3_4",
+  "complete 44 card(s) attached to no section: note note note note"
+ ],
+ "mri4": [
+  "shape lecture missing short,figs"
+ ],
+ "mri5": [
+  "shape lecture missing short,figs"
+ ]
+}

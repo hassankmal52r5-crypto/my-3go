@@ -105,6 +105,23 @@ if (UPDATE) {
   console.log('gate_shape: recorded ' + Object.keys(found).length + ' lecture(s) as the known backlog');
   process.exit(0);
 }
+/* A lecture file sitting in lec/ that the manifest does not list is a lecture no gate reads and no
+   student opens. The files that are deliberately outside the tree are named, with the reason, in
+   tools/out_of_tree.json; anything else is a new orphan and stops the run. */
+const listed = new Set(man.lectures.map(L => path.basename(L.file)));
+const OUT = path.join(__dirname, 'out_of_tree.json');
+const excused = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
+const orphans = fs.readdirSync(path.join(ROOT, 'lec'))
+  .filter(f => f.endsWith('.js') && f !== 'manifest.js' && !listed.has(f) && !excused[f]);
+if (orphans.length) {
+  for (const o of orphans) console.log('  ORPHAN lec/' + o + ' is in no manifest entry, so no gate and no screen sees it');
+  console.error('gate_shape: ' + orphans.length + ' lecture file(s) outside the manifest - list it in the ' +
+                'manifest or record it with a reason in tools/out_of_tree.json');
+  process.exit(1);
+}
+const excusedNow = Object.keys(excused).filter(f => listed.has(f));
+if (excusedNow.length) console.log('  now in the manifest, remove from out_of_tree.json: ' + excusedNow.join(' '));
+
 const stale = Object.keys(baseline).filter(id => !found[id]);
 console.log('gate_shape: reference ' + path.basename(REF) + ', ' + man.lectures.length +
             ' lecture(s), ' + Object.keys(found).length + ' with a recorded deviation, ' +

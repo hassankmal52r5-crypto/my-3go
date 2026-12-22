@@ -78,12 +78,14 @@ fi
 # 2. the gates. set -e means the first non-zero ends the run, before the stamp.
 gate "python3 tools/gate_inline.py" python3 tools/gate_inline.py
 gate "node tools/gate_css.js" node tools/gate_css.js
+gate "node tools/gate_colors.js" node tools/gate_colors.js
 gate "node tools/gate_keys.js" node tools/gate_keys.js
 gate "python3 tools/check_figs.py" python3 tools/check_figs.py
 gate "node tools/gate_edges.js" node tools/gate_edges.js
 gate "node tools/gate_pics.js" node tools/gate_pics.js
 gate "python3 tools/gate_lectures.py" python3 tools/gate_lectures.py ${LEC_ARGS[@]+"${LEC_ARGS[@]}"}
 gate "node tools/gate_shape.js" node tools/gate_shape.js
+gate "node tools/lecture_contract.js" node tools/lecture_contract.js
 gate "node tools/gate_images.js" node tools/gate_images.js
 
 # 2b. the manifest's own record of each lecture (bytes and content hash) recomputed from the files

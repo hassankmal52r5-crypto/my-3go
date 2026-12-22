@@ -72,6 +72,7 @@ html[data-theme="night"] body[data-subj="np"]{--sc-soft:#103331;--sc-line:rgba(2
 html[data-theme="night"] body[data-subj="photo"]{--sc-soft:#34152a;--sc-line:rgba(244,63,94,.45);--sc-ink:#fda4af}
 html[data-theme="night"] body[data-subj="tech"]{--sc-soft:#332a15;--sc-line:rgba(245,158,11,.45);--sc-ink:#fcd34d}
 html[data-theme="night"] body[data-subj="mri"]{--sc-soft:#332013;--sc-line:rgba(249,115,22,.45);--sc-ink:#fdba74}
+html[data-theme="night"] body[data-subj="inst"]{--sc-soft:#0b2536;--sc-line:rgba(14,165,233,.45);--sc-ink:#7dd3fc}
 /* ---- subject list: neon ---- */
 html[data-theme="night"] .subj.s-ct{background:linear-gradient(180deg,#151a45,#111434)!important;border-color:rgba(99,102,241,.62);border-inline-start-color:#6366f1;box-shadow:0 0 0 1px rgba(99,102,241,.30),0 0 34px rgba(99,102,241,.45),0 10px 30px rgba(12,4,32,.65)}
 html[data-theme="night"] .subj.s-ct h2{color:#a5b4fc;text-shadow:0 0 10px rgba(99,102,241,.85),0 0 28px rgba(99,102,241,.55)}
@@ -118,6 +119,7 @@ html[data-theme="night"] body[data-subj="np"]{--sc:#5eead4}
 html[data-theme="night"] body[data-subj="photo"]{--sc:#fda4af}
 html[data-theme="night"] body[data-subj="tech"]{--sc:#fcd34d}
 html[data-theme="night"] body[data-subj="mri"]{--sc:#fdba74}
+html[data-theme="night"] body[data-subj="inst"]{--sc:#7dd3fc}
 html[data-theme="night"] .ph{color:#c4b5fd}
 html[data-theme="night"] .pp{color:#e8e3ff}
 html[data-theme="night"] .pp b{color:#fff}
@@ -620,6 +622,10 @@ body[data-subj="np"]{--sc:#0d9488;--sc-soft:#ecfdf5;--sc-line:#99f6e4;--sc-ink:#
 body[data-subj="photo"]{--sc:#be123c;--sc-soft:#fff1f2;--sc-line:#fecdd3;--sc-ink:#9f1239}
 body[data-subj="tech"]{--sc:#b45309;--sc-soft:#fffbeb;--sc-line:#fde68a;--sc-ink:#92400e}
 body[data-subj="mri"]{--sc:#c2410c;--sc-soft:#fff7ed;--sc-line:#fed7aa;--sc-ink:#9a3412}
+/* MRI Instrumentation: sky, the one colour none of the other six use. Every subject carries all
+   four variables, because the language switch, the chips and the section heads are drawn from them,
+   and a subject without them draws a switch with no track and no knob. */
+body[data-subj="inst"]{--sc:#0284c7;--sc-soft:#f0f9ff;--sc-line:#bae6fd;--sc-ink:#075985}
 body[data-subj] .sechead h3{color:var(--sc-ink)}
 body[data-subj] .sec-ar-title{color:var(--sc-ink);opacity:.85}
 body[data-subj] .chip{background:var(--sc-soft);border-color:var(--sc-line);color:var(--sc-ink)}
@@ -1165,7 +1171,7 @@ html[data-theme="night"] .qn{background:#1d1740;border-color:#2c2550;color:#e5e1
 html[data-theme="night"] .qn.dn{background:#2a1f55;border-color:#6d28d9;color:#ddd6fe}.qn.dn{background:#ede9fe;border-color:#a78bfa}.qn.on{outline:2px solid var(--purple)}
 .opt.pk2{background:#ede9fe;border-color:#7c3aed}mark{background:#fde68a;border-radius:3px;padding:0 2px}
 .tabs button{font-size:11px!important;padding:9px 0!important;white-space:nowrap}.tabs{gap:4px!important}
-@media (max-width:640px){.tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:0 0 auto!important;font-size:12.5px!important;padding:9px 13px!important;white-space:nowrap}}
+@media (max-width:640px){.tabs{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:4px!important;overflow:visible!important;padding:6px 4px!important}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none!important;min-width:0!important;width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;font-size:10.5px!important;line-height:1.15!important;padding:6px 2px!important;white-space:nowrap!important;overflow:visible!important}.tabs button .ti{display:block!important;line-height:1!important}.tabs button .ti svg{width:15px!important;height:15px!important}}
 @keyframes shk{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,2px) rotate(-8deg)}50%{transform:translate(3px,-2px) rotate(8deg)}75%{transform:translate(-2px,-2px) rotate(-5deg)}100%{transform:translate(0,0) rotate(0)}}.docface.melt{animation:shk .3s infinite;font-size:44px}@keyframes gl{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.25) rotate(-12deg)}70%{transform:scale(1.25) rotate(12deg)}}.docface.glee{animation:gl .5s 3}
 @keyframes flk{0%,100%{transform:scale(1) rotate(-3deg)}30%{transform:scale(1.12) rotate(3deg)}60%{transform:scale(.96) rotate(-2deg)}}@keyframes flp{0%{transform:scale(1)}40%{transform:scale(1.6) rotate(-10deg)}100%{transform:scale(1)}}.flame{display:inline-block;line-height:1;cursor:pointer;vertical-align:middle;transform-origin:50% 90%;animation:flk 1.4s ease-in-out infinite;filter:drop-shadow(0 0 3px #f97316)}.flame.f3,.flame.f4{filter:drop-shadow(0 0 7px #f97316)}.flame.f5{filter:drop-shadow(0 0 11px #ef4444) drop-shadow(0 0 4px #fde047)}.flame.pop{animation:flp .55s ease-out}.subj.locked{opacity:.58;filter:grayscale(.55)}.subj.done{border:2px solid #22c55e}#lktoast{position:fixed;left:14px;right:14px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:99;background:#1e1b4b;color:#fff;padding:12px 14px;border-radius:14px;font-size:12.5px;line-height:1.6;direction:rtl;text-align:right;box-shadow:0 8px 28px rgba(0,0,0,.4);opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}#lktoast.on{opacity:1;transform:none}
 .dockbg button.pulse{animation:hpulse 1.6s infinite}
@@ -1465,7 +1471,7 @@ var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</scrip
 })();</script>
 <header id="hdr"></header>
 <div class="wrap" id="app"></div>
-<script src="app-core.js?v=24"></script>
+<script src="app-core.js?v=29"></script>
 <script src="app-features.js?v=13"></script>
 <script src="examnet.js?v=1" defer></script>
 <script src="bossdef.js?v=2"></script>

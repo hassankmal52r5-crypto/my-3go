@@ -3,7 +3,7 @@
 figure costs about 2 MB instead of the whole 52 MB of shared packs.
 
 What it does
-  1. reads the 54 lectures from lec/manifest.js and works out every payload key
+  1. reads every lecture in lec/manifest.js and works out every payload key
      each lecture can render: its data-f cards, its PICS2 slideshow list
      (figs2.js), its slide table in index.html, its entry in tables.js, and any
      key that is plainly its own by name (tech13p_11.webp -> tech13)

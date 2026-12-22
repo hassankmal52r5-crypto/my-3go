@@ -42,6 +42,35 @@ const JSON_OUT = flag('json');
 const TIMEOUT = parseInt(arg('timeout', '90'), 10) * 1000;
 const ALLOW_FILE = path.resolve(__dirname, 'gate_render_allow.txt');
 
+/* The contract comes first. A lecture that does not match the reference in shape and completeness
+   is not measured for what it looks like: it is refused before a browser opens. The check itself
+   lives in tools/lecture_contract.js, the same file the deploy chain runs, so there is one
+   implementation of the contract and not two that can drift apart. */
+try {
+  const contract = require('./lecture_contract.js');
+  const cbase = path.join(__dirname, 'lecture_contract_baseline.json');
+  const recorded = fs.existsSync(cbase) ? JSON.parse(fs.readFileSync(cbase, 'utf8')) : {};
+  const refused = [];
+  for (const L of contract.lectures()) {
+    if (ONLY.length && !ONLY.includes(L.id)) continue;
+    let d;
+    try { d = contract.readObject(L.file); }
+    catch (e) { refused.push(L.id + ': unreadable (' + e.message + ')'); continue; }
+    const known = new Set(recorded[L.id] || []);
+    const added = contract.check(d).filter(x => !known.has(x));
+    if (added.length) refused.push(L.id + ': ' + added.join('; '));
+  }
+  if (refused.length) {
+    console.error('contract: ' + refused.length + ' lecture(s) depart from ' + path.basename(contract.REF) +
+                  ' beyond the recorded backlog - nothing is rendered past this');
+    for (const r of refused.slice(0, 12)) console.error('  ' + r);
+    process.exit(1);
+  }
+} catch (e) {
+  console.error('contract: the lecture contract check could not run: ' + e.message);
+  process.exit(2);
+}
+
 /* ---------- allow list: units, abbreviations, gene names, eponyms ---------- */
 const ALLOW = new Set(('kv kvp mas ma ms mm cm mgy gy sv msv bq mbq gbq kev mev ev t hz mhz ppm ml ml l kg g mg deg s cm2 ' +
   'ph dna rna ct mri nmr pet spect us mhz kgy ci b0 b1 t1 t2 te tr fa fov snr cnr roi rf adc dwi flair ' +

@@ -2,7 +2,7 @@
 /* gate_render_finalize.js - merge the gate's own per-batch reports into one result file.
 
    The render gate loads every lecture in headless Chrome, in English and again with the Arabic on,
-   so a full pass over 54 lectures takes minutes. This merges the JSON reports of the batches that
+   so a full pass over every lecture in the manifest takes minutes. This merges the JSON reports of the batches that
    cover them all into tools/gate_render_last.json, which tools/gate_render_check.js then requires
    before anything publishes. It refuses to write the file unless every batch exited clean and the
    batches between them cover every lecture in lec/manifest.js exactly once.

@@ -277,8 +277,13 @@ def main():
 
     shown = len(doc) - len(skip)
     slides = d.get("slides")
-    if a.expect_slides is not None and slides != a.expect_slides:
-        fails.append("slides field %r != expected %r" % (slides, a.expect_slides))
+    # The number on the card is the number of pages the lecture actually shows, so the field is
+    # compared with that and nothing else. --expect-slides still pins it to a value from outside
+    # when a lecture is being checked against a source of record.
+    want = a.expect_slides if a.expect_slides is not None else shown
+    if slides != want:
+        fails.append("slides field %r != %d page(s) the lecture shows%s"
+                     % (slides, want, " (expected)" if a.expect_slides is not None else ""))
     print("pages=%d shown=%d slides_field=%s" % (len(doc), shown, slides))
 
     if fails:
@@ -286,7 +291,7 @@ def main():
         for f in fails:
             print("  - %s" % f)
         sys.exit(1)
-    _sl = "badge counts consistent" if a.expect_slides is not None else "badge slide counts not checked (no --expect-slides)"
+    _sl = "the card's slide count is the %d page(s) this lecture shows" % want
     print("PASS: blocks>sections, Arabic on every section and block, every content page's words present, no split words, " + _sl)
 
 

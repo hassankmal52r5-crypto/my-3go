@@ -165,7 +165,7 @@ in the chain, so a lecture with missing prose shipped and nothing stopped it.
 
 It runs two ways, and `tools/gate_lectures.py` runs both on every deploy:
 
-- **shape**, on all 55 lectures, needs no source PDF: `blocks > sections`, an Arabic line on every
+- **shape**, on every lecture in `lec/manifest.js`, needs no source PDF: `blocks > sections`, an Arabic line on every
   section, an Arabic box on every block, real chips, no junk blocks, and the badge count against
   `lec/manifest.js`. This half can fail on any machine, which is why it is the half that covers
   everything.
