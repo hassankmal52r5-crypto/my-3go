@@ -39,8 +39,8 @@ import java.util.HashMap;
  */
 public final class MainActivity extends Activity {
 
-    private static final String ORIGIN = "https://hassankmal52r5crypto.github.io/my-3go/";
-    private static final String HOST = "hassankmal52r5crypto.github.io";
+    private static final String ORIGIN = "https://hassankmal52r5-crypto.github.io/my-3go/";
+    private static final String HOST = "hassankmal52r5-crypto.github.io";
     private static final String PATH_PREFIX = "/my-3go";
     /** the one-time notification prompt, asked after the verse has had its ten seconds */
     private static final int REQ_NOTIF = 41;
