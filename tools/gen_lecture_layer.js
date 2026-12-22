@@ -251,6 +251,10 @@ function main() {
   let ids = arg('id') ? [arg('id')] : (argv.includes('--all') ? M.lectures.map(l => l.id) : []);
   if (!ids.length) { console.error('gen_lecture_layer: --id <lecture> or --all'); return 2; }
 
+  /* --layers mne,boss  write only the layers named, leave the others exactly as they are. The
+     review sheet is authored prose for the lectures that have one, so a fill of the memory tricks
+     or the boss map must not overwrite it. */
+  const LAYERS = new Set((arg('layers') || 'review,mne,boss').split(',').map(x => x.trim()).filter(Boolean));
   const report = [];
   for (const id of ids) {
     const L = M.lectures.find(x => x.id === id);
@@ -258,10 +262,15 @@ function main() {
     const built = build(id, L);
     report.push({ id, points: built.sheet.items.length, want: built.want, quiz: built.sheet.quiz, recall: built.sheet.recall, mne: built.mne.length, boss: built.boss.length });
 
-    const st = sheetText(id, built.sheet);
-    review = replaceBlock(review, /var SHEETS\s*=\s*\{/, new RegExp('(^|[\\n,}])\\s*' + id + '\\s*:\\s*\\{'), st);
-    const mt = mneText(id, built.mne);
-    sc = replaceBlock(sc, /const SC_MNE\s*=\s*\{/, new RegExp('(^|\\n)\\s*' + id + '\\s*:\\s*\\['), mt);
+    if (LAYERS.has('review')) {
+      const st = sheetText(id, built.sheet);
+      review = replaceBlock(review, /var SHEETS\s*=\s*\{/, new RegExp('(^|[\\n,}])\\s*' + id + '\\s*:\\s*\\{'), st);
+    }
+    if (LAYERS.has('mne')) {
+      const mt = mneText(id, built.mne);
+      sc = replaceBlock(sc, /const SC_MNE\s*=\s*\{/, new RegExp('(^|\\n)\\s*' + id + '\\s*:\\s*\\['), mt);
+    }
+    if (!LAYERS.has('boss')) continue;
     /* bossdef is a flat list of statements: drop this lecture's old lines, append the new ones */
     /* a Boss entry is a statement, not a line: the key line and its {t:...} lines go together */
     boss = boss.replace(new RegExp('\\(window\\.__BOSSDEF\\)\\[' + JSON.stringify(id + '|').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[\\s\\S]*?\\}\\];\\n', 'g'), '');
@@ -269,9 +278,9 @@ function main() {
   }
 
   if (DO) {
-    write('review.js', review);
-    write('sc.js', sc);
-    write('bossdef.js', boss);
+    if (LAYERS.has('review')) write('review.js', review);
+    if (LAYERS.has('mne')) write('sc.js', sc);
+    if (LAYERS.has('boss')) write('bossdef.js', boss);
     console.log('gen_lecture_layer: wrote ' + ids.length + ' lecture(s) into review.js, sc.js, bossdef.js');
   }
   console.log(JSON.stringify(report, null, 1));

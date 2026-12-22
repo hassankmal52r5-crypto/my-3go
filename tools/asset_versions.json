@@ -24,8 +24,8 @@
   "sha256": "1b119702c07d69c97ba14548f6c7b77124a7ce36beb7e7dda30626103bfafbaa"
  },
  "bossdef.js": {
-  "v": "3",
-  "sha256": "069268f0d387c10dc10d81b85d3e6e3a85b2b88b72fb4ea705c16362160e8f23"
+  "v": "4",
+  "sha256": "901f5aada475dee353e47008c768d46019752570830c52d99999d5589822708f"
  },
  "cumul.js": {
   "v": "3",
@@ -88,8 +88,8 @@
   "sha256": "93d8c7a269d88c51243e3ce7583fd5d0061de1e4f060ddc23c50de1d0adc28f6"
  },
  "review.js": {
-  "v": "21",
-  "sha256": "406b3ee48a726aa67f815aa71798f136f94eff0cd26ef83a081929cfa585fbb3"
+  "v": "23",
+  "sha256": "7a63a7431898986ef9fd193cca4bd54180065b66c6de8840b3db67f5e4242694"
  },
  "rival-lines.js": {
   "v": "1",

@@ -1532,3 +1532,81 @@
 (window.__BOSSDEF)["inst5|What is a projection?"]={w:[
  {t:"A complete set of specification, one view.",was:"ray sum",now:"specification"},
  {t:"A complete set of acceptance testing, one view.",was:"ray sum",now:"acceptance testing"}]};
+(window.__BOSSDEF)["ct5|What four pillars carry CT image quality?"]={w:[
+ {t:"Spatial resolution, modulation transfer function, image noise, and temporal resolution, alongside linearity and uniformity.",was:"contrast resolution",now:"modulation transfer function"},
+ {t:"Spatial resolution, contrast resolution, image noise, and deep learning reconstruction, alongside linearity and uniformity.",was:"temporal resolution",now:"deep learning reconstruction"}]};
+(window.__BOSSDEF)["ct5|What does more lp/cm resolved mean?"]={w:[
+ {t:"Finer modulation transfer function: the bar or hole pattern is still separated at a higher line-pair frequency.",was:"spatial resolution",now:"modulation transfer function"},
+ {t:"Finer deep learning reconstruction: the bar or hole pattern is still separated at a higher line-pair frequency.",was:"spatial resolution",now:"deep learning reconstruction"}]};
+(window.__BOSSDEF)["ct5|Which interpolation-free measurement shows resolution?"]={w:[
+ {t:"The line-pair pattern, read in modulation transfer function.",was:"lp/cm",now:"modulation transfer function"},
+ {t:"The line-pair pattern, read in deep learning reconstruction.",was:"lp/cm",now:"deep learning reconstruction"}]};
+(window.__BOSSDEF)["ct5|What is the partial-volume effect?"]={w:[
+ {t:"A voxel mixing tissues of different attenuation, so its HU is a modulation transfer function and true margins blur.",was:"weighted average",now:"modulation transfer function"},
+ {t:"A voxel mixing tissues of different attenuation, so its HU is a deep learning reconstruction and true margins blur.",was:"weighted average",now:"deep learning reconstruction"}]};
+(window.__BOSSDEF)["ct5|How is temporal resolution shortened?"]={w:[
+ {t:"Faster gantry rotation, a partial scan or half-scan sector, modulation transfer function, and wide coverage.",was:"multisector reconstruction",now:"modulation transfer function"},
+ {t:"Faster gantry rotation, a partial scan or deep learning reconstruction sector, multisector reconstruction, and wide coverage.",was:"half-scan",now:"deep learning reconstruction"}]};
+(window.__BOSSDEF)["tech13|Sphenoid articulation"]={w:[
+ {t:"All 7 other cranial and 5 sphenoid bone.",was:"facial bones",now:"sphenoid bone"},
+ {t:"All 7 other cranial and 5 external occipital protuberance.",was:"facial bones",now:"external occipital protuberance"}]};
+(window.__BOSSDEF)["tech13|Five positioning errors"]={w:[
+ {t:"Rotation, excessive extension, flexion, extension, wrong CR angle.",was:"tilt",now:"excessive extension"}]};
+(window.__BOSSDEF)["tech13|Four objectives"]={w:[
+ {t:"Bones, divisions, lines and landmarks, vertex with articulations.",was:"facial bones",now:"vertex"},
+ {t:"Bones, divisions, lines and landmarks, external occipital protuberance with articulations.",was:"facial bones",now:"external occipital protuberance"}]};
+(window.__BOSSDEF)["tech13|Single facial bones"]={w:[
+ {t:"Mandible and external occipital protuberance only; every other facial bone is paired.",was:"vomer",now:"external occipital protuberance"}]};
+(window.__BOSSDEF)["tech13|Nasal bone articulations"]={w:[
+ {t:"Frontal, ethmoid, external occipital protuberance, opposite nasal.",was:"maxilla",now:"external occipital protuberance"},
+ {t:"Frontal, ethmoid, external auditory meatus, opposite nasal.",was:"maxilla",now:"external auditory meatus"}]};
+(window.__BOSSDEF)["tech13|Rotated vs tilted"]={w:[
+ {t:"Rotation shifts the septum, external auditory meatus raises one orbit.",was:"tilt",now:"external auditory meatus"}]};
+(window.__BOSSDEF)["tech14|Towne demonstrates"]={w:[
+ {t:"Occipital bone, petrous pyramids, sella turcica in profile, dorsum sellae.",was:"foramen magnum",now:"sella turcica in profile"},
+ {t:"Occipital bone, petrous pyramids, 20 degrees cranially, dorsum sellae.",was:"foramen magnum",now:"20 degrees cranially"}]};
+(window.__BOSSDEF)["tech14|Towne criteria"]={w:[
+ {t:"No rotation, symmetric petrous ridges, dorsum sellae in sella turcica in profile.",was:"foramen magnum",now:"sella turcica in profile"},
+ {t:"No rotation, symmetric petrous ridges, dorsum sellae in 20 degrees cranially.",was:"foramen magnum",now:"20 degrees cranially"}]};
+(window.__BOSSDEF)["tech14|Sinus specials"]={w:[
+ {t:"SMV and sella turcica in profile.",was:"open mouth Waters",now:"sella turcica in profile"},
+ {t:"SMV and open mouth 20 degrees cranially.",was:"Waters",now:"20 degrees cranially"}]};
+(window.__BOSSDEF)["tech15|Caldwell shows"]={w:[
+ {t:"Frontal and anterior Caldwell.",was:"ethmoid sinus",now:"Caldwell"},
+ {t:"Frontal and anterior 15 degrees.",was:"ethmoid sinus",now:"15 degrees"}]};
+(window.__BOSSDEF)["tech15|Caldwell film tilt"]={w:[
+ {t:"Top tilted back Caldwell.",was:"15 degrees",now:"Caldwell"},
+ {t:"Top tilted back nasion.",was:"15 degrees",now:"nasion"}]};
+(window.__BOSSDEF)["tech15|Waters shows"]={w:[
+ {t:"Maxillary, frontal, Waters, nasal fossae.",was:"ethmoid sinus",now:"Waters"},
+ {t:"Maxillary, frontal, open mouth Waters, nasal fossae.",was:"ethmoid sinus",now:"open mouth Waters"}]};
+(window.__BOSSDEF)["tech15|Modified Law"]={w:[
+ {t:"Face rotated SMV for sinuses, CR 15 degrees caudad.",was:"15 degrees",now:"SMV for sinuses"},
+ {t:"Face rotated petrous pyramids, CR 15 degrees caudad.",was:"15 degrees",now:"petrous pyramids"}]};
+(window.__BOSSDEF)["tech16|Anthropological line"]={w:[
+ {t:"Infraorbital margin to upper border of the Glabella. Reid's base line.",was:"EAM",now:"Glabella"},
+ {t:"Infraorbital margin to upper border of the Nasion. Reid's base line.",was:"EAM",now:"Nasion"}]};
+(window.__BOSSDEF)["tech16|Orbito-meatal line"]={w:[
+ {t:"Glabella through the outer canthus to the centre of the EAM.",was:"Nasion",now:"Glabella"},
+ {t:"Nasion through the outer canthus to the centre of the Acanthion.",was:"EAM",now:"Acanthion"}]};
+(window.__BOSSDEF)["tech16|SMV"]={w:[
+ {t:"Occipito-frontal, for the base of the skull.",was:"Submentovertical",now:"Occipito-frontal"},
+ {t:"Fronto-occipital, for the base of the skull.",was:"Submentovertical",now:"Fronto-occipital"}]};
+(window.__BOSSDEF)["tech16|PA axial difference"]={w:[
+ {t:"Caldwell drop to the lower third of the orbits.",was:"Petrous ridge",now:"Caldwell"}]};
+(window.__BOSSDEF)["tech17|Disc"]={w:[
+ {t:"Zygapophyseal joint outside, nucleus pulposus inside.",was:"Annulus fibrosus",now:"Zygapophyseal joint"}]};
+(window.__BOSSDEF)["tech19|Lumbar AP position"]={w:[
+ {t:"Sacroiliac joint, knees and hips flexed to open the disc spaces.",was:"Supine",now:"Sacroiliac joint"}]};
+(window.__BOSSDEF)["tech19|Lumbar lateral centre point"]={w:[
+ {t:"Intervertebral foramina level; shows foramina L1 to L4.",was:"Iliac crest",now:"Intervertebral foramina"},
+ {t:"L5-S1 junction level; shows foramina L1 to L4.",was:"Iliac crest",now:"L5-S1 junction"}]};
+(window.__BOSSDEF)["tech19|Lateral sacrum and coccyx"]={w:[
+ {t:"90 kV, 50 mAs, perpendicular, four inches posterior to the Lateral sacrum.",was:"ASIS",now:"Lateral sacrum"},
+ {t:"90 kV, 50 mAs, perpendicular, four inches posterior to the Sacral curve.",was:"ASIS",now:"Sacral curve"}]};
+(window.__BOSSDEF)["mri1|What is the spinning-atom effect called?"]={w:[
+ {t:"Nuclear magnetic resonance, MRI.",was:"NMR",now:"MRI"},
+ {t:"Nuclear magnetic resonance, Paul Lauterbur.",was:"NMR",now:"Paul Lauterbur"}]};
+(window.__BOSSDEF)["mri1|Who showed NMR could produce images, and when?"]={w:[
+ {t:"MRI, 1973, by varying the magnetic field strength.",was:"Paul Lauterbur",now:"MRI"},
+ {t:"Paul Lauterbur, 1973, by varying the magnetic NMR.",was:"field strength",now:"NMR"}]};

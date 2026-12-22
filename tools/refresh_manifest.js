@@ -112,5 +112,21 @@ lectures.forEach(L => {
 });
 if (gone) console.log('names: dropped ' + gone + ' file(s) the repo does not hold');
 console.log('lectures ' + lectures.length + ', updated ' + changed + ', missing files ' + missing);
+/* --- surfaces: the manifest is the contract ---------------------------------------------------
+   His ruling (23 Dec): a lecture that drops in must be set up in every screen the app has, and the
+   manifest is where that is declared, so nobody has to remember a list. tools/surfaces.js declares
+   each surface once and counts what the shipped files actually hold for each lecture; this writes
+   both into the manifest - o.surfaces the declaration, L.surfaces the per-lecture record. A count
+   that stops matching its file is a stale manifest, and --check fails on it like any other. */
+const { scan: scanSurfaces } = require('./surfaces');
+const SFC = scanSurfaces(ROOT);
+if (JSON.stringify(o.surfaces) !== JSON.stringify(SFC.surfaces)) { o.surfaces = SFC.surfaces; changed++; }
+lectures.forEach(L => {
+  const r = SFC.rows[L.id];
+  if (!r) return;
+  if (JSON.stringify(L.surfaces) !== JSON.stringify(r)) { L.surfaces = r; changed++; }
+});
+const gapList = Object.keys(SFC.gaps).filter(k => SFC.gaps[k].length);
+gapList.forEach(k => console.log('  surface ' + k + ': ' + SFC.gaps[k].length + ' lecture(s) not set up - ' + SFC.gaps[k].join(',')));
 if (CHECK) { if (changed) { console.error('refresh_manifest: --check found ' + changed + ' stale entr' + (changed === 1 ? 'y' : 'ies')); process.exit(1); } process.exit(0); }
 if (changed) fs.writeFileSync(lm, raw.slice(0, i) + PREFIX + JSON.stringify(o, null, 1) + ';\n');

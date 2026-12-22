@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-22T2345",
+ "build": "2026-12-23T0020",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -145,7 +145,19 @@ window.__LEC_MANIFEST={
     "figs_gen9.js",
     "figs_gen4.js"
    ],
-   "slides": 44
+   "slides": 44,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 2,
+    "review": 27,
+    "tricks": 4,
+    "boss": 11,
+    "tables": 0,
+    "captions": 5,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "ct2",
@@ -173,7 +185,19 @@ window.__LEC_MANIFEST={
     "figs_gen5.js",
     "figs_gen6.js"
    ],
-   "slides": 47
+   "slides": 47,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 3,
+    "review": 11,
+    "tricks": 4,
+    "boss": 6,
+    "tables": 0,
+    "captions": 2,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "ct3",
@@ -203,7 +227,19 @@ window.__LEC_MANIFEST={
     "figs_gen7.js",
     "figs_gen8.js"
    ],
-   "slides": 41
+   "slides": 41,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 3,
+    "review": 10,
+    "tricks": 4,
+    "boss": 8,
+    "tables": 0,
+    "captions": 1,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "ct4",
@@ -217,7 +253,19 @@ window.__LEC_MANIFEST={
    "bytes": 189164,
    "h": "81f940",
    "slides": 36,
-   "packs": []
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 23,
+    "tricks": 4,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "ct5",
@@ -233,7 +281,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_ct5.js"
    ],
-   "slides": 34
+   "slides": 34,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 10,
+    "tricks": 4,
+    "boss": 5,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "bio1",
@@ -264,7 +324,19 @@ window.__LEC_MANIFEST={
    "slides": 30,
    "packs": [
     "figs_lec_bio1.js"
-   ]
+   ],
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 3,
+    "review": 11,
+    "tricks": 4,
+    "boss": 6,
+    "tables": 0,
+    "captions": 6,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "bio2",
@@ -289,7 +361,19 @@ window.__LEC_MANIFEST={
     "figs_gen10.js"
    ],
    "slides": 32,
-   "packs": []
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 1,
+    "review": 12,
+    "tricks": 4,
+    "boss": 7,
+    "tables": 0,
+    "captions": 6,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "bio3",
@@ -315,7 +399,19 @@ window.__LEC_MANIFEST={
    "scripts": [
     "figs_gen11.js"
    ],
-   "slides": 29
+   "slides": 29,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 1,
+    "review": 13,
+    "tricks": 4,
+    "boss": 5,
+    "tables": 4,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "bio4",
@@ -331,7 +427,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_bio4.js"
    ],
-   "slides": 29
+   "slides": 29,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 4,
+    "boss": 4,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "bio5",
@@ -347,7 +455,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_bio5.js"
    ],
-   "slides": 28
+   "slides": 28,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 4,
+    "boss": 13,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "np1",
@@ -367,7 +487,19 @@ window.__LEC_MANIFEST={
    "rejected": [
     "np1g_decay.webp"
    ],
-   "slides": 22
+   "slides": 22,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 12,
+    "tricks": 3,
+    "boss": 13,
+    "tables": 1,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "np2",
@@ -383,7 +515,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_np2.js"
    ],
-   "slides": 34
+   "slides": 34,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 9,
+    "tricks": 4,
+    "boss": 12,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "np3",
@@ -403,7 +547,19 @@ window.__LEC_MANIFEST={
    "rejected": [
     "np3g_ladder.webp"
    ],
-   "slides": 21
+   "slides": 21,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 10,
+    "tricks": 4,
+    "boss": 14,
+    "tables": 1,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "np4",
@@ -419,7 +575,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_np4.js"
    ],
-   "slides": 12
+   "slides": 12,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 8,
+    "tricks": 3,
+    "boss": 10,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "np5",
@@ -436,7 +604,19 @@ window.__LEC_MANIFEST={
     "figs_lec_shared.js",
     "figs_lec_np5.js"
    ],
-   "slides": 19
+   "slides": 19,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 9,
+    "tricks": 3,
+    "boss": 12,
+    "tables": 1,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "np6",
@@ -452,7 +632,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_np6.js"
    ],
-   "slides": 15
+   "slides": 15,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 9,
+    "tricks": 3,
+    "boss": 11,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "np7",
@@ -477,7 +669,19 @@ window.__LEC_MANIFEST={
     "np7g_marking.webp",
     "np7g_positioning.webp"
    ],
-   "slides": 34
+   "slides": 34,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 3,
+    "boss": 11,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "np8",
@@ -496,7 +700,19 @@ window.__LEC_MANIFEST={
    "rejected": [
     "np8g_panels.webp"
    ],
-   "slides": 18
+   "slides": 18,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 8,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "np9",
@@ -517,7 +733,19 @@ window.__LEC_MANIFEST={
     "np9g_console.webp",
     "np9g_gantry.webp"
    ],
-   "slides": 18
+   "slides": 18,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 3,
+    "boss": 5,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "np10",
@@ -536,7 +764,19 @@ window.__LEC_MANIFEST={
    "rejected": [
     "np10g_room.webp"
    ],
-   "slides": 11
+   "slides": 11,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 12,
+    "tricks": 3,
+    "boss": 6,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "np11",
@@ -552,7 +792,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_shared.js"
    ],
-   "slides": 16
+   "slides": 16,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 9,
+    "tricks": 3,
+    "boss": 5,
+    "tables": 1,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "np12",
@@ -573,7 +825,19 @@ window.__LEC_MANIFEST={
     "np12g_bench.webp",
     "np12g_pig.webp"
    ],
-   "slides": 27
+   "slides": 27,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 17,
+    "tricks": 3,
+    "boss": 8,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "photo1",
@@ -590,7 +854,19 @@ window.__LEC_MANIFEST={
     "figs_lec_photo1.js",
     "figs_lec_photo1_2.js"
    ],
-   "slides": 24
+   "slides": 24,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 3,
+    "boss": 10,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "photo2",
@@ -607,7 +883,19 @@ window.__LEC_MANIFEST={
     "figs_lec_photo2.js",
     "figs_lec_photo2_2.js"
    ],
-   "slides": 30
+   "slides": 30,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 3,
+    "boss": 10,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "photo3",
@@ -623,7 +911,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_photo3.js"
    ],
-   "slides": 55
+   "slides": 55,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 19,
+    "tricks": 4,
+    "boss": 9,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "photo4",
@@ -641,7 +941,19 @@ window.__LEC_MANIFEST={
     "figs_lec_photo4_2.js",
     "figs_lec_photo4_3.js"
    ],
-   "slides": 36
+   "slides": 36,
+   "surfaces": {
+    "file": 1,
+    "packs": 3,
+    "scripts": 0,
+    "review": 15,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "photo5",
@@ -657,7 +969,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_photo5.js"
    ],
-   "slides": 26
+   "slides": 26,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 10,
+    "tricks": 3,
+    "boss": 4,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "photo6",
@@ -673,7 +997,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_photo6.js"
    ],
-   "slides": 31
+   "slides": 31,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 15,
+    "tricks": 3,
+    "boss": 6,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "photo7",
@@ -690,7 +1026,19 @@ window.__LEC_MANIFEST={
     "figs_lec_photo7.js",
     "figs_lec_photo7_2.js"
    ],
-   "slides": 31
+   "slides": 31,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 16,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "photo8",
@@ -706,7 +1054,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_photo8.js"
    ],
-   "slides": 11
+   "slides": 11,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 3,
+    "boss": 2,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "photo9",
@@ -722,7 +1082,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_photo9.js"
    ],
-   "slides": 22
+   "slides": 22,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 10,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "photo10",
@@ -738,7 +1110,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_photo10.js"
    ],
-   "slides": 63
+   "slides": 63,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 18,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "photo11",
@@ -757,7 +1141,19 @@ window.__LEC_MANIFEST={
     "figs_lec_photo11_3.js",
     "figs_lec_photo11_4.js"
    ],
-   "slides": 25
+   "slides": 25,
+   "surfaces": {
+    "file": 1,
+    "packs": 4,
+    "scripts": 0,
+    "review": 10,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "photo12",
@@ -775,7 +1171,19 @@ window.__LEC_MANIFEST={
     "figs_lec_photo12_2.js",
     "figs_lec_photo12_3.js"
    ],
-   "slides": 43
+   "slides": 43,
+   "surfaces": {
+    "file": 1,
+    "packs": 3,
+    "scripts": 0,
+    "review": 19,
+    "tricks": 3,
+    "boss": 4,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech1",
@@ -791,7 +1199,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_tech1.js"
    ],
-   "slides": 22
+   "slides": 22,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 3,
+    "boss": 12,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech2",
@@ -807,7 +1227,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_tech2.js"
    ],
-   "slides": 29
+   "slides": 29,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 3,
+    "boss": 11,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech3",
@@ -823,7 +1255,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_tech3.js"
    ],
-   "slides": 31
+   "slides": 31,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 3,
+    "boss": 6,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech4",
@@ -840,7 +1284,19 @@ window.__LEC_MANIFEST={
     "figs_lec_tech4.js",
     "figs_lec_tech4_2.js"
    ],
-   "slides": 37
+   "slides": 37,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 3,
+    "boss": 5,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech5",
@@ -856,7 +1312,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_tech5.js"
    ],
-   "slides": 34
+   "slides": 34,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 3,
+    "boss": 7,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech6",
@@ -872,7 +1340,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_tech6.js"
    ],
-   "slides": 26
+   "slides": 26,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 16,
+    "tricks": 3,
+    "boss": 6,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech7",
@@ -886,7 +1366,19 @@ window.__LEC_MANIFEST={
    "bytes": 195022,
    "h": "0c1d9a",
    "slides": 11,
-   "packs": []
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 8,
+    "tricks": 3,
+    "boss": 4,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech8",
@@ -902,7 +1394,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_tech8.js"
    ],
-   "slides": 17
+   "slides": 17,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 7,
+    "tricks": 3,
+    "boss": 7,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech9",
@@ -920,7 +1424,19 @@ window.__LEC_MANIFEST={
     "figs_lec_tech9_2.js",
     "figs_lec_tech9_3.js"
    ],
-   "slides": 38
+   "slides": 38,
+   "surfaces": {
+    "file": 1,
+    "packs": 3,
+    "scripts": 0,
+    "review": 18,
+    "tricks": 2,
+    "boss": 8,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech10",
@@ -937,7 +1453,19 @@ window.__LEC_MANIFEST={
     "figs_lec_tech10.js",
     "figs_lec_tech10_2.js"
    ],
-   "slides": 43
+   "slides": 43,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 15,
+    "tricks": 4,
+    "boss": 7,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech11",
@@ -954,7 +1482,19 @@ window.__LEC_MANIFEST={
     "figs_lec_tech11.js",
     "figs_lec_tech11_2.js"
    ],
-   "slides": 25
+   "slides": 25,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 3,
+    "boss": 7,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech12",
@@ -970,7 +1510,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_tech12.js"
    ],
-   "slides": 28
+   "slides": 28,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 15,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech13",
@@ -989,7 +1541,19 @@ window.__LEC_MANIFEST={
     "figs_lec_tech13_3.js",
     "figs_lec_tech13_4.js"
    ],
-   "slides": 40
+   "slides": 40,
+   "surfaces": {
+    "file": 1,
+    "packs": 4,
+    "scripts": 0,
+    "review": 14,
+    "tricks": 4,
+    "boss": 6,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech14",
@@ -1006,7 +1570,19 @@ window.__LEC_MANIFEST={
     "figs_lec_tech14.js",
     "figs_lec_tech14_2.js"
    ],
-   "slides": 44
+   "slides": 44,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 21,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech15",
@@ -1022,7 +1598,19 @@ window.__LEC_MANIFEST={
    "packs": [
     "figs_lec_tech15.js"
    ],
-   "slides": 13
+   "slides": 13,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 10,
+    "tricks": 3,
+    "boss": 4,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech16",
@@ -1039,7 +1627,19 @@ window.__LEC_MANIFEST={
     "figs_lec_tech16.js",
     "figs_lec_tech16_2.js"
    ],
-   "slides": 33
+   "slides": 33,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 12,
+    "tricks": 3,
+    "boss": 4,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech17",
@@ -1056,7 +1656,19 @@ window.__LEC_MANIFEST={
     "figs_lec_tech17.js",
     "figs_lec_tech17_2.js"
    ],
-   "slides": 23
+   "slides": 23,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 10,
+    "tricks": 4,
+    "boss": 1,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech18",
@@ -1073,7 +1685,19 @@ window.__LEC_MANIFEST={
     "figs_lec_tech18.js",
     "figs_lec_tech18_2.js"
    ],
-   "slides": 35
+   "slides": 35,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 14,
+    "tricks": 3,
+    "boss": 0,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "tech19",
@@ -1090,7 +1714,19 @@ window.__LEC_MANIFEST={
     "figs_lec_tech19.js",
     "figs_lec_tech19_2.js"
    ],
-   "slides": 44
+   "slides": 44,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 20,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "mri1",
@@ -1109,7 +1745,19 @@ window.__LEC_MANIFEST={
     "mri1g_water.webp"
    ],
    "slides": 14,
-   "packs": []
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 10,
+    "tricks": 4,
+    "boss": 2,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
   },
   {
    "id": "mri2",
@@ -1123,7 +1771,19 @@ window.__LEC_MANIFEST={
    "bytes": 47215,
    "h": "72466d",
    "packs": [],
-   "slides": 29
+   "slides": 29,
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 9,
+    "tricks": 4,
+    "boss": 7,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
   },
   {
    "id": "inst1",
@@ -1137,7 +1797,19 @@ window.__LEC_MANIFEST={
    "recall": 13,
    "bytes": 35934,
    "h": "b1dedd",
-   "packs": []
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 4,
+    "boss": 7,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
   },
   {
    "id": "inst2",
@@ -1151,7 +1823,19 @@ window.__LEC_MANIFEST={
    "recall": 13,
    "bytes": 51912,
    "h": "71c591",
-   "packs": []
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 19,
+    "tricks": 4,
+    "boss": 8,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
   },
   {
    "id": "inst3",
@@ -1167,7 +1851,19 @@ window.__LEC_MANIFEST={
    "h": "707780",
    "packs": [
     "figs_lec_inst3.js"
-   ]
+   ],
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 8,
+    "tricks": 4,
+    "boss": 13,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
   },
   {
    "id": "inst4",
@@ -1181,7 +1877,19 @@ window.__LEC_MANIFEST={
    "recall": 13,
    "bytes": 36319,
    "h": "2dda44",
-   "packs": []
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 8,
+    "tricks": 4,
+    "boss": 15,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
   },
   {
    "id": "inst5",
@@ -1195,7 +1903,19 @@ window.__LEC_MANIFEST={
    "recall": 13,
    "bytes": 59637,
    "h": "534d3e",
-   "packs": []
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 20,
+    "tricks": 4,
+    "boss": 2,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
   },
   {
    "id": "mri3",
@@ -1211,7 +1931,19 @@ window.__LEC_MANIFEST={
    "h": "56c253",
    "packs": [
     "figs_lec_mri3.js"
-   ]
+   ],
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 8,
+    "tricks": 4,
+    "boss": 13,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
   },
   {
    "id": "mri4",
@@ -1225,7 +1957,19 @@ window.__LEC_MANIFEST={
    "recall": 13,
    "bytes": 38325,
    "h": "ca5af1",
-   "packs": []
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 4,
+    "boss": 11,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
   },
   {
    "id": "mri5",
@@ -1239,7 +1983,86 @@ window.__LEC_MANIFEST={
    "recall": 13,
    "bytes": 38712,
    "h": "37179b",
-   "packs": []
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 4,
+    "boss": 12,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
   }
- ]
+ ],
+ "surfaces": {
+  "file": {
+   "what": "the lecture file the loader fetches",
+   "src": "manifest field",
+   "need": "derived"
+  },
+  "packs": {
+   "what": "figure packs fetched for the lecture",
+   "src": "manifest field",
+   "need": "derived"
+  },
+  "scripts": {
+   "what": "extra figure scripts fetched for it",
+   "src": "manifest field",
+   "need": "derived"
+  },
+  "notes": {
+   "what": "the Notes tab",
+   "src": "the lecture file",
+   "need": "derived"
+  },
+  "picker": {
+   "what": "the picker card and its number",
+   "src": "manifest order",
+   "need": "derived"
+  },
+  "progress": {
+   "what": "the progress store key",
+   "src": "the lecture id",
+   "need": "derived"
+  },
+  "colour": {
+   "what": "subject colour tokens, day and night",
+   "src": "index.html",
+   "need": "must"
+  },
+  "review": {
+   "what": "the review sheet and its points",
+   "src": "review.js SHEETS",
+   "need": "must"
+  },
+  "tricks": {
+   "what": "memory tricks",
+   "src": "sc.js SC_MNE",
+   "need": "must"
+  },
+  "boss": {
+   "what": "boss map wrong options",
+   "src": "bossdef.js",
+   "need": "must"
+  },
+  "tables": {
+   "what": "typeset tables",
+   "src": "tables.js TBLKEYS",
+   "need": "declared"
+  },
+  "captions": {
+   "what": "figure captions",
+   "src": "figcaps.js",
+   "need": "declared"
+  },
+  "pageobj": {
+   "what": "figure page geometry for tools/lint.js",
+   "src": "tools/pageobjects.json",
+   "need": "declared"
+  }
+ }
 };
