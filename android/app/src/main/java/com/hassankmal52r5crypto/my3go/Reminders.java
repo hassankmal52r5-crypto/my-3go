@@ -370,8 +370,24 @@ public final class Reminders {
             }
             appIconRead = true;
             try {
-                android.content.pm.PackageManager pm = ctx.getPackageManager();
-                android.graphics.drawable.Drawable d = pm.getApplicationIcon(ctx.getApplicationInfo());
+                android.graphics.drawable.Drawable d = null;
+                try {
+                    d = ctx.getPackageManager().getApplicationIcon(ctx.getApplicationInfo());
+                } catch (Throwable ignored) {
+                    // some skins fail to hand back the launcher drawable; fall back to the resource
+                    // the manifest names, which is the same artwork
+                }
+                if (d == null) {
+                    try {
+                        d = ctx.getResources().getDrawable(ctx.getApplicationInfo().icon);
+                    } catch (Throwable ignored) {
+                        d = null;
+                    }
+                }
+                if (d == null) {
+                    appIcon = null;
+                    return null;
+                }
                 int size = Math.round(64f * ctx.getResources().getDisplayMetrics().density);
                 // the shade draws the large icon at 64dp; a little more keeps it sharp when the
                 // notification is expanded, and never more than the slot can use
@@ -421,6 +437,25 @@ public final class Reminders {
         return requestCode(id);
     }
 
+    /**
+     * Everything this app has posted comes off the shade.
+     *
+     * setAutoCancel only clears a notification he tapped. He opened the app from the launcher and
+     * the rival's notification was still sitting there afterwards, which reads as the app ignoring
+     * him. This runs on every resume, so a visit to the app leaves nothing stale behind.
+     */
+    static void dismissAll(Context ctx) {
+        try {
+            NotificationManager nm = (NotificationManager) ctx.getApplicationContext()
+                    .getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm != null) {
+                nm.cancelAll();
+            }
+        } catch (Throwable ignored) {
+            // nothing posted, or nothing to cancel it with
+        }
+    }
+
     /** Shows the reminder. Returns false when the phone would not let it through. */
     static boolean post(Context ctx, Item it) {
         if (it == null) {
@@ -439,6 +474,10 @@ public final class Reminders {
                     : new Notification.Builder(ctx);
             b.setSmallIcon(R.drawable.ic_notify)
                     .setContentTitle(title)
+                    // Android hides the app name in the header on some skins; setting it as the
+                    // sub-text puts it there whatever the phone would have done on its own, so a
+                    // notification from the rival is identifiable as coming from this app.
+                    .setSubText(ctx.getString(R.string.app_name))
                     .setContentText(it.body)
                     .setAutoCancel(true)
                     .setCategory(Notification.CATEGORY_REMINDER)

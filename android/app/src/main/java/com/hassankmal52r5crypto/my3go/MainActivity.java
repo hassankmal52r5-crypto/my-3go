@@ -269,6 +269,8 @@ public final class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        // a notification he has already seen is gone the moment he is in the app, however he got here
+        Reminders.dismissAll(this);
         // a package that finished downloading while the app was in the background is installed now,
         // and alarms that were inexact because the switch was off become exact the moment it is on
         if (updates != null) {
