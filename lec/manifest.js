@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-22T0654",
+ "build": "2026-12-22T0741",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -339,8 +339,8 @@ window.__LEC_MANIFEST={
    "secs": 12,
    "quiz": 8,
    "recall": 11,
-   "bytes": 148661,
-   "h": "746649",
+   "bytes": 149832,
+   "h": "fe1c43",
    "packs": [
     "figs_lec_shared.js",
     "figs_lec_np1.js"
@@ -359,8 +359,8 @@ window.__LEC_MANIFEST={
    "secs": 15,
    "quiz": 9,
    "recall": 10,
-   "bytes": 123641,
-   "h": "f89a88",
+   "bytes": 123868,
+   "h": "c95ed8",
    "packs": [
     "figs_lec_np2.js"
    ]
@@ -375,8 +375,8 @@ window.__LEC_MANIFEST={
    "secs": 17,
    "quiz": 8,
    "recall": 10,
-   "bytes": 169159,
-   "h": "ae71d0",
+   "bytes": 169767,
+   "h": "8b68ac",
    "packs": [
     "figs_lec_shared.js",
     "figs_lec_np3.js"
@@ -395,8 +395,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 8,
    "recall": 10,
-   "bytes": 66583,
-   "h": "4aa52f",
+   "bytes": 66678,
+   "h": "442601",
    "packs": [
     "figs_lec_np4.js"
    ]
@@ -411,8 +411,8 @@ window.__LEC_MANIFEST={
    "secs": 11,
    "quiz": 8,
    "recall": 10,
-   "bytes": 74464,
-   "h": "eb1dc8",
+   "bytes": 74652,
+   "h": "d25659",
    "packs": [
     "figs_lec_shared.js",
     "figs_lec_np5.js"
@@ -469,8 +469,8 @@ window.__LEC_MANIFEST={
    "secs": 12,
    "quiz": 8,
    "recall": 10,
-   "bytes": 65436,
-   "h": "94c3eb",
+   "bytes": 65764,
+   "h": "f7436d",
    "packs": [
     "figs_lec_np8.js"
    ],
@@ -832,8 +832,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 18,
    "recall": 8,
-   "bytes": 73836,
-   "h": "cb82ee",
+   "bytes": 74048,
+   "h": "b32ef7",
    "packs": [
     "figs_lec_tech5.js"
    ]
@@ -1016,8 +1016,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 18,
    "recall": 8,
-   "bytes": 130066,
-   "h": "518277",
+   "bytes": 130318,
+   "h": "3fe7b3",
    "packs": [
     "figs_lec_tech16.js",
     "figs_lec_tech16_2.js"
