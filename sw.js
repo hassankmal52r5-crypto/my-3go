@@ -364,6 +364,19 @@ self.addEventListener("fetch", (e) => {
   // served from cache instantly. Serving them network first made every open re-download the whole
   // lecture set (69 requests, 2.1 MB) and left a lecture on the loading card whenever that refetch
   // was slow or failed.
+  /* build.json is the stamp the app shows and the number the updater compares: a cached copy makes
+     the header read an old build while the page runs a new one, and makes the update check lie. It
+     is network first, like the lecture manifest, and only falls back to a cached copy offline. */
+  if (/\/build\.json$/.test(url.pathname)) {
+    e.respondWith(fetch(url.origin + url.pathname + "?t=" + Date.now(), { cache: "no-store" }).then((res) => {
+      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {}); }
+      return res;
+    }).catch(async () => {
+      const hit = await lookup(e.request);
+      return hit || Response.error();
+    }));
+    return;
+  }
   if (/\/lec\/manifest\.(js|json)$/.test(url.pathname)) {
     e.respondWith(fetch(url.origin + url.pathname + "?t=" + Date.now(), { cache: "no-store" }).then((res) => {
       if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {}); }

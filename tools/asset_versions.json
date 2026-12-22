@@ -3,6 +3,14 @@
   "v": "2",
   "sha256": "c92f1113354fcd6d5a0df39948255ab24ebf52cdde764d0ca1055d2a16d2a649"
  },
+ "app-core.js": {
+  "v": "1",
+  "sha256": "fb378ee46f248d8cf2004ca63932ead93e2d9600cad3f49cbe5a29c88702c483"
+ },
+ "app-features.js": {
+  "v": "1",
+  "sha256": "6a53712f086e611f1c1cbf3a07551f889a630bbc4eab4c81209c4956c22e3515"
+ },
  "appextras.js": {
   "v": "9",
   "sha256": "cab9a0d8e2a3894259961ebe02cff00784c6408d1abc63f084cb391a7736343f"
