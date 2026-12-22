@@ -4,6 +4,102 @@
 /*FEAT:base*/
 window.HTB=[];
 (function(){const _h=home;home=function(){_h();const b=HTB.map(f=>f()).join("");if(!b)return;const d=app.querySelector(".dockbg");if(d)d.insertAdjacentHTML("beforeend",b)}})();
+/* ---- counts in Arabic ----
+
+   A count of lectures is a phrase, not a number with a noun after it: one lecture, two lectures, three
+   to ten, eleven and up each take a different word. Every place that prints a count of lectures or
+   questions goes through here, so the same count reads the same everywhere. */
+window.__arN=function(n,one,two,few,many){
+ n=Math.max(0,Math.round(n||0));
+ if(n===1)return one;
+ if(n===2)return two;
+ if(n>=3&&n<=10)return few.replace("%",String(n));
+ return many.replace("%",String(n))};
+window.__lecPhrase=function(n){
+ return window.__arN(n,"محاضرة واحدة","محاضرتين","% محاضرات","% محاضرة")};
+window.__qPhrase=function(n){
+ return window.__arN(n,"سؤال واحد","سؤالين","% أسئلة","% سؤال")};
+
+/* ---- achievements, per subject ----
+
+   Three per subject, derived from the same rule the profile counts with (window.lecDone), so the two
+   can never disagree. Nothing is stored as a counter: what he has earned is recomputed from the store
+   each time, and the only thing kept is which unlocks he has already been shown, so the banner fires
+   once and not on every open. */
+var ACH_KEY="my3go.ach.seen";
+function achSeen(){try{return JSON.parse(localStorage.getItem(ACH_KEY)||"{}")||{}}catch(e){return {}}}
+function achSaveSeen(v){try{localStorage.setItem(ACH_KEY,JSON.stringify(v))}catch(e){}}
+window.__achList=function(){
+ var out=[],keys=[];
+ try{keys=subjKeys()}catch(e){keys=Object.keys(SUBJECTS||{})}
+ for(var i=0;i<keys.length;i++){
+  var s=keys[i],L=[];try{L=builtLecs(s)}catch(e){L=[]}
+  var done=0;for(var j=0;j<L.length;j++){if(window.lecDone&&window.lecDone(L[j]))done++}
+  var n=L.length||((SUBJECTS[s]||{}).titles||[]).length||0;
+  out.push({subj:s,name:((SUBJECTS[s]||{}).name)||s,done:done,total:n,
+   got:[done>=5?"five":null,done>=Math.ceil(n/2)&&n>1?"half":null,done>=n&&n>0?"all":null].filter(Boolean)});
+ }
+ return out};
+
+window.__achFire=function(){
+ var seen=achSeen(),fresh=null;
+ var list=window.__achList();
+ list.forEach(function(r){r.got.forEach(function(g){var k=r.subj+":"+g;if(!seen[k]){seen[k]=1;if(!fresh)fresh={subj:r.subj,name:r.name,kind:g}}})});
+ if(fresh)achSaveSeen(seen);
+ if(fresh)window.__achBanner(fresh);
+};
+
+window.__achBanner=function(a){
+ try{
+  var ic='<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">'
+   +(a.kind==="five"?'<rect x="3.2" y="7.4" width="12.6" height="12.4" rx="2.4"/><path d="M7.6 7.4V5.6a2.4 2.4 0 0 1 2.4-2.4h8.4a2.4 2.4 0 0 1 2.4 2.4v8.4a2.4 2.4 0 0 1-2.4 2.4h-1.8"/><path d="M6.8 13.6l2 2 3.6-3.8"/>'
+     :a.kind==="half"?'<circle cx="12" cy="12" r="8.4"/><path d="M12 3.6a8.4 8.4 0 0 1 0 16.8z" fill="currentColor" stroke="none"/>'
+     :'<path d="M7.2 4.6h9.6v4.2a4.8 4.8 0 0 1-9.6 0z"/><path d="M7.2 5.6H4.6v1.6a3 3 0 0 0 3 3M16.8 5.6h2.6v1.6a3 3 0 0 1-3 3"/><path d="M12 13.6v3.2M8.6 20.4h6.8"/>')+'</svg>';
+  var label=a.kind==="five"?"خلصت ٥ محاضرات":a.kind==="half"?"خلصت نص المادة":"خلصت المادة كلها";
+  var b=document.createElement("div");b.id="achbn";
+  b.style.cssText="position:fixed;left:12px;right:12px;top:64px;z-index:900;display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:16px;background:linear-gradient(180deg,rgba(124,58,237,.97),rgba(91,33,182,.97));box-shadow:0 8px 26px -8px rgba(124,58,237,.85);color:#fbf7ff;transform:translateY(-14px);opacity:0;transition:opacity .35s,transform .35s";
+  b.innerHTML='<span style="display:flex;width:38px;height:38px;border-radius:12px;align-items:center;justify-content:center;background:rgba(255,255,255,.18)">'+ic+'</span>'
+   +'<div style="flex:1"><div style="font:800 13.5px/1.2 inherit">إنجاز جديد</div><div style="font:600 12.5px/1.3 inherit;opacity:.95">'+label+' · '+a.name+'</div></div>'
+   +'<span style="font:700 11px/1 inherit;opacity:.85">قاعة المشاهير ›</span>';
+  b.onclick=function(){try{b.remove();window.__hallScreen()}catch(e){}};
+  document.body.appendChild(b);
+  setTimeout(function(){b.style.opacity="1";b.style.transform="translateY(0)"},30);
+  setTimeout(function(){b.style.opacity="0";b.style.transform="translateY(-14px)";setTimeout(function(){b.remove()},400)},4200);
+ }catch(e){}
+};
+
+window.__hallScreen=function(){
+ var list=window.__achList();
+ var ic=function(k,on){var p=k==="five"?'<rect x="3.2" y="7.4" width="12.6" height="12.4" rx="2.4"/><path d="M7.6 7.4V5.6a2.4 2.4 0 0 1 2.4-2.4h8.4a2.4 2.4 0 0 1 2.4 2.4v8.4a2.4 2.4 0 0 1-2.4 2.4h-1.8"/><path d="M6.8 13.6l2 2 3.6-3.8"/>'
+  :k==="half"?'<circle cx="12" cy="12" r="8.4"/><path d="M12 3.6a8.4 8.4 0 0 1 0 16.8z" fill="currentColor" stroke="none"/>'
+  :'<path d="M7.2 4.6h9.6v4.2a4.8 4.8 0 0 1-9.6 0z"/><path d="M7.2 5.6H4.6v1.6a3 3 0 0 0 3 3M16.8 5.6h2.6v1.6a3 3 0 0 1-3 3"/><path d="M12 13.6v3.2M8.6 20.4h6.8"/>';
+  return '<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">'+p+'</svg>'};
+ var h='<h3>🏛 قاعة المشاهير</h3>';
+ list.forEach(function(r){
+  var halfNeed=Math.ceil(r.total/2);
+  var rows=[["five","خلصت ٥ محاضرات",r.done>=5,Math.min(r.done,5),5],
+            ["half","خلصت نص المادة",r.done>=halfNeed&&r.total>1,Math.min(r.done,halfNeed),halfNeed],
+            ["all","خلصت المادة كلها",r.done>=r.total&&r.total>0,r.done,r.total]];
+  h+='<div class="s-'+r.subj+'" style="margin-top:14px"><div style="display:flex;justify-content:space-between;font:800 12.5px/1 inherit">'
+   +'<span>'+r.name+'</span><span style="color:var(--muted)">'+r.done+' من '+r.total+'</span></div>';
+  rows.forEach(function(x){
+   var on=x[2];
+   h+='<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(196,181,253,.14)">'
+    +'<span style="width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:'+(on?'var(--sc,#7c3aed)':'rgba(148,163,184,.16)')+';color:'+(on?'#0b0718':'#8b93a7')+'">'+ic(x[0],on)+'</span>'
+    +'<span style="flex:1;font:700 12.5px/1.2 inherit;opacity:'+(on?'1':'.55')+'">'+x[1]+'</span>'
+    +'<span style="font:700 11.5px/1 inherit;color:var(--muted)">'+x[3]+' / '+x[4]+'</span></div>';
+  });
+  h+='</div>';
+ });
+ h+='<div style="height:90px"></div>';
+ ovOpen("hallov",'<div class="fbar"><button class="fback" onclick="ovClose(\'hallov\')" aria-label="رجوع">'+ic2('back')+'</button></div>'+h);
+};
+function ic2(n){try{return ic(n)}catch(e){return ""}}
+/* the check runs a few times a minute rather than being wired into every answering path: it is a
+   read of the store and a compare against what he has already been shown, so it costs nothing, and
+   it cannot be missed by a path someone adds later */
+try{setInterval(function(){try{window.__achFire()}catch(e){}},4000)}catch(e){}
+
 window.ovOpen=function(id,html){let o=document.getElementById(id);if(!o){o=document.createElement("div");o.id=id;o.className="fov";document.body.appendChild(o)}o.innerHTML=`<div class="fcard">${html}</div>`;o.onclick=function(e){if(e.target===o)o.remove()};return o};
 window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()};
 /*END*/
