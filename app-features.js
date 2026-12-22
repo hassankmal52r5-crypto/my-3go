@@ -55,7 +55,7 @@ window.__achBanner=function(a){
    +(a.kind==="five"?'<rect x="3.2" y="7.4" width="12.6" height="12.4" rx="2.4"/><path d="M7.6 7.4V5.6a2.4 2.4 0 0 1 2.4-2.4h8.4a2.4 2.4 0 0 1 2.4 2.4v8.4a2.4 2.4 0 0 1-2.4 2.4h-1.8"/><path d="M6.8 13.6l2 2 3.6-3.8"/>'
      :a.kind==="half"?'<circle cx="12" cy="12" r="8.4"/><path d="M12 3.6a8.4 8.4 0 0 1 0 16.8z" fill="currentColor" stroke="none"/>'
      :'<path d="M7.2 4.6h9.6v4.2a4.8 4.8 0 0 1-9.6 0z"/><path d="M7.2 5.6H4.6v1.6a3 3 0 0 0 3 3M16.8 5.6h2.6v1.6a3 3 0 0 1-3 3"/><path d="M12 13.6v3.2M8.6 20.4h6.8"/>')+'</svg>';
-  var label=a.kind==="five"?"خلصت ٥ محاضرات":a.kind==="half"?"خلصت نص المادة":"خلصت المادة كلها";
+  var label=a.kind==="five"?"خلصت 5 محاضرات":a.kind==="half"?"خلصت نص المادة":"خلصت المادة كلها";
   var b=document.createElement("div");b.id="achbn";
   b.style.cssText="position:fixed;left:12px;right:12px;top:64px;z-index:900;display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:16px;background:linear-gradient(180deg,rgba(124,58,237,.97),rgba(91,33,182,.97));box-shadow:0 8px 26px -8px rgba(124,58,237,.85);color:#fbf7ff;transform:translateY(-14px);opacity:0;transition:opacity .35s,transform .35s";
   b.innerHTML='<span style="display:flex;width:38px;height:38px;border-radius:12px;align-items:center;justify-content:center;background:rgba(255,255,255,.18)">'+ic+'</span>'
@@ -77,7 +77,7 @@ window.__hallScreen=function(){
  var h='<h3>🏛 قاعة المشاهير</h3>';
  list.forEach(function(r){
   var halfNeed=Math.ceil(r.total/2);
-  var rows=[["five","خلصت ٥ محاضرات",r.done>=5,Math.min(r.done,5),5],
+  var rows=[["five","خلصت 5 محاضرات",r.done>=5,Math.min(r.done,5),5],
             ["half","خلصت نص المادة",r.done>=halfNeed&&r.total>1,Math.min(r.done,halfNeed),halfNeed],
             ["all","خلصت المادة كلها",r.done>=r.total&&r.total>0,r.done,r.total]];
   h+='<div class="s-'+r.subj+'" style="margin-top:14px"><div style="display:flex;justify-content:space-between;font:800 12.5px/1 inherit">'
@@ -87,7 +87,7 @@ window.__hallScreen=function(){
    h+='<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(196,181,253,.14)">'
     +'<span style="width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:'+(on?'var(--sc,#7c3aed)':'rgba(148,163,184,.16)')+';color:'+(on?'#0b0718':'#8b93a7')+'">'+ic(x[0],on)+'</span>'
     +'<span style="flex:1;font:700 12.5px/1.2 inherit;opacity:'+(on?'1':'.55')+'">'+x[1]+'</span>'
-    +'<span style="font:700 11.5px/1 inherit;color:var(--muted)">'+x[3]+' / '+x[4]+'</span></div>';
+    +'<span dir="ltr" style="font:700 11.5px/1 inherit;color:var(--muted)">'+x[3]+' / '+x[4]+'</span></div>';
   });
   h+='</div>';
  });
