@@ -40,7 +40,19 @@ window.__achList=function(){
    got:[done>=5?"five":null,done>=Math.ceil(n/2)&&n>1?"half":null,done>=n&&n>0?"all":null].filter(Boolean)});
  }
  return out};
+/* The rows of the hall, built in one place so the screen and the profile's count cannot drift apart.
 
+   Every achievement is always drawn, including one whose count the subject has not reached yet: it
+   sits locked with its number and opens by itself the moment the count gets there. MRI has two
+   lectures today and its «خلصت 5 محاضرات» row shows 0 / 5, locked; the day MRI has five lectures
+   finished that row opens on its own, with no edit here. Nothing is written by hand - the state of
+   every row is read from the same finished-lecture rule the profile counts with. */
+window.__achRows=function(r){
+ var halfNeed=Math.ceil(r.total/2);
+ return [["five","خلصت 5 محاضرات",r.done>=5,Math.min(r.done,5),5],
+         ["half","خلصت نص المادة",r.done>=halfNeed&&r.total>1,Math.min(r.done,halfNeed),halfNeed],
+         ["all","خلصت المادة كلها",r.done>=r.total&&r.total>0,r.done,r.total]];
+};
 window.__achFire=function(){
  var seen=achSeen(),fresh=null;
  var list=window.__achList();
@@ -84,10 +96,7 @@ window.__hallScreen=function(){
   return '<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">'+p+'</svg>'};
  var h='<h3>🏛 قاعة المشاهير</h3>';
  list.forEach(function(r){
-  var halfNeed=Math.ceil(r.total/2);
-  var rows=[["five","خلصت 5 محاضرات",r.done>=5,Math.min(r.done,5),5],
-            ["half","خلصت نص المادة",r.done>=halfNeed&&r.total>1,Math.min(r.done,halfNeed),halfNeed],
-            ["all","خلصت المادة كلها",r.done>=r.total&&r.total>0,r.done,r.total]];
+  var rows=window.__achRows?window.__achRows(r):[];
   h+='<div class="s-'+r.subj+'" style="margin-top:14px"><div style="display:flex;justify-content:space-between;font:800 12.5px/1 inherit">'
    +'<span>'+r.name+'</span><span dir="ltr" style="font:700 11.5px/1 inherit;color:var(--muted)">'+r.done+' / '+r.total+'</span></div>';
   rows.forEach(function(x){
@@ -99,7 +108,12 @@ window.__hallScreen=function(){
   });
   h+='</div>';
  });
- h+='<div style="height:90px"></div>';
+ /* The sheet ends with a spacer sized from the pomodoro button itself - its height plus a gap -
+    so the last rows come to rest above the button instead of under it. The button is never moved,
+    hidden or resized for this: the hall's own space grows, not the button's. Measured from the live
+    element, so if the button's size ever changes the spacer follows it. */
+ var pmH=48;try{var _pb=document.querySelector("#pm-pill");if(_pb){var _pr=_pb.getBoundingClientRect();if(_pr.height)pmH=Math.round(_pr.height)}}catch(e){}
+ h+='<div style="height:'+(pmH+42)+'px"></div>';
  ovOpen("hallov",'<div class="fbar"><button class="fback" onclick="ovClose(\'hallov\')" aria-label="رجوع">'+ic2('back')+'</button></div>'+h);
 };
 function ic2(n){try{return ic(n)}catch(e){return ""}}
@@ -225,6 +239,32 @@ window.ovBack=function(id){return '<div class="fbar"><button class="fback" oncli
  var DEF_AV='avatar-default.jpg';
  window.__pfAvatar=function(){var p=window.__pfGet();var src=p.pic||DEF_AV;
   return '<img class="pfimg" src="'+src+'" alt="" onerror="this.style.display=\'none\'">'};
+ /* The way into the hall.
+
+    The hall already exists and always did; what it did not have was a door. Its only entry was the
+    chevron on the unlock banner, and that banner shows each unlock exactly once, lives four seconds
+    and is gone for good - so once he had been shown his unlocks, the hall could not be opened again
+    at all. This row is the door: the same .setnav row the settings sheet uses for its own jumps, in
+    the profile beside the count it belongs to.
+
+    The count is read from the same __achRows the hall itself draws from, so the row and the hall can
+    never disagree, and it counts the rows the hall would draw rather than the ones he has touched.
+    That is why a device with nothing earned reads 0 / 18 and not 0 / 0: the denominator is what the
+    hall holds, not what he has started. */
+ function achRow(){
+  var got=0,total=0;
+  try{
+   var L=window.__achList?window.__achList():[];
+   for(var i=0;i<L.length;i++){
+    var rows=window.__achRows?window.__achRows(L[i]):[];
+    for(var j=0;j<rows.length;j++){total++;if(rows[j][2])got++}
+   }
+  }catch(e){}
+  var cnt=total>0
+   ?'<span class="sd" style="margin:0;direction:ltr;font:700 11.5px/1 inherit;white-space:nowrap">'+got+' / '+total+'</span>'
+   :'<span class="sd" style="margin:0">افتح</span>';
+  return '<button class="setnav" type="button" onclick="ovClose(\'profov\');window.__hallScreen()"><span>🏛 قاعة المشاهير</span>'+cnt+'</button>';
+ }
  window.__profileScreen=function(){
   var p={};try{p=JSON.parse(localStorage.getItem("my3go.profile")||"{}")}catch(e){}
   /* The count is computed here, from the lectures the app knows and the one derived rule for
@@ -239,6 +279,7 @@ window.ovBack=function(id){return '<div class="fbar"><button class="fback" oncli
   ovOpen("profov",'<div class="fbar"><button class="fgear" onclick="ovClose(\'profov\');window.__settingsOpen()" aria-label="الإعدادات">'+ic('gear')+'</button><button class="fback" onclick="ovClose(\'profov\')" aria-label="رجوع">'+ic('back')+'</button></div>'+pic
    +'<div class="setrow"><div><div class="sl">الاسم</div></div><div class="sv"><input id="pfN" type="text" oninput="window.__pfName(this.value)" value="'+(p.name||"").replace(/"/g,"&quot;")+'" placeholder="اسمك" style="font:700 14px/1 inherit;padding:9px 10px;border-radius:12px;border:1px solid rgba(124,58,237,.35);background:transparent;color:inherit;width:170px;text-align:right"></div></div>'
    +'<div class="setrow"><div><div class="sl">محاضرات خلصتها</div></div><div class="sv"><b>'+done+'</b></div></div>'
+   +achRow()
    +'<div class="pfblocks">'+(window.__pfBlocks?window.__pfBlocks():'')+'</div>'
    +'<div class="setrow"><div><div class="sl">البوس</div><div class="sd">أسئلة غلطت فيها ولسه محتاجة مراجعة</div></div><div class="sv"><b>'+boss+'</b></div></div>'
    +'<div class="setrow"><div><div class="sl">ستريك الأيام</div></div><div class="sv"><span class="stfl">'+ic('flame')+'</span><b>'+streak+'</b></div></div>'
@@ -752,6 +793,15 @@ var _gh=window.goHome;if(_gh)window.goHome=function(){_gh();unoffer()};
 var _gs=window.goSubj;if(_gs)window.goSubj=function(s){_gs(s);unoffer()};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+
+/* ---------- the pomodoro button is not touched ----------
+
+   It is the same button, in the same place, at the same size, on every screen - the hall open or
+   closed. Nothing here hides it, moves it, shrinks it or changes its spacing.
+
+   The overlap between the button and the hall's right-hand column is a property of the hall's own
+   space, so it is handled there, in __hallScreen: the sheet carries a bottom spacer sized from the
+   button so no row comes to rest under it. */
 
 /* ---------- selection panel: translation + pronunciation (Puck) ---------- */
 (function(){
