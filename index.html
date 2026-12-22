@@ -1307,6 +1307,7 @@ var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</scrip
 (function(){
  var orig=null;try{orig=navigator.vibrate?navigator.vibrate.bind(navigator):null}catch(e){}
  function buzz(p){
+  try{if(localStorage.getItem("my3go.vib")==="0")return}catch(e){}
   var b=null;try{b=window.My3goHaptic||null}catch(e){}
   if(b&&b.vibrate){try{b.vibrate(Array.isArray(p)?p.join(","):String(p));return}catch(e){}}
   if(orig){try{orig(p)}catch(e){}}
@@ -3686,15 +3687,100 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   h+='<div class="setfoot"><button class="fb" style="background:#64748b" onclick="ovClose(\'exov3\')">قفل</button></div>';
   ovOpen("exov3",h);
  };
+ window.__vibOn=function(){try{return localStorage.getItem("my3go.vib")!=="0"}catch(e){return true}};
+ window.__vibSet=function(v){try{localStorage.setItem("my3go.vib",v?"1":"0")}catch(e){}if(v&&window.__m3goBuzz)try{window.__m3goBuzz(30)}catch(e){}window.__settingsOpen()};
+ window.__pomoScreen=function(){
+  var c=window.__pomoCfgGet?window.__pomoCfgGet():{focus:25,short:5,rounds:4};
+  var row=function(lab,id,v,min,max){return '<div class="setrow"><div><div class="sl">'+lab+'</div></div><div class="sv"><input class="setnum" id="'+id+'" type="number" min="'+min+'" max="'+max+'" value="'+v+'" style="font:800 15px/1 inherit;width:74px;text-align:center;padding:9px 6px;border-radius:12px;border:1px solid rgba(124,58,237,.35);background:transparent;color:inherit"></div></div>'};
+  ovOpen("pomoov",'<h3>'+ic('tomato')+' البومودورو</h3><p class="small" dir="rtl">نفس القيم اللي الفقاعة العايمة بتقرأها، فالتغيير بيسري على الجلسة الجديدة.</p>'
+   +row('مدة الشغل (دقيقة)','pmF',c.focus,5,90)+row('مدة الراحة (دقيقة)','pmS',c.short,1,30)+row('عدد الجلسات','pmR',c.rounds,1,12)
+   +'<div id="pmMsg" class="sd" style="text-align:center;margin-top:6px"></div>'
+   +'<div class="setfoot"><button class="fb" onclick="(function(){var r=window.__pomoCfgSet(document.getElementById(\'pmF\').value,document.getElementById(\'pmS\').value,document.getElementById(\'pmR\').value);document.getElementById(\'pmMsg\').textContent=\'اتحفظ · \'+r.focus+\' / \'+r.short+\' / \'+r.rounds})()">حفظ</button><button class="fb" style="background:#64748b" onclick="ovClose(\'pomoov\')">قفل</button></div>');
+ };
+ function backupText(){
+  var out={app:"my-3go",kind:"backup",at:new Date().toISOString(),build:(window.__STAMP||""),store:{},local:{}};
+  try{out.store=S}catch(e){}
+  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf("my3go")===0||k.indexOf("m3go.")===0))out.local[k]=localStorage.getItem(k)}}catch(e){}
+  return JSON.stringify(out);
+ }
+ window.__dataScreen=function(){
+  ovOpen("dataov",'<h3>'+ic('upload')+' البيانات</h3><p class="small" dir="rtl">نسخة واحدة فيها كل حاجة: تقدمك وإعداداتك. تنزل ملف على الجهاز، وترجع منه في أي وقت أو على جهاز تاني.</p>'
+   +'<button class="setnav" onclick="window.__exportBackup()"><span>'+ic('upload')+' صدّر نسخة</span><span class="sd" style="margin:0">ملف JSON</span></button>'
+   +'<label class="setnav" style="margin-top:9px;cursor:pointer"><span>'+ic('refresh')+' ارجع من ملف</span><span class="sd" style="margin:0">اختار النسخة</span><input type="file" accept=".json,application/json" style="display:none" onchange="window.__restoreFile(this)"></label>'
+   +'<div id="dataMsg" class="sd" style="text-align:center;margin-top:8px"></div>'
+   +'<div class="setfoot"><button class="fb" style="background:#64748b" onclick="ovClose(\'dataov\')">قفل</button></div>');
+ };
+ window.__exportBackup=function(){
+  var body=backupText(),name="my3go-backup-"+dkey()+".json",m=document.getElementById("dataMsg");
+  var ok=function(t){if(m){m.textContent=t;m.style.color="#16a34a"}};
+  try{var n=window.My3goNative;if(n&&n.shareFile){var r=n.shareFile(name,"application/json",body);ok(r==="ok"?"اتصدّر · "+name:"مشكلة: "+r);return}}catch(e){}
+  try{var b=new Blob([body],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1500);ok("اتصدّر · "+name)}catch(e){if(m){m.textContent="مشكلة: "+e;m.style.color="#dc2626"}}
+ };
+ window.__restoreFile=function(inp){
+  var f=inp&&inp.files&&inp.files[0],m=document.getElementById("dataMsg");if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+   try{var d=JSON.parse(String(r.result||""));if(!d||d.app!=="my-3go"||!d.store)throw new Error("الملف مش نسخة من التطبيق");
+    if(!confirm("الاسترجاع هيكتب على التقدم الحالي. نكمل؟"))return;
+    try{S=d.store;save()}catch(e){}
+    try{for(var k in (d.local||{}))localStorage.setItem(k,d.local[k])}catch(e){}
+    if(m){m.textContent="اتسترجع · هيعيد التحميل";m.style.color="#16a34a"}
+    setTimeout(function(){location.reload()},700);
+   }catch(e){if(m){m.textContent="مشكلة: "+e.message;m.style.color="#dc2626"}}
+  };
+  r.readAsText(f);
+ };
+ window.__profileScreen=function(){
+  var p={};try{p=JSON.parse(localStorage.getItem("my3go.profile")||"{}")}catch(e){}
+  var done=0;try{var L=lids();L.forEach(function(l){if(window.lecDone(l))done++})}catch(e){}
+  var boss=0;try{boss=(window.bossStat?window.bossStat().n:0)}catch(e){}
+  var streak=0;try{streak=(S.streak||0)}catch(e){}
+  var pic=p.pic?'<img src="'+p.pic+'" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 10px">':'<div style="width:96px;height:96px;border-radius:50%;background:rgba(124,58,237,.15);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;color:#7c3aed">'+ic('cards')+'</div>';
+  ovOpen("profov",'<h3>'+ic('cards')+' البروفايل</h3>'+pic
+   +'<label class="setnav" style="justify-content:center;cursor:pointer"><span>اختار صورة</span><input type="file" accept="image/*" style="display:none" onchange="window.__profilePic(this)"></label>'
+   +'<div class="setrow"><div><div class="sl">الاسم</div></div><div class="sv"><input id="pfN" type="text" value="'+(p.name||"").replace(/"/g,"&quot;")+'" placeholder="اسمك" style="font:700 14px/1 inherit;padding:9px 10px;border-radius:12px;border:1px solid rgba(124,58,237,.35);background:transparent;color:inherit;width:170px;text-align:right"></div></div>'
+   +'<div class="setrow"><div><div class="sl">محاضرات خلصتها</div></div><div class="sv"><b>'+done+'</b></div></div>'
+   +'<div class="setrow"><div><div class="sl">البوس</div><div class="sd">أخطاء مسجّلة</div></div><div class="sv"><b>'+boss+'</b></div></div>'
+   +'<div class="setrow"><div><div class="sl">ستريك الأيام</div></div><div class="sv"><b>'+streak+'</b></div></div>'
+   +'<div class="setfoot"><button class="fb" onclick="window.__profileSave()">حفظ</button><button class="fb" style="background:#64748b" onclick="ovClose(\'profov\')">قفل</button></div>');
+ };
+ window.__profileSave=function(){
+  var p={};try{p=JSON.parse(localStorage.getItem("my3go.profile")||"{}")}catch(e){}
+  p.name=(document.getElementById("pfN")||{}).value||"";
+  try{localStorage.setItem("my3go.profile",JSON.stringify(p))}catch(e){}
+  window.__profileScreen();
+ };
+ window.__profilePic=function(inp){
+  var f=inp&&inp.files&&inp.files[0];if(!f)return;
+  var img=new Image(),rd=new FileReader();
+  rd.onload=function(){img.onload=function(){
+   var c=document.createElement("canvas"),n=160;c.width=n;c.height=n;
+   var g=c.getContext("2d"),m=Math.min(img.width,img.height),sx=(img.width-m)/2,sy=(img.height-m)/2;
+   g.drawImage(img,sx,sy,m,m,0,0,n,n);
+   var data=c.toDataURL("image/jpeg",0.72);
+   var p={};try{p=JSON.parse(localStorage.getItem("my3go.profile")||"{}")}catch(e){}
+   p.pic=data;try{localStorage.setItem("my3go.profile",JSON.stringify(p))}catch(e){}
+   window.__profileScreen();
+  };img.src=rd.result};
+  rd.readAsDataURL(f);
+ };
  window.__settingsOpen=function(){
   var night=document.documentElement.getAttribute("data-theme")==="night";
   var thm='<button class="thmsw" type="button" role="switch" aria-checked="'+night+'" onclick="window.__theme.toggle();setTimeout(window.__settingsOpen,80)" aria-label="بدّل بين الليل والنهار"><span class="e moon">\u263e</span><span class="e sun">\u2600</span><span class="knob"><span class="ksun">\u2600</span><span class="kmoon">\u263e</span></span></button>';
   var exOn=!!(window.__examOn&&window.__examOn());
   var swExam='<button class="setseg" style="border:0;background:none;padding:0" onclick="event.stopPropagation();window.__examSet('+(!exOn)+')" aria-label="وضع الامتحان"><span style="display:inline-flex;width:52px;height:28px;border-radius:999px;background:'+(exOn?"#7c3aed":"#cbd5e1")+';align-items:center;padding:2px;justify-content:'+(exOn?"flex-end":"flex-start")+';box-sizing:border-box"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></span></button>';
+  var pc=(typeof window.__pomoCfgGet==='function')?window.__pomoCfgGet():{focus:25,short:5,rounds:4};
+  var exN=(typeof window.__examList==='function')?window.__examList().length:0;
+  var vibOn=(typeof window.__vibOn==='function')?!!window.__vibOn():true;
+  var swVib='<button class="setseg" style="border:0;background:none;padding:0" onclick="event.stopPropagation();window.__vibSet('+(!vibOn)+')" aria-label="الاهتزاز"><span style="display:inline-flex;width:52px;height:28px;border-radius:999px;background:'+(vibOn?"#7c3aed":"#cbd5e1")+';align-items:center;padding:2px;justify-content:'+(vibOn?"flex-end":"flex-start")+';box-sizing:border-box"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></span></button>';
   var h='<h3>'+ic('gear')+' الإعدادات</h3>'
    +'<div class="setrow"><div><div class="sl">الليل والنهار</div><div class="sd">'+(night?"ليلي دلوقتي · التبديل التلقائي شغّال زي ما هو":"نهاري دلوقتي · التبديل التلقائي شغّال زي ما هو")+'</div></div><div class="sv">'+thm+'</div></div>'
    +'<button class="setnav" onclick="ovClose(\'setov\');goLab()"><span>'+ic('lab')+' المعمل</span><span class="sd" style="margin:0">افتح</span></button>'
-   +'<div class="setrow settap" onclick="window.__examScreen()"><div><div class="sl">وضع الامتحان</div><div class="sd">'+((window.__examList&&window.__examList().length)?(window.__examList().length+' مادة في القائمة'):'مفيش مواد · أضف مادة')+'</div></div><div class="sv"><span class="setdiv"></span>'+swExam+'</div></div>';
+   +'<div class="setrow settap" onclick="window.__examScreen()"><div><div class="sl">وضع الامتحان</div><div class="sd">'+(exN?(exN+' مادة في القائمة'):'مفيش مواد · أضف مادة')+'</div></div><div class="sv"><span class="setdiv"></span>'+swExam+'</div></div>'
+   +'<div class="setrow settap" onclick="window.__pomoScreen()"><div><div class="sl">البومودورو</div><div class="sd">مدة الشغل · الراحة · عدد الجلسات</div></div><div class="sv"><span class="sd" style="margin:0;direction:ltr">'+pc.focus+' / '+pc.short+' / '+pc.rounds+'</span></div></div>'
+   +'<div class="setrow"><div><div class="sl">الاهتزاز</div><div class="sd">'+(window.__vibOn&&window.__vibOn()?"شغّال":"مقفول")+'</div></div><div class="sv">'+swVib+'</div></div>'
+   +'<button class="setnav" onclick="window.__dataScreen()"><span>'+ic('upload')+' البيانات · نسخة واسترجاع</span><span class="sd" style="margin:0">صدّر أو ارجع من ملف</span></button>'
+   +'<button class="setnav" onclick="window.__profileScreen()"><span>'+ic('cards')+' البروفايل</span><span class="sd" style="margin:0">صورة واسم وتقدمك</span></button>'
   ovOpen("setov",h+'<div class="setfoot"><button class="fb" style="background:#64748b" onclick="ovClose(\'setov\')">قفل</button></div>');
  };
 })();
@@ -3826,7 +3912,14 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
    the stored end timestamp, never from a counter that only ticks while the page is visible. */
 (function(){
 if(window.__pomoV2)return;window.__pomoV2=true;
-var PK="my3go.pomo.v1",FOCUS=25*60e3,SHORT=5*60e3,LONG=15*60e3,ROUNDS=4;
+var PK="my3go.pomo.v1",CFGK="my3go.pomo.cfg",FOCUS=25*60e3,SHORT=5*60e3,LONG=15*60e3,ROUNDS=4;
+function applyCfg(){try{var c=JSON.parse(localStorage.getItem(CFGK)||"{}");if(c.focus>0)FOCUS=c.focus*60e3;if(c.short>0)SHORT=c.short*60e3;if(c.rounds>0)ROUNDS=Math.round(c.rounds)}catch(e){}}
+applyCfg();
+window.__pomoCfgGet=function(){return {focus:Math.round(FOCUS/60e3),short:Math.round(SHORT/60e3),rounds:ROUNDS}};
+window.__pomoCfgSet=function(f,sh,r){f=Math.max(5,Math.min(90,parseInt(f,10)||25));sh=Math.max(1,Math.min(30,parseInt(sh,10)||5));r=Math.max(1,Math.min(12,parseInt(r,10)||4));
+ try{localStorage.setItem(CFGK,JSON.stringify({focus:f,short:sh,rounds:r}))}catch(e){}applyCfg();
+ try{if(!st){try{paint()}catch(e){}}}catch(e){}
+ return {focus:f,short:sh,rounds:r};};
 var st=null;try{st=JSON.parse(localStorage.getItem(PK)||"null")}catch(e){st=null}
 if(st&&(!st.mode||(st.paused?typeof st.remain!=="number":typeof st.endsAt!=="number")))st=null;
 function save(){try{localStorage.setItem(PK,JSON.stringify(st))}catch(e){}}
