@@ -296,6 +296,17 @@ window.__bkSync=function(){
  if(n===lastKey)return;
  lastKey=n;
  if(pop)return;
+ /* An overlay's entry is spent the moment the same tap that closes the overlay also moves to a
+    screen: the settings sheet's المعمل row closes the sheet and opens the lab in one press, and the
+    profile sheet's gear closes itself and opens the settings. The entry the overlay was given is
+    that screen's now, so it is relabelled rather than a second one pushed on top of it. Pushing
+    leaves the overlay's entry buried under the new screen, and the press after that takes the new
+    screen away instead of the overlay - which is why the lab, reached the only way it can be
+    reached, lost its own entry and the press below it left the app. */
+ var st=history.state||{};
+ if(st.o&&!document.querySelector(".fov,.shov")){
+  try{history.replaceState({s:n},"")}catch(e){}
+  trail.length=idx+1;trail.push(n);idx=trail.length-1;return}
  trail.length=idx+1;trail.push(n);idx=trail.length-1;
  try{history.pushState({s:n},"")}catch(e){}
 };
@@ -306,7 +317,14 @@ function closeTop(){
     is last because it only runs on its own, over an otherwise empty screen. The review sheet and
     the figure viewer carry entries of their own and close themselves, so neither is listed here. */
  var o=[function(){if(typeof fullV!=="undefined"&&fullV){killFull();return true}},
- function(){var e=document.querySelector(".fov,.shov");if(e){e.remove();return true}},
+ /* The overlay on top, not the first one in the page. A sheet opened over another sheet - the exam
+    screen, the data screen, the pomodoro screen over the settings, the settings over the profile -
+    sits after it in the page, and taking the first one closed the sheet underneath while the screen
+    he was looking at stayed exactly where it was: a press that looks like nothing happened. It is
+    closed through its own close when it has one, so whatever the overlay has to put back is put
+    back. */
+ function(){var a=document.querySelectorAll(".fov,.shov"),e=a.length?a[a.length-1]:null;
+  if(e){var i=e.id;if(i&&typeof ovClose==="function")ovClose(i);else e.remove();return true}},
  function(){var c=document.getElementById("crScrim");if(c&&getComputedStyle(c).display!=="none"){if(window.__crClose)window.__crClose();else c.remove();return true}},
  function(){var s=document.getElementById("sp-sheet");if(s&&getComputedStyle(s).display!=="none"){var d=document.getElementById("sp-dim");if(d)d.dispatchEvent(new MouseEvent("click",{bubbles:true}));return true}},
  function(){var p=document.getElementById("pm-panel");if(p&&getComputedStyle(p).display!=="none"){if(window.pomoOpen)window.pomoOpen(false);return true}},
@@ -352,6 +370,10 @@ addEventListener("popstate",function(){
    e=bkOpen.splice(i,1)[0];
    if(!e.pushed)continue;
    if(bkSkip>0){bkSkip--;continue}
+   /* Only an entry that is still the top one can be taken back here. When the same tap closed the
+      overlay and moved to a screen, that entry has already been relabelled for the screen (__bkSync),
+      and a back() now would take the screen away instead of the overlay. */
+   if(!(history.state&&history.state.o))continue;
    bkGuard++;clearTimeout(bkGuardT);
    bkGuardT=setTimeout(function(){bkGuard=0},900);
    try{history.back()}catch(x){bkGuard--}}
