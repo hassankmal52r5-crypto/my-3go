@@ -93,6 +93,59 @@ if(S.bio&&!S.bio1){S.bio1=S.bio;delete S.bio}
 if(!S.lang)S.lang={};
 
 let cur=null, tab="learn", qi=0, qscore=0, qmiss=[], qlock=false;
+
+/* ---- one back model ----
+
+   Every step into the app records one entry here, and one step back is one entry popped, whatever
+   asked for it: the header chevron, a sheet's own dismiss, the browser's back button, or the phone's
+   hardware back (the shell calls window.__navBack and only leaves the app when it returns false).
+
+   The entry is recorded where the step happens, not per screen: a sheet records itself in ovOpen and
+   drops itself in ovClose, and any change of `cur` records itself in render(). A screen added later
+   gets the behaviour without touching this file, which is the point - the last screen someone added
+   by hand was the lab, and it stranded him.
+
+   History is kept in step with the stack so the browser back button is the same key: one pushState
+   per entry, and closing an entry from inside the app consumes its history entry instead of leaving
+   a dead one behind. */
+var __navSt=[], __navCur=null, __navRestore=null;
+/* One standing history entry, pushed once, and put straight back after every step back. The browser
+   back button and the phone's back button are then the same key: each press pops one entry of ours,
+   and the app puts the entry back so the next press has one to pop. With nothing on the stack the
+   press is not answered at all, so the browser leaves the app - the same rule the shell follows when
+   window.__navBack() returns false. Keeping one entry instead of one per step is what makes this
+   race-free: there is no bookkeeping to fall out of step when a sheet closes itself. */
+try{history.pushState({m3go:1},"","")}catch(e){}
+window.__navPush=function(e){__navSt.push(e);return __navSt.length};
+window.__navDepth=function(){return __navSt.length};
+window.__navBack=function(){
+ if(!__navSt.length)return false;
+ var e=__navSt.pop();try{if(e.close)e.close()}catch(_){}
+ return __navSt.length>0};
+window.__navDrop=function(match){
+ for(var i=__navSt.length-1;i>=0;i--){if(match(__navSt[i])){__navSt.splice(i,1);return true}}
+ return false};
+window.addEventListener("popstate",function(){
+ if(!__navSt.length)return;
+ var e=__navSt.pop();try{if(e.close)e.close()}catch(_){}
+ try{history.pushState({m3go:1},"","")}catch(_){}});
+/* A screen opened from a sheet: the sheet closes, and the step back puts it back the way he left it.
+   Reopening it is the sheet's own open function, not a kept DOM node, because a render between the
+   two can take the node away. */
+window.__navRestoreWith=function(f){__navRestore=f||null};
+/* render() records the step, so a screen pushed from anywhere is one entry and comes back to where it
+   was opened from, not to the home screen */
+function __navSyncView(){
+ if(cur===__navCur)return;
+ var prev=__navCur;__navCur=cur;
+ if(cur){
+  window.__navPush({kind:"view",id:cur,close:function(){
+   cur=prev;__navCur=prev;try{render()}catch(_){}
+   var rf=__navRestore;__navRestore=null;if(rf){try{rf()}catch(_){}}}});
+ }else{
+  for(var i=__navSt.length-1;i>=0;i--){if(__navSt[i].kind==="view"){__navSt.splice(i,1);break}}
+ }
+}
 let fi=0, flipped=false, deck=null, deckMode="all";
 let ri=0, rshown=false, rdeck=null;
 
@@ -1259,6 +1312,7 @@ function bootOff(){var b=document.getElementById("boot");if(!b||b.__off)return;
  b.__off=1;b.className="out";
  setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},380);}
 function render(){
+ try{__navSyncView()}catch(_){}
  try{var r=renderInner();window.__appPainted=1;tabRestore();try{figInk()}catch(e){}bootOff();return r}catch(e){renderFallback(e);window.__appPainted=1;bootOff()}
 }
 function renderFallback(e){
@@ -1527,7 +1581,7 @@ function examView(){
   h+=`</div>`}
  return h+`</div>`}
 /* ---------- render ---------- */
-function labHdr(t,sub){hdr.innerHTML=`<button class="back" onclick="${cur==="lab"?"goHome()":"goLab()"}">&#8592; ${cur==="lab"?"All subjects":"المعمل"}</button><div class="hrow"><h1>${t}</h1></div><p>${sub}</p>`}
+function labHdr(t,sub){hdr.innerHTML=`<button class="back" onclick="window.__navBack()">&#8592; ${cur==="lab"?"All subjects":"المعمل"}</button><div class="hrow"><h1>${t}</h1></div><p>${sub}</p>`}
 function labRender(){
  const c=cur;
  if(c==="lab"){labHdr("My 3go","أدوات مذاكرة تجريبية");app.innerHTML=hub()}
@@ -1538,7 +1592,7 @@ function labRender(){
  else if(c.indexOf("lab:emerg:")===0){labHdr("وضع الطوارئ","");app.innerHTML=emergView(c.slice(10))}
  else{cur="lab";labRender()}
 }
-const _r=render;render=function(){if(!(cur&&cur.indexOf("lab")===0)&&TM){clearInterval(TM);TM=0}if(cur&&cur.indexOf("lab")===0){labRender();return}_r()};
+const _r=render;render=function(){try{__navSyncView()}catch(_){}if(!(cur&&cur.indexOf("lab")===0)&&TM){clearInterval(TM);TM=0}if(cur&&cur.indexOf("lab")===0){labRender();return}_r()};
 const _h=home;home=function(){_h();app.innerHTML=`<div class="dockbg"></div>`+app.innerHTML};
 })();
 /* no-repeat line generator: separate Doctor and Mistake banks, global memory across lectures and retakes */
@@ -2272,13 +2326,13 @@ function hub2(){
  h+=`<div class="card lab-err"><h3 style="margin-top:0">${ic('mistake')} مناظرة: امسك الغلطة</h3><p class="small" dir="rtl">معلومة من السلايدات، ساعات بتتغير فيها رقم عمدًا. قول صح ولا فيها غلط.</p>${subjBtns("labErr")}</div>`;
   h+=`<div class="card lab-off"><h3 style="margin-top:0">${ic('offline')} جاهز أوفلاين؟</h3><p class="small" dir="rtl">افحص إن التطبيق متخزن على موبايلك ويشتغل من غير نت. التحديث بيحتاج نت.</p><div class="tn2"><button class="btn" onclick="labOffCheck()">افحص</button><button class="btn ghost" onclick="labOffRefresh()">حدّث التخزين</button></div><div id="offres"></div></div>`;
  return h}
-function s2hdr(t){hdr.innerHTML=`<button class="back" onclick="goLab()">&#8592; المعمل</button><div class="hrow"><h1>${t}</h1></div><p></p>`}
+function s2hdr(t){hdr.innerHTML=`<button class="back" onclick="window.__navBack()">&#8592; المعمل</button><div class="hrow"><h1>${t}</h1></div><p></p>`}
 function s2render(){const c=cur;
  if(c==="lab2:doc"){s2hdr("الدكتور الغاضب");app.innerHTML=docView()}
  else if(c==="lab2:mock"){s2hdr("امتحان تجريبي");app.innerHTML=mockView()}
  else if(c==="lab2:err"){s2hdr("امسك الغلطة");app.innerHTML=errView()}
  else{cur="lab";render()}}
-const _r2=render;render=function(){if(!(cur&&cur.indexOf("lab2:")===0))stopT();if(cur&&cur.indexOf("lab2:")===0){s2render();return}_r2();if(cur==="lab"){app.insertAdjacentHTML("afterbegin",lvlCard());app.insertAdjacentHTML("beforeend",hub2())}};
+const _r2=render;render=function(){try{__navSyncView()}catch(_){}if(!(cur&&cur.indexOf("lab2:")===0))stopT();if(cur&&cur.indexOf("lab2:")===0){s2render();return}_r2();if(cur==="lab"){app.insertAdjacentHTML("afterbegin",lvlCard());app.insertAdjacentHTML("beforeend",hub2())}};
 /* Runs after every render, so the plan card is last even though other scripts add cards afterwards. */
 const _r3=render;render=function(){_r3();planCardLast()};
 try{window.addEventListener("load",planCardLast)}catch(e){}

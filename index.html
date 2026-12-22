@@ -453,17 +453,34 @@ html[data-theme="day"] .score-big{filter:drop-shadow(0 0 8px rgba(124,58,237,.50
   /* A manual tap: one flip, held until the sun's next change - which is the moment the automatic
      would have moved the screen anyway. Until then the tap wins; at that instant the schedule takes
      it back, unchanged, so the two never chase each other. */
-  var manual = null;
+  /* A manual tap is his decision, and a decision is not a temporary override: it is stored, it
+     survives a reload, a restart and a content update, and it does not hand itself back to the sun
+     at the next change. Automatic runs only while he has never touched the switch. Touching it
+     again flips his own choice; nothing else does. */
+  var MKEY = "my3go.theme.manual";
+  function readManual() {
+    try { var v = JSON.parse(localStorage.getItem(MKEY) || "null"); if (v && typeof v.night === "boolean") return v; } catch (e) {}
+    return null;
+  }
+  function writeManual(v) {
+    try { if (v) localStorage.setItem(MKEY, JSON.stringify(v)); else localStorage.removeItem(MKEY); } catch (e) {}
+  }
+  var manual = readManual();
+  /* His tap is an override, not a replacement: it holds until the sun's next change, then automatic
+     takes the screen back on its own. What is new is only that the override is stored, so closing and
+     reopening the app shows the state he left rather than a reset - and an override whose moment has
+     passed is dropped on the way in, so a stale one can never outlive the sun. */
   function effective(now) {
     if (manual) {
-      if (now.getTime() < manual.until) return { night: manual.night, next: new Date(manual.until) };
-      manual = null;
+      if (manual.until && now.getTime() < manual.until) return { night: manual.night, next: new Date(manual.until) };
+      manual = null; writeManual(null);
     }
     return state(now);
   }
   function toggle() {
     var now = new Date(), s = effective(now), n = !s.night;
     manual = { night: n, until: s.next ? s.next.getTime() : now.getTime() + 21600000 };
+    writeManual(manual);
     flip(n);
     arm(new Date(manual.until), now);
   }

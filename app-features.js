@@ -4,8 +4,15 @@
 /*FEAT:base*/
 window.HTB=[];
 (function(){const _h=home;home=function(){_h();const b=HTB.map(f=>f()).join("");if(!b)return;const d=app.querySelector(".dockbg");if(d)d.insertAdjacentHTML("beforeend",b)}})();
-window.ovOpen=function(id,html){let o=document.getElementById(id);if(!o){o=document.createElement("div");o.id=id;o.className="fov";document.body.appendChild(o)}o.innerHTML=`<div class="fcard">${html}</div>`;o.onclick=function(e){if(e.target===o)o.remove()};return o};
-window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()};
+/* the lab from settings: one step in, and one step back returns to the settings sheet */
+window.__labOpen=function(){window.__navRestoreWith(function(){window.__settingsOpen()});ovClose("setov");goLab()};
+window.ovOpen=function(id,html){let o=document.getElementById(id);const fresh=!o;if(!o){o=document.createElement("div");o.id=id;o.className="fov";document.body.appendChild(o)}o.innerHTML=`<div class="fcard">${html}</div>`;
+ /* a sheet records its own step, once, however it was opened */
+ if(fresh||!window.__navDepth||!document.getElementById(id).__navRec){o.__navRec=1;window.__navPush({kind:"ov",id:id,close:function(){const n=document.getElementById(id);if(n)n.remove()}})}
+ o.onclick=function(e){if(e.target===o)window.ovClose(id)};return o};
+window.ovClose=function(id){const o=document.getElementById(id);if(!o)return;
+ /* closing from inside the app is one step back, so its history entry goes with it */
+ window.__navDrop(function(e){return e.kind==="ov"&&e.id===id});o.remove()};
 /*END*/
 
 /*FEAT:exam*/
@@ -169,7 +176,7 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   var swVib='<button class="setseg" style="border:0;background:none;padding:0" onclick="event.stopPropagation();window.__vibSet('+(!vibOn)+')" aria-label="الاهتزاز"><span style="display:inline-flex;width:52px;height:28px;border-radius:999px;background:'+(vibOn?"#7c3aed":"#cbd5e1")+';align-items:center;padding:2px;justify-content:'+(vibOn?"flex-end":"flex-start")+';box-sizing:border-box"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></span></button>';
   var h='<h3>'+ic('gear')+' الإعدادات</h3>'
    +'<div class="setrow"><div><div class="sl">الليل والنهار</div><div class="sd">'+(night?"ليلي دلوقتي · التبديل التلقائي شغّال زي ما هو":"نهاري دلوقتي · التبديل التلقائي شغّال زي ما هو")+'</div></div><div class="sv">'+thm+'</div></div>'
-   +'<button class="setnav" onclick="ovClose(\'setov\');goLab()"><span>'+ic('lab')+' المعمل</span><span class="sd" style="margin:0">افتح</span></button>'
+   +'<button class="setnav" onclick="window.__labOpen()"><span>'+ic('lab')+' المعمل</span><span class="sd" style="margin:0">افتح</span></button>'
    +'<div class="setrow settap" onclick="window.__examScreen()"><div><div class="sl">وضع الامتحان</div><div class="sd">'+(exN?(exN+' مادة في القائمة'):'مفيش مواد · أضف مادة')+'</div></div><div class="sv"><span class="setdiv"></span>'+swExam+'</div></div>'
    +'<div class="setrow settap" onclick="window.__pomoScreen()"><div><div class="sl">البومودورو</div><div class="sd">مدة الشغل · الراحة · عدد الجلسات</div></div><div class="sv"><span class="sd" style="margin:0;direction:ltr">'+pc.focus+' / '+pc.short+' / '+pc.rounds+'</span></div></div>'
    +'<div class="setrow"><div><div class="sl">الاهتزاز</div><div class="sd">'+(window.__vibOn&&window.__vibOn()?"شغّال":"مقفول")+'</div></div><div class="sv">'+swVib+'</div></div>'
