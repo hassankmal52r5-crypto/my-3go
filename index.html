@@ -446,8 +446,26 @@ html[data-theme="day"] .score-big{filter:drop-shadow(0 0 8px rgba(124,58,237,.50
     if (ms > 21600000) ms = 21600000; /* never sleep longer than six hours: clock changes, device sleep */
     timer = setTimeout(tick, ms);
   }
+  /* A manual tap: one flip, held until the sun's next change - which is the moment the automatic
+     would have moved the screen anyway. Until then the tap wins; at that instant the schedule takes
+     it back, unchanged, so the two never chase each other. */
+  var manual = null;
+  function effective(now) {
+    if (manual) {
+      if (now.getTime() < manual.until) return { night: manual.night, next: new Date(manual.until) };
+      manual = null;
+    }
+    return state(now);
+  }
+  function toggle() {
+    var now = new Date(), s = effective(now), n = !s.night;
+    manual = { night: n, until: s.next ? s.next.getTime() : now.getTime() + 21600000 };
+    flip(n);
+    arm(new Date(manual.until), now);
+  }
+
   function tick() {
-    var now = new Date(), s = state(now);
+    var now = new Date(), s = effective(now);
     var want = s.night ? "night" : "day";
     if (!started) {
       /* the first run, at the top of <head>, before the first pixel: nothing to fade from */
@@ -463,6 +481,7 @@ html[data-theme="day"] .score-big{filter:drop-shadow(0 0 8px rgba(124,58,237,.50
   window.__theme = {
     now: function () { return document.documentElement.getAttribute("data-theme"); },
     flip: flip,
+    toggle: toggle,
     tick: tick
   };
 
@@ -494,6 +513,11 @@ html[data-theme="day"] .score-big{filter:drop-shadow(0 0 8px rgba(124,58,237,.50
 .tourbtn{color:#fff!important;border:0!important;box-shadow:0 4px 12px rgba(15,10,40,.22)}
 .tourbtn[onclick*="pomoOpen"]{background:linear-gradient(135deg,#10b981,#0d9488)!important}
 .tourbtn:active{filter:brightness(.94)}
+.thmbtn{flex-shrink:0;margin-inline-start:8px;width:32px;height:32px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#fff;font:700 15px/1 system-ui,-apple-system,'Segoe UI',sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.thmbtn:active{filter:brightness(.94)}
+.thmbtn .moon{display:none}
+html[data-theme="night"] .thmbtn .sun{display:none}
+html[data-theme="night"] .thmbtn .moon{display:inline}
 .dockbg button .dl{color:inherit!important}
 .dockbg .dock{color:#7c3aed!important;background:#f5f3ff!important;border:1px solid #ddd6fe!important}
 .dockbg .chest{color:#b45309!important;background:#fffbeb!important;border:1px solid #fde68a!important}
@@ -1218,7 +1242,7 @@ html.gate-wait #hdr,html.gate-wait #app{visibility:hidden}
   else if(pendingEl&&pendingEl.contains&&pendingEl.contains(e.target))clickSeen=true;
  },true);
 })();</script>
-<div id="boot">
+<div id="boot" class="show">
 <div class="bt"><div class="bn">My <b>3go</b></div><div class="br"></div><div class="bs">Semester 1 · Radiography</div></div>
 <div class="bd" id="bootdua">وقل رب زدني علماً</div>
 <div class="bb"><div class="bp"><i></i></div><div class="bf">Faculty of Radiography</div></div></div>
@@ -1431,7 +1455,7 @@ function verHtml(){var v=verText();if(!v)return '';
    }
   }catch(e){}
  }).catch(function(){});})();
-function headerHome(){ try{hdr.removeAttribute("data-subj");document.body.removeAttribute("data-subj")}catch(e){} hdr.innerHTML=`<div class="hrow"><h1>My 3go</h1></div><p>${verHtml()}Semester 1 · Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span></p>`; }
+function headerHome(){ try{hdr.removeAttribute("data-subj");document.body.removeAttribute("data-subj")}catch(e){} hdr.innerHTML=`<div class="hrow"><h1>My 3go</h1><button class="thmbtn" type="button" onclick="window.__theme.toggle()" aria-label="بدّل بين الليل والنهار"><span class="sun">\u2600</span><span class="moon">\u263e</span></button></div><p>${verHtml()}Semester 1 · Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span></p>`; }
 function headerSubj(sid){ const d=DATA[sid]; const subj=sid.replace(/\d+$/,''); try{hdr.setAttribute("data-subj",subj);document.body.setAttribute("data-subj",subj)}catch(e){} const nsec=(d.sections||[]).length, nsl=Number(d.slides)>0?Number(d.slides):nsec; hdr.innerHTML=`<button class="back" onclick="goSubj('${subj}')">&#8592; Lectures</button><div class="hrow"><h1>${d.name}</h1></div><p style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0"><span style="min-width:0;overflow-wrap:anywhere">${d.lec}</span><span dir="rtl" class="hchip" style="flex:0 0 auto;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap">${nsl} سلايد · ${nsec} سكشن</span></p>`; }
 
 window.__BUILD=window.__BUILD||null;
