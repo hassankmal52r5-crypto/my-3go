@@ -909,7 +909,14 @@ body[data-subj="np"] .langbtn .knob{color:#0b1020}
 #vfull .vfhint{color:#a5a5d0;font-size:11px;text-align:center;padding:0 12px 12px;direction:rtl;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.45;max-height:22vh;overflow:auto;/* a flex child will not shrink below its content unless told to, which is what let a long
    English caption run off the right edge instead of wrapping */
 min-width:0;width:100%;max-width:100%;box-sizing:border-box;unicode-bidi:plaintext}
-.pic{position:relative;margin:10px 0;cursor:zoom-in;padding-top:36px}.pic img{width:100%;border-radius:14px;border:1px solid #e5e0f5;display:block;background:#fff}.pic .vexp{top:4px;right:4px;background:#ede9fe;border-color:#c4b5fd;color:#6d28d9}
+.pic{position:relative;margin:10px 0;cursor:zoom-in;padding-top:36px}.pic img{width:100%;border-radius:14px;border:1px solid #e5e0f5;display:block;background:#fff}
+/* A figure sits on the card, not on a plate of its own. In the night theme the white backing and the
+   light hairline go, and a crop whose own picture is white paper (a slide, a diagram) is re-inked by
+   the same invert the drawn figures already use, so it reads as ink on the card instead of a lit box. */
+html[data-theme="night"] .pic,html[data-theme="night"] .pic img{background:transparent}
+html[data-theme="night"] .pic img{border-color:rgba(var(--nA),.38)}
+html[data-theme="night"] img.figwhite{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="day"] img.figwhite{filter:none}.pic .vexp{top:4px;right:4px;background:#ede9fe;border-color:#c4b5fd;color:#6d28d9}
 /* A figure's labels and caption follow the same language toggle the Arabic prose uses, which the
    shell already sets as .show-ar on the card. One label layer holds both languages at identical
    coordinates, so a label cannot drift between them and no second image is needed. A card built
@@ -1096,7 +1103,7 @@ html[data-theme="night"] .qn.dn{background:#2a1f55;border-color:#6d28d9;color:#d
 /*CSS:heat*/.hrow2{display:flex;align-items:flex-start;gap:8px;margin:6px 0;direction:ltr}.hrow2>b{width:42px;text-align:left;font-size:12.5px;padding-top:6px}
 .hcells{display:flex;flex-wrap:wrap;gap:4px;flex:1}
 .hcell{width:30px;height:30px;border-radius:8px;border:0;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;font-family:inherit;color:#1e1b4b}.hcell.sm{width:14px;height:14px;border-radius:4px}
-.tb-opt{display:block;width:100%;margin:8px 0 2px;text-align:left;white-space:normal;line-height:1.45;font-weight:500}.tb-ok{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}.tb-bad{background:#dc2626!important;color:#fff!important;border-color:#dc2626!important}.tb-why{margin:3px 4px 10px;color:#b91c1c;line-height:1.5;font-size:12.5px}.tb-full{margin:0 0 8px;padding:2px 4px;color:#4b5563;font-size:12.5px;line-height:1.5}.tb-opt mark{background:#fde68a;color:#111}
+.tb-opt{display:block;width:100%;margin:8px 0 2px;text-align:left;white-space:normal;line-height:1.45;font-weight:500}.tb-ok{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}.tb-bad{background:#dc2626!important;color:#fff!important;border-color:#dc2626!important}.tb-why{margin:3px 4px 10px;color:#b91c1c;line-height:1.5;font-size:12.5px}.tbadv{cursor:pointer}.tbadv:active{filter:brightness(.96)}.tb-tap{margin:10px 0 2px;font-weight:700;opacity:.85}.tbadv .tb-tap:after{content:" ›";font-weight:800}.tb-full{margin:0 0 8px;padding:2px 4px;color:#4b5563;font-size:12.5px;line-height:1.5}.tb-opt mark{background:#fde68a;color:#111}
 /* search inside a subject */
 .srchcard{margin:0 0 10px}
 .srchbox{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #ddd6fe;border-radius:14px;padding:9px 12px;box-shadow:0 2px 10px rgba(30,27,75,.06)}
@@ -1590,6 +1597,31 @@ function tabReveal(){var s=tabStripEl();if(!s)return;var b=s.querySelector("butt
  var target=l-(vw-w)/2;
  s.scrollLeft=Math.max(0,Math.min(s.scrollWidth-vw,target));tabScroll=s.scrollLeft}
 window.tabReveal=tabReveal;
+/* A crop of a slide is a picture of white paper. On a dark card that picture is the loudest thing on
+   the screen, so each crop is measured once when it arrives: a picture that is almost entirely near
+   white is a drawing, and gets the re-ink treatment; a photograph is left exactly as it is. Nothing
+   is decided by the file name or by the lecture, only by the pixels of that picture. */
+function figInk(){
+ var imgs=document.querySelectorAll('.pic img,.figimg img,#vfull img');
+ for(var i=0;i<imgs.length;i++){(function(im){
+  if(im.dataset.inkSeen)return;
+  function go(){
+   if(!im.naturalWidth)return;
+   im.dataset.inkSeen="1";
+   try{
+    var c=document.createElement('canvas'),w=c.width=24,h=c.height=24;
+    var x=c.getContext('2d');x.drawImage(im,0,0,w,h);
+    var d=x.getImageData(0,0,w,h).data,sum=0,n=0;
+    for(var p=0;p<d.length;p+=4){sum+=(0.2126*d[p]+0.7152*d[p+1]+0.0722*d[p+2])/255;n++}
+    if(n&&sum/n>0.82)im.classList.add("figwhite");
+   }catch(e){}
+  }
+  if(im.complete&&im.naturalWidth)go(); else im.addEventListener("load",go);
+ })(imgs[i])}
+}
+/* a crop that arrives late - a lazy image, a lecture opened from cache - is measured when it lands */
+document.addEventListener("load",function(){try{figInk()}catch(e){}},true);
+window.figInk=figInk;
 function figHtml(fid){
  if(SVGS[fid])return `<div class="svgfig" data-svg="${fid}" onclick="openSvg(this.dataset.svg)"><button class="vexp" type="button">${ic('zoom')} Zoom</button>${SVGS[fid]}</div><div class="figcap">${SVG_CAPS[fid]||""}</div>`;
  if(SCENES[fid])return `<div class="viewer" data-scene="${fid}"><div class="vtitle">${SCENES[fid].title}</div><div class="vhint">Drag to rotate · pinch to zoom · tap Zoom for full screen</div></div><div class="figcap">${FIG_META[fid]||""}</div>`;
@@ -2500,7 +2532,7 @@ function bootOff(){var b=document.getElementById("boot");if(!b||b.__off)return;
  b.__off=1;b.className="out";
  setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},380);}
 function render(){
- try{var r=renderInner();window.__appPainted=1;tabRestore();bootOff();return r}catch(e){renderFallback(e);window.__appPainted=1;bootOff()}
+ try{var r=renderInner();window.__appPainted=1;tabRestore();try{figInk()}catch(e){}bootOff();return r}catch(e){renderFallback(e);window.__appPainted=1;bootOff()}
 }
 function renderFallback(e){
  try{console.error('render failed',e)}catch(_){}
@@ -3431,14 +3463,14 @@ function tbView(){
   ${pass?(nx?(qOk?`<p class="small">🔓 المحاضرة اللي بعدها اتفتحت.</p>`:`<p class="small">لسّا محتاج امتحان الدكتور ${TB_NEED}% عشان المحاضرة اللي بعدها تتفتح.</p>`):""):""}
   ${pass?`<p class="small" dir="rtl">هترجع لليستة المحاضرات لوحدها بعد <b id="tbleft">7</b> ثواني.</p>`:`<button class="btn" onclick="labTbBoss('${TB.lid}')">جرّب تاني 👹</button><button class="btn ghost" onclick="TB=null;setTab('learn')">رجوع للمحاضرة</button>`}</div>`}
  const o=TB.it[TB.k];
- let h=`<div class="card bosscard"><div class="ltop"><b>${ic('boss')} البوس</b><span class="small">${TB.k+1}/${TB.it.length}</span></div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b></div><p class="small" dir="rtl">أنهي شرح من التلاتة هو الصح؟</p>`;
+ let h=`<div class="card bosscard${TB.ans!==null?" tbadv":""}"${TB.ans!==null?` onclick="labTbNext()"`:""}><div class="ltop"><b>${ic('boss')} البوس</b><span class="small">${TB.k+1}/${TB.it.length}</span></div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b></div><p class="small" dir="rtl">أنهي شرح من التلاتة هو الصح؟</p>`;
  o.opts.forEach((p,i)=>{if(TB.ans!==null&&!p.ok&&i!==TB.ans)return;/* answered: the untouched options leave the screen */let cls="btn ghost";if(TB.ans!==null){if(p.ok)cls="btn tb-ok";else if(i===TB.ans)cls="btn tb-bad"}
   h+=`<button class="${cls} tb-opt" dir="ltr" ${TB.ans!==null?"disabled":""} onclick="labTbAns(${i})">${TB.ans===null?p.html.replace(/<\/?mark>/g,""):p.html}</button>`;
   /* The revealed answer keeps its full bilingual line: neutral colour, and direction from its own
      first strong character so the Arabic half lays out on the correct edge. */
   if(TB.ans!==null&&p.ok&&p.full&&p.full!==p.html)h+=`<div class="small tb-full" dir="auto">${p.full}</div>`;
   if(TB.ans!==null&&!p.ok&&i===TB.ans){const w=p.w;h+=`<div class="small tb-why" dir="rtl">${w.k==="other"?"دا شرح «"+w.of+"» مش «"+o.c.f+"».":(w.k==="num"?"الرقم اتغيّر من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.":"الكلمة اتغيّرت من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.")}</div>`}});
- if(TB.ans!==null){const ok=o.opts[TB.ans].ok;h+=`<button class="btn" onclick="labTbNext()">${TB.k>=TB.it.length-1?"النتيجة":"التالي"}</button>${ok?`<p class="small" dir="rtl">السؤال اللي بعده بعد <b id="tbqleft">10</b> ثواني · أو دوس «التالي» دلوقتي.</p>`:""}`}
+ if(TB.ans!==null){const ok=o.opts[TB.ans].ok;h+=`${ok?`<p class="small tb-tap" dir="rtl">دوس على الكارت · السؤال اللي بعده بعد <b id="tbqleft">10</b> ثواني.</p>`:`<p class="small tb-tap" dir="rtl">دوس على الكارت للسؤال اللي بعده.</p>`}`}
  return h+`</div>`}
 /* Two clocks live on the Boss, and they are deliberately different from the Doctor's:
    a right answer moves on by itself after ten seconds, a wrong one waits for his press.
