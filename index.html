@@ -999,6 +999,10 @@ table.artbl tr,table.tbl tr,table.slidetbl tr{background:transparent !important}
 table.artbl tr:nth-child(even),table.tbl tr:nth-child(even),table.slidetbl tr:nth-child(even){background:var(--sc-soft,#f5f3ff) !important}
 table.artbl td,table.tbl td,table.slidetbl td{background:transparent !important}
 table.artbl,table.tbl{border-radius:14px;overflow:hidden}
+/* a label column is a label, not a place to break a word: auto layout was squeezing
+   "Safelight" to 44px and the wrap rules broke it as "Safeli ght". A minimum keeps the
+   word whole and lets the wide prose column take the rest. */
+table.artbl th:first-child,table.artbl td:first-child{min-width:5.4em;overflow-wrap:normal;word-break:normal}
 .figimg{position:relative}
 .figimg .lbl-ar{display:none}.show-ar .figimg .lbl-en{display:none}.show-ar .figimg .lbl-ar{display:inline}
 .show-ar table.artbl{direction:rtl}
