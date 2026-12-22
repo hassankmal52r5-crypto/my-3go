@@ -8,8 +8,8 @@
   "sha256": "391f2c746d710971007800b382302f04da7b6f15a44fee5e0152ade921d6697b"
  },
  "app-core.js": {
-  "v": "14",
-  "sha256": "a15cf1e9ca201eaf9eec4a05adc947f2e68dd372d390c5a9baa62b632fd022d3"
+  "v": "15",
+  "sha256": "e2cf58bd6f5f836cfcff038aaaed30d762544fd547a1b27f41c169d8d07ac5ce"
  },
  "app-features.js": {
   "v": "13",
@@ -24,8 +24,8 @@
   "sha256": "1b119702c07d69c97ba14548f6c7b77124a7ce36beb7e7dda30626103bfafbaa"
  },
  "bossdef.js": {
-  "v": "1",
-  "sha256": "0d0ab4a57cac7a89edad7763c166e00761d78d16e2fffceecc2e9337078dc99a"
+  "v": "2",
+  "sha256": "de9a9bea440cf3f478044144ea8fab89743904108bf68d86f631aa6fce2e1ff9"
  },
  "cumul.js": {
   "v": "3",

@@ -685,3 +685,31 @@
 (window.__BOSSDEF)["np5|Ideal generator output"]={w:[
  {t:"Sterile and eluted with violent chemical reactions.",was:"pyrogen-free",now:"eluted with violent chemical reactions"},
  {t:"Pyrogen-free and eluted with violent chemical reactions.",was:"Sterile",now:"Pyrogen-free"}]};
+
+(window.__BOSSDEF)["inst4|What is the user interface?"]={w:[
+ {t:"The beamformer and the scan converter, which the user never sees.",was:"The keyboard, display and controls",now:"The beamformer and the scan converter"},
+ {t:"The transducer and the matching layer, which the user holds.",was:"The keyboard, display and controls",now:"The transducer and the matching layer"}]};
+
+(window.__BOSSDEF)["inst4|What does the controller do?"]={w:[
+ {t:"It produces the ultrasound waves in the crystal.",was:"Directs the operation of the entire system",now:"Produces the ultrasound waves"},
+ {t:"It stores the images on the flash drive.",was:"Directs the operation of the entire system",now:"Stores the images"}]};
+
+(window.__BOSSDEF)["inst4|What does the transmit beamformer do?"]={w:[
+ {t:"It converts the echo into a digital number.",was:"Sends pulses to the elements",now:"Converts the echo into a digital number"},
+ {t:"It displays the image on the monitor.",was:"Sends pulses to the elements",now:"Displays the image on the monitor"}]};
+
+(window.__BOSSDEF)["inst4|What does the back end produce?"]={w:[
+ {t:"It sends the pulses to the transducer elements.",was:"Image formation, display, and the measurement programs",now:"Sends the pulses to the transducer elements"},
+ {t:"It digitises the echo for the beamformer.",was:"Image formation, display, and the measurement programs",now:"Digitises the echo"}]};
+
+(window.__BOSSDEF)["inst4|What material makes the crystal?"]={w:[
+ {t:"Zinc cadmium sulfide, the output phosphor material.",was:"Lead zirconate titanate, PZT",now:"Zinc cadmium sulfide"},
+ {t:"Cesium and antimony compounds.",was:"Lead zirconate titanate, PZT",now:"Cesium and antimony compounds"}]};
+
+(window.__BOSSDEF)["inst4|What does the matching layer do?"]={w:[
+ {t:"It damps the resonance so the pulse stays short.",was:"Reduces reflections between the transducer and the skin",now:"Damps the resonance"},
+ {t:"It carries the signal back to the scanner.",was:"Reduces reflections between the transducer and the skin",now:"Carries the signal back"}]};
+
+(window.__BOSSDEF)["inst4|Why does the crystal need a damping layer?"]={w:[
+ {t:"To raise the resonance and lengthen the pulse.",was:"To support it mechanically and damp the resonance",now:"To raise the resonance"},
+ {t:"To match the crystal to the skin at the face.",was:"To support it mechanically and damp the resonance",now:"To match the crystal to the skin"}]};

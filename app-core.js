@@ -94,6 +94,9 @@ if(S.ct&&!S.ct1){S.ct1=S.ct;delete S.ct}
 if(S.bio&&!S.bio1){S.bio1=S.bio;delete S.bio}
 /* Pulse Sequences moved from position 2 to position 3 when the MRI physics set grew to five
    lectures, so its saved progress travels with it instead of being lost. */
+if(S.mri2&&!S.mri3){S.mri3=S.mri2;delete S.mri2}
+/* Pulse Sequences moved from position 2 to position 3 when the MRI physics set grew to five
+   lectures, so its saved progress travels with it instead of being lost. */
 if(S.mri2&&!S.mri3){S.mri3=S.mri2;delete S.mri2;
   /* The section ids moved with the lecture too: mri2_1 is now mri3_1. A read marker left pointing
      at the old id is a section the app will show as unread, so the ids are remapped, not copied. */
