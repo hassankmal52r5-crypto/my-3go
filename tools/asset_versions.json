@@ -9,11 +9,11 @@
  },
  "app-core.js": {
   "v": "9",
-  "sha256": "265defd131bb8b6581269a5af5cb33bdb8a1880ee1381418a077fd4a5ef96867"
+  "sha256": "2ef6f0a3198f15f055280f89a9720ea7c7332ee9fc11a964e9332981f87f7417"
  },
  "app-features.js": {
-  "v": "11",
-  "sha256": "7b2d91d6f25e04147ed9cfebeb4725d9afb97c56df7782789729f66aeaa6aec2"
+  "v": "12",
+  "sha256": "06416a0d0a144b32e4cb729422b9b4379f1a48644f815f005fef05f131178eb4"
  },
  "appextras.js": {
   "v": "9",

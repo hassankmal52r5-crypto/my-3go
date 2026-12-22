@@ -362,7 +362,12 @@ window.__profileSave=function(){
   for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
   return ids.slice(0,3).map(id=>id==="word"?{id:id,w:pickWord()}:{id:id})}
  function prizeLine(p){const d=PR[p.id];return p.id==="word"&&p.w?`<div style="font-size:19px;font-weight:800;direction:ltr">${p.w}</div><div style="font-size:17px">${GLOS[p.w][0]}</div>${GLOS[p.w][1]?`<div style="color:var(--muted);font-size:12.5px;direction:ltr">${GLOS[p.w][1]}</div>`:""}`:`<div style="font-size:16px;font-weight:800">${d.t}</div><div style="color:var(--muted);font-size:12.5px;margin-top:4px">${d.d}</div>`}
- function foot(){const c=C(),have=Object.keys(c.got).filter(x=>GLOS[x]).length;return `<div style="margin-top:12px;font-size:12.5px;color:var(--muted)">⭐ ${c.xp} XP${x2()?" · ×2 شغال":""} · 🛡️ ${c.prot} · 💡 ${c.hint} · 📖 ${have}/${terms().length} · أيام ورا بعض: ${c.streak}</div>`}
+ function foot(){const c=C(),have=Object.keys(c.got).filter(x=>GLOS[x]).length;
+  /* the XP and the day streak come from the app's own totals, not from this box's counters, so the
+     box and the level card print the same two numbers from the same source */
+  const xpTotal=(window.__xpTotal?window.__xpTotal():c.xp);
+  const dayStreak=(window.__streak?window.__streak():c.streak);
+  return `<div style="margin-top:12px;font-size:12.5px;color:var(--muted)">⭐ ${xpTotal} XP${x2()?" · ×2 شغال":""} · 🛡️ ${c.prot} · 💡 ${c.hint} · 📖 ${have}/${terms().length} · أيام ورا بعض: ${dayStreak}</div>`}
  function done(p,fresh){const d=PR[p.id];ovOpen("chestov",ovBack("chestov")+`<h3>${ic('gift')} صندوق النهارده</h3><div class="big">${d.e}</div>${prizeLine(p)}${fresh?"":`<div style="font-size:12.5px;color:var(--muted);margin-top:6px">دا اللي اخترته النهارده</div>`}${foot()}<button class="fb" onclick="ovClose('chestov')">تمام</button>`)}
  window.chestClaim=function(i){const c=C(),o=window.__chOpts;if(!o||c.last===dkey())return;const p=o[i],t=dkey(),y=dback(1);
   if(c.last===y)c.streak++;else if(c.last===dback(2)&&c.prot>0){c.prot--;c.streak++}else c.streak=1;

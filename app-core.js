@@ -1665,13 +1665,20 @@ let TM2=0;function stopT(){clearInterval(TM2);TM2=0}
 /* ===== levels & badges (#20) ===== */
 const LV=[[0,"طالب مستجد 🐣","لسّا بتدوّر على قاعة المحاضرة"],[30,"متدرب أشعة 🔰","بتمسك الكاسيت بإيدين بترتعش"],[100,"فني تحميض 🧪","ريحتك بقت زي الـ developer"],[200,"صايع أشعة 😎","عارف الـ kVp بس لساته بتغلط في الـ mAs"],[350,"فني أشعة 🩻","المرضى بدأوا يسمعوا كلامك"],[550,"أخصائي 📚","الدكاترة بقوا يسلّموا عليك من بعيد"],[800,"استشاري 🧠","بتتكلم بإنجليزي مش مفهوم وناس بتصدّقك"],[1100,"بروفيسور الأشعة 🎓","الطلبة بتخاف منك ومن الاسكرين"],[1500,"أسطورة الأشعة 👑","الأشعة نفسها بتطلب رأيك"],[2000,"عفريت الأشعة 👻","بتشوف العظام من غير جهاز، ومحدّش عارف إزاي"]];
 const SPD=[[0,"سلحفاة 🐢"],[5,"ماشي 🚶"],[10,"جري 🏃"],[15,"سريع ⚡"],[20,"صاروخ 🚀"],[30,"برق ⚡⚡"]];
-function totals(){const L=S.lab||{},srs=L.srs||{};let c=0;const subs={};Object.keys(srs).forEach(k=>{const e=srs[k];c+=e.a-e.w;subs[k.split("|")[0].replace(/\d+$/,"")]=1});const z=Z2();const b=Math.max.apply(null,[0].concat(Object.keys(L.best60||{}).map(k=>L.best60[k])));return{c:c,xp:c+z.xp,best:b,subs:Object.keys(subs).length}}
+function totals(){const L=S.lab||{},srs=L.srs||{};let c=0;const subs={};Object.keys(srs).forEach(k=>{const e=srs[k];c+=e.a-e.w;subs[k.split("|")[0].replace(/\d+$/,"")]=1});const z=Z2();const b=Math.max.apply(null,[0].concat(Object.keys(L.best60||{}).map(k=>L.best60[k])));
+ /* one total, one source: the right answers the progress store counts, the game points beside them,
+    and the chest's own XP. The chest and the level card both read this, so the two screens cannot
+    print two different numbers for the same thing. */
+ const chest=(S.chest&&S.chest.xp)||0;
+ return{c:c,xp:c+z.xp+chest,best:b,subs:Object.keys(subs).length}}
 const BADGES=[
  ["أول 10 صح","10 إجابات صح",t=>t.c>=10],["100 إجابة صح","100 إجابة صح",t=>t.c>=100],["500 إجابة صح","500 إجابة صح",t=>t.c>=500],
  ["⚡ 10 في دقيقة","10 صح في تحدي الـ60 ثانية",t=>t.best>=10],["🚀 20 في دقيقة","20 صح في تحدي الـ60 ثانية",t=>t.best>=20],
  ["كل المواد","جاوب في المواد الخمسة",t=>t.subs>=5],
  ["📝 خلصت امتحان","امتحان تجريبي كامل",t=>Z2().ach.mock>=1],["🎯 امتحان 80%+","درجة 80% أو أكتر في امتحان تجريبي",t=>Z2().ach.mock80>=1],
  ["🕵️ مناظرة نضيفة","10/10 في مناظرة الغلطة",t=>Z2().ach.errPerfect>=1],["👨‍⚕️ عدّيت الدكتور","عدّيت امتحان الدكتور الغاضب",t=>Z2().ach.docPass>=1]];
+/* the one number the chest and the level card both print */
+window.__xpTotal=function(){try{return totals().xp}catch(e){return 0}};
 function lvlCard(){
  const t=totals();let li=0;LV.forEach((x,i)=>{if(t.xp>=x[0])li=i});
  const cur0=LV[li],nxt=LV[li+1],pc=nxt?Math.round((t.xp-cur0[0])/(nxt[0]-cur0[0])*100):100;
