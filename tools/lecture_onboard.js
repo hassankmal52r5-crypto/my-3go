@@ -169,7 +169,10 @@ function checkOne(L, M, T, col, lists) {
       if (key !== id) bad.push('file is keyed "' + key + '", not "' + id + '"');
       const head = String(d.lec || '');
       const m = /^Lecture (\d+)\s*[-–]\s*(.+)$/.exec(head);
-      if (!m) bad.push('file does not name its number and title ("' + head + '")');
+      /* a file that names no number is not wrong - Radiographic Photography's intro lecture is
+         titled "Radiographic Photography I - Darkroom" - as long as the manifest number is the
+         card it is drawn on, which the picker check below asks */
+      if (!m) { /* nothing to compare */ }
       else {
         if (Number(m[1]) !== num) bad.push('file says Lecture ' + m[1] + ', manifest says ' + num);
         if (m[2].trim() !== L.title) bad.push('file title "' + m[2].trim() + '" is not the manifest title "' + L.title + '"');
@@ -250,8 +253,9 @@ function checkOne(L, M, T, col, lists) {
     if (!fs.existsSync(path.join(ROOT, f))) bad.push('precache: ' + k + ' names ' + f + ', which is not in the repo');
   }
 
-  /* features a working lecture carries */
-  if (!T.summ.has(id)) bad.push('features: no summary in summ.js');
+  /* features a working lecture carries. summ.js is deliberately not one of them: nothing in the
+     app reads SUMM (the Notes tab reads the lecture file's own notes), so a summary there would be
+     a feature that is not wired. */
   if (!T.mne[id]) bad.push('features: no memory tricks in sc.js (SC_MNE)');
   if (!T.boss.has(id)) bad.push('features: no Boss map in bossdef.js');
 

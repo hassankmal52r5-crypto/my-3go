@@ -9,41 +9,26 @@
   "features: no memory tricks in sc.js (SC_MNE)"
  ],
  "ct4": [
-  "store: extra.js:1699 enumerates 49 lectures and this one is not in it - a hardcoded list, not the store",
-  "features: no summary in summ.js",
   "features: no memory tricks in sc.js (SC_MNE)"
  ],
  "ct5": [
-  "store: extra.js:1699 enumerates 49 lectures and this one is not in it - a hardcoded list, not the store",
-  "features: no summary in summ.js",
   "features: no memory tricks in sc.js (SC_MNE)",
   "features: no Boss map in bossdef.js"
  ],
  "bio1": [
-  "features: no summary in summ.js",
   "features: no memory tricks in sc.js (SC_MNE)"
  ],
  "bio2": [
-  "features: no summary in summ.js",
   "features: no memory tricks in sc.js (SC_MNE)"
  ],
  "bio3": [
-  "features: no summary in summ.js",
   "features: no memory tricks in sc.js (SC_MNE)"
  ],
  "bio4": [
-  "store: extra.js:1699 enumerates 49 lectures and this one is not in it - a hardcoded list, not the store",
-  "features: no summary in summ.js",
   "features: no memory tricks in sc.js (SC_MNE)"
  ],
  "bio5": [
-  "store: extra.js:1699 enumerates 49 lectures and this one is not in it - a hardcoded list, not the store",
-  "features: no summary in summ.js",
   "features: no memory tricks in sc.js (SC_MNE)"
- ],
- "photo10": [
-  "file does not name its number and title (\"Radiographic Photography I - Darkroom\")",
-  "picker: the picker draws this lecture on card 10 (position 9 in the photo list) while its number is 0, so the card and the number the app would show disagree"
  ],
  "tech13": [
   "features: no Boss map in bossdef.js"
@@ -67,70 +52,6 @@
   "features: no Boss map in bossdef.js"
  ],
  "mri1": [
-  "store: extra.js:1699 enumerates 49 lectures and this one is not in it - a hardcoded list, not the store",
-  "features: no summary in summ.js",
-  "features: no memory tricks in sc.js (SC_MNE)",
-  "features: no Boss map in bossdef.js"
- ],
- "mri2": [
-  "review: no sheet in review.js for mri2, so a finished lecture has no مراجعة strip",
-  "store: extra.js:1699 enumerates 49 lectures and this one is not in it - a hardcoded list, not the store",
-  "features: no summary in summ.js",
-  "features: no memory tricks in sc.js (SC_MNE)",
-  "features: no Boss map in bossdef.js"
- ],
- "inst1": [
-  "review: no sheet in review.js for inst1, so a finished lecture has no مراجعة strip",
-  "store: extra.js:1699 enumerates 49 lectures and this one is not in it - a hardcoded list, not the store",
-  "features: no summary in summ.js",
-  "features: no memory tricks in sc.js (SC_MNE)",
-  "features: no Boss map in bossdef.js"
- ],
- "inst2": [
-  "review: no sheet in review.js for inst2, so a finished lecture has no مراجعة strip",
-  "store: extra.js:1699 enumerates 49 lectures and this one is not in it - a hardcoded list, not the store",
-  "features: no summary in summ.js",
-  "features: no memory tricks in sc.js (SC_MNE)",
-  "features: no Boss map in bossdef.js"
- ],
- "inst3": [
-  "review: no sheet in review.js for inst3, so a finished lecture has no مراجعة strip",
-  "store: extra.js:1699 enumerates 49 lectures and this one is not in it - a hardcoded list, not the store",
-  "features: no summary in summ.js",
-  "features: no memory tricks in sc.js (SC_MNE)",
-  "features: no Boss map in bossdef.js"
- ],
- "inst4": [
-  "review: no sheet in review.js for inst4, so a finished lecture has no مراجعة strip",
-  "store: extra.js:1699 enumerates 49 lectures and this one is not in it - a hardcoded list, not the store",
-  "features: no summary in summ.js",
-  "features: no memory tricks in sc.js (SC_MNE)"
- ],
- "inst5": [
-  "review: no sheet in review.js for inst5, so a finished lecture has no مراجعة strip",
-  "store: extra.js:1699 enumerates 49 lectures and this one is not in it - a hardcoded list, not the store",
-  "features: no summary in summ.js",
-  "features: no memory tricks in sc.js (SC_MNE)",
-  "features: no Boss map in bossdef.js"
- ],
- "mri3": [
-  "review: no sheet in review.js for mri3, so a finished lecture has no مراجعة strip",
-  "store: extra.js:1699 enumerates 49 lectures and this one is not in it - a hardcoded list, not the store",
-  "features: no summary in summ.js",
-  "features: no memory tricks in sc.js (SC_MNE)",
-  "features: no Boss map in bossdef.js"
- ],
- "mri4": [
-  "review: no sheet in review.js for mri4, so a finished lecture has no مراجعة strip",
-  "store: extra.js:1699 enumerates 49 lectures and this one is not in it - a hardcoded list, not the store",
-  "features: no summary in summ.js",
-  "features: no memory tricks in sc.js (SC_MNE)",
-  "features: no Boss map in bossdef.js"
- ],
- "mri5": [
-  "review: no sheet in review.js for mri5, so a finished lecture has no مراجعة strip",
-  "store: extra.js:1699 enumerates 49 lectures and this one is not in it - a hardcoded list, not the store",
-  "features: no summary in summ.js",
   "features: no memory tricks in sc.js (SC_MNE)",
   "features: no Boss map in bossdef.js"
  ]

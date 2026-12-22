@@ -24,8 +24,8 @@
   "sha256": "1b119702c07d69c97ba14548f6c7b77124a7ce36beb7e7dda30626103bfafbaa"
  },
  "bossdef.js": {
-  "v": "2",
-  "sha256": "de9a9bea440cf3f478044144ea8fab89743904108bf68d86f631aa6fce2e1ff9"
+  "v": "3",
+  "sha256": "069268f0d387c10dc10d81b85d3e6e3a85b2b88b72fb4ea705c16362160e8f23"
  },
  "cumul.js": {
   "v": "3",
@@ -40,8 +40,8 @@
   "sha256": "7e0c8461517c3da4b714f4f73110b0eb2a18652b5da2a832eaf594d307e39cc4"
  },
  "extra.js": {
-  "v": "75",
-  "sha256": "8df98920393da6cf24dc9d6eba9304fbbc9fc46cf20b17bf1731ddaac71f0545"
+  "v": "76",
+  "sha256": "645305387888eed4710e67fb510471754eb3265cb9fe8cf31887c35f31b7cb6e"
  },
  "figcaps.js": {
   "v": "1",
@@ -88,8 +88,8 @@
   "sha256": "93d8c7a269d88c51243e3ce7583fd5d0061de1e4f060ddc23c50de1d0adc28f6"
  },
  "review.js": {
-  "v": "13",
-  "sha256": "1ec6c2818cfa52e870f66c85bddb6555853a1350cd3695207bb0715257a23fab"
+  "v": "15",
+  "sha256": "46f598e901366c2b538ffed4b1f13368fe315b6c3054789c15cb31ac13b5ab4f"
  },
  "rival-lines.js": {
   "v": "1",

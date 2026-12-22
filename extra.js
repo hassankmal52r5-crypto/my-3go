@@ -1696,5 +1696,13 @@ return parts.join('');}
 function trWalk(o){if(!o||typeof o!=='object')return;
 if(Array.isArray(o)){for(var i=0;i<o.length;i++)trWalk(o[i]);return;}
 for(var k in o){if(k==='ar'||k==='title_ar'){if(typeof o[k]==='string')o[k]=trFix(o[k]);}else trWalk(o[k]);}}
-['ct1','ct2','ct3','bio1','bio2','bio3','np1','np2','np3','np4','np5','np6','np7','np8','np9','np10','np11','np12','photo1','photo2','photo3','photo4','photo5','photo6','photo7','photo8','photo9','photo10','photo11','photo12','tech1','tech2','tech3','tech4','tech5','tech6','tech7','tech8','tech9','tech10','tech11','tech12','tech13','tech14','tech15','tech16','tech17','tech18','tech19'].forEach(function(lid){if(typeof DATA!=='undefined'&&DATA[lid])trWalk(DATA[lid]);});
+/* The Arabic fixer runs over every lecture the app knows: the ones already in DATA, and every one
+   that lands later through __lecOne. It used to run over a typed list of 49 ids, so the 14
+   lectures added after that list was written were never fixed, and nothing said so. */
+function trLec(lid){try{if(typeof DATA!=='undefined'&&DATA[lid])trWalk(DATA[lid])}catch(e){}}
+(function(){var m=window.__LEC_MANIFEST&&window.__LEC_MANIFEST.lectures;
+ var ids=m?m.map(function(L){return L.id}):Object.keys(window.__LECQ||{});
+ ids.forEach(trLec);
+ var prev=window.__lecOne;
+ window.__lecOne=function(L){try{if(prev)prev(L)}catch(e){}if(L&&L.id)trLec(L.id)};})();
 })();

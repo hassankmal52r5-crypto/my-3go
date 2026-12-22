@@ -5,7 +5,8 @@ It serves this checkout, drives it in headless Chrome at phone width, and checks
 than eyeballed:
 
   1 every lecture in lec/manifest.js opens from its own subject, in both themes, with no exception
-  2 the counts are the counts: 54 review sheets and 703 points, and the per-lecture numbers
+  2 the counts are the counts: one review sheet per lecture, each carrying at least the
+    points its own rule asks for, and the per-lecture numbers
   3 every reachable screen opens and closes: home, subject, lecture, the seven tabs, the Boss, the
      settings sheet, the exam sub-screen, the profile, the data sheet
   4 no console exception on any of those paths
@@ -80,11 +81,32 @@ def main():
             fail("stamp: header reads %r, build.json says %s" % (shown, served))
 
         # ---- 2. the counts ----
+        # One sheet per lecture, and each sheet carries at least the points its own rule asks for:
+        # want = round(quiz/2 + recall/4), clamped to 6..16 (review.js ranks the items by weight and
+        # keeps that many). The numbers used to be typed here - "54 sheets and 703 points" - so the
+        # gate went red the moment a tenth sheet was written. They are counted from the manifest and
+        # from each sheet's own two numbers now.
         rv = open(os.path.join(ROOT, "review.js"), encoding="utf-8").read()
-        sheets = len(re.findall(r"\n    [a-z]+\d*: \{", rv))
+        man_src = open(os.path.join(ROOT, "lec", "manifest.js"), encoding="utf-8").read()
+        man_ids = [l["id"] for l in json.loads(man_src[man_src.index("{"): man_src.rindex("}") + 1])["lectures"]]
+        blocks = re.split(r"\n    ([a-z]+\d*): \{", rv)
+        sheets_map = {}
+        for i in range(1, len(blocks), 2):
+            sheets_map[blocks[i]] = blocks[i + 1]
+        sheets = len(sheets_map)
         points = len(re.findall(r"\{ w: \d+, t: ", rv))
-        if sheets != 54: fail("counts: %d review sheets, expected 54" % sheets)
-        if points != 703: fail("counts: %d review points, expected 703" % points)
+        if sheets != len(man_ids): fail("counts: %d review sheets for %d lectures" % (sheets, len(man_ids)))
+        missing = [l for l in man_ids if l not in sheets_map]
+        if missing: fail("counts: no sheet for " + ", ".join(missing[:6]))
+        short = []
+        for lid, body in sheets_map.items():
+            q = re.search(r"quiz: (\d+)", body)
+            r = re.search(r"recall: (\d+)", body)
+            n = len(re.findall(r"\{ w: \d+, t: ", body))
+            if not q or not r: short.append("%s (no quiz/recall number)" % lid); continue
+            want = max(6, min(16, round(int(q.group(1)) / 2 + int(r.group(1)) / 4)))
+            if n < want: short.append("%s %d<%d" % (lid, n, want))
+        if short: fail("counts: " + str(len(short)) + " sheet(s) below their own floor: " + ", ".join(short[:6]))
         notes.append("%d sheets / %d points" % (sheets, points))
 
         # ---- 1. every lecture opens, in both themes ----

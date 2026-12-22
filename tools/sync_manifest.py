@@ -63,6 +63,11 @@ def main():
             # mechanisms" while its file had become the instrumentation lecture)
             for L in body["lectures"]:
                 if L["id"] == h["id"]:
+                    # A file that does not name a number ("Radiographic Photography I - Darkroom")
+                    # leaves num at 0 here, and 0 is not a card: the lecture is drawn at its place
+                    # in the list. Keep the number the entry already carries.
+                    if not h["num"] and L.get("num"):
+                        h["num"] = L["num"]
                     if L.get("title") != h["title"] or L.get("num") != h["num"]:
                         print("TITLE %s: %r -> %r" % (h["id"], L.get("title"), h["title"]))
                         L["title"], L["num"] = h["title"], h["num"]

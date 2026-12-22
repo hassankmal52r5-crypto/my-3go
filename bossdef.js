@@ -713,3 +713,822 @@
 (window.__BOSSDEF)["inst4|Why does the crystal need a damping layer?"]={w:[
  {t:"To raise the resonance and lengthen the pulse.",was:"To support it mechanically and damp the resonance",now:"To raise the resonance"},
  {t:"To match the crystal to the skin at the face.",was:"To support it mechanically and damp the resonance",now:"To match the crystal to the skin"}]};
+(window.__BOSSDEF)["mri2|What is shimming?"]={w:[
+ {t:"Adding an extra small field with a superconducting magnet to make the main field even.",was:"shim coil",now:"superconducting magnet"},
+ {t:"Adding an extra small field with a ramping to make the main field even.",was:"shim coil",now:"ramping"}]};
+(window.__BOSSDEF)["mri2|What is a bird-cage coil?"]={w:[
+ {t:"A superconducting magnet design used for the head and the body.",was:"volume coil",now:"superconducting magnet"},
+ {t:"A ramping design used for the head and the body.",was:"volume coil",now:"ramping"}]};
+(window.__BOSSDEF)["mri2|What are the four jobs of the gradient coils?"]={w:[
+ {t:"Slice selection, frequency encoding, shim coil, and spoiling.",was:"phase encoding",now:"shim coil"}]};
+(window.__BOSSDEF)["mri2|What surrounds the coils of a superconducting magnet?"]={w:[
+ {t:"A volume coil bath of liquid helium and nitrogen, between insulated vacuums.",was:"cryogen",now:"volume coil"},
+ {t:"A bird-cage bath of liquid helium and nitrogen, between insulated vacuums.",was:"cryogen",now:"bird-cage"}]};
+(window.__BOSSDEF)["mri2|Why does a superconducting magnet need a quench pipe?"]={w:[
+ {t:"To carry the escaping volume coil safely out of the building if the coil loses superconductivity.",was:"cryogen",now:"volume coil"},
+ {t:"To carry the escaping bird-cage safely out of the building if the coil loses superconductivity.",was:"cryogen",now:"bird-cage"}]};
+(window.__BOSSDEF)["mri2|What protects the scanner room from outside interference?"]={w:[
+ {t:"The pulse control unit built into the walls of the room.",was:"Faraday cage",now:"pulse control unit"},
+ {t:"The array processor built into the walls of the room.",was:"Faraday cage",now:"array processor"}]};
+(window.__BOSSDEF)["mri3|What does the 90° pulse do in spin echo?"]={w:[
+ {t:"Converts spin echo to transverse magnetization.",was:"longitudinal magnetization",now:"spin echo"},
+ {t:"Converts TAU to transverse magnetization.",was:"longitudinal magnetization",now:"TAU"}]};
+(window.__BOSSDEF)["mri3|What does FSE use to cut scan time?"]={w:[
+ {t:"An FSE of several 180° pulses after one 90° pulse.",was:"echo train",now:"FSE"},
+ {t:"An NEX of several 180° pulses after one 90° pulse.",was:"echo train",now:"NEX"}]};
+(window.__BOSSDEF)["mri3|Gradient echo rephases with what?"]={w:[
+ {t:"A gradient reversal, not a 180° gradient echo.",was:"RF pulse",now:"gradient echo"},
+ {t:"A flip angle reversal, not a 180° RF pulse.",was:"gradient",now:"flip angle"}]};
+(window.__BOSSDEF)["mri3|A dual echo sequence gives which two images?"]={w:[
+ {t:"Proton density from the early echo, longitudinal magnetization from the late one.",was:"T2 weighted",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["mri3|Spin echo's advantages"]={w:[
+ {t:"Good image quality, optimal susceptibility artefact and CNR, T1/T2/PD contrast from one family, and low sensitivity to susceptibility.",was:"SNR",now:"susceptibility artefact"},
+ {t:"Good image quality, optimal SNR and longitudinal magnetization, T1/T2/PD contrast from one family, and low sensitivity to susceptibility.",was:"CNR",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["mri3|What two ways can spins be rephased?"]={w:[
+ {t:"With a 180° pulse sequence, or with a gradient.",was:"RF pulse",now:"pulse sequence"},
+ {t:"With a 180° RF pulse, or with a longitudinal magnetization.",was:"gradient",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["mri3|How long is TAU in a spin echo sequence?"]={w:[
+ {t:"TAU is the time between the spin echo and the 180° rephasing pulse, and the same time again between that pulse and the echo, so TAU is half of TE.",was:"excitation pulse",now:"spin echo"},
+ {t:"longitudinal magnetization is the time between the excitation pulse and the 180° rephasing pulse, and the same time again between that pulse and the echo, so TAU is half of TE.",was:"TAU",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["mri3|How long does a spin echo acquisition take?"]={w:[
+ {t:"12-20 minutes for T2 and SNR, and 4-7 minutes for T1.",was:"proton density",now:"SNR"},
+ {t:"12-20 minutes for T2 and CNR, and 4-7 minutes for T1.",was:"proton density",now:"CNR"}]};
+(window.__BOSSDEF)["mri3|What are the advantages of fast spin echo?"]={w:[
+ {t:"Scan times greatly reduced, high resolution matrices and multiple FSE can be used, image quality improves, and T2 information increases.",was:"NEX",now:"FSE"}]};
+(window.__BOSSDEF)["mri3|What are the disadvantages of gradient echo?"]={w:[
+ {t:"Lower SNR than gradient echo, only T2* contrast and not T2, very sensitive to field homogeneity and susceptibility effects, and noisier.",was:"spin echo",now:"gradient echo"},
+ {t:"Lower flip angle than spin echo, only T2* contrast and not T2, very sensitive to field homogeneity and susceptibility effects, and noisier.",was:"SNR",now:"flip angle"}]};
+(window.__BOSSDEF)["mri3|What flip angle does gradient echo use for each weighting?"]={w:[
+ {t:"Large for T1 weighting, short for T2 weighting, short for gradient echo.",was:"proton density",now:"gradient echo"},
+ {t:"Large for T1 weighting, short for T2 weighting, short for flip angle.",was:"proton density",now:"flip angle"}]};
+(window.__BOSSDEF)["mri3|Where is inversion recovery used?"]={w:[
+ {t:"In the CNS for T1 and inversion recovery, and in the musculoskeletal system for STIR.",was:"FLAIR",now:"inversion recovery"},
+ {t:"In the CNS for T1 and FLAIR, and in the musculoskeletal system for null point.",was:"STIR",now:"null point"}]};
+(window.__BOSSDEF)["mri4|What causes aliasing?"]={w:[
+ {t:"The artifact is smaller than the body part, or the data is under-sampled in the phase direction.",was:"field of view",now:"artifact"},
+ {t:"The remedy is smaller than the body part, or the data is under-sampled in the phase direction.",was:"field of view",now:"remedy"}]};
+(window.__BOSSDEF)["mri4|How do you reduce chemical shift?"]={w:[
+ {t:"Lower field strength, minimum FOV, and a wide aliasing.",was:"receive bandwidth",now:"aliasing"},
+ {t:"Lower field strength, minimum FOV, and a wide field of view.",was:"receive bandwidth",now:"field of view"}]};
+(window.__BOSSDEF)["mri4|How is truncation reduced?"]={w:[
+ {t:"By increasing the number of chemical misregistration.",was:"phase encoding steps",now:"chemical misregistration"},
+ {t:"By increasing the number of in phase and out of phase.",was:"phase encoding steps",now:"in phase and out of phase"}]};
+(window.__BOSSDEF)["mri4|What makes a susceptibility artifact worse?"]={w:[
+ {t:"Metal or chemical misregistration material near the field, and gradient echo sequences.",was:"ferromagnetic",now:"chemical misregistration"},
+ {t:"Metal or in phase and out of phase material near the field, and gradient echo sequences.",was:"ferromagnetic",now:"in phase and out of phase"}]};
+(window.__BOSSDEF)["mri4|How is motion ghosting reduced?"]={w:[
+ {t:"Presaturation, swapping the phase and frequency gradients, respiratory compensation, and ferromagnetic.",was:"gating",now:"ferromagnetic"}]};
+(window.__BOSSDEF)["mri4|Which artifact is fixed by the room rather than the sequence?"]={w:[
+ {t:"The RF interference, which comes from RF leaking into the room.",was:"zipper artifact",now:"RF interference"},
+ {t:"The zipper in phase and out of phase, which comes from RF leaking into the room.",was:"artifact",now:"in phase and out of phase"}]};
+(window.__BOSSDEF)["mri4|What does a wide receive bandwidth do to chemical shift?"]={w:[
+ {t:"It makes the frequency difference matter less, so the zipper artifact shrinks.",was:"artifact",now:"zipper artifact"},
+ {t:"It makes the frequency difference matter less, so the RF interference shrinks.",was:"artifact",now:"RF interference"}]};
+(window.__BOSSDEF)["mri4|Which artifact is caused by under-sampling at sharp interfaces?"]={w:[
+ {t:"Truncation, or ghosting.",was:"Gibbs artifact",now:"ghosting"}]};
+(window.__BOSSDEF)["mri4|What does the magic angle do to tendon signal?"]={w:[
+ {t:"It increases it, because the ghosting falls to zero at about 55 degrees.",was:"dipolar interaction",now:"ghosting"},
+ {t:"It increases it, because the presaturation falls to zero at about 55 degrees.",was:"dipolar interaction",now:"presaturation"}]};
+(window.__BOSSDEF)["mri4|Which artifact gets better with thinner slices?"]={w:[
+ {t:"Partial volume in phase and out of phase, because fewer tissue types share one voxel.",was:"artifact",now:"in phase and out of phase"}]};
+(window.__BOSSDEF)["mri5|What do gradient coils do to the main field?"]={w:[
+ {t:"They add or subtract field in a image production, predictable way.",was:"linear",now:"image production"},
+ {t:"They add or subtract field in a k space, predictable way.",was:"linear",now:"k space"}]};
+(window.__BOSSDEF)["mri5|What sets the amplitude of a gradient?"]={w:[
+ {t:"The amount of current applied to the image production.",was:"gradient coil",now:"image production"},
+ {t:"The amount of current applied to the k space.",was:"gradient coil",now:"k space"}]};
+(window.__BOSSDEF)["mri5|What two things decide the field strength at a point?"]={w:[
+ {t:"The image production, and the strength of the gradient.",was:"distance from isocentre",now:"image production"},
+ {t:"The distance from k space, and the strength of the gradient.",was:"isocentre",now:"k space"}]};
+(window.__BOSSDEF)["mri5|What does a gradient change in the spins?"]={w:[
+ {t:"Their field strength, gradient coil, and precessional phase.",was:"precessional frequency",now:"gradient coil"},
+ {t:"Their field strength, precessional frequency, and linear.",was:"precessional phase",now:"linear"}]};
+(window.__BOSSDEF)["mri5|Name the three gradient tasks."]={w:[
+ {t:"Slice selection, phase encoding, and precessional frequency.",was:"frequency encoding",now:"precessional frequency"}]};
+(window.__BOSSDEF)["mri5|How is a slice excited on its own?"]={w:[
+ {t:"By transmitting RF at the Z gradient of that slice.",was:"precessional frequency",now:"Z gradient"},
+ {t:"By transmitting RF at the isocentre of that slice.",was:"precessional frequency",now:"isocentre"}]};
+(window.__BOSSDEF)["mri5|What sets the slice thickness?"]={w:[
+ {t:"The slope of the gradient and the Z gradient.",was:"transmit bandwidth",now:"Z gradient"},
+ {t:"The slope of the gradient and the isocentre.",was:"transmit bandwidth",now:"isocentre"}]};
+(window.__BOSSDEF)["mri5|What makes a thin slice?"]={w:[
+ {t:"A steep slope and a narrow slice selection.",was:"transmit bandwidth",now:"slice selection"},
+ {t:"A steep slope and a narrow phase encoding.",was:"transmit bandwidth",now:"phase encoding"}]};
+(window.__BOSSDEF)["mri5|What does the amplitude of a gradient depend on?"]={w:[
+ {t:"The current passed through the selective excitation.",was:"gradient coil",now:"selective excitation"},
+ {t:"The current passed through the scan plane.",was:"gradient coil",now:"scan plane"}]};
+(window.__BOSSDEF)["mri5|Which two factors set the field strength at a point?"]={w:[
+ {t:"The transmit bandwidth and the strength of the gradient.",was:"distance from isocentre",now:"transmit bandwidth"},
+ {t:"The distance from slice gap and the strength of the gradient.",was:"isocentre",now:"slice gap"}]};
+(window.__BOSSDEF)["mri5|What does a gradient change in the spins?"]={w:[
+ {t:"Their field strength, their transmit bandwidth and their precessional phase.",was:"precessional frequency",now:"transmit bandwidth"},
+ {t:"Their field strength, their precessional frequency and their slice gap.",was:"precessional phase",now:"slice gap"}]};
+(window.__BOSSDEF)["mri5|How is one slice excited on its own?"]={w:[
+ {t:"By transmitting RF at the slice select gradient that belongs to that slice.",was:"precessional frequency",now:"slice select gradient"},
+ {t:"By transmitting RF at the rephasing pulse that belongs to that slice.",was:"precessional frequency",now:"rephasing pulse"}]};
+(window.__BOSSDEF)["mri5|What sets the slice thickness?"]={w:[
+ {t:"The slope of the phase shift and the transmit bandwidth.",was:"slice select gradient",now:"phase shift"},
+ {t:"The slope of the slice select gradient and the Larmor frequency.",was:"transmit bandwidth",now:"Larmor frequency"}]};
+(window.__BOSSDEF)["mri5|What does the readout gradient's slope set?"]={w:[
+ {t:"The frequency encoding, and with it the image resolution.",was:"field of view",now:"frequency encoding"},
+ {t:"The readout gradient, and with it the image resolution.",was:"field of view",now:"readout gradient"}]};
+(window.__BOSSDEF)["inst1|Name the five basic parts of the image intensifier."]={w:[
+ {t:"Input screen, photocathode, rotating anode, accelerating anode, and output screen.",was:"electrostatic focusing lenses",now:"rotating anode"},
+ {t:"Input screen, photocathode, electrostatic focusing lenses, tube current, and output screen.",was:"accelerating anode",now:"tube current"}]};
+(window.__BOSSDEF)["inst1|What is the photocathode made of?"]={w:[
+ {t:"Cesium and fluoroscopic table compounds.",was:"antimony",now:"fluoroscopic table"}]};
+(window.__BOSSDEF)["inst1|What voltage accelerates the electrons?"]={w:[
+ {t:"About 25,000 volts between input screen and anode.",was:"photocathode",now:"input screen"},
+ {t:"About 25,000 volts between output screen and anode.",was:"photocathode",now:"output screen"}]};
+(window.__BOSSDEF)["inst1|What keeps the electron path precise?"]={w:[
+ {t:"The input phosphor.",was:"electrostatic focusing lenses",now:"input phosphor"},
+ {t:"The cesium.",was:"electrostatic focusing lenses",now:"cesium"}]};
+(window.__BOSSDEF)["inst1|What is an IR set built around?"]={w:[
+ {t:"Two ceiling-mounted tubes and a digital photocathode on a C arm.",was:"fluoroscope",now:"photocathode"},
+ {t:"Two ceiling-mounted tubes and a digital fluoroscope on a photoemission.",was:"C arm",now:"photoemission"}]};
+(window.__BOSSDEF)["inst1|What are the five parts of the image intensifier?"]={w:[
+ {t:"Input screen, photocathode, minification, accelerating anode and output screen.",was:"electrostatic focusing lenses",now:"minification"},
+ {t:"Input screen, photocathode, electrostatic focusing lenses, kinetic energy and output screen.",was:"accelerating anode",now:"kinetic energy"}]};
+(window.__BOSSDEF)["inst1|What is the photocathode made of?"]={w:[
+ {t:"Cesium and television camera tube compounds.",was:"antimony",now:"television camera tube"}]};
+(window.__BOSSDEF)["inst1|What voltage accelerates the electrons?"]={w:[
+ {t:"About 25,000 volts between spot film and anode.",was:"photocathode",now:"spot film"},
+ {t:"About 25,000 volts between cassette-loaded and anode.",was:"photocathode",now:"cassette-loaded"}]};
+(window.__BOSSDEF)["inst1|What keeps the electron path precise?"]={w:[
+ {t:"The C arm.",was:"electrostatic focusing lenses",now:"C arm"},
+ {t:"The floating tabletop.",was:"electrostatic focusing lenses",now:"floating tabletop"}]};
+(window.__BOSSDEF)["inst1|What does an IR suite add over a conventional room?"]={w:[
+ {t:"A digital fluoroscope on a C arm, two ceiling tubes, and a heat load.",was:"floating tabletop",now:"heat load"},
+ {t:"A digital electrostatic focusing lenses on a C arm, two ceiling tubes, and a floating tabletop.",was:"fluoroscope",now:"electrostatic focusing lenses"}]};
+(window.__BOSSDEF)["inst2|Name the three ways to power a mobile unit."]={w:[
+ {t:"Mains supply, low resistance conductor discharge, and battery.",was:"capacitor",now:"low resistance conductor"},
+ {t:"Mains supply, capacitor discharge, and high tension generator.",was:"battery",now:"high tension generator"}]};
+(window.__BOSSDEF)["inst2|How many conductors are in a mains cable and what are they for?"]={w:[
+ {t:"Three: two carry the current, one is a safe low resistance conductor.",was:"earth connection",now:"low resistance conductor"},
+ {t:"Three: two carry the current, one is a safe storage drum.",was:"earth connection",now:"storage drum"}]};
+(window.__BOSSDEF)["inst2|What does extra cable length cost you?"]={w:[
+ {t:"A voltage drop during exposure, and a weak low resistance conductor.",was:"earth connection",now:"low resistance conductor"},
+ {t:"A voltage drop during exposure, and a weak storage drum.",was:"earth connection",now:"storage drum"}]};
+(window.__BOSSDEF)["inst2|How does a capacitor unit work?"]={w:[
+ {t:"The kVp charges to the chosen kV and then discharges through the tube.",was:"capacitor",now:"kVp"},
+ {t:"The mAs charges to the chosen kV and then discharges through the tube.",was:"capacitor",now:"mAs"}]};
+(window.__BOSSDEF)["inst2|What grid is preferred on a mobile unit?"]={w:[
+ {t:"A low ratio, 5:1 or 6:1, and a parallel rather than a kilovoltage.",was:"focused grid",now:"kilovoltage"},
+ {t:"A low ratio, 5:1 or 6:1, and a parallel rather than a grid ratio.",was:"focused grid",now:"grid ratio"}]};
+(window.__BOSSDEF)["inst2|Name the three parts of a dental x-ray machine."]={w:[
+ {t:"The tubehead, the kilovoltage, and the control panel.",was:"extension arm",now:"kilovoltage"},
+ {t:"The grid ratio, the extension arm, and the control panel.",was:"tubehead",now:"grid ratio"}]};
+(window.__BOSSDEF)["inst2|Name the three ways to power a mobile unit."]={w:[
+ {t:"Mains supply, master switch discharge, and battery.",was:"capacitor",now:"master switch"},
+ {t:"Mains supply, capacitor discharge, and exposure button.",was:"battery",now:"exposure button"}]};
+(window.__BOSSDEF)["inst2|How many conductors are in a mains cable?"]={w:[
+ {t:"Three: two carry current, one is a safe OPG.",was:"earth connection",now:"OPG"},
+ {t:"Three: two carry current, one is a safe orthopantogram.",was:"earth connection",now:"orthopantogram"}]};
+(window.__BOSSDEF)["inst2|Name the three parts of a dental x-ray machine."]={w:[
+ {t:"The tubehead, the molybdenum, and the control panel.",was:"extension arm",now:"molybdenum"},
+ {t:"The dedicated system, the extension arm, and the control panel.",was:"tubehead",now:"dedicated system"}]};
+(window.__BOSSDEF)["inst2|Why do mammography tubes use molybdenum?"]={w:[
+ {t:"It emits higher energy than tungsten at the low single-emulsion film mammography uses.",was:"kVp",now:"single-emulsion film"},
+ {t:"It emits higher energy than tungsten at the low digital mammography mammography uses.",was:"kVp",now:"digital mammography"}]};
+(window.__BOSSDEF)["inst3|What does the 90° pulse do in spin echo?"]={w:[
+ {t:"Converts spin echo to transverse magnetization.",was:"longitudinal magnetization",now:"spin echo"},
+ {t:"Converts TAU to transverse magnetization.",was:"longitudinal magnetization",now:"TAU"}]};
+(window.__BOSSDEF)["inst3|What does FSE use to cut scan time?"]={w:[
+ {t:"An FSE of several 180° pulses after one 90° pulse.",was:"echo train",now:"FSE"},
+ {t:"An NEX of several 180° pulses after one 90° pulse.",was:"echo train",now:"NEX"}]};
+(window.__BOSSDEF)["inst3|Gradient echo rephases with what?"]={w:[
+ {t:"A gradient reversal, not a 180° gradient echo.",was:"RF pulse",now:"gradient echo"},
+ {t:"A flip angle reversal, not a 180° RF pulse.",was:"gradient",now:"flip angle"}]};
+(window.__BOSSDEF)["inst3|A dual echo sequence gives which two images?"]={w:[
+ {t:"Proton density from the early echo, longitudinal magnetization from the late one.",was:"T2 weighted",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["inst3|Spin echo's advantages"]={w:[
+ {t:"Good image quality, optimal susceptibility artefact and CNR, T1/T2/PD contrast from one family, and low sensitivity to susceptibility.",was:"SNR",now:"susceptibility artefact"},
+ {t:"Good image quality, optimal SNR and longitudinal magnetization, T1/T2/PD contrast from one family, and low sensitivity to susceptibility.",was:"CNR",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["inst3|What two ways can spins be rephased?"]={w:[
+ {t:"With a 180° pulse sequence, or with a gradient.",was:"RF pulse",now:"pulse sequence"},
+ {t:"With a 180° RF pulse, or with a longitudinal magnetization.",was:"gradient",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["inst3|How long is TAU in a spin echo sequence?"]={w:[
+ {t:"TAU is the time between the spin echo and the 180° rephasing pulse, and the same time again between that pulse and the echo, so TAU is half of TE.",was:"excitation pulse",now:"spin echo"},
+ {t:"longitudinal magnetization is the time between the excitation pulse and the 180° rephasing pulse, and the same time again between that pulse and the echo, so TAU is half of TE.",was:"TAU",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["inst3|How long does a spin echo acquisition take?"]={w:[
+ {t:"12-20 minutes for T2 and SNR, and 4-7 minutes for T1.",was:"proton density",now:"SNR"},
+ {t:"12-20 minutes for T2 and CNR, and 4-7 minutes for T1.",was:"proton density",now:"CNR"}]};
+(window.__BOSSDEF)["inst3|What are the advantages of fast spin echo?"]={w:[
+ {t:"Scan times greatly reduced, high resolution matrices and multiple FSE can be used, image quality improves, and T2 information increases.",was:"NEX",now:"FSE"}]};
+(window.__BOSSDEF)["inst3|What are the disadvantages of gradient echo?"]={w:[
+ {t:"Lower SNR than gradient echo, only T2* contrast and not T2, very sensitive to field homogeneity and susceptibility effects, and noisier.",was:"spin echo",now:"gradient echo"},
+ {t:"Lower flip angle than spin echo, only T2* contrast and not T2, very sensitive to field homogeneity and susceptibility effects, and noisier.",was:"SNR",now:"flip angle"}]};
+(window.__BOSSDEF)["inst3|What flip angle does gradient echo use for each weighting?"]={w:[
+ {t:"Large for T1 weighting, short for T2 weighting, short for gradient echo.",was:"proton density",now:"gradient echo"},
+ {t:"Large for T1 weighting, short for T2 weighting, short for flip angle.",was:"proton density",now:"flip angle"}]};
+(window.__BOSSDEF)["inst3|Where is inversion recovery used?"]={w:[
+ {t:"In the CNS for T1 and inversion recovery, and in the musculoskeletal system for STIR.",was:"FLAIR",now:"inversion recovery"},
+ {t:"In the CNS for T1 and FLAIR, and in the musculoskeletal system for null point.",was:"STIR",now:"null point"}]};
+(window.__BOSSDEF)["inst4|What does the transmit beamformer do?"]={w:[
+ {t:"It sends pulses to the freeze elements.",was:"transducer",now:"freeze"},
+ {t:"It sends pulses to the depth gain compensation elements.",was:"transducer",now:"depth gain compensation"}]};
+(window.__BOSSDEF)["inst4|What modes does the scanner's signal processing create?"]={w:[
+ {t:"Filtering, quadrature signals, freeze and colour flow.",was:"Doppler",now:"freeze"}]};
+(window.__BOSSDEF)["inst4|Name the five parts of a transducer."]={w:[
+ {t:"Outer cover, piezo-electric crystal, controller, damping layer, and cable.",was:"matching layer",now:"controller"},
+ {t:"Outer cover, beamformer crystal, matching layer, damping layer, and cable.",was:"piezo-electric",now:"beamformer"}]};
+(window.__BOSSDEF)["inst4|What material makes the crystal?"]={w:[
+ {t:"Lead zirconate titanate, controller.",was:"PZT",now:"controller"},
+ {t:"Lead zirconate titanate, beamformer.",was:"PZT",now:"beamformer"}]};
+(window.__BOSSDEF)["inst4|What is the matching layer for?"]={w:[
+ {t:"It reduces reflections between the signal chain and the skin.",was:"transducer",now:"signal chain"},
+ {t:"It reduces reflections between the A/D converter and the skin.",was:"transducer",now:"A/D converter"}]};
+(window.__BOSSDEF)["inst4|How many parts does a transducer have, and what are they?"]={w:[
+ {t:"Five: outer cover, piezo-electric crystal, signal chain, damping layer, and cable.",was:"matching layer",now:"signal chain"},
+ {t:"Five: outer cover, A/D converter crystal, matching layer, damping layer, and cable.",was:"piezo-electric",now:"A/D converter"}]};
+(window.__BOSSDEF)["inst4|How many stages sit between the beamformer and the monitor?"]={w:[
+ {t:"Three: beamforming, signal processing, and the scan converter.",was:"back end",now:"scan converter"},
+ {t:"Three: beamforming, signal processing, and the preprocessing.",was:"back end",now:"preprocessing"}]};
+(window.__BOSSDEF)["inst4|What does the user actually see of an ultrasound system?"]={w:[
+ {t:"The keyboard and display, the transducer.",was:"user interface",now:"transducer"},
+ {t:"The keyboard and display, the matching layer.",was:"user interface",now:"matching layer"}]};
+(window.__BOSSDEF)["inst4|What does the transmit beamformer do?"]={w:[
+ {t:"It sends pulses to the PZT elements.",was:"transducer",now:"PZT"},
+ {t:"It sends pulses to the resonance elements.",was:"transducer",now:"resonance"}]};
+(window.__BOSSDEF)["inst4|Name the five parts of a transducer."]={w:[
+ {t:"Outer cover, piezo-electric crystal, PZT, damping layer, and cable.",was:"matching layer",now:"PZT"},
+ {t:"Outer cover, resonance crystal, matching layer, damping layer, and cable.",was:"piezo-electric",now:"resonance"}]};
+(window.__BOSSDEF)["inst4|What material makes the crystal?"]={w:[
+ {t:"Lead zirconate titanate, linear array.",was:"PZT",now:"linear array"},
+ {t:"Lead zirconate titanate, convex array.",was:"PZT",now:"convex array"}]};
+(window.__BOSSDEF)["inst5|What is inside the gantry?"]={w:[
+ {t:"Tube, generator, DAS, filter, detector, and detector electronics.",was:"collimator",now:"DAS"},
+ {t:"Tube, generator, multiplanar reformatting, filter, detector, and detector electronics.",was:"collimator",now:"multiplanar reformatting"}]};
+(window.__BOSSDEF)["inst5|What is a projection?"]={w:[
+ {t:"A complete set of scintillation detector, one view.",was:"ray sum",now:"scintillation detector"},
+ {t:"A complete set of photodiode, one view.",was:"ray sum",now:"photodiode"}]};
+(window.__BOSSDEF)["inst5|What is inside the gantry?"]={w:[
+ {t:"Tube, generator, CRT, filter, detector and the detector electronics.",was:"collimator",now:"CRT"},
+ {t:"Tube, generator, display processor, filter, detector and the detector electronics.",was:"collimator",now:"display processor"}]};
+(window.__BOSSDEF)["inst5|What is a projection?"]={w:[
+ {t:"A complete set of specification, one view.",was:"ray sum",now:"specification"},
+ {t:"A complete set of acceptance testing, one view.",was:"ray sum",now:"acceptance testing"}]};
+(window.__BOSSDEF)["mri2|What is Alnico?"]={w:[
+ {t:"The alloy of aluminium, nickel and cobalt used in RF coil.",was:"permanent magnet",now:"RF coil"},
+ {t:"The alloy of aluminium, nickel and cobalt used in permanent gradient coil.",was:"magnet",now:"gradient coil"}]};
+(window.__BOSSDEF)["mri2|What is shimming?"]={w:[
+ {t:"Adding an extra small field with a superconducting magnet to make the main field even.",was:"shim coil",now:"superconducting magnet"},
+ {t:"Adding an extra small field with a ramping to make the main field even.",was:"shim coil",now:"ramping"}]};
+(window.__BOSSDEF)["mri2|What is a bird-cage coil?"]={w:[
+ {t:"A superconducting magnet design used for the head and the body.",was:"volume coil",now:"superconducting magnet"},
+ {t:"A ramping design used for the head and the body.",was:"volume coil",now:"ramping"}]};
+(window.__BOSSDEF)["mri2|What are the four jobs of the gradient coils?"]={w:[
+ {t:"Slice selection, frequency encoding, shim coil, and spoiling.",was:"phase encoding",now:"shim coil"}]};
+(window.__BOSSDEF)["mri2|What surrounds the coils of a superconducting magnet?"]={w:[
+ {t:"A volume coil bath of liquid helium and nitrogen, between insulated vacuums.",was:"cryogen",now:"volume coil"},
+ {t:"A bird-cage bath of liquid helium and nitrogen, between insulated vacuums.",was:"cryogen",now:"bird-cage"}]};
+(window.__BOSSDEF)["mri2|Why does a superconducting magnet need a quench pipe?"]={w:[
+ {t:"To carry the escaping volume coil safely out of the building if the coil loses superconductivity.",was:"cryogen",now:"volume coil"},
+ {t:"To carry the escaping bird-cage safely out of the building if the coil loses superconductivity.",was:"cryogen",now:"bird-cage"}]};
+(window.__BOSSDEF)["mri2|What protects the scanner room from outside interference?"]={w:[
+ {t:"The pulse control unit built into the walls of the room.",was:"Faraday cage",now:"pulse control unit"},
+ {t:"The array processor built into the walls of the room.",was:"Faraday cage",now:"array processor"}]};
+(window.__BOSSDEF)["mri3|What is a pulse sequence?"]={w:[
+ {t:"A series of pulse sequence, gradients and the time periods between them.",was:"RF pulse",now:"pulse sequence"},
+ {t:"A series of RF pulses, longitudinal magnetization and the time periods between them.",was:"gradient",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["mri3|What does the 90° pulse do in spin echo?"]={w:[
+ {t:"Converts spin echo to transverse magnetization.",was:"longitudinal magnetization",now:"spin echo"},
+ {t:"Converts TAU to transverse magnetization.",was:"longitudinal magnetization",now:"TAU"}]};
+(window.__BOSSDEF)["mri3|What does FSE use to cut scan time?"]={w:[
+ {t:"An FSE of several 180° pulses after one 90° pulse.",was:"echo train",now:"FSE"},
+ {t:"An NEX of several 180° pulses after one 90° pulse.",was:"echo train",now:"NEX"}]};
+(window.__BOSSDEF)["mri3|Gradient echo rephases with what?"]={w:[
+ {t:"A gradient reversal, not a 180° gradient echo.",was:"RF pulse",now:"gradient echo"},
+ {t:"A flip angle reversal, not a 180° RF pulse.",was:"gradient",now:"flip angle"}]};
+(window.__BOSSDEF)["mri3|A dual echo sequence gives which two images?"]={w:[
+ {t:"Proton density from the early echo, longitudinal magnetization from the late one.",was:"T2 weighted",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["mri3|Spin echo's advantages"]={w:[
+ {t:"Good image quality, optimal susceptibility artefact and CNR, T1/T2/PD contrast from one family, and low sensitivity to susceptibility.",was:"SNR",now:"susceptibility artefact"},
+ {t:"Good image quality, optimal SNR and longitudinal magnetization, T1/T2/PD contrast from one family, and low sensitivity to susceptibility.",was:"CNR",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["mri3|What two ways can spins be rephased?"]={w:[
+ {t:"With a 180° pulse sequence, or with a gradient.",was:"RF pulse",now:"pulse sequence"},
+ {t:"With a 180° RF pulse, or with a longitudinal magnetization.",was:"gradient",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["mri3|How long is TAU in a spin echo sequence?"]={w:[
+ {t:"TAU is the time between the spin echo and the 180° rephasing pulse, and the same time again between that pulse and the echo, so TAU is half of TE.",was:"excitation pulse",now:"spin echo"},
+ {t:"longitudinal magnetization is the time between the excitation pulse and the 180° rephasing pulse, and the same time again between that pulse and the echo, so TAU is half of TE.",was:"TAU",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["mri3|How long does a spin echo acquisition take?"]={w:[
+ {t:"12-20 minutes for T2 and SNR, and 4-7 minutes for T1.",was:"proton density",now:"SNR"},
+ {t:"12-20 minutes for T2 and CNR, and 4-7 minutes for T1.",was:"proton density",now:"CNR"}]};
+(window.__BOSSDEF)["mri3|What are the advantages of fast spin echo?"]={w:[
+ {t:"Scan times greatly reduced, high resolution matrices and multiple FSE can be used, image quality improves, and T2 information increases.",was:"NEX",now:"FSE"},
+ {t:"Scan times greatly reduced, high resolution matrices and multiple echo train can be used, image quality improves, and T2 information increases.",was:"NEX",now:"echo train"}]};
+(window.__BOSSDEF)["mri3|What are the disadvantages of gradient echo?"]={w:[
+ {t:"Lower SNR than gradient echo, only T2* contrast and not T2, very sensitive to field homogeneity and susceptibility effects, and noisier.",was:"spin echo",now:"gradient echo"},
+ {t:"Lower flip angle than spin echo, only T2* contrast and not T2, very sensitive to field homogeneity and susceptibility effects, and noisier.",was:"SNR",now:"flip angle"}]};
+(window.__BOSSDEF)["mri3|What flip angle does gradient echo use for each weighting?"]={w:[
+ {t:"Large for T1 weighting, short for T2 weighting, short for gradient echo.",was:"proton density",now:"gradient echo"},
+ {t:"Large for T1 weighting, short for T2 weighting, short for flip angle.",was:"proton density",now:"flip angle"}]};
+(window.__BOSSDEF)["mri3|Where is inversion recovery used?"]={w:[
+ {t:"In the CNS for T1 and inversion recovery, and in the musculoskeletal system for STIR.",was:"FLAIR",now:"inversion recovery"},
+ {t:"In the CNS for T1 and FLAIR, and in the musculoskeletal system for null point.",was:"STIR",now:"null point"}]};
+(window.__BOSSDEF)["mri4|What causes aliasing?"]={w:[
+ {t:"The artifact is smaller than the body part, or the data is under-sampled in the phase direction.",was:"field of view",now:"artifact"},
+ {t:"The remedy is smaller than the body part, or the data is under-sampled in the phase direction.",was:"field of view",now:"remedy"}]};
+(window.__BOSSDEF)["mri4|How do you reduce chemical shift?"]={w:[
+ {t:"Lower field strength, minimum FOV, and a wide aliasing.",was:"receive bandwidth",now:"aliasing"},
+ {t:"Lower field strength, minimum FOV, and a wide field of view.",was:"receive bandwidth",now:"field of view"}]};
+(window.__BOSSDEF)["mri4|How is truncation reduced?"]={w:[
+ {t:"By increasing the number of chemical misregistration.",was:"phase encoding steps",now:"chemical misregistration"},
+ {t:"By increasing the number of in phase and out of phase.",was:"phase encoding steps",now:"in phase and out of phase"}]};
+(window.__BOSSDEF)["mri4|What makes a susceptibility artifact worse?"]={w:[
+ {t:"Metal or chemical misregistration material near the field, and gradient echo sequences.",was:"ferromagnetic",now:"chemical misregistration"},
+ {t:"Metal or in phase and out of phase material near the field, and gradient echo sequences.",was:"ferromagnetic",now:"in phase and out of phase"}]};
+(window.__BOSSDEF)["mri4|What causes shading?"]={w:[
+ {t:"Uneven excitation, from truncation other than 90, coil coupling, or field inhomogeneity.",was:"flip angle",now:"truncation"},
+ {t:"Uneven excitation, from phase encoding steps other than 90, coil coupling, or field inhomogeneity.",was:"flip angle",now:"phase encoding steps"}]};
+(window.__BOSSDEF)["mri4|How is motion ghosting reduced?"]={w:[
+ {t:"Presaturation, swapping the phase and frequency gradients, respiratory compensation, and ferromagnetic.",was:"gating",now:"ferromagnetic"}]};
+(window.__BOSSDEF)["mri4|Which artifact is fixed by the room rather than the sequence?"]={w:[
+ {t:"The RF interference, which comes from RF leaking into the room.",was:"zipper artifact",now:"RF interference"},
+ {t:"The zipper in phase and out of phase, which comes from RF leaking into the room.",was:"artifact",now:"in phase and out of phase"}]};
+(window.__BOSSDEF)["mri4|What does a wide receive bandwidth do to chemical shift?"]={w:[
+ {t:"It makes the frequency difference matter less, so the zipper artifact shrinks.",was:"artifact",now:"zipper artifact"},
+ {t:"It makes the frequency difference matter less, so the RF interference shrinks.",was:"artifact",now:"RF interference"}]};
+(window.__BOSSDEF)["mri4|Which artifact is caused by under-sampling at sharp interfaces?"]={w:[
+ {t:"Truncation, or ghosting.",was:"Gibbs artifact",now:"ghosting"}]};
+(window.__BOSSDEF)["mri4|What does the magic angle do to tendon signal?"]={w:[
+ {t:"It increases it, because the ghosting falls to zero at about 55 degrees.",was:"dipolar interaction",now:"ghosting"},
+ {t:"It increases it, because the presaturation falls to zero at about 55 degrees.",was:"dipolar interaction",now:"presaturation"}]};
+(window.__BOSSDEF)["mri4|Which artifact gets better with thinner slices?"]={w:[
+ {t:"Partial volume in phase and out of phase, because fewer tissue types share one voxel.",was:"artifact",now:"in phase and out of phase"}]};
+(window.__BOSSDEF)["mri5|What do gradient coils do to the main field?"]={w:[
+ {t:"They add or subtract field in a image production, predictable way.",was:"linear",now:"image production"},
+ {t:"They add or subtract field in a k space, predictable way.",was:"linear",now:"k space"}]};
+(window.__BOSSDEF)["mri5|What sets the amplitude of a gradient?"]={w:[
+ {t:"The amount of current applied to the image production.",was:"gradient coil",now:"image production"},
+ {t:"The amount of current applied to the k space.",was:"gradient coil",now:"k space"}]};
+(window.__BOSSDEF)["mri5|What two things decide the field strength at a point?"]={w:[
+ {t:"The image production, and the strength of the gradient.",was:"distance from isocentre",now:"image production"},
+ {t:"The distance from k space, and the strength of the gradient.",was:"isocentre",now:"k space"}]};
+(window.__BOSSDEF)["mri5|What does a gradient change in the spins?"]={w:[
+ {t:"Their field strength, gradient coil, and precessional phase.",was:"precessional frequency",now:"gradient coil"},
+ {t:"Their field strength, precessional frequency, and linear.",was:"precessional phase",now:"linear"}]};
+(window.__BOSSDEF)["mri5|Name the three gradient tasks."]={w:[
+ {t:"Slice selection, phase encoding, and precessional frequency.",was:"frequency encoding",now:"precessional frequency"}]};
+(window.__BOSSDEF)["mri5|How is a slice excited on its own?"]={w:[
+ {t:"By transmitting RF at the Z gradient of that slice.",was:"precessional frequency",now:"Z gradient"},
+ {t:"By transmitting RF at the isocentre of that slice.",was:"precessional frequency",now:"isocentre"}]};
+(window.__BOSSDEF)["mri5|What sets the slice thickness?"]={w:[
+ {t:"The slope of the gradient and the Z gradient.",was:"transmit bandwidth",now:"Z gradient"},
+ {t:"The slope of the gradient and the isocentre.",was:"transmit bandwidth",now:"isocentre"}]};
+(window.__BOSSDEF)["mri5|What makes a thin slice?"]={w:[
+ {t:"A steep slope and a narrow slice selection.",was:"transmit bandwidth",now:"slice selection"},
+ {t:"A steep slope and a narrow phase encoding.",was:"transmit bandwidth",now:"phase encoding"}]};
+(window.__BOSSDEF)["mri5|What does the amplitude of a gradient depend on?"]={w:[
+ {t:"The current passed through the selective excitation.",was:"gradient coil",now:"selective excitation"},
+ {t:"The current passed through the scan plane.",was:"gradient coil",now:"scan plane"}]};
+(window.__BOSSDEF)["mri5|Which two factors set the field strength at a point?"]={w:[
+ {t:"The transmit bandwidth and the strength of the gradient.",was:"distance from isocentre",now:"transmit bandwidth"},
+ {t:"The distance from slice gap and the strength of the gradient.",was:"isocentre",now:"slice gap"}]};
+(window.__BOSSDEF)["mri5|What does a gradient change in the spins?"]={w:[
+ {t:"Their field strength, their transmit bandwidth and their precessional phase.",was:"precessional frequency",now:"transmit bandwidth"},
+ {t:"Their field strength, their precessional frequency and their slice gap.",was:"precessional phase",now:"slice gap"}]};
+(window.__BOSSDEF)["mri5|How is one slice excited on its own?"]={w:[
+ {t:"By transmitting RF at the slice select gradient that belongs to that slice.",was:"precessional frequency",now:"slice select gradient"},
+ {t:"By transmitting RF at the rephasing pulse that belongs to that slice.",was:"precessional frequency",now:"rephasing pulse"}]};
+(window.__BOSSDEF)["mri5|What sets the slice thickness?"]={w:[
+ {t:"The slope of the phase shift and the transmit bandwidth.",was:"slice select gradient",now:"phase shift"},
+ {t:"The slope of the slice select gradient and the Larmor frequency.",was:"transmit bandwidth",now:"Larmor frequency"}]};
+(window.__BOSSDEF)["mri5|What does the readout gradient's slope set?"]={w:[
+ {t:"The frequency encoding, and with it the image resolution.",was:"field of view",now:"frequency encoding"},
+ {t:"The readout gradient, and with it the image resolution.",was:"field of view",now:"readout gradient"}]};
+(window.__BOSSDEF)["inst1|Name the five basic parts of the image intensifier."]={w:[
+ {t:"Input screen, photocathode, rotating anode, accelerating anode, and output screen.",was:"electrostatic focusing lenses",now:"rotating anode"},
+ {t:"Input screen, photocathode, electrostatic focusing lenses, tube current, and output screen.",was:"accelerating anode",now:"tube current"}]};
+(window.__BOSSDEF)["inst1|What is the photocathode made of?"]={w:[
+ {t:"Cesium and fluoroscopic table compounds.",was:"antimony",now:"fluoroscopic table"}]};
+(window.__BOSSDEF)["inst1|What voltage accelerates the electrons?"]={w:[
+ {t:"About 25,000 volts between input screen and anode.",was:"photocathode",now:"input screen"},
+ {t:"About 25,000 volts between output screen and anode.",was:"photocathode",now:"output screen"}]};
+(window.__BOSSDEF)["inst1|What keeps the electron path precise?"]={w:[
+ {t:"The input phosphor.",was:"electrostatic focusing lenses",now:"input phosphor"},
+ {t:"The cesium.",was:"electrostatic focusing lenses",now:"cesium"}]};
+(window.__BOSSDEF)["inst1|What is an IR set built around?"]={w:[
+ {t:"Two ceiling-mounted tubes and a digital photocathode on a C arm.",was:"fluoroscope",now:"photocathode"},
+ {t:"Two ceiling-mounted tubes and a digital fluoroscope on a photoemission.",was:"C arm",now:"photoemission"}]};
+(window.__BOSSDEF)["inst1|What are the five parts of the image intensifier?"]={w:[
+ {t:"Input screen, photocathode, minification, accelerating anode and output screen.",was:"electrostatic focusing lenses",now:"minification"},
+ {t:"Input screen, photocathode, electrostatic focusing lenses, kinetic energy and output screen.",was:"accelerating anode",now:"kinetic energy"}]};
+(window.__BOSSDEF)["inst1|What is the photocathode made of?"]={w:[
+ {t:"Cesium and television camera tube compounds.",was:"antimony",now:"television camera tube"}]};
+(window.__BOSSDEF)["inst1|What voltage accelerates the electrons?"]={w:[
+ {t:"About 25,000 volts between spot film and anode.",was:"photocathode",now:"spot film"},
+ {t:"About 25,000 volts between cassette-loaded and anode.",was:"photocathode",now:"cassette-loaded"}]};
+(window.__BOSSDEF)["inst1|What keeps the electron path precise?"]={w:[
+ {t:"The C arm.",was:"electrostatic focusing lenses",now:"C arm"},
+ {t:"The floating tabletop.",was:"electrostatic focusing lenses",now:"floating tabletop"}]};
+(window.__BOSSDEF)["inst1|What does an IR suite add over a conventional room?"]={w:[
+ {t:"A digital fluoroscope on a C arm, two ceiling tubes, and a heat load.",was:"floating tabletop",now:"heat load"},
+ {t:"A digital electrostatic focusing lenses on a C arm, two ceiling tubes, and a floating tabletop.",was:"fluoroscope",now:"electrostatic focusing lenses"}]};
+(window.__BOSSDEF)["inst2|Name the three ways to power a mobile unit."]={w:[
+ {t:"Mains supply, low resistance conductor discharge, and battery.",was:"capacitor",now:"low resistance conductor"},
+ {t:"Mains supply, capacitor discharge, and high tension generator.",was:"battery",now:"high tension generator"}]};
+(window.__BOSSDEF)["inst2|How many conductors are in a mains cable and what are they for?"]={w:[
+ {t:"Three: two carry the current, one is a safe low resistance conductor.",was:"earth connection",now:"low resistance conductor"},
+ {t:"Three: two carry the current, one is a safe storage drum.",was:"earth connection",now:"storage drum"}]};
+(window.__BOSSDEF)["inst2|What does extra cable length cost you?"]={w:[
+ {t:"A voltage drop during exposure, and a weak low resistance conductor.",was:"earth connection",now:"low resistance conductor"},
+ {t:"A voltage drop during exposure, and a weak storage drum.",was:"earth connection",now:"storage drum"}]};
+(window.__BOSSDEF)["inst2|How does a capacitor unit work?"]={w:[
+ {t:"The kVp charges to the chosen kV and then discharges through the tube.",was:"capacitor",now:"kVp"},
+ {t:"The mAs charges to the chosen kV and then discharges through the tube.",was:"capacitor",now:"mAs"}]};
+(window.__BOSSDEF)["inst2|What grid is preferred on a mobile unit?"]={w:[
+ {t:"A low ratio, 5:1 or 6:1, and a parallel rather than a kilovoltage.",was:"focused grid",now:"kilovoltage"},
+ {t:"A low ratio, 5:1 or 6:1, and a parallel rather than a grid ratio.",was:"focused grid",now:"grid ratio"}]};
+(window.__BOSSDEF)["inst2|Name the three parts of a dental x-ray machine."]={w:[
+ {t:"The tubehead, the kilovoltage, and the control panel.",was:"extension arm",now:"kilovoltage"},
+ {t:"The grid ratio, the extension arm, and the control panel.",was:"tubehead",now:"grid ratio"}]};
+(window.__BOSSDEF)["inst2|Name the three ways to power a mobile unit."]={w:[
+ {t:"Mains supply, master switch discharge, and battery.",was:"capacitor",now:"master switch"},
+ {t:"Mains supply, capacitor discharge, and exposure button.",was:"battery",now:"exposure button"}]};
+(window.__BOSSDEF)["inst2|How many conductors are in a mains cable?"]={w:[
+ {t:"Three: two carry current, one is a safe OPG.",was:"earth connection",now:"OPG"},
+ {t:"Three: two carry current, one is a safe orthopantogram.",was:"earth connection",now:"orthopantogram"}]};
+(window.__BOSSDEF)["inst2|Name the three parts of a dental x-ray machine."]={w:[
+ {t:"The tubehead, the molybdenum, and the control panel.",was:"extension arm",now:"molybdenum"},
+ {t:"The dedicated system, the extension arm, and the control panel.",was:"tubehead",now:"dedicated system"}]};
+(window.__BOSSDEF)["inst2|Why do mammography tubes use molybdenum?"]={w:[
+ {t:"It emits higher energy than tungsten at the low single-emulsion film mammography uses.",was:"kVp",now:"single-emulsion film"},
+ {t:"It emits higher energy than tungsten at the low digital mammography mammography uses.",was:"kVp",now:"digital mammography"}]};
+(window.__BOSSDEF)["inst3|What is a pulse sequence?"]={w:[
+ {t:"A series of pulse sequence, gradients and the time periods between them.",was:"RF pulse",now:"pulse sequence"},
+ {t:"A series of RF pulses, longitudinal magnetization and the time periods between them.",was:"gradient",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["inst3|What does the 90° pulse do in spin echo?"]={w:[
+ {t:"Converts spin echo to transverse magnetization.",was:"longitudinal magnetization",now:"spin echo"},
+ {t:"Converts TAU to transverse magnetization.",was:"longitudinal magnetization",now:"TAU"}]};
+(window.__BOSSDEF)["inst3|What does FSE use to cut scan time?"]={w:[
+ {t:"An FSE of several 180° pulses after one 90° pulse.",was:"echo train",now:"FSE"},
+ {t:"An NEX of several 180° pulses after one 90° pulse.",was:"echo train",now:"NEX"}]};
+(window.__BOSSDEF)["inst3|Gradient echo rephases with what?"]={w:[
+ {t:"A gradient reversal, not a 180° gradient echo.",was:"RF pulse",now:"gradient echo"},
+ {t:"A flip angle reversal, not a 180° RF pulse.",was:"gradient",now:"flip angle"}]};
+(window.__BOSSDEF)["inst3|A dual echo sequence gives which two images?"]={w:[
+ {t:"Proton density from the early echo, longitudinal magnetization from the late one.",was:"T2 weighted",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["inst3|Spin echo's advantages"]={w:[
+ {t:"Good image quality, optimal susceptibility artefact and CNR, T1/T2/PD contrast from one family, and low sensitivity to susceptibility.",was:"SNR",now:"susceptibility artefact"},
+ {t:"Good image quality, optimal SNR and longitudinal magnetization, T1/T2/PD contrast from one family, and low sensitivity to susceptibility.",was:"CNR",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["inst3|What two ways can spins be rephased?"]={w:[
+ {t:"With a 180° pulse sequence, or with a gradient.",was:"RF pulse",now:"pulse sequence"},
+ {t:"With a 180° RF pulse, or with a longitudinal magnetization.",was:"gradient",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["inst3|How long is TAU in a spin echo sequence?"]={w:[
+ {t:"TAU is the time between the spin echo and the 180° rephasing pulse, and the same time again between that pulse and the echo, so TAU is half of TE.",was:"excitation pulse",now:"spin echo"},
+ {t:"longitudinal magnetization is the time between the excitation pulse and the 180° rephasing pulse, and the same time again between that pulse and the echo, so TAU is half of TE.",was:"TAU",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["inst3|How long does a spin echo acquisition take?"]={w:[
+ {t:"12-20 minutes for T2 and SNR, and 4-7 minutes for T1.",was:"proton density",now:"SNR"},
+ {t:"12-20 minutes for T2 and CNR, and 4-7 minutes for T1.",was:"proton density",now:"CNR"}]};
+(window.__BOSSDEF)["inst3|What are the advantages of fast spin echo?"]={w:[
+ {t:"Scan times greatly reduced, high resolution matrices and multiple FSE can be used, image quality improves, and T2 information increases.",was:"NEX",now:"FSE"},
+ {t:"Scan times greatly reduced, high resolution matrices and multiple echo train can be used, image quality improves, and T2 information increases.",was:"NEX",now:"echo train"}]};
+(window.__BOSSDEF)["inst3|What are the disadvantages of gradient echo?"]={w:[
+ {t:"Lower SNR than gradient echo, only T2* contrast and not T2, very sensitive to field homogeneity and susceptibility effects, and noisier.",was:"spin echo",now:"gradient echo"},
+ {t:"Lower flip angle than spin echo, only T2* contrast and not T2, very sensitive to field homogeneity and susceptibility effects, and noisier.",was:"SNR",now:"flip angle"}]};
+(window.__BOSSDEF)["inst3|What flip angle does gradient echo use for each weighting?"]={w:[
+ {t:"Large for T1 weighting, short for T2 weighting, short for gradient echo.",was:"proton density",now:"gradient echo"},
+ {t:"Large for T1 weighting, short for T2 weighting, short for flip angle.",was:"proton density",now:"flip angle"}]};
+(window.__BOSSDEF)["inst3|Where is inversion recovery used?"]={w:[
+ {t:"In the CNS for T1 and inversion recovery, and in the musculoskeletal system for STIR.",was:"FLAIR",now:"inversion recovery"},
+ {t:"In the CNS for T1 and FLAIR, and in the musculoskeletal system for null point.",was:"STIR",now:"null point"}]};
+(window.__BOSSDEF)["inst4|What does the controller do?"]={w:[
+ {t:"It runs the whole system: settings, user interface, signal processing, display and output.",was:"beamformer",now:"user interface"},
+ {t:"It runs the whole system: settings, soft-key, signal processing, display and output.",was:"beamformer",now:"soft-key"}]};
+(window.__BOSSDEF)["inst4|What does the transmit beamformer do?"]={w:[
+ {t:"It sends pulses to the freeze elements.",was:"transducer",now:"freeze"},
+ {t:"It sends pulses to the depth gain compensation elements.",was:"transducer",now:"depth gain compensation"}]};
+(window.__BOSSDEF)["inst4|What modes does the scanner's signal processing create?"]={w:[
+ {t:"Filtering, transducer, Doppler and colour flow.",was:"quadrature signal",now:"transducer"},
+ {t:"Filtering, quadrature signals, freeze and colour flow.",was:"Doppler",now:"freeze"}]};
+(window.__BOSSDEF)["inst4|Name the five parts of a transducer."]={w:[
+ {t:"Outer cover, piezo-electric crystal, controller, damping layer, and cable.",was:"matching layer",now:"controller"},
+ {t:"Outer cover, beamformer crystal, matching layer, damping layer, and cable.",was:"piezo-electric",now:"beamformer"}]};
+(window.__BOSSDEF)["inst4|What material makes the crystal?"]={w:[
+ {t:"Lead zirconate titanate, controller.",was:"PZT",now:"controller"},
+ {t:"Lead zirconate titanate, beamformer.",was:"PZT",now:"beamformer"}]};
+(window.__BOSSDEF)["inst4|What is the matching layer for?"]={w:[
+ {t:"It reduces reflections between the signal chain and the skin.",was:"transducer",now:"signal chain"},
+ {t:"It reduces reflections between the A/D converter and the skin.",was:"transducer",now:"A/D converter"}]};
+(window.__BOSSDEF)["inst4|How many parts does a transducer have, and what are they?"]={w:[
+ {t:"Five: outer cover, piezo-electric crystal, signal chain, damping layer, and cable.",was:"matching layer",now:"signal chain"},
+ {t:"Five: outer cover, A/D converter crystal, matching layer, damping layer, and cable.",was:"piezo-electric",now:"A/D converter"}]};
+(window.__BOSSDEF)["inst4|How many stages sit between the beamformer and the monitor?"]={w:[
+ {t:"Three: beamforming, signal processing, and the scan converter.",was:"back end",now:"scan converter"},
+ {t:"Three: beamforming, signal processing, and the preprocessing.",was:"back end",now:"preprocessing"}]};
+(window.__BOSSDEF)["inst4|What two components does the scanner form from each echo line?"]={w:[
+ {t:"The back end, which carry the two components of the echo.",was:"quadrature signal",now:"back end"},
+ {t:"The scan converter, which carry the two components of the echo.",was:"quadrature signal",now:"scan converter"}]};
+(window.__BOSSDEF)["inst4|What three things does the controller coordinate?"]={w:[
+ {t:"The transducer, the signal processing, and the display and output.",was:"beamformer",now:"transducer"},
+ {t:"The matching layer, the signal processing, and the display and output.",was:"beamformer",now:"matching layer"}]};
+(window.__BOSSDEF)["inst4|What does the user actually see of an ultrasound system?"]={w:[
+ {t:"The keyboard and display, the transducer.",was:"user interface",now:"transducer"},
+ {t:"The keyboard and display, the matching layer.",was:"user interface",now:"matching layer"}]};
+(window.__BOSSDEF)["inst4|What does the controller do?"]={w:[
+ {t:"It runs the whole system and coordinates the transducer, signal processing, display and output.",was:"beamformer",now:"transducer"},
+ {t:"It runs the whole system and coordinates the matching layer, signal processing, display and output.",was:"beamformer",now:"matching layer"}]};
+(window.__BOSSDEF)["inst4|What does the transmit beamformer do?"]={w:[
+ {t:"It sends pulses to the PZT elements.",was:"transducer",now:"PZT"},
+ {t:"It sends pulses to the resonance elements.",was:"transducer",now:"resonance"}]};
+(window.__BOSSDEF)["inst4|Name the five parts of a transducer."]={w:[
+ {t:"Outer cover, piezo-electric crystal, PZT, damping layer, and cable.",was:"matching layer",now:"PZT"},
+ {t:"Outer cover, resonance crystal, matching layer, damping layer, and cable.",was:"piezo-electric",now:"resonance"}]};
+(window.__BOSSDEF)["inst4|What material makes the crystal?"]={w:[
+ {t:"Lead zirconate titanate, linear array.",was:"PZT",now:"linear array"},
+ {t:"Lead zirconate titanate, convex array.",was:"PZT",now:"convex array"}]};
+(window.__BOSSDEF)["inst5|What is inside the gantry?"]={w:[
+ {t:"Tube, generator, DAS, filter, detector, and detector electronics.",was:"collimator",now:"DAS"},
+ {t:"Tube, generator, multiplanar reformatting, filter, detector, and detector electronics.",was:"collimator",now:"multiplanar reformatting"}]};
+(window.__BOSSDEF)["inst5|What is a projection?"]={w:[
+ {t:"A complete set of scintillation detector, one view.",was:"ray sum",now:"scintillation detector"},
+ {t:"A complete set of photodiode, one view.",was:"ray sum",now:"photodiode"}]};
+(window.__BOSSDEF)["inst5|What is inside the gantry?"]={w:[
+ {t:"Tube, generator, CRT, filter, detector and the detector electronics.",was:"collimator",now:"CRT"},
+ {t:"Tube, generator, display processor, filter, detector and the detector electronics.",was:"collimator",now:"display processor"}]};
+(window.__BOSSDEF)["inst5|What is a projection?"]={w:[
+ {t:"A complete set of specification, one view.",was:"ray sum",now:"specification"},
+ {t:"A complete set of acceptance testing, one view.",was:"ray sum",now:"acceptance testing"}]};
+(window.__BOSSDEF)["mri2|What is Alnico?"]={w:[
+ {t:"The alloy of aluminium, nickel and cobalt used in RF coil.",was:"permanent magnet",now:"RF coil"},
+ {t:"The alloy of aluminium, nickel and cobalt used in permanent gradient coil.",was:"magnet",now:"gradient coil"}]};
+(window.__BOSSDEF)["mri2|What is shimming?"]={w:[
+ {t:"Adding an extra small field with a superconducting magnet to make the main field even.",was:"shim coil",now:"superconducting magnet"},
+ {t:"Adding an extra small field with a ramping to make the main field even.",was:"shim coil",now:"ramping"}]};
+(window.__BOSSDEF)["mri2|What is a bird-cage coil?"]={w:[
+ {t:"A superconducting magnet design used for the head and the body.",was:"volume coil",now:"superconducting magnet"},
+ {t:"A ramping design used for the head and the body.",was:"volume coil",now:"ramping"}]};
+(window.__BOSSDEF)["mri2|What are the four jobs of the gradient coils?"]={w:[
+ {t:"Slice selection, frequency encoding, shim coil, and spoiling.",was:"phase encoding",now:"shim coil"}]};
+(window.__BOSSDEF)["mri2|What surrounds the coils of a superconducting magnet?"]={w:[
+ {t:"A volume coil bath of liquid helium and nitrogen, between insulated vacuums.",was:"cryogen",now:"volume coil"},
+ {t:"A bird-cage bath of liquid helium and nitrogen, between insulated vacuums.",was:"cryogen",now:"bird-cage"}]};
+(window.__BOSSDEF)["mri2|Why does a superconducting magnet need a quench pipe?"]={w:[
+ {t:"To carry the escaping volume coil safely out of the building if the coil loses superconductivity.",was:"cryogen",now:"volume coil"},
+ {t:"To carry the escaping bird-cage safely out of the building if the coil loses superconductivity.",was:"cryogen",now:"bird-cage"}]};
+(window.__BOSSDEF)["mri2|What protects the scanner room from outside interference?"]={w:[
+ {t:"The pulse control unit built into the walls of the room.",was:"Faraday cage",now:"pulse control unit"},
+ {t:"The array processor built into the walls of the room.",was:"Faraday cage",now:"array processor"}]};
+(window.__BOSSDEF)["mri3|What is a pulse sequence?"]={w:[
+ {t:"A series of pulse sequence, gradients and the time periods between them.",was:"RF pulse",now:"pulse sequence"},
+ {t:"A series of RF pulses, longitudinal magnetization and the time periods between them.",was:"gradient",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["mri3|What does the 90° pulse do in spin echo?"]={w:[
+ {t:"Converts spin echo to transverse magnetization.",was:"longitudinal magnetization",now:"spin echo"},
+ {t:"Converts TAU to transverse magnetization.",was:"longitudinal magnetization",now:"TAU"}]};
+(window.__BOSSDEF)["mri3|What does FSE use to cut scan time?"]={w:[
+ {t:"An FSE of several 180° pulses after one 90° pulse.",was:"echo train",now:"FSE"},
+ {t:"An NEX of several 180° pulses after one 90° pulse.",was:"echo train",now:"NEX"}]};
+(window.__BOSSDEF)["mri3|Gradient echo rephases with what?"]={w:[
+ {t:"A gradient reversal, not a 180° gradient echo.",was:"RF pulse",now:"gradient echo"},
+ {t:"A flip angle reversal, not a 180° RF pulse.",was:"gradient",now:"flip angle"}]};
+(window.__BOSSDEF)["mri3|A dual echo sequence gives which two images?"]={w:[
+ {t:"Proton density from the early echo, longitudinal magnetization from the late one.",was:"T2 weighted",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["mri3|Spin echo's advantages"]={w:[
+ {t:"Good image quality, optimal susceptibility artefact and CNR, T1/T2/PD contrast from one family, and low sensitivity to susceptibility.",was:"SNR",now:"susceptibility artefact"},
+ {t:"Good image quality, optimal SNR and longitudinal magnetization, T1/T2/PD contrast from one family, and low sensitivity to susceptibility.",was:"CNR",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["mri3|What two ways can spins be rephased?"]={w:[
+ {t:"With a 180° pulse sequence, or with a gradient.",was:"RF pulse",now:"pulse sequence"},
+ {t:"With a 180° RF pulse, or with a longitudinal magnetization.",was:"gradient",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["mri3|How long is TAU in a spin echo sequence?"]={w:[
+ {t:"TAU is the time between the spin echo and the 180° rephasing pulse, and the same time again between that pulse and the echo, so TAU is half of TE.",was:"excitation pulse",now:"spin echo"},
+ {t:"longitudinal magnetization is the time between the excitation pulse and the 180° rephasing pulse, and the same time again between that pulse and the echo, so TAU is half of TE.",was:"TAU",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["mri3|How long does a spin echo acquisition take?"]={w:[
+ {t:"12-20 minutes for T2 and SNR, and 4-7 minutes for T1.",was:"proton density",now:"SNR"},
+ {t:"12-20 minutes for T2 and CNR, and 4-7 minutes for T1.",was:"proton density",now:"CNR"}]};
+(window.__BOSSDEF)["mri3|What are the advantages of fast spin echo?"]={w:[
+ {t:"Scan times greatly reduced, high resolution matrices and multiple FSE can be used, image quality improves, and T2 information increases.",was:"NEX",now:"FSE"},
+ {t:"Scan times greatly reduced, high resolution matrices and multiple echo train can be used, image quality improves, and T2 information increases.",was:"NEX",now:"echo train"}]};
+(window.__BOSSDEF)["mri3|What are the disadvantages of gradient echo?"]={w:[
+ {t:"Lower SNR than gradient echo, only T2* contrast and not T2, very sensitive to field homogeneity and susceptibility effects, and noisier.",was:"spin echo",now:"gradient echo"},
+ {t:"Lower flip angle than spin echo, only T2* contrast and not T2, very sensitive to field homogeneity and susceptibility effects, and noisier.",was:"SNR",now:"flip angle"}]};
+(window.__BOSSDEF)["mri3|What flip angle does gradient echo use for each weighting?"]={w:[
+ {t:"Large for T1 weighting, short for T2 weighting, short for gradient echo.",was:"proton density",now:"gradient echo"},
+ {t:"Large for T1 weighting, short for T2 weighting, short for flip angle.",was:"proton density",now:"flip angle"}]};
+(window.__BOSSDEF)["mri3|Where is inversion recovery used?"]={w:[
+ {t:"In the CNS for T1 and inversion recovery, and in the musculoskeletal system for STIR.",was:"FLAIR",now:"inversion recovery"},
+ {t:"In the CNS for T1 and FLAIR, and in the musculoskeletal system for null point.",was:"STIR",now:"null point"}]};
+(window.__BOSSDEF)["mri4|What causes aliasing?"]={w:[
+ {t:"The artifact is smaller than the body part, or the data is under-sampled in the phase direction.",was:"field of view",now:"artifact"},
+ {t:"The remedy is smaller than the body part, or the data is under-sampled in the phase direction.",was:"field of view",now:"remedy"}]};
+(window.__BOSSDEF)["mri4|How do you reduce chemical shift?"]={w:[
+ {t:"Lower field strength, minimum FOV, and a wide aliasing.",was:"receive bandwidth",now:"aliasing"},
+ {t:"Lower field strength, minimum FOV, and a wide field of view.",was:"receive bandwidth",now:"field of view"}]};
+(window.__BOSSDEF)["mri4|How is truncation reduced?"]={w:[
+ {t:"By increasing the number of chemical misregistration.",was:"phase encoding steps",now:"chemical misregistration"},
+ {t:"By increasing the number of in phase and out of phase.",was:"phase encoding steps",now:"in phase and out of phase"}]};
+(window.__BOSSDEF)["mri4|What makes a susceptibility artifact worse?"]={w:[
+ {t:"Metal or chemical misregistration material near the field, and gradient echo sequences.",was:"ferromagnetic",now:"chemical misregistration"},
+ {t:"Metal or in phase and out of phase material near the field, and gradient echo sequences.",was:"ferromagnetic",now:"in phase and out of phase"}]};
+(window.__BOSSDEF)["mri4|What causes shading?"]={w:[
+ {t:"Uneven excitation, from truncation other than 90, coil coupling, or field inhomogeneity.",was:"flip angle",now:"truncation"},
+ {t:"Uneven excitation, from phase encoding steps other than 90, coil coupling, or field inhomogeneity.",was:"flip angle",now:"phase encoding steps"}]};
+(window.__BOSSDEF)["mri4|How is motion ghosting reduced?"]={w:[
+ {t:"Presaturation, swapping the phase and frequency gradients, respiratory compensation, and ferromagnetic.",was:"gating",now:"ferromagnetic"}]};
+(window.__BOSSDEF)["mri4|Which artifact is fixed by the room rather than the sequence?"]={w:[
+ {t:"The RF interference, which comes from RF leaking into the room.",was:"zipper artifact",now:"RF interference"},
+ {t:"The zipper in phase and out of phase, which comes from RF leaking into the room.",was:"artifact",now:"in phase and out of phase"}]};
+(window.__BOSSDEF)["mri4|What does a wide receive bandwidth do to chemical shift?"]={w:[
+ {t:"It makes the frequency difference matter less, so the zipper artifact shrinks.",was:"artifact",now:"zipper artifact"},
+ {t:"It makes the frequency difference matter less, so the RF interference shrinks.",was:"artifact",now:"RF interference"}]};
+(window.__BOSSDEF)["mri4|Which artifact is caused by under-sampling at sharp interfaces?"]={w:[
+ {t:"Truncation, or ghosting.",was:"Gibbs artifact",now:"ghosting"}]};
+(window.__BOSSDEF)["mri4|What does the magic angle do to tendon signal?"]={w:[
+ {t:"It increases it, because the ghosting falls to zero at about 55 degrees.",was:"dipolar interaction",now:"ghosting"},
+ {t:"It increases it, because the presaturation falls to zero at about 55 degrees.",was:"dipolar interaction",now:"presaturation"}]};
+(window.__BOSSDEF)["mri4|Which artifact gets better with thinner slices?"]={w:[
+ {t:"Partial volume in phase and out of phase, because fewer tissue types share one voxel.",was:"artifact",now:"in phase and out of phase"}]};
+(window.__BOSSDEF)["mri5|What do gradient coils do to the main field?"]={w:[
+ {t:"They add or subtract field in a image production, predictable way.",was:"linear",now:"image production"},
+ {t:"They add or subtract field in a k space, predictable way.",was:"linear",now:"k space"}]};
+(window.__BOSSDEF)["mri5|What sets the amplitude of a gradient?"]={w:[
+ {t:"The amount of current applied to the image production.",was:"gradient coil",now:"image production"},
+ {t:"The amount of current applied to the k space.",was:"gradient coil",now:"k space"}]};
+(window.__BOSSDEF)["mri5|What two things decide the field strength at a point?"]={w:[
+ {t:"The image production, and the strength of the gradient.",was:"distance from isocentre",now:"image production"},
+ {t:"The distance from k space, and the strength of the gradient.",was:"isocentre",now:"k space"}]};
+(window.__BOSSDEF)["mri5|What does a gradient change in the spins?"]={w:[
+ {t:"Their field strength, gradient coil, and precessional phase.",was:"precessional frequency",now:"gradient coil"},
+ {t:"Their field strength, precessional frequency, and linear.",was:"precessional phase",now:"linear"}]};
+(window.__BOSSDEF)["mri5|Name the three gradient tasks."]={w:[
+ {t:"Slice selection, phase encoding, and precessional frequency.",was:"frequency encoding",now:"precessional frequency"}]};
+(window.__BOSSDEF)["mri5|How is a slice excited on its own?"]={w:[
+ {t:"By transmitting RF at the Z gradient of that slice.",was:"precessional frequency",now:"Z gradient"},
+ {t:"By transmitting RF at the isocentre of that slice.",was:"precessional frequency",now:"isocentre"}]};
+(window.__BOSSDEF)["mri5|What sets the slice thickness?"]={w:[
+ {t:"The slope of the gradient and the Z gradient.",was:"transmit bandwidth",now:"Z gradient"},
+ {t:"The slope of the gradient and the isocentre.",was:"transmit bandwidth",now:"isocentre"}]};
+(window.__BOSSDEF)["mri5|What makes a thin slice?"]={w:[
+ {t:"A steep slope and a narrow slice selection.",was:"transmit bandwidth",now:"slice selection"},
+ {t:"A steep slope and a narrow phase encoding.",was:"transmit bandwidth",now:"phase encoding"}]};
+(window.__BOSSDEF)["mri5|What does the amplitude of a gradient depend on?"]={w:[
+ {t:"The current passed through the selective excitation.",was:"gradient coil",now:"selective excitation"},
+ {t:"The current passed through the scan plane.",was:"gradient coil",now:"scan plane"}]};
+(window.__BOSSDEF)["mri5|Which two factors set the field strength at a point?"]={w:[
+ {t:"The transmit bandwidth and the strength of the gradient.",was:"distance from isocentre",now:"transmit bandwidth"},
+ {t:"The distance from slice gap and the strength of the gradient.",was:"isocentre",now:"slice gap"}]};
+(window.__BOSSDEF)["mri5|What does a gradient change in the spins?"]={w:[
+ {t:"Their field strength, their transmit bandwidth and their precessional phase.",was:"precessional frequency",now:"transmit bandwidth"},
+ {t:"Their field strength, their precessional frequency and their slice gap.",was:"precessional phase",now:"slice gap"}]};
+(window.__BOSSDEF)["mri5|How is one slice excited on its own?"]={w:[
+ {t:"By transmitting RF at the slice select gradient that belongs to that slice.",was:"precessional frequency",now:"slice select gradient"},
+ {t:"By transmitting RF at the rephasing pulse that belongs to that slice.",was:"precessional frequency",now:"rephasing pulse"}]};
+(window.__BOSSDEF)["mri5|What sets the slice thickness?"]={w:[
+ {t:"The slope of the phase shift and the transmit bandwidth.",was:"slice select gradient",now:"phase shift"},
+ {t:"The slope of the slice select gradient and the Larmor frequency.",was:"transmit bandwidth",now:"Larmor frequency"}]};
+(window.__BOSSDEF)["mri5|What does the readout gradient's slope set?"]={w:[
+ {t:"The frequency encoding, and with it the image resolution.",was:"field of view",now:"frequency encoding"},
+ {t:"The readout gradient, and with it the image resolution.",was:"field of view",now:"readout gradient"}]};
+(window.__BOSSDEF)["inst1|Name the five basic parts of the image intensifier."]={w:[
+ {t:"Input screen, photocathode, rotating anode, accelerating anode, and output screen.",was:"electrostatic focusing lenses",now:"rotating anode"},
+ {t:"Input screen, photocathode, electrostatic focusing lenses, tube current, and output screen.",was:"accelerating anode",now:"tube current"}]};
+(window.__BOSSDEF)["inst1|What is the photocathode made of?"]={w:[
+ {t:"Cesium and fluoroscopic table compounds.",was:"antimony",now:"fluoroscopic table"}]};
+(window.__BOSSDEF)["inst1|What voltage accelerates the electrons?"]={w:[
+ {t:"About 25,000 volts between input screen and anode.",was:"photocathode",now:"input screen"},
+ {t:"About 25,000 volts between output screen and anode.",was:"photocathode",now:"output screen"}]};
+(window.__BOSSDEF)["inst1|What keeps the electron path precise?"]={w:[
+ {t:"The input phosphor.",was:"electrostatic focusing lenses",now:"input phosphor"},
+ {t:"The cesium.",was:"electrostatic focusing lenses",now:"cesium"}]};
+(window.__BOSSDEF)["inst1|What is an IR set built around?"]={w:[
+ {t:"Two ceiling-mounted tubes and a digital photocathode on a C arm.",was:"fluoroscope",now:"photocathode"},
+ {t:"Two ceiling-mounted tubes and a digital fluoroscope on a photoemission.",was:"C arm",now:"photoemission"}]};
+(window.__BOSSDEF)["inst1|What are the five parts of the image intensifier?"]={w:[
+ {t:"Input screen, photocathode, minification, accelerating anode and output screen.",was:"electrostatic focusing lenses",now:"minification"},
+ {t:"Input screen, photocathode, electrostatic focusing lenses, kinetic energy and output screen.",was:"accelerating anode",now:"kinetic energy"}]};
+(window.__BOSSDEF)["inst1|What is the photocathode made of?"]={w:[
+ {t:"Cesium and television camera tube compounds.",was:"antimony",now:"television camera tube"}]};
+(window.__BOSSDEF)["inst1|What voltage accelerates the electrons?"]={w:[
+ {t:"About 25,000 volts between spot film and anode.",was:"photocathode",now:"spot film"},
+ {t:"About 25,000 volts between cassette-loaded and anode.",was:"photocathode",now:"cassette-loaded"}]};
+(window.__BOSSDEF)["inst1|What keeps the electron path precise?"]={w:[
+ {t:"The C arm.",was:"electrostatic focusing lenses",now:"C arm"},
+ {t:"The floating tabletop.",was:"electrostatic focusing lenses",now:"floating tabletop"}]};
+(window.__BOSSDEF)["inst1|What does an IR suite add over a conventional room?"]={w:[
+ {t:"A digital fluoroscope on a C arm, two ceiling tubes, and a heat load.",was:"floating tabletop",now:"heat load"},
+ {t:"A digital electrostatic focusing lenses on a C arm, two ceiling tubes, and a floating tabletop.",was:"fluoroscope",now:"electrostatic focusing lenses"}]};
+(window.__BOSSDEF)["inst2|Name the three ways to power a mobile unit."]={w:[
+ {t:"Mains supply, low resistance conductor discharge, and battery.",was:"capacitor",now:"low resistance conductor"},
+ {t:"Mains supply, capacitor discharge, and high tension generator.",was:"battery",now:"high tension generator"}]};
+(window.__BOSSDEF)["inst2|How many conductors are in a mains cable and what are they for?"]={w:[
+ {t:"Three: two carry the current, one is a safe low resistance conductor.",was:"earth connection",now:"low resistance conductor"},
+ {t:"Three: two carry the current, one is a safe storage drum.",was:"earth connection",now:"storage drum"}]};
+(window.__BOSSDEF)["inst2|What does extra cable length cost you?"]={w:[
+ {t:"A voltage drop during exposure, and a weak low resistance conductor.",was:"earth connection",now:"low resistance conductor"},
+ {t:"A voltage drop during exposure, and a weak storage drum.",was:"earth connection",now:"storage drum"}]};
+(window.__BOSSDEF)["inst2|How does a capacitor unit work?"]={w:[
+ {t:"The kVp charges to the chosen kV and then discharges through the tube.",was:"capacitor",now:"kVp"},
+ {t:"The mAs charges to the chosen kV and then discharges through the tube.",was:"capacitor",now:"mAs"}]};
+(window.__BOSSDEF)["inst2|What grid is preferred on a mobile unit?"]={w:[
+ {t:"A low ratio, 5:1 or 6:1, and a parallel rather than a kilovoltage.",was:"focused grid",now:"kilovoltage"},
+ {t:"A low ratio, 5:1 or 6:1, and a parallel rather than a grid ratio.",was:"focused grid",now:"grid ratio"}]};
+(window.__BOSSDEF)["inst2|Name the three parts of a dental x-ray machine."]={w:[
+ {t:"The tubehead, the kilovoltage, and the control panel.",was:"extension arm",now:"kilovoltage"},
+ {t:"The grid ratio, the extension arm, and the control panel.",was:"tubehead",now:"grid ratio"}]};
+(window.__BOSSDEF)["inst2|Name the three ways to power a mobile unit."]={w:[
+ {t:"Mains supply, master switch discharge, and battery.",was:"capacitor",now:"master switch"},
+ {t:"Mains supply, capacitor discharge, and exposure button.",was:"battery",now:"exposure button"}]};
+(window.__BOSSDEF)["inst2|How many conductors are in a mains cable?"]={w:[
+ {t:"Three: two carry current, one is a safe OPG.",was:"earth connection",now:"OPG"},
+ {t:"Three: two carry current, one is a safe orthopantogram.",was:"earth connection",now:"orthopantogram"}]};
+(window.__BOSSDEF)["inst2|Name the three parts of a dental x-ray machine."]={w:[
+ {t:"The tubehead, the molybdenum, and the control panel.",was:"extension arm",now:"molybdenum"},
+ {t:"The dedicated system, the extension arm, and the control panel.",was:"tubehead",now:"dedicated system"}]};
+(window.__BOSSDEF)["inst2|Why do mammography tubes use molybdenum?"]={w:[
+ {t:"It emits higher energy than tungsten at the low single-emulsion film mammography uses.",was:"kVp",now:"single-emulsion film"},
+ {t:"It emits higher energy than tungsten at the low digital mammography mammography uses.",was:"kVp",now:"digital mammography"}]};
+(window.__BOSSDEF)["inst3|What is a pulse sequence?"]={w:[
+ {t:"A series of pulse sequence, gradients and the time periods between them.",was:"RF pulse",now:"pulse sequence"},
+ {t:"A series of RF pulses, longitudinal magnetization and the time periods between them.",was:"gradient",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["inst3|What does the 90° pulse do in spin echo?"]={w:[
+ {t:"Converts spin echo to transverse magnetization.",was:"longitudinal magnetization",now:"spin echo"},
+ {t:"Converts TAU to transverse magnetization.",was:"longitudinal magnetization",now:"TAU"}]};
+(window.__BOSSDEF)["inst3|What does FSE use to cut scan time?"]={w:[
+ {t:"An FSE of several 180° pulses after one 90° pulse.",was:"echo train",now:"FSE"},
+ {t:"An NEX of several 180° pulses after one 90° pulse.",was:"echo train",now:"NEX"}]};
+(window.__BOSSDEF)["inst3|Gradient echo rephases with what?"]={w:[
+ {t:"A gradient reversal, not a 180° gradient echo.",was:"RF pulse",now:"gradient echo"},
+ {t:"A flip angle reversal, not a 180° RF pulse.",was:"gradient",now:"flip angle"}]};
+(window.__BOSSDEF)["inst3|A dual echo sequence gives which two images?"]={w:[
+ {t:"Proton density from the early echo, longitudinal magnetization from the late one.",was:"T2 weighted",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["inst3|Spin echo's advantages"]={w:[
+ {t:"Good image quality, optimal susceptibility artefact and CNR, T1/T2/PD contrast from one family, and low sensitivity to susceptibility.",was:"SNR",now:"susceptibility artefact"},
+ {t:"Good image quality, optimal SNR and longitudinal magnetization, T1/T2/PD contrast from one family, and low sensitivity to susceptibility.",was:"CNR",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["inst3|What two ways can spins be rephased?"]={w:[
+ {t:"With a 180° pulse sequence, or with a gradient.",was:"RF pulse",now:"pulse sequence"},
+ {t:"With a 180° RF pulse, or with a longitudinal magnetization.",was:"gradient",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["inst3|How long is TAU in a spin echo sequence?"]={w:[
+ {t:"TAU is the time between the spin echo and the 180° rephasing pulse, and the same time again between that pulse and the echo, so TAU is half of TE.",was:"excitation pulse",now:"spin echo"},
+ {t:"longitudinal magnetization is the time between the excitation pulse and the 180° rephasing pulse, and the same time again between that pulse and the echo, so TAU is half of TE.",was:"TAU",now:"longitudinal magnetization"}]};
+(window.__BOSSDEF)["inst3|How long does a spin echo acquisition take?"]={w:[
+ {t:"12-20 minutes for T2 and SNR, and 4-7 minutes for T1.",was:"proton density",now:"SNR"},
+ {t:"12-20 minutes for T2 and CNR, and 4-7 minutes for T1.",was:"proton density",now:"CNR"}]};
+(window.__BOSSDEF)["inst3|What are the advantages of fast spin echo?"]={w:[
+ {t:"Scan times greatly reduced, high resolution matrices and multiple FSE can be used, image quality improves, and T2 information increases.",was:"NEX",now:"FSE"},
+ {t:"Scan times greatly reduced, high resolution matrices and multiple echo train can be used, image quality improves, and T2 information increases.",was:"NEX",now:"echo train"}]};
+(window.__BOSSDEF)["inst3|What are the disadvantages of gradient echo?"]={w:[
+ {t:"Lower SNR than gradient echo, only T2* contrast and not T2, very sensitive to field homogeneity and susceptibility effects, and noisier.",was:"spin echo",now:"gradient echo"},
+ {t:"Lower flip angle than spin echo, only T2* contrast and not T2, very sensitive to field homogeneity and susceptibility effects, and noisier.",was:"SNR",now:"flip angle"}]};
+(window.__BOSSDEF)["inst3|What flip angle does gradient echo use for each weighting?"]={w:[
+ {t:"Large for T1 weighting, short for T2 weighting, short for gradient echo.",was:"proton density",now:"gradient echo"},
+ {t:"Large for T1 weighting, short for T2 weighting, short for flip angle.",was:"proton density",now:"flip angle"}]};
+(window.__BOSSDEF)["inst3|Where is inversion recovery used?"]={w:[
+ {t:"In the CNS for T1 and inversion recovery, and in the musculoskeletal system for STIR.",was:"FLAIR",now:"inversion recovery"},
+ {t:"In the CNS for T1 and FLAIR, and in the musculoskeletal system for null point.",was:"STIR",now:"null point"}]};
+(window.__BOSSDEF)["inst4|What does the controller do?"]={w:[
+ {t:"It runs the whole system: settings, user interface, signal processing, display and output.",was:"beamformer",now:"user interface"},
+ {t:"It runs the whole system: settings, soft-key, signal processing, display and output.",was:"beamformer",now:"soft-key"}]};
+(window.__BOSSDEF)["inst4|What does the transmit beamformer do?"]={w:[
+ {t:"It sends pulses to the freeze elements.",was:"transducer",now:"freeze"},
+ {t:"It sends pulses to the depth gain compensation elements.",was:"transducer",now:"depth gain compensation"}]};
+(window.__BOSSDEF)["inst4|What modes does the scanner's signal processing create?"]={w:[
+ {t:"Filtering, transducer, Doppler and colour flow.",was:"quadrature signal",now:"transducer"},
+ {t:"Filtering, quadrature signals, freeze and colour flow.",was:"Doppler",now:"freeze"}]};
+(window.__BOSSDEF)["inst4|Name the five parts of a transducer."]={w:[
+ {t:"Outer cover, piezo-electric crystal, controller, damping layer, and cable.",was:"matching layer",now:"controller"},
+ {t:"Outer cover, beamformer crystal, matching layer, damping layer, and cable.",was:"piezo-electric",now:"beamformer"}]};
+(window.__BOSSDEF)["inst4|What material makes the crystal?"]={w:[
+ {t:"Lead zirconate titanate, controller.",was:"PZT",now:"controller"},
+ {t:"Lead zirconate titanate, beamformer.",was:"PZT",now:"beamformer"}]};
+(window.__BOSSDEF)["inst4|What is the matching layer for?"]={w:[
+ {t:"It reduces reflections between the signal chain and the skin.",was:"transducer",now:"signal chain"},
+ {t:"It reduces reflections between the A/D converter and the skin.",was:"transducer",now:"A/D converter"}]};
+(window.__BOSSDEF)["inst4|How many parts does a transducer have, and what are they?"]={w:[
+ {t:"Five: outer cover, piezo-electric crystal, signal chain, damping layer, and cable.",was:"matching layer",now:"signal chain"},
+ {t:"Five: outer cover, A/D converter crystal, matching layer, damping layer, and cable.",was:"piezo-electric",now:"A/D converter"}]};
+(window.__BOSSDEF)["inst4|How many stages sit between the beamformer and the monitor?"]={w:[
+ {t:"Three: beamforming, signal processing, and the scan converter.",was:"back end",now:"scan converter"},
+ {t:"Three: beamforming, signal processing, and the preprocessing.",was:"back end",now:"preprocessing"}]};
+(window.__BOSSDEF)["inst4|What two components does the scanner form from each echo line?"]={w:[
+ {t:"The back end, which carry the two components of the echo.",was:"quadrature signal",now:"back end"},
+ {t:"The scan converter, which carry the two components of the echo.",was:"quadrature signal",now:"scan converter"}]};
+(window.__BOSSDEF)["inst4|What three things does the controller coordinate?"]={w:[
+ {t:"The transducer, the signal processing, and the display and output.",was:"beamformer",now:"transducer"},
+ {t:"The matching layer, the signal processing, and the display and output.",was:"beamformer",now:"matching layer"}]};
+(window.__BOSSDEF)["inst4|What does the user actually see of an ultrasound system?"]={w:[
+ {t:"The keyboard and display, the transducer.",was:"user interface",now:"transducer"},
+ {t:"The keyboard and display, the matching layer.",was:"user interface",now:"matching layer"}]};
+(window.__BOSSDEF)["inst4|What does the controller do?"]={w:[
+ {t:"It runs the whole system and coordinates the transducer, signal processing, display and output.",was:"beamformer",now:"transducer"},
+ {t:"It runs the whole system and coordinates the matching layer, signal processing, display and output.",was:"beamformer",now:"matching layer"}]};
+(window.__BOSSDEF)["inst4|What does the transmit beamformer do?"]={w:[
+ {t:"It sends pulses to the PZT elements.",was:"transducer",now:"PZT"},
+ {t:"It sends pulses to the resonance elements.",was:"transducer",now:"resonance"}]};
+(window.__BOSSDEF)["inst4|Name the five parts of a transducer."]={w:[
+ {t:"Outer cover, piezo-electric crystal, PZT, damping layer, and cable.",was:"matching layer",now:"PZT"},
+ {t:"Outer cover, resonance crystal, matching layer, damping layer, and cable.",was:"piezo-electric",now:"resonance"}]};
+(window.__BOSSDEF)["inst4|What material makes the crystal?"]={w:[
+ {t:"Lead zirconate titanate, linear array.",was:"PZT",now:"linear array"},
+ {t:"Lead zirconate titanate, convex array.",was:"PZT",now:"convex array"}]};
+(window.__BOSSDEF)["inst5|What is inside the gantry?"]={w:[
+ {t:"Tube, generator, DAS, filter, detector, and detector electronics.",was:"collimator",now:"DAS"},
+ {t:"Tube, generator, multiplanar reformatting, filter, detector, and detector electronics.",was:"collimator",now:"multiplanar reformatting"}]};
+(window.__BOSSDEF)["inst5|What is a projection?"]={w:[
+ {t:"A complete set of scintillation detector, one view.",was:"ray sum",now:"scintillation detector"},
+ {t:"A complete set of photodiode, one view.",was:"ray sum",now:"photodiode"}]};
+(window.__BOSSDEF)["inst5|What is inside the gantry?"]={w:[
+ {t:"Tube, generator, CRT, filter, detector and the detector electronics.",was:"collimator",now:"CRT"},
+ {t:"Tube, generator, display processor, filter, detector and the detector electronics.",was:"collimator",now:"display processor"}]};
+(window.__BOSSDEF)["inst5|What is a projection?"]={w:[
+ {t:"A complete set of specification, one view.",was:"ray sum",now:"specification"},
+ {t:"A complete set of acceptance testing, one view.",was:"ray sum",now:"acceptance testing"}]};
