@@ -1,5 +1,5 @@
 {
- "build": "2026-12-22T1034",
+ "build": "2026-12-22T1050",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -95,7 +95,8 @@
    "name": "MRI Physics",
    "short": "MRI",
    "titles": [
-    "Introduction to MRI physics"
+    "Introduction to MRI physics",
+    "Pulse sequences mechanisms"
    ]
   }
  ],
@@ -1090,6 +1091,22 @@
     "mri1g_align.webp",
     "mri1g_precess.webp",
     "mri1g_water.webp"
+   ]
+  },
+  {
+   "id": "mri2",
+   "subj": "mri",
+   "num": 2,
+   "file": "lec/mri-02.js",
+   "title": "Pulse sequences mechanisms",
+   "slides": 26,
+   "secs": 7,
+   "quiz": 10,
+   "recall": 5,
+   "bytes": 88065,
+   "h": "c2b98b",
+   "packs": [
+    "figs_lec_mri2.js"
    ]
   }
  ]
