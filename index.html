@@ -1166,9 +1166,6 @@ html.gate-wait #hdr,html.gate-wait #app{visibility:hidden}
 .hrow .setbtn .gearc{font-size:17px;line-height:1;display:block}
 .hrow .setbtn svg{width:19px;height:19px}
 .subj{position:relative}
-.exlock{opacity:.66}
-.exlk{position:absolute;top:7px;left:7px;color:#f59e0b;display:flex;opacity:.95}
-.exline{font-size:11px;margin-top:5px;color:var(--muted);font-weight:700;line-height:1.35}
 
 html[data-theme="day"] .hrow .setbtn{background:rgba(76,29,149,.08);border-color:rgba(76,29,149,.20);color:#4c1d95}
 .hrow .setbtn:active{filter:brightness(.94)}
@@ -1523,14 +1520,8 @@ function home(){
   try{
    const d=SUBJECTS[subj]||{name:subj,short:subj,titles:[]}, p=subjProgress(subj);
    const nT=(d.titles||[]).length;
-   const ex=window.__examState?window.__examState(subj):{state:"none"};
-   const lock=ex.state!=="open";
-   const exLine=ex.state==="open"?`امتحان ${ex.date} · فاضل ${ex.days} يوم · كل المحاضرات مفتوحة`
-     :ex.state==="today"?`امتحان النهاردة · ${ex.date}`
-     :ex.state==="left"?`الامتحان كان ${ex.date}`
-     :`مقفول · مفيش امتحان مسجّل`;
-   h+=`<button class="card subj subjc s-${subj}${lock?" exlock":""}" data-subj="${subj}" ${lock?`onclick="window.__examLocked('${subj}')"`:`onclick="goSubj('${subj}')"`}>
-    <span class="stile">${ic(SUBJ_ICON[subj]||"cards")}${lock?`<span class="exlk">${ic('lock')}</span>`:""}</span><span class="stxt"><h2>${d.name||subj}</h2><div class="lec">${nT+(nT===1?" lecture":" lectures")}</div><div class="exline">${exLine}</div></span>
+   h+=`<button class="card subj subjc s-${subj}" data-subj="${subj}" onclick="goSubj('${subj}')">
+    <span class="stile">${ic(SUBJ_ICON[subj]||"cards")}</span><span class="stxt"><h2>${d.name||subj}</h2><div class="lec">${nT+(nT===1?" lecture":" lectures")}</div></span>
    </button>`;
   }catch(e){continue}
  }
@@ -3619,36 +3610,6 @@ window.ovOpen=function(id,html){let o=document.getElementById(id);if(!o){o=docum
 window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()};
 /*END*/
 
-/*FEAT:exam*/
-(function(){
- function dateOf(s){try{var e=(S.lab&&S.lab.exam)||{};return e[s]||""}catch(e){return ""}}
- window.__examDate=dateOf;
- window.__examState=function(s){
-  var d=dateOf(s); if(!d)return {state:"none"};
-  var t=dkey();
-  if(d>t){var n=Math.round((new Date(d+"T00:00:00")-new Date(t+"T00:00:00"))/864e5);return {state:"open",date:d,days:n}}
-  if(d===t)return {state:"today",date:d};
-  return {state:"left",date:d};
- };
- window.__examLocked=function(s){
-  var d=dateOf(s);
-  var nm=(SUBJECTS[s]&&SUBJECTS[s].name)||s;
-  ovOpen("exov",'<h3>'+ic('lock')+' '+nm+'</h3>'
-   +'<p dir="rtl" style="margin:6px 0 2px">'+(d?'الامتحان كان '+d+' · المادة دي خرجت من وضع الامتحان.':'المادة دي مقفولة لحد ما تسجّل تاريخ امتحانها.')+'</p>'
-   +'<p class="small" dir="rtl">'+(d?'':'التاريخ بيتكتب في المعمل · عدّاد الامتحان، وهو نفس المكان اللي التطبيق بيقرأ منه.')+'</p>'
-   +'<button class="fb" onclick="ovClose(\'exov\')">تمام</button>');
- };
- var _lk=window.lecLocked;
- window.lecLocked=function(l){
-  try{var s=String(l).replace(/\d+$/,'');if(window.__examState(s).state==="open")return false}catch(e){}
-  return _lk.apply(this,arguments);
- };
- function msToMidnight(){var n=new Date();var m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,5,0);return Math.max(1000,m-n.getTime())}
- function arm(){clearTimeout(window.__examT);window.__examT=setTimeout(function(){try{render()}catch(e){}arm()},msToMidnight())}
- arm();
- try{document.addEventListener("visibilitychange",function(){if(!document.hidden)try{render()}catch(e){}})}catch(e){}
-})();
-/*END*/
 /*FEAT:settings*/
 (function(){
  /* One sheet, opened by the gear that took the theme switch's place in the header. The theme switch
