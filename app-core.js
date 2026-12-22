@@ -115,15 +115,19 @@ var __navSt=[], __navCur=null, __navRestore=null;
    press is not answered at all, so the browser leaves the app - the same rule the shell follows when
    window.__navBack() returns false. Keeping one entry instead of one per step is what makes this
    race-free: there is no bookkeeping to fall out of step when a sheet closes itself. */
-try{history.pushState({m3go:1},"","")}catch(e){}
-window.__navPush=function(e){__navSt.push(e);return __navSt.length};
+window.__navSelf=0;
+function __navConsume(){window.__navSelf++;try{history.back()}catch(e){window.__navSelf=Math.max(0,window.__navSelf-1)}}
+window.__navPush=function(e){__navSt.push(e);try{history.pushState({m3go:__navSt.length},"","")}catch(_){}return __navSt.length};
 window.__navDepth=function(){return __navSt.length};
-window.__navBack=function(){
+/* fromPop: the press already took the history entry with it, so only a step started inside the app
+   has one to consume. Consuming a press that already consumed itself was the double step. */
+window.__navBack=function(fromPop){
  if(!__navSt.length)return false;
  var e=__navSt.pop();try{if(e.close)e.close()}catch(_){}
- return __navSt.length>0};
+ if(!fromPop)__navConsume();
+ return true};
 window.__navDrop=function(match){
- for(var i=__navSt.length-1;i>=0;i--){if(match(__navSt[i])){__navSt.splice(i,1);return true}}
+ for(var i=__navSt.length-1;i>=0;i--){if(match(__navSt[i])){__navSt.splice(i,1);__navConsume();return true}}
  return false};
 window.addEventListener("popstate",function(){
  if(!__navSt.length)return;
@@ -133,6 +137,9 @@ window.addEventListener("popstate",function(){
    Reopening it is the sheet's own open function, not a kept DOM node, because a render between the
    two can take the node away. */
 window.__navRestoreWith=function(f){__navRestore=f||null};
+/* render() records a screen push on its own; a screen that opens from a sheet records itself instead,
+   so mark the view as already accounted for and the two never push the same step twice. */
+window.__navMark=function(v){__navCur=v};
 /* render() records the step, so a screen pushed from anywhere is one entry and comes back to where it
    was opened from, not to the home screen */
 function __navSyncView(){
@@ -1004,7 +1011,15 @@ function svgZ(d){if(!fullV)return;fullV.z=Math.max(1,Math.min(3,fullV.z+d*0.5));
     overlay to pan it against. fullV.base is set only by openSvgNode. */
  const base=fullV.base||620; i.style.width=(fullV.z*base)+"px";}
 function killFull(){if(!fullV)return;if(fullV.V)fullV.V.destroy();fullV.o.remove();fullV=null;window.__vfull=0}
-window.addEventListener("popstate",killFull);
+/* Back has one entry point. The app already had a popstate listener for a full-screen figure; a
+   second listener of our own would fire on the same press and act twice, which is what made a step
+   back land two steps away. The dispatcher asks the app's own stack first, then falls back to the
+   figure viewer. */
+window.addEventListener("popstate",function(){
+ if(window.__labUp)return;                       /* the lab owns its own step back */
+ if(window.__navSelf>0){window.__navSelf--;return}
+ if(window.__navBack&&window.__navBack(1))return;
+ killFull()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeFull()});
 window.openFull=openFull;window.closeFull=closeFull;
 function initViewers(){
@@ -1581,7 +1596,7 @@ function examView(){
   h+=`</div>`}
  return h+`</div>`}
 /* ---------- render ---------- */
-function labHdr(t,sub){hdr.innerHTML=`<button class="back" onclick="window.__navBack()">&#8592; ${cur==="lab"?"All subjects":"المعمل"}</button><div class="hrow"><h1>${t}</h1></div><p>${sub}</p>`}
+function labHdr(t,sub){hdr.innerHTML=`<button class="back" onclick="(window.__labUp?history.back():window.__navBack())">&#8592; ${cur==="lab"?"All subjects":"المعمل"}</button><div class="hrow"><h1>${t}</h1></div><p>${sub}</p>`}
 function labRender(){
  const c=cur;
  if(c==="lab"){labHdr("My 3go","أدوات مذاكرة تجريبية");app.innerHTML=hub()}
@@ -2326,7 +2341,7 @@ function hub2(){
  h+=`<div class="card lab-err"><h3 style="margin-top:0">${ic('mistake')} مناظرة: امسك الغلطة</h3><p class="small" dir="rtl">معلومة من السلايدات، ساعات بتتغير فيها رقم عمدًا. قول صح ولا فيها غلط.</p>${subjBtns("labErr")}</div>`;
   h+=`<div class="card lab-off"><h3 style="margin-top:0">${ic('offline')} جاهز أوفلاين؟</h3><p class="small" dir="rtl">افحص إن التطبيق متخزن على موبايلك ويشتغل من غير نت. التحديث بيحتاج نت.</p><div class="tn2"><button class="btn" onclick="labOffCheck()">افحص</button><button class="btn ghost" onclick="labOffRefresh()">حدّث التخزين</button></div><div id="offres"></div></div>`;
  return h}
-function s2hdr(t){hdr.innerHTML=`<button class="back" onclick="window.__navBack()">&#8592; المعمل</button><div class="hrow"><h1>${t}</h1></div><p></p>`}
+function s2hdr(t){hdr.innerHTML=`<button class="back" onclick="(window.__labUp?history.back():window.__navBack())">&#8592; المعمل</button><div class="hrow"><h1>${t}</h1></div><p></p>`}
 function s2render(){const c=cur;
  if(c==="lab2:doc"){s2hdr("الدكتور الغاضب");app.innerHTML=docView()}
  else if(c==="lab2:mock"){s2hdr("امتحان تجريبي");app.innerHTML=mockView()}

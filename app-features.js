@@ -5,7 +5,26 @@
 window.HTB=[];
 (function(){const _h=home;home=function(){_h();const b=HTB.map(f=>f()).join("");if(!b)return;const d=app.querySelector(".dockbg");if(d)d.insertAdjacentHTML("beforeend",b)}})();
 /* the lab from settings: one step in, and one step back returns to the settings sheet */
-window.__labOpen=function(){window.__navRestoreWith(function(){window.__settingsOpen()});ovClose("setov");goLab()};
+/* The lab opens as a full screen over the settings sheet, and its step back returns to that sheet.
+   It records its own step rather than leaving it to render(): the lab is a full screen, not a sheet,
+   and it knows where it came from - which is the thing that was missing when it stranded him. */
+window.__labOpen=function(){
+ var sh=document.getElementById("setov");if(sh)sh.style.display="none";
+ goLab();
+ var pushed=false;try{history.pushState({lab:1},"","");pushed=true}catch(e){}
+ window.__labUp=1;
+ function out(){
+  if(!window.__labUp)return;
+  window.__labUp=0;
+  window.removeEventListener("popstate",out);
+  goHome();
+  var o=document.getElementById("setov");
+  if(o)o.style.display="";
+  else try{window.__settingsOpen()}catch(e){}
+ }
+ window.__labOut=out;
+ window.addEventListener("popstate",out);
+};
 window.ovOpen=function(id,html){let o=document.getElementById(id);const fresh=!o;if(!o){o=document.createElement("div");o.id=id;o.className="fov";document.body.appendChild(o)}o.innerHTML=`<div class="fcard">${html}</div>`;
  /* a sheet records its own step, once, however it was opened */
  if(fresh||!window.__navDepth||!document.getElementById(id).__navRec){o.__navRec=1;window.__navPush({kind:"ov",id:id,close:function(){const n=document.getElementById(id);if(n)n.remove()}})}
