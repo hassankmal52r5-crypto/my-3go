@@ -44,3 +44,9 @@ Q
 A
 Z
 Tl
+weighted
+spin echo
+echo train
+gradient echo
+inversion recovery
+null point
