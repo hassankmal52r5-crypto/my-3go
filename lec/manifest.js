@@ -1106,8 +1106,11 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 10,
    "recall": 5,
-   "bytes": 29905,
-   "h": "ac7cbd"
+   "bytes": 88065,
+   "h": "c2b98b",
+   "packs": [
+    "figs_lec_mri2.js"
+   ]
   }
  ]
 };
