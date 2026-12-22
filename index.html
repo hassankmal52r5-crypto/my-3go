@@ -3470,7 +3470,7 @@ function tbView(){
      first strong character so the Arabic half lays out on the correct edge. */
   if(TB.ans!==null&&p.ok&&p.full&&p.full!==p.html)h+=`<div class="small tb-full" dir="auto">${p.full}</div>`;
   if(TB.ans!==null&&!p.ok&&i===TB.ans){const w=p.w;h+=`<div class="small tb-why" dir="rtl">${w.k==="other"?"دا شرح «"+w.of+"» مش «"+o.c.f+"».":(w.k==="num"?"الرقم اتغيّر من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.":"الكلمة اتغيّرت من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.")}</div>`}});
- if(TB.ans!==null){const ok=o.opts[TB.ans].ok;h+=`${ok?`<p class="small" dir="rtl">السؤال اللي بعده بعد <b id="tbqleft">10</b> ثواني.</p>`:""}`}
+ if(TB.ans!==null){const ok=o.opts[TB.ans].ok;h+=``}
  return h+`</div>`}
 /* Two clocks live on the Boss, and they are deliberately different from the Doctor's:
    a right answer moves on by itself after ten seconds, a wrong one waits for his press.
@@ -3482,8 +3482,8 @@ function tbExitCancel(){if(tbExitT){clearTimeout(tbExitT.to);clearInterval(tbExi
 window.tbNextCancel=tbNextCancel;window.tbExitCancel=tbExitCancel;
 function tbAutoNext(){
  tbNextCancel();var left=10;
- tbNextT={to:setTimeout(function(){tbNextCancel();try{const it=TB&&TB.it&&TB.it[TB.k];if(it&&TB.ans!==null&&it.opts[TB.ans]&&it.opts[TB.ans].ok)labTbNext()}catch(e){}},10000),
-  iv:setInterval(function(){var n=document.getElementById("tbqleft");if(!n){tbNextCancel();return}left--;if(left>=0)n.textContent=left;if(left<=0)tbNextCancel()},1000)}}
+ /* the ten seconds run unseen: nothing counts down on the card any more, the card just moves on */
+ tbNextT={to:setTimeout(function(){tbNextCancel();try{const it=TB&&TB.it&&TB.it[TB.k];if(it&&TB.ans!==null&&it.opts[TB.ans]&&it.opts[TB.ans].ok)labTbNext()}catch(e){}},10000)}}
 function tbAutoExit(){
  tbExitCancel();var left=7;
  tbExitT={to:setTimeout(function(){tbExitCancel();var lid=TB&&TB.lid;if(!document.getElementById("tbleft"))return;TB=null;if(lid)goSubj(String(lid).replace(/\d+$/,""));else goHome()},7000),
