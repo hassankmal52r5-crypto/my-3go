@@ -81,7 +81,14 @@ def main():
             print('  %-6s NOT CHECKED' % lid)
             continue
         print('  %-6s %3d page(s)%s' % (lid, n, '' if not new else '  NEW: ' + ','.join(new)))
-    unmapped = 54 - len(src)
+    # counted from the manifest, not from a number written here: the old 54 was a stale total and
+    # printed 40 where the truth was 41
+    try:
+        _man = re.search(r'window\.__LEC_MANIFEST=(\{.*\});?\s*$', open('lec/manifest.js', encoding='utf-8').read(), re.S)
+        _n = len(json.loads(_man.group(1)).get('lectures', [])) if _man else 0
+    except Exception:
+        _n = 0
+    unmapped = _n - len(src)
     print('  %d lecture(s) have no source mapping and are not gated (tools/sources.json)' % unmapped)
     if missing:
         # The source PDFs live outside the repo, so a machine without them cannot check these
@@ -96,6 +103,21 @@ def main():
         # without the sources and says so instead of blocking every deploy.
         for lid, why in not_checked: print('  UNCHECKED %s: %s' % (lid, why))
         sys.exit('gate_lectures: %d lecture(s) produced no verdict and were not checked' % len(not_checked))
+    # A manifest count that disagrees with the lecture file is a number the screens show and the
+    # data contradicts. tools/gen_counts.py writes them from the files; this refuses to ship drift.
+    # It ran silently for months: photo8 said 10 quiz questions where the file holds 11.
+    try:
+        d = subprocess.run([sys.executable, 'tools/gen_counts.py', '--check'],
+                           capture_output=True, text=True)
+        if d.returncode != 0:
+            print(d.stdout.strip())
+            sys.exit('gate_lectures: manifest counts disagree with the lecture files - '
+                     'run python3 tools/gen_counts.py')
+        print('  ' + d.stdout.strip())
+    except SystemExit:
+        raise
+    except Exception as e:
+        print('  count check skipped: %s' % e)
     if regressions:
         for lid, p in regressions: print('  REGRESSION %s page %s' % (lid, p))
         sys.exit('gate_lectures: %d page(s) newly failing' % len(regressions))

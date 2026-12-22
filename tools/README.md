@@ -92,7 +92,7 @@ order is written down:
 | 5 | `tools/check_figs.py` | a figure assigned from another key, a crop shadow, an unbumped change |
 | 6 | `tools/gate_edges.js` | a label painted outside its canvas |
 | 7 | `tools/gate_pics.js` | a payload whose recorded heading is gone from the lecture |
-| 8 | `tools/gate_lectures.py` | a lecture that fails `check_lecture.py`: shape for all 54, source PDF for every lecture mapped in `tools/sources.json` |
+| 8 | `tools/gate_lectures.py` | a lecture that fails `check_lecture.py`: shape for all 55, source PDF for every lecture mapped in `tools/sources.json` |
 | 9 | `tools/set_build.js` | nothing - it writes the stamp. `MY3GO_DEPLOY=1` is set by `deploy.sh` and by nothing else, so the stamp cannot be moved without a gate run |
 | 10 | `tools/gate_stamp.js` | two files naming different builds, or a shipped file setting a build number of its own |
 
@@ -165,7 +165,7 @@ in the chain, so a lecture with missing prose shipped and nothing stopped it.
 
 It runs two ways, and `tools/gate_lectures.py` runs both on every deploy:
 
-- **shape**, on all 54 lectures, needs no source PDF: `blocks > sections`, an Arabic line on every
+- **shape**, on all 55 lectures, needs no source PDF: `blocks > sections`, an Arabic line on every
   section, an Arabic box on every block, real chips, no junk blocks, and the badge count against
   `lec/manifest.js`. This half can fail on any machine, which is why it is the half that covers
   everything.
@@ -248,3 +248,18 @@ Four wrong numbers in one day all had the same shape: the number was right and i
 was wrong, and each one sent work down a road that did not exist. `tools/gate_keys.js` prints the
 canvas width and the px-at-282 next to every font size for the same reason: nobody should have to
 divide by hand and get it wrong quietly.
+
+## The 14 `lec/clark-*.js` files are deliberate
+
+`lec/clark-01.js` … `lec/clark-14.js` are Clark's *Positioning in Radiography* lectures. They are
+**not** in `lec/manifest.js` and nothing loads them: that source's prose is kept in the tree for
+reference and for a later pass, not shipped to the app. So `ls lec/*.js` counts more files than the
+manifest has lectures, and that gap is not a missing entry. Their own header still says "Loaded by
+lec/manifest.js"; that line is out of date and the file content is not touched.
+
+## Numbers in the manifest are counted, never typed
+
+`tools/gen_counts.py` writes each lecture's `secs`, `quiz`, `recall` and `bytes` into
+`lec/manifest.js` from the lecture file itself. `--check` lists drift, and `gate_lectures.py` runs
+it on every deploy, so a hand-typed count cannot disagree with the data again (photo8 shipped with
+10 quiz questions where the file holds 11).

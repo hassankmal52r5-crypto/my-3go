@@ -286,7 +286,8 @@ def main():
         for f in fails:
             print("  - %s" % f)
         sys.exit(1)
-    print("PASS: blocks>sections, Arabic on every section and block, every content page's words present, no split words, badge counts consistent")
+    _sl = "badge counts consistent" if a.expect_slides is not None else "badge slide counts not checked (no --expect-slides)"
+    print("PASS: blocks>sections, Arabic on every section and block, every content page's words present, no split words, " + _sl)
 
 
 if __name__ == "__main__":
