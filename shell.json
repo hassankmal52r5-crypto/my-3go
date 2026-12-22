@@ -1,5 +1,5 @@
 {
- "build": "2026-12-22T1702",
+ "build": "2026-12-22T1712",
  "files": [
   "index.html",
   "sw.js",
@@ -11,6 +11,7 @@
   "lec/loader.js",
   "app-core.js",
   "app-features.js",
+  "examnet.js",
   "bossdef.js",
   "figs.js",
   "figs2.js",

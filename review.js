@@ -1195,6 +1195,14 @@
     "#rvScrim .rv-sheet{width:100%;max-width:520px;max-height:92vh;background:#fff;border-radius:20px 20px 0 0;",
     "display:flex;flex-direction:column;box-shadow:0 -6px 30px rgba(30,27,75,.22);overflow:hidden}",
     "#rvScrim .rv-top{display:flex;align-items:flex-start;gap:10px;padding:16px 16px 12px;border-bottom:1px solid #f1eefb}",
+    /* the same one step back every other overlay carries: 34x34, at the top corner, the app's own
+       chevron. The sheet could be dismissed by the dimmed area or the phone's back button and by
+       nothing on it, which is the state the overlay pass was meant to end. */
+    "#rvScrim .rv-x{flex:none;width:34px;height:34px;border-radius:50%;",
+    "border:1px solid rgba(124,58,237,.28);background:rgba(124,58,237,.08);color:#5b21b6;display:flex;",
+    "align-items:center;justify-content:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}",
+    "#rvScrim .rv-x svg{width:18px;height:18px}",
+    "@media (prefers-color-scheme:dark){#rvScrim .rv-x{background:rgba(139,92,246,.18);border-color:rgba(196,181,253,.35);color:#ddd6fe}}",
     "#rvScrim .rv-kick{font:800 11.5px/1.4 system-ui,sans-serif;color:#8b7fb0;letter-spacing:.04em}",
     "#rvScrim h3{display:block;margin:3px 0 0;padding:0;border:0;font-size:16.5px;line-height:1.55;color:#2e1065;font-weight:800;text-align:right}",
         "#rvScrim .rv-sub{margin:5px 0 0;font-size:11.5px;color:#9aa0ac;font-weight:600;text-align:right;text-align-last:right}",
@@ -1267,10 +1275,12 @@
     scrim.setAttribute("dir", "rtl");
     scrim.innerHTML =
       '<div class="rv-sheet" role="dialog" aria-modal="true" aria-label="مراجعة المحاضرة">' +
-        '<div class="rv-top"><div><div class="rv-kick">' + esc(sh.kicker) + "</div><h3>" + rich(sh.title) + '</h3><p class="rv-sub">' + esc(items.length + " نقاط مرتبة حسب وزنها في الامتحان") + "</p></div></div>" +
+        '<div class="rv-top"><button class="rv-x" type="button" aria-label="رجوع" id="rvX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div><div class="rv-kick">' + esc(sh.kicker) + "</div><h3>" + rich(sh.title) + '</h3><p class="rv-sub">' + esc(items.length + " نقاط مرتبة حسب وزنها في الامتحان") + "</p></div></div>" +
         '<div class="rv-body">' + bodyHtml(items) + "</div>" +
       "</div>";
     document.body.appendChild(scrim);
+    var _x = scrim.querySelector("#rvX");
+    if (_x) _x.onclick = function (e) { try { e.stopPropagation(); } catch (er) {} close(); };
     scrim.addEventListener("click", function (e) { if (e.target === scrim) close(); });
     document.addEventListener("keydown", onKey);
     /* The phone's own back button. The app already works this way for its figure viewer: a history

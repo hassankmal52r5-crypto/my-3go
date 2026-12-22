@@ -206,7 +206,11 @@ function home(){
    const nT=(d.titles||[]).length;
    const ex=window.__examState?window.__examState(subj):{state:"off"};
    const lock=ex.state==="locked";
-   const exLine=ex.state==="locked"?(ex.date?`الامتحان كان ${ex.date}`:`مقفول · مش متحدد في وضع الامتحان`):(ex.state==="open"?`امتحان ${ex.date} · فاضل ${ex.days} يوم · كل المحاضرات مفتوحة`:"");
+   /* the date is one shape everywhere: YYYY-MM-DD, Latin digits, and isolated left to right. Inside
+      an Arabic line a bare 2027-01-10 is re-ordered by the bidi rules and reads as 10-01-2027, which
+      is a different day to anyone looking at it. */
+   const iso=(v)=>`<span dir="ltr" style="unicode-bidi:isolate">${v}</span>`;
+   const exLine=ex.state==="locked"?(ex.date?`الامتحان كان ${iso(ex.date)}`:`مقفول · مش متحدد في وضع الامتحان`):(ex.state==="open"?`امتحان ${iso(ex.date)} · فاضل ${ex.days} يوم · كل المحاضرات مفتوحة`:``);
    h+=`<button class="card subj subjc s-${subj}${lock?" exlock":""}" data-subj="${subj}" ${lock?`onclick="window.__examLocked('${subj}')"`:`onclick="goSubj('${subj}')"`}>
     <span class="stile">${ic(SUBJ_ICON[subj]||"cards")}${lock?`<span class="exlk">${ic('lock')}</span>`:""}</span><span class="stxt"><h2>${d.name||subj}</h2><div class="lec">${nT+(nT===1?" lecture":" lectures")}</div>${exLine?`<div class="exline">${exLine}</div>`:""}</span>
    </button>`;
@@ -244,8 +248,14 @@ function shPlanText(){
 }
 function shPlanOpen(){
  const t=shPlanText();const o=document.createElement("div");o.id="shov";o.className="shov";
- o.innerHTML='<div class="shbox" dir="ltr"><h3>شارك خطتي '+ic('upload')+'</h3><pre id="shpre"></pre><div class="shrow"><button class="btn" id="shcopy">نسخ · Copy</button><button class="btn" id="shshare">مشاركة · Share</button></div><p class="small" dir="rtl">النص دا بس بيتنسخ على جهازك. مفيش حاجة بتتبعت لوحدها.</p></div>';
+ /* the same one step back every other overlay carries: 34x34, top corner, the app's own chevron.
+    This sheet was the last one with no control on it at all - it closed only by tapping the dim or
+    the phone's back button. */
+ o.innerHTML='<div class="shbox" dir="ltr" style="position:relative">'
+  +'<button id="shx" type="button" aria-label="رجوع" style="position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(124,58,237,.28);background:rgba(124,58,237,.08);color:#5b21b6;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent">'+ic('back')+'</button>'
+  +'<h3 style="padding-right:44px">شارك خطتي '+ic('upload')+'</h3><pre id="shpre"></pre><div class="shrow"><button class="btn" id="shcopy">نسخ · Copy</button><button class="btn" id="shshare">مشاركة · Share</button></div><p class="small" dir="rtl">النص دا بس بيتنسخ على جهازك. مفيش حاجة بتتبعت لوحدها.</p></div>';
  document.body.appendChild(o);o.querySelector("#shpre").textContent=t;
+ o.querySelector("#shx").onclick=e=>{e.stopPropagation();o.remove()};
  o.onclick=e=>{if(e.target===o)o.remove()};
  const cb=o.querySelector("#shcopy");
  cb.onclick=()=>{const ok=()=>{cb.textContent="اتنسخ ✓ Copied"};

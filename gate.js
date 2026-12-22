@@ -422,6 +422,12 @@
   function boot() {
     if (BOOTED) return;
     BOOTED = true;
+    /* Exam mode does not open the app on a round. The round is a review of lectures he has already
+       finished, and it is the one thing in the app that holds the screen before he has asked for
+       anything; in the weeks before an exam it is the app getting in the way. Nothing is lost: the
+       schedule is untouched, so every lecture that was due is still due, and the first open after
+       the mode goes off asks them. */
+    try { if (window.__examQuiet && window.__examQuiet()) { release(); return; } } catch (e) {}
     var waited = 0, step = 250;
     (function attempt() {
       var qs = null, due = [], missing = 0, i;

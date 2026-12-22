@@ -9,11 +9,11 @@
  },
  "app-core.js": {
   "v": "10",
-  "sha256": "2d1996bca876a31dfa017d0866bf06866392c388e72b07da0a663fd54d61f26a"
+  "sha256": "05eb19c82e88b07e651266845135d1123b46e65b91775c5382a1843d0a0a9ebc"
  },
  "app-features.js": {
-  "v": "12",
-  "sha256": "06416a0d0a144b32e4cb729422b9b4379f1a48644f815f005fef05f131178eb4"
+  "v": "13",
+  "sha256": "a77130839a66764e82f5e189e6ac72e429b7f7bef32504db446862b555d98d57"
  },
  "appextras.js": {
   "v": "9",
@@ -30,6 +30,10 @@
  "cumul.js": {
   "v": "3",
   "sha256": "743cc9a0d86ef360f61191020eccb77e128342cb7ac390413e1f9b3ca5c1a6cf"
+ },
+ "examnet.js": {
+  "v": "1",
+  "sha256": "19ef7c12b72b25cc23438a5a164b55d4f2f64698f2b12ba5791858d664a74d84"
  },
  "export-progress.js": {
   "v": "2",
@@ -60,8 +64,8 @@
   "sha256": "5a60e8b39904fc1d76724649f5389ab0bc07cbc614c0d11966463a71ecb3c897"
  },
  "gate.js": {
-  "v": "1",
-  "sha256": "75cc955b4ab88cd7f3c3390ca815779b1429ac2eafd1a84b09c131aa6888f645"
+  "v": "2",
+  "sha256": "a7b5a0c824ce075d9ceb8619ff25295f4afed96fae9cfddf7021e82a448d3392"
  },
  "lbloverlay.js": {
   "v": "1",
@@ -84,16 +88,16 @@
   "sha256": "93d8c7a269d88c51243e3ce7583fd5d0061de1e4f060ddc23c50de1d0adc28f6"
  },
  "review.js": {
-  "v": "5",
-  "sha256": "2ec726875a58acbedce92e97c30744987474f8a30ef2ef9804796cee5d262e4d"
+  "v": "6",
+  "sha256": "318b56c76169a66fe26bbb72bd5233225ff2c1d57c7293007cdba56d82a07384"
  },
  "rival-lines.js": {
   "v": "1",
   "sha256": "219dd84185d1fd22596fe8ceb91d9358c8377bab591bc7b0c1cc524608f76266"
  },
  "rival.js": {
-  "v": "17",
-  "sha256": "b59cb30226e85b725d94c077260153ab439a0b242bfc46abdc6ce2e3d62da913"
+  "v": "18",
+  "sha256": "f42c435a1c116d97485d4f650a4cb0d61e4eba36af1c600cbcd6ab7b44dc38f8"
  },
  "tables.js": {
   "v": "9",

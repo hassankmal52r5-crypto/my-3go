@@ -136,17 +136,28 @@
     var mine = ok ? 1 : 0;
     s.me.n++; s.me.r += mine;
     /* every rival answers the question, each on his own accuracy and into his own counter; the one
-       whose turn it is is the one who speaks about it */
+       whose turn it is is the one who speaks about it.
+
+       Exam mode holds the board still: the user's own score is his and keeps moving, but no rival
+       advances while the mode is on. That is the safety net's first promise - the place he had when
+       he turned the mode on is the place he comes back to, and a rival cannot go past him in the
+       weeks he was told to stop looking at the board. */
+    var quietNow = quiet();
+    var tg = todayGain(s);
     var me = userScore();
-    var his = 0, passed = "";
+    var his = 0, passedRid = "";
     for (var i = 0; i < ROSTER.length; i++) {
       var R = ROSTER[i], c = rs(s, R.id), a = hisAnswer(key, R.id);
-      c.n++; c.r += a;
+      if (!quietNow) {
+        c.n++; c.r += a;
+        if (a) tg.r[R.id] = (tg.r[R.id] || 0) + 1;
+        /* the ranking notification is the crossing in one direction only: he was level or ahead, and
+           a rival has just gone past him. Overtaking a rival says nothing, so it says nothing here. */
+        if (!passedRid && (c.r - a) <= me && c.r > me) passedRid = R.id;
+      }
       if (i === si) his = a;
-      /* the ranking notification is the crossing in one direction only: he was level or ahead, and
-         a rival has just gone past him. Overtaking a rival says nothing, so it says nothing here. */
-      if (!passed && (c.r - a) <= me && c.r > me) passed = R.name;
     }
+    tg.u += mine;
     s.v[key] = his;
     /* the verdict map is for the bar on the question in front of him; keep it small */
     var ks = Object.keys(s.v);
@@ -161,7 +172,13 @@
     if (mine && (s.me.r - rs(s, who.id).r) >= 3) cat = "ahead";
     s.cur = { key: key, u: mine, h: his, cat: cat, rid: who.id, say: line(cat, who.id) };
     save(s);
-    if (passed && window.__rvNotifyPassed) window.__rvNotifyPassed(passed);
+    /* the two notifications that can go stale are re-checked here, on the only event that can change
+       them: an answer. Nothing else moves a score, and nothing moves one while the app is shut. */
+    if (!quietNow) {
+      try { if (passedRid) window.__rvNotifyPassed(passedRid); } catch (e) {}
+      try { armStudied(s); } catch (e) {}
+      try { recheckPassed(s); } catch (e) {}
+    }
     /* a wrong answer gets the three beats; a right one gets his line and nothing hidden, held for
        its reading time, and a tap there moves the round on */
     if (mine) { tlClear(); TL.correct = true; TL.arm = nowMs(); }
@@ -183,15 +200,29 @@
      background and nothing here adds a service. The installed Android app exposes My3goNotify
      (schedule/cancel); on the web there is no bridge and every call is a quiet no-op.
 
-     Three triggers:
-       he studied      - his daily move is computed the first time the app is opened on a new day,
-                         and the notification is scheduled for later that same day.
-       he passed you   - the moment a rival's score crosses above the user's, one notification,
-                         named. Overtaking a rival says nothing.
-       absence chain   - armed at the moment the app closes: five hours out, then one an hour, the
-                         turn going round the four rivals, until the app is opened. */
+     Three triggers, and each one says only what has already happened:
+       he studied      armed by his own counter moving, not by the calendar. The body carries the
+                       number of questions he has answered right today, and that number is rewritten
+                       on every later answer until the moment it fires, so the phone shows the
+                       number that is true when it arrives.
+       he passed you   the moment a rival's score crosses above the user's: one notification, named,
+                       with the gap as it stands. An answer is the only thing that can make that
+                       gap untrue, so every answer re-checks it and takes the notification back if
+                       he has caught up again.
+       absence chain   armed at the moment the app closes: five hours out, then one an hour, the
+                       turn going round the four rivals, until the app is opened. While it is shut
+                       nothing can move, so the line it carries is chosen by what is true at that
+                       moment - ahead of him, or the quiet lines that claim nothing about the day.
+
+     Exam mode is the one thing that makes the app silent. Nothing here decides that: this file asks
+     window.__examQuiet, arms nothing while it says yes, and takes back everything already on the
+     phone the moment the mode is turned on. */
+  function quiet() {
+    try { return !!(window.__examQuiet && window.__examQuiet()); } catch (e) { return false; }
+  }
   function bridge() { return (window.My3goNotify && typeof window.My3goNotify === "object") ? window.My3goNotify : null; }
   function notifyAt(id, title, body, when, face) {
+    if (quiet()) return false;            /* the mode is on: nothing new goes on the phone */
     var b = bridge(); if (!b || typeof b.schedule !== "function") return false;
     /* the installed build's bridge takes four arguments, the faces build takes five, and a call
        with the wrong arity throws into the page: so the five-argument call is tried first and the
@@ -205,19 +236,79 @@
     var b = bridge(); if (!b || typeof b.cancel !== "function") return;
     try { b.cancel(id); } catch (e) {}
   }
-  window.__rvNotifyPassed = function (name) {
-    var n = name || NAME;
-    notifyAt("rv-passed", n, n + " عدّاك. إنت متأخر بسؤال.", Date.now() + 5 * 6e4);
+  /* today's tally, one place: the rival's right answers per rival, and the user's right answers.
+     The number a notification prints and the number the re-check compares are the same number. */
+  function todayGain(s) {
+    if (!s.today || s.today.d !== today()) s.today = { d: today(), r: {}, u: 0 };
+    if (!s.today.r || typeof s.today.r !== "object") s.today.r = {};
+    if (typeof s.today.u !== "number") s.today.u = 0;
+    return s.today;
+  }
+  /* "he studied" is his counter moving, nothing else. Armed at the answer that moved it, once a
+     day, three hours out so it does not land on the screen he is looking at. */
+  function armStudied(s) {
+    var t = todayGain(s), best = null, top = 0, i, v;
+    for (i = 0; i < ROSTER.length; i++) {
+      v = t.r[ROSTER[i].id] || 0;
+      if (v > top) { top = v; best = ROSTER[i]; }
+    }
+    if (!best || top < 1) return;
+    var n = s.notif = (s.notif && typeof s.notif === "object") ? s.notif : {};
+    if (n.day !== today()) { n.day = today(); n.studiedAt = 0; n.studiedN = 0; n.studiedRid = ""; }
+    if (!n.studiedAt) n.studiedAt = Date.now() + 3 * 36e5;
+    if (Date.now() > n.studiedAt) return;        /* already gone today: one a day, not a stream */
+    if (n.studiedN === top && n.studiedRid === best.id) return;
+    n.studiedN = top; n.studiedRid = best.id;
+    save(s);
+    notifyAt("rv-studied", best.name, "أنا جبت " + top + " صح النهاردة", n.studiedAt, best.face3 || best.face || "");
+  }
+  /* the crossing, with the gap as it stands right now. One direction only: overtaking a rival says
+     nothing, so nothing is armed for it. */
+  window.__rvNotifyPassed = function (rid) {
+    if (quiet() || !rid) return;
+    var s = st(), R = rivalById(rid), me = userScore(), gap = rs(s, rid).r - me;
+    if (gap <= 0) return;
+    var n = s.notif = (s.notif && typeof s.notif === "object") ? s.notif : {};
+    n.pass = { rid: rid, gap: gap, fireAt: Date.now() + 5 * 6e4 };
+    save(s);
+    notifyAt("rv-passed", R.name, gapLine(R.name, gap), n.pass.fireAt, R.face3 || R.face || "");
   };
-  /* his day: the first time the app is opened on a new day, he has "studied", and the notification
-     for that is scheduled a few hours later so it does not land on the screen he just opened */
-  window.__rvDay = function () {
-    var s = st(), today = new Date().toDateString();
-    if (s.day === today) return;
-    s.day = today; save(s);
-    var r = ROSTER[0] || { name: NAME };
-    notifyAt("rv-studied", r.name, r.name + " ذاكر النهارده. إنت لسه.", Date.now() + 3 * 36e5);
+  function gapLine(name, gap) {
+    /* the count is the app's own phrase rule, so "one question" reads the way every other count in
+       the app reads */
+    var q = window.__qPhrase ? window.__qPhrase(gap) : (gap + " سؤال");
+    return name + " عدّاك. إنت متأخر " + q + ".";
+  }
+  /* every answer re-checks a pending "he passed you": caught up, and it is taken back rather than
+     landing as a lie; still behind by a different number, and the number on the phone is corrected
+     in place, same id, same moment. */
+  function recheckPassed(s) {
+    var n = s.notif;
+    if (!n || !n.pass || !n.pass.rid) return;
+    var p = n.pass, me = userScore(), gap = rs(s, p.rid).r - me;
+    if (gap <= 0) { notifyCancel("rv-passed"); n.pass = null; save(s); return; }
+    if (gap === p.gap || Date.now() >= p.fireAt) return;
+    p.gap = gap; save(s);
+    var R = rivalById(p.rid);
+    notifyAt("rv-passed", R.name, gapLine(R.name, gap), p.fireAt, R.face3 || R.face || "");
+  }
+  /* the mode was just turned on: everything this file put on the phone comes back off it */
+  window.__rvQuiet = function () {
+    notifyCancel("rv-studied");
+    notifyCancel("rv-passed");
+    for (var k = 1; k <= IDLE_FIRES; k++) notifyCancel(idleId(k));
   };
+  /* the mode turned off: the bar comes back on the question that is open, and the next answer
+     arms what it arms. Nothing is re-armed retroactively - the day it missed is a day it did not
+     claim. */
+  try {
+    window.addEventListener("exam:change", function (e) {
+      try {
+        if (e && e.detail && e.detail.on) window.__rvQuiet();
+        else { var s = st(); if (s.notif) { s.notif.pass = null; s.notif.studiedAt = 0; s.notif.day = ""; save(s); } schedule(); }
+      } catch (x) {}
+    });
+  } catch (e) {}
   /* ---------- the absence chain ----------
      Nothing in the app runs while it is closed, so the whole sequence is armed at the moment it
      closes: the first fire five hours out, then one an hour, each in the next rival's voice, the
@@ -231,15 +322,24 @@
      shell collapses to a single notification id, and keeping out of it is what makes this a page
      change rather than another rebuild. */
   function idleId(k) { return "rvi-" + k; }
+  /* the line a fire carries. While the app is shut nothing can move, so the truth at the moment of
+     closing is the truth at every fire: ahead of him, the lines that say so; otherwise the quiet
+     ones that claim nothing about the day. The `day` lines belong to the "he studied" notification,
+     which is the only moment his counter has actually moved. */
+  function absenceLine(s, R) {
+    var me = userScore(), c = rs(s, R.id);
+    return line(c.r > me ? "ahead" : "daySoft", R.id) || "";
+  }
   window.__rvArm = function () {
     if (!window.__nmOn || !window.__nmOn("rival")) return;
+    if (quiet()) return;                     /* the mode is on: the phone stays silent */
     var s = st(), now = Date.now();
     /* pagehide and the hidden event both arrive on one close; the second one is the same close */
     if (s.armedAt && now - s.armedAt < 60000) return;
     s.armedAt = now; save(s);
     for (var k = 1; k <= IDLE_FIRES; k++) {
       var r = ROSTER[(k - 1) % (ROSTER.length || 1)] || { id: "", name: NAME };
-      notifyAt(idleId(k), r.name, line("idle", r.id) || "",
+      notifyAt(idleId(k), r.name, absenceLine(s, r),
         now + IDLE_FIRST + (k - 1) * IDLE_STEP, r.face3 || r.face || "");
     }
   };
@@ -250,10 +350,10 @@
     /* Opening the app kills every notification this app has pending, not just the chain's ids: the
        settings row's probe is scheduled as "probe-"+Date.now(), an id the page never learns, so no
        cancel-by-id can reach it. Nothing else in the app schedules a reminder, so cancelAll is the
-       honest sweep rather than a guess, and it is what makes "opened" mean quiet. */
+       honest sweep rather than a guess, and it is what makes "opened" mean quiet. In exam mode it
+       is the same sweep for the same reason: opened means quiet, mode or no mode. */
     try { var b0 = bridge(); if (b0 && typeof b0.cancelAll === "function") b0.cancelAll(); } catch (e) {}
     window.__rvDisarm();                       /* opened: the chain is cancelled at once */
-    try { window.__rvDay(); } catch (e) {}
     addEventListener("pagehide", function () { window.__rvArm(); });
     addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") window.__rvArm(); });
   } catch (e) {}
@@ -295,6 +395,16 @@
     }).replace(/[ ]{2,}/g, " ").replace(/^\s+|\s+$/g, "");
   }
   window.__rvFill = fill;
+
+  /* the board's numbers, read-only, for the screen that promises to keep them. The rank is the same
+     rule the board sorts by: one plus every rival strictly above him, ties keeping the order the
+     roster has (the user's row is first among equals). */
+  window.__rvRank = function () {
+    if (!window.__nmOn || !window.__nmOn("rival")) return null;
+    var s = st(), me = userScore(), rank = 1;
+    for (var i = 0; i < ROSTER.length; i++) if (rs(s, ROSTER[i].id).r > me) rank++;
+    return { rank: rank, of: ROSTER.length + 1, me: me, quiet: quiet() };
+  };
 
   /* one colour per person, in two values: one for the day sheet, one for the night sheet. A mid-tone
      that reads on white is invisible on #171137, so the accent and the row tint each carry a twin. */
@@ -386,6 +496,7 @@
         + '</div>';
     }
     var h = '<h3>الترتيب</h3>';
+    if (quiet()) h += '<div class="rv-paused">وضع الامتحان شغّال · الترتيب واقف مكانه، والأرقام زي ما سيبتها</div>';
     for (var k = 0; k < rows.length; k++) h += row(rows[k], k);
     if (window.ovOpen) window.ovOpen("rvov", (window.ovBack ? window.ovBack("rvov") : "") + h);
   };
@@ -532,7 +643,11 @@
     'html[data-theme="night"] .rv-row{background:var(--rbn);border-inline-start-color:var(--ran)}',
     'html[data-theme="night"] .rv-rk{color:var(--ran)}',
     'html[data-theme="night"] .rv-pic{background:#171137;color:var(--ran);border-color:var(--ran)}',
-    'html[data-theme="night"] .rv-nm,html[data-theme="night"] .rv-sc{color:#e9e5f7}'
+    'html[data-theme="night"] .rv-nm,html[data-theme="night"] .rv-sc{color:#e9e5f7}',
+    /* the board, held still: one line that says why, in the same voice as the sheet */
+    ".rv-paused{margin:2px 0 10px;padding:9px 11px;border-radius:12px;background:#f4efff;border:1px solid #e6dcff;",
+    "font:700 11.5px/1.6 system-ui,sans-serif;color:#5b21b6;direction:rtl;text-align:right}",
+    'html[data-theme="night"] .rv-paused{background:#221a48;border-color:rgba(139,92,246,.45);color:#c4b5fd}'
   ].join("");
 
   function style() {
@@ -642,6 +757,10 @@
     var app = document.getElementById("app");
     if (!app) return;
     if (!window.__nmOn || !window.__nmOn("rival")) { strip(app); return; }
+    /* exam mode is quiet: his bar under the question and his card on the home screen both come off.
+       He is still counting - the scores are frozen, not deleted - and both are back the moment the
+       mode goes off, on whatever screen is open then. */
+    if (quiet()) { strip(app); return; }
     style();
     /* the beats belong to the question they started on: another question, or no question at all,
        ends them where they are */

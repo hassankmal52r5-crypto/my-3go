@@ -54,6 +54,10 @@ window.__achRows=function(r){
          ["all","خلصت المادة كلها",r.done>=r.total&&r.total>0,r.done,r.total]];
 };
 window.__achFire=function(){
+ /* exam mode is quiet: the banner waits rather than firing over a revision session. The unlock is
+    not consumed while it waits - nothing is marked seen here - so it arrives the moment the mode
+    goes off, which is when he is back to the app as it was. */
+ if(window.__examQuiet&&window.__examQuiet())return;
  var seen=achSeen(),fresh=null;
  var list=window.__achList();
  list.forEach(function(r){r.got.forEach(function(g){var k=r.subj+":"+g;if(!seen[k]){seen[k]=1;if(!fresh)fresh={subj:r.subj,name:r.name,kind:g}}})});
@@ -141,7 +145,39 @@ window.ovBack=function(id){return '<div class="fbar"><button class="fback" oncli
  function entry(s){var L=store().examList;for(var i=0;i<L.length;i++)if(L[i].s===s)return L[i];return null}
  window.__examAdd=function(s){var L=store().examList;if(entry(s))return;L.push({s:s,d:""});save();window.__examScreen()};
  window.__examDel=function(s){var L=store().examList;store().examList=L.filter(function(x){return x.s!==s});save();try{render()}catch(e){}window.__examScreen()};
- window.__examDateSet=function(s,v){var e=entry(s);if(!e)return;e.d=v||"";save();try{render()}catch(e){}window.__examScreen()};
+ /* the date is kept as YYYY-MM-DD and typed in Latin digits, because a native date picker prints
+    the phone's own digits and the app has no Arabic-Indic digit anywhere. Eight digits in any order
+    of dashes is enough; anything that is not a real date is refused and the old value stays. */
+ window.__examIso=function(v){
+  var t=String(v==null?"":v).replace(/[^0-9]/g,"");
+  if(t.length!==8)return "";
+  var y=+t.slice(0,4),m=+t.slice(4,6),d=+t.slice(6,8);
+  if(y<2020||y>2100||m<1||m>12||d<1||d>31)return "";
+  var dt=new Date(Date.UTC(y,m-1,d));
+  if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d)return "";
+  return t.slice(0,4)+"-"+t.slice(4,6)+"-"+t.slice(6,8);
+ };
+ window.__examDays=function(iso){
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso||""));if(!m)return null;
+  var t=String(dkey()).split("-");
+  return Math.round((Date.UTC(+m[1],+m[2]-1,+m[3])-Date.UTC(+t[0],+t[1]-1,+t[2]))/864e5);
+ };
+ window.__examDateSet=function(s,v){
+  var e=entry(s);if(!e)return;
+  var raw=String(v==null?"":v).trim();
+  var nm=(SUBJECTS[s]&&SUBJECTS[s].name)||s;
+  if(!raw){e.d="";window.__examErr="";save();try{render()}catch(e2){}window.__examScreen();return}
+  var iso=window.__examIso(raw);
+  if(!iso){
+   /* a date that is not a date says so, in place, and the old one stays: nothing computes a negative
+      count and nothing is silently thrown away */
+   window.__examErr="تاريخ "+nm+" مش مفهوم · اكتبه كده: 2027-01-10 (سنة-شهر-يوم، أرقام إنجليزي)";
+   window.__examScreen();return;
+  }
+  window.__examErr="";
+  e.d=iso;
+  save();try{render()}catch(e2){}window.__examScreen()
+ };
  window.__examState=function(s){
   if(!on())return {state:"off"};
   var e=entry(s);if(!e)return {state:"off"};
@@ -152,7 +188,10 @@ window.ovBack=function(id){return '<div class="fbar"><button class="fback" oncli
  };
  window.__examLocked=function(s){
   var e=entry(s),d=e?e.d:"",nm=(SUBJECTS[s]&&SUBJECTS[s].name)||s;
-  ovOpen("exov",ovBack("exov")+'<h3>'+ic('lock')+' '+nm+'</h3><p dir="rtl" style="margin:6px 0 2px">'+(d?'الامتحان كان '+d+' · المادة دي خرجت من وضع الامتحان.':'المادة دي في وضع الامتحان من غير تاريخ.')+'</p><p class="small" dir="rtl">التحكم كله في الإعدادات · وضع الامتحان.</p><button class="fb" onclick="ovClose(\'exov\')">تمام</button>');
+  /* A muted subject is muted, not sealed. The mode is meant to keep a subject out of the way, never
+     to take the app away from him: the sheet always carries the way in, and taking it leaves the
+     mode on and the subject open until the mode goes off. */
+  ovOpen("exov",ovBack("exov")+'<h3>'+ic('lock')+' '+nm+'</h3><p dir="rtl" style="margin:6px 0 2px">'+(d?'الامتحان كان <span dir="ltr" style="unicode-bidi:isolate">'+d+'</span> · المادة دي خرجت من وضع الامتحان.':'المادة دي في وضع الامتحان من غير تاريخ.')+'</p><p class="small" dir="rtl">التحكم كله في الإعدادات · وضع الامتحان.</p><button class="fb" onclick="window.__examForce&&window.__examForce(\''+s+'\')">افتحها على أي حال</button> <button class="fb" style="background:#64748b" onclick="ovClose(\'exov\')">تمام</button>');
  };
  var _lk=window.lecLocked;
  window.lecLocked=function(l){
@@ -172,13 +211,18 @@ window.ovBack=function(id){return '<div class="fbar"><button class="fback" oncli
  window.__examScreen=function(){
   var exOn=!!window.__examOn(),L=window.__examList?window.__examList():[];
   var sw=function(v,fn){return '<button class="setseg" style="border:0;background:none;padding:0" onclick="event.stopPropagation();'+fn+'" aria-label="مفتاح"><span style="display:inline-flex;width:52px;height:28px;border-radius:999px;background:'+(v?"#7c3aed":"#cbd5e1")+';align-items:center;padding:2px;justify-content:'+(v?"flex-end":"flex-start")+';box-sizing:border-box"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></span></button>'};
-  var rows='<div class="setrow"><div><div class="sl">مفعّل</div><div class="sd">'+(exOn?'وضع الامتحان شغّال':'وضع الامتحان مقفول')+'</div></div><div class="sv">'+sw(exOn,"window.__examSet("+(!exOn)+")")+'</div></div>';
+  /* the top of the sheet, built by examnet.js: the way back to normal and the promise that goes with
+     it, before the list. Absent, the sheet is exactly what it was. */
+  var rows=(window.__xnExamHead?window.__xnExamHead():'');
+  rows+='<div class="setrow"><div><div class="sl">مفعّل</div><div class="sd">'+(exOn?'وضع الامتحان شغّال':'وضع الامتحان مقفول')+'</div></div><div class="sv">'+sw(exOn,"window.__examSet("+(!exOn)+")")+'</div></div>';
   rows+='<div class="setrow settap" onclick="window.__examAddPick()"><div><div class="sl">إضافة مادة</div><div class="sd">اختار المادة واكتب تاريخ امتحانها</div></div><div class="sv"><span class="setplus">+</span></div></div>';
+  if(window.__examErr)rows+='<div class="setrow" style="border-bottom:0"><div><div class="sd" style="color:#dc2626;font-weight:800">'+window.__examErr+'</div></div></div>';
   for(var i=0;i<L.length;i++){
    var it=L[i],nm=(SUBJECTS[it.s]&&SUBJECTS[it.s].name)||it.s;
-   var d=it.d,st=d?(d<dkey()?'الامتحان كان '+d:(d===dkey()?'امتحان النهاردة':'امتحان '+d)):'اكتب التاريخ';
+   var d=it.d,n=(d&&window.__examDays)?window.__examDays(d):null;
+   var st=!d?'اكتب التاريخ بتاع الامتحان':(n===null?'تاريخ مش مفهوم':(n<0?'الامتحان كان <span dir="ltr" style="unicode-bidi:isolate">'+d+'</span>':(n===0?'امتحان النهاردة':(n===1?'باقي يوم':(n===2?'باقي يومين':'باقي '+n+' يوم')))));
    rows+='<div class="setrow"><div><div class="sl">'+nm+'</div><div class="sd">'+st+'</div></div><div class="sv">'
-    +'<input type="date" value="'+d+'" onchange="window.__examDateSet(\''+it.s+'\',this.value)" style="font:700 12px/1 inherit;padding:6px 8px;border-radius:10px;border:1px solid rgba(124,58,237,.35);background:transparent;color:inherit">'
+    +'<input type="text" inputmode="numeric" dir="ltr" maxlength="10" value="'+d+'" placeholder="YYYY-MM-DD" onchange="window.__examDateSet(\''+it.s+'\',this.value)" style="font:700 12px/1 inherit;font-variant-numeric:tabular-nums;padding:7px 8px;width:104px;text-align:center;border-radius:10px;border:1px solid rgba(124,58,237,.35);background:transparent;color:inherit">'
     +'<button class="setx" onclick="event.stopPropagation();window.__examDel(\''+it.s+'\')" aria-label="شيل">'+ic('cross')+'</button></div></div>';
   }
   if(!L.length)rows+='<div class="setrow"><div><div class="sd">مفيش مواد في وضع الامتحان. أي مادة مش في القائمة دي بتفتح بالترتيب العادي.</div></div></div>';
@@ -336,7 +380,8 @@ window.__profileSave=function(){
    +'<div class="setrow"><div><div class="sl">المنافس</div></div><div class="sv">'+swRival+'</div></div>'
    +'<div class="setrow"><div><div class="sl">تشريح الغلط</div></div><div class="sv">'+swAutopsy+'</div></div>'
    +'<div class="setrow settap" onclick="window.__notifTest()"><div><div class="sl">تجربة الإشعار</div></div><div class="sv"><span class="setplus">›</span></div></div>'
-   +'<div class="setrow settap" onclick="window.__examScreen()"><div><div class="sl">وضع الامتحان</div><div class="sd">'+(exN?(exN+' مادة في القائمة'):'مفيش مواد · أضف مادة')+'</div></div><div class="sv"><span class="setdiv"></span>'+swExam+'</div></div>'
+   +'<div class="setrow settap" onclick="window.__examScreen()"><div><div class="sl">وضع الامتحان</div><div class="sd">'+(exOn?('شغّال'+(exN?' · '+exN+' مادة في القائمة':' · مفيش مواد')):(exN?(exN+' مادة في القائمة'):'مفيش مواد · أضف مادة'))+'</div></div><div class="sv"><span class="setdiv"></span>'+swExam+'</div></div>'
+   +(window.__xnSettingsRow?window.__xnSettingsRow():'')
    +'<div class="setrow settap" onclick="window.__pomoScreen()"><div><div class="sl">البومودورو</div><div class="sd">مدة الشغل · الراحة · عدد الجلسات</div></div><div class="sv"><span class="sd" style="margin:0;direction:ltr">'+pc.focus+' / '+pc.short+' / '+pc.rounds+'</span></div></div>'
    +'<div class="setrow"><div><div class="sl">الاهتزاز</div><div class="sd">'+(window.__vibOn&&window.__vibOn()?"شغّال":"مقفول")+'</div></div><div class="sv">'+swVib+'</div></div>'
    +'<button class="setnav" onclick="window.__dataScreen()"><span>'+ic('upload')+' البيانات · نسخة واسترجاع</span><span class="sd" style="margin:0">صدّر أو ارجع من ملف</span></button>'
@@ -817,6 +862,8 @@ var css=document.createElement("style");
 css.textContent="#sp-dim{position:fixed;inset:0;z-index:1000;background:rgba(30,27,75,.14);display:none}"
 +"#sp-sheet{position:fixed;left:0;right:0;bottom:0;z-index:1001;background:#fff;border-radius:26px 26px 0 0;padding:14px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 34px rgba(30,27,75,.28);direction:rtl;display:none;max-height:70vh;overflow:auto;max-width:560px;margin:0 auto;color:#1e1b4b;font-family:inherit}"
 +"#sp-sheet .grab{width:42px;height:5px;border-radius:3px;background:#d1d5db;margin:0 auto 12px}"
++"#sp-sheet #sp-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(124,58,237,.28);background:rgba(124,58,237,.08);color:#5b21b6;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}"
++"#sp-sheet #sp-x svg{width:18px;height:18px}"
 +"#sp-sheet .row{display:flex;align-items:center;justify-content:space-between;gap:10px}"
 +"#sp-sheet .en{direction:ltr;font-size:20px;font-weight:800;color:#1e1b4b;text-align:left}"
 +"#sp-sheet .ipa{direction:ltr;font-size:12.5px;color:#6b7280;margin-top:2px;text-align:left}"
@@ -911,7 +958,11 @@ function errHtml(e){
  var m=(e&&e.k==="net")?(off?"مفيش ترجمة أوفلاين للكلمة دي، ومفيش نت دلوقتي.":"محتاج نت عشان الترجمة (أول مرة بس لكل كلمة، وبعدها بتتحفظ للأوفلاين)."):(e&&e.k==="rate"?"الخدمة مشغولة دلوقتي. جرب تاني بعد شوية.":(off?"مفيش ترجمة أوفلاين للكلمة دي، ومفيش نت دلوقتي.":"حصلت مشكلة في الترجمة. جرب تاني."));
  return '<div class="msg">'+m+'</div>'+(e&&e.d?'<div class="src" style="font-size:11px;opacity:.7">'+esc(e.d)+'</div>':'');
 }
-function shell(inner){sh.innerHTML='<div class="grab"></div>'+inner}
+/* One step back on the word sheet too. It had a grab handle, a dimmed area and nothing on it that
+   said how to leave; the handle implies a swipe that was never wired. Same 34x34 chevron as every
+   overlay, in the same corner. */
+function shell(inner){sh.innerHTML='<button id="sp-x" type="button" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="grab"></div>'+inner;
+ var sx=document.getElementById("sp-x");if(sx)sx.onclick=function(e){try{e.stopPropagation()}catch(er){}close()}}
 async function show(text){
  var word=wc(text)<=4;curW=text;open=true;var g=++gen;
  dim.style.display="block";sh.style.display="block";sh.classList.remove("pl");
