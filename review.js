@@ -1112,7 +1112,7 @@
   }
 
   var CSS = [
-    ".rv-badge{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:11px;padding:9px 14px;",
+    ".rv-badge{display:flex;flex:1 0 100%;width:100%;box-sizing:border-box;align-self:stretch;align-items:center;justify-content:center;gap:7px;margin-top:11px;padding:9px 14px;",
     "border-radius:12px;background:#f3eefc;color:#5b21b6;font:800 13.5px/1 system-ui,-apple-system,'Segoe UI',sans-serif;",
     "box-shadow:inset 0 0 0 1.4px #d9c9f5;direction:rtl;cursor:pointer;-webkit-tap-highlight-color:transparent}",
     ".rv-badge svg{width:15px;height:15px;flex:none}",
@@ -1139,10 +1139,14 @@
     "#rvScrim .rv-top{border-bottom-color:#2a2547}#rvScrim .rv-list li{color:#cfcbe0}#rvScrim .rv-list li.big{color:#eee9ff}}"
   ].join("");
 
+  /* Its own id, not "rvCss": rival.js (فوزي بك) injects a style element with that same id and a
+     different stylesheet, so whichever file ran first owned the id and the other one's rules were
+     never added. That is what left the review bar unstyled on the card - a bare inline "مراجعة"
+     with no bar behind it. Two files, two ids. */
   function style() {
-    if (document.getElementById("rvCss")) return;
+    if (document.getElementById("rvCssReview")) return;
     var s = document.createElement("style");
-    s.id = "rvCss";
+    s.id = "rvCssReview";
     s.textContent = CSS;
     document.head.appendChild(s);
   }
