@@ -233,11 +233,24 @@ function main() {
   const argv = process.argv.slice(2);
   const arg = k => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : ''; };
   const DO = argv.includes('--write');
+  let review = read('review.js'), sc = read('sc.js'), boss = read('bossdef.js');
   const M = manifest();
+  /* --set-sheet <id> --file <json>: write an authored sheet (title, kicker, quiz, recall, items)
+     in place of the one the generator would derive. The prose is written by hand; this only
+     splices it into review.js in the file's own shape. */
+  if (arg('set-sheet')) {
+    const id = arg('set-sheet'), f = arg('file');
+    if (!f || !fs.existsSync(f)) { console.error('gen_lecture_layer: --set-sheet needs --file'); return 2; }
+    const sh = JSON.parse(fs.readFileSync(f, 'utf8'));
+    review = replaceBlock(review, /var SHEETS\s*=\s*\{/, new RegExp('(^|[\\n,}])\\s*' + id + '\\s*:\\s*\\{'), sheetText(id, sh));
+    write('review.js', review);
+    console.log('gen_lecture_layer: sheet for ' + id + ' written - ' + sh.items.length + ' point(s)');
+    return 0;
+  }
+
   let ids = arg('id') ? [arg('id')] : (argv.includes('--all') ? M.lectures.map(l => l.id) : []);
   if (!ids.length) { console.error('gen_lecture_layer: --id <lecture> or --all'); return 2; }
 
-  let review = read('review.js'), sc = read('sc.js'), boss = read('bossdef.js');
   const report = [];
   for (const id of ids) {
     const L = M.lectures.find(x => x.id === id);
@@ -246,7 +259,7 @@ function main() {
     report.push({ id, points: built.sheet.items.length, want: built.want, quiz: built.sheet.quiz, recall: built.sheet.recall, mne: built.mne.length, boss: built.boss.length });
 
     const st = sheetText(id, built.sheet);
-    review = replaceBlock(review, /var SHEETS\s*=\s*\{/, new RegExp('(^|\\n)\\s*' + id + '\\s*:\\s*\\{'), st);
+    review = replaceBlock(review, /var SHEETS\s*=\s*\{/, new RegExp('(^|[\\n,}])\\s*' + id + '\\s*:\\s*\\{'), st);
     const mt = mneText(id, built.mne);
     sc = replaceBlock(sc, /const SC_MNE\s*=\s*\{/, new RegExp('(^|\\n)\\s*' + id + '\\s*:\\s*\\['), mt);
     /* bossdef is a flat list of statements: drop this lecture's old lines, append the new ones */

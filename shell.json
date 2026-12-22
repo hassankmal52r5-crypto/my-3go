@@ -1,5 +1,5 @@
 {
- "build": "2026-12-22T2236",
+ "build": "2026-12-22T2315",
  "files": [
   "index.html",
   "sw.js",
@@ -25,6 +25,7 @@
   "figcaps.js",
   "planfix.js",
   "gate.js",
+  "review.js",
   "cumul.js",
   "newmodes.js",
   "rival-lines.js",
@@ -37,10 +38,5 @@
   "favicon-32.png",
   "icon-quiz-192.png"
  ],
- "skipped": [
-  {
-   "file": "review.js",
-   "bytes": 624881
-  }
- ]
+ "skipped": []
 }
