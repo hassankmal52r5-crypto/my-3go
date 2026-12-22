@@ -8,8 +8,8 @@
   "sha256": "391f2c746d710971007800b382302f04da7b6f15a44fee5e0152ade921d6697b"
  },
  "app-core.js": {
-  "v": "16",
-  "sha256": "5399ea222c0de7862ac5997d8cee11482ecdd1870103fe29745c00a5175c99c9"
+  "v": "24",
+  "sha256": "e1d29eed23a601759d02a060e960470b2e2b0d4a401c1a2b0ba46d6112470597"
  },
  "app-features.js": {
   "v": "13",

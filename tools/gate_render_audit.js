@@ -157,7 +157,10 @@
       var raw = node.nodeValue;
       if (!raw || !raw.trim()) continue;
       var host = node.parentElement;
-      if (!host || host.closest('script,style,svg,#app .tabs')) continue;
+      /* A box that is closed is not painted: a term's own box stays hidden until its chip is
+         pressed, so its text is not part of what the phone shows and is not audited here. The chip
+         row, the English line and every other block are in the open and are audited as before. */
+      if (!host || host.closest('script,style,svg,#app .tabs,[hidden]')) continue;
       var blk = host.closest('.blk,li,p,h1,h2,h3,h4,div');
       var cardNow = host.closest('.card');
       if (cardNow !== cardSeen) { cardSeen = cardNow; lastEnd = '.'; }

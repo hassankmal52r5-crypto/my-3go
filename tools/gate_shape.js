@@ -78,6 +78,9 @@ function check(d) {
   miss('recall card', KEYS.recall, Object.keys((d.recall || [])[0] || {}));
   miss('note', KEYS.note, Object.keys((d.notes || [])[0] || {}));
   for (const [name, n] of TABS) if (!n(d)) out.push('tab ' + name + ' is empty');
+  // the term chips under each Learn card: a lecture with no terms anywhere draws no chips at all
+  const withTerms = (d.sections || []).filter(sc => (sc.terms || []).some(t => String((Array.isArray(t) ? t[0] : t) || '').trim())).length;
+  if (!withTerms) out.push('no term chips: no section carries terms');
   const usable = (d.quiz || []).filter(q => Array.isArray(q.o) && typeof q.a === 'number').length;
   if ((d.quiz || []).length && !usable) out.push('boss has no question to build (no options/answer)');
   return out;

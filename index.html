@@ -885,6 +885,10 @@ html[data-theme="night"] #vfull .svgsc{background:#171137}
 html[data-theme="night"] .figimg{background:#171137}
 .shov{position:fixed;inset:0;background:rgba(20,10,40,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:14px}.shbox{background:#fff;border-radius:18px;padding:16px;width:100%;max-width:420px;max-height:88vh;overflow:auto}.shbox h3{margin:0 0 8px}.shbox pre{white-space:pre-wrap;font-size:12.5px;background:#f4eefa;border-radius:14px;padding:10px;margin:0;font-family:inherit}.shrow{display:flex;gap:8px}.shrow .btn{margin-top:10px;padding:11px}
 .rcbadge{display:inline-block;margin:0 8px;padding:2px 9px;border-radius:14px;background:#b46acb;color:#fff;font-size:12.5px;font-weight:700;vertical-align:middle;direction:rtl}
+/* "مراجعة" is the card's own wide bar, sitting between the title and the slides line; the recall
+   chip stays small beside the title. */
+.revrow{margin:10px 0 0}
+.revbadge{display:flex;width:100%;box-sizing:border-box;justify-content:center;align-items:center;gap:6px;margin:0;padding:7px 10px;border-radius:12px;font-size:13px}
 .subj{cursor:pointer;display:block;width:100%;text-align:left;border:0}
 .subj h2{margin:0 0 2px;font-size:16px}
 .subj .lec{color:var(--muted);font-size:12.5px;margin-bottom:10px}
@@ -931,7 +935,14 @@ body[data-subj="np"] .langbtn .knob{color:#0b1020}
 .tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0;background:var(--tbl-bg);color:var(--tbl-ink)}
 .tbl th,.tbl td{border:1px solid var(--tbl-line);padding:4px 5px;text-align:left;color:var(--tbl-ink)}
 .tbl th:first-child,.tbl td:first-child{width:1%;white-space:nowrap}.tbl th{background:var(--tbl-head)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.terms{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .termdef{flex:0 0 100%;margin-top:0;border-inline-start:3px solid var(--purple)}
+body[data-subj] .chips .termdef{border-inline-start:3px solid var(--purple)}
+.termdef[hidden]{display:none}
+.chip.open,body[data-subj] .chip.open{background:var(--purple);color:#fff;border-color:var(--purple)}
+html[data-theme="night"] .chip.open,html[data-theme="night"] body[data-subj] .chip.open{background:#a78bfa;color:#1e1b4b;border-color:#a78bfa}
+html[data-theme="night"] .chip.open{background:#a78bfa;color:#1e1b4b;border-color:#a78bfa}
 .chip{background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
 .termdef{background:#eef2ff;border-radius:14px;padding:10px 12px;font-size:14px;margin-top:8px;border-right:3px solid var(--purple);width:100%}
 .termdef .ar{display:block;direction:rtl;text-align:right;margin-top:4px;color:#4c1d95}
@@ -1454,7 +1465,7 @@ var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</scrip
 })();</script>
 <header id="hdr"></header>
 <div class="wrap" id="app"></div>
-<script src="app-core.js?v=16"></script>
+<script src="app-core.js?v=24"></script>
 <script src="app-features.js?v=13"></script>
 <script src="examnet.js?v=1" defer></script>
 <script src="bossdef.js?v=2"></script>

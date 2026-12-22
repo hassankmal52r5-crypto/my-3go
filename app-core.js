@@ -311,6 +311,7 @@ IC.bolt=function(){return ICV('<path d="M13.6 2.8 5.8 13.8h4.9l-1 7.4 7.9-11.2h-
 IC.bulb=function(){return ICV('<path d="M9.4 15.6a5.4 5.4 0 1 1 5.2 0v2.4H9.4z"/><path d="M9.9 20.8h4.2"/>')};
 IC.book=function(){return ICV('<path d="M4.4 5.4h5.6a2.2 2.2 0 0 1 2.2 2.2v11a2.2 2.2 0 0 0-2.2-2.2H4.4z"/><path d="M19.6 5.4H14a2.2 2.2 0 0 0-2.2 2.2v11a2.2 2.2 0 0 1 2.2-2.2h5.6z"/>')};
 IC.target=function(){return ICV('<circle cx="12" cy="12" r="7.6"/><path d="M12 2.4v3.4M12 18.2v3.4M2.4 12h3.4M18.2 12h3.4"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/>')};
+IC.tag=function(){return ICV('<path d="M20.6 12.4 12.4 20.6a2 2 0 0 1-2.8 0l-6.2-6.2a2 2 0 0 1-.6-1.4V4.6a1 1 0 0 1 1-1h8.4a2 2 0 0 1 1.4.6l6.2 6.2a2 2 0 0 1 0 2z"/><circle cx="7.8" cy="7.8" r="1.4"/>')};
 IC.key=function(){return ICV('<circle cx="8.2" cy="15.8" r="3.6"/><path d="M10.8 13.2 20.4 3.6"/><path d="M16.4 7.6l2.4 2.4"/><path d="M13.8 10.2l2.4 2.4"/>')};
 IC.pencil=function(){return ICV('<path d="M4.4 19.6l.9-4.3 9.5-9.5a2.4 2.4 0 0 1 3.4 3.4l-9.5 9.5z"/><path d="M13.4 7.2l3.4 3.4"/>')};
 window.ic=ic;
@@ -324,10 +325,13 @@ function picker(subj){
   const lid=subj+(i+1), built=!!DATA[lid];
   if(built){
    const dd=DATA[lid], p=lecProgress(lid);
-   const lk=window.lecLocked(lid),dn=window.lecDone(lid);if(dn)stk++;if(!lk&&typeof tbAct==='function'&&tbAct(lid))rbAnchor(lid);const rb=!lk&&rbDue(lid)?`<span class="rcbadge" role="button" onclick="rbGo('${lid}',event)">${ic("refresh")} فيه ريكول للمحاضرة دي</span>`:"";
+   const lk=window.lecLocked(lid),dn=window.lecDone(lid);if(dn)stk++;if(!lk&&typeof tbAct==='function'&&tbAct(lid))rbAnchor(lid);/* Two different things, two badges: "مراجعة" belongs to a lecture he has finished and is there the
+   moment it is finished, while "فيه ريكول" is the spaced-recall reminder and keeps its own dates. */
+   const rev=!lk&&dn?`<span class="rcbadge revbadge" role="button" onclick="rbGo('${lid}',event)">${ic("refresh")} مراجعة</span>`:"";
+   const rb=!lk&&rbDue(lid)?`<span class="rcbadge" role="button" onclick="rbGo('${lid}',event)">${ic("refresh")} فيه ريكول</span>`:"";
    h+=`<button class="card subj${lk?" locked":""}${dn?" done":""}" onclick="goLec('${lid}')">
-     <h2>${lk?LCK+" ":dn?`<span class="flame f${Math.min(5,Math.ceil(stk/2))}" style="font-size:${Math.min(54,20+stk*5)}px" onclick="event.stopPropagation();flameTap(${stk},this)" role="button" aria-label="streak ${stk}">${ic("flame")}</span> `:""}Lecture ${i+1}</h2><div class="lec">${t}${rb}</div>
-     <div class="pct">${dd.slides?dd.slides+" slides · ":""}${dd.quiz.length} quiz Qs · ${dd.recall.length} recall Qs${dn?" · مكتملة · ستريك "+stk:lk?" · "+LCK+" مقفولة":""}</div>
+     <h2>${lk?LCK+" ":dn?`<span class="flame f${Math.min(5,Math.ceil(stk/2))}" style="font-size:${Math.min(54,20+stk*5)}px" onclick="event.stopPropagation();flameTap(${stk},this)" role="button" aria-label="streak ${stk}">${ic("flame")}</span> `:""}Lecture ${i+1}${rb}</h2><div class="lec">${t}</div>
+     <div class="pct">${dd.slides?dd.slides+" slides · ":""}${dd.quiz.length} quiz Qs · ${dd.recall.length} recall Qs${dn?" · مكتملة · ستريك "+stk:lk?" · "+LCK+" مقفولة":""}</div>${rev?`<div class="revrow">${rev}</div>`:""}
    </button>`;
   }else{
    h+=`<div class="card subj" style="opacity:.55;cursor:default">
@@ -515,6 +519,35 @@ function blkIsFig(n){
  if(n.querySelector("svg,img"))return true;
  return /(^|\s)(svgfig|pic|fig-en|fig-ar|letlab|figframe|figimg|fig)(\s|$)/.test(n.className||"");
 }
+function termsChips(sec){
+ const T=(sec&&sec.terms||[]).filter(t=>Array.isArray(t)&&String(t[0]||"").trim());
+ if(!T.length)return "";
+ /* Each chip carries its own box, right behind it in the same flow: press a chip and its meaning
+    opens directly under that chip, and the chips after it carry on below the open box. Press it
+    again and the box closes and the row closes up. Several can be open at once, each under its own
+    chip. Nothing is invented here - the English line and the Arabic both come from the lecture. */
+ const k=String((sec&&sec.id)||"");
+ const parts=T.map((t,i)=>{
+   const def=String(t[1]||""), ar=String(t[2]||"");
+   const chip=`<button class="chip" type="button" aria-expanded="false" aria-controls="tp-${k}-${i}" data-tp="tp-${k}-${i}" onclick="termToggle(this)">${String(t[0]).replace(/</g,"&lt;")}</button>`;
+   const box=`<div class="termdef" id="tp-${k}-${i}" hidden>`
+     +(def?`<div class="en" dir="ltr">${def}</div>`:"")
+     +(ar?`<span class="ar">${ar}</span>`:"")
+     +`</div>`;
+   return chip+box;
+ }).join("");
+ return `<div class="terms"><div class="chips">${parts}</div></div>`;
+}
+/* One chip, one box under it: opened and closed on the same press. The chip keeps its place above
+   the box, so what was pressed stays visible while its meaning is open. */
+window.termToggle=function(el){
+ const id=el&&el.getAttribute&&el.getAttribute("data-tp"); if(!id)return;
+ const box=document.getElementById(id); if(!box)return;
+ const open=box.hasAttribute("hidden");
+ if(open)box.removeAttribute("hidden"); else box.setAttribute("hidden","");
+ el.setAttribute("aria-expanded",open?"true":"false");
+ el.classList.toggle("open",open);
+};
 function blockHtml(b,sid,i){
  const en=b.en||"";
  /* The Arabic of a block is either one string, which keeps the single box it has always had, or an
@@ -630,7 +663,9 @@ function learn(sid){
   });
   for(const f of sec.figs||[])h+=figHtml(f);
   h+=picsFor(sid,secIdx++);
-  /* Terms are not shown in the Learn tab any more: each one is an entry in the Notes tab. */
+  /* The section's own terms, one chip each, under the card: the English term with the tag. A
+     section with no terms draws nothing, never an empty row. */
+  h+=termsChips(sec);
   h+=jokesUnder(sid,secIdx-1);
   h+=`</div>`;
  }
@@ -809,7 +844,7 @@ function notes(sid){
  }
  h+=`</div>`;
  if(!notesTop&&nd.terms.length){
-  h+=`<div class="card"><div class="ntier" style="margin-top:0">مصطلحات أساسية · Key terms</div>`+nd.terms.map(x=>`<div class="nterm"><b>${x.t}</b> - ${x.e}<span class="ar">${x.a||""}</span></div>`).join("")+`</div>`;
+  /* The key terms live under each Learn card as chips now; the same list is not printed twice. */
  }
  try{const sv=JSON.parse(localStorage.getItem("my3go.saved.v1")||"[]");if(sv.length)h+=`<div class="card"><div class="ntier" style="margin-top:0">محفوظاتي</div>`+sv.map(x=>`<div class="nterm"><b>${String(x.t).replace(/</g,"&lt;")}</b><span class="ar">${String(x.ar||"").replace(/</g,"&lt;")}</span></div>`).join("")+`</div>`}catch(e){}
  return h;
