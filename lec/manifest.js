@@ -112,9 +112,9 @@ window.__LEC_MANIFEST={
    "title": "CT introduction, principles and history",
    "secs": 20,
    "quiz": 11,
-   "recall": 6,
-   "bytes": 60885,
-   "h": "7cf68c",
+   "recall": 15,
+   "bytes": 68127,
+   "h": "e1707b",
    "packs": [
     "figs_lec_ct1.js"
    ],
@@ -139,9 +139,9 @@ window.__LEC_MANIFEST={
    "title": "Digital image processing, reconstruction and system physics",
    "secs": 23,
    "quiz": 12,
-   "recall": 6,
-   "bytes": 64584,
-   "h": "786565",
+   "recall": 14,
+   "bytes": 72984,
+   "h": "f6993c",
    "packs": [
     "figs_lec_ct2.js"
    ],
@@ -166,9 +166,9 @@ window.__LEC_MANIFEST={
    "title": "CT instrumentation and system components",
    "secs": 23,
    "quiz": 10,
-   "recall": 6,
-   "bytes": 64521,
-   "h": "110145",
+   "recall": 17,
+   "bytes": 74266,
+   "h": "52a828",
    "packs": [
     "figs_lec_ct3.js"
    ],
@@ -195,9 +195,9 @@ window.__LEC_MANIFEST={
    "title": "Helical / spiral CT and multislice CT (MSCT)",
    "secs": 10,
    "quiz": 9,
-   "recall": 4,
-   "bytes": 183146,
-   "h": "8f8c1b"
+   "recall": 7,
+   "bytes": 189164,
+   "h": "81f940"
   },
   {
    "id": "ct5",
@@ -207,9 +207,9 @@ window.__LEC_MANIFEST={
    "title": "CT Image Quality",
    "secs": 10,
    "quiz": 13,
-   "recall": 4,
-   "bytes": 145406,
-   "h": "170e0b",
+   "recall": 7,
+   "bytes": 151109,
+   "h": "9e80c3",
    "packs": [
     "figs_lec_ct5.js"
    ]
@@ -222,9 +222,9 @@ window.__LEC_MANIFEST={
    "title": "Radiobiology basics, the human body and the cell",
    "secs": 16,
    "quiz": 15,
-   "recall": 6,
-   "bytes": 60585,
-   "h": "abba37",
+   "recall": 16,
+   "bytes": 64671,
+   "h": "62f9f1",
    "rejected": [
     "bio1g_cycle.webp",
     "bio1g_mitosis.webp",
@@ -250,9 +250,9 @@ window.__LEC_MANIFEST={
    "title": "Types of ionizing radiation, cellular and molecular effects",
    "secs": 7,
    "quiz": 16,
-   "recall": 6,
-   "bytes": 59306,
-   "h": "eb2f1c",
+   "recall": 8,
+   "bytes": 63351,
+   "h": "a3402e",
    "rejected": [
     "bio2n_01.webp",
     "bio2n_02.webp",
@@ -273,9 +273,9 @@ window.__LEC_MANIFEST={
    "title": "Factors modifying radiation effects and tissue radiosensitivity",
    "secs": 8,
    "quiz": 15,
-   "recall": 6,
-   "bytes": 92976,
-   "h": "7e8558",
+   "recall": 8,
+   "bytes": 97907,
+   "h": "d5add9",
    "packs": [
     "figs_lec_shared.js",
     "figs_lec_bio3.js"
@@ -298,9 +298,9 @@ window.__LEC_MANIFEST={
    "title": "Acute radiation syndrome, early lethal effects and the prodromal syndrome",
    "secs": 15,
    "quiz": 15,
-   "recall": 6,
-   "bytes": 71093,
-   "h": "8740de",
+   "recall": 15,
+   "bytes": 79375,
+   "h": "769752",
    "packs": [
     "figs_lec_bio4.js"
    ]
@@ -313,9 +313,9 @@ window.__LEC_MANIFEST={
    "title": "Haematopoietic, pulmonary and cutaneous syndromes, and late effects",
    "secs": 12,
    "quiz": 14,
-   "recall": 4,
-   "bytes": 79347,
-   "h": "979e65",
+   "recall": 12,
+   "bytes": 87998,
+   "h": "d998b2",
    "packs": [
     "figs_lec_bio5.js"
    ]
@@ -328,9 +328,9 @@ window.__LEC_MANIFEST={
    "title": "Introduction to Nuclear Physics",
    "secs": 12,
    "quiz": 8,
-   "recall": 11,
-   "bytes": 149738,
-   "h": "a37f0e",
+   "recall": 13,
+   "bytes": 155363,
+   "h": "97100f",
    "packs": [
     "figs_lec_shared.js",
     "figs_lec_np1.js"
@@ -347,9 +347,9 @@ window.__LEC_MANIFEST={
    "title": "Types of radioactive decay",
    "secs": 15,
    "quiz": 9,
-   "recall": 10,
-   "bytes": 123483,
-   "h": "e85739",
+   "recall": 18,
+   "bytes": 128877,
+   "h": "bd9228",
    "packs": [
     "figs_lec_np2.js"
    ]
@@ -362,9 +362,9 @@ window.__LEC_MANIFEST={
    "title": "Calculation of radiation dose",
    "secs": 17,
    "quiz": 8,
-   "recall": 10,
-   "bytes": 169688,
-   "h": "99865c",
+   "recall": 18,
+   "bytes": 178832,
+   "h": "1b0d2f",
    "packs": [
     "figs_lec_shared.js",
     "figs_lec_np3.js"
@@ -381,9 +381,9 @@ window.__LEC_MANIFEST={
    "title": "Mathematics of decay law",
    "secs": 7,
    "quiz": 8,
-   "recall": 10,
-   "bytes": 66617,
-   "h": "a6a68e",
+   "recall": 12,
+   "bytes": 74095,
+   "h": "2767c9",
    "packs": [
     "figs_lec_np4.js"
    ]
@@ -396,9 +396,9 @@ window.__LEC_MANIFEST={
    "title": "Production of radioisotopes",
    "secs": 11,
    "quiz": 8,
-   "recall": 10,
-   "bytes": 74635,
-   "h": "79499f",
+   "recall": 16,
+   "bytes": 86631,
+   "h": "b4e8c0",
    "packs": [
     "figs_lec_shared.js",
     "figs_lec_np5.js"
@@ -412,9 +412,9 @@ window.__LEC_MANIFEST={
    "title": "Production of radioisotopes (cyclotron)",
    "secs": 7,
    "quiz": 8,
-   "recall": 10,
-   "bytes": 56901,
-   "h": "546fb6",
+   "recall": 11,
+   "bytes": 64808,
+   "h": "6e878b",
    "packs": [
     "figs_lec_np6.js"
    ]
@@ -427,9 +427,9 @@ window.__LEC_MANIFEST={
    "title": "Nuclear medicine general concepts",
    "secs": 19,
    "quiz": 10,
-   "recall": 10,
-   "bytes": 91377,
-   "h": "29d87c",
+   "recall": 21,
+   "bytes": 101396,
+   "h": "e006cc",
    "packs": [
     "figs_lec_np7.js",
     "figs_lec_np7_2.js"
@@ -451,9 +451,9 @@ window.__LEC_MANIFEST={
    "title": "Nuclear medicine imaging systems",
    "secs": 12,
    "quiz": 8,
-   "recall": 10,
-   "bytes": 65751,
-   "h": "44995f",
+   "recall": 15,
+   "bytes": 73906,
+   "h": "972a88",
    "packs": [
     "figs_lec_np8.js"
    ],
@@ -469,9 +469,9 @@ window.__LEC_MANIFEST={
    "title": "SPECT",
    "secs": 17,
    "quiz": 8,
-   "recall": 10,
-   "bytes": 55906,
-   "h": "722d95",
+   "recall": 20,
+   "bytes": 68413,
+   "h": "4e9c65",
    "packs": [
     "figs_lec_np9.js"
    ],
@@ -489,9 +489,9 @@ window.__LEC_MANIFEST={
    "title": "PET",
    "secs": 8,
    "quiz": 8,
-   "recall": 10,
-   "bytes": 297311,
-   "h": "8d4aed",
+   "recall": 12,
+   "bytes": 308239,
+   "h": "7b6d58",
    "packs": [
     "figs_lec_np10.js"
    ],
@@ -507,9 +507,9 @@ window.__LEC_MANIFEST={
    "title": "Radiation physics and dosimetry (safety)",
    "secs": 6,
    "quiz": 8,
-   "recall": 10,
-   "bytes": 26704,
-   "h": "fef1bf",
+   "recall": 12,
+   "bytes": 40030,
+   "h": "601e64",
    "packs": [
     "figs_lec_shared.js"
    ]
@@ -522,9 +522,9 @@ window.__LEC_MANIFEST={
    "title": "Radiation protection in nuclear medicine",
    "secs": 21,
    "quiz": 8,
-   "recall": 10,
-   "bytes": 87863,
-   "h": "4adaa8",
+   "recall": 22,
+   "bytes": 100755,
+   "h": "cd3b51",
    "packs": [
     "figs_lec_np12.js",
     "figs_lec_np12_2.js"
@@ -542,9 +542,9 @@ window.__LEC_MANIFEST={
    "title": "Introduction and historical background",
    "secs": 9,
    "quiz": 13,
-   "recall": 8,
-   "bytes": 82615,
-   "h": "0af891",
+   "recall": 11,
+   "bytes": 91124,
+   "h": "ae570e",
    "packs": [
     "figs_lec_photo1.js",
     "figs_lec_photo1_2.js"
@@ -558,9 +558,9 @@ window.__LEC_MANIFEST={
    "title": "X-ray films",
    "secs": 14,
    "quiz": 16,
-   "recall": 8,
-   "bytes": 126502,
-   "h": "51f186",
+   "recall": 14,
+   "bytes": 134633,
+   "h": "941ea8",
    "packs": [
     "figs_lec_photo2.js",
     "figs_lec_photo2_2.js"
@@ -574,9 +574,9 @@ window.__LEC_MANIFEST={
    "title": "Intensifying screens",
    "secs": 15,
    "quiz": 25,
-   "recall": 10,
-   "bytes": 102020,
-   "h": "fa4777",
+   "recall": 16,
+   "bytes": 106212,
+   "h": "a6d9fa",
    "packs": [
     "figs_lec_photo3.js"
    ]
@@ -589,9 +589,9 @@ window.__LEC_MANIFEST={
    "title": "Cassettes",
    "secs": 11,
    "quiz": 19,
-   "recall": 8,
-   "bytes": 82375,
-   "h": "f47dc0",
+   "recall": 13,
+   "bytes": 91665,
+   "h": "1e9fc3",
    "packs": [
     "figs_lec_photo4.js",
     "figs_lec_photo4_2.js",
@@ -606,9 +606,9 @@ window.__LEC_MANIFEST={
    "title": "Processing chemistry 1",
    "secs": 10,
    "quiz": 13,
-   "recall": 8,
-   "bytes": 81750,
-   "h": "c07caf",
+   "recall": 11,
+   "bytes": 90389,
+   "h": "0dc4e4",
    "packs": [
     "figs_lec_photo5.js"
    ]
@@ -621,9 +621,9 @@ window.__LEC_MANIFEST={
    "title": "Processing chemistry 2",
    "secs": 11,
    "quiz": 16,
-   "recall": 8,
-   "bytes": 84854,
-   "h": "6e3981",
+   "recall": 13,
+   "bytes": 91467,
+   "h": "e9e8d7",
    "packs": [
     "figs_lec_photo6.js"
    ]
@@ -636,9 +636,9 @@ window.__LEC_MANIFEST={
    "title": "Processing chemistry 3",
    "secs": 13,
    "quiz": 16,
-   "recall": 8,
-   "bytes": 65792,
-   "h": "bd38f5",
+   "recall": 14,
+   "bytes": 74574,
+   "h": "2a5fe1",
    "packs": [
     "figs_lec_photo7.js",
     "figs_lec_photo7_2.js"
@@ -667,9 +667,9 @@ window.__LEC_MANIFEST={
    "title": "Automatic processors 2",
    "secs": 6,
    "quiz": 11,
-   "recall": 8,
-   "bytes": 82158,
-   "h": "5bb873",
+   "recall": 10,
+   "bytes": 88821,
+   "h": "db6aae",
    "packs": [
     "figs_lec_photo9.js"
    ]
@@ -682,9 +682,9 @@ window.__LEC_MANIFEST={
    "title": "Darkroom",
    "secs": 17,
    "quiz": 25,
-   "recall": 8,
-   "bytes": 111974,
-   "h": "586cfb",
+   "recall": 17,
+   "bytes": 119455,
+   "h": "033a99",
    "packs": [
     "figs_lec_photo10.js"
    ]
@@ -715,9 +715,9 @@ window.__LEC_MANIFEST={
    "title": "Image artifacts 2",
    "secs": 18,
    "quiz": 26,
-   "recall": 8,
-   "bytes": 121482,
-   "h": "c51409",
+   "recall": 19,
+   "bytes": 132229,
+   "h": "cfe7b9",
    "packs": [
     "figs_lec_photo12.js",
     "figs_lec_photo12_2.js",
@@ -1033,9 +1033,9 @@ window.__LEC_MANIFEST={
    "title": "Introduction to MRI physics",
    "secs": 4,
    "quiz": 10,
-   "recall": 4,
-   "bytes": 43282,
-   "h": "198cf3",
+   "recall": 8,
+   "bytes": 44739,
+   "h": "f00ba9",
    "rejected": [
     "mri1g_align.webp",
     "mri1g_precess.webp",
@@ -1051,8 +1051,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 10,
    "recall": 8,
-   "bytes": 96717,
-   "h": "cb9fe4",
+   "bytes": 94437,
+   "h": "98ed68",
    "packs": [
     "figs_lec_mri2.js"
    ]
