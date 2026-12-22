@@ -1186,6 +1186,15 @@ html[data-theme="day"] .hrow .setbtn{background:rgba(76,29,149,.08);border-color
 html[data-theme="night"] .setnav{background:#241a4d;color:#ddd6fe;border-color:rgba(139,92,246,.48)}
 .setnav:active{filter:brightness(.96)}
 .setfoot{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.fcard{position:relative;padding-top:44px}
+.fbar{position:absolute;top:8px;left:8px;right:8px;display:flex;align-items:center;justify-content:space-between}
+.fback,.fgear{width:34px;height:34px;border-radius:50%;border:1px solid rgba(124,58,237,.28);background:rgba(124,58,237,.08);color:#5b21b6;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.fback svg,.fgear svg{width:18px;height:18px}
+html[data-theme="night"] .fback,html[data-theme="night"] .fgear{background:rgba(139,92,246,.18);border-color:rgba(196,181,253,.35);color:#ddd6fe}
+.fback:active,.fgear:active{filter:brightness(.94)}
+.hrow .setbtn.pfp{overflow:hidden;padding:0}
+.hrow .setbtn.pfp svg{width:17px;height:17px;opacity:.9}
+
 .settap{cursor:pointer}
 .setdiv{width:1px;height:26px;background:rgba(124,58,237,.28);margin:0 10px}
 html[data-theme="night"] .setdiv{background:rgba(196,181,253,.35)}
@@ -1499,7 +1508,7 @@ function verHtml(){var v=verText();if(!v)return '';
    }
   }catch(e){}
  }).catch(function(){});})();
-function headerHome(){ try{hdr.removeAttribute("data-subj");document.body.removeAttribute("data-subj")}catch(e){} hdr.innerHTML=`<div class="hrow"><h1>My 3go</h1><button class="setbtn" type="button" onclick="window.__settingsOpen()" aria-label="الإعدادات">${ic('gear')}</button></div><p>${verHtml()}Semester 1 · Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span></p>`; }
+function headerHome(){ try{hdr.removeAttribute("data-subj");document.body.removeAttribute("data-subj")}catch(e){} hdr.innerHTML=`<div class="hrow"><h1>My 3go</h1><button class="setbtn pfp" type="button" onclick="window.__profileScreen()" aria-label="البروفايل">${window.__pfAvatar?window.__pfAvatar():ic('cards')}</button></div><p>${verHtml()}Semester 1 · Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span></p>`; }
 function headerSubj(sid){ const d=DATA[sid]; const subj=sid.replace(/\d+$/,''); try{hdr.setAttribute("data-subj",subj);document.body.setAttribute("data-subj",subj)}catch(e){} const nsec=(d.sections||[]).length, nsl=Number(d.slides)>0?Number(d.slides):nsec; hdr.innerHTML=`<button class="back" onclick="goSubj('${subj}')">&#8592; Lectures</button><div class="hrow"><h1>${d.name}</h1></div><p style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0"><span style="min-width:0;overflow-wrap:anywhere">${d.lec}</span><span dir="rtl" class="hchip" style="flex:0 0 auto;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap">${nsl} سلايد · ${nsec} سكشن</span></p>`; }
 
 window.__BUILD=window.__BUILD||null;
@@ -1589,6 +1598,7 @@ function shFb(t){const a=document.createElement("textarea");a.value=t;a.style.cs
    so an icon takes the colour and size of the slot it sits in. No emoji stands in for an icon. ---- */
 const ICV=function(inner,extra){return '<svg class="ic '+(extra||'')+'" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg>'};
 const IC={
+ back:function(){return ICV('<path d="M9 5l7 7-7 7"/>')},
  gear:function(){return '<svg class="ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'},
  lock:function(){return ICV('<rect x="4.6" y="10.4" width="14.8" height="9.9" rx="2.6"/><path d="M8.1 10.4V7.7a3.9 3.9 0 0 1 7.8 0v2.7"/><circle cx="12" cy="14.6" r="1.35" fill="currentColor" stroke="none"/><path d="M12 15.7v2.1"/>')},
  unlock:function(){return ICV('<rect x="4.6" y="10.4" width="14.8" height="9.9" rx="2.6"/><path d="M8.1 10.4V7.7a3.9 3.9 0 0 1 7.4-1.6"/><circle cx="12" cy="14.6" r="1.35" fill="currentColor" stroke="none"/><path d="M12 15.7v2.1"/>')},
@@ -3677,14 +3687,14 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
     +'<button class="setx" onclick="event.stopPropagation();window.__examDel(\''+it.s+'\')" aria-label="شيل">'+ic('cross')+'</button></div></div>';
   }
   if(!L.length)rows+='<div class="setrow"><div><div class="sd">مفيش مواد في وضع الامتحان. أي مادة مش في القائمة دي بتفتح بالترتيب العادي.</div></div></div>';
-  ovOpen("exov2",'<h3>'+ic('lock')+' وضع الامتحان</h3>'+rows+'<div class="setfoot"><button class="fb" onclick="ovClose(\'exov2\')">تمام</button></div>');
+  ovOpen("exov2",'<h3>'+ic('lock')+' وضع الامتحان</h3>'+rows+'<div class="fbar"><button class="fback" onclick="ovClose(\'exov2\')" aria-label="رجوع">'+ic('back')+'</button></div>');
  };
  window.__examAddPick=function(){
   var keys=Object.keys(SUBJECTS||{}),have={},L=window.__examList();
   for(var i=0;i<L.length;i++)have[L[i].s]=1;
   var h='<h3>'+ic('clipboard')+' إضافة مادة</h3>';
   for(var j=0;j<keys.length;j++){var k=keys[j];if(have[k])continue;h+='<button class="setnav" onclick="window.__examAdd(\''+k+'\')"><span>'+((SUBJECTS[k]&&SUBJECTS[k].name)||k)+'</span><span class="sd" style="margin:0">أضف</span></button>'}
-  h+='<div class="setfoot"><button class="fb" style="background:#64748b" onclick="ovClose(\'exov3\')">قفل</button></div>';
+  h+='<div class="fbar"><button class="fback" onclick="ovClose(\'exov3\')" aria-label="رجوع">'+ic('back')+'</button></div>';
   ovOpen("exov3",h);
  };
  window.__vibOn=function(){try{return localStorage.getItem("my3go.vib")!=="0"}catch(e){return true}};
@@ -3695,7 +3705,7 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   ovOpen("pomoov",'<h3>'+ic('tomato')+' البومودورو</h3><p class="small" dir="rtl">نفس القيم اللي الفقاعة العايمة بتقرأها، فالتغيير بيسري على الجلسة الجديدة.</p>'
    +row('مدة الشغل (دقيقة)','pmF',c.focus,5,90)+row('مدة الراحة (دقيقة)','pmS',c.short,1,30)+row('عدد الجلسات','pmR',c.rounds,1,12)
    +'<div id="pmMsg" class="sd" style="text-align:center;margin-top:6px"></div>'
-   +'<div class="setfoot"><button class="fb" onclick="(function(){var r=window.__pomoCfgSet(document.getElementById(\'pmF\').value,document.getElementById(\'pmS\').value,document.getElementById(\'pmR\').value);document.getElementById(\'pmMsg\').textContent=\'اتحفظ · \'+r.focus+\' / \'+r.short+\' / \'+r.rounds})()">حفظ</button><button class="fb" style="background:#64748b" onclick="ovClose(\'pomoov\')">قفل</button></div>');
+   +'<div class="setfoot"><button class="fb" onclick="(function(){var r=window.__pomoCfgSet(document.getElementById(\'pmF\').value,document.getElementById(\'pmS\').value,document.getElementById(\'pmR\').value);document.getElementById(\'pmMsg\').textContent=\'اتحفظ · \'+r.focus+\' / \'+r.short+\' / \'+r.rounds})()">حفظ</button></div>');
  };
  function backupText(){
   var out={app:"my-3go",kind:"backup",at:new Date().toISOString(),build:(window.__STAMP||""),store:{},local:{}};
@@ -3708,7 +3718,7 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
    +'<button class="setnav" onclick="window.__exportBackup()"><span>'+ic('upload')+' صدّر نسخة</span><span class="sd" style="margin:0">ملف JSON</span></button>'
    +'<label class="setnav" style="margin-top:9px;cursor:pointer"><span>'+ic('refresh')+' ارجع من ملف</span><span class="sd" style="margin:0">اختار النسخة</span><input type="file" accept=".json,application/json" style="display:none" onchange="window.__restoreFile(this)"></label>'
    +'<div id="dataMsg" class="sd" style="text-align:center;margin-top:8px"></div>'
-   +'<div class="setfoot"><button class="fb" style="background:#64748b" onclick="ovClose(\'dataov\')">قفل</button></div>');
+   +'<div class="fbar"><button class="fback" onclick="ovClose(\'dataov\')" aria-label="رجوع">'+ic('back')+'</button></div>');
  };
  window.__exportBackup=function(){
   var body=backupText(),name="my3go-backup-"+dkey()+".json",m=document.getElementById("dataMsg");
@@ -3730,19 +3740,21 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   };
   r.readAsText(f);
  };
+ window.__pfGet=function(){try{return JSON.parse(localStorage.getItem("my3go.profile")||"{}")}catch(e){return {}}};
+ window.__pfAvatar=function(){var p=window.__pfGet();if(p.pic)return '<img src="'+p.pic+'" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block">';return ic('cards')};
  window.__profileScreen=function(){
   var p={};try{p=JSON.parse(localStorage.getItem("my3go.profile")||"{}")}catch(e){}
   var done=0;try{var L=lids();L.forEach(function(l){if(window.lecDone(l))done++})}catch(e){}
   var boss=0;try{boss=(window.bossStat?window.bossStat().n:0)}catch(e){}
   var streak=0;try{streak=(S.streak||0)}catch(e){}
   var pic=p.pic?'<img src="'+p.pic+'" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 10px">':'<div style="width:96px;height:96px;border-radius:50%;background:rgba(124,58,237,.15);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;color:#7c3aed">'+ic('cards')+'</div>';
-  ovOpen("profov",'<h3>'+ic('cards')+' البروفايل</h3>'+pic
+  ovOpen("profov",'<div class="fbar"><button class="fgear" onclick="ovClose(\'profov\');window.__settingsOpen()" aria-label="الإعدادات">'+ic('gear')+'</button><button class="fback" onclick="ovClose(\'profov\')" aria-label="رجوع">'+ic('back')+'</button></div>'+pic
    +'<label class="setnav" style="justify-content:center;cursor:pointer"><span>اختار صورة</span><input type="file" accept="image/*" style="display:none" onchange="window.__profilePic(this)"></label>'
    +'<div class="setrow"><div><div class="sl">الاسم</div></div><div class="sv"><input id="pfN" type="text" value="'+(p.name||"").replace(/"/g,"&quot;")+'" placeholder="اسمك" style="font:700 14px/1 inherit;padding:9px 10px;border-radius:12px;border:1px solid rgba(124,58,237,.35);background:transparent;color:inherit;width:170px;text-align:right"></div></div>'
    +'<div class="setrow"><div><div class="sl">محاضرات خلصتها</div></div><div class="sv"><b>'+done+'</b></div></div>'
    +'<div class="setrow"><div><div class="sl">البوس</div><div class="sd">أخطاء مسجّلة</div></div><div class="sv"><b>'+boss+'</b></div></div>'
    +'<div class="setrow"><div><div class="sl">ستريك الأيام</div></div><div class="sv"><b>'+streak+'</b></div></div>'
-   +'<div class="setfoot"><button class="fb" onclick="window.__profileSave()">حفظ</button><button class="fb" style="background:#64748b" onclick="ovClose(\'profov\')">قفل</button></div>');
+   +'<div class="setfoot"><button class="fb" onclick="window.__profileSave()">حفظ</button></div>');
  };
  window.__profileSave=function(){
   var p={};try{p=JSON.parse(localStorage.getItem("my3go.profile")||"{}")}catch(e){}
@@ -3780,8 +3792,7 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
    +'<div class="setrow settap" onclick="window.__pomoScreen()"><div><div class="sl">البومودورو</div><div class="sd">مدة الشغل · الراحة · عدد الجلسات</div></div><div class="sv"><span class="sd" style="margin:0;direction:ltr">'+pc.focus+' / '+pc.short+' / '+pc.rounds+'</span></div></div>'
    +'<div class="setrow"><div><div class="sl">الاهتزاز</div><div class="sd">'+(window.__vibOn&&window.__vibOn()?"شغّال":"مقفول")+'</div></div><div class="sv">'+swVib+'</div></div>'
    +'<button class="setnav" onclick="window.__dataScreen()"><span>'+ic('upload')+' البيانات · نسخة واسترجاع</span><span class="sd" style="margin:0">صدّر أو ارجع من ملف</span></button>'
-   +'<button class="setnav" onclick="window.__profileScreen()"><span>'+ic('cards')+' البروفايل</span><span class="sd" style="margin:0">صورة واسم وتقدمك</span></button>'
-  ovOpen("setov",h+'<div class="setfoot"><button class="fb" style="background:#64748b" onclick="ovClose(\'setov\')">قفل</button></div>');
+  ovOpen("setov",'<div class="fbar"><button class="fback" onclick="ovClose(\'setov\')" aria-label="رجوع">'+ic('back')+'</button></div>'+h);
  };
 })();
 /*END*/
@@ -3851,7 +3862,7 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   const cards=L.map(function(lid){const dn=window.lecDone(lid),m=/^([a-z]+)(\d+)$/.exec(lid),sj=SUBJECTS[m[1]]?(SUBJECTS[m[1]].short||m[1]):m[1];if(dn)n++;
    return `<button class="dxc ${dn?"on":"off"}" ${dn?`onclick="dexCard('${lid}')"`:""}><span class="dxi">${dn?ic("check"):ic("lock")}</span><b>${sj} ${m[2]}</b><small>${dn?T[lid].length+" كلمات":"خلّص المحاضرة"}</small></button>`}).join("");
   const c=S.chest,w=c?Object.keys(c.got).filter(k=>GLOS[k]).length:0;
-  ovOpen("dexov",`<h3>${ic('dna')} Radi-dex</h3><div style="font-size:14px;color:var(--muted);margin-bottom:8px">كارت لكل محاضرة بتخلصها · ${n} من ${L.length} · كلمات الصندوق: ${w}</div><div class="dxg">${cards}</div><button class="fb" onclick="ovClose('dexov')">قفل</button>`);
+  ovOpen("dexov",`<h3>${ic('dna')} Radi-dex</h3><div style="font-size:14px;color:var(--muted);margin-bottom:8px">كارت لكل محاضرة بتخلصها · ${n} من ${L.length} · كلمات الصندوق: ${w}</div><div class="dxg">${cards}</div><button class="fb" onclick="ovClose('dexov')" aria-label="رجوع">'+ic('back')+'</button>`);
  };
  window.dexCard=function(lid){const T=termsFor()[lid],d=DATA[lid];
   ovOpen("dexov",`<h3>${ic('dna')} ${d.name}</h3><div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;direction:ltr">${d.lec}</div>${T.map(k=>`<div class="dxt"><b style="direction:ltr;display:block">${k}</b>${GLOS[k][0]}<small style="display:block;direction:ltr;color:var(--muted)">${GLOS[k][1]||""}</small></div>`).join("")||"مافيش كلمات"}<button class="fb" onclick="dexOpen()">رجوع</button>`)};
@@ -3880,7 +3891,7 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   const bs=[...document.querySelectorAll("#weakov .opt")];bs.forEach((b,j)=>{b.disabled=true;if(j===it.a)b.classList.add("ok");else if(j===i)b.classList.add("bad")});
   setTimeout(function(){if(!W)return;W.lock=false;W.k++;show()},ok?550:1300)};
  function fin(){clearInterval(tmr);const w=W;W=null;if(!w)return;const n=w.k;
-  ovOpen("weakov",`<h3>⏱️ خلصت</h3><div class="big">${w.c}/${w.q.length}</div><div style="color:var(--muted);font-size:12.5px">جاوبت ${n} سؤال${w.c===w.q.length?" · كلهم صح":""}</div>${w.miss.length?`<div style="text-align:right;margin-top:10px;font-weight:700">اللي غلطت فيه:</div>`+w.miss.map(it=>`<div class="dxt" style="direction:ltr;text-align:left">${it.q}<br><b>${ic('check')} ${it.o[it.a]}</b></div>`).join(""):""}<button class="fb" onclick="weakStart()">كمان مرة</button> <button class="fb" style="background:#64748b" onclick="ovClose('weakov')">قفل</button>`)}
+  ovOpen("weakov",`<h3>⏱️ خلصت</h3><div class="big">${w.c}/${w.q.length}</div><div style="color:var(--muted);font-size:12.5px">جاوبت ${n} سؤال${w.c===w.q.length?" · كلهم صح":""}</div>${w.miss.length?`<div style="text-align:right;margin-top:10px;font-weight:700">اللي غلطت فيه:</div>`+w.miss.map(it=>`<div class="dxt" style="direction:ltr;text-align:left">${it.q}<br><b>${ic('check')} ${it.o[it.a]}</b></div>`).join(""):""}<button class="fb" onclick="weakStart()">كمان مرة</button> <button class="fb" style="background:#64748b" onclick="ovClose('weakov')" aria-label="رجوع">'+ic('back')+'</button>`)}
  window.weakStart=function(){const p=pick();if(!p.q.length)return;
   W={q:p.q,k:0,c:0,miss:[],lock:false,end:Date.now()+60000};clearInterval(tmr);tmr=setInterval(tick,250);
   const note=p.fill?`<div style="font-size:12.5px;color:var(--muted);margin:8px 0">عندك ${p.weak} سؤال ضعيف متسجل. كملنا ${p.fill} من أسئلة عشوائية.</div>`:`<div style="font-size:12.5px;color:var(--muted);margin:8px 0">10 أسئلة من أضعف أسئلتك.</div>`;
@@ -3902,7 +3913,7 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
    d.titles.forEach(function(t,i){const lid=sj+(i+1);if(!DATA[lid]){cells+=`<span class="hcell" class="hcell" style="opacity:.5">${i+1}</span>`;return}
     const s=stat(lid);if(window.lecLocked(lid)){cells+=`<span class="hcell" style="background:#e2e8f0;opacity:.6">${ic("lock")}</span>`;return}cells+=`<button class="hcell" style="background:${col(s)}" onclick="ovClose('heatov');goLec('${lid}')" aria-label="${d.short} ${i+1}">${i+1}</button>`});
    rows+=`<div class="hrow2"><b>${d.short||sj}</b><div class="hcells">${cells}</div></div>`});
-  ovOpen("heatov",`<h3>${ic('heat')} خريطة قوتك</h3><div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">اللون من إجاباتك المسجلة في الدكتور والأسئلة: أخضر = بتجاوب صح، أحمر = بتغلط، رمادي = لسّا مافيش إجابات. دوس على رقم يفتح المحاضرة.</div>${rows}<div style="display:flex;gap:8px;justify-content:center;font-size:11px;margin-top:10px"><span class="hcell sm" style="background:#e2e8f0"></span>مفيش <span class="hcell sm" style="background:hsl(0,70%,66%)"></span>ضعيف <span class="hcell sm" style="background:hsl(60,70%,66%)"></span>نص نص <span class="hcell sm" style="background:hsl(120,70%,62%)"></span>جوي</div><button class="fb" onclick="ovClose('heatov')">قفل</button>`)};
+  ovOpen("heatov",`<h3>${ic('heat')} خريطة قوتك</h3><div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">اللون من إجاباتك المسجلة في الدكتور والأسئلة: أخضر = بتجاوب صح، أحمر = بتغلط، رمادي = لسّا مافيش إجابات. دوس على رقم يفتح المحاضرة.</div>${rows}<div style="display:flex;gap:8px;justify-content:center;font-size:11px;margin-top:10px"><span class="hcell sm" style="background:#e2e8f0"></span>مفيش <span class="hcell sm" style="background:hsl(0,70%,66%)"></span>ضعيف <span class="hcell sm" style="background:hsl(60,70%,66%)"></span>نص نص <span class="hcell sm" style="background:hsl(120,70%,62%)"></span>جوي</div><button class="fb" onclick="ovClose('heatov')" aria-label="رجوع">'+ic('back')+'</button>`)};
 })();
 /*END*/
 
