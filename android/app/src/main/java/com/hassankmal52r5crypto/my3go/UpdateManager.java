@@ -471,7 +471,7 @@ public final class UpdateManager {
                     // already here from an earlier attempt: keep it, count it, do not fetch it
                     got[0] += pre == null ? 0 : pre.optLong("bytes", 0);
                     if (tb > 0) {
-                        post(listener, STATE_DOWNLOADING, (int) Math.min(99, got[0] * 100 / tb), null);
+                        post(listener, STATE_DOWNLOADING, pct(got[0], tb, i, total), null);
                     }
                     continue;
                 }
@@ -491,8 +491,7 @@ public final class UpdateManager {
                             @Override
                             public void on(long read) {
                                 got[0] = fileBase + read;
-                                int pc = (int) Math.min(99, got[0] * 100 / tb);
-                                post(listener, STATE_DOWNLOADING, pc, null);
+                                post(listener, STATE_DOWNLOADING, pct(got[0], tb, i, total), null);
                             }
                         } : null);
                         if (!ok) {
@@ -511,7 +510,7 @@ public final class UpdateManager {
                 if (want.length() > 0 && !want.equals(sha1(out))) {
                     throw new Exception(rel + ": wrong bytes");
                 }
-                post(listener, STATE_DOWNLOADING, (i + 1) * 100 / total, null);
+                post(listener, STATE_DOWNLOADING, pct(got[0], tb, i + 1, total), null);
             }
             // the stage carries the manifest it was fetched against, so the next check diffs cleanly
             FileOutputStream out = new FileOutputStream(new File(staged, "MANIFEST.json"));
@@ -688,6 +687,15 @@ public final class UpdateManager {
                 c.disconnect();
             }
         }
+    }
+
+    /* One number on the bar, never two scales fighting: bytes tell the truth about time, files tell
+       the truth about how much is left to fetch. Take the further of the two, and hold 99 for the
+       release, so the bar can neither sit at 1% while small files go by nor jump backwards. */
+    private static int pct(long gotBytes, long totalBytes, int filesDone, int filesTotal) {
+        int byBytes = totalBytes > 0 ? (int) Math.min(99, gotBytes * 100 / totalBytes) : 0;
+        int byFiles = filesTotal > 0 ? (int) Math.min(99, filesDone * 100 / filesTotal) : 0;
+        return Math.max(byBytes, byFiles);
     }
 
     private static String sha1(File f) {

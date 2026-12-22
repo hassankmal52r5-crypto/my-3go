@@ -1342,17 +1342,14 @@ var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</scrip
    if(g&&!g.__off){g.__off=1;g.className="out";
     setTimeout(function(){if(g.parentNode)g.parentNode.removeChild(g)},380)}}catch(e){}
  }
+ var VERSE_MS=10000, HARD_MS=25000;
  function tick(){
   if(out)return;
   var b=document.getElementById("boot");if(!b||b.__off){out=1;return}
-  if(window.__bootBusy&&!window.__bootShown){
-   /* a download is running: the verse stays while bytes are moving, and lets go the moment it
-      stops reporting or runs long, so a dead connection can never hold him out */
-   var last=window.__bootLastP||t0;
-   if(Date.now()-last<10000&&Date.now()-t0<90000){setTimeout(tick,250);return}
-  }
-  if(window.__appPainted)return lift();
-  if(Date.now()-t0>=12000)return lift();
+  var el=Date.now()-t0;
+  /* the verse is read for ten seconds on every launch, update or not, nothing shortens it */
+  if(window.__appPainted&&el>=VERSE_MS)return lift();
+  if(el>=HARD_MS)return lift();   /* and it can never hold him out of a painted app for ever */
   setTimeout(tick,250);
  }
  setTimeout(tick,250);
@@ -2606,6 +2603,8 @@ window.__bootFail=function(msg){try{window.__bootBusy=0;window.__bootShown=1}cat
  bt.onclick=function(e){e.preventDefault();e.stopPropagation();window.__bootRelease()};
 }catch(e){}};
 function bootOff(){var b=document.getElementById("boot");if(!b||b.__off)return;
+ /* the ten seconds belong to the verse: the app may be ready behind it, and it waits */
+ try{if(Date.now()-(window.__BOOT0||0)<10000)return}catch(e){}
  if(window.__bootBusy&&!window.__bootShown)return;
  if(!window.__bootReady)return;
  /* two conditions, in either order: the app has a screen behind this one, and he has finished
