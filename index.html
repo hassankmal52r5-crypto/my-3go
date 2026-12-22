@@ -914,8 +914,12 @@ body[data-subj="np"] .langbtn .knob{color:#0b1020}
 .card.sec .blk{margin:6px 0 10px}
 .blk .arb ul{padding-right:20px;padding-left:0}
 .note{background:#fef3c7;border-radius:14px;padding:10px 12px;font-size:14px}
-.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}.tbl th,.tbl td{border:1px solid #dcd9f5;padding:4px 5px;text-align:left}
-.tbl th:first-child,.tbl td:first-child{width:1%;white-space:nowrap}.tbl th{background:#ebe9ff}
+/* A table carries no colour of its own: it reads three tokens, and the theme is the only place those
+   are set. The literal colours that used to sit here are why the first lecture of each subject read
+   correctly at night and every other one did not. */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0;background:var(--tbl-bg);color:var(--tbl-ink)}
+.tbl th,.tbl td{border:1px solid var(--tbl-line);padding:4px 5px;text-align:left;color:var(--tbl-ink)}
+.tbl th:first-child,.tbl td:first-child{width:1%;white-space:nowrap}.tbl th{background:var(--tbl-head)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
 .termdef{background:#eef2ff;border-radius:14px;padding:10px 12px;font-size:14px;margin-top:8px;border-right:3px solid var(--purple);width:100%}
@@ -1001,8 +1005,8 @@ table.artbl,table.tbl{border-radius:14px;overflow:hidden}
 /* night mode: the lecture tables carry an inline color:#1e1b4b, right on the light card and
    invisible on the night card. The header cells keep the dark text: their own background is
    the yellow one. */
-[data-theme="night"] .artbl,[data-theme="night"] .artbl td,[data-theme="night"] table.tbl,[data-theme="night"] table.tbl td,[data-theme="night"] table.slidetbl,[data-theme="night"] table.slidetbl td{color:#e9e6fb !important}
-[data-theme="night"] .artbl th,[data-theme="night"] table.tbl th,[data-theme="night"] table.slidetbl th{color:#1e1b4b !important}
+[data-theme="night"] .artbl,[data-theme="night"] .artbl td,[data-theme="night"] table.tbl,[data-theme="night"] table.tbl td,[data-theme="night"] table.slidetbl,[data-theme="night"] table.slidetbl td{color:var(--tbl-ink) !important}
+[data-theme="night"] .artbl th,[data-theme="night"] table.tbl th,[data-theme="night"] table.slidetbl th{color:var(--tbl-head-ink) !important}
 /* a card that ships a separate drawing per language: one shown at a time, same toggle */
 .fig-ar{display:none}.show-ar .fig-en{display:none}.show-ar .fig-ar{display:block}
 .blk .arb:empty{display:none}.show-ar .lblov .lbl-en{display:none}.show-ar .lblov .lbl-ar{display:inline}
@@ -1193,6 +1197,34 @@ html[data-theme="night"] .setnav:active{background:#2c2158}
 html[data-theme="night"] .setrow input,html[data-theme="night"] .setnav input{background:#120e26;color:#e8e3ff;border-color:rgba(139,92,246,.55)}
 html[data-theme="day"] .setrow input,html[data-theme="day"] .setnav input{background:#fff;color:#2b2350;border-color:rgba(124,58,237,.28)}
 .pfimg{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+
+:root{--tbl-bg:transparent;--tbl-head:#ebe9ff;--tbl-head-ink:#1e1b4b;--tbl-line:#dcd9f5;--tbl-ink:#1f2937;--tbl-card:#fff;--tbl-ttl:#3b2a6b;--tbl-ttl-bg:#f7f5ff;--tbl-alt:#f8f6ff;--callout-bg:#fffbeb;--callout-ink:#78350f}
+html[data-theme="night"]{--tbl-bg:transparent;--tbl-head-ink:#f3eeff;--tbl-head:rgba(124,58,237,.26);--tbl-line:rgba(196,181,253,.34);--tbl-ink:#e8e3ff;--tbl-card:#1b1533;--tbl-ttl:#f3eeff;--tbl-ttl-bg:rgba(124,58,237,.22);--tbl-alt:rgba(255,255,255,.055);--callout-bg:rgba(255,255,255,.06);--callout-ink:#e8e3ff}
+/* ---- tables and callouts, at the token level, in night ----
+
+   The bug he kept seeing was fixed card by card before, so the first lecture of each subject read
+   correctly and the rest did not. The light surfaces were not the theme's: .tbl th carried a literal
+   #ebe9ff, .tbl td a literal border, and a handful of callout boxes carried their own cream fill in
+   an inline style. Nothing in the theme could reach them.
+
+   These rules sit on the table classes and on the inline light fills themselves, so every table in
+   every lecture inherits them and a table added next month cannot miss them. !important is deliberate
+   here: it has to beat a literal colour written into the element. */
+html[data-theme="night"] table.tbl,html[data-theme="night"] table.artbl,html[data-theme="night"] table.slidetbl{background:transparent!important;color:#e8e3ff!important;border-color:rgba(196,181,253,.28)!important}
+html[data-theme="night"] table.tbl th,html[data-theme="night"] table.artbl th,html[data-theme="night"] table.slidetbl th{background:var(--tbl-head)!important;color:var(--tbl-head-ink)!important;border-color:rgba(196,181,253,.38)!important}
+html[data-theme="night"] table.tbl td,html[data-theme="night"] table.artbl td,html[data-theme="night"] table.slidetbl td{background:transparent!important;color:#e8e3ff!important;border-color:rgba(196,181,253,.28)!important}
+html[data-theme="night"] table.tbl tr,html[data-theme="night"] table.artbl tr,html[data-theme="night"] table.slidetbl tr{background:transparent!important;color:#e8e3ff!important}
+html[data-theme="night"] table.tbl tr:nth-child(even) td,html[data-theme="night"] table.artbl tr:nth-child(even) td,html[data-theme="night"] table.slidetbl tr:nth-child(even) td{background:rgba(255,255,255,.055)!important}
+html[data-theme="night"] table.tbl tbody,html[data-theme="night"] table.artbl tbody,html[data-theme="night"] table.slidetbl tbody{background:transparent!important}
+/* any container that carries its own light fill: a callout, a note box, a table cell, whatever the
+   next lecture adds. The fill becomes the night surface and the text the night ink. */
+html[data-theme="night"] [style*="background:#fff"],html[data-theme="night"] [style*="background: #fff"],
+html[data-theme="night"] [style*="background:#f8f"],html[data-theme="night"] [style*="background:#fef"],
+html[data-theme="night"] [style*="background:#fffbeb"],html[data-theme="night"] [style*="background:#fff7ed"],
+html[data-theme="night"] [style*="background:#f5f3ff"],html[data-theme="night"] [style*="background:#eef2ff"],
+html[data-theme="night"] [style*="background-color:#fff"],html[data-theme="night"] [style*="background-color: #fff"],
+html[data-theme="night"] [style*="background:white"],html[data-theme="night"] [style*="background: white"]{
+ background:rgba(255,255,255,.06)!important;color:#e8e3ff!important;border-color:rgba(196,181,253,.28)!important}
 .pfblocks{margin-top:6px}
 .pfblocks .card.subj{width:100%;margin:8px 0 0;text-align:right;cursor:default}
 .pfblocks .card.subj .stxt h2{font-size:14px}
@@ -1494,7 +1526,7 @@ html[data-theme="day"] .dxc.off small{color:#4b5563}
 </body>
 </html>
 
-<script src="figs2.js?v=78" defer></script><script src="extra.js?v=75" defer></script><script src="tables.js?v=8" defer></script><script src="tapfig.js?v=9" defer></script><script src="tap.js?v=1" defer></script><script src="figload.js?v=5" defer></script><script src="figgen.js?v=1" defer></script><script src="notes-unified.js?v=34" defer></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=1" defer></script><script src="figcaps.js?v=1" defer></script><script src="export-progress.js?v=2" defer></script><script src="planfix.js?v=7" defer></script><script src="planv5.js?v=3" defer></script><script src="gate.js?v=1" defer></script>
+<script src="figs2.js?v=78" defer></script><script src="extra.js?v=75" defer></script><script src="tables.js?v=9" defer></script><script src="tapfig.js?v=9" defer></script><script src="tap.js?v=1" defer></script><script src="figload.js?v=5" defer></script><script src="figgen.js?v=1" defer></script><script src="notes-unified.js?v=34" defer></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=1" defer></script><script src="figcaps.js?v=1" defer></script><script src="export-progress.js?v=2" defer></script><script src="planfix.js?v=7" defer></script><script src="planv5.js?v=3" defer></script><script src="gate.js?v=1" defer></script>
 <script src="review.js?v=5" defer></script>
 <script src="cumul.js?v=3" defer></script>
 <script src="newmodes.js?v=3" defer></script>

@@ -9,7 +9,7 @@
  },
  "app-features.js": {
   "v": "9",
-  "sha256": "e32c8ecb50d7e1ef1ddac2c38bbfa85d716d40dc7d1c7a64de0fbbb5d931584b"
+  "sha256": "fe2b34265fa271942d69de8ae37cc829f4d3a74dc9560412b98255782603f769"
  },
  "appextras.js": {
   "v": "9",
@@ -92,8 +92,8 @@
   "sha256": "d35e4e1c5927c734c6d7d0ae73a574794c5aff4467302bb9824b5a70964d869b"
  },
  "tables.js": {
-  "v": "8",
-  "sha256": "3247bc06f8dadf091a205292cd2665dc4cd79b6948e8b36aeaecc03b7aa1e926"
+  "v": "9",
+  "sha256": "d17d754ad1f4fb376aa5a54da1a2d394582ad6525d1a65c406941bd5dceb58d9"
  },
  "tap.js": {
   "v": "1",
