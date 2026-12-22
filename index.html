@@ -1446,7 +1446,7 @@ var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</scrip
 <script src="app-features.js?v=10"></script>
 <script src="bossdef.js?v=1"></script>
 <script src="figs.js?v=2" defer></script>
-<script src="stickers.js" defer></script><script>/* The 2.6 MB of celebration stickers used to be two script tags, so every cold open downloaded and
+<script type="text/plain" data-later="stickers.js"></script><script>/* The 2.6 MB of celebration stickers used to be two script tags, so every cold open downloaded and
  parsed them before the app was usable, for something only a right answer ever shows. They now
  load once, after the app is up or the first time a sticker is asked for; until then stkAny()
  falls back to the small sticker set in stickers.js, so nothing waits on them. */
@@ -1531,11 +1531,46 @@ html[data-theme="day"] .dxc.off .dxi{opacity:.40}
 html[data-theme="night"] .dxc.off .dxi{opacity:.45}
 html[data-theme="day"] .dxc.off small{color:#4b5563}
 </style>
+<script id="m3go-later">
+/* Six files that are heavy and are never read by the subject list: the sticker set, the review
+   sheets, the extra question lines, the notes tab's helpers, the plan and the progress export. They
+   used to be requested at the same instant as app-core.js, so on a slow connection app-core - the
+   one file the first screen waits for - spent its download sharing the connection with ~480 KB of
+   data that nothing on that screen reads.
+   They are now asked for the moment the app has drawn its first screen, in the same order. The boot
+   screen holds for ten seconds by design, so every one of them is in place long before he can touch
+   anything.
+   The figure files (figs.js, figs2.js, figload.js, figgen.js, tapfig.js) deliberately stay where
+   they are: they draw into a lecture, and anything that draws into a lecture has to be in place
+   before a lecture can be drawn.
+   async=false keeps the fetch parallel and the execution in document order, exactly as defer did.
+   The list is read inside start(), not above it: five of the six tags sit after this block in the
+   document, so a query taken at parse time would find only the sticker set and the other five would
+   never load at all.
+   The file list is unchanged: the service worker takes it from manifest.json, not from these tags. */
+(function(){
+ var started=0;
+ function start(){
+  if(started)return;started=1;
+  var q=[].slice.call(document.querySelectorAll("script[data-later]"));
+  for(var i=0;i<q.length;i++){
+   var s=document.createElement("script");
+   s.src=q[i].getAttribute("data-later");
+   s.async=false;
+   (document.head||document.documentElement).appendChild(s);
+  }
+ }
+ if(window.__appPainted)return start();
+ var iv=setInterval(function(){if(window.__appPainted){clearInterval(iv);start()}},40);
+ /* a screen that never paints must not cost him the rest of the app */
+ setTimeout(function(){clearInterval(iv);start()},4000);
+})();
+</script>
 </body>
 </html>
 
-<script src="figs2.js?v=78" defer></script><script src="extra.js?v=75" defer></script><script src="tables.js?v=9" defer></script><script src="tapfig.js?v=9" defer></script><script src="tap.js?v=1" defer></script><script src="figload.js?v=5" defer></script><script src="figgen.js?v=1" defer></script><script src="notes-unified.js?v=34" defer></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=1" defer></script><script src="figcaps.js?v=1" defer></script><script src="export-progress.js?v=2" defer></script><script src="planfix.js?v=7" defer></script><script src="planv5.js?v=3" defer></script><script src="gate.js?v=1" defer></script>
-<script src="review.js?v=5" defer></script>
+<script src="figs2.js?v=78" defer></script><script type="text/plain" data-later="extra.js?v=75"></script><script src="tables.js?v=9" defer></script><script src="tapfig.js?v=9" defer></script><script src="tap.js?v=1" defer></script><script src="figload.js?v=5" defer></script><script src="figgen.js?v=1" defer></script><script type="text/plain" data-later="notes-unified.js?v=34"></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=1" defer></script><script src="figcaps.js?v=1" defer></script><script type="text/plain" data-later="export-progress.js?v=2"></script><script src="planfix.js?v=7" defer></script><script type="text/plain" data-later="planv5.js?v=3"></script><script src="gate.js?v=1" defer></script>
+<script type="text/plain" data-later="review.js?v=5"></script>
 <script src="cumul.js?v=3" defer></script>
 <script src="newmodes.js?v=3" defer></script>
 <script src="rival-lines.js?v=1" defer></script><script src="rival.js?v=17" defer></script>
