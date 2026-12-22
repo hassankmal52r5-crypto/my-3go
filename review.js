@@ -1172,9 +1172,16 @@
     return h;
   }
 
+  var lastOpenLid = "", lastOpenAt = 0;
   function open(lid) {
     var sh = SHEETS[lid];
     if (!sh) return;
+    /* One tap, one sheet. A second dispatch of the same tap inside half a second is the same
+       finger: opening again would run close(), which steps back through the history entry the
+       first open just pushed, and the popstate then removes the sheet that was on screen. */
+    var now = Date.now();
+    if (lid === lastOpenLid && now - lastOpenAt < 500) return;
+    lastOpenLid = lid; lastOpenAt = now;
     style();
     close();
     var items = plan(sh);
@@ -1240,7 +1247,11 @@
     b.setAttribute("data-rv", lid);
     b.setAttribute("aria-label", "مراجعة المحاضرة");
     b.innerHTML = ICON + "<span>مراجعة</span>";
-    b.addEventListener("click", function (e) { e.stopPropagation(); e.preventDefault(); open(lid); });
+    /* The chip sits inside the card's own <button>, and on the phone that nesting is what made
+       the tap dead: the same tap can arrive twice (once at the chip, once as the button's own
+       activation). It now goes through the same inline path the streak flame on this card
+       already uses, which does reach a nested control, and open() ignores the second copy. */
+    b.setAttribute("onclick", "event.stopPropagation();event.preventDefault();window.__rvOpen('" + lid + "',event)");
     b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.stopPropagation(); e.preventDefault(); open(lid); } });
     return b;
   }
