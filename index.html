@@ -1529,7 +1529,7 @@ function home(){
      :ex.state==="today"?`امتحان النهاردة · ${ex.date}`
      :ex.state==="left"?`الامتحان كان ${ex.date}`
      :`مقفول · مفيش امتحان مسجّل`;
-   h+=`<button class="card subj subjc s-${subj}${lock?" exlock":""}" ${lock?`onclick="window.__examLocked('${subj}')"`:`onclick="goSubj('${subj}')"`}>
+   h+=`<button class="card subj subjc s-${subj}${lock?" exlock":""}" data-subj="${subj}" ${lock?`onclick="window.__examLocked('${subj}')"`:`onclick="goSubj('${subj}')"`}>
     <span class="stile">${ic(SUBJ_ICON[subj]||"cards")}${lock?`<span class="exlk">${ic('lock')}</span>`:""}</span><span class="stxt"><h2>${d.name||subj}</h2><div class="lec">${nT+(nT===1?" lecture":" lectures")}</div><div class="exline">${exLine}</div></span>
    </button>`;
   }catch(e){continue}

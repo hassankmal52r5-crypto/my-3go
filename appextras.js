@@ -13,9 +13,9 @@
       if (!app || app.querySelector('[data-mri]')) return;
       /* the manifest lists MRI now, so home() draws its own card: a second one shows the
          subject twice. Only draw this one when the page did not. */
-      var dup = false, cs = app.querySelectorAll('button.card.subj');
-      for (var q = 0; q < cs.length; q++) { var oc2 = cs[q].getAttribute('onclick') || '';
-        if (oc2.indexOf("goSubj('mri')") >= 0) { dup = true; break; } }
+      var dup = !!app.querySelector('button.card.subj[data-subj="mri"]'), cs = app.querySelectorAll('button.card.subj');
+      for (var q = 0; q < cs.length && !dup; q++) { var oc2 = cs[q].getAttribute('onclick') || '';
+        if (oc2.indexOf("goSubj('mri')") >= 0 || oc2.indexOf("__examLocked('mri')") >= 0) { dup = true; break; } }
       if (dup) return;
       var cards = app.querySelectorAll('button.card.subj');
       var anchor = null; for (var i = 0; i < cards.length; i++) { var oc = cards[i].getAttribute('onclick') || ''; if (oc.indexOf('goSubj(') >= 0) anchor = cards[i]; }
