@@ -1,5 +1,5 @@
 {
- "build": "2026-12-22T1425",
+ "build": "2026-12-22T1432",
  "files": [
   "index.html",
   "sw.js",
@@ -32,7 +32,7 @@
   "review.js",
   "cumul.js",
   "newmodes.js",
-  "fawzy-lines.js",
+  "rival-lines.js",
   "rival.js",
   "autopsy.js",
   "icon-192.png",

@@ -51,12 +51,18 @@ public final class Reminders {
         final String id;
         final String title;
         final String body;
+        final String face;
         final long at;
 
         Item(String id, String title, String body, long at) {
+            this(id, title, body, "", at);
+        }
+
+        Item(String id, String title, String body, String face, long at) {
             this.id = id;
             this.title = title == null ? "" : title;
             this.body = body == null ? "" : body;
+            this.face = face == null ? "" : face;
             this.at = at;
         }
 
@@ -69,7 +75,8 @@ public final class Reminders {
             if (id.length() == 0 || at <= 0L) {
                 return null;
             }
-            return new Item(id, o.optString("title", ""), o.optString("body", ""), at);
+            return new Item(id, o.optString("title", ""), o.optString("body", ""),
+                    o.optString("face", ""), at);
         }
 
         JSONObject json() {
@@ -78,6 +85,7 @@ public final class Reminders {
                 o.put("id", id);
                 o.put("title", title);
                 o.put("body", body);
+                o.put("face", face);
                 o.put("at", at);
             } catch (Throwable ignored) {
                 // a JSONObject that cannot take three strings and a long is not a thing
@@ -174,10 +182,14 @@ public final class Reminders {
 
     /** A reminder the page just made. Stored first, so a reboot the next second cannot lose it. */
     static boolean schedule(Context ctx, String id, String title, String body, long at) {
+        return schedule(ctx, id, title, body, "", at);
+    }
+
+    static boolean schedule(Context ctx, String id, String title, String body, String face, long at) {
         if (id == null || id.length() == 0 || at <= 0L) {
             return false;
         }
-        Item it = new Item(id, title, body, at);
+        Item it = new Item(id, title, body, face, at);
         put(ctx, it);
         arm(ctx, it);
         return true;
@@ -382,6 +394,33 @@ public final class Reminders {
         }
     }
 
+    /** A rival's face, bundled in assets, or null when the name is empty or the file is missing. */
+    private static android.graphics.Bitmap faceIcon(Context ctx, String name) {
+        if (name == null || name.length() == 0) {
+            return null;
+        }
+        if (!name.matches("[A-Za-z0-9._-]+")) {
+            return null;
+        }
+        java.io.InputStream in = null;
+        try {
+            in = ctx.getAssets().open("rival-faces/" + name);
+            return android.graphics.BitmapFactory.decodeStream(in);
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            try { if (in != null) in.close(); } catch (Throwable ignored) { }
+        }
+    }
+
+    /** The absence chain is one notification, not forty-eight: each fire replaces the one before. */
+    private static int notifyId(String id) {
+        if (id != null && id.startsWith("rv-idle-")) {
+            return 0x5A17E1;
+        }
+        return requestCode(id);
+    }
+
     /** Shows the reminder. Returns false when the phone would not let it through. */
     static boolean post(Context ctx, Item it) {
         if (it == null) {
@@ -405,7 +444,10 @@ public final class Reminders {
                     .setCategory(Notification.CATEGORY_REMINDER)
                     .setContentIntent(openIntent(ctx, it.id));
             // the app's face on the right; without it that side of the notification is empty
-            android.graphics.Bitmap face = appIcon(ctx);
+            android.graphics.Bitmap face = faceIcon(ctx, it.face);
+            if (face == null) {
+                face = appIcon(ctx);
+            }
             if (face != null) {
                 b.setLargeIcon(face);
             }
@@ -415,7 +457,7 @@ public final class Reminders {
             if (Build.VERSION.SDK_INT < 26) {
                 b.setPriority(Notification.PRIORITY_HIGH);
             }
-            nm.notify(requestCode(it.id), b.build());
+            nm.notify(notifyId(it.id), b.build());
             return true;
         } catch (Throwable t) {
             return false;

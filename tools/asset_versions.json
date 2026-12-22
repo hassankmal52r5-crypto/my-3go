@@ -4,8 +4,8 @@
   "sha256": "c92f1113354fcd6d5a0df39948255ab24ebf52cdde764d0ca1055d2a16d2a649"
  },
  "app-core.js": {
-  "v": "6",
-  "sha256": "c91dfeb000426071544155c827e0d45952d9806aef75e100b1a5f87815f60a2f"
+  "v": "8",
+  "sha256": "2586cf10bc3de96c59714a5274774c5b37fb5572656d9f6be94bcc2f88a99bc7"
  },
  "app-features.js": {
   "v": "10",
@@ -34,10 +34,6 @@
  "extra.js": {
   "v": "75",
   "sha256": "8df98920393da6cf24dc9d6eba9304fbbc9fc46cf20b17bf1731ddaac71f0545"
- },
- "fawzy-lines.js": {
-  "v": "2",
-  "sha256": "0261770194cf062dbcb8a785176eea7a9f61eb3e6cd067fd3d88cfeebd36396f"
  },
  "figcaps.js": {
   "v": "1",
@@ -87,9 +83,13 @@
   "v": "5",
   "sha256": "2ec726875a58acbedce92e97c30744987474f8a30ef2ef9804796cee5d262e4d"
  },
+ "rival-lines.js": {
+  "v": "1",
+  "sha256": "219dd84185d1fd22596fe8ceb91d9358c8377bab591bc7b0c1cc524608f76266"
+ },
  "rival.js": {
-  "v": "8",
-  "sha256": "d35e4e1c5927c734c6d7d0ae73a574794c5aff4467302bb9824b5a70964d869b"
+  "v": "16",
+  "sha256": "9550079555923967d6731f72da60adc10680283e1dbb94bf53933ebc48ebb66a"
  },
  "tables.js": {
   "v": "9",

@@ -36,6 +36,12 @@ public final class ReminderBridge {
 
     @JavascriptInterface
     public String schedule(String id, String title, String body, String when) {
+        return schedule(id, title, body, when, "");
+    }
+
+    /** The same, with the rival's face: a file name under assets/rival-faces. */
+    @JavascriptInterface
+    public String schedule(String id, String title, String body, String when, String face) {
         try {
             long at = parseWhen(when);
             if (at <= 0L) {
@@ -44,7 +50,7 @@ public final class ReminderBridge {
             if (id == null || id.trim().length() == 0) {
                 return "error: bad id";
             }
-            if (!Reminders.schedule(activity, id.trim(), title, body, at)) {
+            if (!Reminders.schedule(activity, id.trim(), title, body, face == null ? "" : face, at)) {
                 return "error: not scheduled";
             }
             return "ok";
