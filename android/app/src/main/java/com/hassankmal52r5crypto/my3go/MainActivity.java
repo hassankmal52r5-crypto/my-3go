@@ -151,11 +151,12 @@ public final class MainActivity extends Activity {
         @Override
         public void onState(int state, int progress, String reason) {
             if (state == UpdateManager.STATE_READY) {
-                try {
-                    updates.activate();
-                } catch (Throwable ignored) {
-                    // nothing to do; the next launch tries again
-                }
+                // Staged, not swapped under the session he is looking at. A swap mid-session moves
+                // the build stamp the running page watches, and the page reloads itself to take the
+                // new copy - which puts him back on the verse screen for another ten seconds on the
+                // one open he is watching. The copy lands at the next cold start instead
+                // (applyPendingIfAny, before the page loads), where it costs nothing and shows
+                // nothing.
             } else if (state == UpdateManager.STATE_APK_AVAILABLE) {
                 updates.downloadApk(listener);
             } else if (state == UpdateManager.STATE_APK_READY) {

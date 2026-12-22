@@ -951,13 +951,6 @@ public final class UpdateManager {
                         post(listener, STATE_APK_READY, 100, null);
                         return;
                     }
-                    // The page's own updates are a few hundred kilobytes and go on any connection.
-                    // A whole package is not: on his data plan it waits for WiFi rather than
-                    // spending what he did not agree to spend.
-                    if (!unmetered()) {
-                        post(listener, STATE_NONE, 0, "metered");
-                        return;
-                    }
                     post(listener, STATE_APK_DOWNLOADING, 0, null);
                     String vjson = getText(base() + "apk/version.json");
                     if (vjson == null) {
@@ -1004,32 +997,6 @@ public final class UpdateManager {
     /** The versionCode the site advertises, so the installer is asked for once per version. */
     public int apkVersion() {
         return apkVersion;
-    }
-
-    /** True when the phone is on WiFi or another connection that is not metered. */
-    private boolean unmetered() {
-        try {
-            android.net.ConnectivityManager cm = (android.net.ConnectivityManager)
-                    ctx.getSystemService(Context.CONNECTIVITY_SERVICE);
-            if (cm == null) {
-                return true;
-            }
-            if (android.os.Build.VERSION.SDK_INT >= 23) {
-                android.net.Network n = cm.getActiveNetwork();
-                if (n == null) {
-                    return false;
-                }
-                android.net.NetworkCapabilities c = cm.getNetworkCapabilities(n);
-                return c != null
-                        && c.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)
-                        && c.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED);
-            }
-            android.net.NetworkInfo ni = cm.getActiveNetworkInfo();
-            return ni != null && ni.isConnected()
-                    && ni.getType() == android.net.ConnectivityManager.TYPE_WIFI;
-        } catch (Throwable t) {
-            return true;
-        }
     }
 
     /** True when the bar was raised for a newer package rather than for newer content. */
