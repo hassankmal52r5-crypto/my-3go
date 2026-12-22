@@ -89,7 +89,7 @@ window.__hallScreen=function(){
             ["half","خلصت نص المادة",r.done>=halfNeed&&r.total>1,Math.min(r.done,halfNeed),halfNeed],
             ["all","خلصت المادة كلها",r.done>=r.total&&r.total>0,r.done,r.total]];
   h+='<div class="s-'+r.subj+'" style="margin-top:14px"><div style="display:flex;justify-content:space-between;font:800 12.5px/1 inherit">'
-   +'<span>'+r.name+'</span><span style="color:var(--muted)">'+r.done+' من '+r.total+'</span></div>';
+   +'<span>'+r.name+'</span><span dir="ltr" style="font:700 11.5px/1 inherit;color:var(--muted)">'+r.done+' / '+r.total+'</span></div>';
   rows.forEach(function(x){
    var on=x[2];
    h+='<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(196,181,253,.14)">'
