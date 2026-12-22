@@ -485,13 +485,16 @@ public final class UpdateManager {
                 boolean ok = false;
                 String last = "no answer";
                 final long fileBase = got[0];
+                // the loop variable is not effectively final, and the progress callback below is an
+                // inner class: it reads this copy, or it does not compile at all
+                final int fileIndex = i;
                 for (int attempt = 0; attempt <= RETRIES && !ok; attempt++) {
                     try {
                         ok = downloadTo(base() + rel, out, tb > 0 ? new Progress() {
                             @Override
                             public void on(long read) {
                                 got[0] = fileBase + read;
-                                post(listener, STATE_DOWNLOADING, pct(got[0], tb, i, total), null);
+                                post(listener, STATE_DOWNLOADING, pct(got[0], tb, fileIndex, total), null);
                             }
                         } : null);
                         if (!ok) {
@@ -880,35 +883,45 @@ public final class UpdateManager {
     }
 
     /**
-     * Is there a newer APK on the site? This is the only thing that makes the bar appear: the page
-     * copy updates itself silently, but a new package can only arrive through the system installer.
+     * Is there a newer APK on the site? The page copy updates itself silently; a new package can
+     * only arrive through the system installer, and it is fetched without a word.
+     *
+     * The version comes from apk/version.json - the file build-apk.sh writes beside the package it
+     * just published. It used to be read out of build.json, which the web build owns and which
+     * carries the page's own versionCode: a package published as vc49 was announced as vc46, so the
+     * app compared 46 against the 49 on the phone and never offered the update at all.
      */
     public void checkApkInBackground(final Listener listener) {
         new Thread(new Runnable() {
             @Override
             public void run() {
                 try {
-                    String bjson = getText(base() + BUILD_URL_PATH);
-                    if (bjson == null) {
-                        return;
+                    int remote = 0;
+                    String name = "";
+                    String vjson = getText(base() + "apk/version.json");
+                    if (vjson != null) {
+                        JSONObject j = new JSONObject(vjson);
+                        remote = j.optInt("versionCode", 0);
+                        name = j.optString("versionName", "");
                     }
-                    JSONObject j = new JSONObject(bjson);
-                    int remote = j.optInt("versionCode", 0);
+                    if (remote <= 0) {
+                        // no version file published: fall back to the page's own stamp
+                        String bjson = getText(base() + BUILD_URL_PATH);
+                        if (bjson == null) {
+                            return;
+                        }
+                        JSONObject j = new JSONObject(bjson);
+                        remote = j.optInt("versionCode", 0);
+                        name = j.optString("versionName", "");
+                    }
                     int here = installedVersionCode();
                     if (remote > here) {
                         apkVersion = remote;
-                        apkName = j.optString("versionName", "");
+                        apkName = name;
                         post(listener, STATE_APK_AVAILABLE, 0, String.valueOf(remote));
-                        return;
-                    }
-                    // no new package, but the page and lectures may be newer than the copy on the
-                    // phone: offer them the same way, and still do nothing until the bar is tapped
-                    String remoteBuild = j.optString("build", "");
-                    if (remoteBuild.length() > 0 && remoteBuild.compareTo(currentBuild()) > 0) {
-                        post(listener, STATE_APK_AVAILABLE, 0, "content");
                     }
                 } catch (Throwable ignored) {
-                    // offline, or the site did not answer: nothing appears
+                    // offline, or the site did not answer: nothing happens, quietly
                 }
             }
         }).start();
@@ -927,6 +940,24 @@ public final class UpdateManager {
             @Override
             public void run() {
                 try {
+                    int want = apkVersion;
+                    // A package that is already on the phone is not fetched a second time: a 52 MB
+                    // download repeated on every launch because the install was put off is exactly
+                    // the kind of quiet waste that gets noticed.
+                    File already = new File(ShareProvider.dir(ctx), "update.apk");
+                    if (want > 0 && already.isFile() && already.length() > 1024 * 1024
+                            && prefs.getInt("apk_file_vc", 0) == want) {
+                        apkFile = already;
+                        post(listener, STATE_APK_READY, 100, null);
+                        return;
+                    }
+                    // The page's own updates are a few hundred kilobytes and go on any connection.
+                    // A whole package is not: on his data plan it waits for WiFi rather than
+                    // spending what he did not agree to spend.
+                    if (!unmetered()) {
+                        post(listener, STATE_NONE, 0, "metered");
+                        return;
+                    }
                     post(listener, STATE_APK_DOWNLOADING, 0, null);
                     String vjson = getText(base() + "apk/version.json");
                     if (vjson == null) {
@@ -955,6 +986,7 @@ public final class UpdateManager {
                         throw new Exception("too small");
                     }
                     apkFile = out;
+                    prefs.edit().putInt("apk_file_vc", want).apply();
                     post(listener, STATE_APK_READY, 100, null);
                 } catch (Throwable t) {
                     post(listener, STATE_FAILED, 0, shortReason(t));
@@ -967,6 +999,37 @@ public final class UpdateManager {
 
     public File apkFile() {
         return apkFile;
+    }
+
+    /** The versionCode the site advertises, so the installer is asked for once per version. */
+    public int apkVersion() {
+        return apkVersion;
+    }
+
+    /** True when the phone is on WiFi or another connection that is not metered. */
+    private boolean unmetered() {
+        try {
+            android.net.ConnectivityManager cm = (android.net.ConnectivityManager)
+                    ctx.getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (cm == null) {
+                return true;
+            }
+            if (android.os.Build.VERSION.SDK_INT >= 23) {
+                android.net.Network n = cm.getActiveNetwork();
+                if (n == null) {
+                    return false;
+                }
+                android.net.NetworkCapabilities c = cm.getNetworkCapabilities(n);
+                return c != null
+                        && c.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                        && c.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED);
+            }
+            android.net.NetworkInfo ni = cm.getActiveNetworkInfo();
+            return ni != null && ni.isConnected()
+                    && ni.getType() == android.net.ConnectivityManager.TYPE_WIFI;
+        } catch (Throwable t) {
+            return true;
+        }
     }
 
     /** True when the bar was raised for a newer package rather than for newer content. */

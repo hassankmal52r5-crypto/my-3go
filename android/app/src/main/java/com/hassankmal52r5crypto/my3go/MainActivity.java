@@ -1,28 +1,21 @@
 package com.hassankmal52r5crypto.my3go;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
-import android.graphics.Color;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.TextUtils;
-import android.util.TypedValue;
-import android.view.Gravity;
-import android.view.View;
-import android.view.ViewGroup;
+import android.provider.Settings;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -39,104 +32,42 @@ import java.util.HashMap;
  * page, in Java. Anything the page asks for is answered here from the bundled copy (or a downloaded
  * newer copy), and a miss falls back to the bundled app rather than an error page, so the app can
  * never end up showing a browser error.
+ *
+ * Updates are silent. There is no bar, no percentage and no notice: the content copy stages itself
+ * in the background and takes over, and a new package is fetched in the background and handed to
+ * the system installer when the app is open. Nothing on this screen ever announces a download.
  */
 public final class MainActivity extends Activity {
 
-    private static final String ORIGIN = "https://hassankmal52r5-crypto.github.io/my-3go/";
-    private static final String HOST = "hassankmal52r5-crypto.github.io";
+    private static final String ORIGIN = "https://hassankmal52r5crypto.github.io/my-3go/";
+    private static final String HOST = "hassankmal52r5crypto.github.io";
     private static final String PATH_PREFIX = "/my-3go";
-    private static final int BAR_BG = 0xFF4F46E5;
+    /** the one-time notification prompt, asked after the verse has had its ten seconds */
+    private static final int REQ_NOTIF = 41;
+    private static final long ASK_AFTER_MS = 11000L;
 
     private WebView web;
-    private LinearLayout barBox;
-    private TextView bar;
-    private TextView pill;
     private UpdateManager updates;
     private HtmlInjector injector;
+    private SharedPreferences prefs;
     private final Handler ui = new Handler(Looper.getMainLooper());
     private boolean showingFallback;
-    private boolean barShown;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        prefs = getSharedPreferences("updater", MODE_PRIVATE);
         updates = new UpdateManager(this);
         updates.applyPendingIfAny();
         // a copy that failed to start twice goes back before anything tries to load it again
         updates.rollbackIfNeeded();
         updates.purgeCacheIfBuildChanged();
         injector = new HtmlInjector(this);
-
-        FrameLayout root = new FrameLayout(this);
+        Reminders.ensureChannel(this);
 
         web = new WebView(this);
-        root.addView(web, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-
-        // The update bar. It appears only when the site advertises something newer than what is on
-        // the phone, and tapping it is what starts the update - nothing else ever does. It is the
-        // compact purple bar the app used to show: the words on the left, a white pill on the right
-        // carrying the action and the download arrow, floating over the bottom of the page.
-        barBox = new LinearLayout(this);
-        barBox.setOrientation(LinearLayout.HORIZONTAL);
-        barBox.setGravity(Gravity.CENTER_VERTICAL);
-        // Left to right whatever the phone's language is, so the words are always on the left and
-        // the pill always on the right.
-        barBox.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        GradientDrawable barBg = new GradientDrawable();
-        barBg.setColor(BAR_BG);
-        barBg.setCornerRadius(dp(14));
-        barBox.setBackground(barBg);
-        barBox.setPadding(dp(14), dp(11), dp(14), dp(11));
-        barBox.setElevation(dp(8));
-        barBox.setVisibility(View.GONE);
-        barBox.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                onBarTap();
-            }
-        });
-
-        bar = new TextView(this);
-        bar.setTextColor(0xFFFFFFFF);
-        bar.setTypeface(Typeface.DEFAULT_BOLD);
-        bar.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-        bar.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
-        bar.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
-        bar.setMaxLines(2);
-        bar.setLineSpacing(dp(1), 1f);
-        bar.setEllipsize(TextUtils.TruncateAt.END);
-        barBox.addView(bar, new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        pill = new TextView(this);
-        GradientDrawable pillBg = new GradientDrawable();
-        pillBg.setColor(0xFFFFFFFF);
-        pillBg.setCornerRadius(dp(999));
-        pill.setBackground(pillBg);
-        pill.setTextColor(0xFF4338CA);
-        pill.setTypeface(Typeface.DEFAULT_BOLD);
-        pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
-        pill.setGravity(Gravity.CENTER);
-        pill.setSingleLine(true);
-        pill.setText(R.string.update_action);
-        pill.setPadding(dp(9), dp(4), dp(9), dp(4));
-        Drawable arrow = getResources().getDrawable(R.drawable.ic_update_arrow, getTheme());
-        arrow.setBounds(0, 0, dp(12), dp(12));
-        pill.setCompoundDrawables(arrow, null, null, null);
-        pill.setCompoundDrawablePadding(dp(4));
-        LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        pillLp.setMarginStart(dp(10));
-        barBox.addView(pill, pillLp);
-
-        FrameLayout.LayoutParams barLp = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        barLp.gravity = Gravity.BOTTOM;
-        barLp.setMargins(dp(10), 0, dp(10), dp(12));
-        root.addView(barBox, barLp);
-        setContentView(root);
+        setContentView(web);
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -148,11 +79,12 @@ public final class MainActivity extends Activity {
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
 
         // the only things the page can ask Android for: write the export file and open the share
-        // sheet, and buzz. The buzz has to come through here rather than navigator.vibrate, which a
-        // WebView will not turn into a vibration unless the app holds android.permission.VIBRATE and
-        // the ringer is not on silent.
+        // sheet, buzz, and put a reminder on the phone. The buzz has to come through here rather
+        // than navigator.vibrate, which a WebView will not turn into a vibration unless the app
+        // holds android.permission.VIBRATE and the ringer is not on silent.
         web.addJavascriptInterface(new ShareBridge(this), "My3goNative");
         web.addJavascriptInterface(new Haptics(this, web), "My3goHaptic");
+        web.addJavascriptInterface(new ReminderBridge(this), "My3goNotify");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -179,11 +111,10 @@ public final class MainActivity extends Activity {
                 if (!showingFallback) {
                     updates.markStartOk();
                 }
-                // the splash owns the download from here: hold it, then replay whatever the pull
-                // has already reported, because the page may have finished after it started
-                if (bootProg >= 0) {
-                    js("window.__bootSetProgress&&window.__bootSetProgress(" + bootProg + ")");
-                }
+                // The verse screen belongs to the page and holds its own ten seconds. The shell
+                // says only that there is nothing to wait for - it never drives that screen, so no
+                // download can shorten it or hold it.
+                js("window.__bootRelease&&window.__bootRelease()");
             }
 
             @Override
@@ -201,45 +132,180 @@ public final class MainActivity extends Activity {
             }
         });
 
+        takeOpenedReminder(getIntent());
         loadApp();
         // counted before the page can finish: a copy only earns its place by drawing one
         updates.markLaunch();
         armProbeTimeout();
 
-        // Nothing updates on its own any more: no silent content staging at launch. The bar is the
-        // only trigger, and it only ever appears when there is something to take.
+        // Both checks run at launch and nothing waits on them: a newer page copy stages itself and
+        // takes over on the next open, and a newer package is fetched in the background and handed
+        // to the system installer. Neither shows anything on screen.
         updates.checkApkInBackground(listener);
-        // A page or lecture delta must not wait for a tap nobody knows to make: it is staged at
-        // launch now. The bar stays the manual trigger for a new package. The staged copy still has
-        // to draw a page before it takes over (armProbeTimeout), and a copy that fails is rolled
-        // back, so staging at launch cannot leave him on a broken page.
         updates.checkInBackground(listener);
+        askForNotificationsOnce();
     }
 
-    /** A newer package is waiting: download it, then let the system installer take over. */
-    private void onBarTap() {
-        if (updates.apkFile() != null) {
-            installApk(updates.apkFile());
+    /** A newer copy of the page has landed: swap it in. A newer package is fetched by itself. */
+    private final UpdateManager.Listener listener = new UpdateManager.Listener() {
+        @Override
+        public void onState(int state, int progress, String reason) {
+            if (state == UpdateManager.STATE_READY) {
+                try {
+                    updates.activate();
+                } catch (Throwable ignored) {
+                    // nothing to do; the next launch tries again
+                }
+            } else if (state == UpdateManager.STATE_APK_AVAILABLE) {
+                updates.downloadApk(listener);
+            } else if (state == UpdateManager.STATE_APK_READY) {
+                installQuietly();
+            }
+        }
+    };
+
+    /**
+     * The package is on the phone: hand it to the system installer, which shows its own screen. It
+     * is asked for once per version - cancelling it is an answer, and a cancelled installer that
+     * comes back on every resume is a nag.
+     */
+    private void installQuietly() {
+        File apk = updates.apkFile();
+        if (apk == null || !apk.isFile()) {
             return;
         }
-        if (updates.apkOffered()) {
-            // a newer package: fetch it, then let the system installer take over
-            updates.downloadApk(listener);
-            return;
+        int vc = updates.apkVersion();
+        if (vc > 0) {
+            if (prefs.getInt("install_prompted_vc", 0) >= vc) {
+                return;
+            }
+            prefs.edit().putInt("install_prompted_vc", vc).apply();
         }
-        // no new package, only newer content: this tap is what starts the download
-        updates.checkInBackground(listener);
+        installApk(apk);
     }
 
-    private void installApk(java.io.File apk) {
+    private void installApk(File apk) {
         try {
-            android.net.Uri uri = ShareProvider.uriFor(apk.getName());
+            Uri uri = ShareProvider.uriFor(apk.getName());
             Intent i = new Intent(Intent.ACTION_VIEW);
             i.setDataAndType(uri, "application/vnd.android.package-archive");
             i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(i);
-        } catch (Throwable t) {
-            showBar(getString(R.string.update_failed, "installer"), true);
+        } catch (Throwable ignored) {
+            // no installer to hand it to: the file stays and the next launch tries again
+        }
+    }
+
+    /* ------------------------------------------------------------ notifications */
+
+    /**
+     * The one prompt that tells him notifications are live. Asked on the first open after this
+     * update, after the verse has had its ten seconds, and never again whatever he answers: a
+     * question asked twice is a nag, and the answer is his to change in Android's settings.
+     */
+    private void askForNotificationsOnce() {
+        if (prefs.getBoolean("notif_asked", false)) {
+            return;
+        }
+        ui.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                // The flag is set when the prompt is actually on screen, not when it is scheduled:
+                // an open that ends inside the ten seconds must not cost him the one question.
+                if (prefs.getBoolean("notif_asked", false) || isFinishing()) {
+                    return;
+                }
+                prefs.edit().putBoolean("notif_asked", true).apply();
+                requestNotificationPermission();
+            }
+        }, ASK_AFTER_MS);
+    }
+
+    /** Also the page's way in, through My3goNotify.requestPermission(). */
+    void requestNotificationPermission() {
+        try {
+            if (Build.VERSION.SDK_INT >= 33
+                    && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF);
+                return;
+            }
+        } catch (Throwable ignored) {
+            // no runtime permission on this phone: nothing to ask
+        }
+        askForExactAlarms();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(code, permissions, results);
+        if (code == REQ_NOTIF) {
+            askForExactAlarms();
+        }
+    }
+
+    /**
+     * The second half of the same moment: Android 12+ will not fire a reminder on the minute until
+     * exact alarms are allowed in settings. It is asked once, straight after the notification
+     * prompt, and only if notifications were allowed - chasing exact timing for notifications he
+     * just switched off is noise. A refused switch is not fatal: reminders still arrive, later.
+     */
+    private void askForExactAlarms() {
+        try {
+            if (!Reminders.allowed(this)) {
+                return;
+            }
+            if (Reminders.exactAllowed(this)) {
+                return;
+            }
+            Intent i = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
+            i.setData(Uri.parse("package:" + getPackageName()));
+            startActivity(i);
+        } catch (Throwable ignored) {
+            // an OEM without that screen: the reminders still arrive through setAndAllowWhileIdle
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // a package that finished downloading while the app was in the background is installed now,
+        // and alarms that were inexact because the switch was off become exact the moment it is on
+        if (updates != null) {
+            // the alarms screen is the only way the exact-alarm switch changes: the moment it is on,
+            // every reminder is put back on the minute instead of inside the doze window
+            boolean exact = Reminders.exactAllowed(this);
+            boolean was = prefs.getBoolean("exact_ok", false);
+            if (exact != was) {
+                prefs.edit().putBoolean("exact_ok", exact).apply();
+                if (exact) {
+                    Reminders.rearmAll(this);
+                }
+            }
+            installQuietly();
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        takeOpenedReminder(intent);
+    }
+
+    /** A notification was tapped: remember which one, so the page can open where it belongs. */
+    private void takeOpenedReminder(Intent intent) {
+        try {
+            if (intent == null) {
+                return;
+            }
+            String id = intent.getStringExtra(Reminders.EXTRA_ID);
+            if (id == null || id.length() == 0) {
+                return;
+            }
+            Reminders.markOpened(this, id);
+            intent.removeExtra(Reminders.EXTRA_ID);
+        } catch (Throwable ignored) {
+            // an intent without extras is just an ordinary open
         }
     }
 
@@ -264,18 +330,6 @@ public final class MainActivity extends Activity {
         }, 12000);
     }
 
-    private final UpdateManager.Listener listener = new UpdateManager.Listener() {
-        @Override
-        public void onState(final int state, final int progress, final String reason) {
-            runOnUiThread(new Runnable() {
-                @Override
-                public void run() {
-                    renderBar(state, progress, reason);
-                }
-            });
-        }
-    };
-
     private void loadApp() {
         web.loadUrl(ORIGIN + "index.html");
     }
@@ -297,84 +351,6 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private int bootProg = -1;
-
-    private void renderBar(int state, int progress, String reason) {
-        if (state == UpdateManager.STATE_READY) {
-            // the copy is on the phone: hand it over and let the splash finish
-            try {
-                updates.activate();
-            } catch (Throwable ignored) {
-                // nothing to do; the next launch tries again
-            }
-            bootProg = 100;
-            js("window.__bootRelease&&window.__bootRelease()");
-            return;
-        }
-        if (state == UpdateManager.STATE_NONE) {
-            // nothing to fetch: the splash opens at once
-            bootProg = 100;
-            js("window.__bootRelease&&window.__bootRelease()");
-            return;
-        }
-        if (state == UpdateManager.STATE_DOWNLOADING) {
-            // the same byte figure in both places: the splash bar while it is up, and a small
-            // percentage in the bottom bar once the app is open, so he can always see where it is
-            bootProg = Math.max(0, Math.min(100, progress));
-            js("window.__bootSetProgress&&window.__bootSetProgress(" + bootProg + ")");
-            if (progress > 0) {
-                showBar(getString(R.string.update_downloading_pct, progress), false);
-            } else {
-                showBar(getString(R.string.update_downloading), false);
-            }
-            return;
-        }
-        if (state == UpdateManager.STATE_FAILED) {
-            // the app is already open, so this is only a line in the bottom bar
-            bootProg = -1;
-            js("window.__bootSetProgress&&window.__bootSetProgress(0)");
-            return;
-        }
-        if (state == UpdateManager.STATE_APK_AVAILABLE) {
-            showBar(getString(R.string.update_new_apk), true);
-            return;
-        }
-        if (state == UpdateManager.STATE_APK_DOWNLOADING) {
-            if (progress > 0) {
-                showBar(getString(R.string.update_downloading_pct, progress), true);
-            } else {
-                showBar(getString(R.string.update_downloading), false);
-            }
-            return;
-        }
-        if (state == UpdateManager.STATE_APK_READY) {
-            installApk(updates.apkFile());
-            return;
-        }
-        if (state == UpdateManager.STATE_READY) {
-            showBar(getString(R.string.update_ready), true);
-        } else if (state == UpdateManager.STATE_DOWNLOADING) {
-            if (progress > 0) {
-                showBar(getString(R.string.update_downloading_pct, progress), true);
-            } else if (progress < 0) {
-                showBar(getString(R.string.update_downloading_mb, -progress - 1), true);
-            } else {
-                showBar(getString(R.string.update_downloading), true);
-            }
-        } else if (state == UpdateManager.STATE_FAILED) {
-            // Say what happened, then get out of the way: never an empty strip.
-            showBar(getString(R.string.update_failed, reason == null ? "?" : reason), false);
-            ui.postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    hideBar();
-                }
-            }, 9000);
-        } else {
-            hideBar();
-        }
-    }
-
     /** Runs a line of page script on the UI thread. Nothing here may block the update thread. */
     private void js(final String code) {
         try {
@@ -389,25 +365,6 @@ public final class MainActivity extends Activity {
             });
         } catch (Throwable ignored) {
         }
-    }
-
-    private void showBar(String text, boolean clickable) {
-        if (text == null || text.length() == 0) {
-            hideBar();
-            return;
-        }
-        bar.setText(text);
-        barBox.setClickable(clickable);
-        // The pill is the button; a state with nothing to tap says so by fading, not by vanishing.
-        pill.setAlpha(clickable ? 1f : 0.55f);
-        barBox.setVisibility(View.VISIBLE);
-        barShown = true;
-    }
-
-    private void hideBar() {
-        bar.setText("");
-        barBox.setVisibility(View.GONE);
-        barShown = false;
     }
 
     /** Answers the app's own requests from the phone; anything else goes to the network. */
@@ -735,9 +692,5 @@ public final class MainActivity extends Activity {
         } else {
             super.onBackPressed();
         }
-    }
-
-    private int dp(int v) {
-        return Math.round(getResources().getDisplayMetrics().density * v);
     }
 }

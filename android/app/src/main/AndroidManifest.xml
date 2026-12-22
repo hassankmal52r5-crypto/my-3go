@@ -9,6 +9,18 @@
          is a tap that looks handled and makes no sound and no movement. -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- Reminders. POST_NOTIFICATIONS is the runtime permission on 13+: without it a notification is
+         built and thrown away, so the app asks for it on screen once, on the first open after this
+         update. SCHEDULE_EXACT_ALARM is the 12+ switch that lets a reminder land on the minute
+         instead of inside the system's next doze window; when it is off the reminder still arrives,
+         and the app asks for it once, right after the notification prompt. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- a reboot empties every alarm in the system: this is what lets them be put back -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- whether the new package may be fetched by itself: a 52 MB download waits for WiFi -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -20,6 +32,7 @@
             android:name=".MainActivity"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:exported="true"
+            android:launchMode="singleTop"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -34,5 +47,23 @@
             android:authorities="com.hassankmal52r5crypto.my3go.share"
             android:exported="false"
             android:grantUriPermissions="true" />
+
+        <!-- one reminder's moment: post it. Runs with the app closed, from the alarm alone. -->
+        <receiver
+            android:name=".AlarmReceiver"
+            android:exported="false" />
+
+        <!-- the reboot, the update, the clock: every one of them takes the alarms away -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

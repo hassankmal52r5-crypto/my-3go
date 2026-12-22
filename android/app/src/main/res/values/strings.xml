@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">My 3go</string>
-    <string name="update_checking">جارٍ التحقق من نسخة جديدة…</string>
-    <string name="update_downloading">جارٍ تنزيل نسخة جديدة…</string>
-    <string name="update_downloading_pct">جارٍ تنزيل نسخة جديدة… %1$d%%</string>
-    <string name="update_ready">نسخة جديدة جاهزة — اضغط للتحديث</string>
-    <string name="update_failed">تعذّر تنزيل التحديث (%1$s) — اضغط للمحاولة</string>
-    <string name="update_downloading_mb">جارٍ تنزيل نسخة جديدة… %1$d م.ب</string>
-    <string name="update_new_apk">A new version is available</string>
-    <string name="update_action">تحديث · Update</string>
+    <!-- the channel he sees in Android's notification settings -->
+    <string name="notif_channel">التذكيرات · Reminders</string>
+    <string name="notif_channel_desc">منبّهات المذاكرة توصل في وقتها · study reminders, on time</string>
 </resources>
