@@ -1160,6 +1160,26 @@ html[data-theme="night"] .qn.dn{background:#2a1f55;border-color:#6d28d9;color:#d
 html.gate-wait #hdr,html.gate-wait #app{visibility:hidden}
 
 #hdr p{font-size:9.4px;white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:0}#hdr p #verline{font-size:9.4px!important}</style>
+<style id="setcss">
+/* ---- settings: the gear in the header, the sheet it opens ---- */
+.hrow .setbtn{flex-shrink:0;margin-inline-start:auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0}
+.hrow .setbtn .gearc{font-size:17px;line-height:1;display:block}
+.hrow .setbtn svg{width:19px;height:19px;stroke-width:2}
+html[data-theme="day"] .hrow .setbtn{background:rgba(76,29,149,.08);border-color:rgba(76,29,149,.20);color:#4c1d95}
+.hrow .setbtn:active{filter:brightness(.94)}
+.dockbg .bossbtn{flex:1 1 100%!important;width:100%!important;height:56px!important;border-radius:28px!important;flex-direction:row!important;gap:10px!important;font-size:13.5px!important;justify-content:center!important;white-space:normal!important}
+.dockbg .bossbtn .em{display:flex;align-items:center;flex:0 0 auto}
+.dockbg .bossbtn small{font-size:10px;opacity:.9;font-weight:700}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid rgba(124,58,237,.16);text-align:right}
+.setrow:last-of-type{border-bottom:0}
+.setrow .sl{font-weight:800;font-size:14px}
+.setrow .sd{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.setrow .sv{flex:0 0 auto;display:flex;align-items:center;gap:8px}
+.setnav{width:100%;text-align:right;background:#f8f5ff;border:1px solid rgba(124,58,237,.20);border-radius:14px;padding:12px 14px;font:800 14px/1.3 inherit;color:#4c1d95;display:flex;justify-content:space-between;align-items:center;margin-top:9px;cursor:pointer;font-family:inherit}
+html[data-theme="night"] .setnav{background:#241a4d;color:#ddd6fe;border-color:rgba(139,92,246,.48)}
+.setnav:active{filter:brightness(.96)}
+.setfoot{display:flex;gap:8px;justify-content:center;margin-top:12px}
+</style>
 </head>
 <body>
 <script id="m3go-press">/* The press marker: two rings and a bright core at the point he touched, on every screen of the
@@ -1465,7 +1485,7 @@ function verHtml(){var v=verText();if(!v)return '';
    }
   }catch(e){}
  }).catch(function(){});})();
-function headerHome(){ try{hdr.removeAttribute("data-subj");document.body.removeAttribute("data-subj")}catch(e){} hdr.innerHTML=`<div class="hrow"><h1>My 3go</h1><button class="thmsw" type="button" role="switch" aria-checked="false" onclick="window.__theme.toggle()" aria-label="بدّل بين الليل والنهار"><span class="e moon">\u263e</span><span class="e sun">\u2600</span><span class="knob"><span class="ksun">\u2600</span><span class="kmoon">\u263e</span></span></button></div><p>${verHtml()}Semester 1 · Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span></p>`; }
+function headerHome(){ try{hdr.removeAttribute("data-subj");document.body.removeAttribute("data-subj")}catch(e){} hdr.innerHTML=`<div class="hrow"><h1>My 3go</h1><button class="setbtn" type="button" onclick="window.__settingsOpen()" aria-label="الإعدادات">${ic('gear')}</button></div><p>${verHtml()}Semester 1 · Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span></p>`; }
 function headerSubj(sid){ const d=DATA[sid]; const subj=sid.replace(/\d+$/,''); try{hdr.setAttribute("data-subj",subj);document.body.setAttribute("data-subj",subj)}catch(e){} const nsec=(d.sections||[]).length, nsl=Number(d.slides)>0?Number(d.slides):nsec; hdr.innerHTML=`<button class="back" onclick="goSubj('${subj}')">&#8592; Lectures</button><div class="hrow"><h1>${d.name}</h1></div><p style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0"><span style="min-width:0;overflow-wrap:anywhere">${d.lec}</span><span dir="rtl" class="hchip" style="flex:0 0 auto;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap">${nsl} سلايد · ${nsec} سكشن</span></p>`; }
 
 window.__BUILD=window.__BUILD||null;
@@ -1552,6 +1572,7 @@ function shFb(t){const a=document.createElement("textarea");a.value=t;a.style.cs
    so an icon takes the colour and size of the slot it sits in. No emoji stands in for an icon. ---- */
 const ICV=function(inner,extra){return '<svg class="ic '+(extra||'')+'" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg>'};
 const IC={
+ gear:function(){return ICV('<circle cx="12" cy="12" r="3.1"/><path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/>')},
  lock:function(){return ICV('<rect x="4.6" y="10.4" width="14.8" height="9.9" rx="2.6"/><path d="M8.1 10.4V7.7a3.9 3.9 0 0 1 7.8 0v2.7"/><circle cx="12" cy="14.6" r="1.35" fill="currentColor" stroke="none"/><path d="M12 15.7v2.1"/>')},
  unlock:function(){return ICV('<rect x="4.6" y="10.4" width="14.8" height="9.9" rx="2.6"/><path d="M8.1 10.4V7.7a3.9 3.9 0 0 1 7.4-1.6"/><circle cx="12" cy="14.6" r="1.35" fill="currentColor" stroke="none"/><path d="M12 15.7v2.1"/>')},
  flame:function(){return ICV('<path d="M12 3.2c.6 2.4 1.9 3.4 3.2 4.7A6.6 6.6 0 0 1 17.4 13a5.4 5.4 0 0 1-10.8 0c0-2.1 1-3.4 2.2-4.6.5 1 1 1.5 1.7 1.9-.3-2.4.4-5.3 1.5-7.1z"/>')},
@@ -1589,7 +1610,7 @@ const LCK=ic('lock');
 function picker(subj){
  const d=SUBJECTS[subj];
  hdr.innerHTML=`<button class="back" onclick="goHome()">&#8592; All subjects</button><div class="hrow"><h1>${d.name}</h1></div><p>اختار المحاضرة · pick a lecture</p>`;
- let h=srchCard(subj),stk=0;
+ let h="",stk=0;
  d.titles.forEach((t,i)=>{
   const lid=subj+(i+1), built=!!DATA[lid];
   if(built){
@@ -1606,7 +1627,7 @@ function picker(subj){
    </div>`;
   }
  });
- app.innerHTML=h;srchBind(subj);
+ app.innerHTML=h;
 }
 
 /* Every tab wears its own drawn icon, in the tab's own colour: the button's colour is the icon's
@@ -2838,7 +2859,7 @@ function labRender(){
  else{cur="lab";labRender()}
 }
 const _r=render;render=function(){if(!(cur&&cur.indexOf("lab")===0)&&TM){clearInterval(TM);TM=0}if(cur&&cur.indexOf("lab")===0){labRender();return}_r()};
-const _h=home;home=function(){_h();app.innerHTML=`<div class="dockbg"><button class="dock labcard" onclick="goLab()" aria-label="My 3go"><span class="di">${ic('lab')}</span><span class="dl">My 3go</span></button></div>`+app.innerHTML};
+const _h=home;home=function(){_h();app.innerHTML=`<div class="dockbg"></div>`+app.innerHTML};
 })();
 /* no-repeat line generator: separate Doctor and Mistake banks, global memory across lectures and retakes */
 const LG=(function(){
@@ -3587,6 +3608,21 @@ window.ovOpen=function(id,html){let o=document.getElementById(id);if(!o){o=docum
 window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()};
 /*END*/
 
+/*FEAT:settings*/
+(function(){
+ /* One sheet, opened by the gear that took the theme switch's place in the header. The theme switch
+    moved in here whole: same control, same behaviour, same aria state. Nothing else in the app is
+    touched by opening it. */
+ window.__settingsOpen=function(){
+  var night=document.documentElement.getAttribute("data-theme")==="night";
+  var thm='<button class="thmsw" type="button" role="switch" aria-checked="'+night+'" onclick="window.__theme.toggle();setTimeout(window.__settingsOpen,80)" aria-label="بدّل بين الليل والنهار"><span class="e moon">\u263e</span><span class="e sun">\u2600</span><span class="knob"><span class="ksun">\u2600</span><span class="kmoon">\u263e</span></span></button>';
+  var h='<h3>'+ic('gear')+' الإعدادات</h3>'
+   +'<div class="setrow"><div><div class="sl">الليل والنهار</div><div class="sd">'+(night?"ليلي دلوقتي · التبديل التلقائي شغّال زي ما هو":"نهاري دلوقتي · التبديل التلقائي شغّال زي ما هو")+'</div></div><div class="sv">'+thm+'</div></div>'
+   +'<button class="setnav" onclick="ovClose(\'setov\');goLab()"><span>'+ic('lab')+' المعمل</span><span class="sd" style="margin:0">افتح</span></button>';
+  ovOpen("setov",h+'<div class="setfoot"><button class="fb" style="background:#64748b" onclick="ovClose(\'setov\')">قفل</button></div>');
+ };
+})();
+/*END*/
 /*FEAT:chest*/
 (function(){
  function C(){if(!S.chest)S.chest={};const c=S.chest;if(!c.got)c.got={};["n","streak","prot","hint","xp"].forEach(k=>{if(!c[k])c[k]=0});if(!c.last)c.last="";return c}
@@ -3617,8 +3653,6 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   if(c.last===t&&c.pick){done(c.pick,false);return}
   const o=window.__chOpts=roll();
   ovOpen("chestov",`<h3>${ic('gift')} صندوق النهارده</h3><div style="color:var(--muted);margin-bottom:10px">اختار واحدة من التلاتة</div>${o.map((p,i)=>`<button class="chpick" onclick="chestClaim(${i})"><span class="big" style="font-size:34px">${p.id==="word"?"📖":PR[p.id].e}</span><b>${PR[p.id].t}</b></button>`).join("")}${foot()}<button class="fb" onclick="ovClose('chestov')">بعدين</button>`)};
- HTB.push(function(){const c=C(),open=c.last!==dkey();
-  return `<button class="chest${open?" pulse":""}" onclick="chestOpen()"><span class="em">${ic('gift')}</span>صندوق اليوم<small>${open?"جاهز · اختار جايزة":"اتفتح ✓ · "+c.streak+" يوم"} · ${ic('star')} ${c.xp}${x2()?" ×2":""}</small></button>`});
  /* XP hooks */
  (function(){
   const oa=window.ans;if(oa)window.ans=function(sid,i){const q=DATA[sid].quiz[qi],was=qlock;oa(sid,i);if(!was&&q&&i===q.a)addXP(10)};
@@ -3659,8 +3693,6 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
  };
  window.dexCard=function(lid){const T=termsFor()[lid],d=DATA[lid];
   ovOpen("dexov",`<h3>${ic('dna')} ${d.name}</h3><div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;direction:ltr">${d.lec}</div>${T.map(k=>`<div class="dxt"><b style="direction:ltr;display:block">${k}</b>${GLOS[k][0]}<small style="display:block;direction:ltr;color:var(--muted)">${GLOS[k][1]||""}</small></div>`).join("")||"مافيش كلمات"}<button class="fb" onclick="dexOpen()">رجوع</button>`)};
- HTB.push(function(){const L=lids();let n=0;L.forEach(l=>{if(window.lecDone(l))n++});
-  return `<button class="dexbtn" onclick="dexOpen()"><span class="em">${ic('cards')}</span>Radi-dex<small>${n} من ${L.length} كارت</small></button>`});
 })();
 /*END*/
 
@@ -3693,8 +3725,6 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
   ovOpen("weakov",`<h3>⏱️ أضعف 10 في دقيقة</h3>${note}<div style="margin:10px 0">عندك 60 ثانية تجاوب 10 أسئلة.</div><button class="fb" onclick="window.__weakGo()">يلا</button> <button class="fb" style="background:#64748b" onclick="weakStop()">إلغاء</button>`)};
  window.__weakGo=function(){if(!W)return;W.end=Date.now()+60000;show()};
  window.weakStop=function(){clearInterval(tmr);W=null;ovClose("weakov")};
- HTB.push(function(){const srs=(S.lab&&S.lab.srs)||{};let n=0;for(const k in srs)if(srs[k].w>0)n++;
-  return `<button class="weakbtn" onclick="weakStart()"><span class="em">${ic('timer')}</span>أضعف 10<small>${n?n+" سؤال ضعيف":"عشوائي لحد ما تغلط"}</small></button>`});
  HTB.push(function(){const b=window.bossStat?window.bossStat():{n:0,lec:0,sub:0};
   return `<button class="bossbtn" onclick="goLabTo('lab:boss')"><span class="em">${ic('boss')}</span>البوس<small>${b.n?b.n+" غلطة من "+b.lec+" محاضرة":"مافيش غلطات لسه"}</small></button>`});
 })();
@@ -3711,7 +3741,6 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
     const s=stat(lid);if(window.lecLocked(lid)){cells+=`<span class="hcell" style="background:#e2e8f0;opacity:.6">${ic("lock")}</span>`;return}cells+=`<button class="hcell" style="background:${col(s)}" onclick="ovClose('heatov');goLec('${lid}')" aria-label="${d.short} ${i+1}">${i+1}</button>`});
    rows+=`<div class="hrow2"><b>${d.short||sj}</b><div class="hcells">${cells}</div></div>`});
   ovOpen("heatov",`<h3>${ic('heat')} خريطة قوتك</h3><div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">اللون من إجاباتك المسجلة في الدكتور والأسئلة: أخضر = بتجاوب صح، أحمر = بتغلط، رمادي = لسّا مافيش إجابات. دوس على رقم يفتح المحاضرة.</div>${rows}<div style="display:flex;gap:8px;justify-content:center;font-size:11px;margin-top:10px"><span class="hcell sm" style="background:#e2e8f0"></span>مفيش <span class="hcell sm" style="background:hsl(0,70%,66%)"></span>ضعيف <span class="hcell sm" style="background:hsl(60,70%,66%)"></span>نص نص <span class="hcell sm" style="background:hsl(120,70%,62%)"></span>جوي</div><button class="fb" onclick="ovClose('heatov')">قفل</button>`)};
- HTB.push(function(){return `<button class="heatbtn" onclick="heatOpen()"><span class="em">${ic('heat')}</span>خريطة قوتك<small>لون لكل محاضرة</small></button>`});
 })();
 /*END*/
 
