@@ -913,7 +913,7 @@ body[data-subj="np"] .langbtn .knob{color:#0b1020}
 .blk br{display:block;content:"";margin:1px 0}
 .card.sec .blk{margin:6px 0 10px}
 .blk .arb ul{padding-right:20px;padding-left:0}
-.note{background:#fef3c7;border-radius:14px;padding:10px 12px;font-size:14px}
+.note{background:var(--note-bg);color:var(--note-ink);border-radius:14px;padding:10px 12px;font-size:14px}
 /* A table carries no colour of its own: it reads three tokens, and the theme is the only place those
    are set. The literal colours that used to sit here are why the first lecture of each subject read
    correctly at night and every other one did not. */
@@ -1198,8 +1198,8 @@ html[data-theme="night"] .setrow input,html[data-theme="night"] .setnav input{ba
 html[data-theme="day"] .setrow input,html[data-theme="day"] .setnav input{background:#fff;color:#2b2350;border-color:rgba(124,58,237,.28)}
 .pfimg{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 
-:root{--tbl-bg:transparent;--tbl-head:#ebe9ff;--tbl-head-ink:#1e1b4b;--tbl-line:#dcd9f5;--tbl-ink:#1f2937;--tbl-card:#fff;--tbl-ttl:#3b2a6b;--tbl-ttl-bg:#f7f5ff;--tbl-alt:#f8f6ff;--callout-bg:#fffbeb;--callout-ink:#78350f}
-html[data-theme="night"]{--tbl-bg:transparent;--tbl-head-ink:#f3eeff;--tbl-head:rgba(124,58,237,.26);--tbl-line:rgba(196,181,253,.34);--tbl-ink:#e8e3ff;--tbl-card:#1b1533;--tbl-ttl:#f3eeff;--tbl-ttl-bg:rgba(124,58,237,.22);--tbl-alt:rgba(255,255,255,.055);--callout-bg:rgba(255,255,255,.06);--callout-ink:#e8e3ff}
+:root{--note-bg:#fef3c7;--note-ink:#78350f;--tbl-bg:transparent;--tbl-head:#ebe9ff;--tbl-head-ink:#1e1b4b;--tbl-line:#dcd9f5;--tbl-ink:#1f2937;--tbl-card:#fff;--tbl-ttl:#3b2a6b;--tbl-ttl-bg:#f7f5ff;--tbl-alt:#f8f6ff;--callout-bg:#fffbeb;--callout-ink:#78350f}
+html[data-theme="night"]{--note-bg:rgba(255,255,255,.06);--note-ink:#e8e3ff;--tbl-bg:transparent;--tbl-head-ink:#f3eeff;--tbl-head:rgba(124,58,237,.26);--tbl-line:rgba(196,181,253,.34);--tbl-ink:#e8e3ff;--tbl-card:#1b1533;--tbl-ttl:#f3eeff;--tbl-ttl-bg:rgba(124,58,237,.22);--tbl-alt:rgba(255,255,255,.055);--callout-bg:rgba(255,255,255,.06);--callout-ink:#e8e3ff}
 /* ---- tables and callouts, at the token level, in night ----
 
    The bug he kept seeing was fixed card by card before, so the first lecture of each subject read
