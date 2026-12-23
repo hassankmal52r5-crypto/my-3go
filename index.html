@@ -2797,6 +2797,634 @@ html[data-theme="night"] #hdr .back::after{border-color:rgba(226,218,255,.28)}
 /*CSS:TBLFIT*/@media (max-width:380px){table.artbl,table.tbl,table.slidetbl{width:100%!important;max-width:100%!important;table-layout:fixed!important}table.artbl th,table.artbl td,table.tbl th,table.tbl td,table.slidetbl th,table.slidetbl td{padding-left:4px!important;padding-right:4px!important;overflow-wrap:anywhere!important;word-break:break-word!important}table.artbl th:first-child,table.artbl td:first-child{min-width:0!important;overflow-wrap:anywhere!important;word-break:break-word!important}}
 /*CSS:LANGNIGHT*/html[data-theme="night"] .langbtn{background:#241a4d!important;border-color:rgba(255,255,255,.18)!important}html[data-theme="night"] .langbtn .knob{background:#3a2f6b!important;color:#e8e3ff!important}html[data-theme="night"] .langbtn.on{background:#241a4d!important}html[data-theme="night"] .langbtn.on .knob{background:#4b3f86!important;color:#efeaff!important}
 </style>
+<style id="felt-one">
+/* ============================================================================
+   FELT-ONE - one surface recipe, applied to every raised piece in the app.
+
+   A piece is cut from the same cloth everywhere: the wool tile over a flat
+   colour, a large radius, ONE soft halo all the way round it (no hard edge
+   underneath, no ring, no hairline border), and the words on it in #1b1b33 at
+   a heavy weight. Inside a card, each block of content sits on its own LIGHTER
+   slab - a second layer under the content, never a tint on the card itself.
+
+   Nothing here moves an element, splits a card, reorders anything or touches
+   content. Shape only.
+   ========================================================================== */
+:root{
+  --m3-ink:#1b1b33;
+  --m3-card:#faf4e6;
+  --m3-slab:#fffdf5;
+  --m3-halo:0 2px 4px rgba(70,50,20,.10),0 6px 14px -4px rgba(70,50,20,.14),0 18px 40px -10px rgba(70,50,20,.22);
+  --m3-halo-sm:0 1px 2px rgba(70,50,20,.12),0 5px 14px -4px rgba(70,50,20,.18);
+  --m3-rim:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(120,100,60,.10);
+  --m3-slab-rim:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(120,100,60,.07);
+}
+html[data-theme="night"]{
+  --m3-ink:#f3efff;
+  --m3-card:#191532;
+  --m3-slab:#272147;
+  --m3-halo:0 2px 6px rgba(0,0,0,.45),0 8px 18px -6px rgba(0,0,0,.45),0 22px 46px -12px rgba(0,0,0,.55);
+  --m3-halo-sm:0 1px 3px rgba(0,0,0,.42),0 6px 16px -4px rgba(0,0,0,.45);
+  --m3-rim:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.35);
+  --m3-slab-rim:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.30);
+}
+
+/* ---------- 1. the card: wool, big radius, one soft halo ---------- */
+html body #app .card,
+html body #app .subj,
+html body #app .fcard,
+html body #app .qcard,
+html body #app .labcard,
+html body #app .cr-card,
+html body #app .tblcard,
+html body #app .rc,
+html body #app .rc-fr,
+html body #app .rc-bk,
+html body #app .rv-list li,
+html body #app .srhit,
+html body #app .dxc,
+html body #app .stile,
+html body #app .hallgrp{
+  background-color:var(--m3-card)!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  border:0!important;
+  border-radius:20px!important;
+  box-shadow:var(--m3-halo)!important;
+  color:var(--m3-ink)!important;
+}
+html[data-theme="night"] body #app .card,
+html[data-theme="night"] body #app .subj,
+html[data-theme="night"] body #app .fcard,
+html[data-theme="night"] body #app .qcard,
+html[data-theme="night"] body #app .labcard,
+html[data-theme="night"] body #app .cr-card,
+html[data-theme="night"] body #app .tblcard,
+html[data-theme="night"] body #app .rc,
+html[data-theme="night"] body #app .rc-fr,
+html[data-theme="night"] body #app .rc-bk,
+html[data-theme="night"] body #app .rv-list li,
+html[data-theme="night"] body #app .srhit,
+html[data-theme="night"] body #app .dxc,
+html[data-theme="night"] body #app .stile,
+html[data-theme="night"] body #app .hallgrp{
+  background-color:var(--m3-card)!important;
+  background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+  box-shadow:var(--m3-halo)!important;
+  color:var(--m3-ink)!important;
+}
+
+/* ---------- 2. the inner slab: a second, lighter layer under the content ----------
+   The card is the cloth; the slab is a paler piece of the same cloth laid on it.
+   Every block of content inside a card gets one, so nothing floats on the card
+   itself and no text ever sits on two colours at once. */
+html body #app .card > .blk,
+html body #app .card > .pp,
+html body #app .card > .naar,
+html body #app .card > .terms,
+html body #app .card > .q,
+html body #app .card > .qbody,
+html body #app .card > .fb,
+html body #app .card > .figwrap,
+html body #app .fb,
+html body #app .termdef,
+html body #app .msg,
+html body #app .opt,
+html body #app .rc-fr > *,
+html body #app .rc-bk > *{
+  background-color:var(--m3-slab)!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  border:0!important;
+  border-radius:14px!important;
+  box-shadow:var(--m3-slab-rim)!important;
+  color:var(--m3-ink)!important;
+}
+html[data-theme="night"] body #app .card > .blk,
+html[data-theme="night"] body #app .card > .pp,
+html[data-theme="night"] body #app .card > .naar,
+html[data-theme="night"] body #app .card > .terms,
+html[data-theme="night"] body #app .card > .q,
+html[data-theme="night"] body #app .card > .qbody,
+html[data-theme="night"] body #app .card > .fb,
+html[data-theme="night"] body #app .card > .figwrap,
+html[data-theme="night"] body #app .fb,
+html[data-theme="night"] body #app .termdef,
+html[data-theme="night"] body #app .msg,
+html[data-theme="night"] body #app .opt,
+html[data-theme="night"] body #app .rc-fr > *,
+html[data-theme="night"] body #app .rc-bk > *{
+  background-color:var(--m3-slab)!important;
+  background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+  box-shadow:var(--m3-slab-rim)!important;
+  color:var(--m3-ink)!important;
+}
+/* the slab needs a little air of its own, and it must not touch the card's edge */
+html body #app .card > .blk,
+html body #app .card > .pp,
+html body #app .card > .naar,
+html body #app .card > .terms,
+html body #app .card > .fb,
+html body #app .card > .figwrap{
+  padding:10px 12px!important;
+  margin:7px 0!important;
+}
+html body #app .card > .blk > :first-child,
+html body #app .card > .pp:first-child{margin-top:0!important}
+
+/* ---------- 3. the words: #1b1b33, heavy ---------- */
+html body #app,
+html body #app .card,
+html body #app .blk,
+html body #app .pp,
+html body #app .naar,
+html body #app .q,
+html body #app .fb,
+html body #app .termdef,
+html body #app .opt,
+html body #app .msg{
+  color:var(--m3-ink)!important;
+}
+html body #app .blk,
+html body #app .pp,
+html body #app .naar,
+html body #app .q,
+html body #app .opt,
+html body #app .fb{font-weight:600!important}
+html body #app .sechead,
+html body #app .sechead *,
+html body #app .ph,
+html body #app h1,
+html body #app h2,
+html body #app h3{font-weight:800!important;color:var(--m3-ink)!important}
+/* the Arabic line keeps its own colour, on the same slab as its English */
+html body #app .naar,
+html body #app .termdef .ar{color:#6d28d9!important}
+html[data-theme="night"] body #app .naar,
+html[data-theme="night"] body #app .termdef .ar{color:#c4b5fd!important}
+
+/* ---------- 4. chips, buttons, pills: full pills, felt, heavy navy ---------- */
+html body #app .chip,
+html body #app .hchip,
+html body #app .btn,
+html body #app .lbtn,
+html body #app .setbtn,
+html body #app .langbtn,
+html body #app .qtime,
+html body .dockbg .dock,
+html body .dockbg .chest,
+html body .dockbg .dexbtn,
+html body .dockbg .weakbtn,
+html body .dockbg .bossbtn,
+html body .dockbg .heatbtn{
+  background-color:var(--m3-slab)!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:200px 200px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  border:0!important;
+  border-radius:999px!important;
+  box-shadow:var(--m3-halo-sm)!important;
+  color:var(--m3-ink)!important;
+  font-weight:800!important;
+}
+html[data-theme="night"] body #app .chip,
+html[data-theme="night"] body #app .hchip,
+html[data-theme="night"] body #app .btn,
+html[data-theme="night"] body #app .lbtn,
+html[data-theme="night"] body #app .setbtn,
+html[data-theme="night"] body #app .langbtn,
+html[data-theme="night"] body #app .qtime,
+html[data-theme="night"] body .dockbg .dock,
+html[data-theme="night"] body .dockbg .chest,
+html[data-theme="night"] body .dockbg .dexbtn,
+html[data-theme="night"] body .dockbg .weakbtn,
+html[data-theme="night"] body .dockbg .bossbtn,
+html[data-theme="night"] body .dockbg .heatbtn{
+  background-color:var(--m3-slab)!important;
+  background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+  box-shadow:var(--m3-halo-sm)!important;
+  color:var(--m3-ink)!important;
+}
+/* a filled button is the material's own colour, with white words on it */
+html body #app .btn:not(.ghost),
+html body #app .chip.open,
+html body #app .hchip.on{
+  background-color:var(--sc,#6d28d9)!important;
+  color:#fff!important;
+}
+/* ---------- 5. the tab strip: one row, pillows, no embroidery ---------- */
+html body #tabstrip{
+  display:grid!important;
+  grid-template-columns:none!important;
+  grid-auto-flow:column!important;
+  grid-auto-columns:minmax(0,1fr)!important;
+  gap:4px!important;
+  padding:6px 3px!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  border:0!important;
+}
+html body #tabstrip button,
+html body #tabstrip button.on{
+  height:52px!important;
+  border-radius:16px!important;
+  border:0!important;
+  background-color:var(--m3-slab)!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:200px 200px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  box-shadow:var(--m3-halo-sm)!important;
+  color:var(--m3-ink)!important;
+  font-size:7.6px!important;
+  font-weight:800!important;
+  text-shadow:none!important;
+  filter:none!important;
+  transform:none!important;
+}
+html body #tabstrip button .ti,
+html body #tabstrip button .ti .ic,
+html body #tabstrip button .ti svg{filter:none!important;text-shadow:none!important}
+html body #tabstrip button .ti .ic,
+html body #tabstrip button .ti svg{width:13px!important;height:13px!important;stroke-width:2.1!important}
+/* an unchosen tab is a plain pale piece of the same cloth, with the dark ink on it */
+html body #tabstrip button[data-tab]{
+  background-color:var(--m3-slab)!important;
+  color:var(--m3-ink)!important;
+}
+/* the chosen one is the same piece of felt in the material's own colour: same
+   shape, same shadow, same wool - only the colour changes, and the words go white */
+html body #tabstrip button.on{
+  background-color:#6d28d9!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+  color:#fff!important;
+  box-shadow:var(--m3-halo-sm)!important;
+}
+html body #tabstrip button[data-tab="learn"].on{background-color:#6d28d9!important}
+html body #tabstrip button[data-tab="notes"].on{background-color:#1d4ed8!important}
+html body #tabstrip button[data-tab="ikht"].on{background-color:#b45309!important}
+html body #tabstrip button[data-tab="quiz"].on{background-color:#c2410c!important}
+html body #tabstrip button[data-tab="recall"].on{background-color:#0f766e!important}
+html body #tabstrip button[data-tab="err"].on{background-color:#b91c1c!important}
+html body #tabstrip button[data-tab="tb"].on{background-color:#a21caf!important}
+html body #tabstrip button[data-tab="prog"].on{background-color:#15803d!important}
+html body #tabstrip button.on .ti,
+html body #tabstrip button.on .ti .ic,
+html body #tabstrip button.on .ti svg{color:#fff!important;stroke:#fff!important}
+/* no stitch, on any tab, in either theme */
+html body #tabstrip button::after{content:none!important;display:none!important;border:0!important}
+html[data-theme="night"] body #tabstrip button{
+  background-color:var(--m3-slab)!important;
+  background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+  color:var(--m3-ink)!important;
+}
+html[data-theme="night"] body #tabstrip button.on{
+  background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+  color:#fff!important;
+}
+/* the material's night colours: saturated, so white words stay legible */
+html[data-theme="night"] body #app #tabstrip button[data-tab]{
+  background-color:var(--m3-slab)!important;
+  background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+  color:var(--m3-ink)!important;
+}
+html[data-theme="night"] body #app #tabstrip button[data-tab].on{color:#fff!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="learn"].on{background-color:#7c3aed!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="notes"].on{background-color:#2563eb!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="ikht"].on{background-color:#b45309!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="quiz"].on{background-color:#c2410c!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="recall"].on{background-color:#0f766e!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="err"].on{background-color:#b91c1c!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="tb"].on{background-color:#a21caf!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="prog"].on{background-color:#15803d!important}
+
+/* ---------- 6. tables: felt cells, no hairline anywhere ---------- */
+html body #app table td,
+html body #app table th{
+  border:0!important;
+  box-shadow:none!important;
+  color:var(--m3-ink)!important;
+}
+html body #app table td{
+  background-color:var(--m3-slab)!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:200px 200px!important;
+  background-blend-mode:multiply!important;
+  font-weight:600!important;
+}
+html[data-theme="night"] body #app table td{
+  background-color:var(--m3-slab)!important;
+  background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+}
+html body #app table th{
+  background-color:var(--sc-soft,#e9e1f8)!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:200px 200px!important;
+  background-blend-mode:multiply!important;
+  font-weight:800!important;
+}
+html[data-theme="night"] body #app table th{
+  background-color:var(--sc-soft,#2c2550)!important;
+  background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+}
+html body #app table{border-collapse:separate!important;border-spacing:3px!important}
+
+/* ---------- 7. the hall of fame rows: lighter slabs inside the dark card ---------- */
+html body #app #hallov .hallrow,
+html body #hallov .hallrow{
+  background-color:var(--m3-slab)!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:200px 200px!important;
+  background-blend-mode:multiply!important;
+  border:0!important;
+  border-radius:16px!important;
+  box-shadow:var(--m3-slab-rim)!important;
+}
+html[data-theme="night"] body #hallov .hallrow{
+  background-color:var(--m3-slab)!important;
+  background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+}
+/* the hall card itself is the dark one, and its rows must read lighter than it */
+html body #hallov .hallgrp{
+  background-color:var(--m3-card)!important;
+  border-radius:22px!important;
+  box-shadow:var(--m3-halo)!important;
+}
+
+/* ---------- 8. the sheets, the dock and the header ---------- */
+html body #app .rv-sheet,
+html body #app .cr-sheet,
+html body #rvScrim .rv-sheet{
+  background-color:var(--m3-card)!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;
+  background-blend-mode:multiply!important;
+  border:0!important;
+  border-radius:24px 24px 0 0!important;
+  box-shadow:var(--m3-halo)!important;
+  color:var(--m3-ink)!important;
+}
+html[data-theme="night"] body #app .rv-sheet,
+html[data-theme="night"] body #app .cr-sheet,
+html[data-theme="night"] body #rvScrim .rv-sheet{
+  background-color:var(--m3-card)!important;
+  background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+  color:var(--m3-ink)!important;
+}
+html body #app .dockbg{
+  border:0!important;
+  border-radius:26px!important;
+  box-shadow:var(--m3-halo)!important;
+}
+html body #app .pfbig,
+html body .pfbig{
+  border:0!important;
+  box-shadow:var(--m3-halo-sm)!important;
+}
+
+/* ---------- 9. nothing wears a stitch or a hairline any more ---------- */html body #app .btn::after,
+html body #app .lbtn::after,
+html body #app .opt::after,
+html body #app .chip::after,
+html body #app .hchip::after,
+html body #app .termdef::after,
+html body #app .setrow::after,
+html body #app .setnav::after,
+html body .fback::after,
+html body .fback::before,
+html body .langbtn::before,
+html body .langbtn::after,
+html body .back::after,
+html body .back::before,
+html body #hdr .back::after,
+html body #tabstrip button::after{content:none!important;display:none!important;border:0!important}
+html body #app *{outline:none!important}
+html body #app *{outline:none!important}
+
+/* ---------- 10. the timer bubble and every leftover button ---------- */
+html body .pm-bub{
+  background-color:var(--m3-slab)!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:200px 200px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  color:var(--m3-ink)!important;
+  border:0!important;
+  border-radius:999px!important;
+  box-shadow:var(--m3-halo-sm)!important;
+}
+html[data-theme="night"] body .pm-bub{
+  background-color:var(--m3-slab)!important;
+  background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+  color:var(--m3-ink)!important;
+}
+html body #app button,
+html body #hdr button,
+html body .fback,
+html body .fgear,
+html body .back,
+html body .setbtn,
+html body .setnav{
+  border:0!important;
+}
+/* ---------- 11. the recall card's grade: felt, never a glowing red ring ---------- */
+html body #app .rc.rc-ok,
+html body #app .rc.rc-no{
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;
+  background-blend-mode:multiply!important;
+  box-shadow:var(--m3-halo)!important;
+}
+html[data-theme="night"] body #app .rc.rc-ok,
+html[data-theme="night"] body #app .rc.rc-no{
+  background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+  box-shadow:var(--m3-halo)!important;
+}
+html body #app .rc.rc-ok{background-color:#e3f4e8!important;color:#134e2c!important}
+html body #app .rc.rc-no{background-color:#fbe6e6!important;color:#5c1616!important}
+html[data-theme="night"] body #app .rc.rc-ok{background-color:#163a26!important;color:#d7f7e3!important}
+html[data-theme="night"] body #app .rc.rc-no{background-color:#3a1717!important;color:#ffe0e0!important}
+/* the answer stays readable in both grades: no grey, no glow */
+html body #app .rc .rc-q,
+html body #app .app .rc-q,
+html body #app .rc-qb,
+html body #app .rc-fr,
+html body #app .rc-bk{color:var(--m3-ink)!important;text-shadow:none!important}
+html body #app .rc *{text-shadow:none!important}
+
+/* ---------- 12. the header is cloth too, and the Arabic boxes lose their bar ---------- */
+html body #hdr{
+  background-color:var(--m3-card)!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  color:var(--m3-ink)!important;
+  box-shadow:var(--m3-halo)!important;
+}
+html[data-theme="night"] body #hdr{
+  background-color:var(--m3-card)!important;
+  background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+  color:var(--m3-ink)!important;
+}
+html body #hdr h1,
+html body #hdr p,
+html body #hdr .hrow{color:var(--m3-ink)!important;text-shadow:none!important}
+html body #app .naar,
+html body #app .termdef,
+html body #app .nterm{
+  border:0!important;
+  border-inline-start:0!important;
+}
+/* ---------- 13. the doctor's list, 5:11 ---------- */
+/* every tab keeps its own light colour; the chosen one deepens and carries the stitch */
+html body #tabstrip button[data-tab="learn"]{background-color:#efe7fd!important;color:#1b1b33!important}
+html body #tabstrip button[data-tab="notes"]{background-color:#e6f0fe!important;color:#1b1b33!important}
+html body #tabstrip button[data-tab="ikht"]{background-color:#fdf0dd!important;color:#1b1b33!important}
+html body #tabstrip button[data-tab="quiz"]{background-color:#fde8e2!important;color:#1b1b33!important}
+html body #tabstrip button[data-tab="recall"]{background-color:#e2f4f2!important;color:#1b1b33!important}
+html body #tabstrip button[data-tab="err"]{background-color:#fde7e9!important;color:#1b1b33!important}
+html body #tabstrip button[data-tab="tb"]{background-color:#f3e6fb!important;color:#1b1b33!important}
+html body #tabstrip button[data-tab="prog"]{background-color:#e7f5e3!important;color:#1b1b33!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="learn"]{background-color:#2b2350!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="notes"]{background-color:#1e2a4d!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="ikht"]{background-color:#3a2d1b!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="quiz"]{background-color:#3a2318!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="recall"]{background-color:#17383a!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="err"]{background-color:#3a1a1f!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="tb"]{background-color:#331f3d!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="prog"]{background-color:#1b3324!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab]{color:#f2eeff!important}
+/* the stitch comes back on the chosen tab only, and it sits inside the pillow */
+html body #tabstrip button.on::after{
+  content:""!important;display:block!important;position:absolute!important;inset:4px!important;
+  border-radius:12px!important;border:1px dashed rgba(255,255,255,.55)!important;pointer-events:none!important;
+}
+/* the back button, the language switch and the profile button: pillows */
+html body #hdr .back,
+html body .fback,
+html body .fgear{
+  background-color:var(--m3-slab)!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:200px 200px!important;
+  background-blend-mode:multiply!important;
+  border:0!important;border-radius:999px!important;
+  box-shadow:var(--m3-halo-sm)!important;color:var(--m3-ink)!important;
+  padding:7px 14px!important;font-weight:800!important;
+}
+html[data-theme="night"] body #hdr .back,
+html[data-theme="night"] body .fback,
+html[data-theme="night"] body .fgear{
+  background-color:var(--m3-slab)!important;background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;color:var(--m3-ink)!important;
+}
+html body #hdr .setbtn,
+html body #hdr .setbtn.pfp{
+  background-color:var(--m3-slab)!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:160px 160px!important;
+  background-blend-mode:multiply!important;
+  border:0!important;border-radius:50%!important;box-shadow:var(--m3-halo-sm)!important;
+}
+html[data-theme="night"] body #hdr .setbtn{
+  background-color:var(--m3-slab)!important;background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+}
+/* a bubble inside a bubble: the inner one is a paler piece of the same cloth */
+html body #app .msg .naar,
+html body #app .rc-qb,
+html body #app .tb-why,
+html body #app .fb .naar,
+html body #app .termdef .ar{
+  background-color:var(--m3-slab)!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:180px 180px!important;
+  background-blend-mode:multiply!important;
+  border:0!important;border-radius:12px!important;
+  box-shadow:var(--m3-slab-rim)!important;
+  padding:8px 10px!important;
+}
+html[data-theme="night"] body #app .msg .naar,
+html[data-theme="night"] body #app .rc-qb,
+html[data-theme="night"] body #app .tb-why,
+html[data-theme="night"] body #app .fb .naar,
+html[data-theme="night"] body #app .termdef .ar{
+  background-color:var(--m3-slab)!important;background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+}
+/* the table is engraved into one pillow: the pillow carries the cloth, the grid is pressed into it */
+html body #app .tblcard,
+html body #app .card > table{
+  background-color:var(--m3-card)!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;
+  background-blend-mode:multiply!important;
+  border:0!important;border-radius:18px!important;
+  box-shadow:var(--m3-halo-sm),inset 0 2px 5px rgba(70,50,20,.18)!important;
+  padding:8px!important;
+}
+html[data-theme="night"] body #app .tblcard,
+html[data-theme="night"] body #app .card > table{
+  background-color:var(--m3-card)!important;background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+  box-shadow:var(--m3-halo-sm),inset 0 2px 6px rgba(0,0,0,.5)!important;
+}
+html body #app table td,
+html body #app table th{
+  background-color:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:inset 0 -1px 0 rgba(70,50,20,.14)!important;
+}
+html[data-theme="night"] body #app table td,
+html[data-theme="night"] body #app table th{
+  box-shadow:inset 0 -1px 0 rgba(0,0,0,.35)!important;
+}
+/* a picture is printed into a pillow, not laid on the page */
+html body #app .figimg,
+html body #app .svgfig,
+html body #app .pic,
+html body #app .vexp,
+html body #app figure{
+  background-color:var(--m3-slab)!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;
+  background-blend-mode:multiply!important;
+  border:0!important;border-radius:16px!important;
+  box-shadow:var(--m3-slab-rim)!important;
+  padding:8px!important;
+}
+html[data-theme="night"] body #app .figimg,
+html[data-theme="night"] body #app .svgfig,
+html[data-theme="night"] body #app .pic,
+html[data-theme="night"] body #app .vexp,
+html[data-theme="night"] body #app figure{
+  background-color:var(--m3-slab)!important;background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+}
+/* no glowing ring anywhere: the dock, the timer and the cards lose theirs */
+html body #app .dockbg,
+html body #app .pm-bub,
+html body #app .card,
+html body #app .subj{box-shadow:var(--m3-halo)!important}
+</style>
 </body>
 </html>
 
