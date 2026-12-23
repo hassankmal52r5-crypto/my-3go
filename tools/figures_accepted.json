@@ -672,7 +672,7 @@
    "figid": "np2_11",
    "lecture": "np-02",
    "card": "np2_11",
-   "key": "np2g_11.webp",
+   "key": "felt_np2g_11.webp",
    "state": "wired",
    "provenance": "generated",
    "reason": "label layer supplied as svg, no text in the image",
@@ -1441,7 +1441,7 @@
    "figid": "photo01g_25",
    "lecture": "photo-01",
    "card": null,
-   "key": "photo01g_25.webp",
+   "key": "felt_photo01g_25.webp",
    "state": "wired",
    "provenance": "generated",
    "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
@@ -1450,7 +1450,7 @@
    "figid": "photo05g_09",
    "lecture": "photo-05",
    "card": null,
-   "key": "photo05g_09.webp",
+   "key": "felt_photo05g_09.webp",
    "state": "wired",
    "provenance": "generated",
    "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
@@ -1459,7 +1459,7 @@
    "figid": "photo05g_12",
    "lecture": "photo-05",
    "card": null,
-   "key": "photo05g_12.webp",
+   "key": "felt_photo05g_12.webp",
    "state": "wired",
    "provenance": "generated",
    "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
@@ -1468,7 +1468,7 @@
    "figid": "photo05g_19",
    "lecture": "photo-05",
    "card": null,
-   "key": "photo05g_19.webp",
+   "key": "felt_photo05g_19.webp",
    "state": "wired",
    "provenance": "generated",
    "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
@@ -1477,7 +1477,7 @@
    "figid": "photo05g_20",
    "lecture": "photo-05",
    "card": null,
-   "key": "photo05g_20.webp",
+   "key": "felt_photo05g_20.webp",
    "state": "wired",
    "provenance": "generated",
    "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
@@ -1486,7 +1486,7 @@
    "figid": "photo05g_21",
    "lecture": "photo-05",
    "card": null,
-   "key": "photo05g_21.webp",
+   "key": "felt_photo05g_21.webp",
    "state": "wired",
    "provenance": "generated",
    "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
@@ -1495,7 +1495,7 @@
    "figid": "photo05g_22",
    "lecture": "photo-05",
    "card": null,
-   "key": "photo05g_22.webp",
+   "key": "felt_photo05g_22.webp",
    "state": "wired",
    "provenance": "generated",
    "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
@@ -1621,7 +1621,7 @@
    "figid": "photo03g_12",
    "lecture": "photo-3",
    "card": null,
-   "key": "photo03g_12.webp",
+   "key": "felt_photo03g_12.webp",
    "state": "wired",
    "provenance": "generated",
    "reason": "photo lane v11 generated figure, reviewed and accepted with its lecture"
@@ -1650,7 +1650,7 @@
    "figid": "photo04g_15",
    "lecture": "photo-4",
    "card": null,
-   "key": "photo04g_15.webp",
+   "key": "felt_photo04g_15.webp",
    "state": "wired",
    "provenance": "generated",
    "reason": "photo lane v11 generated figure, reviewed and accepted with its lecture"
@@ -1659,7 +1659,7 @@
    "figid": "photo04g_16",
    "lecture": "photo-4",
    "card": null,
-   "key": "photo04g_16.webp",
+   "key": "felt_photo04g_16.webp",
    "state": "wired",
    "provenance": "generated",
    "reason": "photo lane v11 generated figure, reviewed and accepted with its lecture"
@@ -1668,7 +1668,7 @@
    "figid": "photo04g_20",
    "lecture": "photo-4",
    "card": null,
-   "key": "photo04g_20.webp",
+   "key": "felt_photo04g_20.webp",
    "state": "wired",
    "provenance": "generated",
    "reason": "photo lane v11 generated figure, reviewed and accepted with its lecture"
@@ -1687,7 +1687,7 @@
    "figid": "photo05g_11",
    "lecture": "photo-5",
    "card": null,
-   "key": "photo05g_11.webp",
+   "key": "felt_photo05g_11.webp",
    "state": "wired",
    "provenance": "generated",
    "reason": "photo lane v11 generated figure, reviewed and accepted with its lecture"

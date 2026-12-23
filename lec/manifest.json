@@ -1,5 +1,5 @@
 {
- "build": "2026-12-23T1323",
+ "build": "2026-12-23T1623",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -314,13 +314,15 @@
    "secs": 10,
    "quiz": 9,
    "recall": 10,
-   "bytes": 191626,
-   "h": "d06745",
+   "bytes": 136750,
+   "h": "8b9510",
    "slides": 36,
-   "packs": [],
+   "packs": [
+    "figs_felt_ct4.js"
+   ],
    "surfaces": {
     "file": 1,
-    "packs": 0,
+    "packs": 1,
     "scripts": 0,
     "review": 23,
     "tricks": 4,
@@ -411,8 +413,8 @@
    "secs": 7,
    "quiz": 16,
    "recall": 8,
-   "bytes": 63355,
-   "h": "2f35c2",
+   "bytes": 61737,
+   "h": "af480e",
    "rejected": [
     "bio2n_01.webp",
     "bio2n_02.webp",
@@ -425,10 +427,12 @@
     "figs_gen10.js"
    ],
    "slides": 32,
-   "packs": [],
+   "packs": [
+    "figs_felt_bio2.js"
+   ],
    "surfaces": {
     "file": 1,
-    "packs": 0,
+    "packs": 1,
     "scripts": 1,
     "review": 12,
     "tricks": 4,
@@ -448,11 +452,14 @@
    "secs": 8,
    "quiz": 15,
    "recall": 8,
-   "bytes": 98078,
-   "h": "01f444",
+   "bytes": 89560,
+   "h": "aeeb7e",
    "packs": [
-    "figs_lec_shared.js",
-    "figs_lec_bio3.js"
+    "figs_felt_flat.js",
+    "figs_felt_svg.js",
+    "figs_felt_bio3.js",
+    "figs_lec_bio3.js",
+    "figs_lec_shared.js"
    ],
    "rejected": [
     "bio3n_04.webp",
@@ -466,7 +473,7 @@
    "slides": 29,
    "surfaces": {
     "file": 1,
-    "packs": 2,
+    "packs": 5,
     "scripts": 1,
     "review": 13,
     "tricks": 4,
@@ -514,15 +521,17 @@
    "secs": 12,
    "quiz": 14,
    "recall": 12,
-   "bytes": 87998,
-   "h": "d998b2",
+   "bytes": 85624,
+   "h": "3acb31",
    "packs": [
-    "figs_lec_bio5.js"
+    "figs_felt_bio5.js",
+    "figs_lec_bio5.js",
+    "figs_felt_photo.js"
    ],
    "slides": 28,
    "surfaces": {
     "file": 1,
-    "packs": 1,
+    "packs": 3,
     "scripts": 0,
     "review": 11,
     "tricks": 4,
@@ -542,11 +551,12 @@
    "secs": 12,
    "quiz": 8,
    "recall": 13,
-   "bytes": 155368,
-   "h": "f26131",
+   "bytes": 105778,
+   "h": "525563",
    "packs": [
-    "figs_lec_shared.js",
-    "figs_lec_np1.js"
+    "figs_felt_np1.js",
+    "figs_lec_np1.js",
+    "figs_lec_shared.js"
    ],
    "rejected": [
     "np1g_decay.webp"
@@ -554,7 +564,7 @@
    "slides": 22,
    "surfaces": {
     "file": 1,
-    "packs": 2,
+    "packs": 3,
     "scripts": 0,
     "review": 12,
     "tricks": 3,
@@ -574,15 +584,17 @@
    "secs": 15,
    "quiz": 9,
    "recall": 18,
-   "bytes": 128888,
-   "h": "bc5f7f",
+   "bytes": 114893,
+   "h": "1a128c",
    "packs": [
+    "figs_felt_flat.js",
+    "figs_felt_np2.js",
     "figs_lec_np2.js"
    ],
    "slides": 34,
    "surfaces": {
     "file": 1,
-    "packs": 1,
+    "packs": 3,
     "scripts": 0,
     "review": 9,
     "tricks": 4,
@@ -820,8 +832,8 @@
    "secs": 8,
    "quiz": 8,
    "recall": 12,
-   "bytes": 308239,
-   "h": "7b6d58",
+   "bytes": 308243,
+   "h": "146046",
    "packs": [
     "figs_lec_np10.js"
    ],
@@ -912,16 +924,20 @@
    "secs": 9,
    "quiz": 13,
    "recall": 11,
-   "bytes": 91124,
-   "h": "ae570e",
+   "bytes": 85077,
+   "h": "12cf32",
    "packs": [
+    "figs_felt_flat.js",
+    "figs_felt_svg.js",
+    "figs_felt_photo1.js",
     "figs_lec_photo1.js",
-    "figs_lec_photo1_2.js"
+    "figs_lec_photo1_2.js",
+    "figs_felt_photo.js"
    ],
    "slides": 24,
    "surfaces": {
     "file": 1,
-    "packs": 2,
+    "packs": 6,
     "scripts": 0,
     "review": 11,
     "tricks": 3,
@@ -970,15 +986,18 @@
    "secs": 15,
    "quiz": 25,
    "recall": 16,
-   "bytes": 106212,
-   "h": "a6d9fa",
+   "bytes": 102732,
+   "h": "81a099",
    "packs": [
-    "figs_lec_photo3.js"
+    "figs_felt_flat.js",
+    "figs_felt_photo3.js",
+    "figs_lec_photo3.js",
+    "figs_felt_photo.js"
    ],
    "slides": 55,
    "surfaces": {
     "file": 1,
-    "packs": 1,
+    "packs": 4,
     "scripts": 0,
     "review": 19,
     "tricks": 4,
@@ -998,17 +1017,20 @@
    "secs": 11,
    "quiz": 19,
    "recall": 13,
-   "bytes": 91665,
-   "h": "1e9fc3",
+   "bytes": 88503,
+   "h": "8ea878",
    "packs": [
+    "figs_felt_flat.js",
+    "figs_felt_photo4.js",
     "figs_lec_photo4.js",
     "figs_lec_photo4_2.js",
-    "figs_lec_photo4_3.js"
+    "figs_lec_photo4_3.js",
+    "figs_felt_photo.js"
    ],
    "slides": 36,
    "surfaces": {
     "file": 1,
-    "packs": 3,
+    "packs": 6,
     "scripts": 0,
     "review": 15,
     "tricks": 3,
@@ -1028,15 +1050,18 @@
    "secs": 10,
    "quiz": 13,
    "recall": 11,
-   "bytes": 90394,
-   "h": "c08b05",
+   "bytes": 86246,
+   "h": "869118",
    "packs": [
-    "figs_lec_photo5.js"
+    "figs_felt_flat.js",
+    "figs_felt_photo5.js",
+    "figs_lec_photo5.js",
+    "figs_felt_photo.js"
    ],
    "slides": 26,
    "surfaces": {
     "file": 1,
-    "packs": 1,
+    "packs": 4,
     "scripts": 0,
     "review": 10,
     "tricks": 3,
@@ -1084,16 +1109,18 @@
    "secs": 13,
    "quiz": 16,
    "recall": 14,
-   "bytes": 74578,
-   "h": "ffd3da",
+   "bytes": 78355,
+   "h": "32d815",
    "packs": [
+    "figs_felt_photo7.js",
     "figs_lec_photo7.js",
-    "figs_lec_photo7_2.js"
+    "figs_lec_photo7_2.js",
+    "figs_felt_photo.js"
    ],
    "slides": 31,
    "surfaces": {
     "file": 1,
-    "packs": 2,
+    "packs": 4,
     "scripts": 0,
     "review": 16,
     "tricks": 3,
@@ -1113,15 +1140,18 @@
    "secs": 11,
    "quiz": 11,
    "recall": 13,
-   "bytes": 70429,
-   "h": "b8f253",
+   "bytes": 60628,
+   "h": "243f5f",
    "packs": [
-    "figs_lec_photo8.js"
+    "figs_felt_flat.js",
+    "figs_felt_photo8.js",
+    "figs_lec_photo8.js",
+    "figs_felt_photo.js"
    ],
    "slides": 11,
    "surfaces": {
     "file": 1,
-    "packs": 1,
+    "packs": 4,
     "scripts": 0,
     "review": 11,
     "tricks": 3,
@@ -1141,15 +1171,17 @@
    "secs": 6,
    "quiz": 11,
    "recall": 10,
-   "bytes": 89368,
-   "h": "40d882",
+   "bytes": 74385,
+   "h": "372519",
    "packs": [
+    "figs_felt_svg.js",
+    "figs_felt_photo9.js",
     "figs_lec_photo9.js"
    ],
    "slides": 22,
    "surfaces": {
     "file": 1,
-    "packs": 1,
+    "packs": 3,
     "scripts": 0,
     "review": 10,
     "tricks": 3,
@@ -1169,15 +1201,18 @@
    "secs": 17,
    "quiz": 25,
    "recall": 17,
-   "bytes": 119700,
-   "h": "3e9536",
+   "bytes": 124209,
+   "h": "c6d1db",
    "packs": [
-    "figs_lec_photo10.js"
+    "figs_felt_svg.js",
+    "figs_felt_photo10.js",
+    "figs_lec_photo10.js",
+    "figs_felt_photo.js"
    ],
    "slides": 63,
    "surfaces": {
     "file": 1,
-    "packs": 1,
+    "packs": 4,
     "scripts": 0,
     "review": 18,
     "tricks": 3,
@@ -1911,14 +1946,18 @@
    "secs": 7,
    "quiz": 10,
    "recall": 17,
-   "bytes": 99664,
-   "h": "383a68",
+   "bytes": 76247,
+   "h": "6abece",
    "packs": [
-    "figs_lec_inst3.js"
+    "figs_felt_flat.js",
+    "figs_felt_svg.js",
+    "figs_felt_inst3.js",
+    "figs_lec_inst3.js",
+    "figs_felt_photo.js"
    ],
    "surfaces": {
     "file": 1,
-    "packs": 1,
+    "packs": 5,
     "scripts": 0,
     "review": 8,
     "tricks": 4,
@@ -1991,14 +2030,15 @@
    "secs": 7,
    "quiz": 10,
    "recall": 17,
-   "bytes": 99675,
-   "h": "0222d9",
+   "bytes": 100076,
+   "h": "3f6b76",
    "packs": [
-    "figs_lec_mri3.js"
+    "figs_lec_mri3.js",
+    "figs_felt_photo.js"
    ],
    "surfaces": {
     "file": 1,
-    "packs": 1,
+    "packs": 2,
     "scripts": 0,
     "review": 8,
     "tricks": 4,

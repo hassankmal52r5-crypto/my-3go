@@ -12,6 +12,13 @@ by the order that lecture draws its figures, so the first chunk really does hold
 the first figures, and every key is defined once (the last definition wins, as it
 does in the page).
 
+The whole result is worked out in memory first: every chunk's bytes, every key it
+will define, and every file that will be removed. The lost-key / changed-payload /
+double-definition guard runs on that plan BEFORE the first write or delete, so a
+refused run leaves the tree exactly as it found it. Files are only ever removed
+when they were listed as a pack of some lecture and no lecture is about to write
+that same name as a chunk.
+
 usage: python3 rechunk_packs.py [--dry]
 """
 import json
@@ -34,26 +41,35 @@ DEF = re.compile(rb'FIGDATA\["([^"]+)"\]="(data:[^"]*)";')
 REF = re.compile(r'data-f=\\?"([^"\\]+)\\?"')
 
 
-def main():
-    raw = open("lec/manifest.js", encoding="utf-8").read()
-    head, tail = raw.split("window.__LEC_MANIFEST=", 1)
-    man = json.loads(tail.strip().rstrip(";"))
+def is_recut(p):
+    """Only the per-lecture chunks are this tool's business. A payload pack the figure bundles
+    ship (figs_felt_*.js) is theirs: it is left in place and never removed, because a lecture's
+    pack list is what says which figures it draws."""
+    return os.path.basename(p).startswith("figs_lec_") and os.path.basename(p) != "figs_lec_shared.js"
 
-    per = {}
-    before = {}
+
+def defs(blob):
+    """Every key -> whole definition line in this file's bytes."""
+    out = {}
+    for m in DEF.finditer(blob):
+        out[m.group(1).decode()] = b'FIGDATA["%s"]="%s";' % (m.group(1), m.group(2))
+    return out
+
+
+def collect(man):
+    per, before = {}, {}
     for L in man["lectures"]:
         packs = L.get("packs") or []
         if not packs:
             continue
         lines, seen = [], {}
         for p in packs:
-            if p == "figs_lec_shared.js":
+            if not is_recut(p):
                 continue
             if not os.path.exists(p):
-                sys.exit("missing pack %s" % p)
-            for m in DEF.finditer(open(p, "rb").read()):
-                ln = b'FIGDATA["%s"]="%s";' % (m.group(1), m.group(2))
-                k = m.group(1).decode()
+                sys.exit("missing pack %s (lecture %s)" % (p, L["id"]))
+            blob = open(p, "rb").read()
+            for k, ln in defs(blob).items():
                 if k in seen:
                     lines[seen[k]] = ln          # the last definition wins
                 else:
@@ -71,7 +87,10 @@ def main():
 
         lines.sort(key=rank)                     # stable: the rest keep their order
         per[L["id"]] = (packs, lines)
+    return per, before
 
+
+def build(per):
     plan = {}
     for lid, (packs, lines) in per.items():
         chunks, cur, size = [], [], 0
@@ -85,61 +104,120 @@ def main():
             chunks.append(cur)
         names = ["figs_lec_%s.js" % lid if i == 1 else "figs_lec_%s_%d.js" % (lid, i)
                  for i in range(1, len(chunks) + 1)]
-        plan[lid] = (names, chunks, packs)
-
-    changed = []
-    for lid, (names, chunks, packs) in plan.items():
+        blobs = []
         for name, ch in zip(names, chunks):
-            blob = ("\n".join([HEADER[0] % name, HEADER[1]] +
-                              [l.decode() for l in ch]) + "\n").encode()
-            old = open(name, "rb").read() if os.path.exists(name) else b""
-            if old != blob:
-                changed.append((name, len(old), len(blob)))
-                if not DRY:
-                    open(name, "wb").write(blob)
-        for p in packs:
-            if p != "figs_lec_shared.js" and p not in names and os.path.exists(p):
-                changed.append((p, os.path.getsize(p), 0))
-                if not DRY:
-                    os.remove(p)
+            blobs.append(("\n".join([HEADER[0] % name, HEADER[1]] +
+                                    [l.decode() for l in ch]) + "\n").encode())
+        plan[lid] = (names, blobs, packs)
+    return plan
 
-    for L in man["lectures"]:
-        lid = L["id"]
-        if lid not in plan:
-            continue
-        pl = []
-        if L.get("packs") and L["packs"][0] == "figs_lec_shared.js":
-            pl.append("figs_lec_shared.js")
-        pl.extend(plan[lid][0])
-        L["packs"] = pl
-    if not DRY:
-        open("lec/manifest.js", "w", encoding="utf-8").write(
-            head + "window.__LEC_MANIFEST=" + json.dumps(man, indent=1, ensure_ascii=False) + ";\n")
+
+def guard(plan, before):
+    """What the tree will hold once this run is done, checked before anything is touched."""
+    names = set()
+    for lid, (n, blobs, packs) in plan.items():
+        names.update(n)
+    to_delete = set()
+    for lid, (n, blobs, packs) in plan.items():
+        for p in packs:
+            if is_recut(p) and p not in n:
+                to_delete.add(p)
+    # a pack another lecture is about to write as a chunk is that chunk, never a file to remove
+    to_delete -= names
 
     after, twice = {}, []
-    for L in man["lectures"]:
-        for p in (L.get("packs") or []):
-            if p == "figs_lec_shared.js" or not os.path.exists(p):
-                continue
-            for m in DEF.finditer(open(p, "rb").read()):
-                ln = b'FIGDATA["%s"]="%s";' % (m.group(1), m.group(2))
-                k = m.group(1).decode()
+    for lid, (n, blobs, packs) in plan.items():
+        for blob in blobs:
+            for k, ln in defs(blob).items():
                 if k in after:
-                    # Two lectures can legitimately carry the same figure (inst3 reuses mri3's
-                    # slides). Identical bytes are the same picture named twice, not a conflict;
-                    # only two different payloads under one key are a real collision.
                     if after[k] != ln:
                         twice.append(k)
                     continue
                 after[k] = ln
+    # packs that stay as they are keep their keys too
+    for lid, (n, blobs, packs) in plan.items():
+        for p in packs:
+            if p in to_delete or p in names or p == "figs_lec_shared.js":
+                continue
+            if not os.path.exists(p):
+                continue
+            for k, ln in defs(open(p, "rb").read()).items():
+                after.setdefault(k, ln)
+
     lost = sorted(k for k in before if k not in after)
     if lost:
         sys.exit("RECHUNK LOST %d KEYS: %r" % (len(lost), lost[:5]))
     if twice:
         sys.exit("RECHUNK DEFINED A KEY TWICE: %r" % twice[:5])
-    diff = [k for k in before if after[k] != before[k]]
+    diff = sorted(k for k in before if after[k] != before[k])
     if diff:
         sys.exit("RECHUNK CHANGED A PAYLOAD: %r" % diff[:5])
+    return names, to_delete, after
+
+
+def main():
+    raw = open("lec/manifest.js", encoding="utf-8").read()
+    head, tail = raw.split("window.__LEC_MANIFEST=", 1)
+    man = json.loads(tail.strip().rstrip(";"))
+
+    per, before = collect(man)
+    plan = build(per)
+    names, to_delete, after = guard(plan, before)
+
+    if DRY:
+        print("dry: %d files to write, %d to remove" % (len(names), len(to_delete)))
+        print("keys: %d before, %d after, 0 lost, 0 changed, 0 twice" % (len(before), len(after)))
+        print("OK")
+        return
+
+    changed = []
+    for lid, (n, blobs, packs) in plan.items():
+        for name, blob in zip(n, blobs):
+            old = open(name, "rb").read() if os.path.exists(name) else b""
+            if old != blob:
+                changed.append((name, len(old), len(blob)))
+                open(name, "wb").write(blob)
+    for p in sorted(to_delete):
+        if os.path.exists(p):
+            changed.append((p, os.path.getsize(p), 0))
+            os.remove(p)
+
+    for L in man["lectures"]:
+        lid = L["id"]
+        if lid not in plan:
+            continue
+        # the chunks take the place of the packs they replace; a pack this tool does not cut
+        # (figs_felt_*.js and friends) keeps its place in the list, because that list is what
+        # says which figures the lecture draws
+        pl, placed = [], False
+        for p in (L.get("packs") or []):
+            if is_recut(p):
+                if not placed:
+                    pl.extend(plan[lid][0])
+                    placed = True
+                continue
+            pl.append(p)
+        if not placed:
+            pl.extend(plan[lid][0])
+        L["packs"] = pl
+    open("lec/manifest.js", "w", encoding="utf-8").write(
+        head + "window.__LEC_MANIFEST=" + json.dumps(man, indent=1, ensure_ascii=False) + ";\n")
+
+    # read the tree back: every planned chunk is there and defines the keys it was built from,
+    # and nothing the run removed is still on disk.
+    bad = []
+    for lid, (n, blobs, packs) in plan.items():
+        for name, blob in zip(n, blobs):
+            if not os.path.exists(name):
+                bad.append("missing after write: %s" % name)
+                continue
+            if defs(open(name, "rb").read()) != defs(blob):
+                bad.append("readback differs: %s" % name)
+    for p in sorted(to_delete):
+        if os.path.exists(p):
+            bad.append("still on disk: %s" % p)
+    if bad:
+        sys.exit("RECHUNK WRITE CHECK FAILED: %r" % bad[:5])
 
     print("files written/removed: %d" % len(changed))
     for name, b, a in sorted(changed, key=lambda x: -x[1])[:6]:
