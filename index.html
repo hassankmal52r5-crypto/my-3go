@@ -2316,6 +2316,71 @@ html[data-theme="night"] .pic img,html[data-theme="night"] .figimg img{box-shado
 html[data-theme="night"] .figimg:not(svg):active,html[data-theme="night"] .svgfig:active,html[data-theme="night"] .pic:active{
   background-color:var(--sc-line,rgba(124,58,237,.45))!important;
   box-shadow:inset 0 2px 6px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.10),0 1px 2px rgba(0,0,0,.35)!important}
+/*CSS:FELTPRESS*/
+/* ---------- felt pieces that press: the tab strip, the buttons, the options ----------
+   From the reference he sent (720x1280, a 360dp screen at 2x): eight felt tiles in one row, each a
+   rounded square with an icon over its label, cream by default and the material's colour when it is
+   the one you are on. The wool is dense and short and it shows on every piece; the piece is raised
+   off the page by a light rim on top, a dark rim under it and a soft contact shadow; a stitch runs
+   inside the edge; and pressing it pushes it down and darkens its colour a little.
+   Nothing here draws a ring or a glow, and nothing carries a gradient of its own colour: the colour
+   is flat felt, and the light comes from the wool tile. */
+#tabstrip{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:3px!important;overflow:visible!important;padding:4px 3px!important;margin:10px 0 12px!important;background-image:none!important;box-shadow:none!important}
+#tabstrip button{position:relative!important;width:100%!important;min-width:0!important;height:46px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:4px 1px 5px!important;margin:0!important;border:0!important;border-radius:11px!important;background-color:#f7f1e5!important;background-image:url("wool-surface.png?v=1")!important;background-size:256px 256px!important;background-repeat:repeat!important;background-blend-mode:multiply!important;box-shadow:0 0 2px .5px rgba(232,222,200,.85),inset 0 1px 0 rgba(255,255,255,.90),inset 0 -1px 0 rgba(120,104,76,.16),0 1px 1px rgba(60,45,20,.10),0 3px 6px -2px rgba(60,45,20,.18)!important;color:#3b3352!important;font-size:7px!important;line-height:1!important;letter-spacing:-.2px!important;white-space:nowrap!important;text-shadow:0 1px 0 rgba(255,255,255,.70)!important;transform:none!important;filter:none!important;transition:transform .08s ease,box-shadow .08s ease!important}
+#tabstrip button::after{content:"";position:absolute;inset:3px;border-radius:8px;border:1px dashed rgba(122,106,78,.40);pointer-events:none}
+#tabstrip button .ti{margin:0!important;line-height:0!important;opacity:1!important;filter:none!important}
+#tabstrip button .ti .ic,#tabstrip button .ti svg{width:13px!important;height:13px!important;stroke-width:1.85!important}
+/* the tab you are on wears the material's colour, flat, with the wool still on top of it */
+#tabstrip button.on{background-color:var(--sc,#6d28d9)!important;color:#fff!important;text-shadow:0 1px 0 rgba(0,0,0,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -2px 0 rgba(0,0,0,.16),0 2px 3px rgba(40,20,60,.16),0 6px 12px -4px rgba(40,20,60,.30)!important}
+#tabstrip button.on::after{border-color:rgba(255,255,255,.52)}
+/* pressed: the piece goes down into the page and its colour deepens a little */
+#tabstrip button:active{transform:translateY(1.5px)!important;box-shadow:inset 0 2px 4px rgba(60,45,20,.24),inset 0 0 0 999px rgba(50,35,15,.055)!important}
+html[data-theme="night"] #tabstrip button{background-color:#2a2450!important;background-image:url("wool-night.png?v=1")!important;background-size:256px 256px!important;background-blend-mode:soft-light!important;color:#efeaff!important;text-shadow:0 1px 0 rgba(0,0,0,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.45),0 4px 9px -3px rgba(0,0,0,.55)!important}
+html[data-theme="night"] #tabstrip button::after{border-color:rgba(226,218,255,.22)}
+html[data-theme="night"] #tabstrip button.on{background-color:var(--sc,#a5b4fc)!important;color:#14112a!important;text-shadow:0 1px 0 rgba(255,255,255,.30)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.22),0 2px 4px rgba(0,0,0,.45),0 7px 14px -4px rgba(0,0,0,.6)!important}
+html[data-theme="night"] #tabstrip button.on::after{border-color:rgba(20,15,40,.38)}
+html[data-theme="night"] #tabstrip button:active{box-shadow:inset 0 2px 5px rgba(0,0,0,.5),inset 0 0 0 999px rgba(0,0,0,.16)!important}
+
+/* ---------- every pressable piece: one recipe ----------
+   The same felt as the tabs: the wool tile over a flat colour, a light rim on top, a dark rim
+   under it, a soft contact shadow, a stitch inside the edge, and the same press. The colour of a
+   piece is the material's own soft tone, and the words on it are the material's ink - no ring, no
+   glow, no gradient. */
+.btn,.lbtn,.opt,.chip,.hchip,.termdef,.langbtn,.setrow .sv .btn,.setrow .sv button{position:relative!important;border:0!important;background-image:url("wool-surface.png?v=1")!important;background-size:256px 256px!important;background-repeat:repeat!important;background-blend-mode:multiply!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(120,104,76,.16),0 1px 2px rgba(60,45,20,.10),0 4px 10px -3px rgba(60,45,20,.18)!important}
+.btn{background-color:var(--sc-soft,#ede9fe)!important;color:var(--sc-ink,#4c1d95)!important}
+.btn.ghost{background-color:#f8f2e6!important;color:var(--ink,#2b2350)!important}
+.lbtn{background-color:var(--sc-soft,#ede9fe)!important;color:var(--sc-ink,#4c1d95)!important}
+.opt{background-color:#f8f2e6!important;color:var(--ink,#2b2350)!important;border-radius:16px!important}
+.opt.ok{background-color:#dff3e4!important;color:#065f46!important}
+.opt.bad{background-color:#fbe2e2!important;color:#7f1d1d!important}
+.opt.on{background-color:var(--sc-soft,#ede9fe)!important;color:var(--sc-ink,#4c1d95)!important;box-shadow:inset 0 0 0 2px var(--sc-line,#c4b5fd),inset 0 1px 0 rgba(255,255,255,.85),0 4px 10px -3px rgba(60,45,20,.18)!important}
+.chip,.hchip{background-color:#f8f2e6!important;color:var(--ink,#2b2350)!important}
+.chip.open{background-color:var(--sc-soft,#ede9fe)!important;color:var(--sc-ink,#4c1d95)!important}
+.termdef{background-color:var(--sc-soft,#ede9fe)!important;color:var(--sc-ink,#4c1d95)!important}
+.langbtn{background-color:var(--sc-soft,#ede9fe)!important;border:0!important}
+/* the stitch: one dashed thread inside the edge of every piece */
+.btn::after,.lbtn::after,.opt::after,.chip::after,.hchip::after,.termdef::after,.setrow .sv .btn::after,.setrow .sv button::after{content:"";position:absolute;inset:4px;border-radius:inherit;border:1px dashed rgba(122,106,78,.34);pointer-events:none}
+.opt.on::after,.chip.open::after,.btn:not(.ghost)::after{}.langbtn::before{content:"";position:absolute;inset:3px;border-radius:inherit;border:1px dashed rgba(122,106,78,.34);pointer-events:none}
+/* pressed: down and a little darker, never a ring */
+.btn:active,.lbtn:active,.opt:active,.chip:active,.hchip:active{transform:translateY(1px)!important;box-shadow:inset 0 2px 4px rgba(60,45,20,.22),inset 0 0 0 999px rgba(50,35,15,.05)!important}
+html[data-theme="night"] .btn,html[data-theme="night"] .lbtn,html[data-theme="night"] .opt,html[data-theme="night"] .chip,html[data-theme="night"] .hchip,html[data-theme="night"] .termdef,html[data-theme="night"] .langbtn,html[data-theme="night"] .setrow .sv .btn,html[data-theme="night"] .setrow .sv button{background-image:url("wool-night.png?v=1")!important;background-size:256px 256px!important;background-blend-mode:soft-light!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.42),0 1px 3px rgba(0,0,0,.45),0 5px 12px -3px rgba(0,0,0,.5)!important}
+html[data-theme="night"] .btn{background-color:var(--sc-soft,#241a4d)!important;color:var(--sc-ink,#ddd6fe)!important}
+html[data-theme="night"] .btn.ghost{background-color:#241d44!important;color:#e8e3ff!important}
+html[data-theme="night"] .lbtn{background-color:var(--sc-soft,#241a4d)!important;color:var(--sc-ink,#c4b5fd)!important}
+html[data-theme="night"] .opt{background-color:#241d44!important;color:#e8e3ff!important}
+html[data-theme="night"] .opt.ok{background-color:#123528!important;color:#a7f3d0!important}
+html[data-theme="night"] .opt.bad{background-color:#3a1518!important;color:#fecaca!important}
+html[data-theme="night"] .opt.on{background-color:var(--sc-soft,#2a2158)!important;color:var(--sc-ink,#ddd6fe)!important;box-shadow:inset 0 0 0 2px var(--sc-line,#4c3d8f),inset 0 1px 0 rgba(255,255,255,.10),0 5px 12px -3px rgba(0,0,0,.5)!important}
+html[data-theme="night"] .chip,html[data-theme="night"] .hchip{background-color:#241d44!important;color:#e8e3ff!important}
+html[data-theme="night"] .chip.open{background-color:var(--sc-soft,#2a2158)!important;color:var(--sc-ink,#ddd6fe)!important}
+html[data-theme="night"] .termdef{background-color:var(--sc-soft,#221a48)!important;color:var(--sc-ink,#e6e1ff)!important}
+html[data-theme="night"] .langbtn{background-color:var(--sc-soft,#241a4d)!important}
+html[data-theme="night"] .btn::after,html[data-theme="night"] .lbtn::after,html[data-theme="night"] .opt::after,html[data-theme="night"] .chip::after,html[data-theme="night"] .hchip::after,html[data-theme="night"] .termdef::after,html[data-theme="night"] .langbtn::before{border-color:rgba(226,218,255,.20)}
+html[data-theme="night"] .btn:active,html[data-theme="night"] .lbtn:active,html[data-theme="night"] .opt:active,html[data-theme="night"] .chip:active,html[data-theme="night"] .hchip:active{box-shadow:inset 0 2px 5px rgba(0,0,0,.5),inset 0 0 0 999px rgba(0,0,0,.14)!important}
+/* a settings row sits on its card: no ring of its own, and the switch on it is a felt bead */
+.setrow{background-image:none!important;box-shadow:none!important;border-bottom-color:rgba(122,106,78,.18)!important}
+html[data-theme="night"] .setrow{border-bottom-color:rgba(226,218,255,.14)!important}
+
 </style>
 <script id="m3go-later">
 /* Six files that are heavy and are never read by the subject list: the sticker set, the review
