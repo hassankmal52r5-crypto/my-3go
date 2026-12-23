@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="back.js?v=2026-12-19T1740" defer></script><meta charset="utf-8">
+<meta charset="utf-8">
+<script id="fn-theme-boot">/* the theme attribute is set before the first pixel, so a night open never flashes the light page */
+try{if(localStorage.getItem("fn.acc")&&localStorage.getItem("fn.th")==="night")document.documentElement.setAttribute("data-theme","night");}catch(e){}</script>
+<script src="back.js?v=2026-12-19T1740" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Faculty of Radiology Level 2</title>
 <meta name="theme-color" content="#7c3aed">
@@ -173,6 +176,393 @@ header h1{font-size:19px!important;line-height:1.15;letter-spacing:-.2px;white-s
 /* first paint: the home cards carry their tiles and marks before any script runs */
 .card.subj[onclick*="goSem(1)"]{background:linear-gradient(135deg,#faf7ff,#f1ebff)!important;box-shadow:inset 0 0 0 1.5px #e2d9fb,0 2px 10px rgba(46,16,101,.07)!important;position:relative;padding-left:66px!important}.card.subj[onclick*="goSem(2)"]{background:linear-gradient(135deg,#f8fafc,#eef2f7)!important;box-shadow:inset 0 0 0 1.5px #e2e8f0,0 2px 10px rgba(46,16,101,.06)!important;position:relative;padding-left:66px!important}.card.subj[onclick*="goSem(1)"]::before,.card.subj[onclick*="goSem(2)"]::before{content:"";position:absolute;left:16px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:13px;background:#ede9fe}.card.subj[onclick*="goSem(2)"]::before{background:#e2e8f0}.card.subj[onclick*="goSem(1)"]::after,.card.subj[onclick*="goSem(2)"]::after{content:"";position:absolute;left:25px;top:50%;transform:translateY(-50%);width:20px;height:20px;background:#5b3fa8}.card.subj[onclick*="goSem(1)"]::after{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%203%207.5l9%204.5%209-4.5z%22%2F%3E%3Cpath%20d%3D%22M3%2012.5%2012%2017l9-4.5M3%2017%2012%2021.5%2021%2017%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%203%207.5l9%204.5%209-4.5z%22%2F%3E%3Cpath%20d%3D%22M3%2012.5%2012%2017l9-4.5M3%2017%2012%2021.5%2021%2017%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}.card.subj[onclick*="goSem(2)"]::after{background:#64748b;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%2211%22%20width%3D%2216%22%20height%3D%2210%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M8%2011V7.5a4%204%200%200%201%208%200V11%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%2211%22%20width%3D%2216%22%20height%3D%2210%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M8%2011V7.5a4%204%200%200%201%208%200V11%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
 </style>
+<style id="fn-night">
+/* ===== faculty night =====
+   Same material as my-3go's night, cut for this app's own classes. Nothing glows, nothing is
+   outlined: the page is felt, every surface is a piece of felt laid on it, and the type is pressed
+   into the piece (a light shadow under the letters, a dark one over them). */
+html[data-theme="night"]{
+  --bg:#0d0a20; --card:#171137; --ink:#e8e3ff; --muted:#a9a3c9; --line:#2b2350;
+  --blue:#a78bfa; --purple:#c4b5fd; --grad:linear-gradient(135deg,#7c3aed,#4c1d95);
+  --ok:#4ade80; --bad:#f87171;
+  --rim-l:rgba(255,255,255,.12); --rim-l2:rgba(255,255,255,.07);
+  --rim-d:rgba(0,0,0,.55); --rim-d2:rgba(0,0,0,.35); --inner-d:rgba(0,0,0,.55);
+  background:#0d0a20; color-scheme:dark;
+}
+html[data-theme="night"] body{
+  background-color:#0d0a20; color:#e8e3ff;
+  background-image:url("plush-night.png"),url("plush-night.png");
+  background-size:256px 256px,179px 179px;background-repeat:repeat;
+  background-blend-mode:soft-light,soft-light;
+}
+/* ---- header: one piece of felt, dyed dark, type pressed in ---- */
+html[data-theme="night"] header{
+  background-color:#221c3f;
+  background-image:url("plush-night.png");
+  background-size:256px 256px;background-repeat:repeat;background-blend-mode:soft-light;
+  color:#efeaff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.50),
+             0 2px 4px rgba(0,0,0,.55),0 16px 34px rgba(0,0,0,.45);
+}
+html[data-theme="night"] header h1{color:#f6f2ff;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.18)}
+html[data-theme="night"] header p{color:#d8d2ef;text-shadow:0 -1px 1px rgba(0,0,0,.70),0 1px 0 rgba(255,255,255,.12)}
+html[data-theme="night"] .tourbtn{
+  background-color:#3b3352;background-image:url("wool-night.png");
+  background-size:256px 256px;background-repeat:repeat;background-blend-mode:soft-light;
+  border-color:rgba(255,255,255,.16);color:#efeaff;
+  text-shadow:0 -1px 1px rgba(0,0,0,.70),0 1px 0 rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.40),0 1px 3px rgba(0,0,0,.45);
+}
+html[data-theme="night"] .back{color:#efeaff;text-shadow:0 -1px 1px rgba(0,0,0,.70),0 1px 0 rgba(255,255,255,.12)}
+/* the slide-count pill is drawn inline by the header, so it is overridden by its own inline style */
+html[data-theme="night"] header p span[style*="background:#fff"]{
+  background:#2a2352!important;color:#e6e0ff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 4px rgba(0,0,0,.45)!important;
+}
+/* ---- cards: a piece of felt laid on felt ---- */
+html[data-theme="night"] .card{
+  background-color:#171137;
+  background-image:url("plush-night.png"),url("plush-night.png");
+  background-size:256px 256px,179px 179px;background-repeat:repeat;
+  background-blend-mode:soft-light,soft-light;
+  color:#e8e3ff;border-radius:22px;
+  box-shadow:inset 0 2px 0 var(--rim-l),inset 2px 0 0 var(--rim-l2),
+             inset 0 -2px 0 var(--rim-d),inset -2px 0 0 var(--rim-d2),
+             inset 0 -12px 16px -12px var(--inner-d),
+             0 2px 4px rgba(0,0,0,.50),0 16px 34px rgba(0,0,0,.45);
+}
+html[data-theme="night"] .subj h2{color:#f2eeff;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.14)}
+html[data-theme="night"] .subj .lec,
+html[data-theme="night"] .card .lec,
+html[data-theme="night"] .pct,
+html[data-theme="night"] .small,
+html[data-theme="night"] .footer-note{color:#a9a3c9}
+/* the two first-paint home cards carry their own light gradients and light icon tiles */
+html[data-theme="night"] .card.subj[onclick*="goSem(1)"],
+html[data-theme="night"] .card.subj[onclick*="goSem(2)"]{
+  background-color:#171137!important;background-image:url("plush-night.png")!important;
+  background-size:256px 256px!important;background-repeat:repeat!important;
+  background-blend-mode:soft-light!important;
+  box-shadow:inset 0 2px 0 var(--rim-l),inset 0 -2px 0 var(--rim-d),0 2px 4px rgba(0,0,0,.5),0 16px 34px rgba(0,0,0,.45)!important;
+}
+html[data-theme="night"] .card.subj[onclick*="goSem(1)"]::before,
+html[data-theme="night"] .card.subj[onclick*="goSem(2)"]::before{
+  background:#2a2352!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.45)!important;
+}
+html[data-theme="night"] .card.subj[onclick*="goSem(1)"]::after,
+html[data-theme="night"] .card.subj[onclick*="goSem(2)"]::after{background:#c4b5fd!important}
+html[data-theme="night"] .card.subj[onclick*="goSem(2)"] svg{stroke:#c4b5fd!important}
+/* ---- bars ---- */
+html[data-theme="night"] .bar{background-color:#241d44;box-shadow:inset 0 1px 2px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.06)}
+html[data-theme="night"] .bar div{background:#7c3aed;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+/* ---- tabs: separate pieces of wool, the active one dyed ---- */
+html[data-theme="night"] .tabs button{
+  background-color:#2a2450;background-image:url("wool-night.png");
+  background-size:256px 256px;background-repeat:repeat;background-blend-mode:soft-light;
+  color:#c4b5fd;border-radius:16px;box-shadow:none;
+  box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5),0 5px 12px rgba(0,0,0,.35);
+}
+html[data-theme="night"] .tabs button.on{
+  background-color:#4c2a86;background-image:url("wool-night.png");
+  background-size:256px 256px;background-blend-mode:soft-light;
+  color:#fff;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 5px rgba(0,0,0,.5);
+}
+/* ---- lecture: sections ---- */
+html[data-theme="night"] .sec h3{color:#e6e0ff;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.14)}
+html[data-theme="night"] .sec p,html[data-theme="night"] .sec li{color:#e8e3ff}
+html[data-theme="night"] .sec-ar-title{color:#c4b5fd}
+html[data-theme="night"] .blk .arb{
+  background-color:#1d1839;background-image:url("felt-night.png");
+  background-size:160px 160px;background-repeat:repeat;background-blend-mode:soft-light;
+  border-right-color:#7c3aed;color:#ddd6fe;
+}
+/* the language switch: a felt bead, not the system pill */
+html[data-theme="night"] .langbtn{
+  background-color:#2a2450;background-image:url("wool-night.png");
+  background-size:256px 256px;background-repeat:repeat;background-blend-mode:soft-light;
+  border-color:rgba(167,139,250,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.5);
+}
+html[data-theme="night"] .langbtn .knob{background:#4c2a86;color:#f4f0ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 2px 4px rgba(0,0,0,.5)}
+html[data-theme="night"] .langbtn.on{background-color:#4c2a86}
+html[data-theme="night"] .langbtn.on .knob{background:#F4F0FF;color:#3b0764}
+/* notes callout, tables, chips, terms */
+html[data-theme="night"] .blk .note,html[data-theme="night"] .note{
+  background-color:#241d44;background-image:url("felt-row-night.png");
+  background-size:160px 160px;background-repeat:repeat;background-blend-mode:soft-light;
+  color:#e8e3ff;border-left-color:#a78bfa;
+}
+html[data-theme="night"] .tbl{color:#e8e3ff}
+html[data-theme="night"] .tbl th,html[data-theme="night"] .tbl td{border-color:#332b5e}
+html[data-theme="night"] .tbl th{background-color:#241d44;color:#f2eeff;text-shadow:0 -1px 1px rgba(0,0,0,.7)}
+html[data-theme="night"] .tbl td{background-color:rgba(23,17,55,.55)}
+html[data-theme="night"] .chip{
+  background-color:#2a2450;background-image:url("wool-night.png");
+  background-size:256px 256px;background-repeat:repeat;background-blend-mode:soft-light;
+  color:#c4b5fd;border-color:transparent;
+  box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5);
+}
+html[data-theme="night"] .termdef{
+  background-color:#241d44;background-image:url("felt-row-night.png");
+  background-size:160px 160px;background-repeat:repeat;background-blend-mode:soft-light;
+  color:#e8e3ff;border-right-color:#a78bfa;
+}
+html[data-theme="night"] .termdef .ar{color:#c4b5fd}
+/* ---- buttons ---- */
+html[data-theme="night"] .btn{
+  background-color:#4c2a86;background-image:url("wool-night.png");
+  background-size:256px 256px;background-repeat:repeat;background-blend-mode:soft-light;
+  color:#f6f2ff;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.45),
+             0 2px 5px rgba(0,0,0,.5),0 10px 22px rgba(0,0,0,.35);
+}
+html[data-theme="night"] .btn.ghost{
+  background-color:#1d1839;background-image:url("wool-night.png");
+  background-size:256px 256px;background-blend-mode:soft-light;
+  color:#e8e3ff;border-color:transparent;
+  box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5);
+}
+html[data-theme="night"] .readbtn{
+  background-color:#1d1839;background-image:url("wool-night.png");
+  background-size:256px 256px;background-blend-mode:soft-light;
+  color:#c4b5fd;border-color:transparent;
+  box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5);
+}
+html[data-theme="night"] .readbtn.done{color:#86efac;border-color:transparent;background-color:#0d2b23}
+/* ---- figures: a mat of felt around the drawing, never over it ---- */
+html[data-theme="night"] .svgfig{
+  background-color:#1b1533;background-image:url("felt-night.png");
+  background-size:160px 160px;background-repeat:repeat;background-blend-mode:soft-light;
+  border-color:transparent;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.45);
+}
+html[data-theme="night"] .figwrap,html[data-theme="night"] .figimg,html[data-theme="night"] .pic img{
+  background-color:#1b1533;border-color:transparent;
+}
+html[data-theme="night"] .figcap{color:#a9a3c9}
+html[data-theme="night"] .figzoom{
+  background-color:#2a2450;background-image:url("wool-night.png");
+  background-size:256px 256px;background-blend-mode:soft-light;color:#c4b5fd;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.5);
+}
+html[data-theme="night"] .svgfig .vexp,html[data-theme="night"] .pic .vexp{
+  background-color:#2a2450;background-image:url("wool-night.png");
+  background-size:256px 256px;background-blend-mode:soft-light;
+  border-color:transparent;color:#c4b5fd;
+}
+/* the 3D viewer and the full-screen figure are already dark rooms: felt them, keep them dark */
+html[data-theme="night"] .viewer{
+  background-color:#14102c;background-image:url("plush-night.png");
+  background-size:256px 256px;background-repeat:repeat;background-blend-mode:soft-light;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -2px 0 rgba(0,0,0,.5),0 10px 24px rgba(0,0,0,.5);
+}
+html[data-theme="night"] .viewer .vtitle{color:#e6e0ff;text-shadow:0 -1px 1px rgba(0,0,0,.7)}
+html[data-theme="night"] .viewer .vhint{color:#b3aad6}
+html[data-theme="night"] .lchip{
+  background-color:#241d44;background-image:url("wool-night.png");
+  background-size:256px 256px;background-blend-mode:soft-light;
+  border-color:transparent;color:#e6e0ff;
+}
+html[data-theme="night"] #vfull{
+  background-color:#0b0818;background-image:url("plush-night.png");
+  background-size:256px 256px;background-repeat:repeat;background-blend-mode:soft-light;
+}
+html[data-theme="night"] #vfull .svgsc{background-color:#1b1533}
+html[data-theme="night"] #vfull .vft{color:#e6e0ff}
+html[data-theme="night"] #vfull .vfx,html[data-theme="night"] #vfull .svgz button{
+  background-color:#2a2450;background-image:url("wool-night.png");
+  background-size:256px 256px;background-blend-mode:soft-light;color:#e6e0ff;
+}
+html[data-theme="night"] #vfull .vfhint{color:#b3aad6}
+/* ---- quiz ---- */
+html[data-theme="night"] .q{color:#f2eeff;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.12)}
+html[data-theme="night"] .prog{color:#a9a3c9}
+html[data-theme="night"] .opt{
+  background-color:#241d44;background-image:url("wool-night.png");
+  background-size:256px 256px;background-repeat:repeat;background-blend-mode:soft-light;
+  border-color:transparent;color:#e8e3ff;
+  box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5),0 5px 12px rgba(0,0,0,.35);
+}
+html[data-theme="night"] .opt.ok{background-color:#14532d;border-color:transparent;color:#ecfdf5}
+html[data-theme="night"] .opt.bad{background-color:#5b1a1a;border-color:transparent;color:#fee2e2}
+html[data-theme="night"] .fb{color:#e8e3ff;border-color:transparent}
+html[data-theme="night"] .fb.ok{background-color:#0d2b23;border-color:transparent;color:#a7f3d0}
+html[data-theme="night"] .fb.bad{background-color:#3a1522;border-color:transparent;color:#ffd9e0}
+html[data-theme="night"] .fb .ar,html[data-theme="night"] .missed .ar{color:#c9c3e0}
+html[data-theme="night"] .score-big{background:none;-webkit-text-fill-color:#f2eeff;color:#f2eeff;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.16)}
+html[data-theme="night"] .missed{background-color:#211a3d;color:#e8e3ff;border-right-color:#f87171}
+html[data-theme="night"] .model{
+  background-color:#211a3d;background-image:url("felt-row-night.png");
+  background-size:160px 160px;background-repeat:repeat;background-blend-mode:soft-light;
+  color:#e8e3ff;
+}
+html[data-theme="night"] .fnav button{background-color:#241d44;background-image:url("wool-night.png");background-size:256px 256px;background-blend-mode:soft-light;color:#e8e3ff;border:0;box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5)}
+/* ---- notes ---- */
+html[data-theme="night"] .ntier{color:#c4b5fd}
+html[data-theme="night"] .note.t1{border-left-color:#f59e0b}
+html[data-theme="night"] .note.t2{border-left-color:#7c3aed}
+html[data-theme="night"] .note .nq{color:#f6f2ff}
+html[data-theme="night"] .note .na{color:#d9d4f0}
+html[data-theme="night"] .note .nn{background-color:#4c2a86;color:#f6f2ff}
+html[data-theme="night"] .note .ntag{background-color:#332a15;color:#fcd34d}
+html[data-theme="night"] .nterm{border-bottom-color:#2b2350;color:#e8e3ff}
+html[data-theme="night"] .nterm b{color:#c4b5fd}
+html[data-theme="night"] .nterm .ar{color:#a9a3c9}
+/* ---- progress ---- */
+html[data-theme="night"] .prow .lbl{color:#e8e3ff}
+html[data-theme="night"] .prow .val{color:#a9a3c9}
+html[data-theme="night"] .stat-grid .s{background-color:#1d1839;background-image:url("felt-row-night.png");background-size:160px 160px;background-blend-mode:soft-light;box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5)}
+html[data-theme="night"] .stat-grid .s b{background:none;-webkit-text-fill-color:#f2eeff;color:#f2eeff}
+html[data-theme="night"] .stat-grid .s span{color:#a9a3c9}
+/* ---- study plan ---- */
+html[data-theme="night"] .weekrow button{
+  background-color:#1d1839;background-image:url("wool-night.png");
+  background-size:256px 256px;background-blend-mode:soft-light;
+  border-color:transparent;color:#c4b5fd;
+  box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5);
+}
+html[data-theme="night"] .weekrow button.on{background-color:#4c2a86;color:#f6f2ff;border-color:transparent;text-shadow:0 -1px 1px rgba(0,0,0,.7)}
+html[data-theme="night"] .daycol{
+  background-color:#171137;background-image:url("felt-dense-night.png");
+  background-size:256px 256px;background-repeat:repeat;background-blend-mode:soft-light;
+  border-color:transparent;
+  box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -2px 0 var(--rim-d),0 2px 4px rgba(0,0,0,.5),0 12px 26px rgba(0,0,0,.4);
+}
+html[data-theme="night"] .daycol .dh b{color:#f2eeff}
+html[data-theme="night"] .daycol .dh small{color:#a9a3c9!important}
+html[data-theme="night"] .daycol .dh .today{background:#4c2a86;color:#f6f2ff;text-shadow:0 -1px 1px rgba(0,0,0,.7)}
+html[data-theme="night"] .sess{
+  background-color:#211a42;background-image:url("wool-night.png");
+  background-size:256px 256px;background-repeat:repeat;background-blend-mode:soft-light;
+  border-color:transparent;color:#e8e3ff;
+  box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5);
+}
+html[data-theme="night"] .sess .si small{color:#a9a3c9}
+html[data-theme="night"] .sess .dot{background:#7c3aed}
+html[data-theme="night"] .sess.done .si{opacity:.55}
+html[data-theme="night"] .sess .chk{background-color:#14532d;color:#a7f3d0}
+html[data-theme="night"] .sess.done .chk{background-color:#2a2450;color:#a9a3c9}
+html[data-theme="night"] .sess .del{background-color:#4a1420;color:#fecaca}
+html[data-theme="night"] .sess.late{background-color:#2a1622;border-color:transparent}
+html[data-theme="night"] .sess .ltag{background:#7f1d1d;color:#fff}
+html[data-theme="night"] .sess .lnote{color:#fca5a5}
+html[data-theme="night"] .addbox{
+  background-color:#1d1839;background-image:url("felt-row-night.png");
+  background-size:160px 160px;background-blend-mode:soft-light;
+  border-color:#3b2f6b;
+}
+html[data-theme="night"] .addbox select{
+  background-color:#241d44;border-color:#3b2f6b;color:#e8e3ff;
+}
+/* the small inline-coloured controls the plan draws itself */
+html[data-theme="night"] .sess .chk[style*="background:#fef3c7"]{background:#332a15!important;color:#fcd34d!important}
+html[data-theme="night"] .sess .chk[style*="background:#faf5ff"]{background:#2a2450!important;color:#c4b5fd!important}
+html[data-theme="night"] .sess .chk[style*="background:var(--grad)"],
+html[data-theme="night"] .sess.late .chk[style*="background:var(--grad)"]{background:#4c2a86!important;color:#f6f2ff!important}
+html[data-theme="night"] .daycol .dh span[style*="display:flex"] .chk{box-shadow:none!important}
+/* ---- translation popup ---- */
+html[data-theme="night"] #pop{
+  background-color:#241d44;background-image:url("plush-night.png");
+  background-size:256px 256px;background-repeat:repeat;background-blend-mode:soft-light;
+  color:#f2eeff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.6);
+}
+html[data-theme="night"] #pop .par{color:#e6e0ff}
+html[data-theme="night"] #pop .pen{color:#b9aee0}
+html[data-theme="night"] #pop button{
+  background-color:#3b3352;background-image:url("wool-night.png");
+  background-size:256px 256px;background-blend-mode:soft-light;
+  border-color:transparent;color:#f2eeff;
+}
+html[data-theme="night"] #pop .none{color:#fca5a5}
+/* ---- tour ---- */
+html[data-theme="night"] #tourbg{background:rgba(4,2,14,.78)}
+html[data-theme="night"] #tourhl{border-color:#fbbf24;box-shadow:0 0 0 4000px rgba(4,2,14,.62),0 0 22px rgba(251,191,36,.55)}
+html[data-theme="night"] #tourcard{
+  background-color:#171137;background-image:url("plush-night.png");
+  background-size:256px 256px;background-repeat:repeat;background-blend-mode:soft-light;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -2px 0 rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.6);
+}
+html[data-theme="night"] #tourcard .tt{color:#e8e3ff}
+html[data-theme="night"] #tourcard .next{background-color:#4c2a86;background-image:url("wool-night.png");background-size:256px 256px;background-blend-mode:soft-light;color:#f6f2ff;text-shadow:0 -1px 1px rgba(0,0,0,.7)}
+html[data-theme="night"] #tourcard .skip{background-color:#2a2450;color:#c4b5fd}
+html[data-theme="night"] #tourcard .tcount{color:#a9a3c9}
+/* ---- boot splash: the same felt, at night ---- */
+html[data-theme="night"] #bootsplash{
+  background:#14102c;background-image:url("plush-night.png");
+  background-size:256px 256px;background-repeat:repeat;background-blend-mode:soft-light;
+}
+html[data-theme="night"] #bootsplash .bs-t{color:#f6f2ff;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.16)}
+html[data-theme="night"] #bootsplash .bs-s{color:#c4b5fd}
+html[data-theme="night"] #bootsplash img{filter:drop-shadow(0 8px 22px rgba(0,0,0,.6))}
+/* ---- the day/night switch: a felt bead with the sun and the moon on it ---- */
+.thmsw{position:relative;display:inline-flex;align-items:center;flex:0 0 auto;width:48px;height:26px;padding:0;
+  border:0;border-radius:16px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background-color:#CBB68F;background-image:url("felt-row-light.png");
+  background-size:90px 90px;background-repeat:repeat;background-blend-mode:multiply;
+  box-shadow:inset 0 2px 4px rgba(24,16,64,.34),inset 0 -1px 0 rgba(255,255,255,.55),0 1px 2px rgba(24,16,64,.16)}
+.thmsw .e{position:absolute;top:50%;transform:translateY(-50%);font-size:10px;line-height:1;color:rgba(76,29,149,.55)}
+.thmsw .e.sun{left:6px}
+.thmsw .e.moon{right:6px}
+.thmsw .knob{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;
+  background-color:#FFFCF4;background-image:url("felt-row-light.png");
+  background-size:72px 72px;background-repeat:repeat;background-blend-mode:multiply;color:#4c1d95;
+  font-size:10px;line-height:22px;text-align:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(28,28,30,.16),0 2px 3px rgba(24,16,64,.25);
+  transition:left .13s ease}
+html[data-theme="night"] .thmsw{background-color:#3a3159;background-image:url("felt-row-night.png");
+  background-blend-mode:soft-light;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.50),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.40)}
+html[data-theme="night"] .thmsw .e{color:rgba(255,255,255,.75)}
+html[data-theme="night"] .thmsw .knob{left:24px;background-color:#F4F0FF;background-image:url("felt-row-night.png");
+  background-blend-mode:soft-light;color:#3b0764;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.20),0 2px 4px rgba(0,0,0,.45)}
+/* no flash of the light page on the way in: the attribute is set before the first paint */
+html[data-theme="night"] ::selection{background:#4c2a86;color:#fff}
+/* ---- the last word ----
+   The Semester 2 core injects its own sheet while the app boots, and that sheet is appended after
+   this one: same specificity, later in the cascade, so it would put the light surfaces back. These
+   declarations carry !important and the theme sheet is also re-appended last at runtime (see the
+   gate), so the felt always wins without touching a line of that file. */
+html[data-theme="night"] .tabs button{
+  background-color:#2a2450!important;background-image:url("wool-night.png")!important;
+  background-size:256px 256px!important;background-repeat:repeat!important;background-blend-mode:soft-light!important;
+  color:#c4b5fd!important;border-color:transparent!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.5)!important;
+  text-shadow:none!important;
+}
+html[data-theme="night"] .tabs button::before{background:currentColor!important;opacity:.85}
+html[data-theme="night"] .tabs button.on{
+  background-color:#4c2a86!important;color:#fff!important;
+  text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.16)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 5px rgba(0,0,0,.5)!important;
+}
+html[data-theme="night"] .card{background-color:#171137!important}
+html[data-theme="night"] .opt{background-color:#241d44!important;color:#e8e3ff!important}
+html[data-theme="night"] .opt.ok{background-color:#14532d!important;color:#ecfdf5!important}
+html[data-theme="night"] .opt.bad{background-color:#5b1a1a!important;color:#fee2e2!important}
+html[data-theme="night"] .btn{background-color:#4c2a86!important;color:#f6f2ff!important}
+html[data-theme="night"] .btn.ghost{background-color:#1d1839!important;color:#e8e3ff!important}
+html[data-theme="night"] .chip{background-color:#2a2450!important;color:#c4b5fd!important}
+html[data-theme="night"] .note{background-color:#241d44!important;color:#e8e3ff!important}
+html[data-theme="night"] .note.t1{background-color:#2a2412!important}
+html[data-theme="night"] .note.t2{background-color:#241d44!important}
+html[data-theme="night"] .daycol{background-color:#171137!important}
+html[data-theme="night"] .sess{background-color:#211a42!important;color:#e8e3ff!important}
+html[data-theme="night"] .sess.late{background-color:#2a1622!important}
+html[data-theme="night"] .stat-grid .s{background-color:#1d1839!important}
+html[data-theme="night"] .model{background-color:#211a3d!important;color:#e8e3ff!important}
+html[data-theme="night"] .missed{background-color:#211a3d!important;color:#e8e3ff!important}
+html[data-theme="night"] .termdef{background-color:#241d44!important;color:#e8e3ff!important}
+html[data-theme="night"] .addbox{background-color:#1d1839!important}
+html[data-theme="night"] .weekrow button{background-color:#1d1839!important;color:#c4b5fd!important;border-color:transparent!important}
+html[data-theme="night"] .weekrow button.on{background-color:#4c2a86!important;color:#f6f2ff!important}
+html[data-theme="night"] .readbtn{background-color:#1d1839!important;color:#c4b5fd!important}
+html[data-theme="night"] .subj h2{color:#f2eeff!important}
+html[data-theme="night"] .subj .lec{color:#a9a3c9!important}
+html[data-theme="night"] .sec h3{color:#e6e0ff!important}
+</style>
 </head>
 <body>
 
@@ -187,6 +577,225 @@ header h1{font-size:19px!important;line-height:1.15;letter-spacing:-.2px;white-s
  setTimeout(function(){if(!done){tick();setTimeout(hide,600);}},6000);})();</script>
 
 <header id="hdr"><div class="hrow"><h1 style="font-size:19px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 84px)">Faculty of Radiology Level 2</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p>Semester 1 · Semester 2 · offline</p></header>
+<script id="fn-gate">
+/* ===== the night key =====
+   Night is not shipped to everyone: it opens from a link the owner sends, the request waits for his
+   approval on the same gate the other apps use, and until he approves nothing about night is drawn -
+   the switch is not hidden with CSS, it is never put in the page.
+
+   The flow he set:
+     1. open the link -> the screen goes and says the request was sent, waiting for approval.
+        Nothing pending is left in his face; the app is usable right after.
+     2. the approval arrives -> he closes the app and opens it again -> an overlay says the night
+        mode was approved.
+     3. that overlay reloads the page, and the reload brings the theme in. Nothing is cleared, no
+        data is wiped: close and open, that is all.
+   No auto-approve: the token only ever comes from the gate's own answer. */
+(function () {
+  "use strict";
+  var API = "https://my3go-gate.jinoposlab.workers.dev";
+  var APP = "faculty-night";
+  var K_ACC = "fn.acc", K_DEV = "fn.dev", K_REQ = "fn.req", K_TH = "fn.th";
+
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); return v; } catch (e) { return null; } }
+  function rm(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function dev() { var d = ls(K_DEV); if (!d) { d = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); ls(K_DEV, d); } return d; }
+  function post(p, b) { return fetch(API + p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) }).then(function (r) { return r.json(); }); }
+  function get(p) { return fetch(API + p).then(function (r) { return r.json(); }); }
+
+  var approved = function () { return !!ls(K_ACC); };
+  var isNight = function () { return document.documentElement.getAttribute("data-theme") === "night"; };
+
+  function setNight(on, persist) {
+    if (on) document.documentElement.setAttribute("data-theme", "night");
+    else document.documentElement.removeAttribute("data-theme");
+    if (persist !== false) ls(K_TH, on ? "night" : "day");
+    paint();
+  }
+  function paint() {
+    var b = document.getElementById("fnsw");
+    if (!b) return;
+    b.className = "thmsw" + (isNight() ? " on" : "");
+    b.setAttribute("aria-checked", isNight() ? "true" : "false");
+  }
+  function switchHtml() {
+    return '<button class="thmsw" id="fnsw" type="button" role="switch" aria-checked="' + (isNight() ? "true" : "false") + '" aria-label="الوضع الليلي" onclick="FN.toggle()">'
+      + '<span class="e sun">☀</span><span class="e moon">☾</span><span class="knob"></span></button>';
+  }
+  function toggle() { setNight(!isNight()); }
+
+  /* ---- the sheet: one piece of felt over the app, used for both messages ---- */
+  function sheet(html, btn, onGo) {
+    var s = document.getElementById("fnsheet");
+    if (!s) {
+      s = document.createElement("div");
+      s.id = "fnsheet";
+      document.body.appendChild(s);
+    }
+    s.innerHTML = '<div class="fnbox"><div class="fnico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z" fill="#c4b5fd"/></svg></div><div class="fntx">' + html + '</div>'
+      + (btn ? '<button class="fnb" type="button">' + btn + '</button>' : "") + '</div>';
+    s.style.display = "flex";
+    var b = s.querySelector(".fnb");
+    if (b) b.onclick = function () { s.style.display = "none"; if (onGo) onGo(); };
+  }
+  function closeSheet() { var s = document.getElementById("fnsheet"); if (s) s.style.display = "none"; }
+
+  function css() {
+    if (document.getElementById("fncss")) return;
+    var st = document.createElement("style");
+    st.id = "fncss";
+    st.textContent =
+      "#fnsheet{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;padding:22px;"
+      + "background:rgba(9,6,22,.66);direction:rtl;font-family:inherit}"
+      + "#fnsheet .fnbox{width:100%;max-width:340px;text-align:center;border-radius:22px;padding:22px 18px 16px;"
+      + "background-color:#171137;background-image:url(\"plush-night.png\");background-size:256px 256px;background-repeat:repeat;background-blend-mode:soft-light;"
+      + "box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.5),0 16px 34px rgba(0,0,0,.5);color:#e8e3ff}"
+      + "#fnsheet .fnico{font-size:26px;line-height:1;margin-bottom:10px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}"
+      + "#fnsheet .fntx{font-size:15px;line-height:1.75;color:#e8e3ff;text-shadow:0 -1px 1px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.12)}"
+      + "#fnsheet .fntx b{color:#fff;display:block;font-size:16px;margin-bottom:6px}"
+      + "#fnsheet .fnb{margin-top:14px;width:100%;border:0;border-radius:14px;padding:12px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;"
+      + "color:#f6f2ff;background-color:#4c2a86;background-image:url(\"wool-night.png\");background-size:256px 256px;background-blend-mode:soft-light;"
+      + "text-shadow:0 -1px 1px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.16);"
+      + "box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 5px rgba(0,0,0,.5)}"
+      + "#fnsheet .fnb:active{filter:brightness(.94);transform:translateY(1px)}";
+    document.head.appendChild(st);
+  }
+
+  /* ---- the link: ?night=1 (or #night), optionally with &n=<a name to show the owner> ---- */
+  function wantsLink() {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.has("night")) return { on: true, name: q.get("n") || "" };
+      if (/(^|[#&])night(=|&|$)/.test(location.hash || "")) return { on: true, name: "" };
+    } catch (e) {}
+    return { on: false };
+  }
+  function cleanUrl() {
+    try {
+      var u = new URL(location.href);
+      u.searchParams.delete("night"); u.searchParams.delete("n");
+      u.hash = u.hash.replace(/^#?night(=.*)?$/, "");
+      history.replaceState(null, "", u.pathname + (u.search || "") + (u.hash || ""));
+    } catch (e) {}
+  }
+
+  function send(name) {
+    var who = (name || "").trim();
+    if (who.length < 2) who = "وضع ليلي — جهاز " + dev().slice(0, 6);
+    return post("/req", { name: who, note: "الوضع الليلي في تطبيق الكلية", dev: dev(), app: APP })
+      .then(function (r) {
+        if (r && r.id) { ls(K_REQ, r.id); return "sent"; }
+        if (r && r.status === "approved" && r.tok) { take(r.tok); return "approved"; }
+        return "failed";
+      })
+      .catch(function () { return "offline"; });
+  }
+
+  function take(tok) {
+    ls(K_ACC, tok);
+    rm(K_REQ);
+    ls(K_TH, "night");
+    document.documentElement.setAttribute("data-theme", "night");
+  }
+
+  /* one quiet look, on open only: the gate is the only thing that can approve */
+  function check() {
+    var rid = ls(K_REQ);
+    if (!rid) return Promise.resolve("none");
+    return get("/req/" + encodeURIComponent(rid) + "?dev=" + encodeURIComponent(dev()))
+      .then(function (r) {
+        if (!r) return "none";
+        if (r.status === "approved" && r.tok) { take(r.tok); return "approved"; }
+        if (r.status === "denied") { rm(K_REQ); return "denied"; }
+        if (r.status === "pending") return "pending";
+        rm(K_REQ); return "none";
+      })
+      .catch(function () { return "offline"; });
+  }
+
+  function verify() {
+    post("/check", { tok: ls(K_ACC), dev: dev() }).then(function (r) {
+      if (r && r.status === "no") { rm(K_ACC); setNight(false, false); rm(K_TH); }
+    }).catch(function () {});
+  }
+
+  function boot() {
+    var link = wantsLink();
+    if (link.on) cleanUrl();
+    css();
+    if (approved()) {
+      verify(); mount();
+      if (link.on) sheet("<b>الوضع الليلي شغال عندك</b>اللينك ده اتفعّل قبل كده على الجهاز ده، والسويتش موجود فوق في الهيدر.", "تمام", null);
+      return;
+    }
+    if (link.on) {
+      if (ls(K_REQ)) {
+        sheet("<b>الطلب اتبعت، مستني الموافقة</b>الطلب بتاعك وصل لصاحب التطبيق. أول ما يوافق، اقفل التطبيق وافتحه تاني.", "تمام", null);
+        return;
+      }
+      send(link.name).then(function (res) {
+        if (res === "sent") sheet("<b>الطلب اتبعت، مستني الموافقة</b>الطلب بتاعك وصل لصاحب التطبيق. أول ما يوافق، اقفل التطبيق وافتحه تاني.", "تمام", null);
+        else if (res === "approved") sheet("<b>تمت الموافقة على أن الوضع الليلي يشتغل عندك</b>دوس/ي على الزرار وهنعيد تحميل الصفحة عشان الثيم ينزل.", "تمام، شغّله", function () { location.reload(); });
+        else if (res === "offline") sheet("<b>مش قادر أوصل للسيرفر</b>اتأكد من النت وجرب/ي تفتح اللينك تاني.", "تمام", null);
+        else sheet("<b>الطلب ما اتبعتش</b>حصلت مشكلة والسيرفر ما قبلش الطلب. جرّب/ي تفتح اللينك تاني بعد شوية.", "تمام", null);
+      });
+      return;
+    }
+    if (ls(K_REQ)) {
+      check().then(function (st) {
+        if (st === "approved") {
+          sheet("<b>تمت الموافقة على أن الوضع الليلي يشتغل عندك</b>دوس/ي على الزرار وهنعيد تحميل الصفحة عشان الثيم ينزل.", "تمام، شغّله", function () { location.reload(); });
+        } else if (st === "denied") {
+          sheet("<b>الطلب اترفض</b>صاحب التطبيق ما وافقش على الطلب ده.", "تمام", null);
+        }
+      });
+    }
+  }
+
+  /* ---- the switch, put into whatever header the screen drew ----
+     The home header is redrawn by the Semester 2 core, so the switch is mounted after each paint
+     instead of being written into one template: it goes in only while there is an approval, and it
+     is never in the page for anyone else. */
+  function mount() {
+    if (!approved()) return;
+    var row = document.querySelector("#hdr .hrow");
+    if (!row) return;
+    /* the main header only: a lecture's header carries its own back chip and its title needs the room */
+    if (document.querySelector("#hdr .back")) return;
+    var h1 = row.querySelector("h1");
+    if (!h1 || h1.textContent.indexOf("Faculty") < 0) return;
+    if (document.getElementById("fnsw")) { paint(); return; }
+    /* the switch sits on the subtitle line, so the title keeps its whole width */
+    var line = document.querySelector("#hdr p");
+    if (!line) return;
+    line.style.display = "flex";
+    line.style.alignItems = "center";
+    line.style.justifyContent = "space-between";
+    line.style.gap = "10px";
+    var sp = document.createElement("span");
+    sp.style.cssText = "display:flex;align-items:center;flex-shrink:0";
+    sp.innerHTML = switchHtml();
+    line.appendChild(sp);
+    paint();
+  }
+  /* the injected core sheet is appended after this one, so the felt sheet is put back last */
+  function keepLast() {
+    var st = document.getElementById("fn-night");
+    if (st && st.parentNode === document.head) document.head.appendChild(st);
+  }
+  var queued = false;
+  function sync() {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; keepLast(); mount(); }, 0);
+  }
+  try { new MutationObserver(sync).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+
+  window.FN = { approved: approved, night: isNight, toggle: toggle, switchHtml: switchHtml, setNight: setNight, mount: mount };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
+
 <div class="wrap" id="app"><button class="card subj" onclick="goSem(1)"><h2>Semester 1</h2><div class="lec">7 subjects · 96 lectures in the app</div></button><button class="card subj" onclick="goSem(2)"><h2>Semester 2<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4c1d95" stroke-width="2.4" stroke-linecap="round" style="vertical-align:-2px;margin-left:4px"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></h2><div class="lec">مقفول مؤقتاً · locked</div></button></div>
 <div id="pop"></div>
 <div id="tourbg"></div><div id="tourhl"></div>
