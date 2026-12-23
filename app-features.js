@@ -567,7 +567,11 @@ function pmBounds(){
   /* the tab row under the header is part of the top: the bubble never covers Learn/Notes/... */
   var tr=document.querySelector("#app .tabs, #app .tabbar");
   if(tr){var rr=tr.getBoundingClientRect(); if(rr.height&&rr.top<H*0.45)top=Math.max(top,Math.round(rr.bottom)+8)}
-  var bars=document.querySelectorAll(".tabbar,.tabs,.bottomnav,.dockbg");
+  /* a sheet covers the page: the bars it would dodge are behind it, and the sheet leaves its own
+     bottom corner free, so the bubble takes the page corner instead of climbing over the sheet */
+  var sheet=null;
+  try{sheet=document.querySelector("#rvScrim,#crScrim,.fov")}catch(e){}
+  var bars=sheet?[]:document.querySelectorAll(".tabbar,.tabs,.bottomnav,.dockbg");
   for(var i=0;i<bars.length;i++){var br=bars[i].getBoundingClientRect();
    if(br.height&&br.top>H*0.55)bot=Math.min(bot,Math.round(br.top)-14)}
  }catch(e){}
@@ -607,6 +611,10 @@ function pmBubblePaint(){
 })();
 window.addEventListener("resize",function(){try{pmBubblePaint()}catch(e){}});
 window.addEventListener("orientationchange",function(){setTimeout(function(){try{pmBubblePaint()}catch(e){}},250)});
+/* a sheet or an overlay opens on its own, at any moment, and the bubble has to move with it: while
+   a sheet covers the page the bubble takes the page's bottom corner instead of the bar it would
+   otherwise dodge, and it has to do that the moment the sheet appears, not on the next scroll */
+try{(new MutationObserver(function(){try{pmBubblePaint()}catch(e){}})).observe(document.body,{childList:true})}catch(e){}
 try{if(window.visualViewport){window.visualViewport.addEventListener("resize",function(){try{pmBubblePaint()}catch(e){}});window.visualViewport.addEventListener("scroll",function(){try{pmBubblePaint()}catch(e){}});}}catch(e){}
 function pmPlace(){
  if(!pillEl)return;
