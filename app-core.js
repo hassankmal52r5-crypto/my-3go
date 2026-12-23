@@ -886,7 +886,24 @@ function prog(sid){
  h+=`<button class="btn ghost" onclick="resetProg('${sid}')">Reset progress for this lecture</button></div>`;
  return h;
 }
-function resetProg(sid){ if(confirm("Reset all progress for this lecture?")){S[sid]={read:[],flash:{},quizBest:0,quizAtt:0,recall:{}};save();render()} }
+/* A lecture's progress is not only its own S[sid]: the lab keeps the question record the mistake
+   runner, the due review and the rescue round serve from (S.lab.srs), the trap bank (S.lab.traps),
+   and the Boss keeps its pass flag plus a per-concept right/wrong memory (tbp, tbpOld, tbw, tbok).
+   A reset that only rebuilt S[sid] left all of those behind, so the lecture came back with its
+   questions in the runner, in the Boss and in the trap bank. Both stores key a lecture's entries by
+   its id - "<lid>|..." for the lab keys and the Boss concept keys, the bare id for the pass maps -
+   so the reset removes exactly this lecture's keys and no other lecture loses anything. */
+function resetLecLab(sid){
+ const pfx=sid+"|";
+ const drop=function(m){if(!m)return;Object.keys(m).forEach(function(k){if(k.indexOf(pfx)===0)delete m[k]})};
+ const L=S.lab;if(!L)return;
+ drop(L.srs);drop(L.traps);
+ const z=L.s2;if(!z)return;
+ drop(z.tbw);drop(z.tbok);
+ if(z.tbp)delete z.tbp[sid];
+ if(z.tbpOld)delete z.tbpOld[sid];
+}
+function resetProg(sid){ if(confirm("Reset all progress for this lecture?")){S[sid]={read:[],flash:{},quizBest:0,quizAtt:0,recall:{}};resetLecLab(sid);save();render()} }
 window.resetProg=resetProg;
 
 
@@ -1513,7 +1530,7 @@ function runView(){
    if(!right){const wx=(it.wx&&it.wx[R.sel])?it.wx[R.sel]:(it.w||"");
     if(wx)h+=`<div class="fb bad">${ic('cross')} Why yours is wrong<span class="ar" dir="auto">${wx}</span></div>`;
     h+=`<div class="small" dir="rtl" class="warnink" style="margin-top:4px">🪤 اتسجل في بنك الفخاخ، هيرجعلك بعد يوم.</div>`}
-   if(R.mode!=="blitz"&&window.__tapAdv)window.__tapAdv.set(labNext);}
+   if(window.__tapAdv)window.__tapAdv.set(labNext);}
  }else{
   if(!R.show)h+=`<button class="btn" onclick="labShow()">اعرض الإجابة</button>`;
   else h+=`<div class="fb ok" style="direction:ltr;text-align:left">${it.ans}${it.w?`<span class="ar">${it.w}</span>`:""}</div><div class="tn2"><button class="btn" onclick="labGrade(1)">عرفتها ✅</button><button class="btn ghost" onclick="labGrade(0)">ماعرفتهاش ❌</button></div>`;
@@ -1558,11 +1575,31 @@ function bossView(){
   h+=`<p class="small" dir="rtl">أي سؤال تغلط فيه في كويز المحاضرة أو في التسميع بيدخل هنا لوحده، وأول ما تجاوبه صح مرتين بيطلع.</p>`;
  }
  return h+`</div>`}
+/* ---------- بنك الفخاخ: the bank's own screen ---------- */
+/* A trap the bank can serve is a recorded trap whose quiz item still exists: trapKeys only asks that
+   the lecture is in the tree, and a lecture's quiz can be edited under a recorded index. The card,
+   this screen and the runner all read this one count, so an empty bank can never look full and a
+   full one can never open a session with nothing to ask. */
+function trapStat(){const all=trapKeys("all",false).filter(k=>itemOf(k)),due=trapKeys("all",true).filter(k=>itemOf(k));return {n:all.length,due:due.length}}
+function trapView(){
+ const s=trapStat();
+ let h=`<div class="card center"><div style="font-size:54px">🪤</div><h2 style="margin:6px 0">بنك الفخاخ</h2>`;
+ if(s.n){
+  h+=`<p dir="rtl">في البنك <b>${s.n}</b> فخ${s.due?`، ومستحق النهاردة <b>${s.due}</b>`:"، ومفيش ولا واحد مستحق النهاردة"}.</p>`;
+  h+=`<p class="small" dir="rtl">أي سؤال بتختار فيه إجابة غلط بيتسجل هنا ويرجعلك بعد يوم، 3، 7، 14. 4 مرات صح ورا بعض والفخ بيتشال لوحده.</p>`;
+  h+=`<button class="btn" onclick="labGo('trap','all')">ابدأ الفخاخ</button>`;
+ }else{
+  h+=`<p dir="rtl">مافيش فخاخ متسجلة لسه.</p>`;
+  h+=`<p class="small" dir="rtl">أي سؤال بتختار فيه إجابة غلط بيدخل هنا لوحده، وأول ما تجاوبه صح 4 مرات ورا بعض بيطلع.</p>`;
+ }
+ return h+`</div>`}
 /* ---------- starters ---------- */
 function labGo(mode,sj){
  if(mode==="boss"){window.bossStart();return}
  if(mode==="srs"){let k=dueKeys(sj);if(!k.length){const L=LB();k=shuf(allQKeys(sj).filter(x=>!L.srs[x])).slice(0,10)}start("srs",sj,k.slice(0,20));return}
- if(mode==="trap"){let k=trapKeys(sj,true);if(!k.length)k=trapKeys(sj,false);start("trap",sj,k.slice(0,15));return}
+ if(mode==="trap"){let k=trapKeys(sj,true).filter(x=>itemOf(x));if(!k.length)k=trapKeys(sj,false).filter(x=>itemOf(x));
+  if(!k.length){cur="lab:trap";render();window.scrollTo(0,0);return}
+  start("trap",sj,k.slice(0,15));return}
  if(mode==="rescue"){let k=weakKeys(sj);const L=LB();const rest=shuf(allQKeys(sj).filter(x=>k.indexOf(x)<0&&!(L.srs[x]&&L.srs[x].b>=3)));k=k.concat(rest).slice(0,60);start("rescue",sj,k,600);return}
  if(mode==="blitz"){start("blitz",sj,shuf(allQKeys(sj)),60);return}
 }
@@ -1584,7 +1621,7 @@ function hub(){
  {const bs=bossStat();
   h+=`<div class="card lab-boss"><h3 style="margin-top:0">${ic('boss')} البوس <span class="small">أخطاء كل المواد</span></h3><p class="small" dir="rtl">${bs.n?`عندك <b>${bs.n}</b> غلطة من <b>${bs.lec}</b> محاضرة في <b>${bs.sub}</b> ${bossSubTxt(bs.sub)}.`:"مافيش غلطات متسجلة لسه. أي سؤال تغلط فيه بيدخل هنا لوحده."}</p><button class="btn" onclick="goLabTo('lab:boss')">افتح البوس</button></div>`}
  h+=`<div class="card lab-rescue"><h3 style="margin-top:0">${ic('warn')} إنقاذ ليلة الامتحان · 10 دقايق</h3><p class="small" dir="rtl">10 دقايق بالظبط على نقط ضعفك (الأسئلة اللي غلطت فيها الأول). اختار المادة:</p>${sbtn("labRescue",true)}</div>`;
- {const tn=trapKeys("all",false).length,td=trapKeys("all",true).length;h+=`<div class="card lab-trap"><h3 style="margin-top:0">${ic('mistake')} بنك الفخاخ</h3><p class="small" dir="rtl">أي سؤال اتخدعت فيه بتختار إجابة غلط بيتسجل هِنا ويرجعلك بعد يوم، 3، 7، 14. 4 مرات صح ورا بعض والفخ بيتشال. في البنك: <b>${tn}</b> فخ · مستحق: <b>${td}</b>.</p><button class="btn" onclick="labGo('trap','all')">${tn?"افتح الفخاخ":"لساته مفيش فخاخ"}</button></div>`}
+ {const ts=trapStat();h+=`<div class="card lab-trap"><h3 style="margin-top:0">${ic('mistake')} بنك الفخاخ</h3><p class="small" dir="rtl">أي سؤال اتخدعت فيه بتختار إجابة غلط بيتسجل هِنا ويرجعلك بعد يوم، 3، 7، 14. 4 مرات صح ورا بعض والفخ بيتشال. في البنك: <b>${ts.n}</b> فخ · مستحق: <b>${ts.due}</b>.</p><button class="btn" onclick="goLabTo('lab:trap')">افتح الفخاخ</button></div>`}
  h+=`<div class="card lab-blitz"><h3 style="margin-top:0">${ic('bolt')} تحدي الـ60 ثانية</h3><p class="small" dir="rtl">أكبر عدد إجابات صح في دقيقة. اختار المادة:</p>${sbtn("labBlitz",true)}<div class="small" style="margin-top:6px">أفضل أرقامك: ${Object.keys(LB().best60).map(s=>sname(s)+" "+LB().best60[s]).join(" · ")||"لساته ما لعبتش"}</div></div>`;
  h+=`<div class="card lab-emerg"><h3 style="margin-top:0">🆘 وضع الطوارئ · أهم 20 نقطة</h3><p class="small" dir="rtl">أهم 20 نقطة في المادة (من الـNotes، مترتبة بالأهمية) في صفحة واحدة تقراها قبل الامتحان بدقايق.</p>${sbtn("labEmerg",false)}</div>`;
  h+=`<button class="card labrow lab-map" onclick="goLab('lab:map')"><b>${ic('map')} خريطة الأخطاء</b><span class="small">أضعف 3 محاضرات في كل مادة</span></button>`;
@@ -1649,6 +1686,7 @@ function labRender(){
  else if(c==="lab:map"){labHdr("خريطة الأخطاء","");app.innerHTML=mapView()}
  else if(c==="lab:exam"){labHdr("عدّاد الامتحان","");app.innerHTML=examView()}
  else if(c==="lab:boss"){labHdr("البوس","الأخطاء من كل المواد");app.innerHTML=bossView()}
+ else if(c==="lab:trap"){labHdr("بنك الفخاخ","");app.innerHTML=trapView()}
  else if(c.indexOf("lab:emerg:")===0){labHdr("وضع الطوارئ","");app.innerHTML=emergView(c.slice(10))}
  else{cur="lab";labRender()}
 }
@@ -1752,7 +1790,7 @@ function lecsOf(sj){return builtLecs(sj)}
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
 function strip(h){return h.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim()}
 function sname(s){return SUBJECTS[s].name}
-function qpool(sj){const r=[];lecsOf(sj).forEach(l=>DATA[l].quiz.forEach((q,i)=>{const o=shufQo(q,l+"|q|"+i);r.push({lid:l,i:i,q:q.q,o:o.o,a:o.a,w:q.w,wx:Array.isArray(q.wx)?o.m.map(function(x){return q.wx[x]}):q.wx,k:l+"|q|"+i})}));return r}
+function qpool(sj){const r=[];lecsOf(sj).forEach(l=>DATA[l].quiz.forEach((q,i)=>{const o=shufQo(q,l+"|q|"+i);r.push({lid:l,i:i,q:q.q,o:o.o,a:o.a,w:q.w,wx:Array.isArray(q.wx)?o.m.map(function(x){return q.wx[x]}):q.wx,k:l+"|q|"+i,m:o.m})}));return r}
 function rpool(sj){const r=[];lecsOf(sj).forEach(l=>DATA[l].recall.forEach((q,i)=>r.push({lid:l,i:i,q:q.q,ans:q.a,w:q.w,k:l+"|r|"+i})));return r}
 function addXP(n){Z2().xp+=n;save()}
 function ach(k,v){const z=Z2();if(v===undefined)v=1;if((z.ach[k]||0)<v)z.ach[k]=v;save()}
@@ -1820,6 +1858,7 @@ function docView(){
   h+=`<button class="${c}" ${DR.lock?"disabled":""} onclick="labDocAns(${i})">${op}</button>`});
  if(DR.lock){const ok=DR.sel===it.a;const wx=Array.isArray(it.wx)?it.wx:null;const cln=s=>String(s||"").replace(/^\s*(correct|right|wrong|not quite)\s*:\s*/i,"");const pick=(s)=>{const t=cln(s);return t&&t.replace(/[.\s]/g,"").length>10?t:(it.w||t)};const my=wx&&DR.sel>=0?pick(wx[DR.sel]):"";const ry=wx?pick(wx[it.a]):(it.w||"");
   if(!ok){h+=`<div class="fb bad">${ic('cross')} ${DR.sel<0?"\u23f1 Time up":"Why yours is wrong"}<span class="ar" dir="auto">${my||ry}</span></div>`;}}
+ if(DR.lock&&!DR.wait)docAdvance();   /* the answer is in: the next tap moves on */
  return h+`</div>`}
 
 /* per-question timer: visible while answering, and running out locks the question as a miss */
@@ -1830,24 +1869,18 @@ window.fmtLeft=function(d){if(!d||d.lock||!d.tend)return "";const s=Math.max(0,M
 window.docTick=function(){if(!DR||DR.lock||!DR.tend){if(DQ){clearInterval(DQ);DQ=null}return}const el=document.getElementById("dqtime");const s=Math.max(0,Math.ceil((DR.tend-Date.now())/1000));if(el){el.textContent=pad2(Math.floor(s/60))+":"+pad2(s%60);el.classList.toggle("hot",s<=10)}if(s<=0)labDocTimeout()};
 /* how long فوزي's explanation gets: the same seven seconds a right answer gets, plus time for every
    word past a short line, so a long explanation is never cut off and a short one never drags. */
-window.docReadMs=function(){try{var parts=[];var a=document.querySelector('#app .card .fb'),b=document.querySelector('#app .card .rv-q');if(a)parts.push(a.textContent||'');if(b)parts.push(b.textContent||'');var w=parts.join(' ').trim().split(/\s+/).filter(Boolean).length;if(!w)w=12;return Math.max(7000,Math.min(30000,7000+(w-12)*450))}catch(e){return 7000}};
-function armDocAdvance(){const _s=DR,_k=_s.k,_q=String((_s.q[_k]||{}).q||'').trim();const adv=function(){try{
-  if(DR!==_s||_s.k!==_k||!DR.lock)return;
-  var el=document.querySelector('#app .card .q');if(!el||String(el.textContent||'').trim()!==_q)return;
-  window.__docAdvance=null;labDocNext();}catch(e){}};window.__docAdvance=adv;
-  /* no timer: the card waits for him. He asked for that in as many words - he does not want the
-     question moving on by itself after he answers, he wants to tap the screen and move it himself.
-     The tap is the shim below, which takes a tap anywhere in the app, not a button he has to find. */
- }
+/* The card's next tap comes from the one advance path in tapadv.js: the Doctor keeps no button of
+   its own. A wrong answer that opens تشريح الغلط holds the tap (DR.wait) until the sheet has been
+   answered - autopsy.js calls armDocAdvance() then - and the card arms itself again on every draw,
+   so a redraw can never leave it with no way on. */
+function docAdvance(){
+ const _s=DR,_k=_s&&_s.k;
+ if(!_s||!_s.lock||!window.__tapAdv)return;
+ window.__tapAdv.set(function(){try{if(DR!==_s||_s.k!==_k||!DR.lock)return;labDocNext()}catch(e){}});
+}
+function armDocAdvance(){if(!DR)return;DR.wait=0;docAdvance()}
 window.armDocAdvance=armDocAdvance;
-/* a tap on the card ends the wait early: the card is the button, and a real button still wins */
-/* a tap anywhere in the app ends the wait, not only a tap inside the card: the card shrinks the
-   moment the answer lands (four options become two plus the explanation), so the spot his finger
-   is on ends up in the strip below the card, where a tap used to do nothing and he pressed again.
-   The autopsy sheet is left out of it as a whole, body and buttons, so تشريح الغلط stays readable
-   instead of being dismissed by a stray tap; the header, the tabs and the timer are out too. */
-document.addEventListener('click',function(e){var f=window.__docAdvance;if(!f)return;var t=e.target;if(t&&t.closest&&(t.closest('button')||t.closest('.opt')||t.closest('.ap-in')))return;if(t&&t.closest&&(t.closest('#app')||t.closest('.wrap'))){window.__docAdvance=null;try{f()}catch(x){}}},true);
-window.labDocTimeout=function(){if(!DR||DR.lock)return;const it=DR.q[DR.k];DR.lock=true;DR.sel=-1;DR.miss=DR.miss||[];DR.miss.push(it);if(window.labRec)labRec(it.k,false);if(window.__trapRec)window.__trapRec(it.k,-1,false);logAct("q",false,it.lid);DR.say=LG.doc("wrong");if(DQ){clearInterval(DQ);DQ=null}render();armDocAdvance()};
+window.labDocTimeout=function(){if(!DR||DR.lock)return;const it=DR.q[DR.k];DR.lock=true;DR.sel=-1;DR.miss=DR.miss||[];DR.miss.push(it);if(window.labRec)labRec(it.k,false);if(window.__trapRec)window.__trapRec(it.k,-1,false);logAct("q",false,it.lid);DR.say=LG.doc("wrong");if(DQ){clearInterval(DQ);DQ=null}DR.wait=0;render()};
 var DQ=null;
 function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 window.labDocAns=function(i){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=i===it.a;DR.lock=true;DR.sel=i;DR.stk=ok?stkPick(true):stkAny();if(!ok&&DR.miss)DR.miss.push(it);if(window.labRec)labRec(it.k,ok);if(window.__trapRec)window.__trapRec(it.k,it.orig?it.orig[i]:i,ok);logAct("q",ok,it.lid);
@@ -1857,33 +1890,8 @@ window.labDocAns=function(i){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=i===i
 
  {let c=null;const V=window.VX;if(V){if(ok&&DR.streak>=3)c=V.pick(V.melt(DR.streak),"melt"+DR.streak);else if(ok){if(Math.random()<.5)c=V.pick(V.ids(/^R/),"right")}else{const w=DR.wrun;if(w>=2)c=V.pick(V.angry(w),"ang"+w);else if(was>=3&&Math.random()<.5)c=V.pick(V.ids(/^C/),"gotcha");else c=V.pick(V.ids(/^G/),"glee")}}
  if(c){DR.say=c.t+((ok&&DR.streak>=3)||(ok)?"":" "+LG.doc("wrong"));c.play()}}
- DR.rs=ok?stkPick(true):stkAny();render();
- /* after the answer is in, the card reads itself out: a right answer for seven seconds, a wrong one
-    for as long as فوزي's explanation takes to read, and a tap on the card ends the wait either way. */
- window.__docAdvance=null;
- {const _s=DR,_k=_s.k,_q=String(it.q||"").trim();const adv=function(){
-   try{
-     if(DR!==_s||_s.k!==_k||_s.sel!==i||!DR.lock)return;          /* he moved on already */
-     var el=document.querySelector('#app .card .q');
-     if(!el||String(el.textContent||"").trim()!==_q)return;        /* the card is not this question any more */
-     window.__docAdvance=null;
-     labDocNext();
-   }catch(e){}
- };
-  /* A wrong answer waits for تشريح الغلط: the sheet is the next thing on that card, so the card is
-     not advanced on a timer here. autopsy.js arms this the moment he answers the sheet. If this
-     build has no sheet, the old timer stands; the long timer below is only a backstop so a card
-     can never be stuck with no way on. */
-  /* no timer on either answer: a right answer and a wrong one both wait for his tap, which is the
-     shim below and takes a tap anywhere in the app. He asked for exactly that - nothing moves on
-     by itself, he moves it. */
-  if(ok){window.__docAdvance=adv}
-  else if(!window.__apPick){window.__docAdvance=adv}
-  /* a wrong answer with the sheet keeps the long backstop, and it is armed too: a card that does
-     nothing when he presses it is the bug he reported. The sheet's own buttons still take their
-     taps first, because the listener above ignores anything inside a button. */
-  else{window.__docAdvance=adv;setTimeout(adv,90000)}}};
-window.labDocNext=function(){DR.k++;DR.lock=false;DR.sel=null;DR.stk=null;docStartQ();if(DR.k>=DR.q.length){DR.done=true;if(DR.pts/DR.q.length>=0.6)ach("docPass");if(DR.lid){const s=st(DR.lid),p=DR.ownN?Math.round((DR.ownPts||0)*100/DR.ownN):pct(DR.pts,DR.q.length);if(p>s.quizBest)s.quizBest=p;s.quizAtt++}save()}else{DR.rs=(DR.wrun||0)>0?stkAny():stkPick(true);DR.say=LG.next((DR.streak||0)>=3);if((DR.streak||0)<3){DR.face=null;DR.melt=false;DR.glee=false}}render();window.scrollTo(0,0)};
+ DR.rs=ok?stkPick(true):stkAny();DR.wait=(!ok&&typeof window.__apPick==="function")?1:0;render();};
+window.labDocNext=function(){DR.k++;DR.lock=false;DR.sel=null;DR.stk=null;DR.wait=0;docStartQ();if(DR.k>=DR.q.length){DR.done=true;if(DR.pts/DR.q.length>=0.6)ach("docPass");if(DR.lid){const s=st(DR.lid),p=DR.ownN?Math.round((DR.ownPts||0)*100/DR.ownN):pct(DR.pts,DR.q.length);if(p>s.quizBest)s.quizBest=p;s.quizAtt++}save()}else{DR.rs=(DR.wrun||0)>0?stkAny():stkPick(true);DR.say=LG.next((DR.streak||0)>=3);if((DR.streak||0)<3){DR.face=null;DR.melt=false;DR.glee=false}}render();window.scrollTo(0,0)};
 /* one Doctor round: the question order and the option order change every attempt, so a repeat cannot be
    answered from memory of "the right one was the second". A lecture's exam asks only that lecture's own
    questions: no question from another lecture ever joins the round. Every option keeps its own
@@ -1917,33 +1925,114 @@ var _stab=setTab;setTab=function(t){DR=(t==="quiz"&&DR&&DR.lid&&!DR.done)?DR:nul
 var _glec=goLec;goLec=function(l,t){DR=null;ER=null;_glec(l,t)};
 /* ===== step mode (#13) ===== */
 /* ===== mock exam per subject (#23) ===== */
-let MK=null;
-window.labMockSetup=function(sj){MK={sj:sj,phase:"setup",n:Math.min(30,qpool(sj).length),min:45}; goLabTo("lab2:mock")};
+/* The sitting is written to its own key at the start and again on every answer and every step, so a
+   reload, an Android back or a phone reclaiming the WebView cannot take a 45-minute exam with it.
+   What comes back is the same paper: the same questions, in the same option order, with the same
+   answers, against the same end time, so the clock he is graded on is the real one and not a fresh
+   one. The questions are never copied into storage, only their ids and the option order they were
+   drawn in, and the paper is rebuilt from DATA, which is where the questions live. */
+const MKEY="my3go.mock.v1";
+let MK=null,MWAIT=0,MNOTE="";
+function mLoad(){try{const v=JSON.parse(localStorage.getItem(MKEY)||"null");
+ return (v&&v.sj&&SUBJECTS[v.sj]&&v.keys&&v.keys.length&&typeof v.end==="number")?v:null}catch(e){return null}}
+function mSave(){if(!MK||MK.phase!=="run"||!MK.qs||!MK.qs.length)return;
+ try{localStorage.setItem(MKEY,JSON.stringify({v:1,sj:MK.sj,min:MK.min,end:MK.end,k:MK.k,ans:MK.ans,
+  keys:MK.qs.map(function(q){return {k:q.k,m:q.m}})}))}catch(e){}}
+function mDrop(){try{localStorage.removeItem(MKEY)}catch(e){}}
+/* A lecture file arrives the first time it is asked for, so until then DATA holds a stub with the
+   right number of questions and no options in them. A stub can be neither drawn nor marked. */
+function lecHere(lid){const d=DATA[lid];return !!(d&&d.quiz&&d.quiz.length&&d.quiz[0]&&d.quiz[0].o&&d.quiz[0].o.length)}
+function lecKnown(lid){try{const L=(window.__LEC_MANIFEST&&window.__LEC_MANIFEST.lectures)||[];
+ for(let i=0;i<L.length;i++)if(L[i]&&L[i].id===lid)return true}catch(e){}return false}
+/* One question of a stored sitting, rebuilt from DATA in the order it was drawn in. That order has
+   to be stored with the sitting: the app seeds option order per page load (QSEED), so after a reload
+   the order a question was drawn in cannot be recomputed, only replayed. If the lecture's options
+   changed under the sitting the stored order no longer fits, and the question is drawn in its own
+   order rather than marked against the wrong options. */
+function mockAt(k,ord){const p=String(k||"").split("|");if(p.length!==3||p[1]!=="q")return null;
+ const d=DATA[p[0]],q=d&&d.quiz&&d.quiz[+p[2]];if(!q||!q.o||!q.o.length)return null;
+ let m=Array.isArray(ord)?ord.slice():[];
+ if(m.length!==q.o.length||m.some(function(x){return typeof x!=="number"||x<0||x>=q.o.length}))m=q.o.map(function(_,i){return i});
+ return {lid:p[0],i:+p[2],q:q.q,o:m.map(function(x){return q.o[x]}),a:m.indexOf(q.a),w:q.w,
+  wx:Array.isArray(q.wx)?m.map(function(x){return q.wx[x]}):q.wx,k:k,m:m}}
+/* the lectures a stored sitting still needs before it can be drawn; a lecture the manifest no longer
+   lists is not waited for, it is simply no longer part of the paper */
+function mockNeed(v){const out=[];(v.keys||[]).forEach(function(it){const lid=String((it&&it.k)||"").split("|")[0];
+ if(!lid||out.indexOf(lid)>=0||lecHere(lid)||!lecKnown(lid))return;out.push(lid)});return out}
+/* the sitting as the app runs it; an answer follows its own question even when another question had
+   to be dropped, so no answer is ever marked against the wrong question */
+function mockBuild(v){const qs=[],ans={},pos={};
+ (v.keys||[]).forEach(function(it,j){const q=mockAt(it&&it.k,it&&it.m);if(!q)return;
+  pos[j]=qs.length;if(v.ans&&typeof v.ans[j]==="number")ans[qs.length]=v.ans[j];qs.push(q)});
+ if(!qs.length)return null;
+ let k=pos[v.k];if(k===undefined)k=Math.min(qs.length-1,Math.max(0,v.k|0));
+ return {sj:v.sj,phase:"run",n:qs.length,min:v.min||45,end:v.end,k:Math.min(k,qs.length-1),ans:ans,qs:qs}}
+function mmss(s){s=Math.max(0,Math.round(s));return pad2(Math.floor(s/60))+":"+pad2(s%60)}
+/* Starting an exam while another one is open is the one action that can throw a sitting away, so it
+   asks first - and the same subject never starts over: it goes straight back into the open paper. */
+window.labMockSetup=function(sj){const v=mLoad();MNOTE="";
+ if(v&&v.sj===sj){window.labMockResume();return}
+ if(v&&!confirm("فيه امتحان مفتوح في "+sname(v.sj)+" لسه ما سلّمتهوش.\n«موافق» يلغيه ويبدأ امتحان جديد، و«إلغاء» يرجّعك للامتحان المفتوح.")){window.labMockResume();return}
+ if(v)mDrop();
+ MK={sj:sj,phase:"setup",n:Math.min(30,qpool(sj).length),min:45}; goLabTo("lab2:mock")};
 window.labMockCfg=function(){const n=+document.getElementById("mkn").value,m=+document.getElementById("mkm").value;MK.n=n;MK.min=m;labMockStart()};
 function mockPick(sj,n){const per={};qpool(sj).forEach(q=>{(per[q.lid]=per[q.lid]||[]).push(q)});Object.keys(per).forEach(k=>per[k]=shuf(per[k]));const lids=shuf(Object.keys(per)),out=[];let i=0;while(out.length<n&&lids.some(l=>per[l].length)){const l=lids[i%lids.length];i++;if(per[l].length)out.push(per[l].shift())}return shuf(out)}
-function labMockStart(){MK.qs=mockPick(MK.sj,MK.n);MK.ans={};MK.k=0;MK.phase="run";MK.end=Date.now()+MK.min*60000;render();window.scrollTo(0,0);stopT();TM2=setInterval(function(){if(!MK||MK.phase!=="run"){stopT();return}const left=Math.max(0,Math.ceil((MK.end-Date.now())/1000)),el=document.getElementById("mktime");if(el){el.textContent=pad2(Math.floor(left/60))+":"+pad2(left%60);if(left<=10)el.classList.add("hot")}if(left<=0)labMockSubmit()},500)}
+function labMockStart(){MNOTE="";MK.qs=mockPick(MK.sj,MK.n);MK.ans={};MK.k=0;MK.phase="run";MK.end=Date.now()+MK.min*60000;mSave();render();window.scrollTo(0,0);mockTimer()}
+function mockTimer(){stopT();TM2=setInterval(function(){if(!MK||MK.phase!=="run"){stopT();return}const left=Math.max(0,Math.ceil((MK.end-Date.now())/1000)),el=document.getElementById("mktime");if(el){el.textContent=pad2(Math.floor(left/60))+":"+pad2(left%60);if(left<=10)el.classList.add("hot")}if(left<=0)labMockSubmit()},500)}
+/* Back into the sitting on the device: the same paper, the same answers, and the clock still running
+   against the end time it was started with. A paper whose lectures are not on the device yet asks for
+   them and tries again while they arrive; one whose time ran out while the app was closed is
+   submitted the way the timer would have submitted it. */
+window.labMockResume=function(){const v=mLoad();
+ if(!v){MK=null;MWAIT=0;if(cur==="lab2:mock")render();else goLabTo("lab2:mock");return}
+ const need=mockNeed(v);
+ if(need.length){MK=null;MWAIT++;
+  need.forEach(function(l){try{if(window.lecRetry)window.lecRetry(l);else if(window.__lecWant)window.__lecWant(l)}catch(e){}});
+  if(cur==="lab2:mock")render();else goLabTo("lab2:mock");
+  if(MWAIT<=15)setTimeout(function(){try{window.labMockResume()}catch(e){}},400);
+  return}
+ MWAIT=0;
+ const s=mockBuild(v);
+ /* nothing of the stored paper can be drawn any more: it is said on the setup screen, not lost quietly */
+ if(!s){mDrop();MNOTE="الامتحان اللي كان مفتوح مقدرتش أرجّعه، فاتلغى. ابدأ واحد جديد.";
+  MK={sj:v.sj,phase:"setup",n:Math.min(30,qpool(v.sj).length),min:45};
+  if(cur==="lab2:mock")render();else goLabTo("lab2:mock");return}
+ MK=s;if(cur==="lab2:mock")render();else goLabTo("lab2:mock");
+ if(MK.end-Date.now()<=0){labMockSubmit();return}
+ mockTimer()};
+window.labMockRetry=function(){MWAIT=0;window.labMockResume()};
+window.labMockDrop=function(){mDrop();MWAIT=0;MK=null;goLab()};
+/* the paper is on the device but a lecture file it needs has not arrived yet */
+function mockWait(v){const stuck=MWAIT>15;
+ return `<div class="card center" dir="rtl">`+(stuck
+  ?`<p class="small">الامتحان اللي كان مفتوح محتاج محاضرات مش على الجهاز دلوقتي، فمش قادر أرجّعه. اتأكد من النت وجرّب تاني.</p><div class="tn2"><button class="btn" onclick="labMockRetry()">جرّب تاني</button><button class="btn ghost" onclick="if(confirm('لو بدأت امتحان جديد، الامتحان المفتوح هيتلغي. متأكد؟'))labMockDrop()">امتحان جديد</button></div>`
+  :`<p class="small">بجهّز الامتحان…</p><p class="small">امتحان ${sname(v.sj)} · ${v.keys.length} سؤال</p>`)+`</div>`}
+/* the lab card he starts an exam from says a sitting is still open, how far he got and how long is
+   left, so «كمّل» is where he left off - the same line the cumulative review puts in the lecture list */
+function mockOpen(){const v=mLoad();if(!v)return "";
+ const left=Math.max(0,Math.ceil((v.end-Date.now())/1000)),pos=Math.min((v.k|0)+1,v.keys.length);
+ return `<div class="prow2"><div class="prow3"><b>امتحان مفتوح · ${SUBJECTS[v.sj].short||sname(v.sj)}</b><button class="btn ghost" onclick="labMockResume()">${left>0?"كمّل":"سلّم"}</button></div><div class="small">سؤال ${pos}/${v.keys.length} · ${left>0?"فاضل "+mmss(left):"الوقت خلص، سلّمه"}</div></div>`}
 function mockView(){
- if(!MK)return `<div class="card center">اختار مادة الأول.</div>`;
+ if(!MK){const v=mLoad();
+  if(!v)return `<div class="card center">اختار مادة الأول.</div>`;
+  return mockWait(v)}
  if(MK.phase==="setup"){const mx=qpool(MK.sj).length;
-  return `<div class="card"><h3 style="margin-top:0">${ic('pencil')} امتحان تجريبي · ${sname(MK.sj)}</h3><p class="small" dir="rtl">أسئلة من المادة دي بس، متوزعة على كل محاضراتها، وتتصحح في الآخر مع تحليل لكل محاضرة. معنديش مدة الامتحان الحقيقي ولا عدد أسئلته، فخليت الافتراضي 30 سؤال في 45 دقيقة وتقدر تغيّرهم لحد ما تعرف الصح.</p><div class="erow"><b>عدد الأسئلة</b><select id="mkn" class="chin">${[10,20,30,40,50,60].filter(x=>x<=mx).concat(mx<60&&[10,20,30,40,50,60].indexOf(mx)<0?[mx]:[]).map(x=>`<option ${x===MK.n?"selected":""}>${x}</option>`).join("")}</select></div><div class="erow"><b>المدة (دقيقة)</b><select id="mkm" class="chin">${[15,30,45,60,90,120].map(x=>`<option ${x===MK.min?"selected":""}>${x}</option>`).join("")}</select></div><button class="btn" onclick="labMockCfg()">ابدأ الامتحان</button></div>`}
+  return `<div class="card"><h3 style="margin-top:0">${ic('pencil')} امتحان تجريبي · ${sname(MK.sj)}</h3>${MNOTE?`<p class="small" dir="rtl">${MNOTE}</p>`:""}<p class="small" dir="rtl">أسئلة من المادة دي بس، متوزعة على كل محاضراتها، وتتصحح في الآخر مع تحليل لكل محاضرة. معنديش مدة الامتحان الحقيقي ولا عدد أسئلته، فخليت الافتراضي 30 سؤال في 45 دقيقة وتقدر تغيّرهم لحد ما تعرف الصح.</p><div class="erow"><b>عدد الأسئلة</b><select id="mkn" class="chin">${[10,20,30,40,50,60].filter(x=>x<=mx).concat(mx<60&&[10,20,30,40,50,60].indexOf(mx)<0?[mx]:[]).map(x=>`<option ${x===MK.n?"selected":""}>${x}</option>`).join("")}</select></div><div class="erow"><b>المدة (دقيقة)</b><select id="mkm" class="chin">${[15,30,45,60,90,120].map(x=>`<option ${x===MK.min?"selected":""}>${x}</option>`).join("")}</select></div><button class="btn" onclick="labMockCfg()">ابدأ الامتحان</button></div>`}
  if(MK.phase==="run"){const q=MK.qs[MK.k],left=Math.max(0,Math.ceil((MK.end-Date.now())/1000));
   let h=`<div class="card"><div class="ltop"><b>امتحان ${SUBJECTS[MK.sj].short}</b><span id="mktime" class="ltime">${pad2(Math.floor(left/60))+":"+pad2(left%60)}</span></div><div class="small">سؤال ${MK.k+1}/${MK.qs.length} · اتجاوب ${Object.keys(MK.ans).length}</div><div class="q">${q.q}</div>`;
   q.o.forEach((op,i)=>{h+=`<button class="opt ${MK.ans[MK.k]===i?"pk2":""}" onclick="labMockAns(${i})">${op}</button>`});
-  h+=`<div class="tn2"><button class="btn ghost" ${MK.k?"":"disabled"} onclick="labMockGo(-1)">السابق</button>${MK.k>=MK.qs.length-1?`<button class="btn" onclick="labMockSubmit()">سلّم الامتحان</button>`:``}</div><div class="qgrid">`+MK.qs.map((_,j)=>`<button class="qn ${MK.ans[j]!==undefined?"dn":""} ${j===MK.k?"on":""}" onclick="labMockJump(${j})">${j+1}</button>`).join("")+`</div><button class="btn ghost" onclick="if(confirm('تسلّم الامتحان دلوأتي؟'))labMockSubmit()">سلّم دلوك</button></div>`;if(MK.k<MK.qs.length-1&&window.__tapAdv)window.__tapAdv.set(function(){labMockGo(1)});return h}
+  h+=`<div class="tn2"><button class="btn ghost" ${MK.k?"":"disabled"} onclick="labMockGo(-1)">السابق</button>${MK.k>=MK.qs.length-1?`<button class="btn" onclick="labMockSubmit()">سلّم الامتحان</button>`:``}</div><div class="qgrid">`+MK.qs.map((_,j)=>`<button class="qn ${MK.ans[j]!==undefined?"dn":""} ${j===MK.k?"on":""}" onclick="labMockJump(${j})">${j+1}</button>`).join("")+`</div><button class="btn ghost" onclick="if(confirm('تسلّم الامتحان دلوأتي؟'))labMockSubmit()">سلّم دلوك</button></div>`;if(MK.ans[MK.k]!==undefined&&MK.k<MK.qs.length-1&&window.__tapAdv){const _m=MK,_k=MK.k;window.__tapAdv.set(function(){try{if(MK!==_m||_m.k!==_k||_m.phase!=="run")return;labMockGo(1)}catch(e){}})}return h}
  const R=MK.res;let h=`<div class="card center"><div class="score-big">${R.c}/${R.n}</div><p><b>${R.p}%</b> · ${R.p>=80?"ممتاز 🔥":R.p>=60?"ناجح 👌":"محتاج مراجعة 💪"}</p><p class="small" dir="rtl">حد النجاح 60% افتراضي مني، مش من الكلية. وقت الحل: ${R.mins} دقيقة. ${R.un?`سؤال من غير إجابة: ${R.un}.`:""}</p><button class="btn" onclick="labMockSetup('${MK.sj}')">امتحان جديد</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`;
  h+=`<div class="card"><b>تحليل المحاضرات:</b>`+R.per.map(o=>`<div class="mrow"><div dir="ltr" style="text-align:left"><b>${DATA[o.l].lec}</b><div class="small">${o.c}/${o.n} صح</div></div><div class="bar"><div style="width:${pct(o.c,o.n)}%;background:${pct(o.c,o.n)>=60?"#22c55e":"#ef4444"}"></div></div></div>`).join("")+`</div>`;
  if(R.wrong.length)h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+R.wrong.map(it=>`<div class="missed"><b>${it.q.q}</b><br>${it.pick===undefined?"<i>من غير إجابة</i>":"إجابتك: "+it.q.o[it.pick]}<br>Correct: ${it.q.o[it.q.a]}${it.q.w?`<span class="ar" dir="auto" style="display:block">${it.q.w}</span>`:""}</div>`).join("")+`</div>`;
  return h}
-window.labMockAns=function(i){MK.ans[MK.k]=i;render();
- /* the paper still says nothing about right or wrong until it is submitted; this only moves on.
-    A moment to see the choice, then the next question, and a tap on the card ends the wait. */
- window.__docAdvance=null;{const _m=MK,_k=_m.k;const adv=function(){try{if(MK!==_m||_m.k!==_k||_m.phase!=="run")return;window.__docAdvance=null;labMockGo(1)}catch(e){}};if(MK.k<MK.qs.length-1){window.__docAdvance=adv;setTimeout(adv,1600)}}};
-window.labMockGo=function(d){MK.k=Math.max(0,Math.min(MK.qs.length-1,MK.k+d));render();window.scrollTo(0,0)};
-window.labMockJump=function(j){MK.k=j;render();window.scrollTo(0,0)};
+window.labMockAns=function(i){MK.ans[MK.k]=i;mSave();render();};
+window.labMockGo=function(d){MK.k=Math.max(0,Math.min(MK.qs.length-1,MK.k+d));mSave();render();window.scrollTo(0,0)};
+window.labMockJump=function(j){MK.k=j;mSave();render();window.scrollTo(0,0)};
 window.labMockSubmit=function(){if(!MK||MK.phase!=="run")return;stopT();let c=0,un=0;const per={},wrong=[];
  MK.qs.forEach((q,j)=>{const p=MK.ans[j],ok=p===q.a;(per[q.lid]=per[q.lid]||{l:q.lid,c:0,n:0});per[q.lid].n++;if(ok){c++;per[q.lid].c++}else wrong.push({q:q,pick:p});if(p===undefined)un++;else{if(window.labRec)labRec(q.k,ok);logAct("q",ok,q.lid)}});
- const p=pct(c,MK.qs.length),mins=Math.max(1,Math.round((Date.now()-(MK.end-MK.min*60000))/60000));
- MK.res={c:c,n:MK.qs.length,p:p,un:un,mins:mins,per:Object.values(per).sort((a,b)=>pct(a.c,a.n)-pct(b.c,b.n)),wrong:wrong};MK.phase="done";
+ const p=pct(c,MK.qs.length),mins=Math.min(MK.min||45,Math.max(1,Math.round((Date.now()-(MK.end-MK.min*60000))/60000)));
+ MK.res={c:c,n:MK.qs.length,p:p,un:un,mins:mins,per:Object.values(per).sort((a,b)=>pct(a.c,a.n)-pct(b.c,b.n)),wrong:wrong};MK.phase="done";mDrop();MWAIT=0;
  const z=Z2(),best=z.mock[MK.sj]||0;if(p>best)z.mock[MK.sj]=p;ach("mock");if(p>=80)ach("mock80");save();render();window.scrollTo(0,0)};
 /* ===== spot the planted error (#24) ===== */
 let ER=null;
@@ -2026,11 +2115,9 @@ function errView(){
  let h=`<div class="card">${ER.ans!==null?`<div class="docface solo">${ER.face||MOOD[3]}</div>`:""}<div class="ltop"><b>${ic('mistake')} امسك الغلطة${ER.lid?"":" · "+SUBJECTS[ER.sj].short}</b><span class="small">${ER.k+1}/${ER.it.length}</span></div><div class="small">${ER.lid?"":DATA[o.c.lid].lec}</div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b>: ${ER.ans===null?(o.pl?o.pl.html.replace(/<\/?mark>/g,""):o.c.b):(o.pl?o.pl.html:o.c.b)}</div>`;
  if(ER.ans===null)h+=`<div class="tn2"><button class="btn" onclick="labErrAns(0)">${ic('check')} المعلومة صح</button><button class="btn ghost" onclick="labErrAns(1)">${ic('mistake')} فيها غلط</button></div>`;
  else{const ok=(ER.ans===1)===!!o.pl;h+=`<div class="fb ${ok?"ok":"bad"}" dir="rtl">${ok?"✅ ":"❌ "}<br>${o.pl?"فيها غلطة مزروعة: الرقم اتغير من <b>"+o.pl.was+"</b> إلى <b>"+o.pl.now+"</b>.":"المعلومة دي سليمة ومتغيرتش."}</div><div class="small" dir="ltr" style="text-align:left;margin:6px 0">الأصل من السلايد: ${o.c.b}</div>`}
+ if(ER.ans!==null&&window.__tapAdv){const _e=ER,_k=_e.k;window.__tapAdv.set(function(){try{if(ER!==_e||_e.k!==_k)return;labErrNext()}catch(e){}})}
  return h+`</div>`}
-window.labErrAns=function(a){const o=ER.it[ER.k];ER.ans=a;const okk=(a===1)===!!o.pl;ER.say=okk?LG.err("r"):(o.pl?LG.err("m"):LG.err("f"));ER.face=okk?MOOD[3]:MOOD[0];if(okk){ER.score++;addXP(1)}logAct("f",(a===1)===!!o.pl,o.c.lid);render();
- /* the same rule as the Doctor card: the explanation gets read, then it moves on by itself, and a
-    tap on the card ends the wait. One rule for the two screens that react to an answer. */
- window.__docAdvance=null;{const _e=ER,_k=_e.k;const adv=function(){try{if(ER!==_e||_e.k!==_k)return;window.__docAdvance=null;labErrNext()}catch(e){}};window.__docAdvance=adv;if(window.__tapAdv)window.__tapAdv.set(adv);setTimeout(adv,docReadMs())}};
+window.labErrAns=function(a){const o=ER.it[ER.k];ER.ans=a;const okk=(a===1)===!!o.pl;ER.say=okk?LG.err("r"):(o.pl?LG.err("m"):LG.err("f"));ER.face=okk?MOOD[3]:MOOD[0];if(okk){ER.score++;addXP(1)}logAct("f",(a===1)===!!o.pl,o.c.lid);render();};
 window.labErrNext=function(){ER.k++;ER.ans=null;if(ER.k>=ER.it.length){ER.done=true;if(ER.score===ER.it.length)ach("errPerfect");save()}render();window.scrollTo(0,0)};
 
 /* ===== teach-back BOSS inside every lecture (اشرحها بدماغك) ===== */
@@ -2360,7 +2447,7 @@ function tbView(){
   const qOk=(st(TB.lid).quizBest||0)>=85;
   return `<div class="card center" dir="rtl"><div style="font-size:54px">${pass?"🏆":"👹"}</div><div class="score-big">${TB.score}/${n}</div><p><b>${p}%</b></p><p>${pass?"قتلت البوس! 🎉":"البوس كسبك المرة دي. المطلوب "+tbNeed(n)+" من "+n+". جرّب تاني بأسئلة جديدة."}</p>
   ${pass?(nx?(qOk?`<p class="small">🔓 المحاضرة اللي بعدها اتفتحت.</p>`:`<p class="small">لسّا محتاج امتحان الدكتور ${TB_NEED}% عشان المحاضرة اللي بعدها تتفتح.</p>`):""):""}
-  ${pass?`<p class="small" dir="rtl">هترجع لليستة المحاضرات لوحدها بعد <b id="tbleft">7</b> ثواني.</p>`:`<button class="btn" onclick="labTbBoss('${TB.lid}')">جرّب تاني 👹</button><button class="btn ghost" onclick="TB=null;setTab('learn')">رجوع للمحاضرة</button>`}</div>`}
+  <button class="btn" onclick="labTbBoss('${TB.lid}')">جرّب تاني 👹</button><button class="btn ghost" onclick="TB=null;setTab('learn')">رجوع للمحاضرة</button></div>`}
  const o=TB.it[TB.k];
  let h=`<div class="card bosscard${TB.ans!==null?" tbadv":""}"${TB.ans!==null?` onclick="labTbNext()"`:""}><div class="ltop"><b>${ic('boss')} البوس</b><span class="small">${TB.k+1}/${TB.it.length}</span></div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b></div><p class="small" dir="rtl">أنهي شرح من التلاتة هو الصح؟</p>`;
  o.opts.forEach((p,i)=>{if(TB.ans!==null&&!p.ok&&i!==TB.ans)return;/* answered: the untouched options leave the screen */let cls="btn ghost";if(TB.ans!==null){if(p.ok)cls="btn tb-ok";else if(i===TB.ans)cls="btn tb-bad"}
@@ -2371,26 +2458,22 @@ function tbView(){
   if(TB.ans!==null&&!p.ok&&i===TB.ans){const w=p.w;h+=`<div class="small tb-why" dir="rtl">${w.k==="other"?"دا شرح «"+w.of+"» مش «"+o.c.f+"».":(w.k==="num"?"الرقم اتغيّر من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.":"الكلمة اتغيّرت من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.")}</div>`}});
  if(TB.ans!==null){const ok=o.opts[TB.ans].ok;h+=``}
  return h+`</div>`}
-/* Two clocks live on the Boss, and they are deliberately different from the Doctor's:
-   a right answer moves on by itself after ten seconds, a wrong one waits for his press.
-   Both are cancelled the moment the card under them is gone, so leaving the screen first can
-   never fire them, and arming again cancels the previous one so nothing fires twice. */
-var tbNextT=null,tbExitT=null;
+/* One clock lives on the Boss, deliberately different from the Doctor's: a right answer moves on by
+   itself after ten seconds, a wrong one waits for his press. It is cancelled the moment the card
+   under it is gone, so leaving the screen first can never fire it, and arming again cancels the
+   previous one so nothing fires twice. The pass screen carries no clock at all: it waits for him,
+   with the same two buttons the fail screen has. */
+var tbNextT=null;
 function tbNextCancel(){if(tbNextT){clearTimeout(tbNextT.to);clearInterval(tbNextT.iv);tbNextT=null}}
-function tbExitCancel(){if(tbExitT){clearTimeout(tbExitT.to);clearInterval(tbExitT.iv);tbExitT=null}}
-window.tbNextCancel=tbNextCancel;window.tbExitCancel=tbExitCancel;
+window.tbNextCancel=tbNextCancel;
 function tbAutoNext(){
  tbNextCancel();var left=10;
  /* the ten seconds run unseen: nothing counts down on the card any more, the card just moves on */
  tbNextT={to:setTimeout(function(){tbNextCancel();try{const it=TB&&TB.it&&TB.it[TB.k];if(it&&TB.ans!==null&&it.opts[TB.ans]&&it.opts[TB.ans].ok)labTbNext()}catch(e){}},10000)}}
-function tbAutoExit(){
- tbExitCancel();var left=7;
- tbExitT={to:setTimeout(function(){tbExitCancel();var lid=TB&&TB.lid;if(!document.getElementById("tbleft"))return;TB=null;if(lid)goSubj(String(lid).replace(/\d+$/,""));else goHome()},7000),
-  iv:setInterval(function(){var n=document.getElementById("tbleft");if(!n){tbExitCancel();return}left--;if(left>=0)n.textContent=left;if(left<=0)tbExitCancel()},1000)}}
 window.labTbAns=function(i){if(!TB||TB.ans!==null)return;const o=TB.it[TB.k];TB.ans=i;const ok=o.opts[i].ok;const z=tbZ(),k=tbKey(o.c.lid,o.c);z.tbok=z.tbok||{};if(ok){TB.score++;addXP(1);z.tbok[k]=(z.tbok[k]||0)+1}else{z.tbw=z.tbw||{};z.tbw[k]=(z.tbw[k]||0)+1;z.tbok[k]=0}save();logAct("f",ok,o.c.lid);render();if(ok)tbAutoNext();else tbNextCancel()};
-window.labTbNext=function(){tbNextCancel();TB.k++;TB.ans=null;if(TB.k>=TB.it.length){TB.done=true;const p=Math.round(TB.score*100/TB.it.length);if(p>=TB_NEED){const z=tbZ();z.tbp[TB.lid]=1;ach("tbBoss");if(p===100)ach("tbPerfect")}save()}render();window.scrollTo(0,0);if(TB&&TB.done&&(TB.score*100/TB.it.length)>=TB_NEED)tbAutoExit()};
+window.labTbNext=function(){tbNextCancel();TB.k++;TB.ans=null;if(TB.k>=TB.it.length){TB.done=true;const p=Math.round(TB.score*100/TB.it.length);if(p>=TB_NEED){const z=tbZ();z.tbp[TB.lid]=1;ach("tbBoss");if(p===100)ach("tbPerfect")}save()}render();window.scrollTo(0,0)};
 window.__tb={pool:tbSubjPool,make:tbMake,st:function(){return TB}};
-var _stTB=setTab;setTab=function(t){if(t!=="tb"&&TB&&TB.boss){tbNextCancel();tbExitCancel();TB=null}_stTB(t)};
+var _stTB=setTab;setTab=function(t){if(t!=="tb"&&TB&&TB.boss){tbNextCancel();TB=null}_stTB(t)};
 /* ===== offline (#19) ===== */
 const ASSETS=["./","index.html","manifest.webmanifest","figs.js","rival-lines.js","rival-1-34.png","rival-2-34.png","rival-3-34.png","rival-4-34.png","rival-1-42.png","rival-2-42.png","rival-3-42.png","rival-4-42.png","rival-4-102.png","rival-4-126.png","stickers.js","stickers-all-1.js","stickers-all-2.js","icon-192.svg","icon-512.svg","icon-maskable-512.svg","icon-quiz-192.png"];
 async function cname(){const ks=await caches.keys();return ks.filter(k=>k.indexOf("my3go")===0)[0]}
@@ -2408,7 +2491,7 @@ window.__s2=function(){return{CH:CH,MK:MK,DR:DR,ER:ER,ST:ST}};
 /* ===== hub additions + router ===== */
 function hub2(){
  let h=`<div class="card lab-doc"><h3 style="margin-top:0">${ic('pill')} الدكتور الغاضب · امتحان شفهي</h3><p class="small" dir="rtl">دكتور عصبي بيسألك 8 أسئلة تسميع من المادة. اكتب إجابتك والدكتور هوّ اللي يصحح (بالكلمات المفتاحية) ويرد عليك بروست، ومزاجه بيتغير حسب أدائك.</p>${subjBtns("labDoc")}</div>`;
- h+=`<div class="card lab-mock"><h3 style="margin-top:0">${ic('pencil')} امتحان تجريبي لكل مادة</h3><p class="small" dir="rtl">امتحان مؤقت من أسئلة المادة بس، وتحليل لكل محاضرة في الآخر. اختار المادة:</p>${subjBtns("labMockSetup")}</div>`;
+ h+=`<div class="card lab-mock"><h3 style="margin-top:0">${ic('pencil')} امتحان تجريبي لكل مادة</h3>${mockOpen()}<p class="small" dir="rtl">امتحان مؤقت من أسئلة المادة بس، وتحليل لكل محاضرة في الآخر. اختار المادة:</p>${subjBtns("labMockSetup")}</div>`;
  h+=`<div class="card lab-err"><h3 style="margin-top:0">${ic('mistake')} مناظرة: امسك الغلطة</h3><p class="small" dir="rtl">معلومة من السلايدات، ساعات بتتغير فيها رقم عمدًا. قول صح ولا فيها غلط.</p>${subjBtns("labErr")}</div>`;
   h+=`<div class="card lab-off"><h3 style="margin-top:0">${ic('offline')} جاهز أوفلاين؟</h3><p class="small" dir="rtl">افحص إن التطبيق متخزن على موبايلك ويشتغل من غير نت. التحديث بيحتاج نت.</p><div class="tn2"><button class="btn" onclick="labOffCheck()">افحص</button><button class="btn ghost" onclick="labOffRefresh()">حدّث التخزين</button></div><div id="offres"></div></div>`;
  return h}

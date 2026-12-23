@@ -2,13 +2,22 @@
 
    Additive by design, the same discipline as review.js:
    - its own file, its own styles (every class prefixed cr-), its own overlay node, its own storage key;
-   - it replaces no render function, no tab, no quiz, no timer, and it writes no progress key of the app's;
+   - it replaces no render function, no tab, no quiz, no timer, and it writes no progress key of the
+     app's shape: what it writes into his progress it writes through the app's own records, with
+     their own fields;
    - it only looks at the lecture list after it is drawn and puts one card at the top of that list;
    - the questions it draws come from DATA and the app's own progress (window.lecDone), never from a copy.
 
    Where it lives: the subject's lecture list, as its own card above Lecture 1. That is the screen where
    he already picks what to study, so "review everything I finished in this subject" belongs there and
    nowhere else — never inside a lecture, never inside a lecture's exam.
+
+   An answer here is an answer like any other (23 Dec): it is recorded through the app's own four
+   records, the same calls every other answering surface makes, so it moves the question's SRS box
+   and its due day, the trap bank, the day's activity log (which is what the streak and the heat are
+   counted from) and XP. What is due is read back from those same two records with the same test the
+   lab's own due-today number makes, so the two screens cannot disagree about the same lecture. This
+   file still keeps its own key for the sitting on screen and nothing else.
 
    Nothing here runs unless a subject screen is on and at least one of its lectures is finished. */
 (function () {
@@ -19,7 +28,7 @@
   var KEY = "my3go.cumul.v1";   /* the only key this file ever writes */
   var SIZE = 12;                /* questions in one sitting */
 
-  /* ---------- reading the app, never writing it ---------- */
+  /* ---------- reading the app through its own records ---------- */
   function jget(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
   function jset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function prog() { try { if (typeof S !== "undefined" && S) return S; } catch (e) {} return jget("my3go_v1", {}); }
@@ -62,70 +71,31 @@
     return out;
   }
 
-  /* ---------- the cadence: his rule, exactly ----------
-     A finished lecture is due 1 day after he finished it, then 3, then 7, then 14. No other stages. */
-  var STAGES = [1, 3, 7, 14];
-
   function dayKey(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
-  function dayNum(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5) : null; }
   function today() { return dayKey(new Date()); }
-  function todayNum() { return dayNum(today()); }
 
-  /* ---------- when a lecture was finished ----------
-     The app stores no finish date, so one is derived the first time this file needs it and then kept
-     for good, so later revision cannot push the cadence back:
-       1. the day this file first saw the lecture finished (written from now on);
-       2. else the last day the app's own activity log shows work in that lecture (S.act[day].l[lid]);
-       3. else the day the lecture was first opened (S.rb[lid].a, a millisecond stamp);
-       4. else today, which makes it due tomorrow. */
-  function meta() {
-    var st = jget(KEY, {});
-    if (!st || typeof st !== "object") st = {};
-    if (!st._m || typeof st._m !== "object") st._m = {};
-    if (!st._m.fin || typeof st._m.fin !== "object") st._m.fin = {};
-    if (!st._m.srv || typeof st._m.srv !== "object") st._m.srv = {};
-    return st._m;
-  }
-  function saveMeta(m) {
-    var st = jget(KEY, {});
-    if (!st || typeof st !== "object") st = {};
-    st._m = m; jset(KEY, st);
-  }
-  function derivedFinish(lid, S) {
-    var act = (S && S.act) || {}, best = null;
-    for (var k in act) {
-      var a = act[k];
-      if (a && a.l && a.l[lid] > 0) { if (best === null || dayNum(k) > dayNum(best)) best = k; }
-    }
-    if (best) return best;
-    var rb = (S && S.rb && S.rb[lid]) || null;
-    if (rb && rb.a) return dayKey(new Date(rb.a));
-    return today();
-  }
-  function finishDay(lid) {
-    var m = meta();
-    if (m.fin[lid]) return m.fin[lid];
-    var d = derivedFinish(lid, prog());
-    m.fin[lid] = d; saveMeta(m);
-    return d;
-  }
-
-  /* ---------- the wrong-answer pool, from the app's own records ----------
-     Two records already hold what he got wrong, both written by the app when he answers:
-       S.lab.srs["<lid>|q|<n>"].w   how many times he has got that question wrong;
-       S.lab.traps["<lid>|q|<n>"]   the questions he fell into the trap on (wrongs too).
-     Nothing new is stored. A question is in the pool when either record says it was missed. */
-  function wrongPool(S, lid) {
-    var srs = (S.lab && S.lab.srs) || {}, tr = (S.lab && S.lab.traps) || {}, out = {};
+  /* ---------- what is due: the app's own two records, read the way the lab reads them ----------
+     Two records already hold what he answered and what he got wrong, both written by the app when
+     he answers:
+       S.lab.srs["<lid>|q|<n>"]   the question's box, the day it comes back (.d) and its counts (.b, .a, .w);
+       S.lab.traps["<lid>|q|<n>"]   the questions he fell into the trap on, with their own day (.d).
+     A question is due when either record says it comes back today: .d <= today, which is the exact
+     test the lab's own due-today count (dueKeys) and its trap bank (trapKeys) make. One schedule for
+     the whole app, so the card and the lab give one answer about the same lecture. Nothing new is
+     stored, and the day is the app's own "YYYY-MM-DD" string, compared as a string, as it is there. */
+  function duePool(S, lid) {
+    var srs = (S.lab && S.lab.srs) || {}, tr = (S.lab && S.lab.traps) || {}, t = today(), out = {};
     for (var k in srs) {
       var p = String(k).split("|");
       if (p[0] !== lid || p[1] !== "q") continue;
-      if ((srs[k].w || 0) > 0) out[p[2]] = Math.max(out[p[2]] || 0, srs[k].w);
+      if (!(srs[k].d <= t)) continue;
+      out[p[2]] = Math.max(out[p[2]] || 0, srs[k].w || 0);
     }
-    for (var t in tr) {
-      var q = String(t).split("|");
+    for (var j in tr) {
+      var q = String(j).split("|");
       if (q[0] !== lid || q[1] !== "q") continue;
-      out[q[2]] = Math.max(out[q[2]] || 0, tr[t].w || 1);
+      if (!(tr[j].d <= t)) continue;
+      out[q[2]] = Math.max(out[q[2]] || 0, tr[j].w || 1);
     }
     var a = [];
     for (var i in out) a.push({ qi: +i, w: out[i] });
@@ -133,34 +103,19 @@
     return a;
   }
 
-  /* the stages of a lecture that have come round and not been served yet */
-  function dueStages(lid, m) {
-    var fin = dayNum(m.fin[lid]);
-    if (fin === null) return [];
-    var t = todayNum(), served = m.srv[lid] || [], out = [];
-    for (var i = 0; i < STAGES.length; i++) {
-      if (served.indexOf(i) >= 0) continue;
-      if (t >= fin + STAGES[i]) out.push(i);
-    }
-    return out;
-  }
-
   function dueLectures(subj) {
     var ls = finished(subj), S = prog(), out = [];
     for (var i = 0; i < ls.length; i++) {
       var lid = ls[i];
-      finishDay(lid);
-      var m = meta(), st = dueStages(lid, m);
-      if (!st.length) continue;
       if (!loaded(lid)) continue;             /* the file is not here yet; ask for it, do not guess */
-      var pool = wrongPool(S, lid);
-      if (!pool.length) continue;      /* nothing he got wrong there, so nothing to bring back */
-      out.push({ lid: lid, stages: st, pool: pool });
+      var pool = duePool(S, lid);
+      if (!pool.length) continue;             /* nothing of his comes back there today */
+      out.push({ lid: lid, pool: pool });
     }
     return out;
   }
 
-  /* the draw: the questions he got wrong in the due lectures, most-missed first, lectures interleaved */
+  /* the draw: what is due in each lecture, most-missed first, lectures interleaved */
   function draw(subj) {
     var due = dueLectures(subj), lists = [];
     for (var i = 0; i < due.length; i++) {
@@ -169,9 +124,9 @@
         var x = due[i].pool[j], qq = d && d.quiz && d.quiz[x.qi];
         if (qq && qq.o && qq.o.length) a.push({ k: due[i].lid + "|q|" + x.qi, lid: due[i].lid, qi: x.qi, p: x.w });
       }
-      if (a.length) lists.push({ lid: due[i].lid, a: a, i: 0, stages: due[i].stages });
+      if (a.length) lists.push({ lid: due[i].lid, a: a, i: 0 });
     }
-    if (!lists.length) return { keys: [], serves: [] };
+    if (!lists.length) return { keys: [] };
     var n = Math.min(SIZE, lists.reduce(function (t, L) { return t + L.a.length; }, 0));
     var picked = [], used = {};
     while (picked.length < n) {
@@ -184,9 +139,7 @@
       if (best === null) break;
       picked.push(best.a[best.i]); used[best.lid] = 1; best.i++;
     }
-    var serves = [];
-    for (var s = 0; s < lists.length; s++) if (used[lists[s].lid]) serves.push({ lid: lists[s].lid, stages: lists[s].stages });
-    return { keys: picked, serves: serves };
+    return { keys: picked };
   }
 
   /* ---------- the sitting: questions, order, answers, time ---------- */
@@ -212,21 +165,39 @@
       for (var j2 = ord.length - 1; j2 > 0; j2--) { var r = Math.floor(Math.random() * (j2 + 1)), tv = ord[j2]; ord[j2] = ord[r]; ord[r] = tv; }
       keys.push({ k: x.k, lid: x.lid, qi: x.qi, ord: ord, a: ord.indexOf(q.a) });
     }
-    return { subj: subj, keys: keys, serves: d.serves, i: 0, ans: [], sec: 0, done: false, at: Date.now() };
+    return { subj: subj, keys: keys, i: 0, ans: [], sec: 0, done: false, at: Date.now() };
   }
 
-  /* the stages this sitting answered for are marked served the moment it is finished */
-  function serve(s) {
-    if (!s || !s.serves || !s.serves.length) return;
-    var m = meta();
-    for (var i = 0; i < s.serves.length; i++) {
-      var lid = s.serves[i].lid, cur = m.srv[lid] || [];
-      for (var j = 0; j < s.serves[i].stages.length; j++) {
-        if (cur.indexOf(s.serves[i].stages[j]) < 0) cur.push(s.serves[i].stages[j]);
-      }
-      m.srv[lid] = cur;
-    }
-    saveMeta(m);
+  /* ---------- recording an answer: the app's own four records ----------
+     Every answering surface in the app records through the same calls, and this one used to make
+     none of them, so its answers moved nothing:
+       window.labRec(key, ok)        the app's rec(): the question's SRS box, its right/wrong counts
+                                     and the day it comes back;
+       window.__trapRec(key, pick, ok) the trap bank: a wrong pick is recorded with the option that
+                                     fooled him, a right one walks an existing trap one step out;
+       logAct("q", ok, lid)          the day's activity log, which the streak, the heat and the plan
+                                     are counted from;
+       window.addXP(10)              the XP award the chest and the level card read, on a right
+                                     answer, the same 10 the app's other question drills give.
+     Once per question: the caller has already refused a second tap. `pick` is the option's own
+     index, mapped back out of the shuffled order the sitting draws, because the trap bank stores
+     the option he actually chose, not its position on this screen. */
+  function record(key, lid, pick, ok) {
+    try { if (window.labRec) window.labRec(key, ok); } catch (e) {}
+    try { if (window.__trapRec) window.__trapRec(key, pick, ok); } catch (e) {}
+    try { if (typeof logAct === "function") logAct("q", ok, lid); } catch (e) {}
+    try { if (ok && window.addXP) window.addXP(10); } catch (e) {}
+  }
+
+  /* The order a saved key was built with, and where the right answer sits in it. A sitting saved
+     before an app update can carry an order that no longer fits the question; then the question is
+     read in its own order and the answer is read the same way, so the screen, the marking and what
+     is recorded all agree. */
+  function orderOf(key, q) {
+    if (key.ord && q && key.ord.length === q.o.length) return { ord: key.ord, at: key.a };
+    var ord = [];
+    if (q) for (var i = 0; i < q.o.length; i++) ord.push(i);
+    return { ord: ord, at: q ? q.a : -1 };
   }
 
   function lecNo(lid) { var m = /(\d+)$/.exec(lid); return m ? +m[1] : 0; }
@@ -384,12 +355,7 @@
     if (!q) return '<div class="cr-body"><div class="cr-fb bad">السؤال ده مش موجود في المحاضرة دلوقتي.</div></div>';
     var chosen = typeof s.ans[s.i] === "number" ? s.ans[s.i] : null;
     var locked = chosen !== null;
-    /* a sitting saved before an app update can carry an order that no longer fits the question;
-       then the question is drawn in its own order and the answer is read the same way, so the
-       screen and the marking still agree */
-    var ord = (key.ord && key.ord.length === q.o.length) ? key.ord : null;
-    var ansAt = ord ? key.a : q.a;
-    if (!ord) { ord = []; for (var z = 0; z < q.o.length; z++) ord.push(z); }
+    var o = orderOf(key, q), ord = o.ord, ansAt = o.at;
     var h = '<div class="cr-body">' +
       '<span class="cr-tag">محاضرة ' + lecNo(key.lid) + '</span>' +
       '<div class="cr-q">' + q.q + '</div><div class="cr-opts">';
@@ -465,6 +431,7 @@
       scrim.setAttribute("dir", "rtl");
       scrim.innerHTML = '<div class="cr-wrap" role="dialog" aria-modal="true" aria-label="مراجعة تراكمية"></div>';
       document.body.appendChild(scrim);
+      scrim.addEventListener("click", onScrimTap);
       document.addEventListener("keydown", onKey);
       try { document.body.style.overflow = "hidden"; } catch (e) {}
     }
@@ -482,18 +449,23 @@
       opts[i].addEventListener("click", function () {
         var idx = +this.getAttribute("data-i");
         if (typeof s.ans[s.i] === "number") return;
+        var key = s.keys[s.i], q = (dta(key.lid) || {}).quiz;
+        q = q && q[key.qi];
+        var o = orderOf(key, q), ok = idx === o.at;
         s.ans[s.i] = idx;
         putSitting(s);
         paint();
+        record(key.k, key.lid, o.ord[idx], ok);
       });
     }
-    /* his instruction: the next question comes by tapping the screen, not by a button */
+    /* his instruction: the next question comes by tapping the screen, not by a button, and only
+       once this one has been answered - the tap that picks an option is the answer, not a skip */
     var advance = function () {
-      if (s.i >= s.keys.length - 1) { s.done = true; serve(s); }
+      if (s.i >= s.keys.length - 1) { s.done = true; }
       else { s.i++; }
       putSitting(s); paint();
     };
-    if (window.__tapAdv) window.__tapAdv.set(advance);
+    if (typeof s.ans[s.i] === "number" && window.__tapAdv) window.__tapAdv.set(advance);
     var ag = w.querySelector("[data-again]");
     if (ag) ag.addEventListener("click", function () {
       var ns = newSitting(s.subj);
@@ -505,6 +477,16 @@
   }
 
   function onKey(e) { if (e.key === "Escape") { e.preventDefault(); pause(); } }
+
+  /* A tap on the area around the sheet closes it, the way the review sheet and the figure viewer
+     close. The sheet fills a phone's width, so this is the wide screen's way out; the press is
+     stopped here so the app's tap-to-advance (tapadv.js) never reads it as "next question" while
+     the sheet is going away. */
+  function onScrimTap(e) {
+    if (e.target !== e.currentTarget) return;
+    e.stopPropagation();
+    pause();
+  }
 
   function stopClock() { if (tmr) { clearInterval(tmr); tmr = 0; } }
 
@@ -563,14 +545,17 @@
 
   var CHEV = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>';
 
-  /* the card answers one question: is anything due, and what is waiting. One slim line, nothing else. */
+  /* the card answers one question: is anything due, and what is waiting. One slim line, nothing else.
+     The number it shows is the count of questions that come back today, the same count the lab's own
+     due-today line makes over the same lectures; a sitting still asks at most SIZE of them, which is
+     the lab's own convention too (its due line is uncapped, its sitting is not). */
   function facts(subj) {
     var due = dueLectures(subj);
     var s = sitting(subj), paused = !!(s && !s.done && s.i > 0);
     if (!due.length && !paused) return null;      /* nothing due, so there is no card at all */
     var total = 0;
     for (var i = 0; i < due.length; i++) total += due[i].pool.length;
-    return { due: due, s: s, paused: paused, n: Math.min(SIZE, total), count: due.length };
+    return { due: due, s: s, paused: paused, n: total, count: due.length };
   }
 
   function card(subj) {
@@ -659,6 +644,27 @@
 
   window.__crOpen = function (subj) { start(subj || subjOfPage(), false); };
   window.__crClose = close;
+
+  /* ---------- the phone's back button ----------
+     Android's back asks the app for one step before anything moves (MainActivity.onBackPressed
+     calls window.__m3goBack). The sitting is a sheet over a screen, not a screen of its own, so the
+     press has to close it and leave the screen under it exactly where it is. Until now the ladder in
+     app-core.js answered first: it walked up to the screen behind the sheet, and with more than one
+     screen below the sheet's own history entry it stepped back further still, leaving the screen on
+     show out of step with history. The sheet now answers for itself, and the ladder only sees the
+     presses that are not the sheet's. The browser's own back already closes it - sc.js gives an
+     overlay a history entry and closes it on popstate - so nothing is pushed from here. */
+  (function () {
+    var ladder = window.__m3goBack;
+    window.__m3goBack = function () {
+      /* an overlay opened over the sheet keeps the press for itself */
+      if (!document.querySelector(".fov,.shov") && document.getElementById("crScrim")) {
+        if (open) pause(); else close();
+        return true;
+      }
+      return typeof ladder === "function" ? ladder.apply(window, arguments) : false;
+    };
+  })();
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", begin);
   else begin();

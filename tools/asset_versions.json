@@ -4,16 +4,16 @@
   "sha256": "c92f1113354fcd6d5a0df39948255ab24ebf52cdde764d0ca1055d2a16d2a649"
  },
  "angry.js": {
-  "v": "5",
-  "sha256": "391f2c746d710971007800b382302f04da7b6f15a44fee5e0152ade921d6697b"
+  "v": "6",
+  "sha256": "a30125b6065d1d7663d6d3e33116b0e8493de84b5582e12fbf22240e65fc1cf6"
  },
  "app-core.js": {
-  "v": "36",
-  "sha256": "27c8f51aaf592e4008c25d344f443fdc0a292b64c2fa213c389691944396accf"
+  "v": "37",
+  "sha256": "3d47b257a4ecd3cf1443ba85f42aabb5fb29186eef43cd8d4225790b3a3d4042"
  },
  "app-features.js": {
-  "v": "13",
-  "sha256": "a77130839a66764e82f5e189e6ac72e429b7f7bef32504db446862b555d98d57"
+  "v": "14",
+  "sha256": "2c31b683907cba92dd83b4243ad6fb2f64ed8574c3d424472490e01f9e1be54d"
  },
  "appextras.js": {
   "v": "9",
@@ -28,8 +28,8 @@
   "sha256": "901f5aada475dee353e47008c768d46019752570830c52d99999d5589822708f"
  },
  "cumul.js": {
-  "v": "4",
-  "sha256": "5de776efda9faa3d187274da04655379b4cc130b0ff581be02f4208d6400c122"
+  "v": "5",
+  "sha256": "cc4c7118da8373d5d0a6ccbea8e8c406c838928cb63fe2f8e973eb4b1ce31f6c"
  },
  "examnet.js": {
   "v": "1",
@@ -96,8 +96,8 @@
   "sha256": "219dd84185d1fd22596fe8ceb91d9358c8377bab591bc7b0c1cc524608f76266"
  },
  "rival.js": {
-  "v": "18",
-  "sha256": "f42c435a1c116d97485d4f650a4cb0d61e4eba36af1c600cbcd6ab7b44dc38f8"
+  "v": "19",
+  "sha256": "2e3fa9977782f6f4c3127623e98cc02361124722cde2ad78973f54e677527d1d"
  },
  "tables.js": {
   "v": "9",
@@ -108,8 +108,8 @@
   "sha256": "b0f3c5165671f4be76173c011d6d95c39beedb4302f4e0456dd5d68bf2cc2e6d"
  },
  "tapadv.js": {
-  "v": "1",
-  "sha256": "07c695da586910c8a6b4bc27ecbcdc48ad5b5ebd671d7ba5b7ea88b064d16995"
+  "v": "2",
+  "sha256": "b7dae3f65399e2d22956bdb1b46daa55b9a032b84b2b2b50b8b5e3368b8f36fe"
  },
  "tapfig.js": {
   "v": "9",

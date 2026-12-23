@@ -583,7 +583,7 @@
     if (TL.correct) {
       /* on a correct answer a tap ends his hold and lets the round move on */
       TL.correct = false;
-      try { if (window.__docAdvance) window.__docAdvance(); } catch (e2) {}
+      try { if (window.__tapAdv) window.__tapAdv.fire(); } catch (e2) {}
       return;
     }
     skipNow();

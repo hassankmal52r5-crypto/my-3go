@@ -306,7 +306,7 @@
     card.appendChild(word);
 
     /* the advance is off while the card is broken: one tap puts the card back and does nothing else */
-    try { window.__docAdvance = null; } catch (e) {}
+    try { if (window.__tapAdv) window.__tapAdv.hold(); } catch (e) {}
 
     ST = { card: card, layer: layer, word: word, hidden: hidden, go: go, phase: "broken", armed: false };
     /* no timer: the card stays broken until he taps it, and the tap is what puts it back. He asked
@@ -354,9 +354,9 @@
       if (st.layer && st.layer.parentNode) st.layer.parentNode.removeChild(st.layer);
       if (st.word && st.word.parentNode) st.word.parentNode.removeChild(st.word);
       ST = null;
-      /* the card is whole again, so the tap that moves on has to be armed again: the break clears
-         it when it starts, and without this a wrong answer had no way forward at all */
-      try { if (window.armDocAdvance) window.armDocAdvance(); } catch (e) {}
+      /* the card is whole again, so the tap that moves on has to be armed again: the break takes it
+         away when it starts, and without this a wrong answer had no way forward at all */
+      try { if (window.__tapAdv) window.__tapAdv.release(); } catch (e) {}
       if (typeof st.go === "function") { try { st.go(); } catch (e) {} }
     }, 1260);
   }
@@ -387,7 +387,7 @@
     /* the card is whole again, so this tap is the one that moves on: one tap puts it back, the next
        takes him to the next question. While it is still broken the tap only reassembles it. */
     if (ST.phase !== "broken") {
-      try { if (window.__docAdvance) window.__docAdvance(); } catch (x) {}
+      try { if (window.__tapAdv) window.__tapAdv.fire(); } catch (x) {}
     }
   }
   try {

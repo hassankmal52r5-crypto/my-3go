@@ -482,12 +482,17 @@ window.__profileSave=function(){
   if(W.k>=W.q.length||left<=0){return fin()}
   const it=W.q[W.k];
   ovOpen("weakov",ovBack("weakov")+`<div style="display:flex;justify-content:space-between;font-weight:800"><span>${W.k+1}/10</span><span id="wkt" style="color:${left<=10?"#dc2626":"inherit"}">⏱️ ${left}</span><span>✅ ${W.c}</span></div><div style="margin:10px 0;font-weight:700;direction:ltr;text-align:left">${it.q}</div>${it.o.map((o,i)=>`<button class="opt" style="width:100%;direction:ltr;text-align:left;margin:5px 0" onclick="weakAns(${i})">${o}</button>`).join("")}`);
-  const ov=document.getElementById("weakov");if(ov)ov.onclick=null}
+  const ov=document.getElementById("weakov");if(ov)ov.onclick=null;
+  if(W.lock)arm()}
+ /* the next question comes from the one advance path in tapadv.js: the 60-second clock this round
+    runs on is the surface itself and stays, but nothing moves on by itself any more - he taps */
+ function arm(){const w=W,k=W&&W.k;if(!w||!window.__tapAdv)return;
+  window.__tapAdv.set(function(){if(W!==w||w.k!==k||!w.lock)return;if(!document.getElementById("weakov"))return;w.lock=false;w.k++;show()})}
  function tick(){const e=document.getElementById("wkt");if(!W||!e){return}const left=Math.max(0,Math.ceil((W.end-Date.now())/1000));e.textContent="⏱️ "+left;if(left<=10)e.style.color="#dc2626";if(left<=0&&!W.lock)fin()}
  window.weakAns=function(i){if(!W||W.lock)return;const it=W.q[W.k],ok=i===it.a;W.lock=true;if(ok){W.c++;addXP(10)}else W.miss.push(it);
   if(window.labRec)labRec(it.k,ok);logAct("q",ok,it.lid);
   const bs=[...document.querySelectorAll("#weakov .opt")];bs.forEach((b,j)=>{b.disabled=true;if(j===it.a)b.classList.add("ok");else if(j===i)b.classList.add("bad")});
-  setTimeout(function(){if(!W)return;W.lock=false;W.k++;show()},ok?550:1300)};
+  arm()};
  function fin(){clearInterval(tmr);const w=W;W=null;if(!w)return;const n=w.k;
   ovOpen("weakov",ovBack("weakov")+`<h3>⏱️ خلصت</h3><div class="big">${w.c}/${w.q.length}</div><div style="color:var(--muted);font-size:12.5px">جاوبت ${n} سؤال${w.c===w.q.length?" · كلهم صح":""}</div>${w.miss.length?`<div style="text-align:right;margin-top:10px;font-weight:700">اللي غلطت فيه:</div>`+w.miss.map(it=>`<div class="dxt" style="direction:ltr;text-align:left">${it.q}<br><b>${ic('check')} ${it.o[it.a]}</b></div>`).join(""):""}<button class="fb" onclick="weakStart()">كمان مرة</button> <button class="fb" style="background:#64748b" onclick="ovClose('weakov')" aria-label="رجوع">'+ic('back')+'</button>`)}
  window.weakStart=function(){const p=pick();if(!p.q.length)return;
