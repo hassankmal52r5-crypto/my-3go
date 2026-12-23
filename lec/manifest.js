@@ -127,9 +127,9 @@ window.__LEC_MANIFEST={
    "title": "CT introduction, principles and history",
    "secs": 20,
    "quiz": 11,
-   "recall": 15,
-   "bytes": 68127,
-   "h": "e1707b",
+   "recall": 20,
+   "bytes": 73229,
+   "h": "2705c8",
    "packs": [
     "figs_lec_ct1.js"
    ],
@@ -167,9 +167,9 @@ window.__LEC_MANIFEST={
    "title": "Digital image processing, reconstruction and system physics",
    "secs": 23,
    "quiz": 12,
-   "recall": 14,
-   "bytes": 72984,
-   "h": "f6993c",
+   "recall": 23,
+   "bytes": 79215,
+   "h": "9197f4",
    "packs": [
     "figs_lec_ct2.js"
    ],
@@ -207,9 +207,9 @@ window.__LEC_MANIFEST={
    "title": "CT instrumentation and system components",
    "secs": 23,
    "quiz": 10,
-   "recall": 17,
-   "bytes": 74266,
-   "h": "52a828",
+   "recall": 23,
+   "bytes": 79592,
+   "h": "bb50a6",
    "packs": [
     "figs_lec_ct3.js"
    ],
@@ -249,9 +249,9 @@ window.__LEC_MANIFEST={
    "title": "Helical / spiral CT and multislice CT (MSCT)",
    "secs": 10,
    "quiz": 9,
-   "recall": 7,
-   "bytes": 189164,
-   "h": "81f940",
+   "recall": 10,
+   "bytes": 191612,
+   "h": "ca628c",
    "slides": 36,
    "packs": [],
    "surfaces": {
@@ -275,9 +275,9 @@ window.__LEC_MANIFEST={
    "title": "CT Image Quality",
    "secs": 10,
    "quiz": 13,
-   "recall": 7,
-   "bytes": 151109,
-   "h": "9e80c3",
+   "recall": 11,
+   "bytes": 154146,
+   "h": "dbb8a4",
    "packs": [
     "figs_lec_ct5.js"
    ],
