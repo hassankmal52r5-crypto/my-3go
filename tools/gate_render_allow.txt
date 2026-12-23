@@ -50,3 +50,8 @@ echo train
 gradient echo
 inversion recovery
 null point
+# method names that stay Latin inside an Arabic sentence (a scientific term is never written in Arabic letters)
+Polarimetry
+Spectrophotometry
+Densitometry
+Thermoluminescence

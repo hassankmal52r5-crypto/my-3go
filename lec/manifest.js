@@ -2,7 +2,7 @@
    Fetched fresh on every open (network first, cache busted by the service worker), so a new
    lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-23T1237",
+ "build": "2026-12-23T1243",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -451,8 +451,8 @@ window.__LEC_MANIFEST={
    "secs": 8,
    "quiz": 15,
    "recall": 8,
-   "bytes": 97907,
-   "h": "d5add9",
+   "bytes": 98077,
+   "h": "588b5f",
    "packs": [
     "figs_lec_shared.js",
     "figs_lec_bio3.js"
@@ -854,8 +854,8 @@ window.__LEC_MANIFEST={
    "secs": 6,
    "quiz": 8,
    "recall": 12,
-   "bytes": 40030,
-   "h": "601e64",
+   "bytes": 40559,
+   "h": "f6f5bd",
    "packs": [
     "figs_lec_shared.js"
    ],
@@ -1144,8 +1144,8 @@ window.__LEC_MANIFEST={
    "secs": 6,
    "quiz": 11,
    "recall": 10,
-   "bytes": 88821,
-   "h": "db6aae",
+   "bytes": 89368,
+   "h": "40d882",
    "packs": [
     "figs_lec_photo9.js"
    ],
@@ -1172,8 +1172,8 @@ window.__LEC_MANIFEST={
    "secs": 17,
    "quiz": 25,
    "recall": 17,
-   "bytes": 119455,
-   "h": "033a99",
+   "bytes": 119700,
+   "h": "3e9536",
    "packs": [
     "figs_lec_photo10.js"
    ],
@@ -1345,8 +1345,8 @@ window.__LEC_MANIFEST={
    "secs": 8,
    "quiz": 20,
    "recall": 9,
-   "bytes": 172135,
-   "h": "0a5340",
+   "bytes": 172175,
+   "h": "ea43f8",
    "packs": [
     "figs_lec_tech4.js",
     "figs_lec_tech4_2.js"
@@ -1374,8 +1374,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 18,
    "recall": 10,
-   "bytes": 79485,
-   "h": "f68e4e",
+   "bytes": 81193,
+   "h": "2ab3b2",
    "packs": [
     "figs_lec_tech5.js"
    ],
@@ -1688,8 +1688,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 18,
    "recall": 9,
-   "bytes": 136814,
-   "h": "c67c4c",
+   "bytes": 137065,
+   "h": "6fae9c",
    "packs": [
     "figs_lec_tech16.js",
     "figs_lec_tech16_2.js"
@@ -1717,8 +1717,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 13,
    "recall": 9,
-   "bytes": 110324,
-   "h": "f7f9d9",
+   "bytes": 111943,
+   "h": "409408",
    "packs": [
     "figs_lec_tech17.js",
     "figs_lec_tech17_2.js"
@@ -1775,8 +1775,8 @@ window.__LEC_MANIFEST={
    "secs": 12,
    "quiz": 23,
    "recall": 12,
-   "bytes": 90831,
-   "h": "ccd28a",
+   "bytes": 90967,
+   "h": "d53239",
    "packs": [
     "figs_lec_tech19.js",
     "figs_lec_tech19_2.js"
