@@ -2003,6 +2003,156 @@ html[data-theme="night"] .note{background-image:url("felt-night.png");background
 .rc-fr,.rc-bk{background-image:url("felt-light.png");background-size:192px 192px;background-repeat:repeat;background-blend-mode:multiply}
 html[data-theme="night"] .rc-fr,html[data-theme="night"] .rc-bk{background-image:url("felt-night.png");background-blend-mode:soft-light}
 html[data-theme="night"] .rc-clip{box-shadow:0 16px 34px rgba(0,0,0,.5)}
+/*CSS:SHEETFELT*/
+/* ---- dense short wool, cut from the reference he sent ----
+   One tile of real pile, drawn 1:1 with the device pixel grid (a 512px tile at 256 CSS px is
+   exactly one image pixel per screen pixel on his phone), so the fibre reads at its true size
+   instead of turning into a cloud. The piece keeps its own colour underneath and the wool sits in
+   it; the edge is a woolly fringe of the same material, never a drawn line. No ring, no glow, no
+   sheen gradient: a sheet is a piece of felt lying on the page. */
+.fcard,#rvov .fcard,.rv-sheet,#rvScrim .rv-sheet{
+  border:0!important;border-radius:26px!important;
+  background-color:#fdfaf5!important;
+  background-image:url("felt-dense.png")!important;
+  background-size:256px 256px!important;background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(28,28,30,.05),0 3px 8px -3px rgba(28,28,30,.16),0 14px 30px -12px rgba(28,28,30,.30)!important;
+}
+#rvScrim .rv-sheet{border-radius:26px 26px 0 0!important;background-color:#fdfaf5!important}
+html[data-theme="night"] .fcard,html[data-theme="night"] #rvov .fcard,html[data-theme="night"] .rv-sheet,html[data-theme="night"] #rvScrim .rv-sheet{
+  background-color:#1b1436!important;
+  background-image:url("felt-dense-night.png")!important;
+  background-size:256px 256px!important;background-repeat:repeat!important;
+  background-blend-mode:soft-light!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.40),0 4px 10px -4px rgba(0,0,0,.50),0 16px 34px -12px rgba(0,0,0,.70)!important;
+}
+/* the points inside the sheet are pieces of the same wool, not white boxes on it */
+#rvScrim .rv-list li,#rvov .rv-list li{
+  border:0!important;
+  background-color:#fffdf9!important;
+  background-image:url("felt-dense.png")!important;
+  background-size:256px 256px!important;background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(28,28,30,.05),0 3px 7px -3px rgba(28,28,30,.18),0 10px 20px -12px rgba(28,28,30,.26)!important;
+}
+html[data-theme="night"] #rvScrim .rv-list li,html[data-theme="night"] #rvov .rv-list li{
+  background-color:#221a48!important;
+  background-image:url("felt-dense-night.png")!important;
+  background-blend-mode:soft-light!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.40),0 4px 9px -4px rgba(0,0,0,.55),0 12px 22px -12px rgba(0,0,0,.60)!important;
+}
+/* the woolly edge: the sheet's own material, blurred, peeking a few pixels past its box, so the
+   boundary is a fringe of fibre and not a cut */
+#rvScrim .rv-sheet::after,#rvov .fcard::after{
+  content:"";position:absolute;inset:-4px;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:inherit;filter:blur(3px);opacity:.75;
+}
+#rvScrim .rv-sheet{isolation:isolate;position:relative}
+#rvov .fcard{isolation:isolate;position:relative}
+/* the sheet's foot and last point end above the floating timer: the timer is never on top of a word */
+#rvScrim .rv-sheet{padding-bottom:70px!important}
+#rvov .fcard{padding-bottom:70px!important}
+.fov .fcard{padding-bottom:26px!important}
+/* a button inside a sheet is felt too: its colour in the wool, darker under a finger */
+.fcard button.fb,.fcard .fb{
+  border:0!important;
+  background-color:#efe9ff!important;
+  background-image:url("felt-dense.png")!important;
+  background-size:256px 256px!important;background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  color:#4c1d95!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.60),inset 0 -2px 0 rgba(28,28,30,.07),0 2px 4px -2px rgba(28,28,30,.16),0 6px 12px -6px rgba(28,28,30,.22)!important;
+}
+.fcard button.fb:active,.fcard .fb:active{
+  background-color:#ddd3ff!important;
+  box-shadow:inset 0 3px 6px rgba(28,28,30,.20),inset 0 -1px 0 rgba(255,255,255,.30),0 1px 1px rgba(28,28,30,.10)!important;
+  transform:translateY(2px)!important;
+}
+html[data-theme="night"] .fcard button.fb,html[data-theme="night"] .fcard .fb{
+  background-color:#2b2260!important;background-image:url("felt-dense-night.png")!important;
+  background-blend-mode:soft-light!important;color:#ddd6fe!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -2px 0 rgba(0,0,0,.42),0 3px 7px -3px rgba(0,0,0,.55)!important;
+}
+html[data-theme="night"] .fcard button.fb:active,html[data-theme="night"] .fcard .fb:active{
+  background-color:#1a1440!important;
+  box-shadow:inset 0 3px 7px rgba(0,0,0,.70),inset 0 -1px 0 rgba(255,255,255,.06),0 1px 1px rgba(0,0,0,.40)!important;
+}
+/* ---- the boss button on the home dock ----
+   Its purple ring and its purple glow are gone. What is left is a light piece of felt with the
+   subject colour in it, and the same piece a shade deeper under a finger. */
+.dockbg .bossbtn{
+  border:0!important;
+  background-color:#f3f6ff!important;
+  background-image:url("felt-dense.png")!important;
+  background-size:256px 256px!important;background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  color:#4338ca!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(28,28,30,.06),0 2px 4px -2px rgba(28,28,30,.16),0 8px 16px -8px rgba(28,28,30,.24)!important;
+}
+.dockbg .bossbtn:active{
+  background-color:#e2e8ff!important;
+  box-shadow:inset 0 3px 6px rgba(28,28,30,.20),inset 0 -1px 0 rgba(255,255,255,.30),0 1px 1px rgba(28,28,30,.10)!important;
+  transform:translateY(2px)!important;
+}
+html[data-theme="night"] .dockbg .bossbtn{
+  background-color:#1b2154!important;
+  background-image:url("felt-dense-night.png")!important;
+  background-blend-mode:soft-light!important;
+  color:#a5b4fc!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -2px 0 rgba(0,0,0,.42),0 3px 7px -3px rgba(0,0,0,.55),0 9px 18px -8px rgba(0,0,0,.60)!important;
+}
+html[data-theme="night"] .dockbg .bossbtn:active{
+  background-color:#10153a!important;
+  box-shadow:inset 0 3px 7px rgba(0,0,0,.70),inset 0 -1px 0 rgba(255,255,255,.06),0 1px 1px rgba(0,0,0,.40)!important;
+}
+.dockbg .bossbtn.pulse,.dockbg .bossbtn.pulse:active{animation:none!important}
+/* ---- the floating timer ----
+   It stays above every sheet, overlay and panel the app can open, and the sheets above leave it
+   the room it needs, so it is never buried and never sits on a word. */
+#pm-pill.pm-bub{
+  z-index:2147483500!important;
+  background-image:url("felt-dense.png")!important;
+  background-size:256px 256px!important;background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.40),inset 0 -2px 0 rgba(28,28,30,.10),0 4px 10px -4px rgba(28,28,30,.28),0 10px 22px -10px rgba(28,28,30,.34)!important;
+}
+html[data-theme="night"] #pm-pill.pm-bub{
+  background-image:url("felt-dense-night.png")!important;
+  background-blend-mode:soft-light!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -2px 0 rgba(0,0,0,.40),0 4px 12px -4px rgba(0,0,0,.60)!important;
+}
+#pm-pill.pm-bub:active{
+  box-shadow:inset 0 3px 7px rgba(28,28,30,.26),inset 0 -1px 0 rgba(255,255,255,.30),0 1px 1px rgba(28,28,30,.12)!important;
+  transform:translateY(2px)!important;
+}
+html[data-theme="night"] #pm-pill.pm-bub:active{
+  box-shadow:inset 0 3px 8px rgba(0,0,0,.70),inset 0 -1px 0 rgba(255,255,255,.06),0 1px 1px rgba(0,0,0,.40)!important;
+}
+/* the cumulative review sheet (#crScrim .cr-wrap) is the same piece of felt, and it leaves the
+   timer the same corner every other sheet leaves it */
+#crScrim{background:rgba(20,14,50,.42)!important}
+html[data-theme="night"] #crScrim{background:rgba(3,2,10,.70)!important}
+#crScrim .cr-wrap{
+  border:0!important;border-radius:26px 26px 0 0!important;
+  background-color:#fdfaf5!important;
+  background-image:url("felt-dense.png")!important;
+  background-size:256px 256px!important;background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(28,28,30,.05),0 3px 8px -3px rgba(28,28,30,.16),0 14px 30px -12px rgba(28,28,30,.30)!important;
+  padding-bottom:70px!important;isolation:isolate;position:relative;
+}
+html[data-theme="night"] #crScrim .cr-wrap{
+  background-color:#1b1436!important;
+  background-image:url("felt-dense-night.png")!important;
+  background-blend-mode:soft-light!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.40),0 4px 10px -4px rgba(0,0,0,.50),0 16px 34px -12px rgba(0,0,0,.70)!important;
+}
+#crScrim .cr-wrap::after{
+  content:"";position:absolute;inset:-4px;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:inherit;filter:blur(3px);opacity:.75;
+}
+#pm-bd{z-index:2147483510!important}
+#pm-panel{z-index:2147483511!important}
 </style>
 <script id="m3go-later">
 /* Six files that are heavy and are never read by the subject list: the sticker set, the review
