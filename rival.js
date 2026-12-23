@@ -209,10 +209,12 @@
                        with the gap as it stands. An answer is the only thing that can make that
                        gap untrue, so every answer re-checks it and takes the notification back if
                        he has caught up again.
-       absence chain   armed at the moment the app closes: five hours out, then one an hour, the
-                       turn going round the four rivals, until the app is opened. While it is shut
-                       nothing can move, so the line it carries is chosen by what is true at that
-                       moment - ahead of him, or the quiet lines that claim nothing about the day.
+       the day's slots nine of them, on the clock, at the hours the rivals study. At every close
+                       the ones inside the next eight hours are armed, and the next close re-arms
+                       the window. Each carries only what was true when it was armed, and a slot
+                       whose fact is not there does not fire at all. This replaced an absence chain
+                       that waited five hours and then fired hourly, which reached only a user who
+                       stayed away five hours: the reason a single notification was waiting at six.
 
      Exam mode is the one thing that makes the app silent. Nothing here decides that: this file asks
      window.__examQuiet, arms nothing while it says yes, and takes back everything already on the
@@ -296,7 +298,7 @@
   window.__rvQuiet = function () {
     notifyCancel("rv-studied");
     notifyCancel("rv-passed");
-    for (var k = 1; k <= IDLE_FIRES; k++) notifyCancel(idleId(k));
+    try { window.__rvDisarm(); } catch (e) {}   /* the day's slots, all of them */
   };
   /* the mode turned off: the bar comes back on the question that is open, and the next answer
      arms what it arms. Nothing is re-armed retroactively - the day it missed is a day it did not
@@ -309,26 +311,170 @@
       } catch (x) {}
     });
   } catch (e) {}
-  /* ---------- the absence chain ----------
-     Nothing in the app runs while it is closed, so the whole sequence is armed at the moment it
-     closes: the first fire five hours out, then one an hour, each in the next rival's voice, the
-     turn going round all four and starting again. Opening the app cancels every id in the chain,
-     and the next close starts a fresh five hours. */
-  var IDLE_FIRST = 5 * 36e5;      /* five hours after he closes */
-  var IDLE_STEP = 36e5;           /* then one an hour */
-  var IDLE_FIRES = 48;            /* how far the chain reaches: five hours plus forty-seven = 52h */
-  /* one id a fire, so every one that arrives stays in the shade as its own entry - the pile he
-     asked for. The prefix is deliberately not "rv-idle-": that prefix is the one the installed
-     shell collapses to a single notification id, and keeping out of it is what makes this a page
-     change rather than another rebuild. */
-  function idleId(k) { return "rvi-" + k; }
-  /* the line a fire carries. While the app is shut nothing can move, so the truth at the moment of
-     closing is the truth at every fire: ahead of him, the lines that say so; otherwise the quiet
-     ones that claim nothing about the day. The `day` lines belong to the "he studied" notification,
-     which is the only moment his counter has actually moved. */
-  function absenceLine(s, R) {
-    var me = userScore(), c = rs(s, R.id);
-    return line(c.r > me ? "ahead" : "daySoft", R.id) || "";
+  /* ---------- the day's slots ----------
+     A clock, not an absence. The chain this replaced started five hours after a close and then ran
+     one an hour, so the number of notifications he got was set by how often he opened the app:
+     open it more often than every five hours and he got nothing at all, and sleeping was the only
+     stretch of his day long enough to earn a fire. That is why exactly one was waiting at six.
+
+     Nine slots now sit on the clock, placed on the hours the rivals actually study. At every close
+     the ones that fall inside the next eight hours are armed, and the next close re-arms the window.
+     Opening the app still cancels everything, so "opened" still means quiet; the difference is that
+     the first fire after a close is the next slot on the clock, which can be minutes away rather
+     than five hours.
+
+     A slot carries only what was true when it was armed, and nothing here can go stale: the only
+     events that could falsify a line - opening the app, answering a question - all happen inside
+     the app, and the first of them cancels the whole window. A number the app cannot know is never
+     written into a line, and a slot with no true line behind it does not fire at all. */
+  var SLOT_MIN = [375, 570, 675, 810, 1095, 1260, 1320, 1410, 45];   /* 06:15 09:30 11:15 13:30 18:15 21:00 22:00 23:30 00:45 */
+  var SLOT_CAT = ["morn", "morn", "ahead", "session", "session", "streak", "eve", "late", "late"];
+  /* which family of lines the slots read: "z" is the way he talks in the chat - complaint first,
+     the thing twice, a short close, an emoji; "d" is the plain set that states the fact and stops.
+     Same facts and the same conditions either way. */
+  var VOICE = "z";
+  var HORIZON = 8 * 36e5;          /* how far ahead a close arms: eight hours, so a 00:30 close reaches 06:15 */
+  function slotId(k) { return "rvd-" + (k + 1); }
+  function slotAt(k, now) {
+    var d = new Date(now); d.setHours(0, 0, 0, 0);
+    var t = d.getTime() + SLOT_MIN[k] * 6e4;
+    return t > now ? t : t + 864e5;
+  }
+  /* the clock as he would say it: twelve-hour with the marker, so 00:45 reads 12:45 ص and not a
+     stray zero in front of him */
+  /* latin digits, like the rest of the app: he asked for the numbers to read in English everywhere */
+  function hhmm(min) {
+    var h = Math.floor(min / 60), m = min % 60, sfx = h < 12 ? "ص" : "م";
+    h = h % 12; if (!h) h = 12;
+    return h + ":" + ("0" + m).slice(-2) + " " + sfx;
+  }
+
+  /* the facts, each read from the app and none invented. A fact that is not there means the slot
+     that needs it stays quiet. */
+  function dayAct() {
+    try { if (typeof S !== "undefined" && S && S.act) return S.act[today()] || null; } catch (e) {}
+    return null;
+  }
+  /* today's row of the study plan, with how much of it is done. Null when there is no plan, or when
+     the plan's items carry no done flag, so a slot never claims a plan it cannot read. */
+  function planToday() {
+    try {
+      var P = (typeof S !== "undefined" && S && S.plan) || null;
+      if (!P || !S.planStart) return null;
+      var st0 = new Date(String(S.planStart) + "T00:00:00");
+      if (isNaN(st0.getTime())) return null;
+      var now = new Date();
+      var days = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) -
+                             new Date(st0.getFullYear(), st0.getMonth(), st0.getDate())) / 864e5);
+      if (days < 0) return null;
+      var wk = P[Math.floor(days / 7) + 1], row = wk && wk[now.getDay()];
+      if (!row || !row.length) return null;
+      var known = 0, done = 0, i;
+      for (i = 0; i < row.length; i++) if (typeof row[i].done === "boolean") { known++; if (row[i].done) done++; }
+      if (!known) return null;
+      return { n: row.length, done: done };
+    } catch (e) { return null; }
+  }
+  /* The study engine, when it is in the build. It is the only thing that can say a rival has done a
+     lecture today: on the board a rival only moves when the user answers, so with no engine behind
+     it he has done nothing to claim and every line that would claim it stays unsent. */
+  function study() {
+    var e = window.__rvStudy;
+    return (e && typeof e.lecturesToday === "function") ? e : null;
+  }
+  function facts() {
+    var s = st(), n = s.notif = (s.notif && typeof s.notif === "object") ? s.notif : {};
+    var a = dayAct(), p = planToday();
+    var f = {
+      studied: !!a, opens: (n.opens && n.opens[today()]) || 0,
+      lec: a ? Object.keys(a.l || {}).length : 0,
+      q: a ? (a.c || 0) : 0,
+      streak: 0, planN: p ? p.n : 0, planDone: p ? p.done : 0,
+      rvLec: null, rvName: "", rvQ: 0
+    };
+    try { f.streak = window.__streak ? (window.__streak() || 0) : 0; } catch (e) {}
+    /* his right answers today, the number the board moves on, and the one comparative fact that is
+       there whether the study engine is or is not */
+    try {
+      var g = todayGain(s).r || {}, bq = 0, bk = "", kk;
+      for (kk in g) if (g[kk] > bq) { bq = g[kk]; bk = kk; }
+      f.rvQ = bq;
+      for (var ii = 0; ii < ROSTER.length; ii++) if (ROSTER[ii].id === bk) f.rvQName = ROSTER[ii].name;
+    } catch (e4) { f.rvQ = 0; }
+    var en = study();
+    if (en) {
+      try {
+        var top = 0, who = "", i, v;
+        for (i = 0; i < ROSTER.length; i++) {
+          v = en.lecturesToday(ROSTER[i].id) || 0;
+          if (v > top) { top = v; who = ROSTER[i].name; }
+        }
+        f.rvLec = top; f.rvName = who;
+      } catch (e2) { f.rvLec = null; }
+    }
+    return f;
+  }
+  /* one line out of a bank, filled. The last line used for a situation is not used again, and a
+     token with no value drops out rather than printing a brace. */
+  function fillTok(text, tok) {
+    var t = String(text == null ? "" : text);
+    if (t.indexOf("{") < 0) return t;
+    return t.replace(/\{([a-zA-Z]+)\}/g, function (m, k) {
+      return Object.prototype.hasOwnProperty.call(tok, k) ? String(tok[k]) : "";
+    }).replace(/[ ]{2,}/g, " ").replace(/^\s+|\s+$/g, "");
+  }
+  function pick(cat, tok) {
+    var B = window.RIVAL_LINES || {}, bank = B[cat];
+    if (!bank || !bank.length) return "";
+    var s = st(), d = today(), i;
+    s.nUsed = s.nUsed || {};
+    var day = (s.nUsed[d] && typeof s.nUsed[d] === "object") ? s.nUsed[d] : {};
+    var used = (day[cat] && day[cat].length) ? day[cat] : [], free = [];
+    for (i = 0; i < bank.length; i++) if (used.indexOf(i) < 0) free.push(i);
+    if (!free.length) { used = []; for (i = 0; i < bank.length; i++) free.push(i); }
+    var j = free[Math.floor(Math.random() * free.length)];
+    used.push(j); day[cat] = used;
+    s.nUsed = {}; s.nUsed[d] = day;          /* today only: the day it was said is the day it counts */
+    save(s);
+    return fillTok(bank[j], tok);
+  }
+  /* the body a slot carries, or "" for a slot that must not fire. Every test is a fact the app
+     already holds, and the line is only chosen when its fact is true. */
+  function bodyFor(cat, f, min) {
+    var t = hhmm(min);
+    if (cat === "morn") {
+      if (f.studied) return "";
+      if (f.rvLec) return pick(VOICE + "MornRv", { t: t, n: f.rvLec });
+      return pick(VOICE + "Morn", { t: t });
+    }
+    if (cat === "ahead") {
+      if (f.rvLec !== null && f.rvLec > f.lec) return pick(VOICE + "Ahead", { n: f.rvLec, m: f.lec, name: f.rvName, t: t });
+      if (f.rvQ > f.q) return pick(VOICE + "AheadQ", { n: f.rvQ, m: f.q, name: f.rvQName, t: t });
+      return "";
+    }
+    if (cat === "session") {
+      if (f.studied || f.planN <= 0 || f.planDone > 0) return "";
+      return pick(VOICE + "Session", { n: f.planN, t: t });
+    }
+    if (cat === "streak") {
+      if (f.streak <= 0 || f.studied) return "";
+      return pick(VOICE + "Streak", { n: f.streak, t: t });
+    }
+    if (cat === "eve") {
+      if (f.studied) {
+        if (f.rvLec !== null && f.rvLec > f.lec) return pick(VOICE + "EveRv", { n: f.rvLec, m: f.lec, t: t });
+        if (f.rvQ > f.q) return pick(VOICE + "EveQ", { n: f.rvQ, m: f.q, t: t });
+        return "";
+      }
+      if (f.rvLec) return pick(VOICE + "EveRv", { n: f.rvLec, m: f.lec, t: t });
+      return pick(VOICE + "Eve", { t: t });
+    }
+    if (cat === "late") {
+      if (f.studied) return "";
+      if (f.rvLec) return pick(VOICE + "LateRv", { n: f.rvLec, m: f.lec, t: t });
+      return pick(VOICE + "Late", { t: t });
+    }
+    return "";
   }
   window.__rvArm = function () {
     if (!window.__nmOn || !window.__nmOn("rival")) return;
@@ -337,23 +483,40 @@
     /* pagehide and the hidden event both arrive on one close; the second one is the same close */
     if (s.armedAt && now - s.armedAt < 60000) return;
     s.armedAt = now; save(s);
-    for (var k = 1; k <= IDLE_FIRES; k++) {
-      var r = ROSTER[(k - 1) % (ROSTER.length || 1)] || { id: "", name: NAME };
-      notifyAt(idleId(k), r.name, absenceLine(s, r),
-        now + IDLE_FIRST + (k - 1) * IDLE_STEP, r.face3 || r.face || "");
+    var f = facts(), k, at, body, r;
+    for (k = 0; k < SLOT_MIN.length; k++) {
+      at = slotAt(k, now);
+      if (at - now > HORIZON) continue;      /* outside the window: the next close arms it */
+      body = bodyFor(SLOT_CAT[k], f, SLOT_MIN[k]);
+      if (!body) continue;
+      r = ROSTER[k % (ROSTER.length || 1)] || { id: "", name: NAME };
+      notifyAt(slotId(k), r.name, body, at, r.face3 || r.face || "");
     }
   };
   window.__rvDisarm = function () {
-    for (var k = 1; k <= IDLE_FIRES; k++) notifyCancel(idleId(k));
+    for (var k = 0; k < SLOT_MIN.length; k++) notifyCancel(slotId(k));
   };
+  /* the opens of today, kept here because nothing else in the app counts them: an open is a load of
+     this page, which is exactly what the "not opened yet" slot is about. Three days are kept and
+     the rest dropped. */
   try {
-    /* Opening the app kills every notification this app has pending, not just the chain's ids: the
+    var so = st(), no = so.notif = (so.notif && typeof so.notif === "object") ? so.notif : {};
+    no.opens = no.opens || {};
+    no.opens[today()] = (no.opens[today()] || 0) + 1;
+    no.lastOpen = Date.now();
+    var keep = {}, q, dq;
+    for (q = 0; q < 3; q++) { dq = new Date(Date.now() - q * 864e5); keep[dayKey(dq)] = no.opens[dayKey(dq)] || 0; }
+    no.opens = keep;
+    so.notif = no; save(so);
+  } catch (e) {}
+  try {
+    /* Opening the app kills every notification this app has pending, not just the slots: the
        settings row's probe is scheduled as "probe-"+Date.now(), an id the page never learns, so no
        cancel-by-id can reach it. Nothing else in the app schedules a reminder, so cancelAll is the
        honest sweep rather than a guess, and it is what makes "opened" mean quiet. In exam mode it
        is the same sweep for the same reason: opened means quiet, mode or no mode. */
     try { var b0 = bridge(); if (b0 && typeof b0.cancelAll === "function") b0.cancelAll(); } catch (e) {}
-    window.__rvDisarm();                       /* opened: the chain is cancelled at once */
+    window.__rvDisarm();                       /* opened: the window is cancelled at once */
     addEventListener("pagehide", function () { window.__rvArm(); });
     addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") window.__rvArm(); });
   } catch (e) {}

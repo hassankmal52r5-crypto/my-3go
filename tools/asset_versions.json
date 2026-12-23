@@ -92,12 +92,12 @@
   "sha256": "d73a229137f3df99f0d7ba3fcb0e997c54a6a68e9cc65553fe62aa97e245bdb1"
  },
  "rival-lines.js": {
-  "v": "1",
-  "sha256": "219dd84185d1fd22596fe8ceb91d9358c8377bab591bc7b0c1cc524608f76266"
+  "v": "2",
+  "sha256": "e3a71d7661c2fa2a3266294f7fe0afb678f4dab43bec59931480319b5e07a228"
  },
  "rival.js": {
-  "v": "20",
-  "sha256": "041029b9726be14d292d66e0f6ac512f5ad89f8c6c2c1eea72dbbc3c0b38e216"
+  "v": "21",
+  "sha256": "0f042922985511260fa5dd6cfb9869a277700a0da0961db8db9407e64bbe934f"
  },
  "tables.js": {
   "v": "9",
