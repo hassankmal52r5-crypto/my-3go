@@ -3914,6 +3914,31 @@ html[data-theme="night"] body #app #tabstrip button[data-tab="err"]:not(.on){bac
 html[data-theme="night"] body #app #tabstrip button[data-tab="tb"]:not(.on){background-color:#331f3d!important}
 html[data-theme="night"] body #app #tabstrip button[data-tab="prog"]:not(.on){background-color:#1b3324!important}
 html[data-theme="night"] body #app #tabstrip button{background-blend-mode:soft-light!important}
+
+/* ---------- 27. E everywhere: the sheets and the profile cards wear the same cloth ----------
+   The depth the doctor picked (sample E, the deepest of C/D/E) is one recipe, and it stopped at the
+   edge of #app: the overlay sheets (.fcard) and the profile's subject cards (.card.subj) sat on flat
+   white, which on screen reads as a different app. Same cloth, same radius, same one soft halo in
+   the day and the dark wool at night. Nothing moves and no words change. */
+html body .fcard,
+html body .card.subj{
+  background-color:var(--m3-card)!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  border:0!important;
+  border-radius:24px!important;
+  box-shadow:var(--m3-halo)!important;
+  color:var(--m3-ink)!important;
+}
+html[data-theme="night"] body .fcard,
+html[data-theme="night"] body .card.subj{
+  background-color:var(--m3-card)!important;
+  background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+  color:var(--m3-ink)!important;
+}
 </style>
 </body>
 </html>
