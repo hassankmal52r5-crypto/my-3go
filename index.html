@@ -1085,6 +1085,12 @@ table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar,#vfull .lbl-ar{display:none!important
 .show-ar table .lbl-en{display:inline!important}
 .show-ar table .lbl-ar{display:none!important}
 .show-ar table.artbl{direction:ltr}
+/* A table cell that wraps its pair in the overlay class was still flipping to Arabic: the two
+   .show-ar .lblov rules outrank the table rule by one class, and !important does not break that tie.
+   The same two lines at the table scope settle it, so every table reads English in both states,
+   whatever wrapper its cells carry, and the figure overlays keep their Arabic. */
+.show-ar table .lblov .lbl-en{display:inline!important}
+.show-ar table .lblov .lbl-ar{display:none!important}
 /* A figure's caption is English only: the Arabic of the same slide already shows once, in the
    block's own box (the "ar" key), so printing it again under the drawing says the same thing twice.
    Hidden here rather than deleted from the data: delete this one rule and the Arabic captions come
