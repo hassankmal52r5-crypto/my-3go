@@ -299,9 +299,9 @@
     "html.ap-on #app .opt.bad{border-color:#dc2626!important;background-color:#fdecec!important;color:#7f1d1d!important}",
     "html.ap-on #app .opt.ok{border-color:#16a34a!important;background-color:#eefbf1!important;color:#065f46!important}",
     'html.ap-on[data-theme="night"] #app .opt.bad{border-color:#ef4444!important;background-color:#3a1114!important;color:#fecaca!important;',
-    "box-shadow:0 0 0 1px rgba(239,68,68,.9),0 0 18px rgba(220,38,38,.45)!important}",
+    "box-shadow:inset 0 0 0 1px rgba(239,68,68,.7),inset 0 0 18px rgba(220,38,38,.35)!important}",
     'html.ap-on[data-theme="night"] #app .opt.ok{border-color:#22c55e!important;background-color:#0e2a1a!important;color:#a7f3d0!important;',
-    "box-shadow:0 0 0 1px rgba(34,197,94,.9),0 0 18px rgba(34,197,94,.40)!important}"
+    "box-shadow:inset 0 0 0 1px rgba(34,197,94,.7),inset 0 0 18px rgba(34,197,94,.32)!important}"
   ].join("");
 
   function style() {

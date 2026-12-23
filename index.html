@@ -350,8 +350,8 @@ html[data-theme="night"] .tabs button.on{box-shadow:0 0 22px rgba(124,58,237,.80
 html[data-theme="night"] .chip,html[data-theme="night"] .badge,html[data-theme="night"] .stile{box-shadow:0 0 0 1px rgba(var(--nA),.50),0 0 20px rgba(var(--nA),.34)}
 html[data-theme="night"] .bar div{box-shadow:0 0 14px rgba(124,58,237,.85),0 0 34px rgba(37,99,235,.45)}
 html[data-theme="night"] .svgfig,html[data-theme="night"] .viewer,html[data-theme="night"] .figimg{border-color:rgba(var(--nA),.60);box-shadow:0 0 0 1px rgba(var(--nA),.55),0 0 34px rgba(var(--nA),.34),0 14px 34px rgba(4,2,16,.62)}
-html[data-theme="night"] .opt.ok{box-shadow:0 0 0 1px rgba(34,197,94,.70),0 0 30px rgba(34,197,94,.55),inset 0 0 24px rgba(34,197,94,.18)}
-html[data-theme="night"] .opt.bad{box-shadow:0 0 0 1px rgba(248,113,113,.65),0 0 30px rgba(220,38,38,.50),inset 0 0 24px rgba(220,38,38,.18)}
+html[data-theme="night"] .opt.ok{box-shadow:inset 0 0 0 1px rgba(34,197,94,.55),inset 0 0 24px rgba(34,197,94,.30)}
+html[data-theme="night"] .opt.bad{box-shadow:inset 0 0 0 1px rgba(248,113,113,.50),inset 0 0 24px rgba(220,38,38,.30)}
 html[data-theme="night"] .lbtn{box-shadow:0 0 0 1px rgba(var(--nA),.50),0 0 22px rgba(var(--nA),.34)}
 html[data-theme="night"] .dockbg{box-shadow:0 0 0 1px rgba(var(--nA),.40),0 0 44px rgba(var(--nA),.55),0 14px 36px rgba(10,4,32,.65)}
 html[data-theme="night"] #pm-panel{box-shadow:0 0 0 1px rgba(var(--nA),.55),0 0 50px rgba(var(--nA),.45),0 18px 50px rgba(0,0,0,.60)}
@@ -414,8 +414,8 @@ html[data-theme="day"] .tabs button.on{box-shadow:0 0 0 1px rgba(124,58,237,.35)
 html[data-theme="day"] .chip,html[data-theme="day"] .badge,html[data-theme="day"] .stile{box-shadow:0 0 0 1px rgba(var(--nA),.42),0 1px 4px rgba(var(--nA),.26),0 0 10px rgba(var(--nA),.16)}
 html[data-theme="day"] .bar div{box-shadow:0 0 8px rgba(124,58,237,.60),0 0 18px rgba(37,99,235,.26)}
 html[data-theme="day"] .svgfig,html[data-theme="day"] .viewer,html[data-theme="day"] .figimg{box-shadow:0 0 0 1px rgba(var(--nA),.50),0 0 0 4px rgba(var(--nA),.10),0 2px 8px rgba(var(--nA),.26)}
-html[data-theme="day"] .opt.ok{box-shadow:0 0 0 1px rgba(22,163,74,.60),0 0 0 4px rgba(22,163,74,.12),0 2px 8px rgba(22,163,74,.30)}
-html[data-theme="day"] .opt.bad{box-shadow:0 0 0 1px rgba(220,38,38,.60),0 0 0 4px rgba(220,38,38,.12),0 2px 8px rgba(220,38,38,.30)}
+html[data-theme="day"] .opt.ok{box-shadow:inset 0 0 0 1px rgba(22,163,74,.45),inset 0 0 22px rgba(22,163,74,.22)}
+html[data-theme="day"] .opt.bad{box-shadow:inset 0 0 0 1px rgba(220,38,38,.45),inset 0 0 22px rgba(220,38,38,.22)}
 html[data-theme="day"] .lbtn{box-shadow:0 0 0 1px rgba(var(--nA),.45),0 2px 6px rgba(var(--nA),.24),0 0 12px rgba(var(--nA),.16)}
 html[data-theme="day"] .dockbg{box-shadow:0 0 0 1px rgba(var(--nA),.30),0 3px 10px rgba(var(--nA),.34),0 0 24px rgba(var(--nA),.20)}
 html[data-theme="day"] #pm-panel{box-shadow:0 0 0 1px rgba(var(--nA),.45),0 0 0 5px rgba(var(--nA),.09),0 4px 14px rgba(var(--nA),.32),0 0 30px rgba(var(--nA),.20)}
@@ -2743,6 +2743,50 @@ html[data-theme="night"] .setrow input,html[data-theme="night"] .setnav input{
   background-color:#201a38!important;color:#e8e3ff!important;
   box-shadow:inset 0 2px 5px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.06)!important}
 
+/*CSS:FELTTUNE*/
+/* every tab wears its own light colour; the stitch is the mark of the chosen one, so it is absent
+   until a tab is chosen. Chosen: the colour deepens, the stitch appears, the piece stays a pillow. */
+#tabstrip button::after{display:none!important}
+#tabstrip button.on::after{display:block!important}
+#tabstrip button[data-tab="learn"]{background-color:#efe7fd!important;color:#4c1d95!important}
+#tabstrip button[data-tab="notes"]{background-color:#e6f0fe!important;color:#1e3a8a!important}
+#tabstrip button[data-tab="ikht"]{background-color:#fdf0dd!important;color:#92400e!important}
+#tabstrip button[data-tab="quiz"]{background-color:#fde8e2!important;color:#9a3412!important}
+#tabstrip button[data-tab="recall"]{background-color:#e2f4f2!important;color:#115e59!important}
+#tabstrip button[data-tab="err"]{background-color:#fde7e9!important;color:#991b1b!important}
+#tabstrip button[data-tab="tb"]{background-color:#f3e6fb!important;color:#86198f!important}
+#tabstrip button[data-tab="prog"]{background-color:#e7f5e3!important;color:#166534!important}
+#tabstrip button[data-tab="learn"].on{background-color:#6d28d9!important;color:#fff!important}
+#tabstrip button[data-tab="notes"].on{background-color:#1d4ed8!important;color:#fff!important}
+#tabstrip button[data-tab="ikht"].on{background-color:#b45309!important;color:#fff!important}
+#tabstrip button[data-tab="quiz"].on{background-color:#c2410c!important;color:#fff!important}
+#tabstrip button[data-tab="recall"].on{background-color:#0f766e!important;color:#fff!important}
+#tabstrip button[data-tab="err"].on{background-color:#b91c1c!important;color:#fff!important}
+#tabstrip button[data-tab="tb"].on{background-color:#a21caf!important;color:#fff!important}
+#tabstrip button[data-tab="prog"].on{background-color:#15803d!important;color:#fff!important}
+html[data-theme="night"] #tabstrip button[data-tab="learn"]{background-color:#2b2350!important;color:#ddd6fe!important}
+html[data-theme="night"] #tabstrip button[data-tab="notes"]{background-color:#1e2a4d!important;color:#bfdbfe!important}
+html[data-theme="night"] #tabstrip button[data-tab="ikht"]{background-color:#3a2d1b!important;color:#fde68a!important}
+html[data-theme="night"] #tabstrip button[data-tab="quiz"]{background-color:#3a2318!important;color:#fed7aa!important}
+html[data-theme="night"] #tabstrip button[data-tab="recall"]{background-color:#17383a!important;color:#99f6e4!important}
+html[data-theme="night"] #tabstrip button[data-tab="err"]{background-color:#3a1a1f!important;color:#fecaca!important}
+html[data-theme="night"] #tabstrip button[data-tab="tb"]{background-color:#331f3d!important;color:#f5d0fe!important}
+html[data-theme="night"] #tabstrip button[data-tab="prog"]{background-color:#1b3324!important;color:#bbf7d0!important}
+html[data-theme="night"] #tabstrip button[data-tab="learn"].on{background-color:#8b5cf6!important;color:#14112a!important}
+html[data-theme="night"] #tabstrip button[data-tab="notes"].on{background-color:#60a5fa!important;color:#14112a!important}
+html[data-theme="night"] #tabstrip button[data-tab="ikht"].on{background-color:#fbbf24!important;color:#14112a!important}
+html[data-theme="night"] #tabstrip button[data-tab="quiz"].on{background-color:#fb923c!important;color:#14112a!important}
+html[data-theme="night"] #tabstrip button[data-tab="recall"].on{background-color:#2dd4bf!important;color:#14112a!important}
+html[data-theme="night"] #tabstrip button[data-tab="err"].on{background-color:#f87171!important;color:#14112a!important}
+html[data-theme="night"] #tabstrip button[data-tab="tb"].on{background-color:#e879f9!important;color:#14112a!important}
+html[data-theme="night"] #tabstrip button[data-tab="prog"].on{background-color:#4ade80!important;color:#14112a!important}
+/* the way back is a stitched piece too */
+.fback::after{content:"";position:absolute;inset:4px;border-radius:inherit;border:1px dashed rgba(122,106,78,.38);pointer-events:none}
+.fback{position:relative!important}
+html[data-theme="night"] .fback::after{border-color:rgba(226,218,255,.26)}
+/* an option has to stand off the page it lies on, not sink into it: lighter face, deeper contact */
+#app .opt{background-color:#fffdf6!important;box-shadow:inset 0 1px 0 #ffffff,inset 0 -1px 0 rgba(120,104,76,.14),0 2px 3px rgba(60,45,20,.16),0 9px 18px -8px rgba(60,45,20,.34)!important}
+html[data-theme="night"] #app .opt{background-color:#2a2250!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.45),0 3px 6px -2px rgba(0,0,0,.55),0 10px 22px -10px rgba(0,0,0,.72)!important}
 </style>
 </body>
 </html>
@@ -2752,5 +2796,5 @@ html[data-theme="night"] .setrow input,html[data-theme="night"] .setnav input{
 <script src="cumul.js?v=13" defer></script>
 <script src="newmodes.js?v=3" defer></script>
 <script src="rival-lines.js?v=2" defer></script><script src="rival.js?v=22" defer></script>
-<script src="autopsy.js?v=100" defer></script>
+<script src="autopsy.js?v=101" defer></script>
 <script src="angry.js?v=6" defer></script>
