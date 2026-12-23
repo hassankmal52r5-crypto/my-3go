@@ -944,14 +944,29 @@ body[data-subj="np"] .langbtn .knob{color:#0b1020}
 .terms{margin-top:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips .termdef{flex:0 0 100%;margin-top:0;border-inline-start:3px solid var(--purple)}
-body[data-subj] .chips .termdef{border-inline-start:3px solid var(--purple)}
+body[data-subj] .chips .termdef{border-inline-start:3px solid var(--sc)}
 .termdef[hidden]{display:none}
 .chip.open,body[data-subj] .chip.open{background:var(--purple);color:#fff;border-color:var(--purple)}
 html[data-theme="night"] .chip.open,html[data-theme="night"] body[data-subj] .chip.open{background:#a78bfa;color:#1e1b4b;border-color:#a78bfa}
 html[data-theme="night"] .chip.open{background:#a78bfa;color:#1e1b4b;border-color:#a78bfa}
+/* An open chip keeps the subject's own colour instead of turning purple: the soft fill and the ink
+   text are the pair the subject palette is drawn as, so both themes stay readable (the lightest
+   pair in the set is np at 5.20 day, the night pairs run 7.57-9.82), and the ring in the subject
+   line colour is what marks it as open. Scoped to body[data-subj]: a chip outside a lecture keeps
+   the purple it had. */
+body[data-subj] .chip.open{background:var(--sc-soft);color:var(--sc-ink);border-color:var(--sc);box-shadow:0 0 0 2px var(--sc-line)}
+html[data-theme="night"] body[data-subj] .chip.open{background:var(--sc-soft);color:var(--sc-ink);border-color:var(--sc);box-shadow:0 0 0 2px var(--sc-line)}
 .chip{background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
 .termdef{background:#eef2ff;border-radius:14px;padding:10px 12px;font-size:14px;margin-top:8px;border-right:3px solid var(--purple);width:100%}
 .termdef .ar{display:block;direction:rtl;text-align:right;margin-top:4px;color:#4c1d95}
+/* The definition box under an open chip belongs to that chip, so it takes the same subject colour
+   the chip takes, in both themes: soft fill, the subject's ink for the text, the subject's line for
+   its edge. The Arabic line inside it is the same ink, not a second colour. Scoped to
+   body[data-subj], so a term box outside a lecture keeps what it had. */
+body[data-subj] .termdef{background:var(--sc-soft);color:var(--sc-ink)}
+body[data-subj] .termdef .ar{color:var(--sc-ink)}
+html[data-theme="night"] body[data-subj] .termdef{background:var(--sc-soft);color:var(--sc-ink);border-color:var(--sc-line)}
+html[data-theme="night"] body[data-subj] .termdef .ar{color:var(--sc-ink)}
 .readbtn{display:block;width:100%;margin-top:12px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:11px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer}
 .readbtn.done{border-color:var(--ok);color:var(--ok);background:#f0fdf4}
 .btn{display:block;width:100%;border:0;background:var(--grad);color:#fff;border-radius:14px;padding:14px;font-size:14px;font-weight:800;margin-top:12px;cursor:pointer;box-shadow:0 4px 14px rgba(80,60,220,.3)}
@@ -1062,6 +1077,14 @@ table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar,#vfull .lbl-ar{display:none!important
 /* every Arabic label is hidden unless the switch is on Arabic, whatever wraps it */
 .lbl-ar{display:none}
 .show-ar .lbl-ar{display:inline!important}
+/* A table stays English in both states. The blanket rule just above outranks the table rule by
+   specificity, so a table cell's label pair flipped to Arabic with the switch and the slide's
+   table came out Arabic under an English paragraph. The Arabic of those cells stays in the data,
+   unshown, the same way the figure labels do: header cells, cells and the units inside them are
+   one English source. */
+.show-ar table .lbl-en{display:inline!important}
+.show-ar table .lbl-ar{display:none!important}
+.show-ar table.artbl{direction:ltr}
 /* A figure's caption is English only: the Arabic of the same slide already shows once, in the
    block's own box (the "ar" key), so printing it again under the drawing says the same thing twice.
    Hidden here rather than deleted from the data: delete this one rule and the Arabic captions come
