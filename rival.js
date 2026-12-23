@@ -763,7 +763,7 @@
 
   /* ---------- the bar under the question ---------- */
   var CSS = [
-    ".rv-bar{margin-top:12px;padding:10px 12px;border-radius:13px;background:#f7f4ff;border:1px solid #ece5fb;",
+    ".rv-bar{margin-top:12px;padding:10px 12px;border-radius:13px;background-color:#f7f4ff;border:1px solid #ece5fb;",
     "direction:rtl;text-align:right;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}",
     ".rv-h{display:flex;align-items:center;gap:8px}",
     ".rv-n{font:900 12.5px/1.2 system-ui,sans-serif;color:#5b21b6}",
