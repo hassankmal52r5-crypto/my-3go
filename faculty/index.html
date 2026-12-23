@@ -562,6 +562,20 @@ html[data-theme="night"] .readbtn{background-color:#1d1839!important;color:#c4b5
 html[data-theme="night"] .subj h2{color:#f2eeff!important}
 html[data-theme="night"] .subj .lec{color:#a9a3c9!important}
 html[data-theme="night"] .sec h3{color:#e6e0ff!important}
+/* ---- the request marker on the main tab, under the tour button ----
+   A small piece of felt, always in the same place: it opens the request screen once, and after the
+   request is in it stays where it is and only changes state. Nothing on it is a link. */
+#fnmark{display:flex;align-items:center;gap:7px;width:-moz-fit-content;width:fit-content;margin:2px 0 10px auto;padding:7px 13px;
+  border:0;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit;font-size:12.5px;font-weight:800;
+  background-color:#FFFCF4;background-image:url("felt-row-light.png");background-size:90px 90px;background-repeat:repeat;background-blend-mode:multiply;
+  color:#4c1d95;box-shadow:inset 0 1px 0 rgba(255,255,255,.90),inset 0 -1px 0 rgba(28,28,30,.12),0 1px 2px rgba(24,16,64,.14),0 2px 0 rgba(24,16,64,.05)}
+#fnmark:active{transform:translateY(1px);filter:brightness(.96)}
+#fnmark svg{width:14px;height:14px;flex:none}
+html[data-theme="night"] #fnmark{background-color:#2a2450;background-image:url("felt-row-night.png");background-size:90px 90px;background-blend-mode:soft-light;
+  color:#e6e0ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.5)}
+/* once the request is in: it stays, it just reads as closed */
+#fnmark.locked{opacity:.55;pointer-events:none;filter:grayscale(.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 1px rgba(24,16,64,.08)}
+html[data-theme="night"] #fnmark.locked{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 1px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
@@ -703,7 +717,7 @@ html[data-theme="night"] .sec h3{color:#e6e0ff!important}
   function submit(name, joke) {
     ls(K_JOKE, joke);
     send(name, joke).then(function (res) {
-      if (res === "sent") showSent(joke);
+      if (res === "sent") { paintMark(); showSent(joke); }
       else if (res === "approved") approvedNow();
       else if (res === "offline") message("<b>مش قادر أوصل للسيرفر</b>اتأكد من النت وجرّب/ي تفتح اللينك تاني.");
       else message("<b>الطلب ما اتبعتش</b>حصلت مشكلة والسيرفر ما قبلش الطلب. جرّب/ي تفتح اللينك تاني بعد شوية.");
@@ -725,7 +739,7 @@ html[data-theme="night"] .sec h3{color:#e6e0ff!important}
       }
       check().then(function (st) {
         if (st === "approved") { clearInterval(watch); watch = null; approvedNow(); }
-        else if (st === "denied") { clearInterval(watch); watch = null; message("<b>الطلب اترفض</b>صاحب التطبيق ما وافقش على الطلب ده."); }
+        else if (st === "denied") { clearInterval(watch); watch = null; message("<b>الطلب اترفض</b>صاحب التطبيق ما وافقش على الطلب ده."); paintMark(); }
       });
     }, 7000);
   }
@@ -796,9 +810,9 @@ html[data-theme="night"] .sec h3{color:#e6e0ff!important}
            that asked, so a different one gets the verdict and no key. Keep the request and say so
            instead of throwing it away - a dropped approval is exactly how a yes turns into nothing. */
         if (r.status === "approved") return "approved-nokey";
-        if (r.status === "denied") { rm(K_REQ); return "denied"; }
+        if (r.status === "denied") { rm(K_REQ); paintMark(); return "denied"; }
         if (r.status === "pending") return "pending";
-        rm(K_REQ); return "none";
+        rm(K_REQ); paintMark(); return "none";
       })
       .catch(function () { return "offline"; });
   }
@@ -822,7 +836,7 @@ html[data-theme="night"] .sec h3{color:#e6e0ff!important}
     if (reset) {
       [K_ACC, K_REQ, K_JOKE, K_TH, K_DEV].forEach(function (k) { rm(k); });
       document.documentElement.removeAttribute("data-theme");
-      message("<b>اتمسحت حالة الوضع الليلي من الجهاز ده</b>تقدم المذاكرة زي ما هو. افتح/ي اللينك تاني عشان تبعت طلب جديد.");
+      message("<b>اتمسحت حالة الوضع الليلي من الجهاز ده</b>تقدم المذاكرة زي ما هو. اضغط/ي العلامة في الرئيسية عشان تبعت طلب جديد.");
       return;
     }
     if (approved()) {
@@ -884,9 +898,44 @@ html[data-theme="night"] .sec h3{color:#e6e0ff!important}
   function sync() {
     if (queued) return;
     queued = true;
-    setTimeout(function () { queued = false; keepLast(); mount(); }, 0);
+    setTimeout(function () { queued = false; keepLast(); mount(); mountMark(); }, 0);
   }
   try { new MutationObserver(sync).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+
+  /* ---- the marker on the main tab ----
+     Always in the page on the main tab: it opens the request screen while there is nothing pending,
+     and after the request is in it stays put and only reads as closed. No link anywhere on it. */
+  /* open reads as the thing it asks for - the moon - and closed reads as a lock, so the two states
+     are never mistaken for each other at 14px */
+  var ICON_OPEN = '<svg viewBox="0 0 24 24" fill="none"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z" fill="currentColor"/></svg>';
+  var ICON_SHUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
+
+  function mountMark() {
+    var app = document.getElementById("app");
+    var h1 = document.querySelector("#hdr .hrow h1");
+    if (!app || !h1 || h1.textContent.indexOf("Faculty") < 0) { return; }
+    if (document.querySelector("#hdr .back")) { return; }
+    var m = document.getElementById("fnmark");
+    if (!m) {
+      m = document.createElement("button");
+      m.id = "fnmark";
+      m.type = "button";
+      m.className = "fnmark";
+      m.onclick = function () { if (!m.classList.contains("locked")) showForm(""); };
+      app.insertBefore(m, app.firstChild);
+    } else if (m.parentNode !== app) {
+      app.insertBefore(m, app.firstChild);
+    }
+    paintMark();
+  }
+  function paintMark() {
+    var m = document.getElementById("fnmark");
+    if (!m) return;
+    var closed = !!ls(K_REQ);
+    m.className = "fnmark" + (closed ? " locked" : "");
+    m.innerHTML = (closed ? ICON_SHUT : ICON_OPEN) + "<span>" + (closed ? "مقفول" : "اضغط هنا") + "</span>";
+    m.setAttribute("aria-label", closed ? "الطلب اتبعت" : "اطلب الوضع الليلي");
+  }
 
   window.FN = { approved: approved, night: isNight, toggle: toggle, switchHtml: switchHtml, setNight: setNight, mount: mount };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
