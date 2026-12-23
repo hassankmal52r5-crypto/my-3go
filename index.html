@@ -61,7 +61,6 @@ html:not([data-theme="night"]) #boot .bf{color:#8b84a8}
    appears when it is chosen - the selected pillow is the coloured felt the image model drew for
    that tab - and a finger on it swaps in a pillow that is really pressed in (a dish sunk into
    the felt), never a darker copy with a stitched ring. Letters stay live text, debossed. */
-.tabs{display:grid!important;grid-template-columns:repeat(8,1fr)!important;gap:3px!important;overflow:visible!important;padding:6px 2px!important;margin:12px 0!important}
 .tabs button,.tabs button.on{position:relative!important;flex:none!important;width:100%!important;min-width:0!important;height:36px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;padding:3px 1px 4px!important;margin:0!important;border:0!important;border-radius:0!important;background-color:transparent!important;background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;box-shadow:none!important;font-size:7.6px!important;line-height:1.05!important;letter-spacing:-.2px!important;white-space:nowrap!important;color:#3b3352!important;text-shadow:0 -1px 1px rgba(255,255,255,.85),0 1px 1px rgba(40,30,70,.42)!important;transform:none!important;filter:none!important}
 html[data-theme="night"] .tabs button,html[data-theme="night"] .tabs button.on{background-color:transparent!important;color:#efeaff!important;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.18)!important;box-shadow:none!important;filter:none!important}
 .tabs button[data-tab].on,.tabs button[data-tab]:active,.tabs button:not([data-tab]).on,.tabs button:not([data-tab]):active{background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;box-shadow:none!important}
@@ -1320,7 +1319,7 @@ html[data-theme="night"] .qn{background:#1d1740;border-color:#2c2550;color:#e5e1
 html[data-theme="night"] .qn.dn{background:#2a1f55;border-color:#6d28d9;color:#ddd6fe}.qn.dn{background:#ede9fe;border-color:#a78bfa}.qn.on{outline:2px solid var(--purple)}
 .opt.pk2{background:#ede9fe;border-color:#7c3aed}mark{background:#fde68a;border-radius:3px;padding:0 2px}
 .tabs button{font-size:11px!important;padding:9px 0!important;white-space:nowrap}.tabs{gap:4px!important}
-@media (max-width:640px){.tabs{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:4px!important;overflow:visible!important;padding:6px 4px!important}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none!important;min-width:0!important;width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;font-size:10.5px!important;line-height:1.15!important;padding:6px 2px!important;white-space:nowrap!important;overflow:visible!important}.tabs button .ti{display:block!important;line-height:1!important}.tabs button .ti svg{width:15px!important;height:15px!important}}
+@media (max-width:640px){.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none!important;min-width:0!important;width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;font-size:10.5px!important;line-height:1.15!important;padding:6px 2px!important;white-space:nowrap!important;overflow:visible!important}.tabs button .ti{display:block!important;line-height:1!important}.tabs button .ti svg{width:15px!important;height:15px!important}}
 @keyframes shk{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,2px) rotate(-8deg)}50%{transform:translate(3px,-2px) rotate(8deg)}75%{transform:translate(-2px,-2px) rotate(-5deg)}100%{transform:translate(0,0) rotate(0)}}.docface.melt{animation:shk .3s infinite;font-size:44px}@keyframes gl{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.25) rotate(-12deg)}70%{transform:scale(1.25) rotate(12deg)}}.docface.glee{animation:gl .5s 3}
 @keyframes flk{0%,100%{transform:scale(1) rotate(-3deg)}30%{transform:scale(1.12) rotate(3deg)}60%{transform:scale(.96) rotate(-2deg)}}@keyframes flp{0%{transform:scale(1)}40%{transform:scale(1.6) rotate(-10deg)}100%{transform:scale(1)}}.flame{display:inline-block;line-height:1;cursor:pointer;vertical-align:middle;transform-origin:50% 90%;animation:flk 1.4s ease-in-out infinite;filter:drop-shadow(0 0 3px #f97316)}.flame.f3,.flame.f4{filter:drop-shadow(0 0 7px #f97316)}.flame.f5{filter:drop-shadow(0 0 11px #ef4444) drop-shadow(0 0 4px #fde047)}.flame.pop{animation:flp .55s ease-out}.subj.locked{opacity:.58;filter:grayscale(.55)}.subj.done{outline:0!important}#lktoast{position:fixed;left:14px;right:14px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:99;background:#1e1b4b;color:#fff;padding:12px 14px;border-radius:14px;font-size:12.5px;line-height:1.6;direction:rtl;text-align:right;box-shadow:0 8px 28px rgba(0,0,0,.4);opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}#lktoast.on{opacity:1;transform:none}
 .dockbg button.pulse{animation:hpulse 1.6s infinite}
@@ -3798,6 +3797,89 @@ html[data-theme="night"] body #app #tabstrip button[data-tab="recall"].on{backgr
 html[data-theme="night"] body #app #tabstrip button[data-tab="err"].on{background-color:#2563eb!important}
 html[data-theme="night"] body #app #tabstrip button[data-tab="tb"].on{background-color:#e11d48!important}
 html[data-theme="night"] body #app #tabstrip button[data-tab="prog"].on{background-color:#475569!important}
+
+/* ---------- 24. the strip is ONE row of eight, wherever it is drawn ----------
+   Eight tabs still reached a phone as 4 + 4 because two older rules fought over the strip: an
+   eight-column grid in the boot sheet and, later in the same document, an old phone rule that asked
+   for four columns and beat it. Both are gone. This is the only rule that decides the strip now, it
+   is the last one in the document, it hangs off #tabstrip alone so a strip drawn outside #app still
+   gets it, and the eight buttons share the width equally and never wrap. Nothing here moves a tab or
+   changes its words. */
+html body #tabstrip,
+html body #app #tabstrip{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  grid-template-columns:none!important;
+  grid-template-rows:none!important;
+  grid-auto-flow:row!important;
+  gap:5px!important;
+  overflow:visible!important;
+  padding:3px 2px!important;
+  margin:10px 0 12px!important;
+  background:none!important;
+  box-shadow:none!important;
+  border:0!important;
+}
+html body #tabstrip>button,
+html body #app #tabstrip>button{
+  flex:1 1 0!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+}
+
+/* ---------- 25. two labels that were being squeezed ----------
+   The eighth tab's word was longer than its own tab, so it wrapped and broke in the middle; a tab
+   label is one line or it is not readable. The lecture header's description ran on under the slide
+   chip because a nowrap flex item with min-width:0 still paints its text outside its box, so the
+   words disappeared behind the pill instead of stopping at it. Now the tab clips on one line, and
+   the description ends in an ellipsis before the chip. No word changes and nothing moves. */
+html body #tabstrip button,
+html body #app #tabstrip button{
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+}
+#hdr>p>span:not(.hchip){
+  min-width:0!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  text-overflow:ellipsis!important;
+}
+#hdr>p>.hchip{flex:0 0 auto!important}
+/* ---------- 23. the name box on the profile ----------
+   The placeholder was a dark grey on a dark navy box, and the box itself sat at the card's own
+   darkness, so on the night screen it read as an empty hole. The box is a lighter piece of cloth
+   under the card now, and the hint inside it is a light transparent ink in the night. */
+html body .pfname{
+  background-color:#fbf5e7!important;
+  border:0!important;
+  border-radius:12px!important;
+  box-shadow:inset 0 2px 5px rgba(70,50,20,.16),inset 0 -1px 0 rgba(255,255,255,.85)!important;
+  color:#2b2350!important;
+}
+html body .pfname::placeholder{color:rgba(60,50,90,.50)!important}
+html body .setrow input,
+html body .setnav input{
+  background-color:#fbf5e7!important;
+  border:0!important;
+  border-radius:12px!important;
+  box-shadow:inset 0 2px 5px rgba(70,50,20,.14)!important;
+  color:#2b2350!important;
+}
+html body .setrow input::placeholder,
+html body .setnav input::placeholder{color:rgba(60,50,90,.50)!important}
+html[data-theme="night"] body .pfname,
+html[data-theme="night"] body .setrow input,
+html[data-theme="night"] body .setnav input{
+  background-color:#312a5c!important;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.10)!important;
+  color:#f4f0ff!important;
+}
+html[data-theme="night"] body .pfname::placeholder,
+html[data-theme="night"] body .setrow input::placeholder,
+html[data-theme="night"] body .setnav input::placeholder{color:rgba(244,240,255,.70)!important}
 </style>
 </body>
 </html>

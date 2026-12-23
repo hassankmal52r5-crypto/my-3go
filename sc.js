@@ -245,7 +245,7 @@ function shortcuts(sid){
   const i=h.indexOf(k);
   if(i<0)return h;
   const e=h.indexOf("</button>",i)+9;
-  return h.slice(0,e)+`<button class="${tab==="sc"?"on":""}" onclick="setTab('sc')"><span class="ti">${ICO('bolt')}</span> اختصارات</button>`+h.slice(e);
+  return h.slice(0,e)+`<button class="${tab==="sc"?"on":""}" onclick="setTab('sc')"><span class="ti">${ICO('bolt')}</span> اختصار</button>`+h.slice(e);
  };
  const _pg=prog;
  prog=function(sid){return tab==="sc"?shortcuts(sid):_pg(sid)};
