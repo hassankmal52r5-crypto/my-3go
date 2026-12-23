@@ -4009,6 +4009,96 @@ html[data-theme="night"] body .card.subj{
   background-blend-mode:normal,normal!important;
   color:var(--m3-ink)!important;
 }
+/* ---- the ring inside the pillow ----
+   Sample 16 of the approved sheet, «الرينج جوه المخدة», approved again in the app at 10:22pm: a thin
+   line of the piece's own colour set INSIDE the cushion, a few pixels in from the edge, following the
+   rounded corner, with the colour blooming inward across the pile and a faint bleed of the same colour
+   around the piece. The line is not a border on the element, and the pile is still the surface you
+   read. It is one rule for every piece that carries a colour rather than one rule per screen: the
+   colour is the piece's own token (--nA, the subject's triple, which falls back to the app violet
+   outside a subject) where the piece is dyed, and the piece's ink (currentColor) where the colour
+   lives in the text. A new coloured piece gets the ring by being a coloured piece. */
+html body #app .subj,
+html body #app .card.subj,
+html body #app .stile,
+html body #app .badge,
+html body #app .opt,
+html body #app .srhit,
+html body #app .fcard,
+html body #app .rc,
+html body #app .ph,
+html body #app .pp,
+html body #app .dockbg button,
+html body #app .naar,
+html body #app .chip,
+html body #app .hchip,
+html body #app #tabstrip button{position:relative!important}
+html body #app .subj::before,
+html body #app .card.subj::before,
+html body #app .stile::before,
+html body #app .badge::before,
+html body #app .opt::before,
+html body #app .srhit::before,
+html body #app .fcard::before,
+html body #app .rc::before,
+html body #app .ph::before,
+html body #app .pp::before,
+html body #app .dockbg button::before,
+html body #app .naar::before{
+  content:""!important;position:absolute!important;inset:5px!important;border-radius:inherit!important;
+  pointer-events:none!important;
+  border:2px solid rgba(var(--nA),.60)!important;
+  box-shadow:inset 0 0 16px rgba(var(--nA),.42),0 0 12px rgba(var(--nA),.20)!important;
+}
+html[data-theme="night"] body #app .subj::before,
+html[data-theme="night"] body #app .card.subj::before,
+html[data-theme="night"] body #app .stile::before,
+html[data-theme="night"] body #app .badge::before,
+html[data-theme="night"] body #app .opt::before,
+html[data-theme="night"] body #app .srhit::before,
+html[data-theme="night"] body #app .fcard::before,
+html[data-theme="night"] body #app .rc::before,
+html[data-theme="night"] body #app .ph::before,
+html[data-theme="night"] body #app .pp::before,
+html[data-theme="night"] body #app .dockbg button::before,
+html[data-theme="night"] body #app .naar::before{
+  border-color:rgba(var(--nA),.72)!important;
+  box-shadow:inset 0 0 18px rgba(var(--nA),.50),0 0 14px rgba(var(--nA),.26)!important;
+}
+/* the icon tile carries the ring inside its own little cushion */
+html body #app .stile::before{inset:3px!important;box-shadow:inset 0 0 9px rgba(var(--nA),.34)!important}
+html[data-theme="night"] body #app .stile::before{box-shadow:inset 0 0 11px rgba(var(--nA),.48)!important}
+/* pieces small enough that a 5px inset would swallow them */
+html body #app .badge::before,
+html body #app .opt::before,
+html body #app .srhit::before,
+html body #app .naar::before{inset:3px!important;border-width:1.5px!important}
+/* ---- the pieces whose face layer already exists ----
+   The tabs and the chips carry a pale inset face in their ::before, so the ring is drawn into that
+   same layer instead of a second one: the seam of the face becomes the colour line and the colour
+   blooms inward. A chip wears the colour of the lecture it sits in; a tab wears its own ink, so each
+   tab glows in its own colour rather than one shared one. */
+html body #app #tabstrip button::before{
+  border:2px solid color-mix(in srgb,currentColor 50%,transparent)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.40),inset 0 0 11px color-mix(in srgb,currentColor 34%,transparent)!important;
+}
+html[data-theme="night"] body #app #tabstrip button::before{
+  border-color:color-mix(in srgb,currentColor 66%,transparent)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 13px color-mix(in srgb,currentColor 44%,transparent)!important;
+}
+html body #app .chip::before,
+html body #app .hchip::before{
+  border:2px solid rgba(var(--nA),.55)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.40),inset 0 0 11px rgba(var(--nA),.34)!important;
+}
+html[data-theme="night"] body #app .chip::before,
+html[data-theme="night"] body #app .hchip::before{
+  border-color:rgba(var(--nA),.70)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 13px rgba(var(--nA),.44)!important;
+}
+/* the tab strip draws a dashed thread in its ::after; the ring goes inside it, tighter */
+html body #app #tabstrip button::before{inset:6px!important;border-width:1.5px!important}
+
 </style>
 </body>
 </html>
