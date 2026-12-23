@@ -3459,6 +3459,27 @@ html body #app .dockbg button{
   border-radius:999px!important;
   border:0!important;
 }
+
+/* ---------- 16. zero borders, app-wide: the doctor's rule, enforced once ---------- */
+html body #app *,
+html body #hdr *,
+html body #tabstrip *{
+  border-width:0!important;
+  border-style:none!important;
+  outline:0!important;
+}
+
+/* pseudo-element stitches and dashed frames go too - nothing in this app draws a frame */
+html body #app *::after,
+html body #app *::before,
+html body #hdr *::after,
+html body #hdr *::before,
+html body #tabstrip *::after,
+html body #tabstrip *::before{
+  border-style:none!important;
+  border-width:0!important;
+  outline:0!important;
+}
 </style>
 </body>
 </html>
