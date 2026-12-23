@@ -3480,6 +3480,98 @@ html body #tabstrip *::before{
   border-width:0!important;
   outline:0!important;
 }
+
+/* ---------- 17. the pillow has thickness: light on top, weight underneath, a face inside ---------- */
+html body #tabstrip button,
+html body #app .chip,
+html body #app .hchip,
+html body #app .btn,
+html body #app .lbtn,
+html body #app .qtime{
+  position:relative!important;
+  overflow:hidden!important;
+  box-shadow:0 6px 14px -4px rgba(70,50,20,.30),
+             0 2px 4px rgba(70,50,20,.16),
+             inset 0 1px 0 rgba(255,255,255,.45),
+             inset 0 -3px 6px rgba(0,0,0,.22)!important;
+}
+html[data-theme="night"] body #tabstrip button,
+html[data-theme="night"] body #app .chip,
+html[data-theme="night"] body #app .hchip,
+html[data-theme="night"] body #app .btn,
+html[data-theme="night"] body #app .lbtn,
+html[data-theme="night"] body #app .qtime{
+  box-shadow:0 8px 18px -6px rgba(0,0,0,.60),
+             0 2px 5px rgba(0,0,0,.45),
+             inset 0 1px 0 rgba(255,255,255,.22),
+             inset 0 -3px 7px rgba(0,0,0,.45)!important;
+}
+/* the face inside the piece: a second, paler layer inset from the seam */
+html body #tabstrip button::before,
+html body #app .chip::before,
+html body #app .hchip::before,
+html body #app .btn::before,
+html body #app .lbtn::before,
+html body #app .qtime::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:3px!important;
+  border-radius:inherit!important;
+  border:0!important;
+  pointer-events:none!important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 46%,rgba(0,0,0,.10))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.40),inset 0 -2px 4px rgba(0,0,0,.16)!important;
+}
+html[data-theme="night"] body #tabstrip button::before,
+html[data-theme="night"] body #app .chip::before,
+html[data-theme="night"] body #app .hchip::before,
+html[data-theme="night"] body #app .btn::before,
+html[data-theme="night"] body #app .lbtn::before,
+html[data-theme="night"] body #app .qtime::before{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 46%,rgba(0,0,0,.22))!important;
+}
+/* cards and slabs get the same thickness without a layer over their content */
+html body #app .card,
+html body #app .subj,
+html body #app .rc,
+html body #app .rc-fr,
+html body #app .rc-bk,
+html body #app .fcard,
+html body #app .qcard,
+html body #app .labcard,
+html body #app .cr-card,
+html body #app .tblcard,
+html body #app .rv-sheet,
+html body #app .cr-sheet,
+html body #app .hallgrp{
+  box-shadow:0 8px 20px -6px rgba(70,50,20,.28),
+             0 2px 5px rgba(70,50,20,.14),
+             0 0 20px rgba(var(--nA,99,102,241),.35),
+             0 0 44px rgba(var(--nA,99,102,241),.18),
+             inset 0 1px 0 rgba(255,255,255,.55),
+             inset 0 -8px 16px -10px rgba(0,0,0,.28)!important;
+}
+html[data-theme="night"] body #app .card,
+html[data-theme="night"] body #app .subj,
+html[data-theme="night"] body #app .rc,
+html[data-theme="night"] body #app .rc-fr,
+html[data-theme="night"] body #app .rc-bk,
+html[data-theme="night"] body #app .fcard,
+html[data-theme="night"] body #app .qcard,
+html[data-theme="night"] body #app .labcard,
+html[data-theme="night"] body #app .cr-card,
+html[data-theme="night"] body #app .tblcard,
+html[data-theme="night"] body #app .rv-sheet,
+html[data-theme="night"] body #app .cr-sheet,
+html[data-theme="night"] body #app .hallgrp{
+  box-shadow:0 10px 24px -8px rgba(0,0,0,.65),
+             0 3px 6px rgba(0,0,0,.45),
+             0 0 24px rgba(var(--nA,139,92,246),.45),
+             0 0 52px rgba(var(--nA,139,92,246),.22),
+             inset 0 1px 0 rgba(255,255,255,.16),
+             inset 0 -8px 18px -10px rgba(0,0,0,.55)!important;
+}
 </style>
 </body>
 </html>
