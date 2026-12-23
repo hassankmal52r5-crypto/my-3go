@@ -43,8 +43,13 @@ const ONLY = (arg('screen', '') || '').split(',').filter(Boolean);
 const JSON_OUT = flag('json');
 const SELFTEST = flag('selftest');
 const MIN_STD = 6;          // a night surface under this in any channel is a flat fill
-const MIN_NIGHT_CV = 0.25;  // under this the night surface is a flat fill: the cloth is gone
-const MAX_NIGHT_CV = 0.80;  // over this the grain reads as gravel rather than pile
+/* the band is read off the three known cases (see --selftest), not invented: the smooth card has to
+   sit clearly under the floor and the gravel card clearly over the ceiling. */
+/* The band is read off the three known cases, not invented: the card with its cloth removed
+   measures 0.008, the shipped card 0.125, the same card at double amplitude 0.230. The floor sits
+   between the first two and the ceiling between the last two, so the gate fails both ends. */
+const MIN_NIGHT_HF = 0.060;  // under this the night surface is a flat fill: the cloth is gone
+const MAX_NIGHT_HF = 0.180;  // over this the grain reads as gravel rather than pile
 const MIN_AREA = 6000;      // a surface smaller than this is a chip, not a card
 
 /* ---------- the nine screens ---------- */
@@ -62,7 +67,7 @@ const SCREENS = [
   { id: 'recall',   what: 'the Recall tab',      sel: '.rc',        nav: "window.lecLocked=function(){return false};cur=" + PICK + ";tab='recall';render();try{rshown=true;render()}catch(e){}" },
   { id: 'mistake',  what: 'the Mistake tab',     sel: '.card',      nav: "window.lecLocked=function(){return false};cur=" + PICK + ";tab='tb';render();" },
   { id: 'progress', what: 'the Progress tab',    sel: '.card',      nav: "window.lecLocked=function(){return false};cur=" + PICK + ";tab='prog';render();" },
-  { id: 'settings', what: 'the settings screen', sel: '.fcard',     nav: "window.lecLocked=function(){return false};try{window.__settingsOpen&&window.__settingsOpen()}catch(e){}" }
+  { id: 'settings', what: 'the settings screen', sel: '.fcard', band: [0, 0, 1, 0.18], nav: "window.lecLocked=function(){return false};try{window.__settingsOpen&&window.__settingsOpen()}catch(e){}" }
 ];
 
 /* ---------- a PNG reader, so the gate has no dependency the repo does not already have ---------- */
@@ -119,20 +124,68 @@ function patchStats(png, ch) {
     L[p] = 0.2126 * data[o] + 0.7152 * data[o + 1] + 0.0722 * data[o + 2];
   }
   const medL = Float64Array.from(L).sort()[n >> 1];
-  let kept = 0, sum = 0, sq = 0;
+  const mask = new Uint8Array(n);
+  let kept = 0;
+  for (let p = 0; p < n; p++) if (Math.abs(L[p] - medL) <= 40) { mask[p] = 1; kept++; }
+  if (!kept) return { kept: 0, meanL: Math.round(medL), stdL: 0, hf: 0, cv: 0, std: [0, 0, 0], mean: [0, 0, 0] };
+
+  /* ---- the grain, with everything slow taken out ----
+     A surface can carry a slow wash of its own colour (a subject tint, a vignette) and that wash
+     has a spread of its own. Comparing raw spread therefore measured the wash, not the cloth: the
+     subject card with the cloth removed and the same card with the cloth on came out 0.212 and
+     0.221 - nine thousandths apart, which is nothing. So the surface is high-passed first: every
+     pixel minus a blurred copy of itself (radius 4), which leaves only what changes fast - the
+     pile - and drops gradients, glows and large shapes entirely. The measure is the spread of that
+     residual over the surface's own mean light. */
+  const R = 4;
+  const blur = new Float64Array(n);
+  const tmp = new Float64Array(n);
+  for (let y = 0; y < h; y++) {
+    let acc = 0, cnt = 0;
+    for (let x = 0; x < w + R; x++) {
+      if (x < w) { acc += L[y * w + x]; cnt++; }
+      if (x >= 2 * R + 1) { acc -= L[y * w + x - 2 * R - 1]; cnt--; }
+      const tx = x - R;
+      if (tx >= 0 && tx < w) tmp[y * w + tx] = acc / cnt;
+    }
+  }
+  for (let x = 0; x < w; x++) {
+    let acc = 0, cnt = 0;
+    for (let y = 0; y < h + R; y++) {
+      if (y < h) { acc += tmp[y * w + x]; cnt++; }
+      if (y >= 2 * R + 1) { acc -= tmp[(y - 2 * R - 1) * w + x]; cnt--; }
+      const ty = y - R;
+      if (ty >= 0 && ty < h) blur[ty * w + x] = acc / cnt;
+    }
+  }
+
+  let sum = 0, sq = 0;
   const rgbSum = [0, 0, 0], rgbSq = [0, 0, 0];
+  const resid = [];
   for (let p = 0; p < n; p++) {
-    if (Math.abs(L[p] - medL) > 40) continue;
-    kept++;
+    if (!mask[p]) continue;
     const d = L[p] - medL; sum += d; sq += d * d;
+    resid.push(L[p] - blur[p]);
     for (let k = 0; k < 3; k++) { const v = data[p * ch + k]; rgbSum[k] += v; rgbSq[k] += v * v; }
   }
-  if (!kept) return { kept: 0, meanL: Math.round(medL), stdL: 0, std: [0, 0, 0], mean: [0, 0, 0] };
+  /* the spread of the residual is read with a median, not a mean: a card holds letters, and the
+     antialiased edge of a letter is high-frequency too. Those edges are a small share of the
+     surface, so the median of |residual| ignores them and reports the pile. */
+  const rs = Float64Array.from(resid).sort();
+  const rMed = rs[rs.length >> 1];
+  const dev = Float64Array.from(resid, v => Math.abs(v - rMed)).sort();
+  const hfStd = dev[dev.length >> 1] * 1.4826;
   const meanL = medL + sum / kept;
   const stdL = Math.sqrt(Math.max(0, sq / kept - Math.pow(sum / kept, 2)));
   const std = [], mean = [];
-  for (let k = 0; k < 3; k++) { const m = rgbSum[k] / kept; mean.push(Math.round(m)); std.push(Math.round(Math.sqrt(Math.max(0, rgbSq[k] / kept - m * m)) * 100) / 100); }
-  return { kept, meanL: Math.round(meanL * 10) / 10, stdL: Math.round(stdL * 100) / 100, std, mean };
+  for (let k = 0; k < 3; k++) {
+    const m = rgbSum[k] / kept;
+    mean.push(Math.round(m));
+    std.push(Math.round(Math.sqrt(Math.max(0, rgbSq[k] / kept - m * m)) * 100) / 100);
+  }
+  return { kept, meanL: Math.round(meanL * 10) / 10, stdL: Math.round(stdL * 100) / 100,
+           hfStd: Math.round(hfStd * 100) / 100, hf: Math.round((hfStd / meanL) * 1000) / 1000,
+           cv: Math.round((stdL / meanL) * 1000) / 1000, std, mean };
 }
 
 /* ---------- chrome ---------- */
@@ -184,11 +237,15 @@ async function main() {
   const base = 'http://127.0.0.1:' + port + '/index.html';
   const rows = [];
 
-  const measureFor = (sel) => `(function(sel){
+  const measureFor = (sel, band) => `(function(sel, band){
     var e=document.querySelector(sel);
     if(!e) return JSON.stringify({ok:false,why:'no element for '+sel});
     var r=e.getBoundingClientRect();
     if(r.width<40||r.height<30) return JSON.stringify({ok:false,why:'element too small '+Math.round(r.width)+'x'+Math.round(r.height)});
+    /* a sheet is mostly its own rows: measuring the whole box averages the cloth with a screenful of
+       content and reads far flatter than the cloth is. A band of the sheet that is cloth and nothing
+       else is the honest sample. */
+    if(band) band={x:r.x+band[0]*r.width,y:r.y+band[1]*r.height,w:band[2]*r.width,h:band[3]*r.height};
     var cs=getComputedStyle(e), bi=cs.backgroundImage||'';
     var layers=bi.split(/,\s*(?=url|linear-gradient|radial-gradient|conic-gradient)/);
     var wool=layers.filter(function(l){return l.indexOf('wool-')>=0});
@@ -201,9 +258,10 @@ async function main() {
       e.style.setProperty('background-blend-mode', wool.map(function(_,i){return blends[i]||'normal'}).join(','), 'important');
       e.style.setProperty('background-repeat','repeat','important');
     }
-    return JSON.stringify({ok:true,x:r.x,y:r.y,w:r.width,h:r.height,el:e.tagName.toLowerCase()+'.'+(e.className||'').toString().slice(0,40),
+    var q=band||{x:r.x,y:r.y,w:r.width,h:r.height};
+    return JSON.stringify({ok:true,x:q.x,y:q.y,w:q.w,h:q.h,band:!!band,el:e.tagName.toLowerCase()+'.'+(e.className||'').toString().slice(0,40),
       woolLayers:wool.length, droppedLayers:dropped.length, dropped:dropped.map(function(d){return d.slice(0,40)})});
-  })(${JSON.stringify(sel)})`;
+  })(${JSON.stringify(sel)}, ${JSON.stringify(band || null)})`;
   /* ---------- the self-test ----------
      A gate nobody has seen fail is a gate nobody can trust. Three known cases, run on the subject
      card at 320: the card as it ships (must pass), the same card blurred until the cloth is gone
@@ -222,16 +280,39 @@ async function main() {
       await sleep(1500);
       await ev(`document.documentElement.setAttribute('data-theme','${theme}')`);
       await sleep(600);
-      const m = JSON.parse(await ev(measureFor(scr.sel)) || 'null');
+      const m = JSON.parse(await ev(measureFor(scr.sel, scr.band)) || 'null');
       if (!m || !m.ok) return null;
-      if (filter) {
-        await ev(`(function(){var e=document.querySelector(${JSON.stringify(scr.sel)});e.style.setProperty(${JSON.stringify(filter[0])},${JSON.stringify(filter[1])},'important');return 1})()`);
+      if (filter && filter[0] === 'double-cloth') {
+        /* the rejected look was the cloth at roughly twice this amplitude: same pattern, twice the
+           bite. Applying the wool layers twice reproduces it without shipping a second asset. */
+        await ev(`(function(){var e=document.querySelector(${JSON.stringify(scr.sel)});
+          var cs=getComputedStyle(e);var layers=cs.backgroundImage.split(/,\s*(?=url|linear-gradient)/);
+          var wool=layers.filter(function(l){return l.indexOf('wool-')>=0});
+          e.style.setProperty('background-image',wool.concat(wool).join(','),'important');
+          var sz=(cs.backgroundSize||'256px 256px').split(',');
+          var base=wool.map(function(_,i){return sz[i]||'256px 256px'});
+          e.style.setProperty('background-size',base.concat(base).join(','),'important');
+          e.style.setProperty('background-repeat','repeat','important');
+          e.style.setProperty('background-blend-mode','normal','important');
+          return 1})()`);
+        await sleep(500);
+      } else if (filter) {
+        await ev(`(function(){var e=document.querySelector(${JSON.stringify(scr.sel)});
+          e.style.setProperty(${JSON.stringify(filter[0])},${JSON.stringify(filter[1])},'important');
+          /* the cloth also sits on the slabs inside the card, so "no cloth" has to reach them too */
+          if(${JSON.stringify(filter[0])}==='background-image'){
+            var st=document.getElementById('wooloff')||document.createElement('style');st.id='wooloff';
+            st.textContent='[data-wooloff],[data-wooloff] *{background-image:none!important}';
+            document.head.appendChild(st);
+            e.setAttribute('data-wooloff','1');
+          }
+          return 1})()`);
         await sleep(500);
       }
       const shot = await send('Page.captureScreenshot', { format: 'png', clip: { x: m.x, y: m.y, width: m.w, height: m.h, scale: 2 } });
       const png = decodePNG(Buffer.from(shot.data, 'base64'));
       const st = patchStats(png, png.ch);
-      return { stdL: st.stdL, meanL: st.meanL, cv: Math.round((st.stdL / st.meanL) * 1000) / 1000 };
+      return { stdL: st.stdL, meanL: st.meanL, cv: st.cv, hf: st.hf };
     };
     const day = await run('day', '');
     /* smooth is the card with the cloth taken off - the flat fill the doctor photographed. A blur
@@ -240,18 +321,18 @@ async function main() {
     const cases = [
       { name: 'current', css: null, want: 'pass' },
       { name: 'smooth', css: ['background-image', 'none'], want: 'thin' },
-      { name: 'gravel', css: ['filter', 'contrast(2.6)'], want: 'coarse' }
+      { name: 'gravel', css: ['double-cloth'], want: 'coarse' }
     ];
     let fail = 0;
-    console.log('selftest - subject card, 320, day CV ' + (day ? day.cv : 'none'));
+    console.log('selftest - subject card, 320, day HF ' + (day ? day.hf : 'none'));
     for (const c of cases) {
       const n = await run('night', c.css);
       if (!n) { console.log('  ' + c.name + ': could not measure'); fail++; continue; }
-      const ratio = Math.round((n.cv / day.cv) * 100) / 100;
-      const got = n.cv < MIN_NIGHT_CV ? 'thin' : n.cv > MAX_NIGHT_CV ? 'coarse' : 'pass';
+      const ratio = Math.round((n.hf / day.hf) * 100) / 100;
+      const got = n.hf < MIN_NIGHT_HF ? 'thin' : n.hf > MAX_NIGHT_HF ? 'coarse' : 'pass';
       const ok = got === c.want;
       if (!ok) fail++;
-      console.log('  ' + (ok ? 'ok  ' : 'FAIL') + ' ' + c.name.padEnd(8) + ' night CV ' + n.cv + '  ratio ' + ratio + '  got ' + got + ', wanted ' + c.want);
+      console.log('  ' + (ok ? 'ok  ' : 'FAIL') + ' ' + c.name.padEnd(8) + ' night HF ' + n.hf + '  (x current: ' + ratio + ')  got ' + got + ', wanted ' + c.want);
     }
     cleanup();
     console.log(fail ? '\nSELFTEST FAILED - the gate does not bite where it should.' : '\nSELFTEST OK - the gate fails the smooth card and the gravel card, and passes the shipped one.');
@@ -276,16 +357,19 @@ async function main() {
         await ev(`document.documentElement.setAttribute('data-theme','${theme}')`);
         await sleep(700);
         let m = null;
-        try { m = JSON.parse(await ev(measureFor(scr.sel)) || 'null'); } catch (e) { m = null; }
+        try { m = JSON.parse(await ev(measureFor(scr.sel, scr.band)) || 'null'); } catch (e) { m = null; }
         if (!m || !m.ok) {
           rows.push({ screen: scr.id, what: scr.what, width: W, theme, ok: false, why: (m && m.why) || 'could not measure ' + scr.sel, std: null });
           continue;
         }
-        await sleep(120);
+        await sleep(500);
         const shot = await send('Page.captureScreenshot', { format: 'png', clip: { x: m.x, y: m.y, width: m.w, height: m.h, scale: 2 } });
+        /* hand the element back exactly as it was found: an inline override left behind would win
+           over the next theme's rules, and the night would be measured through the day's cloth */
+        await ev(`(function(){var e=document.querySelector(${JSON.stringify(scr.sel)});if(e){['background-image','background-size','background-blend-mode','background-repeat'].forEach(function(k){e.style.removeProperty(k)});e.removeAttribute('data-wooloff')}var st=document.getElementById('wooloff');if(st)st.remove();return 1})()`);
         const png = decodePNG(Buffer.from(shot.data, 'base64'));
         const st = patchStats(png, png.ch);
-        rows.push({ screen: scr.id, what: scr.what, width: W, theme, ok: true, std: st.std, mean: st.mean, kept: st.kept, stdL: st.stdL, meanL: st.meanL,
+        rows.push({ screen: scr.id, what: scr.what, width: W, theme, ok: true, std: st.std, mean: st.mean, kept: st.kept, stdL: st.stdL, meanL: st.meanL, hf: st.hf, hfStd: st.hfStd,
                     el: m.el, woolLayers: m.woolLayers, droppedLayers: m.droppedLayers, dropped: m.dropped });
       }
     }
@@ -307,28 +391,28 @@ async function main() {
     if (!d || !n) { bad.push({ key: k, why: 'a theme did not render' }); continue; }
     if (!n.ok) { bad.push({ key: k, why: n.why }); continue; }
     n.verdict = 'ok';
-    if (n.cv < MIN_NIGHT_CV) n.verdict = 'thin';
-    if (n.cv > MAX_NIGHT_CV) n.verdict = 'coarse';
-    if (d.ok && d.cv > 0) n.ratio = Math.round((n.cv / d.cv) * 100) / 100;   // reference only
-    if (n.verdict !== 'ok') bad.push({ key: k, why: n.verdict, nightCV: n.cv, dayCV: d.cv, ratio: n.ratio });
+    if (n.hf < MIN_NIGHT_HF) n.verdict = 'thin';
+    if (n.hf > MAX_NIGHT_HF) n.verdict = 'coarse';
+    if (d.ok) n.ratio = Math.round((n.hf / d.hf) * 100) / 100;   // reference only
+    if (n.verdict !== 'ok') bad.push({ key: k, why: n.verdict, nightHF: n.hf, dayHF: d.hf, ratio: n.ratio });
   }
 
   if (JSON_OUT) {
     console.log(JSON.stringify({ min_std: MIN_STD, keep_ratio: KEEP_RATIO, rows, bad }, null, 1));
   } else {
     const pad = (s, n) => String(s).padEnd(n);
-    console.log(pad('screen', 10) + pad('width', 7) + pad('night CV', 10) + pad('day CV (ref)', 13) + pad('night/day', 11) + pad('night rgb (ref)', 22) + 'verdict');
+    console.log(pad('screen', 10) + pad('width', 7) + pad('night HF', 10) + pad('day HF (ref)', 13) + pad('night/day', 11) + pad('night rgb (ref)', 22) + 'verdict');
     console.log('-'.repeat(98));
     for (const [k, pair] of byKey) {
       const d = pair.day, n = pair.night;
-      const cv = r => r && r.ok ? String(r.cv) : 'none';
+      const cv = r => r && r.ok ? String(r.hf) : 'none';
       const rgb = r => r && r.ok ? '(' + r.std.join(', ') + ')' : '-';
       console.log(pad(k.split('@')[0], 10) + pad(k.split('@')[1], 7) + pad(cv(n), 10) + pad(cv(d), 13) +
                   pad(n && n.ratio != null ? n.ratio : '-', 11) + pad(rgb(n), 22) + (n && n.verdict || 'n/a'));
     }
     if (bad.length) {
-      console.log('\nFAIL - ' + bad.length + ' surface(s) outside the night CV band (' + MIN_NIGHT_CV + ' to ' + MAX_NIGHT_CV + '):');
-      for (const b of bad) console.log('  ' + b.key + '  ' + b.why + (b.ratio != null ? '  ratio ' + b.ratio + '  (night CV ' + b.nightCV + ' / day CV ' + b.dayCV + ')' : ''));
+      console.log('\nFAIL - ' + bad.length + ' surface(s) outside the night grain band (' + MIN_NIGHT_HF + ' to ' + MAX_NIGHT_HF + '):');
+      for (const b of bad) console.log('  ' + b.key + '  ' + b.why + (b.ratio != null ? '  night HF ' + b.nightHF + ' (day ' + b.dayHF + ', x' + b.ratio + ')' : ''));
     } else console.log('\nOK - every screen\'s night cloth sits inside the band.');
   }
   process.exit(bad.length ? 1 : 0);

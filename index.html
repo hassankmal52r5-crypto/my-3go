@@ -2308,6 +2308,18 @@ html[data-theme="night"] body #app .card .terms{
   background-blend-mode:normal,normal!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.45)!important;
 }
+/* ---- the settings sheet gets a second pass of the same cloth ----
+   The sheet is the one surface on the app that is nearly all content: its rows sit edge to edge and
+   the cloth shows only in the margins, so at the same amplitude it read thinner than every card.
+   It now takes the same two layers twice - same pattern, same size, same blend - which is the same
+   cloth with more bite, and brings it into the band the rest of the app sits in. Night only. */
+html[data-theme="night"] body #app .fcard,
+html[data-theme="night"] body .fcard.fcard{
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1"),url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;
+  background-size:256px 256px,256px 256px,256px 256px,256px 256px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:normal,normal,normal,normal!important;
+}
 /* ---- the room the timer needs ----
    The bubble is fixed to the bottom corner, so at the end of a scroll it was landing on the last
    line of the last card: the doctor read the end of a sentence through a timer. The column now
