@@ -4160,6 +4160,157 @@ html body #app .chips .chip:not(.open)::after{
 html[data-theme="night"] body #app .chips .chip:not(.open)::after{
   border-color:rgba(var(--nA),.60)!important;
 }
+/* ---- the ring as light, not as a stroke ----
+   The doctor: «تقدر تخلي الرينج نيون مشع؟» - yes. The ring stops being a drawn line and becomes an
+   emissive seam in the piece's own colour: a bright core where the thread sits, a bloom falling away
+   from it in both directions, and the cloth nearest the seam lit by it, so the light reads as coming
+   out of the fabric rather than sitting on top of it as a border. Built from light layers - core, near
+   bloom, far bloom, and the lit cloth inside - not from a border colour.
+   Day and night are tuned separately: on cream a strong halo turns to mud, so day keeps the core and
+   the lit cloth and gives the far bloom up; at night the halo is the point and it is allowed to reach. */
+html body #app .subj::before,
+html body #app .card.subj::before,
+html body #app .stile::before,
+html body #app .badge::before,
+html body #app .opt::before,
+html body #app .srhit::before,
+html body #app .fcard::before,
+html body #app .rc::before,
+html body #app .ph::before,
+html body #app .pp::before,
+html body #app .dockbg button::before,
+html body #app .naar::before{
+  border-color:rgba(var(--nA),.92)!important;
+  box-shadow:
+    inset 0 0 6px rgba(var(--nA),.80),
+    inset 0 0 20px rgba(var(--nA),.42),
+    0 0 4px rgba(var(--nA),.55),
+    0 0 12px rgba(var(--nA),.26)!important;
+}
+html body #app .chip::before,
+html body #app .hchip::before,
+html body #app #tabstrip button::before{
+  border-color:color-mix(in srgb,currentColor 88%,transparent)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.40),
+    inset 0 0 6px color-mix(in srgb,currentColor 62%,transparent),
+    0 0 4px color-mix(in srgb,currentColor 42%,transparent),
+    0 0 11px color-mix(in srgb,currentColor 20%,transparent)!important;
+}
+html[data-theme="night"] body #app .subj::before,
+html[data-theme="night"] body #app .card.subj::before,
+html[data-theme="night"] body #app .stile::before,
+html[data-theme="night"] body #app .badge::before,
+html[data-theme="night"] body #app .opt::before,
+html[data-theme="night"] body #app .srhit::before,
+html[data-theme="night"] body #app .fcard::before,
+html[data-theme="night"] body #app .rc::before,
+html[data-theme="night"] body #app .ph::before,
+html[data-theme="night"] body #app .pp::before,
+html[data-theme="night"] body #app .dockbg button::before,
+html[data-theme="night"] body #app .naar::before{
+  border-color:rgba(var(--nA),1)!important;
+  box-shadow:
+    inset 0 0 8px rgba(var(--nA),.95),
+    inset 0 0 26px rgba(var(--nA),.55),
+    inset 0 0 48px rgba(var(--nA),.22),
+    0 0 6px rgba(var(--nA),.85),
+    0 0 18px rgba(var(--nA),.55),
+    0 0 40px rgba(var(--nA),.30)!important;
+}
+html[data-theme="night"] body #app .chip::before,
+html[data-theme="night"] body #app .hchip::before,
+html[data-theme="night"] body #app #tabstrip button::before{
+  border-color:color-mix(in srgb,currentColor 95%,transparent)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 0 8px color-mix(in srgb,currentColor 70%,transparent),
+    inset 0 0 20px color-mix(in srgb,currentColor 30%,transparent),
+    0 0 5px color-mix(in srgb,currentColor 60%,transparent),
+    0 0 14px color-mix(in srgb,currentColor 34%,transparent)!important;
+}
+/* ---- the recall cushion takes the answer's colour ----
+   The doctor: «المفروض الكارت المخده ياخد لون الإجابة احمر أو اخضر». Not a ring and not a tint at the
+   edge: the cloth itself is dyed, and the pile still reads through it because the wool layers stay on
+   top and only the colour under them changes. The dye is written at the felt rule's own specificity
+   (html body #app ... with !important) so the state wins instead of being outranked by the card rule,
+   which is exactly how the angry-mode red failed before. The ring and the stitch are pseudo-elements on
+   the same card, so they sit on the dyed cloth rather than being replaced by it. Whole card for now;
+   whether it should fade toward the bottom is his call, not mine. */
+html body #app .rc.rc-ok{background-color:#c9ecd6!important;color:#0e4527!important}
+html body #app .rc.rc-no{background-color:#f6d3d3!important;color:#591414!important}
+html[data-theme="night"] body #app .rc.rc-ok{background-color:#0f4a2c!important;color:#dcfceb!important}
+html[data-theme="night"] body #app .rc.rc-no{background-color:#4d1414!important;color:#ffe2e2!important}
+
+/* the dye has to reach the cloth the eye actually reads. The card is .rc, but the cushion is
+   .rc-fr / .rc-bk, and the pale slab laid on top of them (.rc-fr > *, .rc-bk > *) covers most of
+   the face. So the colour goes on all three levels, and it goes on as hue and saturation blended
+   over the wool's own luminance (background-blend-mode:color), which dyes the pile without
+   painting its light and shade out - a flat gradient on top would have flattened the nap. */
+html body #app .rc.rc-ok,
+html body #app .rc.rc-ok .rc-fr,
+html body #app .rc.rc-ok .rc-bk,
+html body #app .rc.rc-ok .rc-fr > *,
+html body #app .rc.rc-ok .rc-bk > *{
+  background-color:#8fd6ab!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;
+  background-blend-mode:multiply!important;
+}
+html body #app .rc.rc-no,
+html body #app .rc.rc-no .rc-fr,
+html body #app .rc.rc-no .rc-bk,
+html body #app .rc.rc-no .rc-fr > *,
+html body #app .rc.rc-no .rc-bk > *{
+  background-color:#e89c9c!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;
+  background-blend-mode:multiply!important;
+}
+html[data-theme="night"] body #app .rc.rc-ok,
+html[data-theme="night"] body #app .rc.rc-ok .rc-fr,
+html[data-theme="night"] body #app .rc.rc-ok .rc-bk,
+html[data-theme="night"] body #app .rc.rc-ok .rc-fr > *,
+html[data-theme="night"] body #app .rc.rc-ok .rc-bk > *{
+  background-color:#123f28!important;
+  background-image:linear-gradient(#1f8a52,#1f8a52),url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;
+  background-size:auto,256px 256px,256px 256px!important;
+  background-blend-mode:color,normal,normal!important;
+}
+html[data-theme="night"] body #app .rc.rc-no,
+html[data-theme="night"] body #app .rc.rc-no .rc-fr,
+html[data-theme="night"] body #app .rc.rc-no .rc-bk,
+html[data-theme="night"] body #app .rc.rc-no .rc-fr > *,
+html[data-theme="night"] body #app .rc.rc-no .rc-bk > *{
+  background-color:#411616!important;
+  background-image:linear-gradient(#a83232,#a83232),url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;
+  background-size:auto,256px 256px,256px 256px!important;
+  background-blend-mode:color,normal,normal!important;
+}
+/* the words have to stay legible on dyed cloth */
+html body #app .rc.rc-ok .rc-fr > *,html body #app .rc.rc-ok .rc-bk > *{color:#0e4527!important}
+html body #app .rc.rc-no .rc-fr > *,html body #app .rc.rc-no .rc-bk > *{color:#591414!important}
+html[data-theme="night"] body #app .rc.rc-ok .rc-fr,
+html[data-theme="night"] body #app .rc.rc-ok .rc-bk,
+html[data-theme="night"] body #app .rc.rc-ok .rc-fr > *,
+html[data-theme="night"] body #app .rc.rc-ok .rc-bk > *{color:#eafff2!important}
+html[data-theme="night"] body #app .rc.rc-no .rc-fr,
+html[data-theme="night"] body #app .rc.rc-no .rc-bk,
+html[data-theme="night"] body #app .rc.rc-no .rc-fr > *,
+html[data-theme="night"] body #app .rc.rc-no .rc-bk > *{color:#ffecec!important}
+
+/* the notes card at the narrowest width: the lit cloth inside the seam was spreading over most of the
+   card and washing the grain out of it (notes@320 measured HF 0.055, under the 0.06 floor, while the
+   same card at 390 held 0.118). So on the notes card the inner light is pulled back to a narrow rim and
+   the reach moved outside the card, where the halo still reads but the pile keeps its light and shade. */
+html[data-theme="night"] body #app .naar::before{
+  box-shadow:
+    inset 0 0 5px rgba(var(--nA),.95),
+    inset 0 0 12px rgba(var(--nA),.30),
+    0 0 6px rgba(var(--nA),.85),
+    0 0 18px rgba(var(--nA),.52),
+    0 0 38px rgba(var(--nA),.30)!important;
+}
 </style>
 </body>
 </html>
