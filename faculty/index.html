@@ -595,7 +595,10 @@ html[data-theme="night"] .sec h3{color:#e6e0ff!important}
   "use strict";
   var API = "https://my3go-gate.jinoposlab.workers.dev";
   var APP = "faculty-night";
-  var K_ACC = "fn.acc", K_DEV = "fn.dev", K_REQ = "fn.req", K_TH = "fn.th";
+  var K_ACC = "fn.acc", K_DEV = "fn.dev", K_REQ = "fn.req", K_TH = "fn.th", K_JOKE = "fn.joke";
+  var JOKE_MAX = 280;
+  var MOON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z" fill="#c4b5fd"/></svg>';
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); return v; } catch (e) { return null; } }
   function rm(k) { try { localStorage.removeItem(k); } catch (e) {} }
@@ -648,7 +651,7 @@ html[data-theme="night"] .sec h3{color:#e6e0ff!important}
       "#fnsheet{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;padding:22px;"
       + "background:rgba(9,6,22,.66);direction:rtl;font-family:inherit}"
       + "#fnsheet .fnbox{width:100%;max-width:340px;text-align:center;border-radius:22px;padding:22px 18px 16px;"
-      + "background-color:#171137;background-image:url(\"plush-night.png\");background-size:256px 256px;background-repeat:repeat;background-blend-mode:soft-light;"
+      + "background-color:#171137;background-image:url(\"felt-dense-night.png\");background-size:256px 256px;background-repeat:repeat;background-blend-mode:soft-light;"
       + "box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.5),0 16px 34px rgba(0,0,0,.5);color:#e8e3ff}"
       + "#fnsheet .fnico{font-size:26px;line-height:1;margin-bottom:10px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}"
       + "#fnsheet .fntx{font-size:15px;line-height:1.75;color:#e8e3ff;text-shadow:0 -1px 1px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.12)}"
@@ -657,8 +660,73 @@ html[data-theme="night"] .sec h3{color:#e6e0ff!important}
       + "color:#f6f2ff;background-color:#4c2a86;background-image:url(\"wool-night.png\");background-size:256px 256px;background-blend-mode:soft-light;"
       + "text-shadow:0 -1px 1px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.16);"
       + "box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 5px rgba(0,0,0,.5)}"
-      + "#fnsheet .fnb:active{filter:brightness(.94);transform:translateY(1px)}";
+      + "#fnsheet .fnb:active{filter:brightness(.94);transform:translateY(1px)}"
+      + "#fnsheet .fnb:disabled{opacity:.45;cursor:default;filter:none;transform:none}"
+      + "#fnsheet textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:11px 12px;border-radius:14px;border:0;outline:none;resize:none;"
+      + "font:inherit;font-size:14.5px;line-height:1.6;color:#f2eeff;direction:rtl;"
+      + "background-color:#1d1839;background-image:url(\"felt-row-night.png\");background-size:160px 160px;background-repeat:repeat;background-blend-mode:soft-light;"
+      + "box-shadow:inset 0 2px 4px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.06)}"
+      + "#fnsheet textarea::placeholder{color:#b9b1d8}"
+      + "#fnsheet .fncount{font-size:11px;color:#9c94bd;text-align:left;margin:7px 6px 0;padding:0 2px;font-variant-numeric:tabular-nums}"
+      + "#fnsheet .fnjoke{margin-top:12px;padding:11px 12px;border-radius:14px;font-size:14px;line-height:1.6;text-align:right;color:#e8e3ff;"
+      + "background-color:#1d1839;background-image:url(\"felt-row-night.png\");background-size:160px 160px;background-repeat:repeat;background-blend-mode:soft-light;"
+      + "box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.45)}";
     document.head.appendChild(st);
+  }
+
+  /* ---- the joke: the door to the night mode is a joke, and he is the judge ----
+     The request carries the joke itself in the gate's note field, so the notification that reaches
+     him is the joke and nothing else. Nothing is sent until there is a joke to send. */
+  function box(html) {
+    var s = document.getElementById("fnsheet");
+    if (!s) { s = document.createElement("div"); s.id = "fnsheet"; document.body.appendChild(s); }
+    s.innerHTML = '<div class="fnbox"><div class="fnico">' + MOON + "</div>" + html + "</div>";
+    s.style.display = "flex";
+    return s;
+  }
+
+  function showForm(name) {
+    var s = box("<div class=\"fntx\"><b>قولي نكتة</b>لو عجبتني، هتاخد الوضع الليلي. ولو لأ… الله يسهّلك</div>"
+      + '<textarea id="fnjoke" maxlength="' + JOKE_MAX + '" rows="3" placeholder="اكتب/ي النكتة هنا"></textarea>'
+      + '<div class="fncount"><span id="fnc">0</span>/' + JOKE_MAX + "</div>"
+      + '<button class="fnb" id="fnsend" type="button" disabled>ابعت</button>');
+    var ta = s.querySelector("#fnjoke"), b = s.querySelector("#fnsend"), c = s.querySelector("#fnc");
+    ta.oninput = function () { c.textContent = ta.value.length; b.disabled = ta.value.trim().length < 1; };
+    ta.onkeydown = function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && ta.value.trim()) { e.preventDefault(); go(); } };
+    function go() { var jk = ta.value.trim(); if (!jk) return; b.disabled = true; b.textContent = "بيتبعت…"; submit(name, jk); }
+    b.onclick = go;
+    setTimeout(function () { try { ta.focus(); } catch (e) {} }, 80);
+  }
+
+  function submit(name, joke) {
+    ls(K_JOKE, joke);
+    send(name, joke).then(function (res) {
+      if (res === "sent") showSent(joke);
+      else if (res === "approved") approvedNow();
+      else if (res === "offline") message("<b>مش قادر أوصل للسيرفر</b>اتأكد من النت وجرّب/ي تفتح اللينك تاني.");
+      else message("<b>الطلب ما اتبعتش</b>حصلت مشكلة والسيرفر ما قبلش الطلب. جرّب/ي تفتح اللينك تاني بعد شوية.");
+    });
+  }
+
+  function showSent(joke) {
+    box("<div class=\"fntx\"><b>وصلت. مستني الحكم.</b>أول ما يوافق صاحب التطبيق، اقفل التطبيق وافتحه تاني.</div>"
+      + (joke ? '<div class="fnjoke">' + esc(joke) + "</div>" : "")
+      + '<button class="fnb" id="fnok" type="button">تمام</button>');
+    var b = document.getElementById("fnok");
+    if (b) b.onclick = closeSheet;
+  }
+
+  function message(html) {
+    box('<div class="fntx">' + html + "</div>" + '<button class="fnb" id="fnok" type="button">تمام</button>');
+    var b = document.getElementById("fnok");
+    if (b) b.onclick = closeSheet;
+  }
+
+  function approvedNow() {
+    box('<div class="fntx"><b>تمت الموافقة على أن الوضع الليلي يشتغل عندك</b>دوس/ي على الزرار وهنعيد تحميل الصفحة عشان الثيم ينزل.</div>'
+      + '<button class="fnb" id="fnok" type="button">تمام، شغّله</button>');
+    var b = document.getElementById("fnok");
+    if (b) b.onclick = function () { location.reload(); };
   }
 
   /* ---- the link: ?night=1 (or #night), optionally with &n=<a name to show the owner> ---- */
@@ -679,10 +747,10 @@ html[data-theme="night"] .sec h3{color:#e6e0ff!important}
     } catch (e) {}
   }
 
-  function send(name) {
+  function send(name, joke) {
     var who = (name || "").trim();
     if (who.length < 2) who = "وضع ليلي — جهاز " + dev().slice(0, 6);
-    return post("/req", { name: who, note: "الوضع الليلي في تطبيق الكلية", dev: dev(), app: APP })
+    return post("/req", { name: who, note: joke, dev: dev(), app: APP })
       .then(function (r) {
         if (r && r.id) { ls(K_REQ, r.id); return "sent"; }
         if (r && r.status === "approved" && r.tok) { take(r.tok); return "approved"; }
@@ -729,25 +797,14 @@ html[data-theme="night"] .sec h3{color:#e6e0ff!important}
       return;
     }
     if (link.on) {
-      if (ls(K_REQ)) {
-        sheet("<b>الطلب اتبعت، مستني الموافقة</b>الطلب بتاعك وصل لصاحب التطبيق. أول ما يوافق، اقفل التطبيق وافتحه تاني.", "تمام", null);
-        return;
-      }
-      send(link.name).then(function (res) {
-        if (res === "sent") sheet("<b>الطلب اتبعت، مستني الموافقة</b>الطلب بتاعك وصل لصاحب التطبيق. أول ما يوافق، اقفل التطبيق وافتحه تاني.", "تمام", null);
-        else if (res === "approved") sheet("<b>تمت الموافقة على أن الوضع الليلي يشتغل عندك</b>دوس/ي على الزرار وهنعيد تحميل الصفحة عشان الثيم ينزل.", "تمام، شغّله", function () { location.reload(); });
-        else if (res === "offline") sheet("<b>مش قادر أوصل للسيرفر</b>اتأكد من النت وجرب/ي تفتح اللينك تاني.", "تمام", null);
-        else sheet("<b>الطلب ما اتبعتش</b>حصلت مشكلة والسيرفر ما قبلش الطلب. جرّب/ي تفتح اللينك تاني بعد شوية.", "تمام", null);
-      });
+      if (ls(K_REQ)) { showSent(ls(K_JOKE) || ""); return; }
+      showForm(link.name);
       return;
     }
     if (ls(K_REQ)) {
       check().then(function (st) {
-        if (st === "approved") {
-          sheet("<b>تمت الموافقة على أن الوضع الليلي يشتغل عندك</b>دوس/ي على الزرار وهنعيد تحميل الصفحة عشان الثيم ينزل.", "تمام، شغّله", function () { location.reload(); });
-        } else if (st === "denied") {
-          sheet("<b>الطلب اترفض</b>صاحب التطبيق ما وافقش على الطلب ده.", "تمام", null);
-        }
+        if (st === "approved") { approvedNow(); }
+        else if (st === "denied") { message("<b>الطلب اترفض</b>صاحب التطبيق ما وافقش على الطلب ده."); }
       });
     }
   }
