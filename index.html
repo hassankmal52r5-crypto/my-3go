@@ -2523,7 +2523,7 @@ html[data-theme="night"] #tabstrip button:active{box-shadow:inset 0 2px 5px rgba
 .termdef{background-color:var(--sc-soft,#ede9fe)!important;color:var(--sc-ink,#4c1d95)!important}
 .langbtn{background-color:var(--sc-soft,#ede9fe)!important;border:0!important}
 /* the stitch: one dashed thread inside the edge of every piece */
-.btn::after,.lbtn::after,.opt::after,.chip::after,.hchip::after,.termdef::after,.setrow .sv .btn::after,.setrow .sv button::after{content:"";position:absolute;inset:4px;border-radius:inherit;border:1px dashed rgba(122,106,78,.34);pointer-events:none}
+.btn::after,.lbtn::after,.opt::after,.chip.open::after,.hchip::after,.termdef::after,.setrow .sv .btn::after,.setrow .sv button::after{content:"";position:absolute;inset:4px;border-radius:inherit;border:1px dashed rgba(122,106,78,.34);pointer-events:none}
 .opt.on::after,.chip.open::after,.btn:not(.ghost)::after{}.langbtn::before{content:"";position:absolute;inset:3px;border-radius:inherit;border:1px dashed rgba(122,106,78,.34);pointer-events:none}
 /* pressed: down and a little darker, never a ring */
 .btn:active,.lbtn:active,.opt:active,.chip:active,.hchip:active{transform:translateY(1px)!important;box-shadow:inset 0 2px 4px rgba(60,45,20,.22),inset 0 0 0 999px rgba(50,35,15,.05)!important}
