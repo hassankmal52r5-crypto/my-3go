@@ -4812,6 +4812,67 @@ html[data-theme="night"] body[data-subj] #pm-pill.pm-bub{
   border:2px solid color-mix(in srgb,rgb(var(--nA)) 70%,#000)!important;
   background-color:color-mix(in srgb,rgb(var(--nA)) 18%,#241d44)!important;
 }
+
+/* ---- the overlay surfaces take the open subject's colour, additively ----
+   Nothing here replaces anything from vc68/vc69/vc70: the shortcut rows and the timer keep their rules
+   exactly as they shipped, and these are new rules appended after them.
+   Sheets are body children, so they have no subject of their own. With a subject open, body carries
+   data-subj and publishes its accent as --nA, so a sheet, its rows and the hall's groups read the same
+   accent the cards behind them read. The mix stays low: a sheet is the largest surface on screen.
+   The sheets that carry their own id (#rvov, #hallov, #profov) also kept their own cloth, felt-dense,
+   a grey sheet that sat on top of the colour and swallowed it - which is why the ranking looked neutral
+   even when its colour was set. They wear the app's wool now, keyed to the same id. */
+html[data-theme="day"] body[data-subj] .fov > .fcard,
+html[data-theme="day"] body[data-subj] #rvov > .fcard,
+html[data-theme="day"] body[data-subj] #hallov > .fcard,
+html[data-theme="day"] body[data-subj] #profov > .fcard{
+  background-color:color-mix(in srgb,rgb(var(--nA)) 7%,var(--m3-card,#faf4e6))!important;
+}
+html[data-theme="night"] body[data-subj] .fov > .fcard,
+html[data-theme="night"] body[data-subj] #rvov > .fcard,
+html[data-theme="night"] body[data-subj] #hallov > .fcard,
+html[data-theme="night"] body[data-subj] #profov > .fcard{
+  background-color:color-mix(in srgb,rgb(var(--nA)) 14%,var(--m3-card,#191532))!important;
+}
+html[data-theme="day"] body #rvov > .fcard,
+html[data-theme="day"] body #hallov > .fcard,
+html[data-theme="day"] body #profov > .fcard{
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+}
+html[data-theme="night"] body #rvov > .fcard,
+html[data-theme="night"] body #hallov > .fcard,
+html[data-theme="night"] body #profov > .fcard{
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;
+  background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
+}
+html[data-theme="day"] body[data-subj] .fov .setrow{
+  background-color:color-mix(in srgb,rgb(var(--nA)) 8%,var(--m3-slab,#fffdf7))!important;
+}
+html[data-theme="night"] body[data-subj] .fov .setrow{
+  background-color:color-mix(in srgb,rgb(var(--nA)) 15%,var(--m3-slab,#241d44))!important;
+}
+/* the hall of fame: its colour and its glow in one rule, keyed to the hall's own container so the
+   hall's id-level rule stops outranking the glow */
+html[data-theme="day"] body #hallov .hallgrp{
+  background-color:color-mix(in srgb,rgb(var(--nA)) 9%,var(--m3-card,#faf4e6))!important;
+  box-shadow:
+    0 0 0 1px rgba(var(--nA),.22),
+    0 0 10px rgba(var(--nA),.16),
+    0 0 24px rgba(var(--nA),.08),
+    var(--m3-halo)!important;
+}
+html[data-theme="night"] body #hallov .hallgrp{
+  background-color:color-mix(in srgb,rgb(var(--nA)) 17%,var(--m3-card,#191532))!important;
+  box-shadow:
+    0 0 0 1px rgba(var(--nA),.38),
+    0 0 16px rgba(var(--nA),.30),
+    0 0 38px rgba(var(--nA),.14),
+    var(--m3-halo)!important;
+}
 </style>
 </body>
 </html>
