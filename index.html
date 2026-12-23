@@ -4780,6 +4780,38 @@ html[data-theme="day"] body .fov .hallgrp{
     0 0 24px rgba(var(--nA),.08),
     var(--m3-halo)!important;
 }
+
+/* ---- the shortcut rows and the floating timer take the subject's colour ----
+   The rows in «اختصارات المحاضرة», «حيل للحفظ» and «أرقام وقواعد سريعة» were the last neutral pieces on
+   a subject's screen: pale slabs with a purple number. They take a light tint of the open subject's own
+   accent - light, because a full cloth tint is what collapsed the subject distinction before - and the
+   number badge and its rule carry the accent itself, so the row reads as the subject's without the
+   cloth stopping being cloth. The badge is darkened toward black where the accent is pale, so the white
+   numeral on it stays readable.
+   The floating timer sits over content on every screen, so it takes the accent as an edge and a very
+   light tint rather than a solid fill: a solid fill at the subject's full strength would make a 48px
+   pill shout louder than the card behind it, and it would have to change its digits per subject. */
+html[data-theme="day"] body #app .note{
+  background-color:color-mix(in srgb,rgb(var(--nA)) 8%,var(--m3-slab,#fffdf7))!important;
+}
+html[data-theme="night"] body #app .note{
+  background-color:color-mix(in srgb,rgb(var(--nA)) 16%,var(--m3-slab,#241d44))!important;
+}
+html body #app .note .nn{
+  background-color:color-mix(in srgb,rgb(var(--nA)) 62%,#000)!important;
+  color:#fff!important;
+}
+html[data-theme="day"] body #app .note .nq{color:color-mix(in srgb,rgb(var(--nA)) 55%,#000)!important}
+html[data-theme="night"] body #app .note .nq{color:color-mix(in srgb,rgb(var(--nA)) 45%,#fff)!important}
+/* the timer: the accent as its edge, a whisper of it in the cloth, same 48px, digits unchanged */
+html[data-theme="day"] body[data-subj] #pm-pill.pm-bub{
+  border:2px solid color-mix(in srgb,rgb(var(--nA)) 70%,#fff)!important;
+  background-color:color-mix(in srgb,rgb(var(--nA)) 10%,#fffdf5)!important;
+}
+html[data-theme="night"] body[data-subj] #pm-pill.pm-bub{
+  border:2px solid color-mix(in srgb,rgb(var(--nA)) 70%,#000)!important;
+  background-color:color-mix(in srgb,rgb(var(--nA)) 18%,#241d44)!important;
+}
 </style>
 </body>
 </html>
