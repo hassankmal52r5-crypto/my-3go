@@ -4212,11 +4212,11 @@ html[data-theme="night"] body #app .naar::before{
   border-color:rgba(var(--nA),1)!important;
   box-shadow:
     inset 0 0 8px rgba(var(--nA),.95),
-    inset 0 0 26px rgba(var(--nA),.55),
-    inset 0 0 48px rgba(var(--nA),.22),
-    0 0 6px rgba(var(--nA),.85),
-    0 0 18px rgba(var(--nA),.55),
-    0 0 40px rgba(var(--nA),.30)!important;
+    inset 0 0 20px rgba(var(--nA),.34),
+    inset 0 0 34px rgba(var(--nA),.16),
+    0 0 4px rgba(var(--nA),.75),
+    0 0 10px rgba(var(--nA),.38),
+    0 0 14px rgba(var(--nA),.10)!important;
 }
 html[data-theme="night"] body #app .chip::before,
 html[data-theme="night"] body #app .hchip::before,
@@ -4310,6 +4310,73 @@ html[data-theme="night"] body #app .naar::before{
     0 0 6px rgba(var(--nA),.85),
     0 0 18px rgba(var(--nA),.52),
     0 0 38px rgba(var(--nA),.30)!important;
+}
+
+/* ---- the answer option wears its verdict ----
+   The doctor: two options, one ring colour, and no way to tell which was right. The state was already in
+   the DOM - the app marks the correct option .ok and the one that was picked and wrong .bad, both at
+   answer time, and leaves every option he did not pick untouched. So the dye goes on those two classes
+   and nowhere else: green cloth on .ok, red on .bad, in the same dye language as the Recall card (day:
+   wool multiplied over the colour; night: hue and saturation over the night wool's own light and shade),
+   and the ring itself takes the verdict too, by handing the seam the state's own light instead of the
+   subject's, so the halo around a right answer is green and around a wrong one red.
+   An option he never chose keeps its neutral cloth: it is not dyed red as though he had picked it.
+   The class is doubled in the selector on purpose: the app also ships html.ap-on #app .opt.ok, which
+   carries three classes to my two and was quietly winning, so the dye never reached the screen. */
+html body #app .opt.opt.ok{
+  --nA:34,197,94;
+  background-color:#8fd6ab!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  color:#0e4527!important;
+}
+html body #app .opt.opt.bad{
+  --nA:220,38,38;
+  background-color:#e89c9c!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  color:#5c1010!important;
+}
+html[data-theme="night"] body #app .opt.opt.ok{
+  --nA:34,197,94;
+  background-color:#123f28!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;
+  background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
+  color:#eafff2!important;
+}
+html[data-theme="night"] body #app .opt.opt.bad{
+  --nA:220,38,38;
+  background-color:#411616!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;
+  background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
+  color:#ffecec!important;
+}
+
+/* ---- the definition bubble is the open chip's, so it wears the chip's colour ----
+   The chip already owns an accent (the subject's), and the chip already carries the open state; the
+   bubble was the one piece still painted as a plain slab, so the link between a chip and the words it
+   opens was lost. The bubble now takes that same accent - the accent mixed into the card cloth, with the
+   accent itself as its edge - in both themes, so tapping another chip brings another accent with it. */
+html body #app .termdef{
+  background-color:color-mix(in srgb,var(--sc) 16%,var(--m3-card))!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  color:var(--sc-ink,var(--m3-ink))!important;
+  border-inline-start:3px solid var(--sc)!important;
+  border-radius:14px!important;
+}
+html[data-theme="night"] body #app .termdef{
+  background-color:color-mix(in srgb,var(--sc) 24%,var(--m3-card))!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;
+  background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
+  color:var(--sc-ink,var(--m3-ink))!important;
+  border-inline-start:3px solid var(--sc)!important;
 }
 </style>
 </body>
