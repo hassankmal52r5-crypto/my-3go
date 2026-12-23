@@ -276,7 +276,7 @@ var mem=window.__bkMem;
 var trail=[],idx=0,pop=0,lastKey=null;
 /* the overlays that are open right now, the entries each was given, and the two counters that keep
    one close from taking a second entry with it */
-var bkOpen=[],bkGuard=0,bkSkip=0,bkGuardT=0;
+var bkOpen=[],bkGuard=0,bkSkip=0,bkGuardT=0,bkHold=0;
 
 function keyOf(){return cur===null?"null":String(cur)}
 function keep(){try{var k=keyOf(),m=mem[k]||(mem[k]={y:0,t:"learn"});m.y=Math.round(window.scrollY||0);m.t=tab}catch(e){}}
@@ -331,6 +331,20 @@ function closeTop(){
  function(){var t=document.getElementById("tourcard");if(t&&getComputedStyle(t).display!=="none"){tourEnd();return true}}];
  for(var i=0;i<o.length;i++){try{if(o[i]())return true}catch(e){}}return false}
 
+/* One step up, asked for by a button inside a sheet. It is the same press the phone's back makes:
+   the entry the sheet was given is taken back, the popstate handler closes the sheet that is open,
+   and the screen underneath is the one he came from. A sheet with no entry of its own has nothing
+   to take back, so whatever is open on top is closed in place. */
+window.__bkStep=function(){
+ try{var st=history.state||{};if(st.o){history.back();return true}}catch(e){}
+ return closeTop()};
+
+/* A sheet that is closed by the same press that opens a screen does not take its entry back: the
+   screen is drawn on that entry instead, so the press after the screen is the screen below it and
+   no spent entry is left behind. The count covers the sheets that one press closes; it is cleared
+   on the next task, so a sheet that never came cannot leave it standing. */
+window.__bkHold=function(n){bkHold=n||1;setTimeout(function(){bkHold=0},0)};
+
 addEventListener("popstate",function(){
  if(bkGuard>0){bkGuard--;return}    /* a close took back the entry it had pushed: nothing to close */
  var st=history.state||{},k=(typeof st.s==="string")?st.s:null;
@@ -369,6 +383,7 @@ addEventListener("popstate",function(){
    if(hit)continue;
    e=bkOpen.splice(i,1)[0];
    if(!e.pushed)continue;
+   if(bkHold>0){bkHold--;continue}   /* the screen that replaces this sheet is drawn on its entry */
    if(bkSkip>0){bkSkip--;continue}
    /* Only an entry that is still the top one can be taken back here. When the same tap closed the
       overlay and moved to a screen, that entry has already been relabelled for the screen (__bkSync),

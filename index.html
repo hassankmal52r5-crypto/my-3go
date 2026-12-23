@@ -2160,6 +2160,14 @@ html[data-theme="night"] .note{background-image:url("felt-night.png");background
 .rc-fr,.rc-bk{background-image:url("felt-light.png");background-size:192px 192px;background-repeat:repeat;background-blend-mode:multiply}
 html[data-theme="night"] .rc-fr,html[data-theme="night"] .rc-bk{background-image:url("felt-night.png");background-blend-mode:soft-light}
 html[data-theme="night"] .rc-clip{box-shadow:0 16px 34px rgba(0,0,0,.5)}
+/*CSS:FIGPLATE*/
+/* A figure drawn on a white plate is inverted at night (img.figwhite) so its line art reads as
+   night art - but the plate itself inverts from #fff to #000, and a pure black rectangle with
+   square corners inside a navy felt card is the defect he pointed at. The plate is the card, not a
+   colour of its own, so the inverted plate is dropped out instead of painted: screen contributes
+   nothing where the plate is black, and the card's own felt shows through it. The artwork keeps the
+   inverted colours it already had. Day is untouched - its rule is filter:none. */
+html[data-theme="night"] img.figwhite{mix-blend-mode:screen}
 /*CSS:SHEETFELT*/
 /* ---- dense short wool, cut from the reference he sent ----
    One tile of real pile, drawn 1:1 with the device pixel grid (a 512px tile at 256 CSS px is

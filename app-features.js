@@ -122,7 +122,7 @@ window.__hallScreen=function(){
     element, so if the button's size ever changes the spacer follows it. */
  var pmH=48;try{var _pb=document.querySelector("#pm-pill");if(_pb){var _pr=_pb.getBoundingClientRect();if(_pr.height)pmH=Math.round(_pr.height)}}catch(e){}
  h+='<div style="height:'+(pmH+42)+'px"></div>';
- ovOpen("hallov",'<div class="fbar"><button class="fback" onclick="ovClose(\'hallov\')" aria-label="رجوع">'+ic2('back')+'</button></div>'+h);
+ ovOpen("hallov",'<div class="fbar"><button class="fback" onclick="__bkSheet(\'hallov\')" aria-label="رجوع">'+ic2('back')+'</button></div>'+h);
 };
 function ic2(n){try{return ic(n)}catch(e){return ""}}
 /* the check runs a few times a minute rather than being wired into every answering path: it is a
@@ -136,6 +136,29 @@ window.ovClose=function(id){const o=document.getElementById(id);if(o)o.remove()}
    .fback button at the top of the card; the rest had none, so the only way out was the button at
    the bottom of a long scroll. The markup here is the same row, the same button, the same place. */
 window.ovBack=function(id){return '<div class="fbar"><button class="fback" onclick="ovClose(\''+id+'\')" aria-label="رجوع">'+ic2('back')+'</button></div>'};
+/* The back button of a sheet, and one press is one step up. It asks the trail in sc.js first, so the
+   sheet is closed together with the history entry it was given and the screen he came from is the
+   one that shows; a sheet that was never given an entry falls back to its own close. Without this,
+   a sheet whose entry had been spent closed on screen and left a dead press behind it - the next
+   press took him out of the app instead of back. */
+window.__bkSheet=function(id){
+ try{if(window.__bkStep)return window.__bkStep()}catch(e){}
+ try{if(window.ovClose)window.ovClose(id)}catch(e){}
+ return false};
+/* The lab is a screen, not a sheet, and two sheets are open under this row, while the trail gives
+   one press one entry. So the pair leaves as one step: neither sheet takes its entry back (the trail
+   is told to hold them), the settings sheet's entry is taken back once, and the lab is drawn on the
+   entry that is left - the profile's - which the trail relabels into the lab's. Drawing the lab in
+   the same press instead relabels the settings' entry and leaves the profile's behind it, spent:
+   the press after the lab then re-draws home instead of leaving the app. */
+window.__labFromSettings=function(){
+ try{if(window.__bkHold)window.__bkHold(2)}catch(e){}
+ try{if(window.ovClose){window.ovClose('setov');window.ovClose('profov')}}catch(e){}
+ var done=false;
+ function go(){if(done)return;done=true;try{goLab()}catch(e){}}
+ try{addEventListener('popstate',go,{once:true})}catch(e){}
+ try{history.back()}catch(e){return go()}
+ setTimeout(go,300)};                       /* the traversal never landed: draw the lab anyway */
 /*END*/
 
 /*FEAT:exam*/
@@ -311,7 +334,10 @@ window.ovBack=function(id){return '<div class="fbar"><button class="fback" oncli
   var cnt=total>0
    ?'<span class="sd" style="margin:0;direction:ltr;font:700 11.5px/1 inherit;white-space:nowrap">'+got+' / '+total+'</span>'
    :'<span class="sd" style="margin:0">افتح</span>';
-  return '<button class="setnav" type="button" onclick="ovClose(\'profov\');window.__hallScreen()"><span>🏛 قاعة المشاهير</span>'+cnt+'</button>';
+  /* The hall opens over the profile, it does not replace it: one press of back puts him on the
+     profile again, which is the screen he came from. Closing the profile here is what used to
+     spend its history entry and leave the hall standing on the home screen. */
+  return '<button class="setnav" type="button" onclick="window.__hallScreen()"><span>🏛 قاعة المشاهير</span>'+cnt+'</button>';
  }
  window.__profileScreen=function(){
   var p={};try{p=JSON.parse(localStorage.getItem("my3go.profile")||"{}")}catch(e){}
@@ -324,7 +350,9 @@ window.ovBack=function(id){return '<div class="fbar"><button class="fback" oncli
   var boss=0;try{boss=(window.bossStat?window.bossStat().n:0)}catch(e){}
   var streak=0;try{streak=(window.__streak?window.__streak():0);if(!streak)streak=((S.chest&&S.chest.streak)||0)}catch(e){}
   var pic='<img class="pfimg pfbig" src="'+(p.pic||DEF_AV)+'" alt="">';
-  ovOpen("profov",'<div class="fbar"><button class="fgear" onclick="ovClose(\'profov\');window.__settingsOpen()" aria-label="الإعدادات">'+ic('gear')+'</button><button class="fback" onclick="ovClose(\'profov\')" aria-label="رجوع">'+ic('back')+'</button></div>'+pic
+  /* Same rule as the hall row: the gear opens the settings over the profile instead of closing it,
+     so the settings sheet gets a history entry of its own and its back button lands on the profile. */
+  ovOpen("profov",'<div class="fbar"><button class="fgear" onclick="window.__settingsOpen()" aria-label="الإعدادات">'+ic('gear')+'</button><button class="fback" onclick="ovClose(\'profov\')" aria-label="رجوع">'+ic('back')+'</button></div>'+pic
    +'<div class="setrow"><div><div class="sl">الاسم</div></div><div class="sv"><input id="pfN" type="text" oninput="window.__pfName(this.value)" value="'+(p.name||"").replace(/"/g,"&quot;")+'" placeholder="اسمك" class="pfname" style="font:700 14px/1 inherit;width:170px;text-align:right"></div></div>'
    +'<div class="setrow"><div><div class="sl">محاضرات خلصتها</div></div><div class="sv"><b>'+done+'</b></div></div>'
    +achRow()
@@ -380,7 +408,8 @@ window.__profileSave=function(){
   var swVib=mkSw(vibOn,'window.__vibSet('+(!vibOn)+')');
   var h='<h3>'+ic('gear')+' الإعدادات</h3>'
    +'<div class="setrow"><div><div class="sl">الليل والنهار</div><div class="sd">'+(night?"ليلي دلوقتي · التبديل التلقائي شغّال زي ما هو":"نهاري دلوقتي · التبديل التلقائي شغّال زي ما هو")+'</div></div><div class="sv">'+thm+'</div></div>'
-   +'<button class="setnav" onclick="ovClose(\'setov\');goLab()"><span>'+ic('lab')+' المعمل</span><span class="sd" style="margin:0">افتح</span></button>'
+   +'<button class="setnav" onclick="window.__labFromSettings()"><span>'+ic('lab')+' المعمل</span><span class="sd" style="margin:0">افتح</span></button>'
+   +'<button class="setnav" onclick="window.__hallScreen()"><span>🏛 قاعة المشاهير</span><span class="sd" style="margin:0">افتح</span></button>'
    +'<div class="setrow"><div><div class="sl">المنافس</div></div><div class="sv">'+swRival+'</div></div>'
    +'<div class="setrow"><div><div class="sl">تشريح الغلط</div></div><div class="sv">'+swAutopsy+'</div></div>'
    +'<div class="setrow settap" onclick="window.__notifTest()"><div><div class="sl">تجربة الإشعار</div></div><div class="sv"><span class="setplus">›</span></div></div>'
@@ -388,8 +417,14 @@ window.__profileSave=function(){
    +(window.__xnSettingsRow?window.__xnSettingsRow():'')
    +'<div class="setrow settap" onclick="window.__pomoScreen()"><div><div class="sl">البومودورو</div><div class="sd">مدة الشغل · الراحة · عدد الجلسات</div></div><div class="sv"><span class="sd" style="margin:0;direction:ltr">'+pc.focus+' / '+pc.short+' / '+pc.rounds+'</span></div></div>'
    +'<div class="setrow"><div><div class="sl">الاهتزاز</div><div class="sd">'+(window.__vibOn&&window.__vibOn()?"شغّال":"مقفول")+'</div></div><div class="sv">'+swVib+'</div></div>'
-   +'<button class="setnav" onclick="window.__dataScreen()"><span>'+ic('upload')+' البيانات · نسخة واسترجاع</span><span class="sd" style="margin:0">صدّر أو ارجع من ملف</span></button>'
-  ovOpen("setov",'<div class="fbar"><button class="fback" onclick="ovClose(\'setov\')" aria-label="رجوع">'+ic('back')+'</button></div>'+h);
+   +'<button class="setnav" onclick="window.__dataScreen()"><span>'+ic('upload')+' البيانات · نسخة واسترجاع</span><span class="sd" style="margin:0">صدّر أو ارجع من ملف</span></button>';
+  /* The floating pomodoro button is fixed over the sheet's bottom corner, so the sheet carries the
+     same spacer the hall carries - the button's own height plus a gap, measured from the live button
+     - and its last rows come to rest above it instead of under it. The button is never moved, hidden
+     or resized for this: the sheet's space grows, not the button's. */
+  var pmH=48;try{var _pb=document.querySelector("#pm-pill");if(_pb){var _pr=_pb.getBoundingClientRect();if(_pr.height)pmH=Math.round(_pr.height)}}catch(e){}
+  h+='<div style="height:'+(pmH+42)+'px"></div>';
+  ovOpen("setov",'<div class="fbar"><button class="fback" onclick="__bkSheet(\'setov\')" aria-label="رجوع">'+ic('back')+'</button></div>'+h);
  };
 })();
 /*END*/
