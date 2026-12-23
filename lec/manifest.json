@@ -1,5 +1,5 @@
 {
- "build": "2026-12-23T0630",
+ "build": "2026-12-23T0808",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -115,6 +115,73 @@
    ]
   }
  ],
+ "surfaces": {
+  "file": {
+   "what": "the lecture file the loader fetches",
+   "src": "manifest field",
+   "need": "derived"
+  },
+  "packs": {
+   "what": "figure packs fetched for the lecture",
+   "src": "manifest field",
+   "need": "derived"
+  },
+  "scripts": {
+   "what": "extra figure scripts fetched for it",
+   "src": "manifest field",
+   "need": "derived"
+  },
+  "notes": {
+   "what": "the Notes tab",
+   "src": "the lecture file",
+   "need": "derived"
+  },
+  "picker": {
+   "what": "the picker card and its number",
+   "src": "manifest order",
+   "need": "derived"
+  },
+  "progress": {
+   "what": "the progress store key",
+   "src": "the lecture id",
+   "need": "derived"
+  },
+  "colour": {
+   "what": "subject colour tokens, day and night",
+   "src": "index.html",
+   "need": "must"
+  },
+  "review": {
+   "what": "the review sheet and its points",
+   "src": "review.js SHEETS",
+   "need": "must"
+  },
+  "tricks": {
+   "what": "memory tricks",
+   "src": "sc.js SC_MNE",
+   "need": "must"
+  },
+  "boss": {
+   "what": "boss map wrong options",
+   "src": "bossdef.js",
+   "need": "must"
+  },
+  "tables": {
+   "what": "typeset tables",
+   "src": "tables.js TBLKEYS",
+   "need": "declared"
+  },
+  "captions": {
+   "what": "figure captions",
+   "src": "figcaps.js",
+   "need": "declared"
+  },
+  "pageobj": {
+   "what": "figure page geometry for tools/lint.js",
+   "src": "tools/pageobjects.json",
+   "need": "declared"
+  }
+ },
  "lectures": [
   {
    "id": "ct1",
@@ -124,9 +191,9 @@
    "title": "CT introduction, principles and history",
    "secs": 20,
    "quiz": 11,
-   "recall": 15,
-   "bytes": 68127,
-   "h": "e1707b",
+   "recall": 20,
+   "bytes": 73229,
+   "h": "2705c8",
    "packs": [
     "figs_lec_ct1.js"
    ],
@@ -164,9 +231,9 @@
    "title": "Digital image processing, reconstruction and system physics",
    "secs": 23,
    "quiz": 12,
-   "recall": 14,
-   "bytes": 72984,
-   "h": "f6993c",
+   "recall": 23,
+   "bytes": 79215,
+   "h": "9197f4",
    "packs": [
     "figs_lec_ct2.js"
    ],
@@ -204,9 +271,9 @@
    "title": "CT instrumentation and system components",
    "secs": 23,
    "quiz": 10,
-   "recall": 17,
-   "bytes": 74266,
-   "h": "52a828",
+   "recall": 23,
+   "bytes": 79592,
+   "h": "bb50a6",
    "packs": [
     "figs_lec_ct3.js"
    ],
@@ -246,9 +313,9 @@
    "title": "Helical / spiral CT and multislice CT (MSCT)",
    "secs": 10,
    "quiz": 9,
-   "recall": 7,
-   "bytes": 189164,
-   "h": "81f940",
+   "recall": 10,
+   "bytes": 191612,
+   "h": "ca628c",
    "slides": 36,
    "packs": [],
    "surfaces": {
@@ -272,9 +339,9 @@
    "title": "CT Image Quality",
    "secs": 10,
    "quiz": 13,
-   "recall": 7,
-   "bytes": 151109,
-   "h": "9e80c3",
+   "recall": 11,
+   "bytes": 154146,
+   "h": "dbb8a4",
    "packs": [
     "figs_lec_ct5.js"
    ],
@@ -1045,9 +1112,9 @@
    "title": "Automatic processors 1",
    "secs": 11,
    "quiz": 11,
-   "recall": 8,
-   "bytes": 65359,
-   "h": "920583",
+   "recall": 13,
+   "bytes": 70421,
+   "h": "c4c433",
    "packs": [
     "figs_lec_photo8.js"
    ],
@@ -1129,9 +1196,9 @@
    "title": "Image artifacts 1",
    "secs": 11,
    "quiz": 13,
-   "recall": 8,
-   "bytes": 50173,
-   "h": "1d007d",
+   "recall": 12,
+   "bytes": 52823,
+   "h": "503fc8",
    "packs": [
     "figs_lec_photo11.js",
     "figs_lec_photo11_2.js",
@@ -1817,9 +1884,9 @@
    "slides": 44,
    "secs": 19,
    "quiz": 10,
-   "recall": 13,
-   "bytes": 51912,
-   "h": "71c591",
+   "recall": 20,
+   "bytes": 55443,
+   "h": "9b2bdb",
    "packs": [],
    "surfaces": {
     "file": 1,
@@ -1843,9 +1910,9 @@
    "slides": 26,
    "secs": 7,
    "quiz": 10,
-   "recall": 13,
-   "bytes": 98038,
-   "h": "707780",
+   "recall": 17,
+   "bytes": 99633,
+   "h": "cecd23",
    "packs": [
     "figs_lec_inst3.js"
    ],
@@ -1897,9 +1964,9 @@
    "slides": 53,
    "secs": 20,
    "quiz": 10,
-   "recall": 13,
-   "bytes": 59637,
-   "h": "534d3e",
+   "recall": 20,
+   "bytes": 64961,
+   "h": "01a1e9",
    "packs": [],
    "surfaces": {
     "file": 1,
@@ -1923,9 +1990,9 @@
    "slides": 26,
    "secs": 7,
    "quiz": 10,
-   "recall": 13,
-   "bytes": 97985,
-   "h": "56c253",
+   "recall": 17,
+   "bytes": 99644,
+   "h": "09cccf",
    "packs": [
     "figs_lec_mri3.js"
    ],
@@ -1994,72 +2061,5 @@
     "colour": 1
    }
   }
- ],
- "surfaces": {
-  "file": {
-   "what": "the lecture file the loader fetches",
-   "src": "manifest field",
-   "need": "derived"
-  },
-  "packs": {
-   "what": "figure packs fetched for the lecture",
-   "src": "manifest field",
-   "need": "derived"
-  },
-  "scripts": {
-   "what": "extra figure scripts fetched for it",
-   "src": "manifest field",
-   "need": "derived"
-  },
-  "notes": {
-   "what": "the Notes tab",
-   "src": "the lecture file",
-   "need": "derived"
-  },
-  "picker": {
-   "what": "the picker card and its number",
-   "src": "manifest order",
-   "need": "derived"
-  },
-  "progress": {
-   "what": "the progress store key",
-   "src": "the lecture id",
-   "need": "derived"
-  },
-  "colour": {
-   "what": "subject colour tokens, day and night",
-   "src": "index.html",
-   "need": "must"
-  },
-  "review": {
-   "what": "the review sheet and its points",
-   "src": "review.js SHEETS",
-   "need": "must"
-  },
-  "tricks": {
-   "what": "memory tricks",
-   "src": "sc.js SC_MNE",
-   "need": "must"
-  },
-  "boss": {
-   "what": "boss map wrong options",
-   "src": "bossdef.js",
-   "need": "must"
-  },
-  "tables": {
-   "what": "typeset tables",
-   "src": "tables.js TBLKEYS",
-   "need": "declared"
-  },
-  "captions": {
-   "what": "figure captions",
-   "src": "figcaps.js",
-   "need": "declared"
-  },
-  "pageobj": {
-   "what": "figure page geometry for tools/lint.js",
-   "src": "tools/pageobjects.json",
-   "need": "declared"
-  }
- }
+ ]
 }
