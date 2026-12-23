@@ -5,11 +5,11 @@
  },
  "angry.js": {
   "v": "6",
-  "sha256": "e17a07154fea34ab9f29296287e41433280543ad4bdc0ba8784df4763900b3bb"
+  "sha256": "cab85c703563a86efff25aea6739d26f39b475a468a1093ca801d94b545fe5d0"
  },
  "app-core.js": {
-  "v": "39",
-  "sha256": "b18af5ae3cb837a8d545d384192c605879f9e029c0ab1d861e977e37b8a6d19f"
+  "v": "40",
+  "sha256": "6fe429b06ba82aca61b5e62789c8b0df7173ffdd12770d5dcad8ebca013a756e"
  },
  "app-features.js": {
   "v": "16",
