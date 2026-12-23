@@ -3161,7 +3161,7 @@ html[data-theme="night"] body #tabstrip button{
   background-blend-mode:normal,normal!important;
   color:var(--m3-ink)!important;
 }
-html[data-theme="night"] body #tabstrip button.on{
+html[data-theme="night"] body #app #tabstrip button.on{
   background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
   background-blend-mode:normal,normal!important;
   color:#fff!important;
@@ -3727,7 +3727,7 @@ html body #tabstrip button.on{
 html body #tabstrip button.on{font-weight:900!important;letter-spacing:-.1px!important}
 /* night: the same pieces in navy, the same saturated inks glowing on them */
 html[data-theme="night"] body #tabstrip button,
-html[data-theme="night"] body #tabstrip button.on{
+html[data-theme="night"] body #app #tabstrip button.on{
   background-color:#1c2144!important;
   background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
   background-blend-mode:normal,normal!important;
@@ -4616,6 +4616,169 @@ html[data-theme="night"] body[data-subj] #hdr p,
 html[data-theme="night"] body[data-subj] #hdr .bsmall,
 html[data-theme="night"] body[data-subj] #hdr .lec{
   color:#e6ddfb!important;
+}
+
+/* ---- glow samples: the colour a surface already carries, thrown onto the cloth around it ----
+   Not a neon ring. A neon ring is a bright stroke with a hard edge; this is only light: the surface's
+   own accent, at low alpha, spilling a short distance past its edge and no further. The stroke stays
+   whatever it already was - the ring, the stitch and the seam are untouched - and nothing is added
+   inside the shape, so the felt keeps its nap.
+   Two intensities on purpose. Big surfaces (a subject card, a rival pillow, the header) take the soft
+   one: a wide, weak bloom that reads as the card sitting in its own light. Small controls (the active
+   tab, a primary button) take the tight one, because a 40px tab cannot carry a 40px bloom without it
+   becoming a smudge. --glowK scales both, so one class shows the difference on the same screen. */
+html body #app .card.subj,
+html body .pfblocks .card.subj,
+html body .fov .rv-row,
+html[data-theme] body[data-subj] #hdr,
+html body #tabstrip button.on,
+html body #app .btn:not(.ghost){
+  --glowK:1;
+}
+html.glow-strong body #app .card.subj,
+html.glow-strong body .pfblocks .card.subj,
+html.glow-strong body .fov .rv-row,
+html.glow-strong body[data-subj] #hdr,
+html.glow-strong body #tabstrip button.on,
+html.glow-strong body #app .btn:not(.ghost){
+  --glowK:1.9;
+}
+/* day: the same light, weaker, because a strong bloom on cream turns to mud */
+html[data-theme="day"] body #app .card.subj,
+html[data-theme="day"] body .pfblocks .card.subj{
+  box-shadow:
+    0 0 0 1px rgba(var(--nA),calc(.22*var(--glowK))),
+    0 0 10px rgba(var(--nA),calc(.16*var(--glowK))),
+    0 0 24px rgba(var(--nA),calc(.08*var(--glowK))),
+    var(--m3-halo)!important;
+}
+html[data-theme="night"] body #app .card.subj,
+html[data-theme="night"] body .pfblocks .card.subj{
+  box-shadow:
+    0 0 0 1px rgba(var(--nA),calc(.38*var(--glowK))),
+    0 0 16px rgba(var(--nA),calc(.30*var(--glowK))),
+    0 0 38px rgba(var(--nA),calc(.14*var(--glowK))),
+    var(--m3-halo)!important;
+}
+html[data-theme="day"] body .fov .rv-row{
+  box-shadow:
+    0 0 0 1px color-mix(in srgb,var(--rad) calc(30% * var(--glowK)),transparent),
+    0 0 12px color-mix(in srgb,var(--rad) calc(18% * var(--glowK)),transparent),
+    0 0 26px color-mix(in srgb,var(--rad) calc(9% * var(--glowK)),transparent),
+    var(--m3-halo-sm,#0000 0 0 0)!important;
+}
+html[data-theme="night"] body .fov .rv-row{
+  box-shadow:
+    0 0 0 1px color-mix(in srgb,var(--rad) calc(46% * var(--glowK)),transparent),
+    0 0 16px color-mix(in srgb,var(--rad) calc(34% * var(--glowK)),transparent),
+    0 0 34px color-mix(in srgb,var(--rad) calc(16% * var(--glowK)),transparent)!important;
+}
+html[data-theme="day"] body[data-subj] #hdr{
+  box-shadow:
+    rgba(70,50,20,.10) 0 2px 4px 0,
+    rgba(70,50,20,.14) 0 6px 14px -4px,
+    0 0 22px rgba(var(--nA),calc(.16*var(--glowK))),
+    0 0 54px rgba(var(--nA),calc(.08*var(--glowK))),
+    rgba(255,255,255,.55) 0 1px 0 0 inset,
+    rgba(0,0,0,.28) 0 -8px 16px -10px inset!important;
+}
+html[data-theme="night"] body[data-subj] #hdr{
+  box-shadow:
+    rgba(0,0,0,.55) 0 2px 4px 0,
+    rgba(0,0,0,.45) 0 16px 34px 0,
+    0 0 26px rgba(var(--nA),calc(.30*var(--glowK))),
+    0 0 64px rgba(var(--nA),calc(.14*var(--glowK))),
+    rgba(255,255,255,.16) 0 1px 0 0 inset,
+    rgba(0,0,0,.55) 0 -8px 18px -10px inset!important;
+}
+/* the small controls: tight, so the light stays inside the piece rather than around it */
+html[data-theme="day"] body #app #tabstrip button.on{
+  box-shadow:
+    0 0 8px rgba(var(--nA),calc(.30*var(--glowK))),
+    0 0 18px rgba(var(--nA),calc(.14*var(--glowK))),
+    var(--m3-halo-sm,#0000 0 0 0)!important;
+}
+html[data-theme="night"] body #app #tabstrip button.on{
+  box-shadow:
+    0 0 10px rgba(var(--nA),calc(.55*var(--glowK))),
+    0 0 22px rgba(var(--nA),calc(.26*var(--glowK))),
+    var(--m3-halo-sm,#0000 0 0 0)!important;
+}
+
+/* ---- the soft glow, everywhere a surface carries a colour ----
+   The doctor chose the quiet one. These are the numbers he was shown and nothing else: a 1px tint at
+   38% and a bloom that dies by 38px at night for large surfaces, and a 10px bloom at 55% for small
+   controls, which stays inside the piece.
+   The light is the surface's own accent and it sits outside the shape, on the seam and the edge. The
+   cloth inside is never tinted by this pass: colouring the cloth is what killed the subject
+   distinction in the measurement before, and this glow must not do it again.
+   Day uses the same recipe at lower numbers so the two themes stay one system rather than two. */
+html[data-theme="night"] body #app .card.sec,
+html[data-theme="night"] body #app .hallgrp.hallgrp.hallgrp,
+html[data-theme="night"] body #app .qcard,
+html[data-theme="night"] body #app .labcard,
+html[data-theme="night"] body .fov .setrow,
+html[data-theme="night"] body .pfblocks .setrow{
+  box-shadow:
+    0 0 0 1px rgba(var(--nA),.38),
+    0 0 16px rgba(var(--nA),.30),
+    0 0 38px rgba(var(--nA),.14),
+    var(--m3-halo)!important;
+}
+html[data-theme="day"] body #app .card.sec,
+html[data-theme="day"] body #app .hallgrp.hallgrp.hallgrp,
+html[data-theme="day"] body #app .qcard,
+html[data-theme="day"] body #app .labcard,
+html[data-theme="day"] body .fov .setrow,
+html[data-theme="day"] body .pfblocks .setrow{
+  box-shadow:
+    0 0 0 1px rgba(var(--nA),.22),
+    0 0 10px rgba(var(--nA),.16),
+    0 0 24px rgba(var(--nA),.08),
+    var(--m3-halo)!important;
+}
+/* small controls: the light stays inside the piece */
+html[data-theme="night"] body #app .chip,
+html[data-theme="night"] body #app .hchip,
+html[data-theme="night"] body #app .lbtn,
+html[data-theme="night"] body #app .btn:not(.ghost){
+  box-shadow:
+    0 0 10px rgba(var(--nA),.55),
+    0 0 22px rgba(var(--nA),.26),
+    var(--m3-halo-sm,0 0 0 0 transparent)!important;
+}
+html[data-theme="day"] body #app .chip,
+html[data-theme="day"] body #app .hchip,
+html[data-theme="day"] body #app .lbtn,
+html[data-theme="day"] body #app .btn:not(.ghost){
+  box-shadow:
+    0 0 8px rgba(var(--nA),.30),
+    0 0 18px rgba(var(--nA),.14),
+    var(--m3-halo-sm,0 0 0 0 transparent)!important;
+}
+/* the hall of fame's own rows and the profile's subject cards already carry the large-surface recipe */
+html[data-theme="night"] body .fov .hallgrp.hallgrp.hallgrp,
+html[data-theme="night"] body #app .hallgrp.hallgrp .hallrow{
+  box-shadow:
+    0 0 0 1px rgba(var(--nA),.38),
+    0 0 16px rgba(var(--nA),.30),
+    0 0 38px rgba(var(--nA),.14),
+    var(--m3-halo)!important;
+}
+
+html body .fov .hallgrp{
+  box-shadow:
+    0 0 0 1px rgba(var(--nA),.38),
+    0 0 16px rgba(var(--nA),.30),
+    0 0 38px rgba(var(--nA),.14),
+    var(--m3-halo)!important;
+}
+html[data-theme="day"] body .fov .hallgrp{
+  box-shadow:
+    0 0 0 1px rgba(var(--nA),.22),
+    0 0 10px rgba(var(--nA),.16),
+    0 0 24px rgba(var(--nA),.08),
+    var(--m3-halo)!important;
 }
 </style>
 </body>
