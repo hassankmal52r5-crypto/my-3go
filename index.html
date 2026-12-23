@@ -162,6 +162,11 @@ html[data-theme="night"] .subj.s-inst{background-image:linear-gradient(158deg,rg
 .subj .stile{border:0!important;box-shadow:none!important;border-radius:14px!important}
 html[data-theme="night"] .subj .stile{box-shadow:none!important;border:0!important}
 html[data-theme="day"] .subj .stile{box-shadow:none!important}
+/*CSS:FITFIX*/
+/* nothing a lecture holds may be wider than the card that holds it */
+.card :is(figure,.figimg,.svgfig,.pic,.tblcard,table.artbl){max-width:100%!important;box-sizing:border-box!important}
+.card :is(figure,.figimg,.svgfig,.pic) img,.card :is(figure,.figimg,.svgfig,.pic) svg{max-width:100%!important;height:auto!important}
+.card :is(.figcap,.cap-en,.cap-ar,p,li,td,th){overflow-wrap:anywhere!important;max-width:100%!important}
 /*CSS:CHIPFIT*/
 /* a term chip stays inside the card it belongs to, at every width */
 .chips{display:flex!important;flex-wrap:wrap!important;gap:6px!important;max-width:100%!important;margin:10px 0 4px!important}

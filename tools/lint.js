@@ -192,11 +192,27 @@ for(const id of Object.keys(Q)){
       }
       /* Arabic that lives inside the card - a bilingual caption span - is Arabic the reader sees,
          so it counts toward the block's coverage alongside the ar field. */
-      const ew=enWords(en), aw=arWords(ar)+arWords(en);
+      /* Tables, svg drawings and style blocks are not English prose. A table stays English by
+         design and owes no Arabic, and a drawing's labels are judged by the figure gate, so all
+         three are stripped before the count. A card that is only a table then has no English
+         prose at all and is not an English block: it drops out of R6 instead of failing it. */
+      const enProse=String(en||'')
+        .replace(/<table[\s\S]*?<\/table>/gi,' ')
+        .replace(/<svg[\s\S]*?<\/svg>/gi,' ')
+        .replace(/<style[\s\S]*?<\/style>/gi,' ');
+      const ew=enWords(enProse), aw=arWords(ar)+arWords(en);
       if(ew>=25){
         if(!aw) add(id,s.id,bi,6,'English block with no Arabic');
         else if(aw<ew*AR_RATIO) add(id,s.id,bi,6,'Arabic thin: en '+ew+' / ar '+aw+' words');
       }
+      /* R14: no ring, edge or outline on a card. A ring is a zero-blur box-shadow, an outline,
+         or an inset shadow; each draws an edge the card design does not have.
+         R15: the line is heavy and flat, not engraved - no text-shadow and no text stroke. */
+      (String(en||'').match(/style="[^"]*"/gi)||[]).forEach(st=>{
+        if(/outline\s*:/i.test(st)) add(id,s.id,bi,14,'outline on a card: '+st.slice(0,60));
+        else if(/box-shadow\s*:[^;"]*\b0\s+0\s+0\b/i.test(st)) add(id,s.id,bi,14,'ring shadow on a card: '+st.slice(0,60));
+        if(/(text-shadow|-webkit-text-stroke)\s*:/i.test(st)) add(id,s.id,bi,15,'engraved text: '+st.slice(0,60));
+      });
       (strip(en).match(/\S{34,}/g)||[]).forEach(tok=>add(id,s.id,bi,7,'unbreakable token '+tok.length+' chars'));
       const parts=String(en).split(/<div class="figcap">/);
       if(parts.length>1){
@@ -369,13 +385,38 @@ for(const id of Object.keys(Q)){
     }
   }));
 }
+/* R14/R15 over the stylesheet. The rules are about what a card paints, and the paint comes from
+   CSS, not from inline styles, so every rule in the app's stylesheets is read. Only :focus and
+   :focus-visible are exempt from the outline test: a focus ring is an access affordance. */
+(function(){
+  const fs2=require('fs');
+  const files=['index.html'].concat(fs2.readdirSync('.').filter(f=>/\.css$/i.test(f)));
+  const seen=new Set();
+  files.forEach(f=>{
+    if(seen.has(f))return; seen.add(f);
+    let t=''; try{t=fs2.readFileSync(f,'utf8')}catch(e){return}
+    const css=(t.match(/<style[\s\S]*?<\/style>/gi)||[]).join('\n') || (/<html/i.test(t)?'':t);
+    if(!css) return;
+    const rules=/([^{}]+)\{([^{}]*)\}/g; let m;
+    while((m=rules.exec(css))){
+      const sel=m[1].trim().replace(/\s+/g,' ').slice(0,60), body=m[2];
+      const isFocus=/:(focus|focus-visible)/i.test(sel);
+      if(!isFocus && /outline\s*:\s*(?!none|0)/i.test(body))
+        V.push({lec:'css',sec:sel,block:0,rule:14,msg:'outline'});
+      if(/box-shadow\s*:[^;}]*\b0\s+0\s+0\b/i.test(body) || /box-shadow\s*:[^;}]*inset/i.test(body))
+        V.push({lec:'css',sec:sel,block:0,rule:14,msg:'ring or inset shadow'});
+      if(/(text-shadow|-webkit-text-stroke)\s*:/i.test(body))
+        V.push({lec:'css',sec:sel,block:0,rule:15,msg:'engraved text'});
+    }
+  });
+})();
 const byRule={},byLec={};
 V.forEach(v=>{byRule[v.rule]=(byRule[v.rule]||0)+1;byLec[v.lec]=(byLec[v.lec]||0)+1});
 /* Header: this copy's own md5 and what each rule number means, on every run, so a stale copy
    is visible in the same output a worker is already reading. */
 const SELF=(function(){try{return require('crypto').createHash('md5').update(fs.readFileSync(__filename)).digest('hex')}catch(e){return 'unknown'}})();
 console.log('LINT md5 '+SELF+'  ·  run from the repo root with tools/imgindex.js, tools/pageobjects.json and figs3_tech.js beside it');
-console.log('rules: R1 short-line/bare-number card  R2 arrow with no drawn scheme  R3 source-talk  R4 figure declaration (data-keep, data-page, key in bundle, data-native containment or union arithmetic, data-render reason incl. inline payload and generated, no upscale)  R5 repeated sentence or retyped table  R6 Arabic coverage  R7 unbreakable token  R8 caption with no figure  R9 coverage gap  R10 thin card  R11 caption quality  R12 svg attribute domain  R13 figure/caption balance');
+console.log('rules: R1 short-line/bare-number card  R2 arrow with no drawn scheme  R3 source-talk  R4 figure declaration (data-keep, data-page, key in bundle, data-native containment or union arithmetic, data-render reason incl. inline payload and generated, no upscale)  R5 repeated sentence or retyped table  R6 Arabic coverage  R7 unbreakable token  R8 caption with no figure  R9 coverage gap  R10 thin card  R11 caption quality  R12 svg attribute domain  R13 figure/caption balance  R14 no ring/edge/outline on a card (a highlight is a darker background tint, never a ring)  R15 the line is heavy and flat, not engraved  R16 everything adapts: nothing leaves the card or the screen edge and no text is cut off at any width (checked by tools/gate_render.js at 320/360/414/768/1440)');
 console.log('LINT violations:',V.length,'| lectures with violations:',Object.keys(byLec).length);
 if(UNSHIPPED.length){
   const byU={}; UNSHIPPED.forEach(v=>{byU[v.lec]=(byU[v.lec]||0)+1});

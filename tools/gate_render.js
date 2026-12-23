@@ -15,6 +15,8 @@
      6 lowercase  a Latin sentence that starts with a lowercase letter (a dropped first word)
      7 numbers    a run of three or more bare numbers in a block with no table around it
      8 duplicate  two blocks in the same card with identical text
+     9 overflow   R16: at every screen size the card adapts - nothing leaves the card or the screen
+                  edge and no text is cut off (320, 360, 414, 768 and 1440 wide, plus the phone)
 
    Usage:
      node tools/gate_render.js --dir .                    # serve this checkout and gate it
@@ -269,6 +271,45 @@ async function main() {
     }
   }
 
+  /* R16 every screen size. A card has to adapt: nothing may sit outside the card or the screen
+     edge, and no text may be cut off, at any width. The sweep opens each lecture in English at
+     each width and measures the live boxes; findings carry the width they were seen at. */
+  const WIDTHS = [320, 360, 414, 768, 1440];
+  const OVERFLOW_SRC = `(()=>{
+    const W = window.innerWidth, out = [];
+    const doc = document.documentElement;
+    if (doc.scrollWidth > W + 1) out.push({check:'overflow', el:'document', detail:'page scrolls sideways: '+doc.scrollWidth+' wide'});
+    const nodes = document.querySelectorAll('.card, .card *, .sec, .sec *');
+    for (const e of nodes) {
+      const r = e.getBoundingClientRect();
+      if (!r.width && !r.height) continue;
+      const name = (typeof e.className === 'string' ? e.className : e.tagName || '').trim().slice(0, 40) || e.tagName;
+      if (r.right > W + 1 || r.left < -1) out.push({check:'overflow', el:name, detail:'outside the screen edge (' + Math.round(r.left) + '..' + Math.round(r.right) + ')'});
+      else {
+        const cs = getComputedStyle(e);
+        const hidX = cs.overflowX === 'hidden', hidY = cs.overflowY === 'hidden';
+        if ((hidX && e.scrollWidth > e.clientWidth + 1) || (hidY && e.scrollHeight > e.clientHeight + 1))
+          out.push({check:'overflow', el:name, detail:'cut off by overflow:hidden (' + e.scrollWidth + 'x' + e.scrollHeight + ' in ' + e.clientWidth + 'x' + e.clientHeight + ')'});
+      }
+      if (out.length >= 20) break;
+    }
+    return JSON.stringify(out);
+  })()`;
+  if (!flag('no-widths')) {
+    for (const sid of ids) {
+      for (const W of WIDTHS) {
+        await S('Emulation.setDeviceMetricsOverride', { width: W, height: 844, deviceScaleFactor: 2, mobile: W < 768 });
+        try { await ensureAudit(); await ev("window.__gateLecture(" + JSON.stringify(sid) + ",'en')"); } catch (e) {}
+        let out = '[]';
+        try { out = await ev(OVERFLOW_SRC); } catch (e) { out = '[]'; }
+        let list = [];
+        try { list = JSON.parse(out || '[]'); } catch (e) { list = []; }
+        list.forEach(v => { v.lecture = sid; v.lang = 'en'; v.detail = (v.detail || '') + ' at ' + W + 'px'; all.push(v); });
+      }
+    }
+    await S('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  }
+
   /* A baseline of the defects that are already known turns this into a "no new defects" gate:
      the same list fails a build the first time and stops failing once it is accepted, and any
      finding that is not in the baseline fails. --update-baseline rewrites the file. */
@@ -310,7 +351,8 @@ function summarize(all, lectures, langs) {
 const LABEL = {
   image: '1 broken image', mixed: '2 mixed script in one sentence', clipped: '3 clipped text',
   outside: '4 outside its card', pill: '5 timer over text', lowercase: '6 sentence starts lowercase',
-  numbers: '7 bare numbers, no table', duplicate: '8 same text twice in one card'
+  numbers: '7 bare numbers, no table', duplicate: '8 same text twice in one card',
+  overflow: '9 does not adapt: outside the card or the screen edge, or text cut off'
 };
 function printHuman(r, all) {
   const keys = Object.keys(LABEL).filter(k => r.counts[k]);
