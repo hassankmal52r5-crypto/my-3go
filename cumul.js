@@ -587,7 +587,19 @@
       putSitting(s);
     }
     s.title = subjName(subj);
-    openSitting(s);
+    /* A saved key can outlive the question it names - a lecture re-cut, a question dropped. Reading
+       it used to throw and take the whole screen down. A sitting that cannot be drawn is not worth
+       losing the round over: start a clean one instead, quietly. */
+    try { openSitting(s); }
+    catch (e) {
+      try {
+        var f = newSitting(subj);
+        if (!f) return;
+        f.title = s.title;
+        putSitting(f);
+        openSitting(f);
+      } catch (e2) {}
+    }
   }
 
   /* ---------- the home screen: is a sitting waiting for this subject? ----------
