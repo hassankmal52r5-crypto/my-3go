@@ -596,6 +596,7 @@ html[data-theme="night"] .sec h3{color:#e6e0ff!important}
   var API = "https://my3go-gate.jinoposlab.workers.dev";
   var APP = "faculty-night";
   var K_ACC = "fn.acc", K_DEV = "fn.dev", K_REQ = "fn.req", K_TH = "fn.th", K_JOKE = "fn.joke";
+  var watch = null;
   var JOKE_MAX = 280;
   var MOON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z" fill="#c4b5fd"/></svg>';
   function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -662,6 +663,7 @@ html[data-theme="night"] .sec h3{color:#e6e0ff!important}
       + "box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 5px rgba(0,0,0,.5)}"
       + "#fnsheet .fnb:active{filter:brightness(.94);transform:translateY(1px)}"
       + "#fnsheet .fnb:disabled{opacity:.45;cursor:default;filter:none;transform:none}"
+      + "#fnsheet .fnb.fnalt{margin-top:8px;background-color:#2a2450;color:#e8e3ff;text-shadow:none}"
       + "#fnsheet textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:11px 12px;border-radius:14px;border:0;outline:none;resize:none;"
       + "font:inherit;font-size:14.5px;line-height:1.6;color:#f2eeff;direction:rtl;"
       + "background-color:#1d1839;background-image:url(\"felt-row-night.png\");background-size:160px 160px;background-repeat:repeat;background-blend-mode:soft-light;"
@@ -709,17 +711,33 @@ html[data-theme="night"] .sec h3{color:#e6e0ff!important}
   }
 
   function showSent(joke) {
-    box("<div class=\"fntx\"><b>وصلت. مستني الحكم.</b>أول ما يوافق صاحب التطبيق، اقفل التطبيق وافتحه تاني.</div>"
+    box("<div class=\"fntx\"><b>وصلت. مستني الحكم.</b>أول ما يوافق صاحب التطبيق، هتلاقي الموافقة أول ما تفتح التطبيق تاني.</div>"
       + (joke ? '<div class="fnjoke">' + esc(joke) + "</div>" : "")
       + '<button class="fnb" id="fnok" type="button">تمام</button>');
     var b = document.getElementById("fnok");
     if (b) b.onclick = closeSheet;
+    /* while this sheet is the screen, ask the gate on a slow beat: the verdict can land while he is
+       still looking at it, and waiting for a reopen is not a reason to sit on a yes */
+    if (watch) clearInterval(watch);
+    watch = setInterval(function () {
+      if (!document.getElementById("fnsheet") || getComputedStyle(document.getElementById("fnsheet")).display === "none") {
+        clearInterval(watch); watch = null; return;
+      }
+      check().then(function (st) {
+        if (st === "approved") { clearInterval(watch); watch = null; approvedNow(); }
+        else if (st === "denied") { clearInterval(watch); watch = null; message("<b>الطلب اترفض</b>صاحب التطبيق ما وافقش على الطلب ده."); }
+      });
+    }, 7000);
   }
 
-  function message(html) {
-    box('<div class="fntx">' + html + "</div>" + '<button class="fnb" id="fnok" type="button">تمام</button>');
+  function message(html, extraLabel, extraAction) {
+    box('<div class="fntx">' + html + "</div>"
+      + '<button class="fnb" id="fnok" type="button">تمام</button>'
+      + (extraLabel ? '<button class="fnb fnalt" id="fnalt" type="button">' + extraLabel + "</button>" : ""));
     var b = document.getElementById("fnok");
     if (b) b.onclick = closeSheet;
+    var a = document.getElementById("fnalt");
+    if (a) a.onclick = function () { if (extraAction) extraAction(); };
   }
 
   function approvedNow() {
@@ -774,6 +792,10 @@ html[data-theme="night"] .sec h3{color:#e6e0ff!important}
       .then(function (r) {
         if (!r) return "none";
         if (r.status === "approved" && r.tok) { take(r.tok); return "approved"; }
+        /* approved, but the gate did not hand this device a key: the key is minted for the device
+           that asked, so a different one gets the verdict and no key. Keep the request and say so
+           instead of throwing it away - a dropped approval is exactly how a yes turns into nothing. */
+        if (r.status === "approved") return "approved-nokey";
         if (r.status === "denied") { rm(K_REQ); return "denied"; }
         if (r.status === "pending") return "pending";
         rm(K_REQ); return "none";
@@ -788,25 +810,43 @@ html[data-theme="night"] .sec h3{color:#e6e0ff!important}
   }
 
   function boot() {
+    /* read the link before anything tidies it away: cleanUrl strips ?night, so a reset asked for in
+       the URL has to be remembered first */
+    var reset = false;
+    try { reset = new URLSearchParams(location.search).get("night") === "reset"; } catch (e) {}
     var link = wantsLink();
     if (link.on) cleanUrl();
     css();
+    /* ?night=reset: the night state on this device only - never the study progress, which lives
+       under its own key. For a clean start after a request went wrong. */
+    if (reset) {
+      [K_ACC, K_REQ, K_JOKE, K_TH, K_DEV].forEach(function (k) { rm(k); });
+      document.documentElement.removeAttribute("data-theme");
+      message("<b>اتمسحت حالة الوضع الليلي من الجهاز ده</b>تقدم المذاكرة زي ما هو. افتح/ي اللينك تاني عشان تبعت طلب جديد.");
+      return;
+    }
     if (approved()) {
       verify(); mount();
       if (link.on) sheet("<b>الوضع الليلي شغال عندك</b>اللينك ده اتفعّل قبل كده على الجهاز ده، والسويتش موجود فوق في الهيدر.", "تمام", null);
       return;
     }
-    if (link.on) {
-      if (ls(K_REQ)) { showSent(ls(K_JOKE) || ""); return; }
-      showForm(link.name);
+    if (ls(K_REQ)) {
+      /* one question to the gate on every open, link or not: the answer decides the screen */
+      check().then(function (st) {
+        if (st === "approved") { approvedNow(); return; }
+        if (st === "denied") { message("<b>الطلب اترفض</b>صاحب التطبيق ما وافقش على الطلب ده."); return; }
+        if (st === "approved-nokey") {
+          message("<b>الموافقة وصلت، بس المفتاح لسه ما وصلش</b>الموافقة بتتسلّم للجهاز اللي بعت الطلب. اقفل التطبيق وافتحه تاني بعد شوية، ولو فضلت كده ابعت/ي طلب جديد.",
+            "ابعت طلب جديد", function () { rm(K_REQ); showForm(""); });
+          return;
+        }
+        if (st === "pending") { if (link.on) showSent(ls(K_JOKE) || ""); return; }
+        /* the gate does not know this request any more: start over from the link */
+        if (link.on) showForm(link.name);
+      });
       return;
     }
-    if (ls(K_REQ)) {
-      check().then(function (st) {
-        if (st === "approved") { approvedNow(); }
-        else if (st === "denied") { message("<b>الطلب اترفض</b>صاحب التطبيق ما وافقش على الطلب ده."); }
-      });
-    }
+    if (link.on) { showForm(link.name); return; }
   }
 
   /* ---- the switch, put into whatever header the screen drew ----
