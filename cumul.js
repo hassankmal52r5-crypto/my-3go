@@ -212,33 +212,21 @@
   function mmss(s) { s = Math.max(0, Math.round(s)); return ("0" + Math.floor(s / 60)).slice(-2) + ":" + ("0" + (s % 60)).slice(-2); }
 
   var CSS = [
-    /* the card: one slim line, white in the day and the app's own dark card at night */
-    ".cr-card{position:relative;margin:14px 0;cursor:pointer;direction:rtl;text-align:right;",
-    "-webkit-tap-highlight-color:transparent;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}",
-    ".cr-v-strip{display:flex;align-items:center;gap:9px;padding:11px 14px;border-radius:12px;background:#fff;",
-    "border:1px solid #e8e4f3;box-shadow:0 1px 3px rgba(30,27,75,.05)}",
-    ".cr-v-strip:active{background:#f7f6fc}",
-    ".cr-s-ico{flex:none;display:flex;color:#7c3aed}.cr-s-ico svg{width:16px;height:16px}",
-    ".cr-s-t{font:800 13px/1.3 system-ui,sans-serif;color:#2e1065}",
-    ".cr-s-n{font:700 12px/1.3 system-ui,sans-serif;color:#8b7fb0}",
-    ".cr-s-go{margin-inline-start:auto;display:flex;align-items:center;gap:4px;color:#2563eb;",
-    "font:800 12px/1 system-ui,sans-serif;border-radius:8px;padding:3px 4px}",
-    ".cr-s-go svg{width:13px;height:13px}",
-    ".cr-s-go:active{background:#eff4ff}",
-    'html[data-theme="night"] .cr-v-strip{background:#171137;border-color:rgba(139,92,246,.30);',
-    "box-shadow:0 0 0 1px rgba(139,92,246,.10),0 6px 18px rgba(10,4,32,.45)}",
-    'html[data-theme="night"] .cr-v-strip:active{background:#1e1647}',
-    'html[data-theme="night"] .cr-s-ico{color:#c4b5fd}',
-    'html[data-theme="night"] .cr-s-t{color:#e8e3ff}',
-    'html[data-theme="night"] .cr-s-n{color:#a9a3c9}',
-    'html[data-theme="night"] .cr-s-go{color:#93c5fd}',
-    'html[data-theme="night"] .cr-s-go:active{background:rgba(96,165,250,.16)}',
-
     /* the sitting */
-    "#crScrim{position:fixed;inset:0;z-index:2147483200;background:#faf8ff;display:flex;justify-content:center;",
-    "font-family:system-ui,-apple-system,'Segoe UI',sans-serif;direction:rtl}",
-    "#crScrim .cr-wrap{width:100%;max-width:520px;height:100%;display:flex;flex-direction:column;background:#faf8ff}",
-    "#crScrim .cr-top{flex:none;padding:14px 16px 10px;background:#fff;border-bottom:1px solid #f0ebfd}",
+    /* The sitting is a sheet that comes up over the screen he is on, the way the profile sheet does:
+       a dim scrim, a rounded panel, and the screen underneath still there when it goes. It opens on a
+       subject screen by itself, and it can be put down without answering a thing - the scrim, the X,
+       the phone's back, or a drag down on the handle - and then the sitting waits, exactly as it was,
+       for the next time he opens that subject. */
+    "#crScrim{position:fixed;inset:0;z-index:2147483200;background:rgba(30,27,75,.62);display:flex;align-items:flex-end;justify-content:center;",
+    "font-family:system-ui,-apple-system,'Segoe UI',sans-serif;direction:rtl;opacity:0;transition:opacity .18s ease}",
+    "#crScrim.on{opacity:1}",
+    "#crScrim .cr-wrap{width:100%;max-width:520px;max-height:92vh;display:flex;flex-direction:column;background-color:#faf8ff;",
+    "border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 -12px 44px rgba(10,4,32,.40);transform:translateY(18px);transition:transform .2s ease}",
+    "#crScrim.on .cr-wrap{transform:none}",
+    "#crScrim .cr-grab{flex:none;padding:9px 0 4px;display:flex;justify-content:center;touch-action:none;cursor:grab}",
+    "#crScrim .cr-grab i{display:block;width:38px;height:4px;border-radius:99px;background:#d9d2ee}",
+    "#crScrim .cr-top{flex:none;padding:14px 16px 10px;background-color:#fff;border-bottom:1px solid #f0ebfd}",
     "#crScrim .cr-row{display:flex;align-items:center;gap:10px}",
     "#crScrim .cr-x{flex:none;width:34px;height:34px;border:0;border-radius:11px;background:#f4f1fd;color:#5b21b6;",
     "font-size:16px;font-weight:800;line-height:1;cursor:pointer}",
@@ -253,38 +241,39 @@
     "color:#5b21b6;font:800 10.5px/1 system-ui,sans-serif}",
     "#crScrim .cr-q{margin-top:10px;font:800 16px/1.55 system-ui,sans-serif;color:#111827;direction:ltr;text-align:left}",
     "#crScrim .cr-opts{margin-top:12px}",
-    "#crScrim .cr-opt{display:flex;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid #ece7f9;border-radius:13px;",
+    "#crScrim .cr-opt{display:flex;gap:10px;width:100%;text-align:left;background-color:#fff;border:2px solid #ece7f9;border-radius:13px;",
     "padding:11px 12px;margin:8px 0;font:600 14px/1.45 system-ui,sans-serif;color:#1f2937;direction:ltr;cursor:pointer;",
     "-webkit-tap-highlight-color:transparent}",
     "#crScrim .cr-opt .cr-l{flex:none;width:21px;height:21px;border-radius:7px;background:#f3eefc;color:#5b21b6;",
     "font:800 11.5px/21px system-ui,sans-serif;text-align:center}",
-    "#crScrim .cr-opt.ok{border-color:#34d399;background:#ecfdf5}",
+    "#crScrim .cr-opt.ok{border-color:#34d399;background-color:#ecfdf5}",
     "#crScrim .cr-opt.ok .cr-l{background:#059669;color:#fff}",
-    "#crScrim .cr-opt.bad{border-color:#fca5a5;background:#fef2f2}",
+    "#crScrim .cr-opt.bad{border-color:#fca5a5;background-color:#fef2f2}",
     "#crScrim .cr-opt.bad .cr-l{background:#dc2626;color:#fff}",
     "#crScrim .cr-opt.gone{opacity:.45}",
     "#crScrim .cr-fb{margin-top:12px;padding:11px 12px;border-radius:13px;font:600 13px/1.65 system-ui,sans-serif}",
-    "#crScrim .cr-fb.good{background:#ecfdf5;color:#065f46}",
-    "#crScrim .cr-fb.bad{background:#fef2f2;color:#991b1b}",
+    "#crScrim .cr-fb.good{background-color:#ecfdf5;color:#065f46}",
+    "#crScrim .cr-fb.bad{background-color:#fef2f2;color:#991b1b}",
     "#crScrim .cr-fb b{display:block;font-size:11px;letter-spacing:.03em;text-transform:uppercase;opacity:.75;margin-bottom:4px}",
     "#crScrim .cr-fb .cr-why{display:block;margin-top:6px;color:#4b5563;direction:ltr;text-align:left}",
     "#crScrim .cr-btn{display:block;width:100%;border:0;background:#5b21b6;color:#fff;border-radius:14px;padding:14px;",
     "font:800 15px/1 system-ui,sans-serif;margin-top:14px;cursor:pointer}",
-    "#crScrim .cr-btn.ghost{background:#fff;color:#5b21b6;box-shadow:inset 0 0 0 2px #e6ddfa}",
+    "#crScrim .cr-btn.ghost{background-color:#fff;color:#5b21b6;box-shadow:inset 0 0 0 2px #e6ddfa}",
     "#crScrim .cr-big{font:900 46px/1.1 system-ui,sans-serif;text-align:center;color:#5b21b6}",
     "#crScrim .cr-pct{text-align:center;font:900 15px/1.3 system-ui,sans-serif;color:#7c3aed;margin-top:6px}",
     "#crScrim .cr-sub{text-align:center;font:700 12.5px/1.6 system-ui,sans-serif;color:#6b7280;margin-top:2px}",
     "#crScrim .cr-tbl{width:100%;border-collapse:collapse;margin-top:12px}",
     "#crScrim .cr-tbl td{padding:7px 2px;border-bottom:1px solid #f1ecfb;font:700 12.5px/1.4 system-ui,sans-serif;color:#374151}",
     "#crScrim .cr-tbl td:last-child{text-align:left;font-variant-numeric:tabular-nums;color:#5b21b6}",
-    "#crScrim .cr-miss{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #f1ecfb}",
+    "#crScrim .cr-miss{margin-top:10px;padding:10px 12px;border-radius:12px;background-color:#fff;border:1px solid #f1ecfb}",
     "#crScrim .cr-miss .cr-mq{font:700 12.5px/1.5 system-ui,sans-serif;color:#374151;direction:ltr;text-align:left}",
     "#crScrim .cr-miss .cr-ma{margin-top:4px;font:700 12px/1.5 system-ui,sans-serif;color:#065f46;direction:ltr;text-align:left}",
     "#crScrim .cr-miss .cr-ml{margin-top:3px;font:700 10.5px/1.3 system-ui,sans-serif;color:#9aa0ac}",
     /* the same screens at night, on the app's own theme switch */
-    'html[data-theme="night"] #crScrim{background:#0d0a20}',
-    'html[data-theme="night"] #crScrim .cr-wrap{background:#0d0a20}',
-    'html[data-theme="night"] #crScrim .cr-top{background:#151129;border-bottom-color:#2a2547}',
+    'html[data-theme="night"] #crScrim{background:rgba(3,2,10,.74)}',
+    'html[data-theme="night"] #crScrim .cr-grab i{background:#3a3260}',
+    'html[data-theme="night"] #crScrim .cr-wrap{background-color:#0d0a20}',
+    'html[data-theme="night"] #crScrim .cr-top{background-color:#151129;border-bottom-color:#2a2547}',
     'html[data-theme="night"] #crScrim .cr-h1{color:#e8e3ff}',
     'html[data-theme="night"] #crScrim .cr-h2{color:#a9a3c9}',
     'html[data-theme="night"] #crScrim .cr-meta{color:#c4b5fd}',
@@ -292,22 +281,37 @@
     'html[data-theme="night"] #crScrim .cr-bar{background:#241a4d}',
     'html[data-theme="night"] #crScrim .cr-q{color:#f3f0ff}',
     'html[data-theme="night"] #crScrim .cr-tag{background:#241a4d;color:#c4b5fd}',
-    'html[data-theme="night"] #crScrim .cr-opt{background:#171137;border-color:#2c2550;color:#e5e1f5}',
+    'html[data-theme="night"] #crScrim .cr-opt{background-color:#171137;border-color:#2c2550;color:#e5e1f5}',
     'html[data-theme="night"] #crScrim .cr-opt .cr-l{background:#241a4d;color:#c4b5fd}',
-    'html[data-theme="night"] #crScrim .cr-opt.ok{border-color:#059669;background:#0d2b23}',
-    'html[data-theme="night"] #crScrim .cr-opt.bad{border-color:#b91c1c;background:#2a1218}',
-    'html[data-theme="night"] #crScrim .cr-fb.good{background:#0d2b23;color:#a7f3d0}',
-    'html[data-theme="night"] #crScrim .cr-fb.bad{background:#2a1218;color:#fecaca}',
+    'html[data-theme="night"] #crScrim .cr-opt.ok{border-color:#059669;background-color:#0d2b23}',
+    'html[data-theme="night"] #crScrim .cr-opt.bad{border-color:#b91c1c;background-color:#2a1218}',
+    'html[data-theme="night"] #crScrim .cr-fb.good{background-color:#0d2b23;color:#a7f3d0}',
+    'html[data-theme="night"] #crScrim .cr-fb.bad{background-color:#2a1218;color:#fecaca}',
     'html[data-theme="night"] #crScrim .cr-fb .cr-why{color:#cfcbe0}',
-    'html[data-theme="night"] #crScrim .cr-btn.ghost{background:#171137;color:#c4b5fd;box-shadow:inset 0 0 0 2px #332c56}',
+    'html[data-theme="night"] #crScrim .cr-btn.ghost{background-color:#171137;color:#c4b5fd;box-shadow:inset 0 0 0 2px #332c56}',
     'html[data-theme="night"] #crScrim .cr-big{color:#c4b5fd}',
     'html[data-theme="night"] #crScrim .cr-pct{color:#a78bfa}',
     'html[data-theme="night"] #crScrim .cr-sub{color:#a9a3c9}',
     'html[data-theme="night"] #crScrim .cr-tbl td{color:#d6d1e8;border-bottom-color:#2a2547}',
     'html[data-theme="night"] #crScrim .cr-tbl td:last-child{color:#c4b5fd}',
-    'html[data-theme="night"] #crScrim .cr-miss{background:#171137;border-color:#2a2547}',
+    'html[data-theme="night"] #crScrim .cr-miss{background-color:#171137;border-color:#2a2547}',
     'html[data-theme="night"] #crScrim .cr-miss .cr-mq{color:#d6d1e8}',
-    'html[data-theme="night"] #crScrim .cr-miss .cr-ma{color:#6ee7b7}'
+    'html[data-theme="night"] #crScrim .cr-miss .cr-ma{color:#6ee7b7}',
+
+    /* the home card's line: the same sentence the lecture list's card carries, one screen earlier, so
+       he sees before he taps that a sitting is waiting there. It takes the subject's own colour, which
+       the card already carries as --nA, and it is built like every other raised surface in the app:
+       a light top edge, a soft shadow below and slightly right, no ring and no flat fill. */
+    ".cr-hm{display:inline-flex;align-items:center;gap:6px;margin:-4px 0 2px;padding:5px 9px;border-radius:999px;",
+    "background:rgba(var(--nA),.11);border:1px solid rgba(var(--nA),.28);color:var(--ink);",
+    "box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 5px rgba(var(--nA),.20),0 1px 2px rgba(24,16,60,.07);",
+    "font:800 10.5px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;direction:rtl;white-space:nowrap}",
+    ".cr-hm-ico{display:flex;color:rgb(var(--nA))}.cr-hm-ico svg{width:12px;height:12px}",
+    ".cr-hm-n{color:var(--muted);font-weight:700}",
+    ".cr-hm-go{color:rgb(var(--nA));font-weight:900}",
+    'html[data-theme="night"] .cr-hm{background:rgba(var(--nA),.20);border-color:rgba(var(--nA),.42);color:#efeaff;',
+    "box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 3px 9px rgba(6,3,22,.55),0 0 16px rgba(var(--nA),.20)}",
+    'html[data-theme="night"] .cr-hm-n{color:#c9c3e6}'
   ].join("");
 
   var LAYERS = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 3.4 7.6 12 12l8.6-4.4z"/><path d="M3.4 12.4 12 16.8l8.6-4.4"/><path d="M3.4 17.2 12 21.6l8.6-4.4"/></svg>';
@@ -326,7 +330,7 @@
 
   function top(s) {
     var n = s.keys.length, pos = Math.min(s.i + 1, n), p = s.done ? 100 : Math.round(s.i / n * 100);
-    return '<div class="cr-top"><div class="cr-row">' +
+    return '<div class="cr-top cr-sheet"><div class="cr-row">' +
       '<button class="cr-x" aria-label="إيقاف مؤقت">✕</button>' +
       '<div><div class="cr-h1">مراجعة تراكمية · ' + esc(s.title || "") + '</div>' +
       '<div class="cr-h2">' + (s.done ? "خلصت الجلسة · " + n + " سؤال" : "سؤال " + pos + " من " + n) + '</div></div>' +
@@ -340,7 +344,10 @@
      original index is only ever ord[i]. Drawing o[i] here marks whichever original option happens to
      sit at the shuffled correct position — the wrong answer marked right. */
   function optHtml(o, ord, i, chosen, correct, locked) {
-    var c = "cr-opt";
+    /* opt carries the app's raised-card treatment (the fibre, the inset light edge and the drop
+       shadow), cr-sheet carries the pillow sweep's own class; the review's colours still win because
+       every rule here is scoped to #crScrim. */
+    var c = "cr-opt opt cr-sheet";
     if (locked) {
       if (i === correct) c += " ok";
       else if (i === chosen) c += " bad";
@@ -357,7 +364,7 @@
     var locked = chosen !== null;
     var o = orderOf(key, q), ord = o.ord, ansAt = o.at;
     var h = '<div class="cr-body">' +
-      '<span class="cr-tag">محاضرة ' + lecNo(key.lid) + '</span>' +
+      '<span class="cr-tag cr-sheet">محاضرة ' + lecNo(key.lid) + '</span>' +
       '<div class="cr-q">' + q.q + '</div><div class="cr-opts">';
     /* After the tap the list is rebuilt, not greyed, exactly as the Doctor tab does it: a right
        pick leaves that one option on screen and nothing else; a wrong pick leaves two, the one he
@@ -381,7 +388,7 @@
         var clean = function (t) { return String(t || "").replace(/^\s*(correct|right|wrong|not quite)\s*:\s*/i, ""); };
         var pickLine = function (t) { var c = clean(t); return (c && c.replace(/[.\s]/g, "").length > 10) ? c : (q.w || c); };
         var why = (Array.isArray(q.wx) && q.wx[ord[chosen]]) ? pickLine(q.wx[ord[chosen]]) : (q.w || "");
-        if (why) h += '<div class="cr-fb bad"><b>ليه إجابتك غلط</b><span class="cr-why">' + why + "</span></div>";
+        if (why) h += '<div class="cr-fb bad cr-sheet"><b>ليه إجابتك غلط</b><span class="cr-why">' + why + "</span></div>";
       }
     }
     return h + "</div>";
@@ -410,13 +417,13 @@
       if (s.ans[m] === s.keys[m].a) continue;
       var kk = s.keys[m], dd = dta(kk.lid), qq = dd && dd.quiz[kk.qi];
       if (!qq) continue;
-      miss += '<div class="cr-miss"><div class="cr-mq">' + qq.q + "</div>" +
+      miss += '<div class="cr-miss cr-sheet"><div class="cr-mq">' + qq.q + "</div>" +
         '<div class="cr-ma">✓ ' + qq.o[qq.a] + "</div>" +
         '<div class="cr-ml">محاضرة ' + lecNo(kk.lid) + "</div></div>";
     }
     if (miss) h += '<div class="cr-sub" style="text-align:right;margin-top:16px">اللي فاتك</div>' + miss;
-    h += '<button class="cr-btn" data-again="1">جلسة جديدة</button>' +
-      '<button class="cr-btn ghost" data-close="1">خلاص</button>';
+    h += '<button class="cr-btn cr-sheet" data-again="1">جلسة جديدة</button>' +
+      '<button class="cr-btn ghost cr-sheet" data-close="1">خلاص</button>';
     return h + "</div>";
   }
 
@@ -429,19 +436,60 @@
       scrim = document.createElement("div");
       scrim.id = "crScrim";
       scrim.setAttribute("dir", "rtl");
-      scrim.innerHTML = '<div class="cr-wrap" role="dialog" aria-modal="true" aria-label="مراجعة تراكمية"></div>';
+      scrim.innerHTML = '<div class="cr-wrap cr-sheet" role="dialog" aria-modal="true" aria-label="مراجعة تراكمية"></div>';
       document.body.appendChild(scrim);
       scrim.addEventListener("click", onScrimTap);
       document.addEventListener("keydown", onKey);
       try { document.body.style.overflow = "hidden"; } catch (e) {}
+      /* the panel comes up rather than appearing: one frame with the scrim in place, then the class
+         that fades the scrim in and slides the panel to rest */
+      (window.requestAnimationFrame || function (f) { setTimeout(f, 16); })(function () { scrim.className = "on"; });
     }
     var w = scrim.firstChild;
-    w.innerHTML = top(s) + (s.done ? resultView(s) : runView(s));
+    w.innerHTML = GRAB + top(s) + (s.done ? resultView(s) : runView(s));
     bind(w);
+  }
+
+  /* A drag down on the handle puts the sheet away and keeps the sitting exactly where it was: the
+     same thing the X, the scrim and the phone's back do. Only the handle drags - the body under it
+     scrolls, and a drag that started on a question is a scroll, never a dismissal. */
+  var GRAB = '<div class="cr-grab" aria-hidden="true"><i></i></div>';
+
+  function grab(scrim) {
+    var w = scrim.querySelector(".cr-wrap"), h = scrim.querySelector(".cr-grab");
+    if (!w || !h) return;
+    var y0 = 0, dy = 0, on = false;
+    function start(y) { on = true; y0 = y; dy = 0; w.style.transition = "none"; }
+    function move(y) {
+      if (!on) return;
+      dy = y - y0;
+      if (dy < 0) dy = 0;
+      w.style.transform = "translateY(" + dy + "px)";
+    }
+    function end() {
+      if (!on) return;
+      on = false;
+      w.style.transition = "";
+      if (dy > 80) { w.style.transform = "translateY(110%)"; setTimeout(pause, 150); }
+      else { w.style.transform = ""; }
+      dy = 0;
+    }
+    h.addEventListener("touchstart", function (e) { start(e.touches[0].clientY); }, { passive: true });
+    h.addEventListener("touchmove", function (e) { move(e.touches[0].clientY); if (e.cancelable) e.preventDefault(); }, { passive: false });
+    h.addEventListener("touchend", end);
+    h.addEventListener("touchcancel", end);
+    h.addEventListener("mousedown", function (e) {
+      start(e.clientY);
+      function mv(ev) { move(ev.clientY); }
+      function up() { document.removeEventListener("mousemove", mv); document.removeEventListener("mouseup", up); end(); }
+      document.addEventListener("mousemove", mv);
+      document.addEventListener("mouseup", up);
+    });
   }
 
   function bind(w) {
     var s = open;
+    try { var sc = document.getElementById("crScrim"); if (sc) grab(sc); } catch (e) {}
     var x = w.querySelector(".cr-x");
     if (x) x.addEventListener("click", function () { pause(); });
     var opts = w.querySelectorAll(".cr-opt");
@@ -505,6 +553,7 @@
   }
 
   function pause() {
+    pending++;              /* a sheet he put down does not come back on its own a moment later */
     if (!open) return;
     putSitting(open);
     stopClock();
@@ -517,6 +566,7 @@
   }
 
   function close() {
+    pending++;
     var s = open;
     if (s) { putSitting(s); }
     open = null;
@@ -540,43 +590,54 @@
     openSitting(s);
   }
 
-  /* ---------- the card in the lecture list ---------- */
-  function nAr(n) { return n === 1 ? "محاضرة واحدة" : n === 2 ? "2 محاضرات" : n + " محاضرات"; }
+  /* ---------- the home screen: is a sitting waiting for this subject? ----------
+     One answer, read from the app's own two records and the app's own finished rule, and used by both
+     the marker on the home card and the press that opens the subject, so the card can never promise a
+     review the tap does not open, and never stay silent about one it would.
+       a sitting he left half way counts, exactly as the lecture list's own card counts it;
+       otherwise the subject has one when a question of a finished lecture in it comes back today.
+     It is computed without the lecture files, which is what makes it right on the home screen a second
+     after launch, before any lecture file has landed. */
+  function dueTotal(subj) {
+    var ls = finished(subj), S = prog(), n = 0;
+    for (var i = 0; i < ls.length; i++) { try { n += duePool(S, ls[i]).length; } catch (e) {} }
+    return n;
+  }
+  function reviewState(subj) {
+    var s = sitting(subj), paused = !!(s && !s.done && s.i > 0), n = dueTotal(subj);
+    return { has: paused || n > 0, paused: paused ? s : null, n: n };
+  }
+  window.__crHas = function (subj) { try { return reviewState(subj).has; } catch (e) { return false; } };
 
-  var CHEV = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>';
+  /* How many questions, in his language: 1, 2, 3-10 and 11+ each take a different word. */
+  function nQ(n) { return n === 1 ? "سؤال واحد" : n === 2 ? "سؤالين" : (n >= 3 && n <= 10) ? n + " أسئلة" : n + " سؤال"; }
 
-  /* the card answers one question: is anything due, and what is waiting. One slim line, nothing else.
-     The number it shows is the count of questions that come back today, the same count the lab's own
-     due-today line makes over the same lectures; a sitting still asks at most SIZE of them, which is
-     the lab's own convention too (its due line is uncapped, its sitting is not). */
-  function facts(subj) {
-    var due = dueLectures(subj);
-    var s = sitting(subj), paused = !!(s && !s.done && s.i > 0);
-    if (!due.length && !paused) return null;      /* nothing due, so there is no card at all */
-    var total = 0;
-    for (var i = 0; i < due.length; i++) total += due[i].pool.length;
-    return { due: due, s: s, paused: paused, n: total, count: due.length };
+  /* The marker: one pill, the subject's own colour, both themes. A span inside the card's button, so
+     the whole card still answers the press and there is no second control to keep in step. */
+  function markHtml(st) {
+    return '<span class="cr-hm-ico">' + LAYERS + "</span>" +
+      '<span class="cr-hm-t">تراكمي</span>' +
+      '<span class="cr-hm-n">' + (st.paused ? "كمّل " + (st.paused.i + 1) + "/" + st.paused.keys.length : nQ(st.n)) + "</span>";
   }
 
-  function card(subj) {
-    var f = facts(subj);
-    if (!f) return null;
+  function homeMarks(app) {
+    var cards = app.querySelectorAll(".subjc[data-subj]");
+    if (!cards.length) return;
     style();
-    var b = document.createElement("div");
-    b.className = "cr-card cr-v-strip";
-    b.setAttribute("data-cr", subj);
-    b.setAttribute("role", "button");
-    b.setAttribute("tabindex", "0");
-    b.setAttribute("aria-label", "مراجعة تراكمية");
-    var paused = f.paused;
-    b.innerHTML =
-      '<span class="cr-s-ico">' + LAYERS + "</span>" +
-      '<span class="cr-s-t">مراجعة تراكمية</span>' +
-      '<span class="cr-s-n">' + (paused ? (f.s.i + 1) + "/" + f.s.keys.length : f.n + " سؤال") + "</span>" +
-      '<span class="cr-s-go">' + (paused ? "كمّل" : "ابدأ") + CHEV + "</span>";
-    b.addEventListener("click", function (e) { e.stopPropagation(); e.preventDefault(); start(subj, false); });
-    b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.stopPropagation(); e.preventDefault(); start(subj, false); } });
-    return b;
+    for (var i = 0; i < cards.length; i++) {
+      var box = cards[i].querySelector(".stxt");
+      if (!box) continue;
+      var subj = cards[i].getAttribute("data-subj"), have = box.querySelector(".cr-hm"), st = null;
+      try { st = reviewState(subj); } catch (e) { st = null; }
+      if (!st || !st.has) { if (have) have.parentNode.removeChild(have); continue; }
+      var html = markHtml(st);
+      if (have) { if (have.innerHTML !== html) have.innerHTML = html; continue; }
+      var m = document.createElement("span");
+      m.className = "cr-hm";
+      m.setAttribute("data-cr-hm", subj);
+      m.innerHTML = html;
+      box.appendChild(m);
+    }
   }
 
   var queued = false;
@@ -598,35 +659,50 @@
     var app = document.getElementById("app");
     if (!app) return;
     var subj = subjOfPage();
-    var cards = app.querySelectorAll(".cr-card");
-    for (var i = 0; i < cards.length; i++) {
-      if (!subj || cards[i].getAttribute("data-cr") !== subj) { cards[i].parentNode.removeChild(cards[i]); }
-    }
-    if (!subj) return;
-    /* a finished lecture whose file is not on the device yet is fetched here, with the app's own
-       retry, so the card is drawn from real questions a moment later instead of from a stub */
-    var need = needFiles(subj);
-    if (need.length) {
-      for (var q = 0; q < need.length; q++) { try { if (window.lecRetry) window.lecRetry(need[q]); } catch (e) {} }
-      var stale = app.querySelector('.cr-card[data-cr="' + subj + '"]');
-      if (stale) stale.parentNode.removeChild(stale);
+    if (!subj) {
+      /* leaving the subject's own screens ends the entry, so the next open offers the sitting again.
+         A lecture of that same subject is not leaving it: coming back from a lecture does not re-offer. */
+      var c = curId();
+      if (!c || !offerFor || String(c).indexOf(offerFor) !== 0) offerFor = null;
+      homeMarks(app);
       return;
     }
-    var fresh = card(subj);
-    if (!fresh) {
-      var gone = app.querySelector('.cr-card[data-cr="' + subj + '"]');
-      if (gone) gone.parentNode.removeChild(gone);
-      return;
-    }
-    var have = app.querySelector('.cr-card[data-cr="' + subj + '"]');
-    if (have) { if (have.innerHTML !== fresh.innerHTML) have.parentNode.replaceChild(fresh, have); return; }
-    /* right above Lecture 1: the mode comes before the lectures it reviews */
-    var first = null, btns = app.querySelectorAll("button[onclick]");
-    for (var j = 0; j < btns.length; j++) {
-      if (/goLec\('/.test(btns[j].getAttribute("onclick") || "")) { first = btns[j]; break; }
-    }
-    if (first && first.parentNode) first.parentNode.insertBefore(fresh, first);
-    else app.appendChild(fresh);
+    /* he is on a subject screen: the list is drawn, and the sitting comes up over it by itself. */
+    offer(subj);
+  }
+
+  /* ---------- the sitting that comes up when a subject opens ----------
+     His words: the lecture list opens and the review pops up over it, the way the profile sheet does.
+     So the screen is drawn first - nothing is added to the list - and the sheet is offered once per
+     entry, and only for a subject that has something due or a sitting he left half way.
+
+     Once per entry, and no more: putting the sheet down (the scrim, the X, the phone's back, a drag
+     down on the handle) leaves him on his lectures with the sitting kept, and it is offered again the
+     next time he opens that subject, until the sitting is done. Nothing here can hold him out of his
+     own lecture list. */
+  var offerFor = null, pending = 0;
+
+  function offer(subj) {
+    if (!subj || open || offerFor === subj) return;
+    if (document.querySelector(".fov,.shov")) return;      /* another sheet is on screen */
+    var st;
+    try { st = reviewState(subj); } catch (e) { return; }
+    if (!st.has) return;
+    offerFor = subj;
+    var mine = ++pending, tries = 0;
+    (function attempt() {
+      if (mine !== pending || open) return;
+      if (subjOfPage() !== subj) return;
+      var need = [];
+      try { need = needFiles(subj); } catch (e) { need = []; }
+      if (need.length && tries < 12) {
+        for (var i = 0; i < need.length; i++) { try { if (window.lecRetry) window.lecRetry(need[i]); } catch (e) {} }
+        tries++;
+        setTimeout(attempt, 500);
+        return;
+      }
+      try { start(subj, false); } catch (e) {}
+    })();
   }
 
   function schedule() {
