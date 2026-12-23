@@ -56,6 +56,91 @@ html:not([data-theme="night"]) #boot .bhi{color:#7a7396}
 html:not([data-theme="night"]) #boot .bp{background:rgba(124,58,237,.14)}
 html:not([data-theme="night"]) #boot .bf{color:#8b84a8}
 @media (prefers-reduced-motion:reduce){#boot .bp i{animation:none;left:0;width:100%;opacity:.65}}
+/*CSS:PILLTAB*/
+/* One row of eight. The pillow at rest is neutral cream felt. The colour of the tab's material
+   appears when it is chosen - the selected pillow is the coloured felt the image model drew for
+   that tab - and a finger on it swaps in a pillow that is really pressed in (a dish sunk into
+   the felt), never a darker copy with a stitched ring. Letters stay live text, debossed. */
+.tabs{display:grid!important;grid-template-columns:repeat(8,1fr)!important;gap:3px!important;overflow:visible!important;padding:6px 2px!important;margin:12px 0!important}
+.tabs button,.tabs button.on{position:relative!important;flex:none!important;width:100%!important;min-width:0!important;height:36px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;padding:3px 1px 4px!important;margin:0!important;border:0!important;border-radius:0!important;background-color:transparent!important;background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;box-shadow:none!important;font-size:7.6px!important;line-height:1.05!important;letter-spacing:-.2px!important;white-space:nowrap!important;color:#3b3352!important;text-shadow:0 -1px 1px rgba(255,255,255,.85),0 1px 1px rgba(40,30,70,.42)!important;transform:none!important;filter:none!important}
+html[data-theme="night"] .tabs button,html[data-theme="night"] .tabs button.on{background-color:transparent!important;color:#efeaff!important;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.18)!important;box-shadow:none!important;filter:none!important}
+.tabs button[data-tab].on,.tabs button[data-tab]:active,.tabs button:not([data-tab]).on,.tabs button:not([data-tab]):active{background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;box-shadow:none!important}
+html[data-theme="night"] .tabs button[data-tab].on,html[data-theme="night"] .tabs button[data-tab]:active,html[data-theme="night"] .tabs button:not([data-tab]).on,html[data-theme="night"] .tabs button:not([data-tab]):active{background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;box-shadow:none!important}
+.tabs button .ti{margin:0!important;line-height:0!important;opacity:.95;filter:drop-shadow(0 -1px 1px rgba(255,255,255,.6)) drop-shadow(0 1px 1px rgba(40,30,70,.35))!important}
+html[data-theme="night"] .tabs button .ti{filter:drop-shadow(0 -1px 1px rgba(0,0,0,.6)) drop-shadow(0 1px 0 rgba(255,255,255,.14))!important}
+.tabs button .ti .ic,.tabs button .ti svg{width:11px!important;height:11px!important;stroke-width:1.9!important}
+.tabs button[data-tab="learn"]{background-image:url("tab-learn-day.webp?v=1")!important}
+.tabs button[data-tab="learn"].on{background-image:url("tabon-learn-day.webp?v=1")!important;color:#fff!important}
+.tabs button[data-tab="learn"]:active{background-image:url("tabpress-day.webp?v=1")!important}
+.tabs button[data-tab="learn"].on:active{background-image:url("tabonpress-learn-day.webp?v=1")!important;color:#fff!important}
+.tabs button[data-tab="notes"]{background-image:url("tab-notes-day.webp?v=1")!important}
+.tabs button[data-tab="notes"].on{background-image:url("tabon-notes-day.webp?v=1")!important;color:#fff!important}
+.tabs button[data-tab="notes"]:active{background-image:url("tabpress-day.webp?v=1")!important}
+.tabs button[data-tab="notes"].on:active{background-image:url("tabonpress-notes-day.webp?v=1")!important;color:#fff!important}
+.tabs button[data-tab="ikht"]{background-image:url("tab-ikht-day.webp?v=1")!important}
+.tabs button[data-tab="ikht"].on{background-image:url("tabon-ikht-day.webp?v=1")!important;color:#fff!important}
+.tabs button[data-tab="ikht"]:active{background-image:url("tabpress-day.webp?v=1")!important}
+.tabs button[data-tab="ikht"].on:active{background-image:url("tabonpress-ikht-day.webp?v=1")!important;color:#fff!important}
+.tabs button[data-tab="quiz"]{background-image:url("tab-quiz-day.webp?v=1")!important}
+.tabs button[data-tab="quiz"].on{background-image:url("tabon-quiz-day.webp?v=1")!important;color:#fff!important}
+.tabs button[data-tab="quiz"]:active{background-image:url("tabpress-day.webp?v=1")!important}
+.tabs button[data-tab="quiz"].on:active{background-image:url("tabonpress-quiz-day.webp?v=1")!important;color:#fff!important}
+.tabs button[data-tab="recall"]{background-image:url("tab-recall-day.webp?v=1")!important}
+.tabs button[data-tab="recall"].on{background-image:url("tabon-recall-day.webp?v=1")!important;color:#fff!important}
+.tabs button[data-tab="recall"]:active{background-image:url("tabpress-day.webp?v=1")!important}
+.tabs button[data-tab="recall"].on:active{background-image:url("tabonpress-recall-day.webp?v=1")!important;color:#fff!important}
+.tabs button[data-tab="err"]{background-image:url("tab-err-day.webp?v=1")!important}
+.tabs button[data-tab="err"].on{background-image:url("tabon-err-day.webp?v=1")!important;color:#fff!important}
+.tabs button[data-tab="err"]:active{background-image:url("tabpress-day.webp?v=1")!important}
+.tabs button[data-tab="err"].on:active{background-image:url("tabonpress-err-day.webp?v=1")!important;color:#fff!important}
+.tabs button[data-tab="tb"]{background-image:url("tab-tb-day.webp?v=1")!important}
+.tabs button[data-tab="tb"].on{background-image:url("tabon-tb-day.webp?v=1")!important;color:#fff!important}
+.tabs button[data-tab="tb"]:active{background-image:url("tabpress-day.webp?v=1")!important}
+.tabs button[data-tab="tb"].on:active{background-image:url("tabonpress-tb-day.webp?v=1")!important;color:#fff!important}
+.tabs button[data-tab="prog"]{background-image:url("tab-prog-day.webp?v=1")!important}
+.tabs button[data-tab="prog"].on{background-image:url("tabon-prog-day.webp?v=1")!important;color:#fff!important}
+.tabs button[data-tab="prog"]:active{background-image:url("tabpress-day.webp?v=1")!important}
+.tabs button[data-tab="prog"].on:active{background-image:url("tabonpress-prog-day.webp?v=1")!important;color:#fff!important}
+.tabs button:not([data-tab]){background-image:url("tab-ikht-day.webp?v=1")!important}
+.tabs button:not([data-tab]).on{background-image:url("tabon-ikht-day.webp?v=1")!important;color:#fff!important}
+.tabs button:not([data-tab]):active{background-image:url("tabpress-day.webp?v=1")!important}
+.tabs button:not([data-tab]).on:active{background-image:url("tabonpress-ikht-day.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button[data-tab="learn"]{background-image:url("tab-learn-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button[data-tab="learn"].on{background-image:url("tabon-learn-night.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button[data-tab="learn"]:active{background-image:url("tabpress-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button[data-tab="learn"].on:active{background-image:url("tabonpress-learn-night.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button[data-tab="notes"]{background-image:url("tab-notes-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button[data-tab="notes"].on{background-image:url("tabon-notes-night.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button[data-tab="notes"]:active{background-image:url("tabpress-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button[data-tab="notes"].on:active{background-image:url("tabonpress-notes-night.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button[data-tab="ikht"]{background-image:url("tab-ikht-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button[data-tab="ikht"].on{background-image:url("tabon-ikht-night.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button[data-tab="ikht"]:active{background-image:url("tabpress-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button[data-tab="ikht"].on:active{background-image:url("tabonpress-ikht-night.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button[data-tab="quiz"]{background-image:url("tab-quiz-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button[data-tab="quiz"].on{background-image:url("tabon-quiz-night.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button[data-tab="quiz"]:active{background-image:url("tabpress-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button[data-tab="quiz"].on:active{background-image:url("tabonpress-quiz-night.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button[data-tab="recall"]{background-image:url("tab-recall-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button[data-tab="recall"].on{background-image:url("tabon-recall-night.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button[data-tab="recall"]:active{background-image:url("tabpress-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button[data-tab="recall"].on:active{background-image:url("tabonpress-recall-night.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button[data-tab="err"]{background-image:url("tab-err-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button[data-tab="err"].on{background-image:url("tabon-err-night.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button[data-tab="err"]:active{background-image:url("tabpress-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button[data-tab="err"].on:active{background-image:url("tabonpress-err-night.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button[data-tab="tb"]{background-image:url("tab-tb-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button[data-tab="tb"].on{background-image:url("tabon-tb-night.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button[data-tab="tb"]:active{background-image:url("tabpress-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button[data-tab="tb"].on:active{background-image:url("tabonpress-tb-night.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button[data-tab="prog"]{background-image:url("tab-prog-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button[data-tab="prog"].on{background-image:url("tabon-prog-night.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button[data-tab="prog"]:active{background-image:url("tabpress-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button[data-tab="prog"].on:active{background-image:url("tabonpress-prog-night.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button:not([data-tab]){background-image:url("tab-ikht-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button:not([data-tab]).on{background-image:url("tabon-ikht-night.webp?v=1")!important;color:#fff!important}
+html[data-theme="night"] .tabs button:not([data-tab]):active{background-image:url("tabpress-night.webp?v=1")!important}
+html[data-theme="night"] .tabs button:not([data-tab]).on:active{background-image:url("tabonpress-ikht-night.webp?v=1")!important;color:#fff!important}
 </style><style id="m3lock-css">html.m3lock body{visibility:hidden!important}</style><script id="m3lock-boot">try{if(!window.My3goNative&&!localStorage.getItem("m3go.acc"))document.documentElement.className+=" m3lock"}catch(e){}</script><script src="access.js?v=2" defer></script><meta name="google" content="notranslate">
 <meta charset="utf-8">
 <style id="nightCss">
