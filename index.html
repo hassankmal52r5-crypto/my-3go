@@ -3101,6 +3101,9 @@ html[data-theme="night"] body #app #tabstrip button[data-tab]{
   color:var(--m3-ink)!important;
 }
 html[data-theme="night"] body #app #tabstrip button[data-tab].on{color:#fff!important}
+/* night resting pieces stay navy: the per-tab tints written earlier must not colour the pillow */
+html[data-theme="night"] body #app #tabstrip button[data-tab]:not(.on){background-color:#161c3a!important}
+html[data-theme="night"] body #app #tabstrip button:not([data-tab]):not(.on){background-color:#161c3a!important}
 html[data-theme="night"] body #app #tabstrip button[data-tab="learn"].on{background-color:#7c3aed!important}
 html[data-theme="night"] body #app #tabstrip button[data-tab="notes"].on{background-color:#2563eb!important}
 html[data-theme="night"] body #app #tabstrip button[data-tab="ikht"].on{background-color:#b45309!important}
@@ -3572,6 +3575,229 @@ html[data-theme="night"] body #app .hallgrp{
              inset 0 1px 0 rgba(255,255,255,.16),
              inset 0 -8px 18px -10px rgba(0,0,0,.55)!important;
 }
+
+/* ---------- 18. the stitch, on the chosen tab only ----------
+   A continuous thread laid evenly inside the seam, following the curve of the piece. It is the one
+   dashed line the app is allowed to draw, so it is written last and it overrides the border reset
+   above. Nothing else changes: every other tab stays clean. */
+html body #tabstrip button.on::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  border:1.5px dashed rgba(255,255,255,.50)!important;
+  border-style:dashed!important;
+  border-width:1.5px!important;
+  border-radius:inherit!important;
+  pointer-events:none!important;
+  background-image:none!important;
+  box-shadow:inset 0 0 2px rgba(0,0,0,.22)!important;
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,.25))!important;
+}
+html body #tabstrip button:not(.on)::after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+}
+
+/* ---------- 19. the tab strip, per the doctor's reference of 5:25 ----------
+   Each tab is a small squircle pillow, wider than it is tall, one cream piece in the day and one
+   navy piece at night. The icon and the word carry the material's own saturated colour - never
+   white. The chosen one is the same pillow one step deeper with a heavier word. No stitch, no
+   border, no ring. */
+html body #tabstrip{
+  gap:5px!important;
+  padding:6px 4px!important;
+  align-items:start!important;
+}
+html body #tabstrip button,
+html body #tabstrip button.on{
+  height:50px!important;
+  border-radius:18px!important;
+  background-color:#f8f1e2!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:190px 190px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  box-shadow:0 6px 14px -5px rgba(70,50,20,.35),0 2px 4px rgba(70,50,20,.16),
+             inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.14)!important;
+  font-size:7.8px!important;
+  font-weight:800!important;
+  text-shadow:none!important;
+  filter:none!important;
+}
+html body #tabstrip button::before{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.04) 46%,rgba(0,0,0,.06))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45)!important;
+}
+html body #tabstrip button::after{content:none!important;display:none!important;border:0!important}
+html body #tabstrip button .ti .ic,
+html body #tabstrip button .ti svg{width:15px!important;height:15px!important;stroke-width:2!important}
+/* day: the material's saturated ink on the cream piece */
+html body #tabstrip button[data-tab="learn"]{color:#6d28d9!important}
+html body #tabstrip button[data-tab="notes"]{color:#0f9d6b!important}
+html body #tabstrip button[data-tab="ikht"]{color:#475569!important}
+html body #tabstrip button[data-tab="quiz"]{color:#dc2626!important}
+html body #tabstrip button[data-tab="recall"]{color:#ea580c!important}
+html body #tabstrip button[data-tab="err"]{color:#2563eb!important}
+html body #tabstrip button[data-tab="tb"]{color:#b91c1c!important}
+html body #tabstrip button[data-tab="prog"]{color:#1e3a8a!important}
+html body #tabstrip button .ti,
+html body #tabstrip button .ti .ic,
+html body #tabstrip button .ti svg{color:inherit!important;stroke:currentColor!important}
+/* the chosen one: the same pillow, one step deeper, a heavier word - never white */
+html body #tabstrip button.on{
+  background-color:#ecdfc6!important;
+  box-shadow:0 8px 18px -6px rgba(70,50,20,.45),0 2px 5px rgba(70,50,20,.20),
+             inset 0 1px 0 rgba(255,255,255,.60),inset 0 -4px 8px rgba(0,0,0,.18)!important;
+}
+html body #tabstrip button.on{font-weight:900!important;letter-spacing:-.1px!important}
+/* night: the same pieces in navy, the same saturated inks glowing on them */
+html[data-theme="night"] body #tabstrip button,
+html[data-theme="night"] body #tabstrip button.on{
+  background-color:#1c2144!important;
+  background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+  box-shadow:0 8px 18px -6px rgba(0,0,0,.65),0 2px 5px rgba(0,0,0,.45),
+             inset 0 1px 0 rgba(255,255,255,.14),inset 0 -3px 7px rgba(0,0,0,.45)!important;
+}
+html[data-theme="night"] body #tabstrip button::before{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 46%,rgba(0,0,0,.20))!important;
+}
+html[data-theme="night"] body #tabstrip button[data-tab="learn"]{color:#a78bfa!important}
+html[data-theme="night"] body #tabstrip button[data-tab="notes"]{color:#34d399!important}
+html[data-theme="night"] body #tabstrip button[data-tab="ikht"]{color:#cbd5e1!important}
+html[data-theme="night"] body #tabstrip button[data-tab="quiz"]{color:#f87171!important}
+html[data-theme="night"] body #tabstrip button[data-tab="recall"]{color:#fb923c!important}
+html[data-theme="night"] body #tabstrip button[data-tab="err"]{color:#60a5fa!important}
+html[data-theme="night"] body #tabstrip button[data-tab="tb"]{color:#fca5a5!important}
+html[data-theme="night"] body #tabstrip button[data-tab="prog"]{color:#93c5fd!important}
+html[data-theme="night"] body #tabstrip button.on{background-color:#262c55!important}
+
+/* ---------- 20. the tab strip, exactly as the doctor's reference and his 5:26 note ----------
+   One squircle pillow per tab, eight in a row, no borders and no rings.
+   Resting tab - day: a cream piece, the icon and the word in the material's own saturated colour.
+   Resting tab - night: a navy piece, the same saturated colours glowing on it.
+   Pressed tab, both themes: the pillow itself takes the icon's saturated colour, the icon and the
+   word go white, and the seam carries a light stitched thread. Nothing else on the strip is white. */
+html body #app #tabstrip{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  gap:5px!important;
+  padding:3px 2px!important;
+  background:none!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+html body #app #tabstrip button,
+html body #app #tabstrip button.on{
+  position:relative!important;
+  height:50px!important;
+  flex:1 1 0!important;
+  width:auto!important;
+  min-width:0!important;
+  border-radius:15px!important;
+  border:0!important;
+  outline:0!important;
+  background-color:#f4ecdc!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:190px 190px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  box-shadow:0 5px 11px -4px rgba(78,56,24,.34),0 1px 3px rgba(78,56,24,.16),
+             inset 0 1px 0 rgba(255,255,255,.62),inset 0 -3px 6px rgba(0,0,0,.13)!important;
+  font-size:6.8px!important;
+  font-weight:800!important;
+  line-height:1.05!important;
+  letter-spacing:-.15px!important;
+  text-shadow:none!important;
+  filter:none!important;
+  padding:5px 1px 6px!important;
+  gap:1px!important;
+  overflow:hidden!important;
+}
+html body #app #tabstrip button::before{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.05) 48%,rgba(0,0,0,.06))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5)!important;
+  border-radius:inherit!important;
+}
+html body #app #tabstrip button .ti,
+html body #app #tabstrip button .ti .ic,
+html body #app #tabstrip button .ti svg{
+  color:inherit!important;stroke:currentColor!important;
+  filter:none!important;opacity:1!important;
+  width:12px!important;height:12px!important;stroke-width:2!important;
+}
+html body #app #tabstrip button .ti{display:flex!important;align-items:center!important;justify-content:center!important;height:12px!important}
+html body #app #tabstrip button[data-tab="ikht"],html body #app #tabstrip button:not([data-tab]){color:#64748b!important;font-size:6.2px!important;letter-spacing:-.3px!important}
+/* resting colour = the material's saturated ink, on the cream piece */
+html body #app #tabstrip button[data-tab="learn"]{color:#7c3aed!important}
+html body #app #tabstrip button[data-tab="notes"]{color:#0d9b6c!important}
+html body #app #tabstrip button[data-tab="ikht"]{color:#64748b!important}
+html body #app #tabstrip button[data-tab="quiz"]{color:#dc2626!important}
+html body #app #tabstrip button[data-tab="recall"]{color:#ea580c!important}
+html body #app #tabstrip button[data-tab="err"]{color:#2563eb!important}
+html body #app #tabstrip button[data-tab="tb"]{color:#e11d48!important}
+html body #app #tabstrip button[data-tab="prog"]{color:#475569!important}
+/* pressed: the pillow takes the saturated colour, the ink goes white, the seam gets its thread */
+html body #app #tabstrip button.on{
+  color:#fff!important;
+  font-weight:900!important;
+  box-shadow:0 7px 14px -5px rgba(40,24,60,.42),0 2px 4px rgba(40,24,60,.24),
+             inset 0 1px 0 rgba(255,255,255,.34),inset 0 -3px 7px rgba(0,0,0,.22)!important;
+}
+html body #app #tabstrip button.on .ti,
+html body #app #tabstrip button.on .ti .ic,
+html body #app #tabstrip button.on .ti svg{color:#fff!important;stroke:#fff!important}
+html body #app #tabstrip button[data-tab="learn"].on{background-color:#7c3aed!important}
+html body #app #tabstrip button[data-tab="notes"].on{background-color:#0d9b6c!important}
+html body #app #tabstrip button[data-tab="ikht"].on,html body #app #tabstrip button:not([data-tab]).on{background-color:#64748b!important}
+html body #app #tabstrip button[data-tab="quiz"].on{background-color:#dc2626!important}
+html body #app #tabstrip button[data-tab="recall"].on{background-color:#ea580c!important}
+html body #app #tabstrip button[data-tab="err"].on{background-color:#2563eb!important}
+html body #app #tabstrip button[data-tab="tb"].on{background-color:#e11d48!important}
+html body #app #tabstrip button[data-tab="prog"].on{background-color:#475569!important}
+/* the sewn thread, on the seam of the pressed pillow only */
+html body #app #tabstrip button.on::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  border-radius:inherit!important;
+  border:1.5px dashed rgba(255,255,255,.55)!important;
+  box-shadow:0 1px 1px rgba(255,255,255,.35),0 -1px 1px rgba(0,0,0,.20)!important;
+  pointer-events:none!important;
+}
+html body #app #tabstrip button:not(.on)::after{content:none!important;display:none!important;border:0!important}
+/* night: navy piece, the same saturated inks, the same thread on the pressed one */
+html[data-theme="night"] body #app #tabstrip button,
+html[data-theme="night"] body #app #tabstrip button.on{
+  background-color:#161c3a!important;
+  background-image:url("wool-night.png?v=1")!important;
+  background-blend-mode:soft-light!important;
+  box-shadow:0 6px 13px -5px rgba(0,0,0,.62),0 1px 3px rgba(0,0,0,.42),
+             inset 0 1px 0 rgba(255,255,255,.13),inset 0 -3px 7px rgba(0,0,0,.42)!important;
+}
+html[data-theme="night"] body #app #tabstrip button::before{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.02) 48%,rgba(0,0,0,.22))!important;
+}
+html[data-theme="night"] body #app #tabstrip button[data-tab="learn"]{color:#a78bfa!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="notes"]{color:#34d399!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="ikht"],html[data-theme="night"] body #app #tabstrip button:not([data-tab]){color:#cbd5e1!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="quiz"]{color:#f87171!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="recall"]{color:#fb923c!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="err"]{color:#60a5fa!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="tb"]{color:#fb7185!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="prog"]{color:#94a3b8!important}
+html[data-theme="night"] body #app #tabstrip button.on{color:#fff!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="learn"].on{background-color:#7c3aed!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="notes"].on{background-color:#0d9b6c!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="ikht"].on,html[data-theme="night"] body #app #tabstrip button:not([data-tab]).on{background-color:#64748b!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="quiz"].on{background-color:#dc2626!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="recall"].on{background-color:#ea580c!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="err"].on{background-color:#2563eb!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="tb"].on{background-color:#e11d48!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="prog"].on{background-color:#475569!important}
 </style>
 </body>
 </html>
