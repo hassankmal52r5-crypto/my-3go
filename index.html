@@ -1464,6 +1464,101 @@ html[data-theme="night"] .setdiv{background:rgba(196,181,253,.35)}
 html[data-theme="night"] .setplus{background:rgba(139,92,246,.25);color:#ddd6fe}
 .setx{border:0;background:none;color:#dc2626;display:flex;align-items:center;padding:4px;cursor:pointer}
 </style>
+<style id="hdrfelt-css">
+/* ---------- the lecture header is a piece of wool felt ----------
+   Same recipe as the tabs and the home cards (build 2026-12-23T1300): the piece is dyed, not
+   painted - one flat colour from the subject's own family with the felt laid into it, a light rim
+   along the top edge, a dark rim and a contact shadow under the bottom one. Nothing is outlined
+   and nothing glows: no ring, no halo, no gradient. The title, the line under it and the way back
+   are pressed into the felt (a light shadow under the letters, a dark one over them).
+   Pressing: the way back is a chip of felt like the tabs - it sits raised at rest and sinks into
+   the piece under a finger, a shade darker, with no ring and no glow. The whole header dims a
+   touch while a finger is anywhere on it. */
+header#hdr{
+  position:relative;
+  background-color:#f0e9d9!important;
+  background-image:url("plush-surface.png")!important;
+  background-size:256px 256px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  color:#332c4d!important;
+  border-radius:0 0 26px 26px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.62),inset 0 -2px 0 rgba(60,45,30,.10),
+             0 2px 3px rgba(24,16,64,.10),0 14px 30px rgba(24,16,64,.13)!important;
+}
+/* the whole piece dims under a finger, without touching the letters' own colour */
+#hdr::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:rgba(56,42,28,0);transition:background .15s ease}
+#hdr:active::after{background:rgba(56,42,28,.055)}
+html[data-theme="night"] #hdr::after{background:rgba(0,0,0,0)}
+html[data-theme="night"] #hdr:active::after{background:rgba(0,0,0,.10)}
+/* the dye: one flat colour per subject, light enough for the felt to read through it */
+#hdr[data-subj="ct"]{background-color:#d7ddfb!important}
+#hdr[data-subj="bio"]{background-color:#e4d6fb!important}
+#hdr[data-subj="np"]{background-color:#cfeee5!important}
+#hdr[data-subj="photo"]{background-color:#fbcbd6!important}
+#hdr[data-subj="tech"]{background-color:#fae0b9!important}
+#hdr[data-subj="mri"]{background-color:#fbd4bc!important}
+#hdr[data-subj="inst"]{background-color:#cbe5f9!important}
+/* pressed into the felt, not printed on it */
+#hdr h1,#hdr .hrow h1{color:#2f2849!important;text-shadow:0 -1px 1px rgba(255,255,255,.90),0 1px 1px rgba(50,36,80,.32)!important}
+#hdr p{color:#514a6b!important;text-shadow:0 -1px 1px rgba(255,255,255,.80),0 1px 1px rgba(50,36,80,.18)!important}
+body[data-subj] #hdr h1{color:var(--sc-ink,#2f2849)!important}
+body[data-subj] #hdr p{color:var(--sc-ink,#514a6b)!important;opacity:.82}
+/* the way back: a chip of felt, raised at rest */
+#hdr .back{
+  display:inline-flex!important;align-items:center!important;gap:5px!important;
+  margin:0 0 9px!important;padding:5px 12px!important;border-radius:14px!important;
+  background-color:#fdfbf6!important;
+  background-image:url("plush-surface.png")!important;
+  background-size:256px 256px!important;background-repeat:repeat!important;background-blend-mode:multiply!important;
+  border:0!important;color:#3b3352!important;font-size:13px!important;font-weight:700!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(60,45,30,.10),
+             0 1px 2px rgba(24,16,64,.14),0 3px 0 rgba(24,16,64,.05)!important;
+  text-shadow:0 -1px 1px rgba(255,255,255,.85),0 1px 1px rgba(50,36,80,.20)!important;
+  transition:transform .12s ease,box-shadow .12s ease,filter .12s ease,background-color .12s ease;
+  opacity:1!important;
+}
+/* a finger on it: it sinks into the piece, a shade darker */
+#hdr .back:active{
+  transform:translateY(1px)!important;filter:brightness(.94)!important;
+  background-color:#ece6d8!important;
+  box-shadow:inset 0 2px 3px rgba(50,36,80,.20),inset 0 -1px 0 rgba(255,255,255,.35)!important;
+}
+body[data-subj] #hdr .back{color:var(--sc-ink,#3b3352)!important}
+/* the home header's round buttons are chips too: raised, and they sink under a finger */
+#hdr .hrow .setbtn{background-color:#fdfbf6!important;background-image:url("plush-surface.png")!important;background-size:256px 256px!important;background-repeat:repeat!important;background-blend-mode:multiply!important;border:0!important;color:#3b3352!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.90),inset 0 -1px 0 rgba(60,45,30,.10),0 1px 2px rgba(24,16,64,.14),0 2px 0 rgba(24,16,64,.05)!important;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+#hdr .hrow .setbtn:active{transform:translateY(1px)!important;filter:brightness(.94)!important;box-shadow:inset 0 2px 3px rgba(50,36,80,.20)!important}
+/* the slide-count pill is a second piece of felt, lighter than the header */
+#hdr .hchip{background-color:#fffdf7!important;background-image:url("plush-surface.png")!important;background-size:256px 256px!important;background-blend-mode:multiply!important;color:#3b3352!important;border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.90),0 1px 2px rgba(24,16,64,.14),0 2px 0 rgba(24,16,64,.06)!important;text-shadow:none!important}
+/* night: the same piece under a lamp - the dye dark, the felt blended soft-light */
+html[data-theme="night"] #hdr{
+  background-color:#221c3f!important;
+  background-image:url("plush-night.png")!important;
+  background-size:256px 256px!important;
+  background-blend-mode:soft-light!important;
+  color:#efeaff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.50),
+             0 2px 4px rgba(0,0,0,.55),0 16px 34px rgba(0,0,0,.45)!important;
+}
+html[data-theme="night"] #hdr[data-subj="ct"]{background-color:#232a56!important}
+html[data-theme="night"] #hdr[data-subj="bio"]{background-color:#2b2050!important}
+html[data-theme="night"] #hdr[data-subj="np"]{background-color:#123a37!important}
+html[data-theme="night"] #hdr[data-subj="photo"]{background-color:#451a28!important}
+html[data-theme="night"] #hdr[data-subj="tech"]{background-color:#3d2a12!important}
+html[data-theme="night"] #hdr[data-subj="mri"]{background-color:#432312!important}
+html[data-theme="night"] #hdr[data-subj="inst"]{background-color:#0f3247!important}
+html[data-theme="night"] #hdr h1,html[data-theme="night"] #hdr .hrow h1{color:#f6f2ff!important;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.18)!important}
+html[data-theme="night"] #hdr p{color:#d8d2ef!important;text-shadow:0 -1px 1px rgba(0,0,0,.70),0 1px 0 rgba(255,255,255,.12)!important}
+html[data-theme="night"] body[data-subj] #hdr h1{color:#f6f2ff!important}
+html[data-theme="night"] body[data-subj] #hdr p{color:#d8d2ef!important}
+html[data-theme="night"] #hdr .back{background-color:#3b3352!important;background-image:url("plush-night.png")!important;background-blend-mode:soft-light!important;color:#efeaff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.45)!important;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.14)!important}
+html[data-theme="night"] body[data-subj] #hdr .back{color:#efeaff!important}
+html[data-theme="night"] #hdr .back:active{background-color:#2e2842!important;box-shadow:inset 0 2px 4px rgba(0,0,0,.55)!important}
+html[data-theme="night"] #hdr .hrow .setbtn{background-color:#3b3352!important;background-image:url("plush-night.png")!important;background-blend-mode:soft-light!important;color:#efeaff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.45)!important}
+html[data-theme="night"] #hdr .hrow .setbtn:active{box-shadow:inset 0 2px 4px rgba(0,0,0,.55)!important}
+html[data-theme="night"] #hdr .hchip{background-color:#2a2352!important;background-image:url("plush-night.png")!important;background-blend-mode:soft-light!important;color:#e6e0ff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 4px rgba(0,0,0,.5)!important}
+</style>
 </head>
 <body>
 <script id="m3go-press">/* The press marker: two rings and a bright core at the point he touched, on every screen of the
@@ -1997,8 +2092,47 @@ html:not([data-theme="night"]) .fov{background:rgba(238,232,247,.78)}
 html:not([data-theme="night"]) .fcard{background-color:#fdfaf3;color:#241f38;box-shadow:0 22px 48px rgba(64,44,124,.20)}
 html:not([data-theme="night"]) :is(#profov,#examov,#hallov,#dataov) .fcard :is(h1,h2,h3,h4,b,strong,span,div,p){color:inherit}
 html:not([data-theme="night"]) :is(#profov,#examov,#hallov,#dataov) .fcard :is(.small,.muted){color:#6f6880}
-#hallov .fcard div[style*="border-top"]{border-top:0!important;border-radius:16px;padding:8px 10px!important;margin:6px 0;background:rgba(255,255,255,.86);box-shadow:0 6px 16px rgba(70,50,130,.10)}
-html[data-theme="night"] #hallov .fcard div[style*="border-top"]{background:rgba(255,255,255,.055);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+/* the hall: every row, every counter and every icon tile is a piece of the same felt as the card
+   it sits on. A piece carries its own thickness - a light rim along its top and left edge, a dark
+   rim along its bottom and right edge, the pile pressed in just inside the bottom edge - and one
+   soft contact shadow under it, falling down and slightly right. No border, no ring, no glow, no
+   gradient: the colour under the fibre is the piece's own, and a finger on it sinks it instead of
+   lighting it up. Day is the fine fibre tile multiplied over a near-white piece, with the plush
+   mottle soft-lit on top of it, so the weave shows and the piece still sits lighter than the
+   card; night is the mid-grey night tile soft-lit, which adds the same weave without lifting the
+   piece off its own colour. Either way a row reads as cloth laid on cloth, not as a hole in it. */
+#hallov .hallgrp{margin-top:18px}
+#hallov .hallhead{display:flex!important;align-items:center!important;gap:8px!important;margin:10px 0 5px!important;padding:7px 11px!important;border-radius:12px!important;box-sizing:border-box!important;background-color:#eee4cf!important;background-image:url("felt-light.png"),url("plush-surface2.png?v=3")!important;background-size:160px 160px,179px 179px!important;background-repeat:repeat!important;background-blend-mode:multiply,soft-light!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.90),inset 1px 0 0 rgba(255,255,255,.50),inset 0 -2px 0 rgba(28,28,30,.08),inset -1px 0 0 rgba(28,28,30,.04),0 5px 10px -5px rgba(28,28,30,.26),0 2px 4px -2px rgba(28,28,30,.10)!important}
+html[data-theme="night"] #hallov .hallhead{background-color:#241d4a!important;background-image:url("plush-night.png?v=3"),url("plush-night.png?v=3")!important;background-size:160px 160px,179px 179px!important;background-blend-mode:soft-light,soft-light!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 1px 0 0 rgba(255,255,255,.05),inset 0 -2px 0 rgba(0,0,0,.45),inset -1px 0 0 rgba(0,0,0,.28),0 6px 12px -5px rgba(0,0,0,.6),0 2px 5px -2px rgba(0,0,0,.45)!important}
+#hallov .hallname{flex:1 1 auto!important;min-width:0!important;text-align:start!important;font:800 12.5px/1.15 inherit!important;overflow-wrap:anywhere!important}
+#hallov .halltot,#hallov .hallct{flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:24px!important;box-sizing:border-box!important;border-radius:9px!important;font:800 11.5px/1 inherit!important;font-variant-numeric:tabular-nums!important;letter-spacing:.2px!important;background-color:#f7f1e4!important;background-image:url("felt-light.png"),url("plush-surface2.png?v=3")!important;background-size:160px 160px,179px 179px!important;background-repeat:repeat!important;background-blend-mode:multiply,soft-light!important;color:#3a3352!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 1px 0 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(28,28,30,.12),inset -1px 0 0 rgba(28,28,30,.06),0 2px 4px -2px rgba(28,28,30,.22)!important}
+#hallov .halltot{min-width:56px!important;padding:0 9px!important}
+#hallov .hallct{min-width:50px!important;padding:0 8px!important}
+#hallov .halltot{background-color:#fffdf6!important}
+html[data-theme="night"] #hallov .halltot{background-color:#3a3172!important}
+html[data-theme="night"] #hallov .halltot,html[data-theme="night"] #hallov .hallct{background-color:#372e6c!important;background-image:url("plush-night.png?v=3"),url("plush-night.png?v=3")!important;background-size:160px 160px,179px 179px!important;background-blend-mode:soft-light,soft-light!important;color:#efe9ff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 1px 0 0 rgba(255,255,255,.06),inset 0 -1px 0 rgba(0,0,0,.45),inset -1px 0 0 rgba(0,0,0,.30),0 2px 5px -2px rgba(0,0,0,.6)!important}
+#hallov .hallrow{display:flex!important;align-items:center!important;gap:10px!important;padding:9px 11px!important;margin:7px 0!important;border:0!important;border-radius:14px!important;box-sizing:border-box!important;background-color:#fffdf8!important;background-image:url("felt-light.png"),url("plush-surface2.png?v=3")!important;background-size:160px 160px,179px 179px!important;background-repeat:repeat!important;background-blend-mode:multiply,soft-light!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 1px 0 0 rgba(255,255,255,.60),inset 0 -2px 0 rgba(28,28,30,.09),inset -1px 0 0 rgba(28,28,30,.05),0 7px 14px -7px rgba(28,28,30,.30),0 2px 6px -2px rgba(28,28,30,.14)!important}
+html[data-theme="night"] #hallov .hallrow{background-color:#2a2254!important;background-image:url("plush-night.png?v=3"),url("plush-night.png?v=3")!important;background-size:256px 256px,179px 179px!important;background-blend-mode:soft-light,soft-light!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 1px 0 0 rgba(255,255,255,.06),inset 0 -2px 0 rgba(0,0,0,.50),inset -1px 0 0 rgba(0,0,0,.32),0 9px 18px -7px rgba(0,0,0,.66),0 3px 8px -2px rgba(0,0,0,.50)!important}
+#hallov .halllb{flex:1 1 auto!important;min-width:0!important;text-align:start!important;font:700 12.5px/1.25 inherit!important;overflow-wrap:anywhere!important}
+#hallov .hallrow:not(.on) .halllb{opacity:.78!important}
+#hallov .hallic{width:30px!important;height:30px!important;flex:0 0 auto!important;box-sizing:border-box!important;border-radius:10px!important;background-image:url("felt-light.png"),url("plush-surface2.png?v=3")!important;background-size:96px 96px,179px 179px!important;background-repeat:repeat!important;background-blend-mode:multiply,soft-light!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(28,28,30,.20),0 3px 6px -3px rgba(28,28,30,.30)!important}
+html[data-theme="night"] #hallov .hallic{background-image:url("plush-night.png?v=3"),url("plush-night.png?v=3")!important;background-size:96px 96px,179px 179px!important;background-blend-mode:soft-light,soft-light!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.45),0 4px 8px -3px rgba(0,0,0,.6)!important}
+/* a locked tile is plain cloth; an earned one is cloth dyed in that subject's own material - the
+   colour its card carries on the home screen, not the colour of whichever subject he opened last */
+#hallov .s-ct{--hall-sc:#4338ca}#hallov .s-bio{--hall-sc:#7c3aed}#hallov .s-np{--hall-sc:#0d9488}#hallov .s-photo{--hall-sc:#be123c}#hallov .s-tech{--hall-sc:#b45309}#hallov .s-mri{--hall-sc:#c2410c}#hallov .s-inst{--hall-sc:#0369a1}
+html[data-theme="night"] #hallov .s-ct{--hall-sc:#6366f1}html[data-theme="night"] #hallov .s-bio{--hall-sc:#8b5cf6}html[data-theme="night"] #hallov .s-np{--hall-sc:#14b8a6}html[data-theme="night"] #hallov .s-photo{--hall-sc:#f43f5e}html[data-theme="night"] #hallov .s-tech{--hall-sc:#f59e0b}html[data-theme="night"] #hallov .s-mri{--hall-sc:#f97316}html[data-theme="night"] #hallov .s-inst{--hall-sc:#0ea5e9}
+#hallov .hallrow .hallic{background-color:#e9e4f0!important;color:#5f5878!important}
+#hallov .hallrow.on .hallic{background-color:var(--hall-sc,#7c3aed)!important;color:#0b0718!important}
+html[data-theme="night"] #hallov .hallrow .hallic{background-color:#352c66!important;color:#b9b2d6!important}
+html[data-theme="night"] #hallov .hallrow.on .hallic{background-color:var(--hall-sc,#8b5cf6)!important;color:#0b0718!important}
+#hallov .hallic svg{filter:drop-shadow(0 1px 0 rgba(255,255,255,.30))}
+html[data-theme="night"] #hallov .hallic svg{filter:drop-shadow(0 1px 0 rgba(0,0,0,.45))}
+/* the one pressable piece in this sheet is the back chip: it sinks under the finger, it does not
+   light up and it does not grow a ring */
+#hallov .fback{border:0!important;border-radius:12px!important;background-color:#fbf6ec!important;background-image:url("felt-light.png"),url("plush-surface2.png?v=3")!important;background-size:160px 160px,179px 179px!important;background-repeat:repeat!important;background-blend-mode:multiply,soft-light!important;color:#4c3f7a!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(28,28,30,.10),0 4px 8px -4px rgba(28,28,30,.26)!important}
+html[data-theme="night"] #hallov .fback{background-color:#372e6c!important;background-image:url("plush-night.png?v=3"),url("plush-night.png?v=3")!important;background-size:160px 160px,179px 179px!important;background-blend-mode:soft-light,soft-light!important;color:#e2dbff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.45),0 5px 10px -4px rgba(0,0,0,.6)!important}
+#hallov .fback:active{filter:none!important;transform:translateY(1px)!important;background-color:#efe7d8!important;box-shadow:inset 0 2px 5px rgba(28,28,30,.20),inset 0 -1px 0 rgba(255,255,255,.5),0 1px 2px rgba(28,28,30,.16)!important}
+html[data-theme="night"] #hallov .fback:active{background-color:#241d4e!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.62),inset 0 -1px 0 rgba(255,255,255,.06),0 1px 3px rgba(0,0,0,.5)!important}
 .note{background-image:url("felt-light.png");background-size:192px 192px;background-repeat:repeat;background-blend-mode:multiply;border-radius:18px;box-shadow:0 10px 22px rgba(80,60,140,.13);border:0!important}
 html[data-theme="night"] .note{background-image:url("felt-night.png");background-blend-mode:soft-light;box-shadow:0 10px 22px rgba(0,0,0,.42)}
 .rc-clip{border-radius:22px;box-shadow:0 16px 34px rgba(70,50,130,.16)}
@@ -2417,6 +2551,169 @@ html[data-theme="night"] .setrow{border-bottom-color:rgba(226,218,255,.14)!impor
  setTimeout(function(){clearInterval(iv);start()},4000);
 })();
 </script>
+<style id="felt-slabs">
+/* ============ felt slabs: the settings sheet and the profile sheet ============
+   Every row on these two screens used to be a flat band: a hairline under it, no shape, no
+   material - it read as a list from another app. A row is now a piece of the same felt the tabs
+   and the home cards are cut from: a raised slab, cream by default, dense wool on its face, a
+   light rim along the top edge, a dark rim along the bottom edge and a soft contact shadow under
+   it. Nothing else: no ring, no glow, no gradient. A finger on it sinks the slab and darkens the
+   wool by one step, which is the same gesture the tabs use.
+   Day is the pale wool tile multiplied over a cream slab; night is a mid-grey wool tile blended
+   soft-light over the night slab, so the fibre reads without lifting or muddying the colour. */
+.setrow,.setnav{
+  position:relative;box-sizing:border-box;width:100%;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:9px 0!important;padding:13px 15px!important;
+  border:0!important;border-radius:18px!important;
+  background-color:#FFFCF4!important;
+  background-image:url("felt-row-light.png")!important;
+  background-size:160px 160px!important;background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  text-align:right;color:#3b2f5e;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 1px 0 0 rgba(255,255,255,.55),
+             inset 0 -2px 0 rgba(28,28,30,.10),inset -1px 0 0 rgba(28,28,30,.05),
+             0 2px 3px rgba(24,16,64,.10),0 8px 16px rgba(24,16,64,.07)!important;
+}
+html[data-theme="night"] .setrow,html[data-theme="night"] .setnav{
+  background-color:#2b2450!important;
+  background-image:url("felt-row-night.png")!important;
+  background-blend-mode:soft-light!important;
+  color:#e8e3ff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 1px 0 0 rgba(255,255,255,.06),
+             inset 0 -2px 0 rgba(0,0,0,.45),inset -1px 0 0 rgba(0,0,0,.30),
+             0 2px 4px rgba(0,0,0,.50),0 8px 18px rgba(0,0,0,.34)!important;
+}
+/* the press: the slab sinks into the page and the wool loses one step of light */
+.setrow:active,.setnav:active{
+  background-color:#F0E7D4!important;
+  transform:translateY(1px)!important;
+  box-shadow:inset 0 2px 5px rgba(24,16,64,.18),inset 0 -1px 0 rgba(255,255,255,.45),
+             0 1px 1px rgba(24,16,64,.06)!important;
+}
+html[data-theme="night"] .setrow:active,html[data-theme="night"] .setnav:active{
+  background-color:#221c3c!important;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.06),
+             0 1px 1px rgba(0,0,0,.40)!important;
+}
+/* the words sit in the wool: debossed, not printed on top of it */
+.setrow .sl{font-weight:800;font-size:14px;line-height:1.25;color:inherit;
+  text-shadow:0 -1px 1px rgba(255,255,255,.85),0 1px 1px rgba(40,30,70,.28)}
+html[data-theme="night"] .setrow .sl{text-shadow:0 -1px 1px rgba(0,0,0,.72),0 1px 0 rgba(255,255,255,.14)}
+.setrow .sd{font-size:11.5px;color:#6b6489;margin-top:3px;line-height:1.45}
+html[data-theme="night"] .setrow .sd,html[data-theme="night"] .setnav .sd{color:#b9b1dd}
+.setrow .sv{flex:0 0 auto;display:flex;align-items:center;gap:8px}
+.setrow .sv b{font-size:15px;font-weight:800;color:inherit;
+  text-shadow:0 -1px 1px rgba(255,255,255,.85),0 1px 1px rgba(40,30,70,.28)}
+html[data-theme="night"] .setrow .sv b{text-shadow:0 -1px 1px rgba(0,0,0,.72),0 1px 0 rgba(255,255,255,.14)}
+/* a row that opens a screen keeps the accent ink; the slab under it is the same felt */
+.setnav{font:800 14px/1.3 inherit;color:#4c1d95!important;cursor:pointer;
+  padding:12px 13px!important;gap:8px;-webkit-tap-highlight-color:transparent}
+.setnav .sd{font-size:11px;line-height:1.35;flex:0 1 auto}
+.setnav>span:first-child{flex:1 1 auto;min-width:0}
+html[data-theme="night"] .setnav{color:#e6e0ff!important}
+.setnav>span:first-child{display:inline-flex;align-items:center;gap:8px}
+.setnav svg{width:17px;height:17px;flex:0 0 auto}
+/* the little badge and the divider are felt too, not a printed circle */
+.setplus{width:26px;height:26px;border-radius:50%;border:0;
+  background-color:#FFFCF4;background-image:url("felt-row-light.png");
+  background-size:110px 110px;background-blend-mode:multiply;color:#7c3aed;
+  display:flex;align-items:center;justify-content:center;font:800 17px/1 system-ui;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(28,28,30,.10),
+             0 1px 2px rgba(24,16,64,.12),0 3px 6px rgba(24,16,64,.07)}
+html[data-theme="night"] .setplus{background-color:#332a58;background-image:url("felt-row-night.png");
+  background-blend-mode:soft-light;color:#ddd6fe;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.40),
+             0 1px 2px rgba(0,0,0,.45),0 3px 7px rgba(0,0,0,.30)}
+.setdiv{width:1px;height:26px;background:rgba(124,58,237,.20);margin:0 8px}
+html[data-theme="night"] .setdiv{background:rgba(196,181,253,.24)}
+
+/* ---------- the switch: a felt toggle, not the system pill ----------
+   The track is a slab of felt with the same wool as the row it sits in; the knob is a smaller
+   piece of the same felt laid on top of it. Off is cream, on is the material's violet, and a
+   finger squashes the knob where it stands - the shape never turns into a glowing capsule. */
+.fsw{position:relative;display:inline-flex;align-items:center;justify-content:flex-start;flex:0 0 auto;
+  width:52px;height:30px;padding:3px;box-sizing:border-box;border:0;border-radius:16px;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background-color:#EFE5D1;background-image:url("felt-row-light.png");
+  background-size:90px 90px;background-repeat:repeat;background-blend-mode:multiply;
+  box-shadow:inset 0 2px 3px rgba(24,16,64,.18),inset 0 -1px 0 rgba(255,255,255,.75),
+             0 1px 2px rgba(24,16,64,.10)}
+.fsw.on{background-color:#6d28d9;background-image:url("felt-row-shade.png");
+  background-size:90px 90px;background-blend-mode:overlay;
+  box-shadow:inset 0 2px 3px rgba(20,6,50,.45),inset 0 -1px 0 rgba(255,255,255,.22),
+             0 1px 2px rgba(24,16,64,.14)}
+.fsw .k{position:absolute;top:3px;left:3px;display:block;width:24px;height:24px;border-radius:50%;
+  background-color:#FFFCF4;background-image:url("felt-row-light.png");
+  background-size:72px 72px;background-repeat:repeat;background-blend-mode:multiply;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(28,28,30,.16),
+             0 2px 3px rgba(24,16,64,.25),0 1px 1px rgba(24,16,64,.15);
+  transition:transform .13s ease}
+.fsw.on .k{left:25px}
+.fsw:active .k{transform:scale(.92)}
+.fsw.on:active .k{left:25px;transform:scale(.92)}
+html[data-theme="night"] .fsw{background-color:#3a3159;background-image:url("felt-row-night.png");
+  background-size:90px 90px;background-blend-mode:soft-light;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.50),inset 0 -1px 0 rgba(255,255,255,.08),
+             0 1px 2px rgba(0,0,0,.40)}
+html[data-theme="night"] .fsw.on{background-color:#7c3aed;background-image:url("felt-row-shade.png");
+  background-size:90px 90px;background-blend-mode:overlay;
+  box-shadow:inset 0 2px 4px rgba(10,2,30,.50),inset 0 -1px 0 rgba(255,255,255,.18),
+             0 1px 2px rgba(0,0,0,.40)}
+html[data-theme="night"] .fsw .k{background-color:#7d71ad;background-image:url("felt-row-night.png");
+  background-size:72px 72px;background-blend-mode:soft-light;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.45),
+             0 2px 4px rgba(0,0,0,.45),0 1px 1px rgba(0,0,0,.30)}
+html[data-theme="night"] .fsw.on .k{background-color:#F4F0FF}
+
+/* the day/night switch keeps its sun and moon, on the same felt */
+.thmsw{width:54px;height:30px;padding:0;border:0;border-radius:16px;
+  background-color:#EFE5D1;background-image:url("felt-row-light.png");
+  background-size:90px 90px;background-repeat:repeat;background-blend-mode:multiply;
+  box-shadow:inset 0 2px 3px rgba(24,16,64,.18),inset 0 -1px 0 rgba(255,255,255,.75),
+             0 1px 2px rgba(24,16,64,.10)}
+html[data-theme="night"] .thmsw{background-color:#6d28d9;background-image:url("felt-row-night.png");
+  background-blend-mode:soft-light;
+  box-shadow:inset 0 2px 3px rgba(20,6,50,.45),inset 0 -1px 0 rgba(255,255,255,.22),
+             0 1px 2px rgba(24,16,64,.14)}
+.thmsw:active{filter:none;transform:translateY(1px)}
+.thmsw .e{top:50%;font-size:11px;color:rgba(76,29,149,.55)}
+html[data-theme="night"] .thmsw .e{color:rgba(255,255,255,.75)}
+.thmsw .knob{top:3px;left:27px;width:24px;height:24px;border-radius:50%;
+  background-color:#FFFCF4;background-image:url("felt-row-light.png");
+  background-size:96px 96px;background-blend-mode:multiply;color:#4c1d95;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(28,28,30,.16),
+             0 2px 3px rgba(24,16,64,.25),0 1px 1px rgba(24,16,64,.15)}
+html[data-theme="night"] .thmsw .knob{left:3px;background-color:#F4F0FF;color:#3b0764;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.20),
+             0 2px 4px rgba(0,0,0,.45),0 1px 1px rgba(0,0,0,.30)}
+
+/* ---------- the profile ---------- */
+/* the picture is a piece of felt with the photo laid on it: no ring, a felt rim instead */
+.pfbig{width:96px;height:96px;padding:7px;box-sizing:content-box;border-radius:50%;
+  background-color:#FFFCF4;background-image:url("felt-row-light.png");
+  background-size:150px 150px;background-repeat:repeat;background-blend-mode:multiply;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(28,28,30,.10),
+             0 8px 16px -6px rgba(28,28,30,.32),0 2px 6px -2px rgba(28,28,30,.18)!important}
+html[data-theme="night"] .pfbig{background-color:#3a3159;background-image:url("felt-row-night.png");
+  background-blend-mode:soft-light;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -2px 0 rgba(0,0,0,.45),
+             0 8px 18px -6px rgba(0,0,0,.70),0 2px 6px -2px rgba(0,0,0,.50)!important}
+/* the name is written in a well pressed into the wool, not in a bordered box */
+.setrow input,.setnav input{border:0!important;border-radius:12px!important;
+  background-color:#F6EDDB!important;color:inherit!important;
+  box-shadow:inset 0 2px 4px rgba(24,16,64,.16),inset 0 -1px 0 rgba(255,255,255,.60)!important;
+  padding:9px 10px!important;outline:none}
+.setrow input:focus,.setnav input:focus{
+  background-color:#F2E8D3!important;
+  box-shadow:inset 0 2px 5px rgba(24,16,64,.22),inset 0 -1px 0 rgba(255,255,255,.55)!important}
+html[data-theme="night"] .setrow input:focus,html[data-theme="night"] .setnav input:focus{
+  background-color:#1b1631!important}
+html[data-theme="night"] .setrow input,html[data-theme="night"] .setnav input{
+  background-color:#201a38!important;color:#e8e3ff!important;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.06)!important}
+
+</style>
 </body>
 </html>
 

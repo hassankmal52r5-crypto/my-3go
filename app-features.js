@@ -101,14 +101,18 @@ window.__hallScreen=function(){
  var h='<h3>🏛 قاعة المشاهير</h3>';
  list.forEach(function(r){
   var rows=window.__achRows?window.__achRows(r):[];
-  h+='<div class="s-'+r.subj+'" style="margin-top:14px"><div style="display:flex;justify-content:space-between;font:800 12.5px/1 inherit">'
-   +'<span>'+r.name+'</span><span dir="ltr" style="font:700 11.5px/1 inherit;color:var(--muted)">'+r.done+' / '+r.total+'</span></div>';
+  /* Every piece of a row carries its own class, so the felt is a style and not an inline string:
+     the group, the subject band, its title, the subject total, the row, its icon tile, its label
+     and its counter. The inline values stay as the layout the row falls back to if the stylesheet
+     never arrives. */
+  h+='<div class="hallgrp s-'+r.subj+'" style="margin-top:18px"><div class="hallhead" style="display:flex;align-items:center;gap:8px;font:800 12.5px/1 inherit">'
+   +'<span class="hallname">'+r.name+'</span><span class="halltot" dir="ltr" style="font:700 11.5px/1 inherit">'+r.done+' / '+r.total+'</span></div>';
   rows.forEach(function(x){
    var on=x[2];
-   h+='<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(196,181,253,.14)">'
-    +'<span style="width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:'+(on?'var(--sc,#7c3aed)':'rgba(148,163,184,.16)')+';color:'+(on?'#0b0718':'#8b93a7')+'">'+ic(x[0],on)+'</span>'
-    +'<span style="flex:1;font:700 12.5px/1.2 inherit;opacity:'+(on?'1':'.55')+'">'+x[1]+'</span>'
-    +'<span dir="ltr" style="font:700 11.5px/1 inherit;color:var(--muted)">'+x[3]+' / '+x[4]+'</span></div>';
+   h+='<div class="hallrow'+(on?' on':'')+'" style="display:flex;align-items:center;gap:10px;padding:9px 11px">'
+    +'<span class="hallic" style="width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:'+(on?'var(--hall-sc,#7c3aed)':'rgba(148,163,184,.22)')+';color:'+(on?'#0b0718':'#8b93a7')+'">'+ic(x[0],on)+'</span>'
+    +'<span class="halllb" style="flex:1;font:700 12.5px/1.2 inherit;opacity:'+(on?'1':'.6')+'">'+x[1]+'</span>'
+    +'<span class="hallct" dir="ltr" style="font:700 11.5px/1 inherit">'+x[3]+' / '+x[4]+'</span></div>';
   });
   h+='</div>';
  });
@@ -321,7 +325,7 @@ window.ovBack=function(id){return '<div class="fbar"><button class="fback" oncli
   var streak=0;try{streak=(window.__streak?window.__streak():0);if(!streak)streak=((S.chest&&S.chest.streak)||0)}catch(e){}
   var pic='<img class="pfimg pfbig" src="'+(p.pic||DEF_AV)+'" alt="">';
   ovOpen("profov",'<div class="fbar"><button class="fgear" onclick="ovClose(\'profov\');window.__settingsOpen()" aria-label="الإعدادات">'+ic('gear')+'</button><button class="fback" onclick="ovClose(\'profov\')" aria-label="رجوع">'+ic('back')+'</button></div>'+pic
-   +'<div class="setrow"><div><div class="sl">الاسم</div></div><div class="sv"><input id="pfN" type="text" oninput="window.__pfName(this.value)" value="'+(p.name||"").replace(/"/g,"&quot;")+'" placeholder="اسمك" style="font:700 14px/1 inherit;padding:9px 10px;border-radius:12px;border:1px solid rgba(124,58,237,.35);background:transparent;color:inherit;width:170px;text-align:right"></div></div>'
+   +'<div class="setrow"><div><div class="sl">الاسم</div></div><div class="sv"><input id="pfN" type="text" oninput="window.__pfName(this.value)" value="'+(p.name||"").replace(/"/g,"&quot;")+'" placeholder="اسمك" class="pfname" style="font:700 14px/1 inherit;width:170px;text-align:right"></div></div>'
    +'<div class="setrow"><div><div class="sl">محاضرات خلصتها</div></div><div class="sv"><b>'+done+'</b></div></div>'
    +achRow()
    +'<div class="pfblocks">'+(window.__pfBlocks?window.__pfBlocks():'')+'</div>'
@@ -365,15 +369,15 @@ window.__profileSave=function(){
   var night=document.documentElement.getAttribute("data-theme")==="night";
   var thm='<button class="thmsw" type="button" role="switch" aria-checked="'+night+'" onclick="window.__theme.toggle();setTimeout(window.__settingsOpen,80)" aria-label="بدّل بين الليل والنهار"><span class="e moon">\u263e</span><span class="e sun">\u2600</span><span class="knob"><span class="ksun">\u2600</span><span class="kmoon">\u263e</span></span></button>';
   var exOn=!!(window.__examOn&&window.__examOn());
-  var swExam='<button class="setseg" style="border:0;background:none;padding:0" onclick="event.stopPropagation();window.__examSet('+(!exOn)+')" aria-label="وضع الامتحان"><span style="display:inline-flex;width:52px;height:28px;border-radius:999px;background:'+(exOn?"#7c3aed":"#cbd5e1")+';align-items:center;padding:2px;justify-content:'+(exOn?"flex-end":"flex-start")+';box-sizing:border-box"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></span></button>';
+  var mkSw=function(on,fn){return '<button class="fsw'+(on?' on':'')+'" type="button" role="switch" aria-checked="'+(on?'true':'false')+'" onclick="event.stopPropagation();'+fn+'" aria-label="مفتاح"><span class="k"></span></button>'};
+  var swExam=mkSw(exOn,'window.__examSet('+(!exOn)+')');
   var pc=(typeof window.__pomoCfgGet==='function')?window.__pomoCfgGet():{focus:25,short:5,rounds:4};
   var exN=(typeof window.__examList==='function')?window.__examList().length:0;
   var vibOn=(typeof window.__vibOn==='function')?!!window.__vibOn():true;
-  var mkSw=function(on,fn){return '<button class="setseg" style="border:0;background:none;padding:0" onclick="event.stopPropagation();'+fn+'" aria-label="مفتاح"><span style="display:inline-flex;width:52px;height:28px;border-radius:999px;background:'+(on?"#7c3aed":"#cbd5e1")+';align-items:center;padding:2px;justify-content:'+(on?"flex-end":"flex-start")+'"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></span></button>'};
   var rvOn=!!(window.__nmOn&&window.__nmOn("rival")),apOn=!!(window.__nmOn&&window.__nmOn("autopsy"));
   var swRival=mkSw(rvOn,'window.__nmSet(\'rival\','+(!rvOn)+');window.__settingsOpen()');
   var swAutopsy=mkSw(apOn,'window.__nmSet(\'autopsy\','+(!apOn)+');window.__settingsOpen()');
-  var swVib='<button class="setseg" style="border:0;background:none;padding:0" onclick="event.stopPropagation();window.__vibSet('+(!vibOn)+')" aria-label="الاهتزاز"><span style="display:inline-flex;width:52px;height:28px;border-radius:999px;background:'+(vibOn?"#7c3aed":"#cbd5e1")+';align-items:center;padding:2px;justify-content:'+(vibOn?"flex-end":"flex-start")+';box-sizing:border-box"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></span></button>';
+  var swVib=mkSw(vibOn,'window.__vibSet('+(!vibOn)+')');
   var h='<h3>'+ic('gear')+' الإعدادات</h3>'
    +'<div class="setrow"><div><div class="sl">الليل والنهار</div><div class="sd">'+(night?"ليلي دلوقتي · التبديل التلقائي شغّال زي ما هو":"نهاري دلوقتي · التبديل التلقائي شغّال زي ما هو")+'</div></div><div class="sv">'+thm+'</div></div>'
    +'<button class="setnav" onclick="ovClose(\'setov\');goLab()"><span>'+ic('lab')+' المعمل</span><span class="sd" style="margin:0">افتح</span></button>'

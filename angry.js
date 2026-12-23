@@ -500,15 +500,13 @@
   /* ---------- the settings row ----------
      One row, one switch, nothing written under it. */
   function swHtml(v) {
-    return '<button class="setseg ag-sw" style="border:0;background:none;padding:0" onclick="event.stopPropagation();window.__angToggle()" aria-label="المود الغاضب">'
-      + '<span style="display:inline-flex;width:52px;height:28px;border-radius:999px;background:' + (v ? "#7c3aed" : "#cbd5e1") + ';align-items:center;padding:2px;justify-content:' + (v ? "flex-end" : "flex-start") + ';box-sizing:border-box">'
-      + '<span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></span></button>';
+    return '<button class="fsw ag-sw' + (v ? ' on' : '') + '" type="button" role="switch" aria-checked="' + (v ? 'true' : 'false') + '" onclick="event.stopPropagation();window.__angToggle()" aria-label="المود الغاضب">'
+      + '<span class="k"></span></button>';
   }
   function paint(btn, v) {
-    var s = btn.querySelector("span");
-    if (!s) return;
-    s.style.background = v ? "#7c3aed" : "#cbd5e1";
-    s.style.justifyContent = v ? "flex-end" : "flex-start";
+    if (!btn) return;
+    btn.classList.toggle("on", !!v);
+    btn.setAttribute("aria-checked", v ? "true" : "false");
   }
   function row() {
     var ov = document.getElementById("setov");
