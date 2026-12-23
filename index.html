@@ -3880,6 +3880,40 @@ html[data-theme="night"] body .setnav input{
 html[data-theme="night"] body .pfname::placeholder,
 html[data-theme="night"] body .setrow input::placeholder,
 html[data-theme="night"] body .setnav input::placeholder{color:rgba(244,240,255,.70)!important}
+
+/* ---------- 26. each tab wears a pale wash of its own colour (CHIPSEL) ----------
+   The strip's chips were one cream for all eight, with only the icon and the word carrying the
+   tab's colour. The approved chip sheet gives each tab a pale wash of its own colour instead, the
+   word and the icon in the full colour, and the chosen tab in the full colour with white ink and
+   the stitch. Night is the same recipe over the dark cloth. Nothing moves and no word changes. */
+html body #app #tabstrip button[data-tab="learn"],
+html body #app #tabstrip button[data-tab="notes"],
+html body #app #tabstrip button[data-tab="ikht"],
+html body #app #tabstrip button[data-tab="quiz"],
+html body #app #tabstrip button[data-tab="recall"],
+html body #app #tabstrip button[data-tab="err"],
+html body #app #tabstrip button[data-tab="tb"],
+html body #app #tabstrip button[data-tab="prog"],
+html body #app #tabstrip button:not([data-tab]){background-blend-mode:multiply!important}
+html body #app #tabstrip button[data-tab="learn"]{background-color:#efe7fd!important}
+html body #app #tabstrip button[data-tab="notes"]{background-color:#e6f0fe!important}
+html body #app #tabstrip button[data-tab="ikht"],
+html body #app #tabstrip button:not([data-tab]){background-color:#fdf0dd!important}
+html body #app #tabstrip button[data-tab="quiz"]{background-color:#fde8e2!important}
+html body #app #tabstrip button[data-tab="recall"]{background-color:#e2f4f2!important}
+html body #app #tabstrip button[data-tab="err"]{background-color:#fde7e9!important}
+html body #app #tabstrip button[data-tab="tb"]{background-color:#f3e6fb!important}
+html body #app #tabstrip button[data-tab="prog"]{background-color:#e7f5e3!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="learn"]:not(.on){background-color:#2b2350!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="notes"]:not(.on){background-color:#1e2a4d!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="ikht"],
+html[data-theme="night"] body #app #tabstrip button:not([data-tab]):not(.on){background-color:#3a2d1b!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="quiz"]:not(.on){background-color:#3a2318!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="recall"]:not(.on){background-color:#17383a!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="err"]:not(.on){background-color:#3a1a1f!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="tb"]:not(.on){background-color:#331f3d!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="prog"]:not(.on){background-color:#1b3324!important}
+html[data-theme="night"] body #app #tabstrip button{background-blend-mode:soft-light!important}
 </style>
 </body>
 </html>
