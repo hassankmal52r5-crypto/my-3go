@@ -249,6 +249,10 @@ html[data-theme="night"] .opt:active{background:#251d4a}
 html[data-theme="night"] .opt.tb-ok{background:#166534!important;border-color:#166534!important;color:#fff!important}
 html[data-theme="night"] .opt.tb-bad{background:#7f1d1d!important;border-color:#7f1d1d!important;color:#fff!important}
 html[data-theme="night"] .fb.bad{background:#3a1522;border-color:#7f2233;color:#ffd9e0}
+/* the reason line under a wrong answer kept its day ink at night: .fb .ar sets #44403c, a dark grey
+   that never had a night override, so it sat almost invisible on the night card. It now inherits the
+   .fb state's own ink (bad: #ffd9e0, ok: #a7f3d0) instead of carrying a colour of its own. */
+html[data-theme="night"] .fb .ar{color:inherit!important}
 html[data-theme="night"] .fb.ok{background:#0d2b23;border-color:#065f46;color:#a7f3d0}
 html[data-theme="night"] .fbr.ok2{color:#6ee7b7}
 html[data-theme="night"] .btn.ghost{background:#1d1839;color:#e8e3ff;border-color:#3b2f6b}
@@ -1714,7 +1718,7 @@ var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</scrip
 })();</script>
 <header id="hdr"></header>
 <div class="wrap" id="app"></div>
-<script src="app-core.js?v=41"></script>
+<script src="app-core.js?v=42"></script>
 <script src="app-features.js?v=16"></script>
 <script src="examnet.js?v=1" defer></script>
 <script src="bossdef.js?v=4"></script>
@@ -4378,6 +4382,47 @@ html[data-theme="night"] body #app .termdef{
   color:var(--sc-ink,var(--m3-ink))!important;
   border-inline-start:3px solid var(--sc)!important;
 }
+
+/* ---- the lecture list takes the subject's colour, and locked rows carry it faded ----
+   Each subject already owns an accent (--nA, set on body[data-subj] and read by every ring and glow in
+   the app). The list rows are the subject's rows, so they take the same accent: the cloth is tinted with
+   it and the seam is lit in it. A locked lecture keeps the same hue and drops to a muted strength, so the
+   list reads as one subject with open-versus-locked legible, and the lock icon and its label are left
+   exactly as they are - the colour is the subject, the lock is the state.
+   Scoped away from .subjc so the home screen's own subject blocks keep the treatment they already have. */
+html[data-theme="day"] body #app button.card.subj:not(.subjc){
+  background-color:color-mix(in srgb,rgb(var(--nA)) 7%,var(--m3-card))!important;
+}
+html[data-theme="day"] body #app button.card.subj.locked:not(.subjc){
+  background-color:color-mix(in srgb,rgb(var(--nA)) 4%,var(--m3-card))!important;
+}
+html body #app button.card.subj.locked:not(.subjc)::before{
+  opacity:.45!important;
+}
+html[data-theme="night"] body #app button.card.subj.locked:not(.subjc)::before{
+  opacity:.55!important;
+}
+
+html[data-theme="night"] body #app button.card.subj.locked:not(.subjc)::before{
+  border-color:rgba(var(--nA),.50)!important;
+  box-shadow:
+    inset 0 0 5px rgba(var(--nA),.26),
+    inset 0 0 14px rgba(var(--nA),.12),
+    0 0 5px rgba(var(--nA),.30),
+    0 0 14px rgba(var(--nA),.16)!important;
+}
+
+/* ---- the notes heading is type, not a framed box ----
+   The stitch pass drew its dashed frame on every element in its list, and .ph - the notes paragraph
+   heading - was in that list, so the frame's edges landed on a box only as tall as the words and read as
+   a rule running through the heading. A heading is type, not a surface: no frame, and the subject's own
+   colour in the letters instead. */
+html body #app .ph::before,
+html body #app .ph::after{
+  content:none!important;border:0!important;box-shadow:none!important;background:none!important;
+}
+html body #app .ph{color:var(--sc,#6d28d9)!important}
+html[data-theme="night"] body #app .ph{color:var(--sc,#c4b5fd)!important}
 </style>
 </body>
 </html>

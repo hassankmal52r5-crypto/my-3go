@@ -339,6 +339,10 @@ window.ic=ic;
 const LCK=ic('lock');
 function picker(subj){
  const d=SUBJECTS[subj];
+ /* The list belongs to a subject, so the sheet says which one. Without this the rows inherit the app's
+    own violet and every subject's lecture list comes out purple, whatever subject it is. Same attribute,
+    same values, that the lecture header already sets in headerSubj(). */
+ try{hdr.setAttribute("data-subj",subj);document.body.setAttribute("data-subj",subj)}catch(e){}
  hdr.innerHTML=`<button class="back" onclick="goHome()">&#8592; All subjects</button><div class="hrow"><h1>${d.name}</h1></div><p>اختار المحاضرة · pick a lecture</p>`;
  let h="",stk=0;
  d.titles.forEach((t,i)=>{
