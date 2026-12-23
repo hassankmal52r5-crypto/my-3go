@@ -14,6 +14,7 @@ import android.provider.Settings;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
+import android.util.Log;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
@@ -142,6 +143,9 @@ public final class MainActivity extends Activity {
         // takes over on the next open, and a newer package is fetched in the background and handed
         // to the system installer. Neither shows anything on screen.
         updates.checkApkInBackground(listener);
+        // Silent content updates are back, but they no longer come from the published site: the
+        // updater reads the repository's file tree, verifies every file it keeps, and swaps the
+        // whole copy in at once. The APK itself only changes when the native side changes.
         updates.checkInBackground(listener);
         askForNotificationsOnce();
     }
@@ -373,7 +377,12 @@ public final class MainActivity extends Activity {
     /** Answers the app's own requests from the phone; anything else goes to the network. */
     private WebResourceResponse serve(Uri url) {
         if (!HOST.equals(url.getHost())) {
-            return null;
+            // This build reads only what it shipped with. A request for any other host is refused
+            // here rather than handed back to the WebView, because returning null lets it go to the
+            // network and that is exactly how a stale remote copy used to win over the bundled one.
+            Log.w("my3go", "blocked off-device request: " + url);
+            return new WebResourceResponse("text/plain", null, 403, "Blocked",
+                    new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
         }
         String path = url.getPath();
         if (path == null || !path.startsWith(PATH_PREFIX)) {
@@ -439,7 +448,9 @@ public final class MainActivity extends Activity {
                     String text = injector.inject(HtmlInjector.read(getAssets().open("www/index.html")));
                     return body("text/html", text.getBytes("UTF-8"));
                 }
-                return body(mime(rel), new byte[0]);
+                Log.e("my3go", "missing from the bundle: " + rel);
+                return new WebResourceResponse(mime(rel), null, 404, "Missing from bundle",
+                        new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
             }
             if (document) {
                 String text = injector.inject(HtmlInjector.read(in));

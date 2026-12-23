@@ -53,7 +53,14 @@ public final class UpdateManager {
     public static final int STATE_APK_DOWNLOADING = 5;
     public static final int STATE_APK_READY = 6;
 
-    private static final String BASE = "https://hassankmal52r5-crypto.github.io/my-3go/";
+    /* The bundle the app updates from is the repository's own file tree, not the published site:
+       the page people open in a browser and the files the app runs are now two different doors.
+       Each file is still checked against the sha1 in manifest.json before it is kept, and a
+       build only goes live when every changed file arrived and matched. */
+    /* Updates come from the "release" branch, never from main. main is the work in progress; release
+       only moves when the build has been looked at and approved, so nothing reaches a phone just
+       because something was pushed. The published site is a third door again and feeds neither. */
+    private static final String BASE = "https://raw.githubusercontent.com/hassankmal52r5-crypto/my-3go/release/";
     /* test hooks: a local server and a stage directory, so the failure paths can be driven on the
        JVM with real files instead of being argued about */
     static String baseOverride = null;
@@ -363,7 +370,11 @@ public final class UpdateManager {
                     // 1. which build is the site on
                     String bjson = getText(base() + BUILD_URL_PATH);
                     if (bjson == null) {
-                        // offline, or the site did not answer: nothing changes
+                        // No release branch, or no network: the app keeps the copy it has and says
+                        // nothing. It never looks at main as a fallback, because main is work in
+                        // progress and a build only becomes an update once it is published there.
+                        android.util.Log.i("my3go", "no release published: staying on " + currentBuild());
+                        // offline, or the release did not answer: nothing changes
                         state = STATE_NONE;
                         post(listener, STATE_NONE, 0, null);
                         return;

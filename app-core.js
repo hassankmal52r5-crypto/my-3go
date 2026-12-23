@@ -1891,7 +1891,7 @@ window.labDocAns=function(i){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=i===i
 
  {let c=null;const V=window.VX;if(V){if(ok&&DR.streak>=3)c=V.pick(V.melt(DR.streak),"melt"+DR.streak);else if(ok){if(Math.random()<.5)c=V.pick(V.ids(/^R/),"right")}else{const w=DR.wrun;if(w>=2)c=V.pick(V.angry(w),"ang"+w);else if(was>=3&&Math.random()<.5)c=V.pick(V.ids(/^C/),"gotcha");else c=V.pick(V.ids(/^G/),"glee")}}
  if(c){DR.say=c.t+((ok&&DR.streak>=3)||(ok)?"":" "+LG.doc("wrong"));c.play()}}
- DR.rs=ok?stkPick(true):stkAny();DR.wait=(!ok&&typeof window.__apPick==="function")?1:0;render();};
+ DR.rs=ok?stkPick(true):stkAny();DR.wait=(!ok&&typeof window.__apPick==="function")?1:0;render();/* the draw empties the tap slot, so the advance is armed again after it: without this the tap he makes to move on found an empty slot and the question never changed */try{if(DR.lock&&window.__tapAdv){var _s2=DR,_k2=DR.k;window.__tapAdv.set(function(){try{if(DR!==_s2||_s2.k!==_k2||!DR.lock)return;labDocNext()}catch(e){}})}}catch(e){};};
 window.labDocNext=function(){DR.k++;DR.lock=false;DR.sel=null;DR.stk=null;DR.wait=0;docStartQ();if(DR.k>=DR.q.length){DR.done=true;if(DR.pts/DR.q.length>=0.6)ach("docPass");if(DR.lid){const s=st(DR.lid),p=DR.ownN?Math.round((DR.ownPts||0)*100/DR.ownN):pct(DR.pts,DR.q.length);if(p>s.quizBest)s.quizBest=p;s.quizAtt++}save()}else{DR.rs=(DR.wrun||0)>0?stkAny():stkPick(true);DR.say=LG.next((DR.streak||0)>=3);if((DR.streak||0)<3){DR.face=null;DR.melt=false;DR.glee=false}}render();window.scrollTo(0,0)};
 /* one Doctor round: the question order and the option order change every attempt, so a repeat cannot be
    answered from memory of "the right one was the second". A lecture's exam asks only that lecture's own

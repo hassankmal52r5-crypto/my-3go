@@ -1714,7 +1714,7 @@ var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</scrip
 })();</script>
 <header id="hdr"></header>
 <div class="wrap" id="app"></div>
-<script src="app-core.js?v=40"></script>
+<script src="app-core.js?v=41"></script>
 <script src="app-features.js?v=16"></script>
 <script src="examnet.js?v=1" defer></script>
 <script src="bossdef.js?v=4"></script>
@@ -1765,7 +1765,27 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
       if (sessionStorage.getItem(KEY) === stamp) return;
       sessionStorage.setItem(KEY, stamp);
     } catch (e) { return; }
-    location.reload();
+    /* A reload on its own re-runs whatever the phone still holds: after a deploy the installed app
+       kept serving the old index.html and drew the old tab strip. So drop every cache this page
+       owns, drop the service worker that owns them, and then ask for the document under a name
+       nothing has ever stored. */
+    function go() {
+      try {
+        location.replace(location.pathname + "?b=" + encodeURIComponent(stamp) + (location.hash || ""));
+      } catch (e) { location.reload(); }
+    }
+    try {
+      var jobs = [];
+      if (window.caches && caches.keys) jobs.push(caches.keys().then(function (ks) {
+        return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+      }));
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) jobs.push(
+        navigator.serviceWorker.getRegistrations().then(function (rs) {
+          return Promise.all(rs.map(function (r) { return r.unregister(); }));
+        }));
+      if (jobs.length && window.Promise) { Promise.all(jobs).then(go, go); return; }
+    } catch (e) {}
+    go();
   }
 
   function tick() {
@@ -2265,6 +2285,36 @@ html[data-theme="night"] #pm-pill.pm-bub{
 html[data-theme="night"] #pm-pill.pm-bub:active{
   box-shadow:inset 0 3px 8px rgba(0,0,0,.70),inset 0 -1px 0 rgba(255,255,255,.06),0 1px 1px rgba(0,0,0,.40)!important;
 }
+/* ---- the rows inside the cards wear the cloth too ----
+   A card's cloth only shows where nothing is painted over it. The memory tricks, the quick facts,
+   the abbreviations and the keyword rows each carry their own night colour, so they were sitting
+   on the card as flat panels with the cloth hidden underneath. They now wear the same two layers,
+   at the same size, with the same stitched edge as the card and the tab - their own colour stays,
+   the pile is simply on top of it. Night only: the day rows are untouched. */
+html[data-theme="night"] body #app .note,
+html[data-theme="night"] body #app .note.t1,
+html[data-theme="night"] body #app .note.t2,
+html[data-theme="night"] body #app .note .hl,
+html[data-theme="night"] body #app .nterm,
+html[data-theme="night"] body #app .ntier,
+html[data-theme="night"] body #app .card > .chips .chip,
+html[data-theme="night"] body #app .card .blk,
+html[data-theme="night"] body #app .card .pp,
+html[data-theme="night"] body #app .card .naar,
+html[data-theme="night"] body #app .card .terms{
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;
+  background-size:256px 256px,256px 256px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:normal,normal!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.45)!important;
+}
+/* ---- the room the timer needs ----
+   The bubble is fixed to the bottom corner, so at the end of a scroll it was landing on the last
+   line of the last card: the doctor read the end of a sentence through a timer. The column now
+   stops short of the bubble's band by its own measured height plus a gap, so the page comes to rest
+   above the timer and no scroll position ends with words underneath it. Nothing moves or resizes
+   the bubble itself: the page's own space grows, the way the hall sheet already does it. */
+html body #app{padding-bottom:78px!important;scroll-padding-bottom:78px!important}
 /* the cumulative review sheet (#crScrim .cr-wrap) is the same piece of felt, and it leaves the
    timer the same corner every other sheet leaves it */
 #crScrim{background-color:rgba(20,14,50,.42)!important}
@@ -2500,7 +2550,7 @@ html[data-theme="night"] .rv-bar{
 #tabstrip button.on::after{border-color:rgba(255,255,255,.52)}
 /* pressed: the piece goes down into the page and its colour deepens a little */
 #tabstrip button:active{transform:translateY(1.5px)!important;box-shadow:inset 0 2px 4px rgba(60,45,20,.24),inset 0 0 0 999px rgba(50,35,15,.055)!important}
-html[data-theme="night"] #tabstrip button{background-color:#2a2450!important;background-image:url("wool-night.png?v=1")!important;background-size:256px 256px!important;background-blend-mode:soft-light!important;color:#efeaff!important;text-shadow:0 1px 0 rgba(0,0,0,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.45),0 4px 9px -3px rgba(0,0,0,.55)!important}
+html[data-theme="night"] #tabstrip button{background-color:#2a2450!important;background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;background-blend-mode:normal,normal!important;color:#efeaff!important;text-shadow:0 1px 0 rgba(0,0,0,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.45),0 4px 9px -3px rgba(0,0,0,.55)!important}
 html[data-theme="night"] #tabstrip button::after{border-color:rgba(226,218,255,.22)}
 html[data-theme="night"] #tabstrip button.on{background-color:var(--sc,#a5b4fc)!important;color:#14112a!important;text-shadow:0 1px 0 rgba(255,255,255,.30)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.22),0 2px 4px rgba(0,0,0,.45),0 7px 14px -4px rgba(0,0,0,.6)!important}
 html[data-theme="night"] #tabstrip button.on::after{border-color:rgba(20,15,40,.38)}
@@ -2528,7 +2578,7 @@ html[data-theme="night"] #tabstrip button:active{box-shadow:inset 0 2px 5px rgba
 .opt.on::after,.chip.open::after,.btn:not(.ghost)::after{}.langbtn::before{content:"";position:absolute;inset:3px;border-radius:inherit;border:1px dashed rgba(122,106,78,.34);pointer-events:none}
 /* pressed: down and a little darker, never a ring */
 .btn:active,.lbtn:active,.opt:active,.chip:active,.hchip:active{transform:translateY(1px)!important;box-shadow:inset 0 2px 4px rgba(60,45,20,.22),inset 0 0 0 999px rgba(50,35,15,.05)!important}
-html[data-theme="night"] .btn,html[data-theme="night"] .lbtn,html[data-theme="night"] .opt,html[data-theme="night"] .chip,html[data-theme="night"] .hchip,html[data-theme="night"] .termdef,html[data-theme="night"] .langbtn,html[data-theme="night"] .setrow .sv .btn,html[data-theme="night"] .setrow .sv button{background-image:url("wool-night.png?v=1")!important;background-size:256px 256px!important;background-blend-mode:soft-light!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.42),0 1px 3px rgba(0,0,0,.45),0 5px 12px -3px rgba(0,0,0,.5)!important}
+html[data-theme="night"] .btn,html[data-theme="night"] .lbtn,html[data-theme="night"] .opt,html[data-theme="night"] .chip,html[data-theme="night"] .hchip,html[data-theme="night"] .termdef,html[data-theme="night"] .langbtn,html[data-theme="night"] .setrow .sv .btn,html[data-theme="night"] .setrow .sv button{background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;background-blend-mode:normal,normal!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.42),0 1px 3px rgba(0,0,0,.45),0 5px 12px -3px rgba(0,0,0,.5)!important}
 html[data-theme="night"] .btn{background-color:var(--sc-soft,#241a4d)!important;color:var(--sc-ink,#ddd6fe)!important}
 html[data-theme="night"] .btn.ghost{background-color:#241d44!important;color:#e8e3ff!important}
 html[data-theme="night"] .lbtn{background-color:var(--sc-soft,#241a4d)!important;color:var(--sc-ink,#c4b5fd)!important}
@@ -2870,8 +2920,8 @@ html[data-theme="night"] body #app .dxc,
 html[data-theme="night"] body #app .stile,
 html[data-theme="night"] body #app .hallgrp{
   background-color:var(--m3-card)!important;
-  background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
   box-shadow:var(--m3-halo)!important;
   color:var(--m3-ink)!important;
 }
@@ -2919,8 +2969,8 @@ html[data-theme="night"] body #app .opt,
 html[data-theme="night"] body #app .rc-fr > *,
 html[data-theme="night"] body #app .rc-bk > *{
   background-color:var(--m3-slab)!important;
-  background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
   box-shadow:var(--m3-slab-rim)!important;
   color:var(--m3-ink)!important;
 }
@@ -3007,8 +3057,8 @@ html[data-theme="night"] body .dockbg .weakbtn,
 html[data-theme="night"] body .dockbg .bossbtn,
 html[data-theme="night"] body .dockbg .heatbtn{
   background-color:var(--m3-slab)!important;
-  background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
   box-shadow:var(--m3-halo-sm)!important;
   color:var(--m3-ink)!important;
 }
@@ -3083,20 +3133,20 @@ html body #tabstrip button.on .ti svg{color:#fff!important;stroke:#fff!important
 html body #tabstrip button::after{content:none!important;display:none!important;border:0!important}
 html[data-theme="night"] body #tabstrip button{
   background-color:var(--m3-slab)!important;
-  background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
   color:var(--m3-ink)!important;
 }
 html[data-theme="night"] body #tabstrip button.on{
-  background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
   color:#fff!important;
 }
 /* the material's night colours: saturated, so white words stay legible */
 html[data-theme="night"] body #app #tabstrip button[data-tab]{
   background-color:var(--m3-slab)!important;
-  background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
   color:var(--m3-ink)!important;
 }
 html[data-theme="night"] body #app #tabstrip button[data-tab].on{color:#fff!important}
@@ -3128,8 +3178,8 @@ html body #app table td{
 }
 html[data-theme="night"] body #app table td{
   background-color:var(--m3-slab)!important;
-  background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
 }
 html body #app table th{
   background-color:var(--sc-soft,#e9e1f8)!important;
@@ -3140,8 +3190,8 @@ html body #app table th{
 }
 html[data-theme="night"] body #app table th{
   background-color:var(--sc-soft,#2c2550)!important;
-  background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
 }
 html body #app table{border-collapse:separate!important;border-spacing:3px!important}
 
@@ -3158,8 +3208,8 @@ html body #hallov .hallrow{
 }
 html[data-theme="night"] body #hallov .hallrow{
   background-color:var(--m3-slab)!important;
-  background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
 }
 /* the hall card itself is the dark one, and its rows must read lighter than it */
 html body #hallov .hallgrp{
@@ -3185,8 +3235,8 @@ html[data-theme="night"] body #app .rv-sheet,
 html[data-theme="night"] body #app .cr-sheet,
 html[data-theme="night"] body #rvScrim .rv-sheet{
   background-color:var(--m3-card)!important;
-  background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
   color:var(--m3-ink)!important;
 }
 html body #app .dockbg{
@@ -3233,8 +3283,8 @@ html body .pm-bub{
 }
 html[data-theme="night"] body .pm-bub{
   background-color:var(--m3-slab)!important;
-  background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
   color:var(--m3-ink)!important;
 }
 html body #app button,
@@ -3256,8 +3306,8 @@ html body #app .rc.rc-no{
 }
 html[data-theme="night"] body #app .rc.rc-ok,
 html[data-theme="night"] body #app .rc.rc-no{
-  background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
   box-shadow:var(--m3-halo)!important;
 }
 html body #app .rc.rc-ok{background-color:#e3f4e8!important;color:#134e2c!important}
@@ -3284,8 +3334,8 @@ html body #hdr{
 }
 html[data-theme="night"] body #hdr{
   background-color:var(--m3-card)!important;
-  background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
   color:var(--m3-ink)!important;
 }
 html body #hdr h1,
@@ -3340,8 +3390,8 @@ html body .fgear{
 html[data-theme="night"] body #hdr .back,
 html[data-theme="night"] body .fback,
 html[data-theme="night"] body .fgear{
-  background-color:var(--m3-slab)!important;background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;color:var(--m3-ink)!important;
+  background-color:var(--m3-slab)!important;background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;color:var(--m3-ink)!important;
 }
 html body #hdr .setbtn,
 html body #hdr .setbtn.pfp{
@@ -3352,8 +3402,8 @@ html body #hdr .setbtn.pfp{
   border:0!important;border-radius:50%!important;box-shadow:var(--m3-halo-sm)!important;
 }
 html[data-theme="night"] body #hdr .setbtn{
-  background-color:var(--m3-slab)!important;background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-color:var(--m3-slab)!important;background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
 }
 /* a bubble inside a bubble: the inner one is a paler piece of the same cloth */
 html body #app .msg .naar,
@@ -3374,8 +3424,8 @@ html[data-theme="night"] body #app .rc-qb,
 html[data-theme="night"] body #app .tb-why,
 html[data-theme="night"] body #app .fb .naar,
 html[data-theme="night"] body #app .termdef .ar{
-  background-color:var(--m3-slab)!important;background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-color:var(--m3-slab)!important;background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
 }
 /* the table is engraved into one pillow: the pillow carries the cloth, the grid is pressed into it */
 html body #app .tblcard,
@@ -3390,8 +3440,8 @@ html body #app .card > table{
 }
 html[data-theme="night"] body #app .tblcard,
 html[data-theme="night"] body #app .card > table{
-  background-color:var(--m3-card)!important;background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-color:var(--m3-card)!important;background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
   box-shadow:var(--m3-halo-sm),inset 0 2px 6px rgba(0,0,0,.5)!important;
 }
 html body #app table td,
@@ -3422,8 +3472,8 @@ html[data-theme="night"] body #app .svgfig,
 html[data-theme="night"] body #app .pic,
 html[data-theme="night"] body #app .vexp,
 html[data-theme="night"] body #app figure{
-  background-color:var(--m3-slab)!important;background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-color:var(--m3-slab)!important;background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
 }
 /* no glowing ring anywhere: the dock, the timer and the cards lose theirs */
 html body #app .dockbg,
@@ -3452,8 +3502,8 @@ html body #app .dockbg{
 }
 html[data-theme="night"] body #app .dockbg{
   background-color:var(--m3-card)!important;
-  background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
 }
 html body #app .dockbg .dock,
 html body #app .dockbg button{
@@ -3655,8 +3705,8 @@ html body #tabstrip button.on{font-weight:900!important;letter-spacing:-.1px!imp
 html[data-theme="night"] body #tabstrip button,
 html[data-theme="night"] body #tabstrip button.on{
   background-color:#1c2144!important;
-  background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
   box-shadow:0 8px 18px -6px rgba(0,0,0,.65),0 2px 5px rgba(0,0,0,.45),
              inset 0 1px 0 rgba(255,255,255,.14),inset 0 -3px 7px rgba(0,0,0,.45)!important;
 }
@@ -3772,8 +3822,8 @@ html body #app #tabstrip button:not(.on)::after{content:none!important;display:n
 html[data-theme="night"] body #app #tabstrip button,
 html[data-theme="night"] body #app #tabstrip button.on{
   background-color:#161c3a!important;
-  background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
   box-shadow:0 6px 13px -5px rgba(0,0,0,.62),0 1px 3px rgba(0,0,0,.42),
              inset 0 1px 0 rgba(255,255,255,.13),inset 0 -3px 7px rgba(0,0,0,.42)!important;
 }
@@ -3935,8 +3985,8 @@ html body .card.subj{
 html[data-theme="night"] body .fcard,
 html[data-theme="night"] body .card.subj{
   background-color:var(--m3-card)!important;
-  background-image:url("wool-night.png?v=1")!important;
-  background-blend-mode:soft-light!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
   color:var(--m3-ink)!important;
 }
 </style>
