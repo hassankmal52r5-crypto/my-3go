@@ -100,14 +100,31 @@ if(typeof window.render==='function'&&!window.render.__langfix){var r=window.ren
 
   /* Semester 2 lock: content-config.json in the repo carries sem2.open. content-sync.js reads it
      network-first on every open and keeps the last good answer on the device, so flipping the flag
-     in the repo opens or closes Semester 2 on the next open with no new APK. With no config at all
-     the bundled copy decides, which ships closed. */
+     in the repo opens or closes Semester 2 on the next open with no new APK. With no config read at
+     all (offline first open, or a WebView that never answered) the build's own default decides -
+     fac.bundled in content-sync.js, which this build ships open. A config that did arrive always
+     wins, so closing it later from the repo still works. */
   function facCfg() { return window.__FAC || null; }
   function s2Open() {
     var F = facCfg();
+    /* content-sync owns the "nothing read at all" fallback (fac.bundled), so this is one answer
+       everywhere: the lock here, the s2open class below, and the loader in sem2-boot.js */
     if (F && typeof F.sem2Open === "function") return F.sem2Open();
     return true;
   }
+  var s2BootOpen = s2Open();
+  /* the config lands after the first paint, so a lock drawn from a missing config would stick:
+     when the answer arrives, repaint if it changed the verdict */
+  try {
+    var FR = facCfg();
+    if (FR && FR.ready && typeof FR.ready.then === "function") {
+      FR.ready.then(function () {
+        try {
+          if (s2Open() !== s2BootOpen && typeof window.render === "function") window.render();
+        } catch (e) {}
+      });
+    }
+  } catch (e) {}
   function s2Msg() {
     var F = facCfg();
     if (F && typeof F.sem2Message === "function") return F.sem2Message();
@@ -418,7 +435,12 @@ try { if (typeof window.render === "function") window.render(); } catch (e) {}
       ".card.subj[onclick*=\"goSem(2)\"]::after,.card.subj[onclick*=\"homeS2Locked()\"]::after{content:\"\";position:absolute;left:25px;top:50%;" +
         "transform:translateY(-50%);width:20px;height:20px;background:#5b3fa8}" +
       ".card.subj[onclick*=\"goSem(1)\"]::after,.card.subj[onclick*=\"homeS1()\"]::after{-webkit-mask:" + mask(I.stack) + ";mask:" + mask(I.stack) + "}" +
-      ".card.subj[onclick*=\"goSem(2)\"]::after,.card.subj[onclick*=\"homeS2Locked()\"]::after{background:#64748b;-webkit-mask:" + mask(I.lock) + ";mask:" + mask(I.lock) + "}";
+      ".card.subj[onclick*=\"goSem(2)\"]::after,.card.subj[onclick*=\"homeS2Locked()\"]::after{background:#64748b;-webkit-mask:" + mask(I.lock) + ";mask:" + mask(I.lock) + "}" +
+      /* while Semester 2 is open the card is an ordinary open card: the same icon and tile as
+         Semester 1, no lock drawn anywhere. html.s2open is already kept in step with
+         content-config.json by the sync() below, so this follows the flag with no second source. */
+      "html.s2open .card.subj[onclick*=\"goSem(2)\"]::after,html.s2open .card.subj[onclick*=\"homeS2Locked()\"]::after{background:#5b3fa8;-webkit-mask:" + mask(I.stack) + ";mask:" + mask(I.stack) + "}" +
+      "html.s2open .card.subj[onclick*=\"goSem(2)\"]::before,html.s2open .card.subj[onclick*=\"homeS2Locked()\"]::before{background:#ede9fe}";
     var st = document.createElement("style");
     st.id = "fac-look";
     st.textContent = css;

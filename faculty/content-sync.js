@@ -48,6 +48,11 @@ if(typeof window.render==='function'&&!window.render.__langfix){var r=window.ren
 
   var fac = window.__FAC = {
     manifest: null, config: null, ready: false, version: VER,
+    /* What this build ships with, used only when no config could be read at all - an offline first
+       open, or a WebView that never answered. A config that did arrive always wins, so closing
+       Semester 2 from the repo later still works. Without it the app showed a lock offline even
+       though the copy inside the APK says open. */
+    bundled: { sem2: { open: true, title: "Semester 2", message_ar: "", message_en: "" } },
     from: { manifest: "none", config: "none" }
   };
 
@@ -100,16 +105,16 @@ if(typeof window.render==='function'&&!window.render.__langfix){var r=window.ren
   };
 
   fac.sem2Open = function () {
-    var c = fac.config;
+    var c = fac.config || fac.bundled;
     return !!(c && c.sem2 && c.sem2.open === true);
   };
   fac.sem2Message = function () {
-    var c = fac.config;
+    var c = fac.config || fac.bundled;
     if (!c || !c.sem2) return "";
     return c.sem2.message_ar || c.sem2.message_en || "";
   };
   fac.sem2Title = function () {
-    var c = fac.config;
+    var c = fac.config || fac.bundled;
     return (c && c.sem2 && c.sem2.title) || "Semester 2";
   };
 
