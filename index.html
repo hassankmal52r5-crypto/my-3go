@@ -1494,7 +1494,7 @@ var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</scrip
 })();</script>
 <header id="hdr"></header>
 <div class="wrap" id="app"></div>
-<script src="app-core.js?v=37"></script>
+<script src="app-core.js?v=38"></script>
 <script src="app-features.js?v=14"></script>
 <script src="examnet.js?v=1" defer></script>
 <script src="bossdef.js?v=4"></script>
@@ -1583,6 +1583,304 @@ html[data-theme="day"] .dxc.off,html[data-theme="night"] .dxc.off{opacity:1}
 html[data-theme="day"] .dxc.off .dxi{opacity:.40}
 html[data-theme="night"] .dxc.off .dxi{opacity:.45}
 html[data-theme="day"] .dxc.off small{color:#4b5563}
+/* ---------- soft depth: one light from the top left, two elevations ----------
+   The page is the first elevation, everything that sits on it is the second. A raised surface
+   carries three things and nothing else: a hairline highlight along its top edge, a short solid
+   bottom edge, and a soft contact shadow under it. A surface that sits on a card takes the shorter
+   set, so a settings row inside a card does not stack a second full shadow and go muddy.
+   Night is not the day values over a dark background: a black shadow on a dark card reads as dirt,
+   so the night set keeps the highlight faint and puts its weight in a deeper, wider contact. */
+:root{--e1:0 1px 0 rgba(255,255,255,.95) inset,0 1px 2px rgba(24,16,64,.10),0 3px 0 rgba(24,16,64,.06),0 8px 18px rgba(24,16,64,.07);--e2:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(24,16,64,.09),0 2px 0 rgba(24,16,64,.05),0 4px 10px rgba(24,16,64,.05)}
+html[data-theme="night"]{--e1:0 1px 0 rgba(255,255,255,.07) inset,0 2px 4px rgba(0,0,0,.55),0 3px 0 rgba(0,0,0,.42),0 10px 24px rgba(0,0,0,.38);--e2:0 1px 0 rgba(255,255,255,.06) inset,0 1px 3px rgba(0,0,0,.46),0 2px 0 rgba(0,0,0,.34),0 5px 12px rgba(0,0,0,.30)}
+.card,.rc,.subj,.stile,.tabs,.fcard,.srhit,.rv-sheet,.tblcard{box-shadow:var(--e1)}
+.opt,.btn,.lbtn,.chip:not(.open),.setrow,.dxc,.rv-list li{box-shadow:var(--e2)}
+body[data-subj] .chip.open{box-shadow:0 0 0 2px var(--sc-line),var(--e2)}
+/* ---------- the material: cotton felt on everything that is raised ----------
+   One raster tile of real felt - short curved fibres, light from the upper left, low-frequency
+   clumps - cut to a seamless 192px tile and split into a blurred base (the clumps) and a residual
+   (the strands), so the depth deepens the fibre instead of adding noise. Day is the pale tile
+   multiplied over each surface, which keeps every subject tint. Night is a tile of its own built
+   at mid-grey (mean 128, sd 15) and blended soft-light: 50% grey is neutral, so it adds the same
+   fibre and clumps without lifting the card's colour, and the night card stays lighter than the
+   page rather than turning to mud. Sizes: day 11.0 KB, night 12.0 KB, indexed PNG. */
+.card,.rc,.subj,.stile,.tabs,.tabs button,.fcard,.srhit,.tblcard,.opt,.btn,.lbtn,.chip,.setrow,.rv-list li,.dxc,.hchip,.rv-sheet,.cr-sheet,.cr-card,.qcard,.labcard{background-image:url("felt-light.png");background-size:192px 192px;background-repeat:repeat;background-blend-mode:multiply}
+html[data-theme="night"] .card,html[data-theme="night"] .rc,html[data-theme="night"] .subj,html[data-theme="night"] .stile,html[data-theme="night"] .tabs,html[data-theme="night"] .tabs button,html[data-theme="night"] .fcard,html[data-theme="night"] .srhit,html[data-theme="night"] .tblcard,html[data-theme="night"] .opt,html[data-theme="night"] .btn,html[data-theme="night"] .lbtn,html[data-theme="night"] .chip,html[data-theme="night"] .setrow,html[data-theme="night"] .rv-list li,html[data-theme="night"] .dxc,html[data-theme="night"] .hchip,html[data-theme="night"] .rv-sheet,html[data-theme="night"] .cr-sheet,html[data-theme="night"] .cr-card,html[data-theme="night"] .qcard,html[data-theme="night"] .labcard{background-image:url("felt-night.png");background-blend-mode:soft-light}
+/* small type sits on the same material, pressed flat: the grain is off behind the words, the
+   colour underneath is untouched, so the patch is the surface's own colour and never a lighter
+   box behind the text. */
+.timer,.ftimer,.small,.setrow .sd,.setrow .sl,.rv-kick,.rv-sub,.rc-prog,.card .lec,.card .pct,.qmeta{background-image:none!important}
+/* ---------- plush: the felt is the page, and every piece is cut from it ----------
+   The reference he sent is felt all the way down: the page itself is felt, and every surface is a
+   piece of the same felt laid on top, with a soft cut edge and a contact shadow. So the page takes
+   the page tile (very low contrast, so text on it stays crisp) and the surfaces take the surface
+   tile, whose fibre is large enough to read at 1x: the crop is 1:1 from the generated macro rather
+   than downscaled, so the strands stay 10-20px instead of blurring into grain. Cut edges are two
+   inner shadows - a light rim along the top, a soft dark line along the bottom - plus the existing
+   elevation shadow underneath. Night is a mid-grey fibre tile blended soft-light, which adds the
+   same structure without lifting or muddying the card colour. */
+body{background-image:url("plush-page.png?v=3");background-size:256px 256px;background-repeat:repeat;background-blend-mode:multiply}
+html[data-theme="night"] body{background-image:url("plush-night.png?v=3");background-blend-mode:soft-light}
+.card,.rc,.subj,.stile,.tabs,.tabs button,.fcard,.srhit,.tblcard,.opt,.btn,.lbtn,.chip,.setrow,.rv-list li,.dxc,.hchip,.rv-sheet,.cr-sheet,.cr-card,.qcard,.labcard{background-image:url("plush-surface.png?v=3");background-size:256px 256px;background-blend-mode:multiply}
+html[data-theme="night"] .card,html[data-theme="night"] .rc,html[data-theme="night"] .subj,html[data-theme="night"] .stile,html[data-theme="night"] .tabs,html[data-theme="night"] .tabs button,html[data-theme="night"] .fcard,html[data-theme="night"] .srhit,html[data-theme="night"] .tblcard,html[data-theme="night"] .opt,html[data-theme="night"] .btn,html[data-theme="night"] .lbtn,html[data-theme="night"] .chip,html[data-theme="night"] .setrow,html[data-theme="night"] .rv-list li,html[data-theme="night"] .dxc,html[data-theme="night"] .hchip,html[data-theme="night"] .rv-sheet,html[data-theme="night"] .cr-sheet,html[data-theme="night"] .cr-card,html[data-theme="night"] .qcard,html[data-theme="night"] .labcard{background-image:url("plush-night.png?v=3");background-blend-mode:soft-light}
+/* a piece of felt laid on felt: a light rim along its top edge and a soft dark line under its
+   bottom edge, on top of the elevation shadow it already carries */
+.card,.rc,.subj,.stile,.rv-sheet,.rv-list li,.fcard,.opt,.cr-card,.qcard,.labcard{box-shadow:var(--e1),inset 0 1px 0 rgba(255,255,255,.60),inset 0 -2px 0 rgba(24,16,64,.06)}
+html[data-theme="night"] .card,html[data-theme="night"] .rc,html[data-theme="night"] .subj,html[data-theme="night"] .stile,html[data-theme="night"] .rv-sheet,html[data-theme="night"] .rv-list li,html[data-theme="night"] .fcard,html[data-theme="night"] .opt,html[data-theme="night"] .cr-card,html[data-theme="night"] .qcard,html[data-theme="night"] .labcard{box-shadow:var(--e1),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.35)}
+/* the flat patch: small type keeps its surface colour, the fibre is off behind the words */
+.timer,.ftimer,.small,.setrow .sd,.setrow .sl,.rv-kick,.rv-sub,.rc-prog,.card .lec,.card .pct,.qmeta{background-image:none!important}
+/* ---------- surface language: pieces of felt, not outlined boxes ----------
+   From the two references: nothing on these two screens has a hard 1px edge. A border is kept in
+   the box model but made transparent, so every element keeps its exact size and position and the
+   edge is drawn by the material's own rim and contact shadow instead. Corner radii go up on cards
+   and options, the tab pills lose their outline and read as separate pieces, the lecture chip
+   becomes a felt badge, and a figure sits in an inset panel of a slightly different tone. */
+.tabs button{border-color:transparent!important;border-radius:16px}
+.card{border-radius:22px}
+.opt,.btn,.lbtn,.chip,.hchip,.srhit,.setrow,.rv-list li,.rv-sheet,.cr-card,.qcard,.labcard{border-color:transparent!important}
+.opt{border-radius:18px;box-shadow:var(--e2)}
+.opt.on{box-shadow:var(--e2),0 0 0 2px var(--sc-line)}
+.hchip{border-radius:999px;box-shadow:var(--e2)}
+.pic,.svgfig,.figimg{border-color:transparent!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(24,16,64,.05)}
+html[data-theme="night"] .pic,html[data-theme="night"] .svgfig,html[data-theme="night"] .figimg{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 0 rgba(0,0,0,.4)}
+/* ---------- breaking the repeat ----------
+   One tile repeats at its own period and the eye finds it. Every felt layer is now two copies of
+   the same tile at two different sizes (256px and 179px, one of them rotated and offset), so the
+   two motifs beat against each other and there is no period left to find at 1x. */
+body{background-image:url("plush-page.png?v=3"),url("plush-page2.png?v=3");background-size:256px 256px,179px 179px;background-blend-mode:multiply,overlay}
+.card,.rc,.subj,.stile,.tabs,.tabs button,.fcard,.srhit,.tblcard,.opt,.btn,.lbtn,.chip,.setrow,.rv-list li,.dxc,.hchip,.rv-sheet,.cr-sheet,.cr-card,.qcard,.labcard{background-image:url("plush-surface.png?v=3"),url("plush-surface2.png?v=3");background-size:256px 256px,179px 179px;background-blend-mode:multiply,overlay}
+html[data-theme="night"] body{background-image:url("plush-night.png?v=3"),url("plush-night.png?v=3");background-size:256px 256px,179px 179px;background-blend-mode:soft-light,soft-light}
+html[data-theme="night"] .card,html[data-theme="night"] .rc,html[data-theme="night"] .subj,html[data-theme="night"] .stile,html[data-theme="night"] .tabs,html[data-theme="night"] .tabs button,html[data-theme="night"] .fcard,html[data-theme="night"] .srhit,html[data-theme="night"] .tblcard,html[data-theme="night"] .opt,html[data-theme="night"] .btn,html[data-theme="night"] .lbtn,html[data-theme="night"] .chip,html[data-theme="night"] .setrow,html[data-theme="night"] .rv-list li,html[data-theme="night"] .dxc,html[data-theme="night"] .hchip,html[data-theme="night"] .rv-sheet,html[data-theme="night"] .cr-sheet,html[data-theme="night"] .cr-card,html[data-theme="night"] .qcard,html[data-theme="night"] .labcard{background-image:url("plush-night.png?v=3"),url("plush-night.png?v=3");background-size:256px 256px,179px 179px;background-blend-mode:soft-light,soft-light}
+/* a piece laid on the page: a brighter rim along the top edge and a deeper soft shadow under it,
+   so the card reads as felt thickness rather than a printed rectangle */
+.card,.rc,.rv-sheet,.fcard,.cr-card,.qcard,.labcard{box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 -3px 0 rgba(24,16,64,.055) inset,0 2px 3px rgba(24,16,64,.10),0 10px 22px rgba(24,16,64,.10)}
+html[data-theme="night"] .card,html[data-theme="night"] .rc,html[data-theme="night"] .rv-sheet,html[data-theme="night"] .fcard,html[data-theme="night"] .cr-card,html[data-theme="night"] .qcard,html[data-theme="night"] .labcard{box-shadow:0 1px 0 rgba(255,255,255,.10) inset,0 -3px 0 rgba(0,0,0,.45) inset,0 2px 4px rgba(0,0,0,.55),0 12px 26px rgba(0,0,0,.42)}
+/* the rival sheet opens through the shared overlay as #rvov, and the sheet rules were written for
+   #rvScrim - so the panel had no surface of its own and the page showed through it. Same material,
+   now on the element that actually exists. */
+#rvov{background:rgba(18,12,40,.42)}
+#rvov .rv-sheet{background:var(--card);border-radius:22px;box-shadow:var(--e1),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(24,16,64,.06);background-image:url("plush-surface.png?v=3"),url("plush-surface2.png?v=3");background-size:256px 256px,179px 179px;background-blend-mode:multiply,overlay}
+html[data-theme="night"] #rvov{background:rgba(4,2,14,.66)}
+html[data-theme="night"] #rvov .rv-sheet{background-image:url("plush-night.png?v=3"),url("plush-night.png?v=3");background-blend-mode:soft-light,soft-light;box-shadow:var(--e1),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.4)}
+/* ---------- matching the references by measurement ----------
+   The references carry no coloured outline on a card: the piece is felt on felt, separated by a
+   tone difference and a shadow. The ring was three coloured shadows stacked on every card in day
+   and a 1px violet line at night; both are gone. Radii, inner padding and the shadow under a card
+   are set from the reference proportions (radius about 6.5% of the card's width, padding about
+   22px at this width, contact shadow tight and a wide soft one under it). */
+html[data-theme="day"] body .card,html[data-theme="day"] .rc:not(.rc-ok):not(.rc-no){box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 -3px 0 rgba(24,16,64,.05) inset,0 2px 3px rgba(24,16,64,.10),0 14px 30px rgba(24,16,64,.13)}
+html[data-theme="night"] body .card,html[data-theme="night"] .rc:not(.rc-ok):not(.rc-no){box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 -3px 0 rgba(0,0,0,.4) inset,0 2px 4px rgba(0,0,0,.5),0 16px 34px rgba(0,0,0,.5);background-image:url("plush-night.png?v=3"),url("plush-night.png?v=3");background-size:256px 256px,179px 179px;background-blend-mode:soft-light,soft-light}
+html[data-theme="day"] .chip,html[data-theme="day"] .badge,html[data-theme="day"] .stile{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(24,16,64,.12),0 2px 0 rgba(24,16,64,.05)}
+html[data-theme="night"] .chip,html[data-theme="night"] .badge,html[data-theme="night"] .stile{box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 2px 4px rgba(0,0,0,.5)}
+.card{border-radius:26px;padding:22px}
+.opt{border-radius:20px}
+.hchip{border-radius:999px;box-shadow:0 1px 2px rgba(24,16,64,.12),0 2px 0 rgba(24,16,64,.05)}
+/* ---------- pieces, not printed rectangles ----------
+   Each surface is built the way a piece of felt lying on a page behaves under one light from the
+   upper left: a light rim along its top and left edges, a dark rim along its bottom and right
+   edges, an inner shadow just inside the bottom edge where the pile is compressed, and a wide soft
+   contact shadow underneath. The rim is neutral light and shade - never the subject colour - and
+   its width scales with the piece: 2px on cards and sheets, 1px on tabs, chips and pills, so a tab
+   reads thinner than a card. */
+:root{--rim-l:rgba(255,255,255,.95);--rim-l2:rgba(255,255,255,.55);--rim-d:rgba(28,28,30,.13);--rim-d2:rgba(28,28,30,.06);--inner-d:rgba(28,28,30,.14)}
+html[data-theme="night"]{--rim-l:rgba(255,255,255,.12);--rim-l2:rgba(255,255,255,.07);--rim-d:rgba(0,0,0,.55);--rim-d2:rgba(0,0,0,.35);--inner-d:rgba(0,0,0,.55)}
+.card,.rc,.rv-sheet,.fcard,.cr-card,.qcard,.labcard,.tblcard{box-shadow:inset 0 2px 0 var(--rim-l),inset 2px 0 0 var(--rim-l2),inset 0 -2px 0 var(--rim-d),inset -2px 0 0 var(--rim-d2),inset 0 -12px 16px -12px var(--inner-d),0 2px 3px rgba(24,16,64,.10),0 14px 30px rgba(24,16,64,.13)}
+html[data-theme="night"] .card,html[data-theme="night"] .rc,html[data-theme="night"] .rv-sheet,html[data-theme="night"] .fcard,html[data-theme="night"] .cr-card,html[data-theme="night"] .qcard,html[data-theme="night"] .labcard,html[data-theme="night"] .tblcard{box-shadow:inset 0 2px 0 var(--rim-l),inset 2px 0 0 var(--rim-l2),inset 0 -2px 0 var(--rim-d),inset -2px 0 0 var(--rim-d2),inset 0 -12px 16px -12px var(--inner-d),0 2px 4px rgba(0,0,0,.5),0 16px 34px rgba(0,0,0,.5)}
+.tabs button,.chip,.hchip,.opt,.btn,.lbtn,.stile,.subj,.dxc,.srhit,.rv-list li,.setrow{box-shadow:inset 0 1px 0 var(--rim-l),inset 1px 0 0 var(--rim-l2),inset 0 -1px 0 var(--rim-d),inset -1px 0 0 var(--rim-d2),inset 0 -6px 8px -6px var(--inner-d),0 1px 2px rgba(24,16,64,.10),0 4px 10px rgba(24,16,64,.07)}
+html[data-theme="night"] .tabs button,html[data-theme="night"] .chip,html[data-theme="night"] .hchip,html[data-theme="night"] .opt,html[data-theme="night"] .btn,html[data-theme="night"] .lbtn,html[data-theme="night"] .stile,html[data-theme="night"] .subj,html[data-theme="night"] .dxc,html[data-theme="night"] .srhit,html[data-theme="night"] .rv-list li,html[data-theme="night"] .setrow{box-shadow:inset 0 1px 0 var(--rim-l),inset 1px 0 0 var(--rim-l2),inset 0 -1px 0 var(--rim-d),inset -1px 0 0 var(--rim-d2),inset 0 -6px 8px -6px var(--inner-d),0 1px 3px rgba(0,0,0,.5),0 5px 12px rgba(0,0,0,.35)}
+/* an edge is light and shade, never the subject colour */
+body[data-subj] .card.sec{border-top-color:transparent!important}
+/* a glyph on a felt tile is felt too: embossed into the piece rather than printed on it */
+.rv-pic,.stile b,.subj .sic,.dxc b{text-shadow:0 1px 0 rgba(255,255,255,.55),0 -1px 0 rgba(0,0,0,.22)}
+html[data-theme="night"] .rv-pic,html[data-theme="night"] .stile b,html[data-theme="night"] .subj .sic,html[data-theme="night"] .dxc b{text-shadow:0 1px 0 rgba(0,0,0,.6),0 -1px 0 rgba(255,255,255,.12)}
+
+/* header edge: neutral light and shade only - no subject-coloured glow */
+body[data-subj] header,header{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 4px 10px rgba(24,16,64,.16),0 12px 26px rgba(24,16,64,.10)!important}
+html[data-theme="night"] body[data-subj] header,html[data-theme="night"] header{box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 4px 12px rgba(0,0,0,.5),0 14px 30px rgba(0,0,0,.4)!important}
+
+/* figures sit flush in the card: no rim lines inside a piece */
+.pic,.svgfig,.figimg{box-shadow:none!important;border-color:transparent!important}
+
+/* ============ plush pieces: puffy slabs, soft all-round shadow, no hard edges ============ */
+.rv-row{
+  margin:12px 0!important;padding:18px 18px!important;border-radius:26px!important;
+  border:0!important;border-inline-start-width:0!important;
+  background-image:url("plush-surface.png?v=4"),url("plush-surface2.png?v=4")!important;
+  background-size:256px 256px,179px 179px!important;background-blend-mode:multiply,overlay!important;
+  box-shadow:
+    0 14px 26px -10px rgba(28,28,30,.26),
+    0 4px 10px -4px rgba(28,28,30,.14)!important;
+}
+html[data-theme="night"] .rv-row{
+  background-image:url("plush-night.png?v=4"),url("plush-night.png?v=4")!important;
+  background-size:256px 256px,179px 179px!important;background-blend-mode:soft-light,soft-light!important;
+  box-shadow:
+    0 16px 30px -10px rgba(0,0,0,.72),
+    0 5px 12px -4px rgba(0,0,0,.55)!important;
+}
+/* avatars: small plush pieces, no ring, their own soft shadow */
+.rv-pic{border:0!important;
+  box-shadow:0 8px 14px -6px rgba(28,28,30,.35),0 2px 5px -2px rgba(28,28,30,.20)!important}
+html[data-theme="night"] .rv-pic{
+  box-shadow:0 9px 16px -6px rgba(0,0,0,.75),0 3px 7px -2px rgba(0,0,0,.6)!important}
+/* type: heavy, flat, no emboss */
+.rv-rk,.rv-nm,.rv-sc{text-shadow:none!important;font-weight:900!important}
+html[data-theme="night"] .rv-rk,html[data-theme="night"] .rv-nm,html[data-theme="night"] .rv-sc{text-shadow:none!important}
+/* the sheet: one puffy slab, wide soft shadow down and slightly right, board pressed into it */
+#rvov .rv-sheet,#rvScrim .rv-sheet{border-radius:32px!important;
+  box-shadow:
+    0 28px 48px -16px rgba(28,28,30,.34),
+    0 10px 22px -8px rgba(28,28,30,.20),
+    inset 0 0 30px 6px rgba(28,28,30,.05)!important}
+html[data-theme="night"] #rvov .rv-sheet,html[data-theme="night"] #rvScrim .rv-sheet{
+  box-shadow:
+    0 30px 56px -16px rgba(0,0,0,.8),
+    0 12px 26px -8px rgba(0,0,0,.6),
+    inset 0 0 34px 8px rgba(0,0,0,.35)!important}
+/* tabs: soft pieces, no ring, no hard side */
+.tabs button{border:0!important;
+  box-shadow:0 6px 12px -6px rgba(28,28,30,.22),0 2px 5px -2px rgba(28,28,30,.12)!important}
+html[data-theme="night"] .tabs button{
+  box-shadow:0 8px 16px -6px rgba(0,0,0,.6),0 3px 7px -2px rgba(0,0,0,.45)!important}
+.tabs button.on{box-shadow:0 10px 18px -6px rgba(28,28,30,.30),0 3px 8px -2px rgba(28,28,30,.16)!important}
+
+/* the board floats on the page itself: no dim scrim over it */
+#rvov{background:transparent!important}
+html[data-theme="night"] #rvov{background:transparent!important}
+
+/* shadow falls down and slightly right; the leader's row sits pressed into the sheet */
+.rv-row{box-shadow:5px 14px 26px -10px rgba(28,28,30,.28),2px 4px 10px -4px rgba(28,28,30,.14)!important}
+html[data-theme="night"] .rv-row{box-shadow:5px 16px 30px -10px rgba(0,0,0,.75),2px 5px 12px -4px rgba(0,0,0,.55)!important}
+.rv-row:first-child{box-shadow:5px 14px 26px -10px rgba(28,28,30,.28),inset 0 7px 14px -8px rgba(28,28,30,.16)!important}
+html[data-theme="night"] .rv-row:first-child{box-shadow:5px 16px 30px -10px rgba(0,0,0,.75),inset 0 8px 16px -8px rgba(0,0,0,.55)!important}
+
+/* a light dim so the sheet reads as a sheet over the page, and a clean rounded bottom */
+#rvov{background:rgba(18,12,40,.20)!important}
+html[data-theme="night"] #rvov{background:rgba(4,2,14,.46)!important}
+#rvov .rv-sheet,#rvScrim .rv-sheet{border-radius:32px!important}
+#rvScrim{align-items:center!important;padding:10px 0!important}
+/* every slab is lit from the upper left: a soft gradient across the face, not one flat colour */
+.rv-row{
+  background-image:
+    linear-gradient(148deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.25) 34%,rgba(255,255,255,0) 52%,rgba(28,28,30,.10) 100%),
+    url("plush-surface.png?v=4"),url("plush-surface2.png?v=4")!important;
+  background-size:100% 100%,256px 256px,179px 179px!important;
+  background-blend-mode:soft-light,multiply,overlay!important;
+  border-radius:32px!important;
+}
+html[data-theme="night"] .rv-row{
+  background-image:
+    linear-gradient(148deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.05) 34%,rgba(0,0,0,.10) 55%,rgba(0,0,0,.55) 100%),
+    url("plush-night.png?v=4"),url("plush-night.png?v=4")!important;
+  background-size:100% 100%,256px 256px,179px 179px!important;
+  background-blend-mode:soft-light,soft-light,soft-light!important;
+}
+#rvov .rv-sheet,#rvScrim .rv-sheet{
+  background-image:
+    linear-gradient(148deg,rgba(255,255,255,.80) 0%,rgba(255,255,255,.20) 36%,rgba(255,255,255,0) 54%,rgba(28,28,30,.09) 100%),
+    url("plush-surface.png?v=4"),url("plush-surface2.png?v=4")!important;
+  background-size:100% 100%,256px 256px,179px 179px!important;
+  background-blend-mode:soft-light,multiply,overlay!important;
+}
+html[data-theme="night"] #rvov .rv-sheet,html[data-theme="night"] #rvScrim .rv-sheet{
+  background-image:
+    linear-gradient(148deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 36%,rgba(0,0,0,.12) 56%,rgba(0,0,0,.5) 100%),
+    url("plush-night.png?v=4"),url("plush-night.png?v=4")!important;
+  background-size:100% 100%,256px 256px,179px 179px!important;
+  background-blend-mode:soft-light,soft-light,soft-light!important;
+}
+
+/* the board covers the page behind it, and the dim is plainly visible around it */
+#rvov.fov{background:rgba(14,9,34,.58)!important;padding:14px!important}
+html[data-theme="night"] #rvov.fov{background:rgba(3,2,10,.74)!important}
+#rvov .fcard{width:min(420px,100%)!important;min-height:calc(100vh - 28px)!important;
+  border-radius:32px!important;border:0!important;max-height:none!important;
+  background-image:
+    linear-gradient(148deg,rgba(255,255,255,.80) 0%,rgba(255,255,255,.20) 36%,rgba(255,255,255,0) 54%,rgba(28,28,30,.09) 100%),
+    url("plush-surface.png?v=4"),url("plush-surface2.png?v=4")!important;
+  background-size:100% 100%,256px 256px,179px 179px!important;
+  background-blend-mode:soft-light,multiply,overlay!important;
+  box-shadow:0 28px 48px -16px rgba(28,28,30,.34),0 10px 22px -8px rgba(28,28,30,.20)!important}
+html[data-theme="night"] #rvov .fcard{
+  background-image:
+    linear-gradient(148deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 36%,rgba(0,0,0,.12) 56%,rgba(0,0,0,.5) 100%),
+    url("plush-night.png?v=4"),url("plush-night.png?v=4")!important;
+  background-size:100% 100%,256px 256px,179px 179px!important;
+  background-blend-mode:soft-light,soft-light,soft-light!important;
+  box-shadow:0 30px 56px -16px rgba(0,0,0,.8),0 12px 26px -8px rgba(0,0,0,.6)!important}
+
+#rvov.fov{padding:5px!important}
+#rvov .fcard{width:100%!important;min-height:calc(100vh - 10px)!important}
+
+#rvov.fov{background:rgba(20,14,50,.66)!important;padding:12px!important}
+html[data-theme="night"] #rvov.fov{background:rgba(3,2,10,.88)!important}
+#rvov .fcard{min-height:calc(100vh - 24px)!important}
+
+/* the board sits on the page itself: the overlay carries the page colour, so nothing shows behind the sheet */
+#rvov.fov{background:var(--bg,#f3efe9)!important;background-image:url("plush-page.png?v=3"),url("plush-page2.png?v=3")!important;background-size:256px 256px,179px 179px!important;background-blend-mode:multiply,overlay!important}
+html[data-theme="night"] #rvov.fov{background:#0a0714!important;background-image:url("plush-night.png?v=4"),url("plush-night.png?v=4")!important;background-size:256px 256px,179px 179px!important;background-blend-mode:soft-light,soft-light!important}
+
+/* the sheet hugs its content and its shadow falls on the felt below it */
+#rvov.fov{align-items:flex-start!important;padding:40px 12px 24px!important}
+#rvov .fcard{min-height:0!important;max-height:calc(100vh - 64px)!important}
+
+/* ---- the lecture review sheet, same plush language as the board ---- */
+#rvScrim{background:rgba(20,14,50,.42)!important}
+html[data-theme="night"] #rvScrim{background:rgba(3,2,10,.7)!important}
+#rvScrim .rv-sheet{
+  border-radius:32px 32px 0 0!important;border:0!important;
+  background-image:
+    linear-gradient(148deg,rgba(255,255,255,.80) 0%,rgba(255,255,255,.20) 36%,rgba(255,255,255,0) 54%,rgba(28,28,30,.09) 100%),
+    url("plush-surface.png?v=4"),url("plush-surface2.png?v=4")!important;
+  background-size:100% 100%,256px 256px,179px 179px!important;
+  background-blend-mode:soft-light,multiply,overlay!important;
+  box-shadow:0 -18px 44px -12px rgba(28,28,30,.34),0 -6px 18px -6px rgba(28,28,30,.18)!important}
+html[data-theme="night"] #rvScrim .rv-sheet{
+  background-image:
+    linear-gradient(148deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 36%,rgba(0,0,0,.12) 56%,rgba(0,0,0,.5) 100%),
+    url("plush-night.png?v=4"),url("plush-night.png?v=4")!important;
+  background-size:100% 100%,256px 256px,179px 179px!important;
+  background-blend-mode:soft-light,soft-light,soft-light!important;
+  box-shadow:0 -20px 50px -12px rgba(0,0,0,.8),0 -8px 22px -6px rgba(0,0,0,.6)!important}
+/* the sheet's own lines are felt ridges, not hairlines */
+#rvScrim .rv-top{border-bottom:0!important}
+#rvScrim .rv-foot{border-top:0!important}
+/* each point sits in its own soft pill, lit from the upper left */
+#rvScrim .rv-list li{border:0!important;border-radius:24px!important;padding:14px 16px 14px 44px!important;
+  background-image:
+    linear-gradient(148deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.22) 34%,rgba(255,255,255,0) 52%,rgba(28,28,30,.10) 100%),
+    url("plush-surface.png?v=4"),url("plush-surface2.png?v=4")!important;
+  background-size:100% 100%,256px 256px,179px 179px!important;
+  background-blend-mode:soft-light,multiply,overlay!important;
+  box-shadow:4px 10px 20px -8px rgba(28,28,30,.26)!important}
+html[data-theme="night"] #rvScrim .rv-list li{
+  background-image:
+    linear-gradient(148deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.05) 34%,rgba(0,0,0,.10) 55%,rgba(0,0,0,.5) 100%),
+    url("plush-night.png?v=4"),url("plush-night.png?v=4")!important;
+  background-size:100% 100%,256px 256px,179px 179px!important;
+  background-blend-mode:soft-light,soft-light,soft-light!important;
+  box-shadow:4px 12px 22px -8px rgba(0,0,0,.7)!important}
+#rvScrim .rv-list li::before{border-radius:10px!important;box-shadow:0 5px 10px -4px rgba(28,28,30,.30)!important}
+html[data-theme="night"] #rvScrim .rv-list li::before{box-shadow:0 6px 12px -4px rgba(0,0,0,.7)!important}
+#rvScrim .rv-x{border:0!important;box-shadow:0 6px 12px -6px rgba(28,28,30,.30)!important}
+
+#rvScrim .rv-sheet{max-height:100vh!important}
+#rvScrim .rv-list li{background-color:#ffffff!important}
+html[data-theme="night"] #rvScrim .rv-list li{background-color:#221a48!important}
+html[data-theme="night"] #rvScrim .rv-sheet{background-color:#1b1436!important}
+#rvScrim .rv-sheet{background-color:#f7f3ec!important}
+/*CSS:THEMESURF*/
+html:not([data-theme="night"]) .fov{background:rgba(238,232,247,.78)}
+html:not([data-theme="night"]) .fcard{background-color:#fdfaf3;color:#241f38;box-shadow:0 22px 48px rgba(64,44,124,.20)}
+html:not([data-theme="night"]) :is(#profov,#examov,#hallov,#dataov) .fcard :is(h1,h2,h3,h4,b,strong,span,div,p){color:inherit}
+html:not([data-theme="night"]) :is(#profov,#examov,#hallov,#dataov) .fcard :is(.small,.muted){color:#6f6880}
+#hallov .fcard div[style*="border-top"]{border-top:0!important;border-radius:16px;padding:8px 10px!important;margin:6px 0;background:rgba(255,255,255,.86);box-shadow:0 6px 16px rgba(70,50,130,.10)}
+html[data-theme="night"] #hallov .fcard div[style*="border-top"]{background:rgba(255,255,255,.055);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.note{background-image:url("felt-light.png");background-size:192px 192px;background-repeat:repeat;background-blend-mode:multiply;border-radius:18px;box-shadow:0 10px 22px rgba(80,60,140,.13);border:0!important}
+html[data-theme="night"] .note{background-image:url("felt-night.png");background-blend-mode:soft-light;box-shadow:0 10px 22px rgba(0,0,0,.42)}
+.rc-clip{border-radius:22px;box-shadow:0 16px 34px rgba(70,50,130,.16)}
+.rc-fr,.rc-bk{background-image:url("felt-light.png");background-size:192px 192px;background-repeat:repeat;background-blend-mode:multiply}
+html[data-theme="night"] .rc-fr,html[data-theme="night"] .rc-bk{background-image:url("felt-night.png");background-blend-mode:soft-light}
+html[data-theme="night"] .rc-clip{box-shadow:0 16px 34px rgba(0,0,0,.5)}
 </style>
 <script id="m3go-later">
 /* Six files that are heavy and are never read by the subject list: the sticker set, the review
@@ -1626,6 +1924,6 @@ html[data-theme="day"] .dxc.off small{color:#4b5563}
 <script src="tapadv.js?v=2" defer></script><script src="review.js?v=25" defer></script>
 <script src="cumul.js?v=5" defer></script>
 <script src="newmodes.js?v=3" defer></script>
-<script src="rival-lines.js?v=1" defer></script><script src="rival.js?v=19" defer></script>
+<script src="rival-lines.js?v=1" defer></script><script src="rival.js?v=20" defer></script>
 <script src="autopsy.js?v=99" defer></script>
 <script src="angry.js?v=6" defer></script>

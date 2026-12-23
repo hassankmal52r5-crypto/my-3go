@@ -409,12 +409,12 @@
   /* one colour per person, in two values: one for the day sheet, one for the night sheet. A mid-tone
      that reads on white is invisible on #171137, so the accent and the row tint each carry a twin. */
   var PAL = [
-    { ad: "#6d28d9", an: "#c4b5fd", bd: "#f4efff", bn: "#221a48" },
-    { ad: "#0f766e", an: "#5eead4", bd: "#eaf8f5", bn: "#0f2f2d" },
-    { ad: "#b45309", an: "#fcd34d", bd: "#fff5e6", bn: "#33250c" },
-    { ad: "#1d4ed8", an: "#93c5fd", bd: "#eef3ff", bn: "#131f3d" },
-    { ad: "#be123c", an: "#fda4af", bd: "#fff1f4", bn: "#35121f" },
-    { ad: "#15803d", an: "#86efac", bd: "#effbf3", bn: "#0f2a1b" }
+    { ad: "#6d28d9", an: "#c4b5fd", bd: "#e9dcff", bn: "#221a48" },
+    { ad: "#0f766e", an: "#5eead4", bd: "#d7f2ec", bn: "#0f2f2d" },
+    { ad: "#b45309", an: "#fcd34d", bd: "#ffe9cc", bn: "#33250c" },
+    { ad: "#1d4ed8", an: "#93c5fd", bd: "#dde7ff", bn: "#131f3d" },
+    { ad: "#be123c", an: "#fda4af", bd: "#ffe0e7", bn: "#35121f" },
+    { ad: "#15803d", an: "#86efac", bd: "#d9f5e3", bn: "#0f2a1b" }
   ];
   var SIL = '<span class="rv-av" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 12.4a4.1 4.1 0 1 0 0-8.2 4.1 4.1 0 0 0 0 8.2zm0 1.7c-4 0-7.2 2.2-7.2 4.9v1.4h14.4V19c0-2.7-3.2-4.9-7.2-4.9z"/></svg></span>';
   /* the roster: one entry per rival - name, picture, colour slot. Another rival is another line
@@ -583,7 +583,7 @@
     if (TL.correct) {
       /* on a correct answer a tap ends his hold and lets the round move on */
       TL.correct = false;
-      try { if (window.__tapAdv) window.__tapAdv.fire(); } catch (e2) {}
+      try { if (window.__docAdvance) window.__docAdvance(); } catch (e2) {}
       return;
     }
     skipNow();
@@ -645,7 +645,7 @@
     'html[data-theme="night"] .rv-pic{background:#171137;color:var(--ran);border-color:var(--ran)}',
     'html[data-theme="night"] .rv-nm,html[data-theme="night"] .rv-sc{color:#e9e5f7}',
     /* the board, held still: one line that says why, in the same voice as the sheet */
-    ".rv-paused{margin:2px 0 10px;padding:9px 11px;border-radius:12px;background:#f4efff;border:1px solid #e6dcff;",
+    ".rv-paused{margin:2px 0 10px;padding:9px 11px;border-radius:12px;background:#e9dcff;border:1px solid #e6dcff;",
     "font:700 11.5px/1.6 system-ui,sans-serif;color:#5b21b6;direction:rtl;text-align:right}",
     'html[data-theme="night"] .rv-paused{background:#221a48;border-color:rgba(139,92,246,.45);color:#c4b5fd}'
   ].join("");

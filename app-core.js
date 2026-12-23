@@ -2475,7 +2475,7 @@ window.labTbNext=function(){tbNextCancel();TB.k++;TB.ans=null;if(TB.k>=TB.it.len
 window.__tb={pool:tbSubjPool,make:tbMake,st:function(){return TB}};
 var _stTB=setTab;setTab=function(t){if(t!=="tb"&&TB&&TB.boss){tbNextCancel();TB=null}_stTB(t)};
 /* ===== offline (#19) ===== */
-const ASSETS=["./","index.html","manifest.webmanifest","figs.js","rival-lines.js","rival-1-34.png","rival-2-34.png","rival-3-34.png","rival-4-34.png","rival-1-42.png","rival-2-42.png","rival-3-42.png","rival-4-42.png","rival-4-102.png","rival-4-126.png","stickers.js","stickers-all-1.js","stickers-all-2.js","icon-192.svg","icon-512.svg","icon-maskable-512.svg","icon-quiz-192.png"];
+const ASSETS=["./","index.html","manifest.webmanifest","felt-light.png","felt-night.png","plush-surface.png","plush-surface2.png","plush-page.png","plush-page2.png","plush-night.png","figs.js","rival-lines.js","rival-1-34.png","rival-2-34.png","rival-3-34.png","rival-4-34.png","rival-1-42.png","rival-2-42.png","rival-3-42.png","rival-4-42.png","rival-4-102.png","rival-4-126.png","stickers.js","stickers-all-1.js","stickers-all-2.js","icon-192.svg","icon-512.svg","icon-maskable-512.svg","icon-quiz-192.png"];
 async function cname(){const ks=await caches.keys();return ks.filter(k=>k.indexOf("my3go")===0)[0]}
 window.labOffCheck=async function(){const o=document.getElementById("offres");o.innerHTML="بفحص...";
  try{if(!("caches" in window))throw new Error("المتصفح مش بيدعم التخزين الأوفلاين");const n=await cname();if(!n){o.innerHTML=`<div class="small" class="badink" dir="rtl">لساته مفيش نسخة متخزنة. افتح التطبيق مرة وهو أونلاين وسيبه ثواني، وبعدين افحص تاني.</div>`;return}
