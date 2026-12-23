@@ -806,6 +806,7 @@ function rcGrade(sid,ok){ const c=document.getElementById("rcCard"); if(!c||c.cl
  const sp=c.querySelector(".rc-stamp");
  if(sp)sp.innerHTML=(ok?RC_TICK:RC_X)+"<span>"+(ok?"عرفتها":"معرفتهاش")+"</span>";
  c.className+=(ok?" rc-ok":" rc-no")+" rc-graded";
+ try{ if(!ok && window.__agRecall) window.__agRecall(); }catch(e){}
  setTimeout(function(){ rshown=false; const f=window.recallAns||recallAns; f(sid,ok); },640);
 }
 window.rcGrade=rcGrade;

@@ -447,6 +447,14 @@
   /* ---------- the sheet asks first ----------
      Called by autopsy.js on a wrong answer. With the mode off, or on a screen that has no card to
      break, the sheet opens at once, exactly as it does today. */
+  /* the flash card: "معرفتهاش" is the wrong answer, and it has no .fb.bad to point at */
+  window.__agRecall = function () {
+    if (!on()) return;
+    var c = document.getElementById("rcCard") || document.querySelector("#app .rc");
+    if (!c) return;
+    if (!holdable(c)) { oneWay(c); return; }
+    start(c, null, 3900);
+  };
   window.__agHold = function (key, go) {
     if (!on()) { go(); return; }
     var at = wrongMark();
