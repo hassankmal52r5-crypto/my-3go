@@ -402,6 +402,8 @@
     e = document.querySelector("#weakov .opt.bad"); if (e) return e;
     e = document.querySelector("#app .card.bosscard .tb-bad"); if (e) return e;
     e = document.querySelector("#app .card .fb.bad"); if (e) return e;
+    /* the cumulative round marks a wrong answer with its own class, not .fb.bad */
+    e = document.querySelector(".cr-body .cr-fb.bad"); if (e) return e;
     return null;
   }
   /* a timed round (the 60-second blitz, أضعف 10) moves on by itself, so it gets the break and no
@@ -435,7 +437,7 @@
     var at = wrongMark();
     if (!at || !at.parentNode) return;
     var card = null;
-    try { card = at.closest(".card") || at.closest(".fcard") || document.getElementById("weakov"); } catch (e) { card = null; }
+    try { card = at.closest(".card") || at.closest(".fcard") || at.closest(".cr-wrap") || at.closest(".cr-body") || document.getElementById("weakov"); } catch (e) { card = null; }
     if (!card) return;
     /* the Doctor waits for تشريح الغلط, which comes through __agHold below; if there is no sheet in
        this build, the Doctor breaks here like everything else */
