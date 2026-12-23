@@ -4423,6 +4423,200 @@ html body #app .ph::after{
 }
 html body #app .ph{color:var(--sc,#6d28d9)!important}
 html[data-theme="night"] body #app .ph{color:var(--sc,#c4b5fd)!important}
+
+/* ---- the header is the same pillow as every card, and the timer is the same cloth ----
+   Both of these sit directly on <body>, not inside #app, which is why an #app-scoped rule reached
+   neither of them. The header already wore the wool, but only at night did it also wear the pillow's
+   thickness: the day header had no inner rim, so it read as a flat slab of cloth with felt buttons on
+   it rather than as one object. Both themes now carry the card's own rim - top light, deep inner shade
+   at the bottom - and the same outer drop. Nothing moves: same radius, same height, same words.
+   The floating timer was cut from felt-dense, a second cloth; it is cut from the app's own wool now,
+   at the same 48px, so it belongs to the same family without growing over what it sits on. */
+html[data-theme="day"] body #hdr{
+  box-shadow:
+    rgba(70,50,20,.10) 0 2px 4px 0,
+    rgba(70,50,20,.14) 0 6px 14px -4px,
+    rgba(70,50,20,.22) 0 18px 40px -10px,
+    rgba(255,255,255,.55) 0 1px 0 0 inset,
+    rgba(0,0,0,.28) 0 -8px 16px -10px inset!important;
+}
+html[data-theme="night"] body #hdr{
+  box-shadow:
+    rgba(0,0,0,.55) 0 2px 4px 0,
+    rgba(0,0,0,.45) 0 16px 34px 0,
+    rgba(255,255,255,.16) 0 1px 0 0 inset,
+    rgba(0,0,0,.55) 0 -8px 18px -10px inset!important;
+}
+html[data-theme="day"] body #pm-pill.pm-bub{
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+}
+html[data-theme="night"] body #pm-pill.pm-bub{
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;
+  background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
+}
+
+/* ---- one idea on three surfaces: the pillow carries the entity's own colour ----
+   The rival board already gives each rival a colour and paints the rank number and the score with it;
+   the pillow stayed beige, so the colour read as a label stuck on the row rather than the row's own.
+   The subject cards had the same problem: their accent lived in the ring and the name, while the cloth
+   under them stayed cream. And the icon tile was a washed-out pastel of that accent.
+   In every case the colour is the entity's own existing colour (--rad for a rival, --nA for a subject),
+   mixed into the felt rather than laid over it, so the cloth keeps its grain; the mix stays low on
+   purpose - the measurement that matters is the felt band, and a heavy tint flattens the cloth.
+   The icon tile is the one place where the accent is solid, and it is darkened toward black so the
+   glyph keeps its contrast on top of it instead of sinking into a pale pastel. */
+html[data-theme="day"] body .rv-row{
+  background-color:color-mix(in srgb,var(--rad) 12%,var(--m3-card,#faf4e6))!important;
+}
+html[data-theme="night"] body .rv-row{
+  background-color:color-mix(in srgb,var(--rad) 26%,var(--m3-card,#191532))!important;
+}
+html[data-theme="day"] body .pfblocks .card.subj{
+  background-color:color-mix(in srgb,rgb(var(--nA)) 12%,var(--m3-card,#faf4e6))!important;
+  outline:2px solid color-mix(in srgb,rgb(var(--nA)) 45%,transparent)!important;
+  outline-offset:-2px!important;
+}
+html[data-theme="night"] body .pfblocks .card.subj{
+  background-color:color-mix(in srgb,rgb(var(--nA)) 22%,var(--m3-card,#191532))!important;
+  outline:2px solid color-mix(in srgb,rgb(var(--nA)) 55%,transparent)!important;
+  outline-offset:-2px!important;
+}
+html body #app .card.subj .stile,
+html body .pfblocks .card.subj .stile{
+  background-color:color-mix(in srgb,rgb(var(--nA)) 58%,#000)!important;
+  background-image:none!important;
+  color:#fff!important;
+}
+html body #app .card.subj .stile svg,
+html body .pfblocks .card.subj .stile svg{color:#fff!important;fill:#fff!important;stroke:#fff!important}
+/* the top bar is the same purple family as the rest of the app, not cream: the app's own violet mixed
+   into the cloth, lighter by day and deeper at night, so the subject accents under it stay the loudest
+   thing on the screen. */
+html[data-theme="day"] body #hdr{
+  background-color:color-mix(in srgb,#7c3aed 18%,#f6f1ff)!important;
+}
+html[data-theme="night"] body #hdr{
+  background-color:color-mix(in srgb,#7c3aed 30%,#170f2e)!important;
+}
+html[data-theme="day"] body #hdr h1,
+html[data-theme="day"] body #hdr .hrow h1{color:#3b1478!important}
+html[data-theme="day"] body #hdr p,
+html[data-theme="day"] body #hdr .bsmall{color:#4c2a8a!important}
+html[data-theme="night"] body #hdr h1,
+html[data-theme="night"] body #hdr .hrow h1{color:#f6f2ff!important}
+html[data-theme="night"] body #hdr p,
+html[data-theme="night"] body #hdr .bsmall{color:#ddd4f7!important}
+
+/* ---- structural first: the surfaces that live outside the app container ----
+   #hdr, the floating timer and every sheet sit directly on <body>: the sheets are built by ovOpen,
+   which appends <div class="fov"><div class="fcard"> to the body, and the header and the timer are
+   body children too. Every rule written against the app container therefore missed all of them, which
+   is why the header, the sheets, their rows and their back buttons each had to be painted by hand and
+   drifted into three different cloths. One recipe here covers the whole family in the app's own wool,
+   so a sheet is the same material as a card and the surfaces stop being special cases.
+   Nothing is re-parented: the sheets stay where they are, because moving them would take the backdrop
+   close, the history entry and the stacking order with it. This is one selector list, not a DOM move. */
+html body #hdr,
+html body #pm-pill.pm-bub,
+html body .fov > .fcard{
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+}
+html[data-theme="night"] body #hdr,
+html[data-theme="night"] body #pm-pill.pm-bub,
+html[data-theme="night"] body .fov > .fcard{
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;
+  background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
+}
+/* the rows inside a sheet are cut from the same wool as the cards: the ranking was on felt-dense and
+   the settings rows on felt-row-light, a second and a third cloth with their own grain. */
+html body .fov .rv-row,
+html body .fov .setrow{
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+}
+html[data-theme="night"] body .fov .rv-row,
+html[data-theme="night"] body .fov .setrow{
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;
+  background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
+}
+/* the back control of a sheet is one object everywhere: it was a plain white circle in the ranking and
+   a felt button in the settings, only because the felt rule was scoped to the app container. */
+html body .fov .fback{
+  background-color:color-mix(in srgb,#7c3aed 8%,#fffdf7)!important;
+  background-image:url("wool-surface.png?v=1")!important;
+  background-size:256px 256px!important;
+  background-blend-mode:multiply!important;
+  border:0!important;
+  box-shadow:rgba(70,50,20,.16) 0 2px 5px 0,rgba(255,255,255,.55) 0 1px 0 0 inset,rgba(0,0,0,.18) 0 -6px 12px -8px inset!important;
+}
+html[data-theme="night"] body .fov .fback{
+  background-color:color-mix(in srgb,#7c3aed 22%,#1c1638)!important;
+  background-image:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;
+  background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
+  box-shadow:rgba(0,0,0,.55) 0 2px 6px 0,rgba(255,255,255,.14) 0 1px 0 0 inset,rgba(0,0,0,.5) 0 -6px 12px -8px inset!important;
+}
+/* one row shape in every sheet: the ranking ran edge to edge while the settings rows were inset, so the
+   two sheets did not look like the same app. */
+html body .fov .rv-row{
+  padding:10px 14px!important;
+  margin:6px 0!important;
+  border-radius:16px!important;
+}
+/* contrast: the settings' own labels were the weakest text in the app, and the small counts under a
+   subject name were the same grey. */
+html body .fov .setrow .sl{color:#3a2f63!important}
+html body .fov .setrow .sd{color:#5a4a86!important}
+html body .pfblocks .card.subj .lec{color:#4a3a78!important}
+html[data-theme="night"] body .fov .setrow .sl{color:#efeaff!important}
+html[data-theme="night"] body .fov .setrow .sd{color:#c2b6e8!important}
+html[data-theme="night"] body .pfblocks .card.subj .lec{color:#cfc4f2!important}
+/* the ranking's own number keeps its rival colour but is pulled dark enough to read on the cloth */
+html[data-theme="day"] body .fov .rv-rk{color:color-mix(in srgb,var(--rad) 82%,#000)!important}
+
+/* ---- the top bar belongs to where you are: purple at home, the subject's own colour inside one ----
+   Home has no subject, so the bar keeps the app's violet. Inside a subject the body carries data-subj,
+   which already publishes that subject's accent as --nA, so the bar simply reads the same accent the
+   cards and the seam read - no per-subject rule, no value set once. The accent is mixed into the cloth
+   rather than laid on it, so the wool stays wool.
+   On the pale accents (the amber and the yellow) a light mix keeps the bar light, so the text is the
+   subject's own dark ink rather than white: white on amber would have failed, and the ink is the colour
+   the app already uses for text on that subject. */
+html[data-theme="day"] body[data-subj] #hdr{
+  background-color:color-mix(in srgb,rgb(var(--nA)) 24%,#fdfaff)!important;
+}
+html[data-theme="night"] body[data-subj] #hdr{
+  background-color:color-mix(in srgb,rgb(var(--nA)) 32%,#150e2b)!important;
+}
+html[data-theme="day"] body[data-subj] #hdr h1,
+html[data-theme="day"] body[data-subj] #hdr .hrow h1{
+  color:var(--sc-ink,#3b1478)!important;
+}
+html[data-theme="day"] body[data-subj] #hdr p,
+html[data-theme="day"] body[data-subj] #hdr .bsmall,
+html[data-theme="day"] body[data-subj] #hdr .lec{
+  color:color-mix(in srgb,var(--sc-ink,#3b1478) 72%,#000)!important;
+}
+html[data-theme="night"] body[data-subj] #hdr h1,
+html[data-theme="night"] body[data-subj] #hdr .hrow h1{
+  color:#fbf8ff!important;
+}
+html[data-theme="night"] body[data-subj] #hdr p,
+html[data-theme="night"] body[data-subj] #hdr .bsmall,
+html[data-theme="night"] body[data-subj] #hdr .lec{
+  color:#e6ddfb!important;
+}
 </style>
 </body>
 </html>
