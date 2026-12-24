@@ -1694,8 +1694,8 @@ window.__LEC_MANIFEST={
    "secs": 26,
    "quiz": 21,
    "recall": 26,
-   "bytes": 137957,
-   "h": "cbefc8",
+   "bytes": 137886,
+   "h": "08b041",
    "packs": [
     "figs_lec_tech13.js",
     "figs_lec_tech13_2.js",
@@ -1705,7 +1705,7 @@ window.__LEC_MANIFEST={
    "slides": 40,
    "surfaces": {
     "file": 1,
-    "packs": 5,
+    "packs": 4,
     "scripts": 0,
     "review": 14,
     "tricks": 4,
