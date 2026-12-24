@@ -1700,7 +1700,8 @@ window.__LEC_MANIFEST={
     "figs_lec_tech13.js",
     "figs_lec_tech13_2.js",
     "figs_lec_tech13_3.js",
-    "figs_lec_tech13_4.js"
+    "figs_lec_tech13_4.js",
+    "figs_felt_tech-13.js"
    ],
    "slides": 40,
    "surfaces": {
