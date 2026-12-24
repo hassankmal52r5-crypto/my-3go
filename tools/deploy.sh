@@ -147,6 +147,22 @@ else
   git -c user.name=my3go -c user.email=my3go@local commit -q -m "build $STAMP" -m "Approved-by: $MY3GO_APPROVED_BY"
   echo "== committed build $STAMP"
 fi
+# A push carries the whole branch. If the remote already has a commit this branch does not, the
+# push is rejected at best and a force push deletes published work at worst: on 2026-12-24 a branch
+# built on stamp 1400 was about to go to a site serving 1445, which would have dropped that build.
+# So the branch has to be built on top of origin/main; a merge is not enough, it has to contain it.
+if [ "$PUSH" = "1" ]; then
+  CURRENT="git fetch main"
+  GIT_ASKPASS="${GIT_ASKPASS:-/tmp/askpass.sh}" git fetch -q origin main || true
+  if ! git merge-base --is-ancestor origin/main HEAD; then
+    echo "DEPLOY REFUSED: HEAD does not contain origin/main - this push would drop published work." >&2
+    echo "  origin/main: $(git log --oneline -1 origin/main)" >&2
+    echo "  HEAD:        $(git log --oneline -1 HEAD)" >&2
+    echo "  Rebuild on origin/main (git rebase origin/main), rerun the gates, then deploy again." >&2
+    exit 1
+  fi
+  echo "== HEAD contains origin/main"
+fi
 if [ "$PUSH" = "1" ]; then
   CURRENT="git push"
   GIT_ASKPASS="${GIT_ASKPASS:-/tmp/askpass.sh}" git push origin HEAD:main
