@@ -54,6 +54,21 @@ def texts(svg):
     return out
 
 
+def latin_sentence(t):
+    """Is this label English prose, rather than a Latin term inside Arabic?
+
+    A radiology drawing written in Arabic carries its acronyms and symbols in Latin: FOV, HU,
+    MIP/MinIP, FCD, FDD, the Z axis, panel letters A and B. That is the notation, not a second
+    language, and a gate that flags it demands the text be made worse. What is a defect is a whole
+    English label sitting in an Arabic layer: two or more Latin words, or one long one. A label that
+    carries Arabic is never English prose, whatever Latin it quotes.
+    """
+    if AR.search(t):
+        return False
+    words = re.findall(r"[A-Za-z][A-Za-z'\u2019-]*", TAG.sub(' ', t))
+    return len(words) >= 2 or any(len(w) >= 4 for w in words)
+
+
 def main():
     files = sorted(glob.glob(os.path.join(ROOT, 'lec', '*.js')) + glob.glob(os.path.join(ROOT, 'figs*.js')))
     bad = []
@@ -80,8 +95,8 @@ def main():
                 where = cls + ' ' + layers
                 if AR.search(body) and 'lbl-ar' not in where:
                     bad.append((os.path.relpath(f, ROOT), body.strip()[:40], 'arabic outside lbl-ar'))
-                elif re.search(r'[A-Za-z]', body) and 'lbl-en' not in where:
-                    bad.append((os.path.relpath(f, ROOT), body.strip()[:40], 'latin outside lbl-en'))
+                elif latin_sentence(body) and 'lbl-en' not in where:
+                    bad.append((os.path.relpath(f, ROOT), body.strip()[:40], 'latin sentence outside lbl-en'))
     if bad:
         print('gate_lang: %d unclassed label(s) in bilingual drawings' % len(bad))
         for f, t, why in bad[:20]:

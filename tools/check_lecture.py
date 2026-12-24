@@ -44,21 +44,24 @@ CAP_START = re.compile(r"(?i)^(fig(ure)?s?\b|source\b|legend\b|from\s+[A-Z])")
 
 
 def caption_words(page):
-    """The words a source page's figure captions carry, and nothing else.
+    """The words a source page's figure text carries, and nothing else.
 
-    Narrow on purpose. Two shapes count: a line that opens with Fig/Figure/Source/Legend, and the
-    first text block whose top edge sits within 40pt below an image block. A caption is written from
-    the figure, so its wording drifts from the PDF's own caption by design; body prose does not, and
-    no line that carries body prose is exempted.
+    The deck writes its own caption for every figure, so a figure's source wording is not content
+    the lecture is required to carry. Three shapes are figure text and are exempt: a line that opens
+    Fig/Figure/Source/Legend, a text block sitting directly under an image (within 40pt), a text
+    block drawn inside an image's own box (a full-page figure with its labels over the drawing), and
+    a block set smaller than the page's body size (a label row under a diagram).
+
+    Body prose is never exempted: it is set at the page's body size and sits in the flow, not under
+    or over an image. The caller subtracts these words from the page's own count, so a word the body
+    prose also uses is still required once.
     """
-    out = set()
+    out = Counter()
     try:
         d = page.get_text("dict")
     except Exception:
         return out
     blocks = d.get("blocks") or []
-    # The page's body size: the most common span size on it. A caption is set smaller than the body;
-    # a title or a logo's strapline is not, so this keeps a big line under a logo out of the exemption.
     sizes = {}
     for blk in blocks:
         for ln in blk.get("lines") or []:
@@ -68,21 +71,32 @@ def caption_words(page):
                 if n:
                     sizes[sz] = sizes.get(sz, 0) + n
     body = max(sizes, key=sizes.get) if sizes else 0
-    for i, blk in enumerate(blocks):
-        if blk.get("type") == 1:
-            bottom = blk.get("bbox", (0, 0, 0, 0))[3]
-            for nb in blocks[i + 1:i + 3]:
-                if nb.get("type") != 0:
-                    continue
-                if 0 <= nb.get("bbox", (0, 0, 0, 0))[1] - bottom <= 40:
-                    top = 0
-                    for ln in nb.get("lines") or []:
-                        for sp in ln.get("spans") or []:
-                            top = max(top, float(sp.get("size") or 0))
-                    if body and top and top < body:
-                        for ln in nb.get("lines") or []:
-                            out.update(words("".join(sp.get("text", "") for sp in ln.get("spans") or [])))
-                break
+    boxes = [blk.get("bbox", (0, 0, 0, 0)) for blk in blocks if blk.get("type") == 1]
+
+    def line_words(blk):
+        w = Counter()
+        for ln in blk.get("lines") or []:
+            w.update(words("".join(sp.get("text", "") for sp in ln.get("spans") or [])))
+        return w
+
+    for blk in blocks:
+        if blk.get("type") != 0:
+            continue
+        bb = blk.get("bbox", (0, 0, 0, 0))
+        under = False
+        for ib in boxes:
+            if ib[3] <= bb[1] and bb[1] - ib[3] <= 40:
+                under = True
+            if bb[1] >= ib[1] - 2 and bb[3] <= ib[3] + 2 and bb[0] >= ib[0] - 2 and bb[2] <= ib[2] + 2:
+                under = True
+        top = 0
+        for ln in blk.get("lines") or []:
+            for sp in ln.get("spans") or []:
+                top = max(top, float(sp.get("size") or 0))
+        if under and (not body or not top or round(top, 1) <= body):
+            out.update(line_words(blk))
+        elif body and top and round(top, 1) < body - 0.5:
+            out.update(line_words(blk))
     for line in page.get_text().split("\n"):
         s = line.strip()
         if s and CAP_START.match(s):
@@ -169,8 +183,8 @@ def main():
         # would read as missing words that no lecture is supposed to have. Exempt the source's own
         # caption lines, narrowly: a line that opens Fig/Figure/Source/Legend, or the first text block
         # that sits directly under an image. Body prose is never exempted.
-        for w in caption_words(page):
-            page_words.pop(w, None)
+        page_words.subtract(caption_words(page))
+        page_words = +page_words
         page_words.pop(str(n), None)   # the page number is furniture, whatever else the page uses
         # the page number appears twice on a page that also uses it as a value: drop one occurrence
         if page_words.get(str(n)):

@@ -254,6 +254,13 @@
   "np8": {
    "pages": 0,
    "detail": []
+  },
+  "mri3": {
+   "pages": 1,
+   "why": "page 9: the source writes \"at time equals one half of the TE\"; the lecture writes \"at a time equal to one half of the TE\" - a deliberate grammar correction, not lost content (decided 2026-12-24).",
+   "detail": [
+    "9"
+   ]
   }
  },
  "shape_note": "Shape failures measured on main with the source PDFs absent, when check_lecture.py was put in the deploy chain: these are the rules that need no PDF. The gate fails on any lecture whose count goes above its line here, and on any lecture not listed. This is the backlog to burn down, not an exemption: by default a recorded failure still stops the deploy. np8's np8_9 block[0] (a prose block) was recorded on 2026-12-18 06:15 after np-08 changed at 20:50 the night before; it is a live missing Arabic box, not a fixed one.",

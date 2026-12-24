@@ -20,7 +20,7 @@ ALLOW = set("""
 iPhone iPad iOS macOS mRNA tRNA rRNA DNA RNA cDNA siRNA miRNA pH kPa mPa MPa mmHg mL mL/min
 mSv mGy mAs mCi kBq MBq GBq mrem kV kVp kVp/mAs mAh eV keV MeV GeV cmH2O mmHg Pa s d f x
 b i j k n N T1 T2 T2* PDw ADC tPA pO2 pCO2 H2O CO2 O2 N2 Ca2+ Na+ K+ Cl- HCO3
-eRequesting iRefer kVs keVs cGy
+eRequesting iRefer kVs keVs cGy aCT
 """.split())
 PAT = re.compile(r'\b([a-z]{1,4})([A-Z][A-Za-z]{1,})\b')
 TAG = re.compile(r'<[^>]+>')

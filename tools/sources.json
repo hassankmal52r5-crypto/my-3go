@@ -46,14 +46,17 @@
    "pdf": "Magnetic Resonance Imaging MRI.pdf"
   },
   "mri2": {
-   "pdf": "MRI_Pulse_Sequences_Narrated.pdf",
-   "skip": "1,2,3,30"
+   "pdf": "2 Magnetic Resonance Imaging Instrumentation-0726295d.pdf"
   },
   "ct6": {
-   "pdf": "CT Radiography pdf 06.pdf"
+   "pdf": "CT Radiography pdf 06-577090d8.pdf"
   },
   "bio6": {
-   "pdf": "radio biology ppt 06.pdf"
+   "pdf": "radio biology ppt 06-0891e31e.pdf"
+  },
+  "mri3": {
+   "pdf": "3 Pulse Sequences-61a466cb.pdf",
+   "skip": "1,2,3,30"
   }
  }
 }
