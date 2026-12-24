@@ -140,7 +140,24 @@ fi
 if [ "$PUSH" = "1" ]; then
   CURRENT="git push"
   GIT_ASKPASS="${GIT_ASKPASS:-/tmp/askpass.sh}" git push origin HEAD:main
-  echo "== pushed $STAMP; now verify the served site: node tools/gate_build.js"
+  # release is what an installed app downloads from (UpdateManager BASE), so it has to carry the
+  # same build.json as main. It sat seven stamps behind on 2026-12-24 and every phone kept running
+  # its bundled copy while the site moved on. The check below fails the deploy loudly rather than
+  # letting that drift again in silence.
+  CURRENT="git push release"
+  GIT_ASKPASS="${GIT_ASKPASS:-/tmp/askpass.sh}" git push origin HEAD:release
+  CURRENT="git fetch release"
+  GIT_ASKPASS="${GIT_ASKPASS:-/tmp/askpass.sh}" git fetch -q origin release
+  REL_JSON="$(git show FETCH_HEAD:build.json 2>/dev/null | tr -d ' \n')"
+  MAIN_JSON="$(git show HEAD:build.json 2>/dev/null | tr -d ' \n')"
+  if [ "$REL_JSON" != "$MAIN_JSON" ]; then
+    echo "DEPLOY FAILED: release/build.json does not match main/build.json" >&2
+    echo "  main:    $MAIN_JSON" >&2
+    echo "  release: $REL_JSON" >&2
+    echo "  An installed app downloads from release; a release that lags leaves every phone on its bundled copy." >&2
+    exit 1
+  fi
+  echo "== pushed $STAMP to main and release; now verify the served site: node tools/gate_build.js"
 else
   echo "== every gate passed and the build is stamped $STAMP; push skipped (--no-push)"
 fi
