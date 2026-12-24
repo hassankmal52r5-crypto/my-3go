@@ -1,0 +1,52 @@
+batch2 felt figures v1 - where each PNG goes
+==========================================
+Lectures: tech-13 (3 drawings), mri-01 (2), tech-08 (2). These are the last 7 drawings of the
+41-shape inventory. tech-13 also holds 3 real radiograph annotation layers and tech-10 holds only
+real radiographs; none of those is in this package and none was touched. tech-07 and tech-10 get
+zero generation: their blocks are tables, numbered lists, checklists and embedded photographs.
+
+Every final PNG is exactly 2x its viewBox. The drawing is scaled by ONE factor for both axes
+(never stretched) and centred, so the leftover from the aspect difference is an even, ink-free
+margin on both sides. Margins below are measured from the alpha channel of each file, in the
+2x frame's pixels.
+
+id          viewBox     generator size   final frame    ink-free margin (px per side)
+----------  ----------  ---------------  -----------    ------------------------------
+tech13-01   340x180     1672x941        680x360        left 11   right 11   top 55   bottom 55
+tech13-02   340x200     1672x941        680x400        left 17   right 17   top 12   bottom 12
+tech13-03   340x180     1672x941        680x360        left 11   right 11   top 31   bottom 32
+mri01-01    1200x640    1672x941        2400x1280      left 38   right 38   top 152  bottom 152
+mri01-02    1200x900    1448x1086       2400x1800      left 54   right 54   top 246  bottom 247
+tech08-01   470x240     1672x941        940x480        left 14   right 14   top 20   bottom 20
+tech08-02   420x236     1672x941        840x472        left 45   right 45   top 14   bottom 14
+
+viewBox ratio vs the closest ratio the generator offers:
+  tech13-01  1.889 -> 16:9  1.778   6.2%   OVER 3% - flagged
+  tech13-02  1.700 -> 16:9  1.778   4.4%   OVER 3% - flagged
+  tech13-03  1.889 -> 16:9  1.778   6.2%   OVER 3% - flagged
+  mri01-01  1.875 -> 16:9  1.778   5.5%   OVER 3% - flagged
+  mri01-02  1.333 -> 4:3  1.333   exact
+  tech08-01  1.958 -> 16:9  1.778   10.2%   OVER 3% - flagged
+  tech08-02  1.780 -> 16:9  1.778   0.1%
+
+The generator offers only 1:1 1:4 1:8 2:3 3:2 3:4 4:1 4:3 4:5 5:4 8:1 9:16 16:9 21:9. Five of the
+seven viewBox ratios have no close match, so they were generated at the nearest ratio and packaged
+with a single scale factor and padding - no figure is stretched, and the per-side margin above
+absorbs the difference. Same treatment already accepted for mri03-06 and mri03-09.
+
+what each drawing is:
+  tech13-01  tech-13  block 4 - the three planes through the skull: median sagittal, anthropological, auricular
+  tech13-02  tech-13  block 5 - skull profile: nasion, outer canthus, infraorbital margin, EAM centre, orbital-meatal line
+  tech13-03  tech-13  block 6 - rotation (midline off centre) vs tilt (interpupillary line not level)
+  mri01-01  mri-01  block 1 - protons in the body, protons in the scanner, spins aligned with B0
+  mri01-02  mri-01  block 2 - random spins with no field vs parallel (up) and anti-parallel (down) spins
+  tech08-01  tech-08  block 1 - point source vs focal spot, object and image, geometric unsharpness
+  tech08-02  tech-08  block 2 - the same cone with patient movement and a blurred image
+
+Colour plan: violet is the lead, amber the second, the rest from the lecture palette
+(dark slate, deep teal, pale slate, cream). No text is baked into any PNG - the labels stay
+real text in the lecture source, at their original positions, over the felt layer.
+
+Known note (accepted by the owner, do not 'fix'): on the navy background the dark slate rods read at low
+contrast - visible but soft. They are left exactly as generated: lightening them would make the rods
+outweigh the rest of the figure on the cream card, which is the primary background.

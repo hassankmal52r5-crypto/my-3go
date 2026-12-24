@@ -44,3 +44,41 @@ picture.
 
 No push, no release, no APK from a working session. The gates passing is the start of the
 conversation, not permission.
+
+## Packages that arrive but do not ship
+
+- `_archive/np-labels-2026-12-24/` — 68 np label layers, final cut (sha256 `7c3ebba7…`), with
+  `check_layer.py` and `gate_leader_path.py`. Waiting for its own install round. np figures run on
+  `svgfig` today and carry no label layer, so nothing is broken while it waits.
+- `_archive/ct05-felt-v2/` — ct-05 felt images v2 (sha256 `bf1c1891…`), ten figure cards, the four
+  frames that ran past their viewBox regenerated. Not part of 1.8.4.
+
+## A label layer's viewBox is the image's own pixel size
+
+The overlay shares the drawing's frame. `viewBox="0 0 W H"` must equal the image's real width and
+height, and the label coordinates are pixels in that frame. A viewBox with the same *ratio* but a
+different size is fine (the browser scales both together); a viewBox with a different **ratio**
+letterboxes the drawing inside the overlay and every label slides. Compare the ratio, not the size.
+
+- `_archive/mri03-felt-v2/` — mri-03 felt images v2 (sha256 `74a3e16f…`, 9 files @2x, margins in pixels). Not part of 1.8.4.
+
+## Open technical debt: inline colours on figure text
+
+`.figcap` (tech-05 and others) and some `svg.lblov text` carry their colour as an inline style, so the
+night theme can only win with `!important` (see `html[data-theme="night"] .figcap` in index.html).
+That override is temporary: move the colour to one CSS variable per theme and delete the `!important`
+rules. Until then, a later `!important` silently decides which colour wins, and nobody can read that
+off the file.
+
+## Every gate answers "can I see it?" before "is it clean?"
+
+A gate that counts zero because it found nothing to look at is a false assurance, and it reads exactly
+like a pass. The np layer package is the case that taught it: `figures.json` carried no leader points
+at all - the builder dropped them - so any leader-path gate would have reported zero and passed. Once
+the gate could see, 74 leaders showed up, 15 were wrong.
+
+So each gate states what it inspected: how many files it read, how many figures it found, how many
+elements it measured. `gate_glued` prints "0 of 79 lecture files scanned". `gate_contrast` prints the
+count it measured. A gate that cannot find its inputs fails by name instead of printing zero.
+
+- `_archive/batch2-felt-v2/` — tech-13 (3), mri-01 (2), tech-08 (2) felt cards (sha256 `5cb5cf01…`).

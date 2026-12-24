@@ -1,0 +1,36 @@
+mri-03 felt figures v1 - where each PNG goes
+============================================
+lec/mri-03.js holds 9 inline SVG drawings. Figures 3 and 4 are byte-identical in the source
+(same 3030-byte SVG, empty diff), so they share one drawing: mri03-04@2x.png carries the same
+artwork as mri03-03@2x.png, each packaged in its own frame.
+
+Every final PNG is exactly 2x its viewBox. The drawing is scaled by ONE factor for both axes
+(never stretched) and centred, so the leftover from the aspect difference is an even, ink-free
+margin on both sides. Margins below are measured from the alpha channel of each file, in the
+2x frame's pixels.
+
+id        viewBox    generator size / ratio   final frame   ink-free margin (px per side)
+--------  ---------  ----------------------   -----------   ------------------------------
+mri03-01   600x450   1448x1086 = 1.333      1200x900      left 30  right 33  top 190  bottom 204
+mri03-02   600x480   1402x1122 = 1.250      1200x960      left 79  right 67  top 178  bottom 146
+mri03-03   600x470   1402x1122 = 1.250      1200x940      left 55  right 42  top 110  bottom 113
+mri03-04   600x470   1402x1122 = 1.250      1200x940      left 55  right 42  top 110  bottom 113
+mri03-05   600x490   1402x1122 = 1.250      1200x980      left 59  right 44  top 185  bottom 204
+mri03-06   560x470   1402x1122 = 1.250      1120x940      left 67  right 35  top 76  bottom 64
+mri03-07   620x470   1448x1086 = 1.333      1240x940      left 115  right 77  top 70  bottom 81
+mri03-08   620x470   1448x1086 = 1.333      1240x940      left 85  right 69  top 86  bottom 74
+mri03-09   620x250   1916x821 = 2.334      1240x500      left 18  right 20  top 114  bottom 121
+
+viewBox ratio vs the closest ratio the generator offers:
+  mri03-01  1.333 -> 4:3   1.333   exact
+  mri03-02  1.250 -> 5:4   1.250   exact
+  mri03-03  1.277 -> 5:4   1.250   2.1%
+  mri03-04  1.277 -> 5:4   1.250   2.1%
+  mri03-05  1.224 -> 5:4   1.250   2.1%
+  mri03-06  1.191 -> 5:4   1.250   4.9%   OVER 3% - flagged, needs a decision
+  mri03-07  1.319 -> 4:3   1.333   1.1%
+  mri03-08  1.319 -> 4:3   1.333   1.1%
+  mri03-09  2.480 -> 21:9  2.333   6.3%   OVER 3% - flagged, needs a decision
+
+mri-03 also carries 9 real <img> photographs (radiographs, a dental photo). None is in this
+package and none was touched.

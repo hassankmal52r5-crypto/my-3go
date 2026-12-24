@@ -1,0 +1,32 @@
+ct-05 felt figures v2 - where each PNG goes
+===========================================
+lec/ct-05.js holds 11 inline SVG drawings: 10 sit inside <div class="svgfig"> (the figure
+cards the app draws as FIGDATA) and 1 (the 620x452, 4th SVG in the file) sits inside
+<div class="pic">, the picture lane, not a figure card.
+
+So: 10 figure-card PNGs under the ids the app already uses, plus 1 extra PNG for the .pic SVG.
+
+file                          id          frame @2x   lecture SVG viewBox   note
+felt/ct-05/ct05-01@2x.png     ct05-01     680x220     #1   340x110          figure card 1 of 10   frame unchanged
+felt/ct-05/ct05-02@2x.png     ct05-02     680x156     #2   340x78           figure card 2 of 10   frame unchanged
+felt/ct-05/ct05-03@2x.png     ct05-03     680x348     #3   340x174          figure card 3 of 10   FRAME FIXED (was 680x416)
+felt/ct-05/ct05-04@2x.png     ct05-04     680x320     #5   340x160          figure card 4 of 10   frame unchanged
+felt/ct-05/ct05-05@2x.png     ct05-05     680x192     #6   340x96           figure card 5 of 10   frame unchanged
+felt/ct-05/ct05-06@2x.png     ct05-06     680x184     #7   340x92           figure card 6 of 10   frame unchanged
+felt/ct-05/ct05-07@2x.png     ct05-07     680x336     #8   340x168          figure card 7 of 10   frame unchanged
+felt/ct-05/ct05-08@2x.png     ct05-08     680x300     #9   340x150          figure card 8 of 10   FRAME FIXED (was 680x328)
+felt/ct-05/ct05-09@2x.png     ct05-09     680x356     #10  340x178          figure card 9 of 10   FRAME FIXED (was 680x380)
+felt/ct-05/ct05-10@2x.png     ct05-10     680x180     #11  340x90           figure card 10 of 10  FRAME FIXED (was 680x216)
+felt/ct-05/ct05-pic1@2x.png   ct05-pic1   1240x904    #4   620x452          NOT a figure card: the SVG inside a .pic block
+
+Every PNG is RGBA, transparent, drawing only, exactly 2x its frame, no text baked in.
+
+What the felt-pass has to do for the four FIXED frames
+------------------------------------------------------
+The four new frames are exactly 2x the lecture viewBox, so the label layer must be
+re-recorded for those four ids against the new vb:
+  ct05-03  vb 340x208 -> 340x174
+  ct05-08  vb 340x164 -> 340x150
+  ct05-09  vb 340x190 -> 340x178
+  ct05-10  vb 340x108 -> 340x90
+The other six ids keep their frame, so their labels and figures.json entries are unchanged.

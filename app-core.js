@@ -581,6 +581,10 @@ function blockHtml(b,sid,i){
  const ar=arList.join(" ");
  const open='<div class="blk" data-bid="'+sid+'-'+i+'">';
  if(!ar.trim())return open+en+"</div>";
+ /* A figure block carries no Arabic prose of its own: what sat in its "ar" field was an explanation
+    of the drawing that the source never had. He asked for it to go, not to be moved, so nothing is
+    printed under a figure but the figure and its caption. */
+ if(/class="pic"/.test(en))return open+en+"</div>";
  try{
   const box=document.createElement("div");box.innerHTML=en;
   let kids=[].slice.call(box.childNodes);

@@ -1220,8 +1220,42 @@ table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar,#vfull .lbl-ar{display:none!important
    back on every lecture at once. */
 .cap-ar{display:none!important;direction:rtl}
 .show-ar .cap-ar{display:none!important}
-.figcap .cap-ar{display:none!important}.show-ar .figcap .cap-en{display:block}.show-ar .figcap .cap-ar{display:none!important}
-/* Arabic prose can also arrive as a plain paragraph outside any block, from a lecture's own picsFor
+/* A figure's caption is a pair: the source caption in English, its own Arabic translation under it,
+   in both modes. A drawing carries no explanation of its own: the source caption is all a figure
+   gets, and nothing is invented under it. */
+.figcap .cap-ar{display:block!important;direction:rtl;text-align:right;margin-top:6px;padding-top:6px;border-top:1px solid rgba(148,163,184,.35)}
+.show-ar .figcap .cap-en{display:block}
+html[data-theme="night"] html[data-theme="night"] html[data-theme="day"] html[data-theme="day"] /* A label layer carries its own ink from the drawing. On the night card that ink is dark on dark:
+   the numbers and names under a figure were unreadable in tech-05. Same treatment as the ct
+   layers - cream fill with a dark halo - applied to every label layer. */
+html[data-theme="night"] svg.lblov text{fill:#f0e8dc!important;stroke:#241a3a;stroke-width:1.2px;vector-effect:non-scaling-stroke;paint-order:stroke fill}
+/* A figure caption carries its own colour as an inline style on the figcap (tech-05 sets
+   #1f2937), which no stylesheet rule can beat without !important - so the legend under the
+   figure was near-black on the night card. Cream in night, for every caption. */
+html[data-theme="night"] .figcap{color:#ece6f7!important}
+html[data-theme="night"] .figcap .cap-ar{color:#d9d2ea!important}
+/* A numbered key inside a caption carries color:#1f2937 inline on each <span>, so the caption
+   rule above cannot reach it: tech-10's whole legend was 1.03:1 in night. Every colour inside a
+   caption becomes the caption colour in night. */
+html[data-theme="night"] .figcap *{color:#ece6f7!important}
+/* The brand purple used as an inline label colour (#3730a3) is 1.5:1 on the night card.
+   Same family as the caption debt: inline colours that the theme cannot reach. */
+html[data-theme="night"] #app [style*="color:#3730a3"],html[data-theme="night"] #app [style*="color: #3730a3"]{color:#c4b5fd!important}
+html[data-theme="night"] #app [style*="color:#1f2937"],html[data-theme="night"] #app [style*="color: #1f2937"]{color:#ece6f7!important}
+html[data-theme="night"] #app [style*="color:#4b5563"],html[data-theme="night"] #app [style*="color: #4b5563"]{color:#d9d2ea!important}
+/* A figure credit line at 10px in #7b8794: 3.6:1 in day, 4.11:1 at night, both under the line. */
+html[data-theme="day"] #app [style*="#7b8794"]{color:#556069!important}
+html[data-theme="night"] #app [style*="#7b8794"]{color:#b6c0cd!important}
+/* the schedule line inside the cumulative review bubble: small, muted, and it wraps */
+
+html[data-theme="night"] .cr-when{color:#b6b0cc}
+/* Contrast, measured: the language knob took the subject colour behind near-black text (2.1:1 on
+   the amber subject). White disc, dark glyph, on every subject. And .jitem kept its day
+   background #faf5ff in night, so a joke block was a white patch with pale text on it. */
+.langbtn .knob,.langbtn.on .knob{background:#fff;color:#160f2e}
+html[data-theme="night"] .jitem{background:#221a44;border-color:#3b2f6e}
+html[data-theme="night"] .stepbox,html[data-theme="night"] .badge.on{background:#221a44;border-color:#3b2f6e}
+html[data-theme="day"] /* Arabic prose can also arrive as a plain paragraph outside any block, from a lecture's own picsFor
    shim. It carries .ar-prose and follows the same switch: hidden while the switch is on English,
    shown in Arabic mode exactly where it already sat. */
 .ar-prose{display:none}
@@ -1720,7 +1754,7 @@ var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</scrip
 })();</script>
 <header id="hdr"></header>
 <div class="wrap" id="app"></div>
-<script src="app-core.js?v=42"></script>
+<script src="app-core.js?v=45"></script>
 <script src="app-features.js?v=16"></script>
 <script src="examnet.js?v=1" defer></script>
 <script src="bossdef.js?v=5"></script>
@@ -4879,9 +4913,9 @@ html[data-theme="night"] body #hallov .hallgrp{
 </body>
 </html>
 
-<script src="figs2.js?v=78" defer></script><script type="text/plain" data-later="extra.js?v=76"></script><script src="tables.js?v=9" defer></script><script src="tapfig.js?v=9" defer></script><script src="tap.js?v=1" defer></script><script src="figload.js?v=5" defer></script><script src="figgen.js?v=1" defer></script><script type="text/plain" data-later="notes-unified.js?v=35"></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=1" defer></script><script src="figcaps.js?v=1" defer></script><script type="text/plain" data-later="export-progress.js?v=2"></script><script src="planfix.js?v=7" defer></script><script type="text/plain" data-later="planv5.js?v=3"></script><script src="gate.js?v=3" defer></script>
-<script src="tapadv.js?v=2" defer></script><script src="review.js?v=26" defer></script>
-<script src="cumul.js?v=14" defer></script>
+<script src="figs2.js?v=78" defer></script><script type="text/plain" data-later="extra.js?v=76"></script><script src="tables.js?v=9" defer></script><script src="tapfig.js?v=9" defer></script><script src="tap.js?v=1" defer></script><script src="figload.js?v=6" defer></script><script src="figgen.js?v=1" defer></script><script type="text/plain" data-later="notes-unified.js?v=35"></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=1" defer></script><script src="figcaps.js?v=1" defer></script><script type="text/plain" data-later="export-progress.js?v=2"></script><script src="planfix.js?v=7" defer></script><script type="text/plain" data-later="planv5.js?v=3"></script><script src="gate.js?v=3" defer></script>
+<script src="tapadv.js?v=2" defer></script><script src="review.js?v=27" defer></script>
+<script src="cumul.js?v=15" defer></script>
 <script src="newmodes.js?v=3" defer></script>
 <script src="rival-lines.js?v=2" defer></script><script src="rival.js?v=22" defer></script>
 <script src="autopsy.js?v=101" defer></script>

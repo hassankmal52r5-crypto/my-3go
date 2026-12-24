@@ -1,0 +1,24 @@
+tech-13 felt figures v1 - where each PNG goes
+=============================================
+
+Every final PNG is exactly 2x its viewBox, scaled by ONE factor for both axes and centred;
+margins are measured from the alpha channel in the 2x frame pixels.
+
+id          viewBox     generator size   final frame    ink-free margin (px per side)
+----------  ----------  ---------------  -----------    ------------------------------
+tech13-01   340x180     1672x941        680x360        left 11   right 11   top 55   bottom 55
+tech13-02   340x200     1672x941        680x400        left 17   right 17   top 12   bottom 12
+tech13-03   340x180     1672x941        680x360        left 11   right 11   top 31   bottom 32
+
+  tech13-01  1.889 -> 16:9  1.778   6.2%   OVER 3% - flagged
+      block 4 - the three planes through the skull: median sagittal, anthropological, auricular
+  tech13-02  1.700 -> 16:9  1.778   4.4%   OVER 3% - flagged
+      block 5 - skull profile: nasion, outer canthus, infraorbital margin, EAM centre, orbital-meatal line
+  tech13-03  1.889 -> 16:9  1.778   6.2%   OVER 3% - flagged
+      block 6 - rotation (midline off centre) vs tilt (interpupillary line not level)
+
+No text in the PNG. Labels stay real text in the lecture source at their original positions.
+
+Known note (accepted by the owner, do not 'fix'): on the navy background the dark slate rods read at low
+contrast - visible but soft. They are left exactly as generated: lightening them would make the rods
+outweigh the rest of the figure on the cream card, which is the primary background.

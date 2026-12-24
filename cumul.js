@@ -73,6 +73,8 @@
 
   function dayKey(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function today() { return dayKey(new Date()); }
+  /* One offer a day per subject, and never for fewer than this many due questions. */
+  var OFFER_KEY = "m3go.cr.offer", OFFER_MIN = 5;
 
   /* ---------- what is due: the app's own two records, read the way the lab reads them ----------
      Two records already hold what he answered and what he got wrong, both written by the app when
@@ -218,11 +220,11 @@
        subject screen by itself, and it can be put down without answering a thing - the scrim, the X,
        the phone's back, or a drag down on the handle - and then the sitting waits, exactly as it was,
        for the next time he opens that subject. */
-    "#crScrim{position:fixed;inset:0;z-index:2147483200;background:rgba(30,27,75,.62);display:flex;align-items:flex-end;justify-content:center;",
+    "#crScrim{position:fixed;inset:0;z-index:2147483200;background:rgba(30,27,75,.62);display:flex;align-items:center;justify-content:center;padding:16px;",
     "font-family:system-ui,-apple-system,'Segoe UI',sans-serif;direction:rtl;opacity:0;transition:opacity .18s ease}",
     "#crScrim.on{opacity:1}",
-    "#crScrim .cr-wrap{width:100%;max-width:520px;max-height:92vh;display:flex;flex-direction:column;background-color:#faf8ff;",
-    "border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 -12px 44px rgba(10,4,32,.40);transform:translateY(18px);transition:transform .2s ease}",
+    "#crScrim .cr-wrap{width:100%;max-width:380px;max-height:86vh;display:flex;flex-direction:column;background-color:#faf8ff;",
+    "border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(10,4,32,.45);transform:scale(.96);transition:transform .2s ease}",
     "#crScrim.on .cr-wrap{transform:none}",
     "#crScrim .cr-grab{flex:none;padding:9px 0 4px;display:flex;justify-content:center;touch-action:none;cursor:grab}",
     "#crScrim .cr-grab i{display:block;width:38px;height:4px;border-radius:99px;background:#d9d2ee}",
@@ -333,7 +335,8 @@
     return '<div class="cr-top cr-sheet"><div class="cr-row">' +
       '<button class="cr-x" aria-label="إيقاف مؤقت">✕</button>' +
       '<div><div class="cr-h1">مراجعة تراكمية · ' + esc(s.title || "") + '</div>' +
-      '<div class="cr-h2">' + (s.done ? "خلصت الجلسة · " + n + " سؤال" : "سؤال " + pos + " من " + n) + '</div></div>' +
+      '<div class="cr-h2">' + (s.done ? "خلصت الجلسة · " + n + " سؤال" : "سؤال " + pos + " من " + n) + '</div>' +
+      '<div class="cr-h2 cr-when">المراجعة بتفتح مرة واحدة في اليوم، ولما يكون فيه ' + OFFER_MIN + ' أسئلة مستحقة أو أكتر. السؤال بيرجع بعد يوم، أو يومين، أو ٤، أو ٨، أو ١٦ — حسب مستواه. والغلط بيرجّعه بكرة.</div></div>' +
       '<div class="cr-meta" id="crTime">' + mmss(s.sec) + '</div>' +
       '</div><div class="cr-bar"><i style="width:' + p + '%"></i></div></div>';
   }
@@ -700,6 +703,14 @@
     var st;
     try { st = reviewState(subj); } catch (e) { return; }
     if (!st.has) return;
+    /* His complaint: it came up every time he opened the subject, four to six times a day. Two rules
+       now: a sitting he left half way is offered once on the next day, and fresh questions are only
+       offered when there are enough of them to be worth a sitting. Everything below the line still
+       shows on the card as a count - it just does not open by itself. */
+    var seen = jget(OFFER_KEY, {}) || {};
+    if (seen[subj] === today()) return;
+    if (!st.paused && st.n < OFFER_MIN) return;
+    seen[subj] = today(); jset(OFFER_KEY, seen);
     offerFor = subj;
     var mine = ++pending, tries = 0;
     (function attempt() {

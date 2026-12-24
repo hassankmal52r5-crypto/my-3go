@@ -1,0 +1,21 @@
+tech-08 felt figures v1 - where each PNG goes
+=============================================
+
+Every final PNG is exactly 2x its viewBox, scaled by ONE factor for both axes and centred;
+margins are measured from the alpha channel in the 2x frame pixels.
+
+id          viewBox     generator size   final frame    ink-free margin (px per side)
+----------  ----------  ---------------  -----------    ------------------------------
+tech08-01   470x240     1672x941        940x480        left 14   right 14   top 20   bottom 20
+tech08-02   420x236     1672x941        840x472        left 45   right 45   top 14   bottom 14
+
+  tech08-01  1.958 -> 16:9  1.778   10.2%   OVER 3% - flagged
+      block 1 - point source vs focal spot, object and image, geometric unsharpness
+  tech08-02  1.780 -> 16:9  1.778   0.1%
+      block 2 - the same cone with patient movement and a blurred image
+
+No text in the PNG. Labels stay real text in the lecture source at their original positions.
+
+Known note (accepted by the owner, do not 'fix'): on the navy background the dark slate rods read at low
+contrast - visible but soft. They are left exactly as generated: lightening them would make the rods
+outweigh the rest of the figure on the cream card, which is the primary background.

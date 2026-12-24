@@ -1,0 +1,21 @@
+mri-01 felt figures v1 - where each PNG goes
+============================================
+
+Every final PNG is exactly 2x its viewBox, scaled by ONE factor for both axes and centred;
+margins are measured from the alpha channel in the 2x frame pixels.
+
+id          viewBox     generator size   final frame    ink-free margin (px per side)
+----------  ----------  ---------------  -----------    ------------------------------
+mri01-01    1200x640    1672x941        2400x1280      left 38   right 38   top 152  bottom 152
+mri01-02    1200x900    1448x1086       2400x1800      left 54   right 54   top 246  bottom 247
+
+  mri01-01  1.875 -> 16:9  1.778   5.5%   OVER 3% - flagged
+      block 1 - protons in the body, protons in the scanner, spins aligned with B0
+  mri01-02  1.333 -> 4:3  1.333   exact
+      block 2 - random spins with no field vs parallel (up) and anti-parallel (down) spins
+
+No text in the PNG. Labels stay real text in the lecture source at their original positions.
+
+Known note (accepted by the owner, do not 'fix'): on the navy background the dark slate rods read at low
+contrast - visible but soft. They are left exactly as generated: lightening them would make the rods
+outweigh the rest of the figure on the cream card, which is the primary background.

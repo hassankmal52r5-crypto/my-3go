@@ -8,8 +8,8 @@
   "sha256": "b0230c933017f337e5fbeeb4d5940ff8983eddf70d5e9774f56f242ba20aa3fe"
  },
  "app-core.js": {
-  "v": "42",
-  "sha256": "c9af2a20726bd832cff587b9070ed818f37620536d09690ee4e4e9be02bf01d6"
+  "v": "45",
+  "sha256": "52721b10bdfc247d913c0f6a8ed4f7d0d2ad57b35ce4449ad14f1025765434ef"
  },
  "app-features.js": {
   "v": "16",
@@ -28,8 +28,8 @@
   "sha256": "1cf5da685d9c60dc99215036203262316893a67eb0d58ca23468c40f57dceeb5"
  },
  "cumul.js": {
-  "v": "14",
-  "sha256": "ce2c1c14ea796099b5a2e4754bdd3fc4a050a83c1d3ddaa279e83d1e5d9f7956"
+  "v": "15",
+  "sha256": "dcf9889c4f7668f3979ddbf215926d3da180737920d13a4836a5ad44028c1601"
  },
  "examnet.js": {
   "v": "1",
@@ -52,8 +52,8 @@
   "sha256": "00eee1ef8220901bd4afa29fb6bd5fd6cb9e6fa0e5cb778b6de50260b7cb9697"
  },
  "figload.js": {
-  "v": "5",
-  "sha256": "eee79893bea822decb3413c89c37f466dda9ef7f75bc78fd3ca31db8af2a29b1"
+  "v": "6",
+  "sha256": "682d05a3ab5193eb673320faf31b058b7ae8f08cec51b2e9dd8f1f79619fe8c4"
  },
  "figs.js": {
   "v": "2",
@@ -88,8 +88,8 @@
   "sha256": "93d8c7a269d88c51243e3ce7583fd5d0061de1e4f060ddc23c50de1d0adc28f6"
  },
  "review.js": {
-  "v": "26",
-  "sha256": "1968f0f2f2c2303de232e4ec115dcaa9180b8b9048d81063e5085aca5437b3ac"
+  "v": "27",
+  "sha256": "87cfb9e8211f872edc5b8235cdd77f9c16a967c61c7720b8a4d56c99c88277fe"
  },
  "rival-lines.js": {
   "v": "2",
