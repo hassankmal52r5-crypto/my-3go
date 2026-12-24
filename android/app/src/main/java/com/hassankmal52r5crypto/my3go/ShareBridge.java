@@ -46,7 +46,7 @@ public final class ShareBridge {
         try {
             activity.runOnUiThread(new Runnable() {
                 @Override public void run() {
-                    try { activity.startOk(); } catch (Throwable ignored) {}
+                    try { if (activity instanceof MainActivity) ((MainActivity) activity).startOk(); } catch (Throwable ignored) {}
                 }
             });
         } catch (Throwable ignored) {}
