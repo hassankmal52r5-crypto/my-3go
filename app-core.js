@@ -4,7 +4,9 @@
    the inline block it came from ran. */
 
 window.__PLAN_OFF=true; /* no study plan in this app any more */
-const LECTURES = {"ct": ["Introduction to CT physics", "CT generations", "CT components: operation 1", "CT components: operation 2", "CT components: operation 3", "Image processing and display 1", "Image processing and display 2", "Image quality 1", "Image quality 2", "Radiation protection practices", "Advanced CT 1", "Advanced CT scanning 2"], "bio": ["Introduction to Radiobiology", "Cell Theory", "Cell Cycle", "DNA Replication", "Transcription", "Biological effects of Ionizing Radiation", "Biological effects of Ionizing Radiation 2", "The Radiobiology of Radiation Therapy", "Radiological concepts (LET, RBE, OER)", "Total Body Irradiation", "Pre-Natal Development", "Pregnancy and Medical Radiation", "Bio dosimetry", "Physician and Hospital Responses to Radiological Incidents"], "photo": ["Introduction and historical background", "X-ray films", "Intensifying screens", "Cassettes", "Processing chemistry 1", "Processing chemistry 2", "Processing chemistry 3", "Automatic processors 1", "Automatic processors 2", "Darkroom", "Image artifacts 1", "Image artifacts 2"], "np": ["Introduction to Nuclear Physics", "Types of radioactive decay", "Calculation of radiation dose", "Mathematics of decay law", "Production of radioisotopes", "Production of radioisotopes (cyclotron)", "Nuclear medicine general concepts", "Nuclear medicine imaging systems", "SPECT", "PET", "Radiation physics and dosimetry (safety)", "Radiation protection in nuclear medicine"], "tech": ["Introduction and course contents", "X-ray equipment features", "Intraoral radiographs", "Paralleling technique", "Abdomen technique", "Abdomen projections and pathology", "Introduction to image review", "Approach to diagnostic imaging", "Image artifacts", "Chest anatomy", "Chest anatomy and technique", "Chest general review", "Skull anatomy", "Skull positioning 1", "Paranasal sinuses and temporal bones", "Skull positioning 2", "Vertebral column anatomy", "Vertebral column techniques 1", "Vertebral column techniques 2"]};
+const LECTURES = {}; /* filled from lec/manifest.js at boot, below. A hand-written copy stood here
+   and drifted from the manifest (bio carried 3 titles against 5, mri none against 2), so the list
+   is the manifest's alone now: one source, read once. */
 const DATA = {}; /* filled from lec/*.js by lec/apply.js, listed by lec/manifest.js */
 /* Labels only. The lecture titles are the manifest's: one source, read at boot into this same
    object. A second hand-written copy here drifted (bio 3 titles against 5, mri none against 2). */
@@ -28,6 +30,9 @@ function applyManifest(m){
  for(var q2=0;q2<LS.length;q2++){var Lq=LS[q2];if(!Lq||!Lq.subj)continue;if(!LECTURES[Lq.subj])LECTURES[Lq.subj]=[];
   LECTURES[Lq.subj].push(String(Lq.title||Lq.id).trim()||Lq.id);}
  for(var q3=0;q3<m.subjects.length;q3++)SUBJECTS[m.subjects[q3].key].titles=LECTURES[m.subjects[q3].key].slice();
+ /* A subject the page knows but the manifest does not still gets a list, empty: without it the plan
+    screen reads LECTURES[k].length on a key that no longer has a hand-written copy to fall back on. */
+ Object.keys(SUBJECTS).forEach(function(k){if(!LECTURES[k])LECTURES[k]=[]});
  function fill(n){var a=[],i=0;for(;i<(n||0);i++)a.push({});return a}
  for(var k=0;k<m.subjects.length;k++)BY[m.subjects[k].key]=m.subjects[k];
  for(var j=0;j<LS.length;j++){var x=LS[j];if(DATA[x.id])continue;var sj=BY[x.subj]||{};
