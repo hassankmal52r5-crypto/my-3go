@@ -85,8 +85,16 @@ def main():
         print('  %-6s %3d page(s)%s' % (lid, n, '' if not new else '  NEW: ' + ','.join(new)))
     # counted from the manifest, not from a number written here: the old 54 was a stale total and
     # printed 40 where the truth was 41
+    # A manifest that has lost its shape is worse than a stale number: on 2026-12-24 a rewrite took
+    # lec/manifest.js from 2170 lines to 66 and every count still "matched". Anything under 1000
+    # lines is a truncated file, not a manifest, so it fails here before any count is compared.
+    _man_src = open('lec/manifest.js', encoding='utf-8').read()
+    _man_lines = _man_src.count('\n') + 1
+    if _man_lines < 1000:
+        sys.exit('gate_lectures: lec/manifest.js is %d lines - a truncated manifest, not a count '
+                 'problem. Restore it before shipping.' % _man_lines)
     try:
-        _man = re.search(r'window\.__LEC_MANIFEST=(\{.*\});?\s*$', open('lec/manifest.js', encoding='utf-8').read(), re.S)
+        _man = re.search(r'window\.__LEC_MANIFEST=(\{.*\});?\s*$', _man_src, re.S)
         if not _man:
             sys.exit('gate_lectures: could not read window.__LEC_MANIFEST from lec/manifest.js')
         _n = len(json.loads(_man.group(1)).get('lectures', []))

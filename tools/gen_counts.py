@@ -39,10 +39,10 @@ def main():
     man = open(MAN, encoding="utf-8").read()
     drift, done = [], 0
     i = man.index("{")
-    body = json.loads(man[i:man.rindex("}") + 1])
-    out = json.dumps(body, ensure_ascii=False, indent=0, separators=(",", ":"))
-    # rebuild each lecture entry as a compact one-line object with the counted fields
-    new_man = man
+    j = man.rindex("}")
+    body = json.loads(man[i:j + 1])
+    # every lecture entry is updated in the parsed object; the file is written back below in its
+    # own pretty-printed shape, so nothing outside the counted fields moves.
     for lec in body.get("lectures", []):
         f = lec.get("file")
         if not f or not os.path.exists(f):
@@ -62,18 +62,30 @@ def main():
             return 1
         print("counts match the files (%d lectures)" % done)
         return 0
-    # write back: one line per lecture object, keys in the original order plus the counted four
-    lines = []
-    head = man[:i]
-    for lec in body.get("lectures", []):
-        lines.append(json.dumps(lec, ensure_ascii=False, separators=(",", ":")))
-    body2 = dict(body)
-    body2["lectures"] = None
-    # keep everything but the lecture list as it was, only the list is rewritten
-    rest = json.dumps({k: v for k, v in body.items() if k != "lectures"},
-                      ensure_ascii=False, separators=(",", ":"))
-    out = rest[:-1] + ',"lectures":[\n' + ",\n".join(lines) + "\n]}"
-    open(MAN, "w", encoding="utf-8").write(head + out)
+    # Write back in the file's own shape: the manifest is a pretty-printed object and json.dumps
+    # with indent=1 reproduces it byte for byte, so the counts change and nothing else moves.
+    # A tool that reformats the manifest can silently drop the part it did not mean to touch: on
+    # 2026-12-24 an earlier version of this script rewrote it compact, 2170 lines to 66, and took
+    # the subjects, titles and packs with it. The guards below make that impossible to ship.
+    head, tail = man[:i], man[j + 1:]
+    out = head + json.dumps(body, ensure_ascii=False, indent=1) + tail
+    old_lines = man.count("\n") + 1
+    new_lines = out.count("\n") + 1
+    if new_lines < old_lines * 0.5:
+        print("REFUSING TO WRITE: %s would go from %d lines to %d - the rewrite is dropping "
+              "structure, not just counts." % (MAN, old_lines, new_lines))
+        print("the file is unchanged")
+        return 1
+    tmp = MAN + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write(out)
+    written = open(tmp, encoding="utf-8").read()
+    back = json.loads(written[written.index("{"):written.rindex("}") + 1])
+    if back != body:
+        os.unlink(tmp)
+        print("REFUSING TO WRITE: the rewritten manifest does not read back as the object it was built from")
+        return 1
+    os.replace(tmp, MAN)
     print("counts written for %d lectures" % done)
     if drift:
         print("was drifted:\n" + "\n".join(drift))
