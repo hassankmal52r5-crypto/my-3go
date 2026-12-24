@@ -1180,6 +1180,11 @@ table.artbl th:first-child,table.artbl td:first-child{min-width:5.4em;overflow-w
 /* a card that ships a separate drawing per language: one shown at a time, same toggle */
 .fig-ar{display:none}.show-ar .fig-en{display:none}.show-ar .fig-ar{display:block}
 .blk .arb:empty{display:none}.show-ar .lblov .lbl-en{display:none}.show-ar .lblov .lbl-ar{display:inline}
+/* The switch replaces, it does not add: a block whose Arabic box stands for its English prose
+   hides that English in Arabic mode, so the card reads in one language. The English stays in the
+   card for English mode - the markup is unchanged, only what is shown. blockHtml marks the
+   paragraphs it gave an Arabic box to, and marks nothing it did not. */
+.show-ar .blk [data-arp]{display:none!important}
 /* Figures and tables never translate. Their Arabic labels stay in the content, unshown: the Arabic
    that still displays is prose only - the section title, the explanation block and the figcap. */
 table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar,#vfull .lbl-ar{display:none!important}
@@ -1214,6 +1219,14 @@ table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar,#vfull .lbl-ar{display:none!important
    whatever wrapper its cells carry, and the figure overlays keep their Arabic. */
 .show-ar table .lblov .lbl-en{display:inline!important}
 .show-ar table .lblov .lbl-ar{display:none!important}
+/* A figure whose function is a table - rows of quantity, formula and unit in cells, the way
+   bio3_dose draws them - is a table, and a table is English in both states, exactly like the
+   <table> elements above. Its label layer carries tblfig, keeps its English labels in both
+   states, and its Arabic stays in the data unshown. Ordinary figures are not touched: their
+   Arabic still replaces their English with the switch. tools/gate_tblfig.js holds the list at 0. */
+.lblov.tblfig .lbl-ar{display:none!important}
+.show-ar .lblov.tblfig .lbl-en{display:inline!important}
+.show-ar .lblov.tblfig .lbl-ar{display:none!important}
 /* A figure's caption is English only: the Arabic of the same slide already shows once, in the
    block's own box (the "ar" key), so printing it again under the drawing says the same thing twice.
    Hidden here rather than deleted from the data: delete this one rule and the Arabic captions come
@@ -1754,7 +1767,7 @@ var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</scrip
 })();</script>
 <header id="hdr"></header>
 <div class="wrap" id="app"></div>
-<script src="app-core.js?v=45"></script>
+<script src="app-core.js?v=46"></script>
 <script src="app-features.js?v=16"></script>
 <script src="examnet.js?v=1" defer></script>
 <script src="bossdef.js?v=5"></script>

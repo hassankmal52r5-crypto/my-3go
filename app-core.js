@@ -644,6 +644,10 @@ function blockHtml(b,sid,i){
    for(let k=0;k<arList.length;k++){
     if(!String(arList[k]||"").trim())continue;
     const holder=document.createElement("div");holder.className="arb";holder.innerHTML=arList[k];
+    /* the English paragraph this piece replaces is marked, so Arabic mode hides it. The mark is a
+       data attribute, not a class: a class would rename the element in every gate report that
+       identifies a finding by its tag and classes, and the same defect would read as a new one. */
+    kids[paras[k]].setAttribute("data-arp","");
     const after=placed[k]?placed[k].nextSibling:kids[paras[k]].nextSibling;
     if(after)box.insertBefore(holder,after); else box.appendChild(holder);
     placed[k]=holder;
@@ -669,6 +673,10 @@ function blockHtml(b,sid,i){
    for(let g=0;g<group.length;g++){ if(at)box.insertBefore(group[g],at); else box.appendChild(group[g]); }
    return open+box.innerHTML+"</div>";
   }
+  /* The one Arabic box stands for the block's English prose, so Arabic mode hides that prose
+     instead of printing both languages one under the other. Only the paragraphs it was given
+     are marked: a heading, a caption line or a figure is left alone. */
+  for(let g=0;g<anchorList.length;g++){ kids[anchorList[g]].setAttribute("data-arp",""); }
   const after=kids[anchor].nextSibling;
   for(let g=0;g<group.length;g++){ if(after)box.insertBefore(group[g],after); else box.appendChild(group[g]); }
   return open+box.innerHTML+"</div>";

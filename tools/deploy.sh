@@ -117,6 +117,11 @@ gate "node tools/gate_stamp.js" node tools/gate_stamp.js --expect "$STAMP"
 # without it exiting 0.
 gate "node tools/gate_render_check.js" node tools/gate_render_check.js
 
+# 3c2. a figure whose function is a table is English in both language states, the same rule every
+#      <table> follows. Measured in a browser on the real card: the listed figures keep their English
+#      labels and show no Arabic label with the switch off and with it on. Nothing publishes otherwise.
+gate "python3 tools/gate_tblfig.py" python3 tools/gate_tblfig.py
+
 # 3d. the full gate: every lecture opens in both themes, the counts, every reachable screen, no
 #     console exception, and the stamp reads what the server serves. Nothing publishes without it.
 gate "python3 tools/gate_full.py" python3 tools/gate_full.py --dir .

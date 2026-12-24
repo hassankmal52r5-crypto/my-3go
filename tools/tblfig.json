@@ -1,0 +1,11 @@
+{
+ "_note": "Figures whose function is a table: rows of quantity / formula / unit in cells, the way a <table> reads. They are English in both language states, like every <table> in the app. A figure listed here must carry the tblfig class on its <svg class=\"lblov\"> and must show no Arabic label in either state. tools/gate_tblfig.py proves it in a real browser; add a figure here only when its function is a table, not a diagram, chart, flowchart or labelled radiograph.",
+ "figures": [
+  {
+   "id": "bio3_dose.webp",
+   "lec": "bio3",
+   "file": "lec/bio-03.js",
+   "why": "three rows, each a quantity with its formula and its unit in a cell"
+  }
+ ]
+}

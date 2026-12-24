@@ -1,5 +1,5 @@
 window.__LEC_MANIFEST={
- "build": "2026-12-24T1225",
+ "build": "2026-12-24T1255",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -485,8 +485,8 @@ window.__LEC_MANIFEST={
    "secs": 8,
    "quiz": 15,
    "recall": 8,
-   "bytes": 88044,
-   "h": "45395d",
+   "bytes": 88051,
+   "h": "e1e4c6",
    "packs": [
     "figs_felt_flat.js",
     "figs_felt_svg.js",
