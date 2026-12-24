@@ -4910,6 +4910,22 @@ html[data-theme="night"] body #hallov .hallgrp{
     var(--m3-halo)!important;
 }
 </style>
+<style id="rvbubble">
+/* The post-lecture review is the same bubble as the cumulative review and the profile sheet:
+   one piece of felt in the middle of the screen, not a full-height sheet. Same numbers on both
+   (max-width 380, max-height 86vh, radius 22, the same scrim), so the two read as one surface. */
+#rvScrim{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:16px!important;background:rgba(30,27,75,.62)!important;
+}
+html[data-theme="night"] #rvScrim{background:rgba(3,2,10,.74)!important}
+#rvScrim .rv-sheet{
+  width:100%!important;max-width:380px!important;max-height:86vh!important;
+  border-radius:22px!important;overflow:hidden!important;
+}
+#rvScrim .rv-body{overflow:auto!important;-webkit-overflow-scrolling:touch}
+html[data-theme="day"] #rvScrim .rv-sheet,html[data-theme="night"] #rvScrim .rv-sheet,#rvScrim .rv-sheet{border-radius:22px!important}
+</style>
 </body>
 </html>
 
