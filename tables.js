@@ -642,13 +642,6 @@
       var d = document.createElement('div');
       d.className = 'tblsw';
       if (t.parentNode) { t.parentNode.insertBefore(d, t); d.appendChild(t); }
-      /* the figure's zoom chip is anchored to the nearest positioned box, which is the .pic around
-         the figure. A .pic that holds a table is marked, and the chip is hidden there: the table
-         fits the card and scrolls in its own box, so there is nothing to zoom into. */
-      var fig = t.closest ? t.closest('.svgfig') : null;
-      if (fig) fig.classList.add('fig-hastbl');
-      var host = (t.closest && t.closest('.pic')) || null;
-      if (host) host.classList.add('pic-hastbl');
     }
   }
   setInterval(wrapTables, 250);

@@ -100,8 +100,8 @@
   "sha256": "65f7d11ee73a67bb6556871d57acf6f05ab5f54718dd4492fe4f5b14ea90563b"
  },
  "tables.js": {
-  "v": "12",
-  "sha256": "f84ebfd8b56e91cede458bab9f42fee07f581109c4762e558805c7bb046249c3"
+  "v": "13",
+  "sha256": "ed370121707b2d6d0e3e465805edbb2f6ad6b44fd4bce38cc8c24b5d52df537c"
  },
  "tap.js": {
   "v": "1",

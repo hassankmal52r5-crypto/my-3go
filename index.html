@@ -1173,10 +1173,9 @@ table.artbl th,table.tbl th,table.artbl td,table.tbl td{white-space:normal!impor
 table.artbl th,table.tbl th{font-size:10px!important;line-height:1.25!important;padding-left:3px!important;padding-right:3px!important}
 .tblsw{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-radius:14px;max-width:100%;scrollbar-width:none}
 .tblsw::-webkit-scrollbar{display:none}
-/* the zoom chip opens the figure in the svg viewer. On a figure whose content is a table there is
-   nothing to zoom into and the chip sits over the header cells, so it is not shown there; the chip
-   is re-added every 1.5s by __svgZoom, so hiding it is a css rule, not a one-off removal. */
-.svgfig.fig-hastbl .vexp,.pic.pic-hastbl .vexp{display:none!important}
+/* the zoom chip is not shown on any figure: the reader can read everything without it, and on a
+   figure it sat over the content. __svgZoom re-adds the chip every 1.5s, so this stays a css rule. */
+.svgfig .vexp,.pic .vexp{display:none!important}
 /* a label column is a label, not a place to break a word: auto layout was squeezing
    "Safelight" to 44px and the wrap rules broke it as "Safeli ght". A minimum keeps the
    word whole and lets the wide prose column take the rest. */
@@ -5119,7 +5118,7 @@ html[data-theme="day"] #rvScrim .rv-sheet,html[data-theme="night"] #rvScrim .rv-
 </body>
 </html>
 
-<script src="figs2.js?v=78" defer></script><script type="text/plain" data-later="extra.js?v=76"></script><script src="tables.js?v=12" defer></script><script src="tapfig.js?v=9" defer></script><script src="tap.js?v=1" defer></script><script src="figload.js?v=6" defer></script><script src="figgen.js?v=1" defer></script><script type="text/plain" data-later="notes-unified.js?v=35"></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=1" defer></script><script src="figcaps.js?v=1" defer></script><script type="text/plain" data-later="export-progress.js?v=2"></script><script src="planfix.js?v=7" defer></script><script type="text/plain" data-later="planv5.js?v=4"></script><script src="gate.js?v=3" defer></script>
+<script src="figs2.js?v=78" defer></script><script type="text/plain" data-later="extra.js?v=76"></script><script src="tables.js?v=13" defer></script><script src="tapfig.js?v=9" defer></script><script src="tap.js?v=1" defer></script><script src="figload.js?v=6" defer></script><script src="figgen.js?v=1" defer></script><script type="text/plain" data-later="notes-unified.js?v=35"></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=1" defer></script><script src="figcaps.js?v=1" defer></script><script type="text/plain" data-later="export-progress.js?v=2"></script><script src="planfix.js?v=7" defer></script><script type="text/plain" data-later="planv5.js?v=4"></script><script src="gate.js?v=3" defer></script>
 <script src="tapadv.js?v=2" defer></script><script src="review.js?v=27" defer></script>
 <script src="cumul.js?v=16" defer></script>
 <script src="newmodes.js?v=3" defer></script>
