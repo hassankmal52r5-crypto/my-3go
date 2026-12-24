@@ -147,7 +147,7 @@
  ],
  "notes": [
   "All images are 2x of the CSS display box (532 CSS px wide max, from .wrap max-width 560 minus 14px padding each side).",
-  "inst-03_f03 covers two slots (felt_svg_inst3_2_1 and felt_inst3_03): the lecture shows the same drawing twice at two sizes.",
+  "inst-03_f03 is carried once, as felt_inst3_03; the second key felt_svg_inst3_2_1 was the same bytes and was removed.",
   "Labels are English only, live text, never baked into the images. figures_felt.json carries rot for the one rotated label and color for labels that sit on dark felt."
  ]
 }

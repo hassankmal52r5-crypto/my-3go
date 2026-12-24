@@ -2009,7 +2009,7 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 10,
    "recall": 17,
-   "bytes": 69388,
+   "bytes": 67121,
    "h": "c09f03",
    "packs": [
     "figs_felt_flat.js",
