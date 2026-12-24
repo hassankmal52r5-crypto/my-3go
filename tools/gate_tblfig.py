@@ -50,9 +50,11 @@ def static_checks(figs):
         return
     for rule in (".lblov.tblfig .lbl-ar{display:none!important}",
                  ".show-ar .lblov.tblfig .lbl-en{display:inline!important}",
-                 ".show-ar .lblov.tblfig .lbl-ar{display:none!important}"):
+                 ".show-ar .lblov.tblfig .lbl-ar{display:none!important}",
+                 ".figcap .cap-ar{display:none!important",
+                 ".show-ar .figcap .cap-en{display:inline!important}"):
         if rule not in idx:
-            fail("index.html is missing the table-figure rule %s" % rule)
+            fail("index.html is missing the rule %s" % rule)
     for f in figs:
         fid, path = f.get("id"), f.get("file")
         if not fid or not path:
@@ -209,6 +211,56 @@ def browser_checks(figs):
           return JSON.stringify({showAr:!!(sec&&sec.classList.contains('show-ar')),tblfig:svg.classList.contains('tblfig'),en:en,ar:ar});
         })"""
 
+        CAPLEC = ["ct5", "tech9", "np10", "tech10"]
+        CMEASURE = """(function(){
+          var AR=/[\u0600-\u06FF]/, out=[];
+          var vis=function(n){var st=getComputedStyle(n);var r=n.getBoundingClientRect();
+            return st.display!=='none'&&st.visibility!=='hidden'&&r.height>0};
+          document.querySelectorAll('.card.sec .figcap').forEach(function(c,i){
+            if(!vis(c))return;
+            var t='';
+            (function walk(n){[].forEach.call(n.childNodes,function(k){
+              if(k.nodeType===3)t+=k.textContent; else if(k.nodeType===1&&vis(k))walk(k);})})(c);
+            t=t.replace(/\\s+/g,' ').trim();
+            out.push({i:i,ar:AR.test(t),t:t.slice(0,70)});
+          });
+          return JSON.stringify(out);
+        })()"""
+        for lec in CAPLEC:
+            ev("(function(){try{window.goLec('%s');return 'ok'}catch(e){return 'ex:'+e.message}})()" % lec)
+            time.sleep(3.4)
+            ev(UN)
+            try:
+                en = json.loads(ev(CMEASURE) or "[]")
+            except Exception as e:
+                fail("%s: caption read failed (%s)" % (lec, e))
+                continue
+            ev("(function(){document.querySelectorAll('.card.sec').forEach(function(s){"
+               "if(!s.classList.contains('show-ar')){var b=s.querySelector('.langbtn');if(b)b.click()}});return 1})()")
+            time.sleep(1.4)
+            ev(UN)
+            try:
+                ar = json.loads(ev(CMEASURE) or "[]")
+            except Exception as e:
+                fail("%s: caption read failed in Arabic mode (%s)" % (lec, e))
+                continue
+            amap = {d["i"]: d for d in ar}
+            for d in en:
+                if d["ar"]:
+                    fail("%s: a caption shows Arabic in English mode: %s" % (lec, d["t"]))
+                a = amap.get(d["i"])
+                if not a:
+                    fail("%s: a caption disappeared in Arabic mode: %s" % (lec, d["t"]))
+                    continue
+                if a["ar"]:
+                    fail("%s: a caption shows Arabic in Arabic mode: %s" % (lec, a["t"]))
+                if a["t"] != d["t"]:
+                    fail("%s: a caption changed with the switch: %r -> %r" % (lec, d["t"], a["t"]))
+            print("  captions %-8s EN %d  AR %d  (English in both)" % (lec, len(en), len(ar)), flush=True)
+            ev("(function(){document.querySelectorAll('.card.sec').forEach(function(s){"
+               "if(s.classList.contains('show-ar')){var b=s.querySelector('.langbtn');if(b)b.click()}});return 1})()")
+            time.sleep(0.8)
+
         for f in figs:
             fid, lec = f["id"], f.get("lec")
             ev("(function(){try{window.goLec('%s');return 'ok'}catch(e){return 'ex:'+e.message}})()" % lec)
@@ -278,7 +330,7 @@ def main():
             print("FAIL: %s" % m)
         print("GATE FAIL: table figures - %d failure(s) over %d listed figure(s)" % (len(fails), len(figs)))
         return 1
-    print("GATE PASS: %d table figure(s), English in both states, no Arabic label visible" % len(figs))
+    print("GATE PASS: %d table figure(s) and every caption on %d lecture(s), English in both states, no Arabic visible" % (len(figs), 4))
     return 0
 
 

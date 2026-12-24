@@ -1233,11 +1233,15 @@ table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar,#vfull .lbl-ar{display:none!important
    back on every lecture at once. */
 .cap-ar{display:none!important;direction:rtl}
 .show-ar .cap-ar{display:none!important}
-/* A figure's caption is a pair: the source caption in English, its own Arabic translation under it,
-   in both modes. A drawing carries no explanation of its own: the source caption is all a figure
-   gets, and nothing is invented under it. */
-.figcap .cap-ar{display:block!important;direction:rtl;text-align:right;margin-top:6px;padding-top:6px;border-top:1px solid rgba(148,163,184,.35)}
-.show-ar .figcap .cap-en{display:block}
+/* A figure or table caption is English in both modes, the same rule every table follows: the
+   caption names the drawing, and a name is not prose to translate. The Arabic line stays in the
+   markup, unshown, so it can be restored from data alone - it is not deleted, only not printed.
+   The English line is forced visible in Arabic mode, because the switch would otherwise hide it
+   and leave the figure with no caption at all. */
+.figcap .cap-ar{display:none!important;direction:rtl}
+.figcap .cap-en{display:inline}
+.show-ar .figcap .cap-en{display:inline!important}
+.show-ar .figcap .cap-ar{display:none!important}
 html[data-theme="night"] html[data-theme="night"] html[data-theme="day"] html[data-theme="day"] /* A label layer carries its own ink from the drawing. On the night card that ink is dark on dark:
    the numbers and names under a figure were unreadable in tech-05. Same treatment as the ct
    layers - cream fill with a dark halo - applied to every label layer. */
