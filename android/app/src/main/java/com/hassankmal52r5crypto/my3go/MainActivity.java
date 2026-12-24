@@ -317,6 +317,11 @@ public final class MainActivity extends Activity {
     }
 
     /** A new copy that has not drawn in twelve seconds is a failed copy, not a slow phone. */
+    /** The page reports that its shell has drawn: the copy on trial has started. */
+    public void startOk() {
+        try { updates.markStartOk(); } catch (Throwable ignored) {}
+    }
+
     private void armProbeTimeout() {
         if (!updates.provingNow()) {
             return;
@@ -328,13 +333,16 @@ public final class MainActivity extends Activity {
                     return;
                 }
                 if (updates.failStart()) {
+                    /* the previous copy is live again after two misses: load it */
                     showingFallback = false;
                     loadApp();
                 } else {
-                    loadBundled();
+                    /* first miss: reload the same copy, not the APK's older bundled files */
+                    showingFallback = false;
+                    loadApp();
                 }
             }
-        }, 12000);
+        }, 45000);
     }
 
     private void loadApp() {

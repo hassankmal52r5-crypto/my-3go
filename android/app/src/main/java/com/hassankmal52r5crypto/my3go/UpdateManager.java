@@ -279,18 +279,28 @@ public final class UpdateManager {
     }
 
     /**
-     * The copy is live but did not draw within the timeout. That is a failed probe, not a slow
-     * phone: the previous copy goes back at once and this build is refused so the updater does not
-     * fetch it again on the next launch.
+     * The copy is live but did not draw within the timeout.
+     *
+     * One miss is not proof that a build is bad: a cold phone, a WebView that has to start its own
+     * engine, and a first paint that never reports all look the same from here. The first miss is
+     * answered by reloading the same copy. Only a second consecutive miss - the same build failing
+     * twice in a row - puts the previous copy back, once. No build is ever refused permanently:
+     * a good build behind a bad launch must still be able to arrive on the next one.
      */
     public boolean failStart() {
         String pending = prefs.getString("probe_build", "");
         if (pending.length() == 0) {
             return false;
         }
-        prefs.edit().putString("refused_build", pending).apply();
-        prefs.edit().putInt("launch_tries", 2).apply();
-        return rollbackIfNeeded();
+        int tries = prefs.getInt("launch_tries", 0) + 1;
+        prefs.edit().putInt("launch_tries", tries).apply();
+        if (tries < 2) {
+            return false;   /* reload the same copy; the caller does that on a false answer */
+        }
+        prefs.edit().remove("refused_build").apply();
+        boolean rolled = rollbackIfNeeded();
+        prefs.edit().putInt("launch_tries", 0).apply();
+        return rolled;
     }
 
     /** Called once the live copy has actually drawn a page: the new copy is proven. */
@@ -380,12 +390,6 @@ public final class UpdateManager {
                         return;
                     }
                     String remote = new JSONObject(bjson).optString("build", "");
-                    if (remote.length() > 0 && remote.equals(prefs.getString("refused_build", ""))) {
-                        // this build was downloaded once and did not draw: do not fetch it again
-                        state = STATE_NONE;
-                        post(listener, STATE_NONE, 0, null);
-                        return;
-                    }
                     if (remote.length() == 0 || remote.equals(currentBuild())) {
                         state = STATE_NONE;
                         post(listener, STATE_NONE, 0, null);

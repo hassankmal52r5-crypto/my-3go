@@ -35,6 +35,23 @@ public final class ShareBridge {
         }
     }
 
+    /**
+     * The page says it has drawn its shell. The probe that decides whether a freshly installed copy
+     * is good used to wait for onPageFinished, which waits for every subresource and - on a WebView
+     * that starts its own engine cold - sometimes never arrives at all. The shell knows first, so it
+     * says so here. Safe to call any number of times: markStartOk only clears a probe.
+     */
+    @JavascriptInterface
+    public void started() {
+        try {
+            activity.runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    try { activity.startOk(); } catch (Throwable ignored) {}
+                }
+            });
+        } catch (Throwable ignored) {}
+    }
+
     @JavascriptInterface
     public String shareFile(final String name, final String mime, final String text) {
         String safe = safeName(name);
