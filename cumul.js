@@ -307,7 +307,13 @@
     ".cr-hm{display:inline-flex;align-items:center;gap:6px;margin:-4px 0 2px;padding:5px 9px;border-radius:999px;",
     "background:rgba(var(--nA),.11);border:1px solid rgba(var(--nA),.28);color:var(--ink);",
     "box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 5px rgba(var(--nA),.20),0 1px 2px rgba(24,16,60,.07);",
-    "font:800 10.5px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;direction:rtl;white-space:nowrap}",
+    "font:800 10.5px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;direction:rtl;white-space:normal;max-width:100%;text-align:center}",
+    /* The chip is no longer inside the card's button: a button inside a button is not HTML, and the
+       press on it bubbled to the card and opened the lecture list instead of the review. It sits in
+       a wrapper over the card now, at the card's own bottom edge, and answers its own press. */
+    ".subjwrap{position:relative;display:block}",
+    ".subjwrap>.cr-hm{position:absolute;inset-inline-start:18px;bottom:12px;margin:0;z-index:2;max-width:calc(100% - 36px)}",
+    ".subjwrap>.cr-hm:active{transform:translateY(1px)}",
     ".cr-hm-ico{display:flex;color:rgb(var(--nA))}.cr-hm-ico svg{width:12px;height:12px}",
     ".cr-hm-n{color:var(--muted);font-weight:700}",
     ".cr-hm-go{color:rgb(var(--nA));font-weight:900}",
@@ -635,6 +641,24 @@
       '<span class="cr-hm-n">' + (st.paused ? "كمّل " + (st.paused.i + 1) + "/" + st.paused.keys.length : nQ(st.n)) + "</span>";
   }
 
+  /* The chip opens the sitting, and the press stops at the chip: the home card is a <button
+     onclick="goSubj(...)">, and a press that reached it opened the lecture list instead of the
+     review - which is exactly what he saw. It is a sibling of the card now, not a child of the
+     button, so the press cannot reach the card at all. */
+  function wireMark(el, subj) {
+    el.setAttribute("role", "button");
+    el.setAttribute("tabindex", "0");
+    /* The sitting is a bubble over the lecture list, so the press opens the list and the sitting over
+       it: the list is what he is left with when the bubble closes. */
+    function go(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      try { if (window.goSubj) window.goSubj(subj); } catch (_) {}
+      try { window.__crOpen(subj); } catch (_) {}
+    }
+    el.onclick = go;
+    el.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") go(e); };
+  }
+
   function homeMarks(app) {
     var cards = app.querySelectorAll(".subjc[data-subj]");
     if (!cards.length) return;
@@ -642,16 +666,25 @@
     for (var i = 0; i < cards.length; i++) {
       var box = cards[i].querySelector(".stxt");
       if (!box) continue;
-      var subj = cards[i].getAttribute("data-subj"), have = box.querySelector(".cr-hm"), st = null;
+      var subj = cards[i].getAttribute("data-subj"), st = null;
+      var card = cards[i], wrap = card.parentNode;
+      if (!wrap || !wrap.classList || !wrap.classList.contains("subjwrap")) {
+        wrap = document.createElement("div");
+        wrap.className = "subjwrap";
+        card.parentNode.insertBefore(wrap, card);
+        wrap.appendChild(card);
+      }
+      var have = wrap.querySelector(".cr-hm");
       try { st = reviewState(subj); } catch (e) { st = null; }
       if (!st || !st.has) { if (have) have.parentNode.removeChild(have); continue; }
       var html = markHtml(st);
-      if (have) { if (have.innerHTML !== html) have.innerHTML = html; continue; }
+      if (have) { if (have.innerHTML !== html) have.innerHTML = html; wireMark(have, subj); continue; }
       var m = document.createElement("span");
       m.className = "cr-hm";
       m.setAttribute("data-cr-hm", subj);
       m.innerHTML = html;
-      box.appendChild(m);
+      wrap.appendChild(m);
+      wireMark(m, subj);
     }
   }
 
