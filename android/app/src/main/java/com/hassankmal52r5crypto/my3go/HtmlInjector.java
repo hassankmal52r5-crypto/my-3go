@@ -85,11 +85,7 @@ final class HtmlInjector {
         html = html.replace("${navigator.onLine?'online':'offline'}", "${navigator.onLine?'':'offline'}")
                    .replace("el.textContent=on?\"online\":\"offline\"", "el.textContent=on?\"\":\"offline\"");
         if (!html.contains("figs_gen1.js")) {
-            if (html.contains("clark_figs.js")) {
-                html = afterScript(html, "clark_figs.js", fixStyle + genTag);
-            } else {
-                html = beforeBodyEnd(html, fixStyle + genTag);
-            }
+            html = beforeBodyEnd(html, fixStyle + genTag);
         }
         if (!html.contains("tables.js") && html.contains("figs_gen33.js")) {
             html = afterScript(html, "figs_gen33.js", "<script src=\"tables.js?v=3\" defer></script>");

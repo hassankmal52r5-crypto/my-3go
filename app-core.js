@@ -1886,7 +1886,7 @@ function docView(){
 /* per-question timer: visible while answering, and running out locks the question as a miss */
 function qtimer(it){try{const w=(((it&&it.q)||"")+" "+(((it&&it.o)||[]).join(" "))).replace(/<[^>]*>/g," ").trim().split(/\s+/).filter(Boolean).length;return Math.max(20,Math.min(60,Math.ceil(w/3)+15))}catch(e){return 20}}
 window.qtimer=qtimer;
-window.docStartQ=function(){if(!DR)return;const it=DR.q[DR.k];DR.tq=/^clark/.test((it&&it.lid)||DR.lid||"")?20:qtimer(it);DR.tend=Date.now()+DR.tq*1000;docTick();if(DQ)clearInterval(DQ);DQ=setInterval(docTick,500)};
+window.docStartQ=function(){if(!DR)return;const it=DR.q[DR.k];DR.tq=qtimer(it);DR.tend=Date.now()+DR.tq*1000;docTick();if(DQ)clearInterval(DQ);DQ=setInterval(docTick,500)};
 window.fmtLeft=function(d){if(!d||d.lock||!d.tend)return "";const s=Math.max(0,Math.ceil((d.tend-Date.now())/1000));return pad2(Math.floor(s/60))+":"+pad2(s%60)};
 window.docTick=function(){if(!DR||DR.lock||!DR.tend){if(DQ){clearInterval(DQ);DQ=null}return}const el=document.getElementById("dqtime");const s=Math.max(0,Math.ceil((DR.tend-Date.now())/1000));if(el){el.textContent=pad2(Math.floor(s/60))+":"+pad2(s%60);el.classList.toggle("hot",s<=10)}if(s<=0)labDocTimeout()};
 /* how long فوزي's explanation gets: the same seven seconds a right answer gets, plus time for every
@@ -2266,8 +2266,8 @@ function tbFamily(s){return (s==="num"||s==="numlist")?"num":((s==="list"||s==="
    not given away. */
 /* A borrowed option may come from another lecture only when the two lectures are about the same
    thing: their own titles have to share a content word, and the borrowed answer has to share one
-   with the answer it is standing in for. clark8 (skull and sinuses) shares nothing with clark7
-   (heart) or clark4 (leg alignment), which is how a cardiac oblique ended up beside an OM view. */
+   with the answer it is standing in for: two lectures on different anatomy share nothing, which is
+   how a cardiac oblique ended up beside an OM view. */
 const TB_LTOP={};
 function tbLecWords(lid){
  if(TB_LTOP[lid])return TB_LTOP[lid];

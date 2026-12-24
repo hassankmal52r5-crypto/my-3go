@@ -72,12 +72,11 @@
     return;
   }
 
-  /* every lecture except Clark (a reference book). Radiobiology 1 and 2 are in the plan like the
-     rest: he asked for them, so they count towards his percentage instead of sitting outside it. */
+  /* every lecture in the plan. Radiobiology 1 and 2 are in it like the rest: he asked for them, so
+     they count towards his percentage instead of sitting outside it. */
   var list = [];
   ["bio", "ct", "np", "photo", "tech", "mri"].forEach(function (k) {
     (LECTURES[k] || []).forEach(function (t, i) {
-      if (k === "clark") return;
       list.push({ s: k, l: i });
     });
   });

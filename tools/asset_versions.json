@@ -9,7 +9,7 @@
  },
  "app-core.js": {
   "v": "47",
-  "sha256": "b1de2e394aceb7f4efba3c62679174310506c0eb9daf41ef6ba09146ff56fe95"
+  "sha256": "8c7abf478cb7219336840a6a5fcabb3e06aef827d69d429736de4cefa33d5e1d"
  },
  "app-features.js": {
   "v": "16",
@@ -25,7 +25,7 @@
  },
  "bossdef.js": {
   "v": "5",
-  "sha256": "1cf5da685d9c60dc99215036203262316893a67eb0d58ca23468c40f57dceeb5"
+  "sha256": "c000733efd16fc6dd22d55b96ac84dd39e0283cb5c830e560199562e7ae6478f"
  },
  "cumul.js": {
   "v": "16",
@@ -77,15 +77,15 @@
  },
  "notes-unified.js": {
   "v": "35",
-  "sha256": "cd844939d10ab2b689d2d3be7d5112c7b884d70031331f3251413c7209c87d7a"
+  "sha256": "1e0741b00cadf2e39840cc99676ab0dea45ebb5ec881a0c162cce1f70dab1424"
  },
  "planfix.js": {
   "v": "7",
   "sha256": "523ea2e30b3cb947e7ade5eeca70793e198d81b9ab1f04ea6e9759b176d5a502"
  },
  "planv5.js": {
-  "v": "3",
-  "sha256": "93d8c7a269d88c51243e3ce7583fd5d0061de1e4f060ddc23c50de1d0adc28f6"
+  "v": "4",
+  "sha256": "b66936ed267b04942256a016612d6d3cfa90b48cdb45ba1b4c55f6e88b70e5e8"
  },
  "review.js": {
   "v": "27",
