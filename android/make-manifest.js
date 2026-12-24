@@ -11,7 +11,10 @@ const root = path.resolve(__dirname, "..");
    /my-3go/faculty/ where the installed college app reads them, but they are not part of this app, so
    they are not in this app's update list: listed here, every my-3go content update tried to pull
    142 MB of the college app into a phone that already had it. */
-const SKIP_DIRS = new Set([".git", ".github", ".well-known", "android", "apk", "tools", "node_modules", "faculty"]);
+const SKIP_DIRS = new Set([".git", ".github", ".well-known", "android", "apk", "tools", "node_modules", "faculty",
+  /* build inputs and the patch archive are not app files: the PWA never fetches them, and the
+     APK bundle check fails when the manifest lists a file the bundle does not carry. */
+  "_source", "_archive"]);
 /* sw.js is listed nowhere on purpose. The app never fetches it: MainActivity.serve() answers every
    sw.js request itself with an empty script, because the files are already on the phone and a worker
    would only risk serving a previous copy. Listing it here made the updater download a file it would
