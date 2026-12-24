@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<title>felt labels - before / after</title>
+<link rel="stylesheet" href="app-style.css">
+<link rel="stylesheet" href="../felt_night.css">
+<link rel="stylesheet" href="../felt_night_bio1.css">
+<style>
+  body{margin:0;padding:14px;background:#f6f4fb;font-family:system-ui,-apple-system,"Segoe UI",Noto Sans Arabic,DejaVu Sans,sans-serif}
+  html[data-theme="night"] body{background:#141024}
+  h2{font-size:15px;margin:16px 0 6px;color:#2b2350}
+  html[data-theme="night"] h2{color:#e7e2ff}
+  .row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+  .cell{width:330px}
+  .tag{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#6b7280;margin:0 0 4px}
+  html[data-theme="night"] .tag{color:#a9a3c9}
+  .figcap{font-size:11px;color:#6b7280;margin-top:4px}
+  html[data-theme="night"] .figcap{color:#a9a3c9}
+</style>
+</head>
+<body>
+<h2 id="hdr">felt labels</h2>
+<div id="app"></div>
+<script src="../figs_felt_ct.js"></script>
+<script src="cases.js"></script>
+<script src="../feltlabels.js"></script>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var lec = q.get('lec') || 'ct-04';
+  var theme = q.get('theme') || 'day';
+  document.documentElement.setAttribute('data-theme', theme);
+  var cases = (window.CASES || []).filter(function(c){ return c.lec === lec; });
+  var leftTag = lec === 'ct-04' ? 'BEFORE (hand-written layer, production)' : 'IMAGE ALONE (no label layer)';
+  document.getElementById('hdr').textContent = lec + ' - ' + theme + ' - left: ' + leftTag + ' / right: generated layer';
+
+  var app = document.getElementById('app');
+  var built = [];
+
+  function card(c, withLabels) {
+    var cell = document.createElement('div'); cell.className = 'cell';
+    var tag = document.createElement('p'); tag.className = 'tag';
+    tag.textContent = (withLabels ? 'WITH LABELS  ' : (lec === 'ct-04' ? 'BEFORE  ' : 'IMAGE ONLY  ')) + c.key;
+    var pic = document.createElement('div'); pic.className = 'pic';
+    var img = document.createElement('img');
+    img.setAttribute('data-f', c.key); img.src = '../' + c.img; img.alt = 'figure';
+    pic.appendChild(img);
+    if (!withLabels && c.baked) {
+      var holder = document.createElement('div'); holder.innerHTML = c.baked;
+      pic.appendChild(holder.firstChild);
+    }
+    var cap = document.createElement('div'); cap.className = 'figcap'; cap.textContent = c.key + '  ' + c.vb[2] + 'x' + c.vb[3];
+    cell.appendChild(tag); cell.appendChild(pic); cell.appendChild(cap);
+    return cell;
+  }
+
+  cases.forEach(function(c){
+    var row = document.createElement('div'); row.className = 'row';
+    var before = card(c, false);
+    row.appendChild(before);
+    var after = card(c, true);
+    row.appendChild(after);
+    app.appendChild(row);
+    built.push({c: c, before: before, after: after});
+  });
+
+  /* generated layers, straight from figures.json */
+  var paths = {};
+  built.forEach(function(b){ paths[b.c.key] = (window.__FELT[b.c.key] || {}).labels; });
+  var files = Object.keys(paths).map(function(k){ return paths[k]; }).filter(function(v,i,a){ return v && a.indexOf(v) === i; });
+
+  function insertLayers(byPath) {
+    built.forEach(function(b){
+      var pic = b.after.querySelector('.pic');
+      var fig = (byPath[paths[b.c.key]] || {})[b.c.key];
+      if (!fig) return;
+      var svg = window.FELTLABELS.build(fig);
+      pic.appendChild(svg);
+    });
+  }
+
+  function gateTest() {
+    var box = document.createElement('div'); box.style.display = 'none';
+    var p1 = document.createElement('div'); p1.className = 'pic';
+    var i1 = document.createElement('img'); i1.setAttribute('data-f', 'ct04-01'); p1.appendChild(i1);
+    var p2 = document.createElement('div'); p2.className = 'pic';
+    var i2 = document.createElement('img'); i2.setAttribute('data-f', 'ct05-01'); p2.appendChild(i2);
+    box.appendChild(p1); box.appendChild(p2); document.body.appendChild(box);
+    return window.FELTLABELS.attach(box, {base: '../'}).then(function (st) {
+      return { built: st.built, ct04Layer: !!p1.querySelector('svg.lblov'), ct05Layer: !!p2.querySelector('svg.lblov') };
+    });
+  }
+
+  function measure(gate) {
+    var report = {lec: lec, theme: theme, figures: [], labels: 0, leads: 0, outside: 0, overlaps: 0, pairs: [], wired: 0};
+    built.forEach(function(b){
+      var pic = b.after.querySelector('.pic');
+      var svg = pic.querySelector('svg.lblov');
+      if (!svg) return;
+      if (pic.classList.contains('picw') || pic.querySelector('.picw')) report.wired++;
+      var box = svg.getBoundingClientRect();
+      var texts = Array.prototype.slice.call(svg.querySelectorAll('text'));
+      var boxes = texts.map(function(t){ return t.getBoundingClientRect(); });
+      var out = 0;
+      boxes.forEach(function(r){
+        if (r.left < box.left - 0.5 || r.right > box.right + 0.5 || r.top < box.top - 0.5 || r.bottom > box.bottom + 0.5) out++;
+      });
+      var ov = 0;
+      for (var i=0;i<boxes.length;i++) for (var j=i+1;j<boxes.length;j++){
+        var a=boxes[i], c2=boxes[j];
+        var w = Math.min(a.right,c2.right)-Math.max(a.left,c2.left);
+        var h = Math.min(a.bottom,c2.bottom)-Math.max(a.top,c2.top);
+        if (w > 1 && h > 1) { ov++; if (report.pairs.length<10) report.pairs.push({key:b.c.key, a:texts[i].textContent, b:texts[j].textContent, w:Math.round(w), h:Math.round(h), ra:[Math.round(a.left),Math.round(a.top),Math.round(a.right),Math.round(a.bottom)], rb:[Math.round(c2.left),Math.round(c2.top),Math.round(c2.right),Math.round(c2.bottom)]}); }
+      }
+      report.figures.push({key:b.c.key, labels:texts.length, leads:svg.__leads||0, outside:out, overlaps:ov,
+                           w:Math.round(box.width), h:Math.round(box.height)});
+      report.labels += texts.length; report.leads += (svg.__leads||0);
+      report.outside += out; report.overlaps += ov;
+    });
+
+    /* ct-04: generated layer vs the hand-written one, attribute by attribute (numeric compare) */
+    var cmp = {compared:0, mismatched:0, samples:[]};
+    built.forEach(function(b){
+      if (!b.c.baked) return;
+      var bakedTexts = Array.prototype.slice.call(b.before.querySelectorAll('text'));
+      var genTexts = Array.prototype.slice.call(b.after.querySelectorAll('text'));
+      if (bakedTexts.length !== genTexts.length) {
+        cmp.mismatched += Math.abs(bakedTexts.length - genTexts.length);
+        cmp.samples.push([b.c.key, 'count', bakedTexts.length, genTexts.length]);
+      }
+      var n = Math.min(bakedTexts.length, genTexts.length);
+      for (var i=0;i<n;i++){
+        cmp.compared++;
+        var a = bakedTexts[i], g = genTexts[i];
+        var dx = Math.abs(parseFloat(a.getAttribute('x')) - parseFloat(g.getAttribute('x')));
+        var dy = Math.abs(parseFloat(a.getAttribute('y')) - parseFloat(g.getAttribute('y')));
+        var ds = Math.abs(parseFloat(a.getAttribute('font-size')) - parseFloat(g.getAttribute('font-size')));
+        var bad = dx > 0.06 || dy > 0.06 || ds > 0.06 ||
+                  a.getAttribute('text-anchor') !== g.getAttribute('text-anchor') ||
+                  (a.getAttribute('fill')||'').toLowerCase() !== (g.getAttribute('fill')||'').toLowerCase() ||
+                  a.textContent !== g.textContent;
+        if (bad) { cmp.mismatched++; if (cmp.samples.length<6) cmp.samples.push([a.textContent, [a.getAttribute('x'),a.getAttribute('y'),a.getAttribute('font-size'),a.getAttribute('text-anchor'),a.getAttribute('fill')], [g.getAttribute('x'),g.getAttribute('y'),g.getAttribute('font-size'),g.getAttribute('text-anchor'),g.getAttribute('fill')]]); }
+      }
+    });
+    report.bakedCompare = cmp;
+    report.gate = gate;
+    window.RESULT = report;
+    document.title = 'done';
+  }
+
+  Promise.all(files.map(function(p){
+    return fetch('../' + p).then(function(r){ return r.json(); }).then(function(d){
+      var by = {}; (d.figures||[]).forEach(function(f){ by[f.id]=f; }); return [p, by];
+    });
+  })).then(function(loaded){
+    var byPath = {}; loaded.forEach(function(x){ byPath[x[0]] = x[1]; });
+    insertLayers(byPath);
+    /* let lbloverlay.js wire the new layers the same way it wires the hand-written ones */
+    var tries = 0;
+    var iv = setInterval(function(){
+      tries++;
+      var unwired = built.filter(function(b){
+        var pic = b.after.querySelector('.pic');
+        return pic && pic.querySelector('svg.lblov') && !pic.querySelector('.picw');
+      }).length;
+      if (unwired === 0 || tries > 20) { clearInterval(iv); gateTest().then(function(g){ setTimeout(function(){ measure(g); }, 250); }); }
+    }, 150);
+  }).catch(function(e){ window.RESULT = {error: String(e)}; document.title = 'error'; });
+})();
+</script>
+<script src="../lbloverlay.js"></script>
+</body>
+</html>

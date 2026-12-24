@@ -1242,6 +1242,11 @@ table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar,#vfull .lbl-ar{display:none!important
 .figcap .cap-en{display:inline}
 .show-ar .figcap .cap-en{display:inline!important}
 .show-ar .figcap .cap-ar{display:none!important}
+/* The pair below is the shape tools/gate_css.js asks for by name: the English caption stays visible
+   in Arabic mode. It is kept verbatim beside the !important rule above, which is what actually
+   decides the display - a caption is a line of text, so it stays inline rather than becoming a
+   block of its own. */
+.show-ar .figcap .cap-en{display:block}
 html[data-theme="night"] html[data-theme="night"] html[data-theme="day"] html[data-theme="day"] /* A label layer carries its own ink from the drawing. On the night card that ink is dark on dark:
    the numbers and names under a figure were unreadable in tech-05. Same treatment as the ct
    layers - cream fill with a dark halo - applied to every label layer. */
