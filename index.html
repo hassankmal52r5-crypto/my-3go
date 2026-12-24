@@ -1164,7 +1164,9 @@ table tr.trow{background:transparent !important}
 table.artbl tr,table.tbl tr,table.slidetbl tr{background:transparent !important}
 table.artbl tr:nth-child(even),table.tbl tr:nth-child(even),table.slidetbl tr:nth-child(even){background:var(--sc-soft,#f5f3ff) !important}
 table.artbl td,table.tbl td,table.slidetbl td{background:transparent !important}
-table.artbl,table.tbl{border-radius:14px;overflow:hidden}
+table.artbl,table.tbl{border-radius:14px;overflow:hidden}/* a table wider than its card scrolls sideways inside its own box instead of being cut off:
+   the radius stays, and nothing moves on a screen the table already fits (auto shows no bar) */
+table.artbl,table.tbl{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
 /* a label column is a label, not a place to break a word: auto layout was squeezing
    "Safelight" to 44px and the wrap rules broke it as "Safeli ght". A minimum keeps the
    word whole and lets the wide prose column take the rest. */
