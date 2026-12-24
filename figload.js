@@ -224,7 +224,7 @@
           slot.style.aspectRatio = '4/3';
         }
         var host = pic.querySelector('.picw');
-        pic.insertBefore(slot, host || im);
+        (host || im).parentNode.insertBefore(slot, host || im);
       }
       /* a script that errored, or every pack settled and the key is still not here: that is the
          only thing that earns the message. A pack still in flight is a loading state, however

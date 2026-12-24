@@ -1,0 +1,97 @@
+{
+ "note": "sha256 of every packaged PNG; a changed file needs a new record (gate_felt.js --update)",
+ "files": {
+  "felt/ct-04/ct04-01@2x.png": {
+   "sha256": "927efc3f19e5b652b9ceb0c615957f4d942e0227ffc52e10c940b471f1e7a84e",
+   "bytes": 1154483
+  },
+  "felt/ct-04/ct04-02@2x.png": {
+   "sha256": "4c3f17eb9ef6cb254a92da97732ca2adbc39a9e1f52b399f45937e9f5cbfc096",
+   "bytes": 1191952
+  },
+  "felt/ct-04/ct04-03@2x.png": {
+   "sha256": "851bbb9c6ee90b7d3e5189f39e26fdc8a04aa47c6e3bde9bec2d9fe3c97d66eb",
+   "bytes": 1081834
+  },
+  "felt/ct-04/ct04-04@2x.png": {
+   "sha256": "8248d20cc17b44a696c4c0d7f73f62a40a56c5367b1b73f0f1af5bf0ed7a8b31",
+   "bytes": 1752513
+  },
+  "felt/ct-04/ct04-05@2x.png": {
+   "sha256": "99635a0b21fd53a331e6323876dde0718c4207ae263d0b5cf52fa3980e54d4c9",
+   "bytes": 915407
+  },
+  "felt/ct-04/ct04-06@2x.png": {
+   "sha256": "941d8d50e1257c8b17a8c0a4cd4d27b629d9e61bb51c83c1f2d35e0ed723c918",
+   "bytes": 853276
+  },
+  "felt/ct-04/ct04-07@2x.png": {
+   "sha256": "e990ac5085cea137532f866e64c2e8a9371123e2ceb074a9ecdc81a0b71c95a6",
+   "bytes": 728928
+  },
+  "felt/ct-04/ct04-08@2x.png": {
+   "sha256": "83075ed831db952d9975cf9e669e32a76625690138016c908844a962789512d1",
+   "bytes": 715673
+  },
+  "felt/ct-04/ct04-09@2x.png": {
+   "sha256": "c8585657b2ebe2057a6db6063cdc0e2b5382f7614c296414d281583cfc07f4fa",
+   "bytes": 1311540
+  },
+  "felt/ct-04/ct04-10@2x.png": {
+   "sha256": "4a96b5d2c9a0c627fb0a7861a0b47c973bede412b525f0ab19f77ce7675c9a33",
+   "bytes": 1703263
+  },
+  "felt/ct-04/ct04-11@2x.png": {
+   "sha256": "1194af998fd247e4c7b0c2f52fbed72eaed73139bff5bd86b6fd4b4d32e7b8b2",
+   "bytes": 1666919
+  },
+  "felt/ct-04/ct04-12@2x.png": {
+   "sha256": "e29531ea0dee447b6c88ad48465472450e806442740ea21cc1b3449ec636678d",
+   "bytes": 828469
+  },
+  "felt/ct-04/ct04-13@2x.png": {
+   "sha256": "061c0cd6a536313ddfdc6f9064d858fbd0f81299ca66597fef845089139f3826",
+   "bytes": 1188008
+  },
+  "felt/ct-05/ct05-01@2x.png": {
+   "sha256": "0a619de7d7fbacb63aae4431d31b61e843fb46d6f53029f55573381df78ffacc",
+   "bytes": 20823
+  },
+  "felt/ct-05/ct05-02@2x.png": {
+   "sha256": "649e0fd8875790e80d10c00106dca3ee08bb60595a892887bb22c315d80ee469",
+   "bytes": 35754
+  },
+  "felt/ct-05/ct05-03@2x.png": {
+   "sha256": "16194eb892403bc9aa881a31c3416c4553898ececbf4cbf4c241d22e2d0c0713",
+   "bytes": 100411
+  },
+  "felt/ct-05/ct05-04@2x.png": {
+   "sha256": "b5e05884e6ee3a14719abb263f06ad9cb3c4dae4a8cfcf8eb43d733e678687c0",
+   "bytes": 71871
+  },
+  "felt/ct-05/ct05-05@2x.png": {
+   "sha256": "239771257ad42c4fa0681e1fed2db40ec89f366b1b845c3d6813d2a41878c689",
+   "bytes": 25041
+  },
+  "felt/ct-05/ct05-06@2x.png": {
+   "sha256": "1c71de7587c9ea88578532a31aa48a4e5ec15950b3f7d0aac84451911e746189",
+   "bytes": 37460
+  },
+  "felt/ct-05/ct05-07@2x.png": {
+   "sha256": "5b127bfef49c4ac588c674f5d4dbfafdcb9cc1a00fae57cdb9f0ef400f149bc0",
+   "bytes": 67710
+  },
+  "felt/ct-05/ct05-08@2x.png": {
+   "sha256": "0ad6832e80be03c36e98a2394223a203b3af92102dc4798397918e68fe108524",
+   "bytes": 44262
+  },
+  "felt/ct-05/ct05-09@2x.png": {
+   "sha256": "038a87c8e83aa8bb77ba7df20f955a56685632128dbfa7910b56220df4666c49",
+   "bytes": 57962
+  },
+  "felt/ct-05/ct05-10@2x.png": {
+   "sha256": "681f4782318cf76241bcca44e43a9e8c4003deff7884e7a70384c10ec688cd8b",
+   "bytes": 26117
+  }
+ }
+}

@@ -60,8 +60,8 @@ def main():
     for f in files:
         try:
             s = open(f, encoding='utf-8').read()
-        except Exception:
-            continue
+        except Exception as e:
+            sys.exit('gate_lang: could not read %s: %s' % (os.path.basename(f), e))
         for svg in re.findall(r'<svg\b.*?</svg>', s, re.S):
             items = texts(svg)
             if not items:

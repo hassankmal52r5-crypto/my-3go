@@ -1,8 +1,5 @@
-/* my-3go lecture manifest - the only list the app reads. One line per lecture.
-   Fetched fresh on every open (network first, cache busted by the service worker), so a new
-   lecture shows up on the next open without a reload or a cache clear. */
 window.__LEC_MANIFEST={
- "build": "2026-12-24T0033",
+ "build": "2026-12-24T0052",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -14,7 +11,8 @@ window.__LEC_MANIFEST={
     "Digital image processing, reconstruction and system physics",
     "CT instrumentation and system components",
     "Helical / spiral CT and multislice CT (MSCT)",
-    "CT Image Quality"
+    "CT Image Quality",
+    "CT Artifacts"
    ]
   },
   {
@@ -26,7 +24,8 @@ window.__LEC_MANIFEST={
     "Types of ionizing radiation, cellular and molecular effects",
     "Factors modifying radiation effects and tissue radiosensitivity",
     "Acute radiation syndrome, early lethal effects and the prodromal syndrome",
-    "Haematopoietic, pulmonary and cutaneous syndromes, and late effects"
+    "Haematopoietic, pulmonary and cutaneous syndromes, and late effects",
+    "Somatic effects: cancer, cataract, and the embryo and fetus"
    ]
   },
   {
@@ -53,7 +52,6 @@ window.__LEC_MANIFEST={
    "name": "Radiographic Photography",
    "short": "Photo",
    "titles": [
-    "Radiographic Photography I - Darkroom",
     "Introduction and historical background",
     "X-ray films",
     "Intensifying screens",
@@ -63,6 +61,7 @@ window.__LEC_MANIFEST={
     "Processing chemistry 3",
     "Automatic processors 1",
     "Automatic processors 2",
+    "Radiographic Photography I - Darkroom",
     "Image artifacts 1",
     "Image artifacts 2"
    ]
@@ -317,15 +316,16 @@ window.__LEC_MANIFEST={
    "secs": 10,
    "quiz": 9,
    "recall": 10,
-   "bytes": 136750,
-   "h": "8b9510",
+   "bytes": 124771,
+   "h": "1a14cb",
    "slides": 36,
    "packs": [
-    "figs_felt_ct4.js"
+    "figs_felt_ct4.js",
+    "figs_felt_ct.js"
    ],
    "surfaces": {
     "file": 1,
-    "packs": 1,
+    "packs": 2,
     "scripts": 0,
     "review": 23,
     "tricks": 4,
@@ -342,18 +342,19 @@ window.__LEC_MANIFEST={
    "num": 5,
    "file": "lec/ct-05.js",
    "title": "CT Image Quality",
-   "secs": 10,
+   "secs": 11,
    "quiz": 13,
-   "recall": 11,
-   "bytes": 154182,
-   "h": "910bea",
+   "recall": 12,
+   "bytes": 129460,
+   "h": "8114df",
    "packs": [
-    "figs_lec_ct5.js"
+    "figs_lec_ct5.js",
+    "figs_felt_ct.js"
    ],
    "slides": 34,
    "surfaces": {
     "file": 1,
-    "packs": 1,
+    "packs": 2,
     "scripts": 0,
     "review": 10,
     "tricks": 4,
@@ -361,6 +362,32 @@ window.__LEC_MANIFEST={
     "tables": 0,
     "captions": 0,
     "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "ct6",
+   "subj": "ct",
+   "num": 6,
+   "file": "lec/ct-06.js",
+   "title": "CT Artifacts",
+   "secs": 17,
+   "quiz": 12,
+   "recall": 17,
+   "bytes": 80120,
+   "h": "4b6d2a",
+   "packs": [],
+   "slides": 41,
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 4,
+    "boss": 8,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
     "colour": 1
    }
   },
@@ -373,8 +400,8 @@ window.__LEC_MANIFEST={
    "secs": 16,
    "quiz": 15,
    "recall": 16,
-   "bytes": 64671,
-   "h": "62f9f1",
+   "bytes": 70619,
+   "h": "93103c",
    "rejected": [
     "bio1g_cycle.webp",
     "bio1g_mitosis.webp",
@@ -392,11 +419,12 @@ window.__LEC_MANIFEST={
    ],
    "slides": 30,
    "packs": [
-    "figs_lec_bio1.js"
+    "figs_lec_bio1.js",
+    "figs_felt_bio1.js"
    ],
    "surfaces": {
     "file": 1,
-    "packs": 1,
+    "packs": 2,
     "scripts": 3,
     "review": 11,
     "tricks": 4,
@@ -416,8 +444,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 16,
    "recall": 8,
-   "bytes": 61737,
-   "h": "af480e",
+   "bytes": 61745,
+   "h": "83d156",
    "rejected": [
     "bio2n_01.webp",
     "bio2n_02.webp",
@@ -431,11 +459,12 @@ window.__LEC_MANIFEST={
    ],
    "slides": 32,
    "packs": [
-    "figs_felt_bio2.js"
+    "figs_felt_bio2.js",
+    "figs_felt_bio.js"
    ],
    "surfaces": {
     "file": 1,
-    "packs": 1,
+    "packs": 2,
     "scripts": 1,
     "review": 12,
     "tricks": 4,
@@ -455,14 +484,15 @@ window.__LEC_MANIFEST={
    "secs": 8,
    "quiz": 15,
    "recall": 8,
-   "bytes": 89560,
-   "h": "aeeb7e",
+   "bytes": 89592,
+   "h": "1f74a8",
    "packs": [
     "figs_felt_flat.js",
     "figs_felt_svg.js",
     "figs_felt_bio3.js",
     "figs_lec_bio3.js",
-    "figs_lec_shared.js"
+    "figs_lec_shared.js",
+    "figs_felt_bio.js"
    ],
    "rejected": [
     "bio3n_04.webp",
@@ -476,7 +506,7 @@ window.__LEC_MANIFEST={
    "slides": 29,
    "surfaces": {
     "file": 1,
-    "packs": 5,
+    "packs": 6,
     "scripts": 1,
     "review": 13,
     "tricks": 4,
@@ -524,17 +554,18 @@ window.__LEC_MANIFEST={
    "secs": 12,
    "quiz": 14,
    "recall": 12,
-   "bytes": 85624,
-   "h": "3acb31",
+   "bytes": 85625,
+   "h": "4ed39b",
    "packs": [
     "figs_felt_bio5.js",
     "figs_lec_bio5.js",
-    "figs_felt_photo.js"
+    "figs_felt_photo.js",
+    "figs_felt_bio.js"
    ],
    "slides": 28,
    "surfaces": {
     "file": 1,
-    "packs": 3,
+    "packs": 4,
     "scripts": 0,
     "review": 11,
     "tricks": 4,
@@ -542,6 +573,32 @@ window.__LEC_MANIFEST={
     "tables": 0,
     "captions": 0,
     "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "bio6",
+   "subj": "bio",
+   "num": 6,
+   "file": "lec/bio-06.js",
+   "title": "Somatic effects: cancer, cataract, and the embryo and fetus",
+   "secs": 14,
+   "quiz": 12,
+   "recall": 14,
+   "bytes": 70426,
+   "h": "251ee6",
+   "packs": [],
+   "slides": 34,
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 4,
+    "boss": 8,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
     "colour": 1
    }
   },
@@ -706,8 +763,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 8,
    "recall": 11,
-   "bytes": 64814,
-   "h": "a609a0",
+   "bytes": 64813,
+   "h": "211a67",
    "packs": [
     "figs_lec_np6.js"
    ],
@@ -802,8 +859,8 @@ window.__LEC_MANIFEST={
    "secs": 17,
    "quiz": 8,
    "recall": 20,
-   "bytes": 68415,
-   "h": "16f05d",
+   "bytes": 71561,
+   "h": "67ee5a",
    "packs": [
     "figs_lec_np9.js"
    ],
@@ -1053,8 +1110,8 @@ window.__LEC_MANIFEST={
    "secs": 10,
    "quiz": 13,
    "recall": 11,
-   "bytes": 86246,
-   "h": "869118",
+   "bytes": 88947,
+   "h": "9edb05",
    "packs": [
     "figs_felt_flat.js",
     "figs_felt_photo5.js",
@@ -1174,8 +1231,8 @@ window.__LEC_MANIFEST={
    "secs": 6,
    "quiz": 11,
    "recall": 10,
-   "bytes": 74385,
-   "h": "372519",
+   "bytes": 90639,
+   "h": "c4ae38",
    "packs": [
     "figs_felt_svg.js",
     "figs_felt_photo9.js",
@@ -1380,8 +1437,8 @@ window.__LEC_MANIFEST={
    "secs": 8,
    "quiz": 20,
    "recall": 9,
-   "bytes": 172241,
-   "h": "51e945",
+   "bytes": 187363,
+   "h": "08e1a6",
    "packs": [
     "figs_lec_tech4.js",
     "figs_lec_tech4_2.js"
@@ -1949,18 +2006,19 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 10,
    "recall": 17,
-   "bytes": 76247,
-   "h": "6abece",
+   "bytes": 76319,
+   "h": "810066",
    "packs": [
     "figs_felt_flat.js",
     "figs_felt_svg.js",
     "figs_felt_inst3.js",
     "figs_lec_inst3.js",
-    "figs_felt_photo.js"
+    "figs_felt_photo.js",
+    "figs_felt_inst.js"
    ],
    "surfaces": {
     "file": 1,
-    "packs": 5,
+    "packs": 6,
     "scripts": 0,
     "review": 8,
     "tricks": 4,

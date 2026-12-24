@@ -80,6 +80,8 @@ gate "python3 tools/gate_inline.py" python3 tools/gate_inline.py
 gate "node tools/gate_css.js" node tools/gate_css.js
 gate "node tools/gate_colors.js" node tools/gate_colors.js
 gate "node tools/gate_keys.js" node tools/gate_keys.js
+# a word the extractor welded together is invisible to every other gate: it reads as a typo, not a break
+gate "python3 tools/gate_glued.py" python3 tools/gate_glued.py
 gate "python3 tools/check_figs.py" python3 tools/check_figs.py
 gate "node tools/gate_edges.js" node tools/gate_edges.js
 gate "node tools/gate_pics.js" node tools/gate_pics.js

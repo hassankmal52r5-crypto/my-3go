@@ -1,0 +1,42 @@
+/* felt figures - keep labels readable in night mode over light felt.
+   Load this after the figure styles, or paste the rule into the SVG template's <style>.
+   The built-in night rule sets fill:#f0e8dc and stroke:none !important; this selector is more
+   specific, so it wins without touching the fill colour.
+
+   mount note: the label svgs carry no <g> wrapper - the <text> elements sit directly in <svg> -
+   so the selector shipped as "svg.lblfelt g text" matched nothing here. It is now
+   "svg.lblfelt.feltfig text": the real markup, scoped by the .feltfig class to the 15 felt-figure
+   overlays, and one class more specific than the built-in rule so its stroke:none cannot win.
+   Stroke width 6px on the lead's call, from a measured sweep: 2.4px left 14 of the 17
+   light-felt labels under 4.5:1, 4px left 2, 6px leaves 0 (worst 4.57, median 5.23). */
+html[data-theme="night"] svg.lblfelt.feltfig text{
+  paint-order: stroke fill;
+  stroke: #241a3a !important;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* the ct packs draw many small labels (font 9-16 in a 340-wide viewBox). The 6px halo that suits
+   the big felt labels swallows them: at that size the stroke is wider than the glyph, and the
+   numbers read as white blobs. One class more specific than the rule above, with a halo that
+   scales to the type: 2px. */
+html[data-theme="night"] svg.lblfelt.ctfelt text{
+  /* the ct overlays live in a 340-wide viewBox scaled up ~4.7x on a phone: a stroke in user units
+     is multiplied by that, so 1px painted 4.7 real pixels and swallowed an 11px glyph. A
+     non-scaling stroke keeps the halo at one device pixel whatever the scale; paint-order puts it
+     behind the fill instead of over it; and the halo takes the card's own dark tone, because a
+     cream halo on cream text is a blob by definition. */
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke;
+  paint-order: stroke fill;
+  stroke: #241a3a !important;
+}
+
+/* the ct labels keep the package's day ink (#1e1b4b). On the night card that is dark on dark: the
+   halo cannot rescue a glyph the same shade as the surface behind it. Turn the fill cream and the
+   halo dark, which is the pair the bio labels already use. */
+html[data-theme="night"] svg.lblfelt.ctfelt text{
+  fill: #f0e8dc !important;
+  stroke-width: 1.6px !important;
+}

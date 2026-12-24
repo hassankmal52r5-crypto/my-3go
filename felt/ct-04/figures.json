@@ -1,0 +1,1575 @@
+{
+ "lecture": "ct-04",
+ "source": "lec/ct-04.js",
+ "recipe": "needle-felt 3D, approved sample fig-cardiac-3d",
+ "generated": "2026-12-24T02:16:26",
+ "notes": [
+  "labels are real text rendered by the app, not baked into the PNG",
+  "English only: every label is lang en (app owner rule)",
+  "x,y,size are normalized 0-1 against the source viewBox; anchor is start|middle|end",
+  "PNGs are RGBA with a transparent background; the card/inset panel is app-side",
+  "a label that sits far from the element it names carries lead:{pts,dot} - a callout line",
+  "in the same normalized space, drawn by the app like the text, never baked into the PNG"
+ ],
+ "figures": [
+  {
+   "id": "ct04-01",
+   "title": "Both rows run on the same time axis, so the pauses in the top row line up with the gaps between its slabs, and each step of the table line lines up wi…",
+   "path": "ct04-01@2x.png",
+   "width": 2400,
+   "height": 1800,
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "labels": [
+    {
+     "t": "tube",
+     "lang": "en",
+     "x": 0.1517,
+     "y": 0.2344,
+     "size": 0.0489,
+     "anchor": "start",
+     "color": "#1f2937",
+     "svg_x": 200.0,
+     "svg_y": 211.0
+    },
+    {
+     "t": "slice",
+     "lang": "en",
+     "x": 0.1675,
+     "y": 0.3022,
+     "size": 0.0489,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "table",
+     "lang": "en",
+     "x": 0.1425,
+     "y": 0.4167,
+     "size": 0.0489,
+     "anchor": "start",
+     "color": "#1f2937",
+     "svg_x": 189.0,
+     "svg_y": 375.0
+    },
+    {
+     "t": "time",
+     "lang": "en",
+     "x": 0.1675,
+     "y": 0.5056,
+     "size": 0.0489,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "tube",
+     "lang": "en",
+     "x": 0.1517,
+     "y": 0.7111,
+     "size": 0.0489,
+     "anchor": "start",
+     "color": "#1f2937",
+     "svg_x": 200.0,
+     "svg_y": 640.0
+    },
+    {
+     "t": "volume",
+     "lang": "en",
+     "x": 0.1142,
+     "y": 0.8389,
+     "size": 0.0422,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "table",
+     "lang": "en",
+     "x": 0.1425,
+     "y": 0.7778,
+     "size": 0.0489,
+     "anchor": "start",
+     "color": "#1f2937",
+     "svg_x": 189.0,
+     "svg_y": 700.0
+    },
+    {
+     "t": "time",
+     "lang": "en",
+     "x": 0.1675,
+     "y": 0.8878,
+     "size": 0.0422,
+     "anchor": "start",
+     "color": "#1f2937",
+     "svg_x": 201.0,
+     "svg_y": 815.0
+    },
+    {
+     "t": "axial: scan, pause, move the table",
+     "lang": "en",
+     "x": 0.0781,
+     "y": 0.1431,
+     "size": 0.0511,
+     "anchor": "start",
+     "color": "#7f1d1d",
+     "svg_x": 40.0,
+     "svg_y": 104.0
+    },
+    {
+     "t": "helical: nothing ever stops",
+     "lang": "en",
+     "x": 0.0781,
+     "y": 0.5889,
+     "size": 0.0511,
+     "anchor": "start",
+     "color": "#0f766e",
+     "svg_x": 40.0,
+     "svg_y": 530.0
+    }
+   ]
+  },
+  {
+   "id": "ct04-02",
+   "title": "Left, an axial scan: four separate rings of data, and nothing between them.",
+   "path": "ct04-02@2x.png",
+   "width": 2400,
+   "height": 1800,
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "labels": [
+    {
+     "t": "no data",
+     "lang": "en",
+     "x": 0.3918,
+     "y": 0.3714,
+     "size": 0.0489,
+     "anchor": "start",
+     "color": "#7f1d1d",
+     "svg_x": 466.0,
+     "svg_y": 345.0
+    },
+    {
+     "t": "starts",
+     "lang": "en",
+     "x": 0.55,
+     "y": 0.2644,
+     "size": 0.0489,
+     "anchor": "end",
+     "color": "#0f766e",
+     "svg_x": 732.0,
+     "svg_y": 228.0
+    },
+    {
+     "t": "z",
+     "lang": "en",
+     "x": 0.0998,
+     "y": 0.2289,
+     "size": 0.0489,
+     "anchor": "end",
+     "color": "#334155",
+     "svg_x": 88.0,
+     "svg_y": 206.0
+    },
+    {
+     "t": "axial: separate",
+     "lang": "en",
+     "x": 0.2394,
+     "y": 0.1467,
+     "size": 0.0511,
+     "anchor": "middle",
+     "color": "#7f1d1d",
+     "svg_x": 330.0,
+     "svg_y": 132.0
+    },
+    {
+     "t": "helical: one volume",
+     "lang": "en",
+     "x": 0.7,
+     "y": 0.2,
+     "size": 0.0511,
+     "anchor": "middle",
+     "color": "#0f766e",
+     "svg_x": 840.0,
+     "svg_y": 132.0
+    }
+   ]
+  },
+  {
+   "id": "ct04-03",
+   "title": "The slab is the beam, and the beam is the same width in all three rows; only the amber arrow changes, which is how far the table moves between one rot…",
+   "path": "ct04-03@2x.png",
+   "width": 2400,
+   "height": 1800,
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "labels": [
+    {
+     "t": "pitch 0.5",
+     "lang": "en",
+     "x": 0.0892,
+     "y": 0.2378,
+     "size": 0.0489,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "pitch 1",
+     "lang": "en",
+     "x": 0.1242,
+     "y": 0.4933,
+     "size": 0.0489,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "pitch 2",
+     "lang": "en",
+     "x": 0.1242,
+     "y": 0.7489,
+     "size": 0.0489,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "z",
+     "lang": "en",
+     "x": 0.9027,
+     "y": 0.8905,
+     "size": 0.0444,
+     "anchor": "start",
+     "color": "#334155",
+     "svg_x": 1108.0,
+     "svg_y": 842.0
+    },
+    {
+     "t": "overlap",
+     "lang": "en",
+     "x": 0.9219,
+     "y": 0.2098,
+     "size": 0.0467,
+     "anchor": "end",
+     "color": "#7f1d1d",
+     "lead": {
+      "pts": [
+       [
+        0.9217,
+        0.1689
+       ],
+       [
+        0.95,
+        0.1689
+       ],
+       [
+        0.95,
+        0.2311
+       ],
+       [
+        0.4633,
+        0.2311
+       ]
+      ],
+      "dot": [
+       0.4583,
+       0.2311
+      ]
+     },
+     "svg_x": 1108.0,
+     "svg_y": 152.0
+    },
+    {
+     "t": "0.5 beam width",
+     "lang": "en",
+     "x": 0.3633,
+     "y": 0.3978,
+     "size": 0.0467,
+     "anchor": "start",
+     "color": "#b45309",
+     "svg_x": 436.0,
+     "svg_y": 296.0
+    },
+    {
+     "t": "contiguous",
+     "lang": "en",
+     "x": 0.9219,
+     "y": 0.4244,
+     "size": 0.0467,
+     "anchor": "end",
+     "color": "#0f766e",
+     "lead": {
+      "pts": [
+       [
+        0.9217,
+        0.4244
+       ],
+       [
+        0.95,
+        0.4244
+       ],
+       [
+        0.95,
+        0.4867
+       ],
+       [
+        0.5217,
+        0.4867
+       ]
+      ],
+      "dot": [
+       0.5167,
+       0.4867
+      ]
+     },
+     "svg_x": 1108.0,
+     "svg_y": 382.0
+    },
+    {
+     "t": "1 beam width",
+     "lang": "en",
+     "x": 0.4316,
+     "y": 0.6338,
+     "size": 0.0467,
+     "anchor": "start",
+     "color": "#b45309",
+     "svg_x": 506.0,
+     "svg_y": 526.0
+    },
+    {
+     "t": "gap",
+     "lang": "en",
+     "x": 0.9219,
+     "y": 0.68,
+     "size": 0.0467,
+     "anchor": "end",
+     "color": "#7f1d1d",
+     "lead": {
+      "pts": [
+       [
+        0.9217,
+        0.68
+       ],
+       [
+        0.9375,
+        0.68
+       ],
+       [
+        0.9375,
+        0.6944
+       ],
+       [
+        0.4583,
+        0.6944
+       ],
+       [
+        0.4583,
+        0.7422
+       ]
+      ],
+      "dot": [
+       0.4583,
+       0.7422
+      ]
+     },
+     "svg_x": 1108.0,
+     "svg_y": 612.0
+    },
+    {
+     "t": "2 beam widths",
+     "lang": "en",
+     "x": 0.5443,
+     "y": 0.87,
+     "size": 0.0467,
+     "anchor": "start",
+     "color": "#b45309",
+     "svg_x": 646.0,
+     "svg_y": 756.0
+    },
+    {
+     "t": "beam width",
+     "lang": "en",
+     "x": 0.4133,
+     "y": 0.1467,
+     "size": 0.0467,
+     "anchor": "start",
+     "color": "#334155",
+     "svg_x": 496.0,
+     "svg_y": 152.0
+    }
+   ]
+  },
+  {
+   "id": "ct04-04",
+   "title": "The beam covers four slices at every pitch; the table advance decides where the next rotation starts.",
+   "path": "ct04-04@2x.png",
+   "width": 2400,
+   "height": 2040,
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    1020.0
+   ],
+   "labels": [
+    {
+     "t": "pitch 0.5",
+     "lang": "en",
+     "x": 0.0781,
+     "y": 0.152,
+     "size": 0.0431,
+     "anchor": "start",
+     "color": "#1f2937",
+     "svg_x": 93.0,
+     "svg_y": 190.0
+    },
+    {
+     "t": "pitch 1",
+     "lang": "en",
+     "x": 0.1125,
+     "y": 0.4706,
+     "size": 0.0431,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "pitch 2",
+     "lang": "en",
+     "x": 0.055,
+     "y": 0.7451,
+     "size": 0.0431,
+     "anchor": "start",
+     "color": "#1f2937",
+     "svg_x": 135.0,
+     "svg_y": 760.0
+    },
+    {
+     "t": "rotation 2",
+     "lang": "en",
+     "x": 0.6483,
+     "y": 0.3078,
+     "size": 0.0392,
+     "anchor": "start",
+     "color": "#b45309",
+     "svg_x": 546.0,
+     "svg_y": 306.0
+    },
+    {
+     "t": "rotation 1",
+     "lang": "en",
+     "x": 0.3667,
+     "y": 0.0686,
+     "size": 0.0431,
+     "anchor": "middle",
+     "color": "#0f766e",
+     "svg_x": 422.0,
+     "svg_y": 86.0
+    },
+    {
+     "t": "x2",
+     "lang": "en",
+     "x": 0.1417,
+     "y": 0.1961,
+     "size": 0.0353,
+     "anchor": "middle",
+     "color": "#1e293b",
+     "lead": {
+      "pts": [
+       [
+        0.1667,
+        0.1961
+       ],
+       [
+        0.2933,
+        0.1961
+       ]
+      ],
+      "dot": [
+       0.3017,
+       0.1961
+      ]
+     },
+     "svg_x": 453.0,
+     "svg_y": 194.0
+    },
+    {
+     "t": "x2",
+     "lang": "en",
+     "x": 0.1417,
+     "y": 0.2353,
+     "size": 0.0353,
+     "anchor": "middle",
+     "color": "#1e293b",
+     "lead": {
+      "pts": [
+       [
+        0.1667,
+        0.2353
+       ],
+       [
+        0.2933,
+        0.2353
+       ]
+      ],
+      "dot": [
+       0.3017,
+       0.2353
+      ]
+     },
+     "svg_x": 515.0,
+     "svg_y": 194.0
+    },
+    {
+     "t": "rotation 2",
+     "lang": "en",
+     "x": 0.5583,
+     "y": 0.6098,
+     "size": 0.0431,
+     "anchor": "middle",
+     "color": "#b45309",
+     "svg_x": 670.0,
+     "svg_y": 596.0
+    },
+    {
+     "t": "rotation 1",
+     "lang": "en",
+     "x": 0.255,
+     "y": 0.3798,
+     "size": 0.0392,
+     "anchor": "end",
+     "color": "#0f766e",
+     "svg_x": 422.0,
+     "svg_y": 376.0
+    },
+    {
+     "t": "9",
+     "lang": "en",
+     "x": 0.7119,
+     "y": 0.8078,
+     "size": 0.0333,
+     "anchor": "middle",
+     "color": "#475569",
+     "svg_x": 825.0,
+     "svg_y": 763.0
+    },
+    {
+     "t": "10",
+     "lang": "en",
+     "x": 0.7675,
+     "y": 0.8078,
+     "size": 0.0333,
+     "anchor": "middle",
+     "color": "#475569",
+     "svg_x": 887.0,
+     "svg_y": 763.0
+    },
+    {
+     "t": "11",
+     "lang": "en",
+     "x": 0.8223,
+     "y": 0.8078,
+     "size": 0.0333,
+     "anchor": "middle",
+     "color": "#475569",
+     "svg_x": 949.0,
+     "svg_y": 763.0
+    },
+    {
+     "t": "12",
+     "lang": "en",
+     "x": 0.8773,
+     "y": 0.8078,
+     "size": 0.0333,
+     "anchor": "middle",
+     "color": "#475569",
+     "svg_x": 1011.0,
+     "svg_y": 763.0
+    },
+    {
+     "t": "rotation 2",
+     "lang": "en",
+     "x": 0.779,
+     "y": 0.901,
+     "size": 0.0431,
+     "anchor": "middle",
+     "color": "#b45309",
+     "svg_x": 918.0,
+     "svg_y": 876.0
+    },
+    {
+     "t": "rotation 1",
+     "lang": "en",
+     "x": 0.3075,
+     "y": 0.6175,
+     "size": 0.0431,
+     "anchor": "middle",
+     "color": "#0f766e",
+     "svg_x": 422.0,
+     "svg_y": 656.0
+    },
+    {
+     "t": "gap",
+     "lang": "en",
+     "x": 0.7283,
+     "y": 0.5882,
+     "size": 0.0412,
+     "anchor": "middle",
+     "color": "#b91c1c",
+     "lead": {
+      "pts": [
+       [
+        0.7283,
+        0.6098
+       ],
+       [
+        0.7283,
+        0.6392
+       ]
+      ],
+      "dot": [
+       0.7283,
+       0.6471
+      ]
+     },
+     "svg_x": 670.0,
+     "svg_y": 668.0
+    },
+    {
+     "t": "slice",
+     "lang": "en",
+     "x": 0.6858,
+     "y": 0.1176,
+     "size": 0.0431,
+     "anchor": "start",
+     "color": "#334155",
+     "svg_x": 1052.0,
+     "svg_y": 146.0
+    },
+    {
+     "t": "1",
+     "lang": "en",
+     "x": 0.8977,
+     "y": 0.1676,
+     "size": 0.0412,
+     "anchor": "start",
+     "color": "#334155",
+     "svg_x": 1108.0,
+     "svg_y": 206.0
+    },
+    {
+     "t": "2",
+     "lang": "en",
+     "x": 0.8977,
+     "y": 0.2333,
+     "size": 0.0412,
+     "anchor": "start",
+     "color": "#334155",
+     "svg_x": 1108.0,
+     "svg_y": 258.0
+    },
+    {
+     "t": "3",
+     "lang": "en",
+     "x": 0.8977,
+     "y": 0.2971,
+     "size": 0.0412,
+     "anchor": "start",
+     "color": "#334155",
+     "svg_x": 1108.0,
+     "svg_y": 310.0
+    },
+    {
+     "t": "4",
+     "lang": "en",
+     "x": 0.8977,
+     "y": 0.3627,
+     "size": 0.0412,
+     "anchor": "start",
+     "color": "#334155",
+     "svg_x": 1108.0,
+     "svg_y": 362.0
+    },
+    {
+     "t": "5",
+     "lang": "en",
+     "x": 0.8977,
+     "y": 0.4294,
+     "size": 0.0412,
+     "anchor": "start",
+     "color": "#334155",
+     "svg_x": 1108.0,
+     "svg_y": 414.0
+    },
+    {
+     "t": "6",
+     "lang": "en",
+     "x": 0.8977,
+     "y": 0.4961,
+     "size": 0.0412,
+     "anchor": "start",
+     "color": "#334155",
+     "svg_x": 1108.0,
+     "svg_y": 466.0
+    },
+    {
+     "t": "7",
+     "lang": "en",
+     "x": 0.8977,
+     "y": 0.5637,
+     "size": 0.0412,
+     "anchor": "start",
+     "color": "#334155",
+     "svg_x": 1108.0,
+     "svg_y": 518.0
+    },
+    {
+     "t": "8",
+     "lang": "en",
+     "x": 0.8977,
+     "y": 0.6304,
+     "size": 0.0412,
+     "anchor": "start",
+     "color": "#334155",
+     "svg_x": 1108.0,
+     "svg_y": 570.0
+    }
+   ]
+  },
+  {
+   "id": "ct04-05",
+   "title": "The same total beam width T, cut into a different number of detector rows on each panel.",
+   "path": "ct04-05@2x.png",
+   "width": 2400,
+   "height": 1800,
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "labels": [
+    {
+     "t": "T",
+     "lang": "en",
+     "x": 0.2083,
+     "y": 0.5222,
+     "size": 0.0444,
+     "anchor": "middle",
+     "color": "#b45309",
+     "svg_x": 250.0,
+     "svg_y": 412.0
+    },
+    {
+     "t": "T",
+     "lang": "en",
+     "x": 0.5,
+     "y": 0.5222,
+     "size": 0.0444,
+     "anchor": "middle",
+     "color": "#b45309",
+     "svg_x": 600.0,
+     "svg_y": 412.0
+    },
+    {
+     "t": "T",
+     "lang": "en",
+     "x": 0.7917,
+     "y": 0.5222,
+     "size": 0.0444,
+     "anchor": "middle",
+     "color": "#b45309",
+     "svg_x": 950.0,
+     "svg_y": 412.0
+    },
+    {
+     "t": "z",
+     "lang": "en",
+     "x": 0.9002,
+     "y": 0.7911,
+     "size": 0.0489,
+     "anchor": "start",
+     "color": "#334155",
+     "svg_x": 1152.0,
+     "svg_y": 712.0
+    },
+    {
+     "t": "6 rows",
+     "lang": "en",
+     "x": 0.2083,
+     "y": 0.24,
+     "size": 0.0511,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "12 rows",
+     "lang": "en",
+     "x": 0.5,
+     "y": 0.24,
+     "size": 0.0511,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "24 rows",
+     "lang": "en",
+     "x": 0.7917,
+     "y": 0.24,
+     "size": 0.0511,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "pitch = travel per rotation ÷ T",
+     "lang": "en",
+     "x": 0.5,
+     "y": 0.6222,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#0f766e"
+    }
+   ]
+  },
+  {
+   "id": "ct04-06",
+   "title": "Scan time for a fixed range falls as pitch rises, because the table covers the same distance in fewer rotations.",
+   "path": "ct04-06@2x.png",
+   "width": 2400,
+   "height": 1920,
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    960.0
+   ],
+   "labels": [
+    {
+     "t": "2.00",
+     "lang": "en",
+     "x": 0.3885,
+     "y": 0.3406,
+     "size": 0.0458,
+     "anchor": "middle",
+     "color": "#0f766e",
+     "svg_x": 420.0,
+     "svg_y": 202.0
+    },
+    {
+     "t": "0.5",
+     "lang": "en",
+     "x": 0.35,
+     "y": 0.7208,
+     "size": 0.0458,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "1.00",
+     "lang": "en",
+     "x": 0.5167,
+     "y": 0.4292,
+     "size": 0.0458,
+     "anchor": "middle",
+     "color": "#0f766e"
+    },
+    {
+     "t": "1.0",
+     "lang": "en",
+     "x": 0.5167,
+     "y": 0.7208,
+     "size": 0.0458,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "0.67",
+     "lang": "en",
+     "x": 0.6833,
+     "y": 0.45,
+     "size": 0.0458,
+     "anchor": "middle",
+     "color": "#0f766e",
+     "svg_x": 820.0,
+     "svg_y": 481.3
+    },
+    {
+     "t": "1.5",
+     "lang": "en",
+     "x": 0.6833,
+     "y": 0.7208,
+     "size": 0.0458,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "0.50",
+     "lang": "en",
+     "x": 0.85,
+     "y": 0.526,
+     "size": 0.0458,
+     "anchor": "middle",
+     "color": "#0f766e",
+     "svg_x": 1020.0,
+     "svg_y": 517.0
+    },
+    {
+     "t": "2.0",
+     "lang": "en",
+     "x": 0.85,
+     "y": 0.7208,
+     "size": 0.0458,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "relative scan time",
+     "lang": "en",
+     "x": 0.275,
+     "y": 0.1375,
+     "size": 0.0458,
+     "anchor": "start",
+     "color": "#334155"
+    },
+    {
+     "t": "pitch",
+     "lang": "en",
+     "x": 0.6042,
+     "y": 0.7979,
+     "size": 0.0458,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "illustrative: time proportional to 1 / pitch,",
+     "lang": "en",
+     "x": 0.2519,
+     "y": 0.8526,
+     "size": 0.0354,
+     "anchor": "start",
+     "color": "#64748b",
+     "svg_x": 330.0,
+     "svg_y": 816.0
+    },
+    {
+     "t": "pitch 1 is the reference (dashed line)",
+     "lang": "en",
+     "x": 0.275,
+     "y": 0.8948,
+     "size": 0.0354,
+     "anchor": "start",
+     "color": "#64748b",
+     "lead": {
+      "pts": [
+       [
+        0.8767,
+        0.9021
+       ],
+       [
+        0.9267,
+        0.9021
+       ],
+       [
+        0.9267,
+        0.4646
+       ],
+       [
+        0.8933,
+        0.4646
+       ]
+      ],
+      "dot": [
+       0.8883,
+       0.4646
+      ]
+     },
+     "svg_x": 330.0,
+     "svg_y": 856.0
+    }
+   ]
+  },
+  {
+   "id": "ct04-07",
+   "title": "The slice sensitivity profile (schematic) is the shape of the slice along z.",
+   "path": "ct04-07@2x.png",
+   "width": 2400,
+   "height": 1800,
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "labels": [
+    {
+     "t": "z",
+     "lang": "en",
+     "x": 0.8969,
+     "y": 0.6323,
+     "size": 0.0489,
+     "anchor": "start",
+     "color": "#334155",
+     "svg_x": 1166.0,
+     "svg_y": 536.0
+    },
+    {
+     "t": "low pitch",
+     "lang": "en",
+     "x": 0.4667,
+     "y": 0.2667,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#0f766e"
+    },
+    {
+     "t": "high pitch",
+     "lang": "en",
+     "x": 0.75,
+     "y": 0.4,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#b45309"
+    },
+    {
+     "t": "effective slice width",
+     "lang": "en",
+     "x": 0.2549,
+     "y": 0.6228,
+     "size": 0.0378,
+     "anchor": "start",
+     "color": "#334155",
+     "svg_x": 310.0,
+     "svg_y": 576.0
+    },
+    {
+     "t": "narrow",
+     "lang": "en",
+     "x": 0.4667,
+     "y": 0.7022,
+     "size": 0.0444,
+     "anchor": "middle",
+     "color": "#0f766e",
+     "svg_x": 560.0,
+     "svg_y": 666.0
+    },
+    {
+     "t": "wide",
+     "lang": "en",
+     "x": 0.75,
+     "y": 0.7711,
+     "size": 0.0444,
+     "anchor": "middle",
+     "color": "#b45309",
+     "svg_x": 900.0,
+     "svg_y": 666.0
+    },
+    {
+     "t": "nominal collimation",
+     "lang": "en",
+     "x": 0.2583,
+     "y": 0.7844,
+     "size": 0.0378,
+     "anchor": "start",
+     "color": "#475569"
+    },
+    {
+     "t": "same",
+     "lang": "en",
+     "x": 0.4667,
+     "y": 0.8867,
+     "size": 0.0444,
+     "anchor": "middle",
+     "color": "#475569"
+    },
+    {
+     "t": "same",
+     "lang": "en",
+     "x": 0.75,
+     "y": 0.8867,
+     "size": 0.0444,
+     "anchor": "middle",
+     "color": "#475569"
+    }
+   ]
+  },
+  {
+   "id": "ct04-08",
+   "title": "The table keeps moving while the gantry turns, so the projections never fall in one flat plane.",
+   "path": "ct04-08@2x.png",
+   "width": 2400,
+   "height": 1800,
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "labels": [
+    {
+     "t": "z",
+     "lang": "en",
+     "x": 0.1667,
+     "y": 0.1689,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "target z",
+     "lang": "en",
+     "x": 0.6567,
+     "y": 0.4667,
+     "size": 0.0467,
+     "anchor": "end",
+     "color": "#0f766e",
+     "svg_x": 776.0,
+     "svg_y": 428.0
+    },
+    {
+     "t": "value at target z",
+     "lang": "en",
+     "x": 0.5067,
+     "y": 0.3911,
+     "size": 0.0444,
+     "anchor": "start",
+     "color": "#0f766e"
+    },
+    {
+     "t": "planar slice",
+     "lang": "en",
+     "x": 0.7417,
+     "y": 0.5889,
+     "size": 0.0444,
+     "anchor": "middle",
+     "color": "#0f766e"
+    }
+   ]
+  },
+  {
+   "id": "ct04-09",
+   "title": "Overlapping reconstruction: 1 mm slices rebuilt at a 0.7 mm interval from one acquisition, so each slice shares part of its data with the next and a t…",
+   "path": "ct04-09@2x.png",
+   "width": 2400,
+   "height": 1800,
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "labels": [
+    {
+     "t": "1 mm",
+     "lang": "en",
+     "x": 0.225,
+     "y": 0.2556,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#b45309",
+     "svg_x": 270.0,
+     "svg_y": 250.0
+    },
+    {
+     "t": "every 0.7 mm",
+     "lang": "en",
+     "x": 0.0918,
+     "y": 0.7436,
+     "size": 0.0489,
+     "anchor": "start",
+     "color": "#b45309",
+     "svg_x": 120.0,
+     "svg_y": 706.0
+    },
+    {
+     "t": "0.3 mm shared",
+     "lang": "en",
+     "x": 0.9219,
+     "y": 0.2039,
+     "size": 0.0489,
+     "anchor": "end",
+     "color": "#334155",
+     "svg_x": 1140.0,
+     "svg_y": 150.0
+    },
+    {
+     "t": "z",
+     "lang": "en",
+     "x": 0.9219,
+     "y": 0.89,
+     "size": 0.0489,
+     "anchor": "end",
+     "color": "#334155",
+     "svg_x": 1140.0,
+     "svg_y": 838.0
+    }
+   ]
+  },
+  {
+   "id": "ct04-10",
+   "title": "How detector width grew: from the 2- and 4-slice systems of the early 1990s, through 16-slice, 64-slice, 128-slice and 256-slice systems, to the 320-r…",
+   "path": "ct04-10@2x.png",
+   "width": 2400,
+   "height": 1800,
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "labels": [
+    {
+     "t": "2",
+     "lang": "en",
+     "x": 0.1688,
+     "y": 0.2333,
+     "size": 0.0844,
+     "anchor": "middle",
+     "color": "#334155",
+     "svg_x": 190.0,
+     "svg_y": 282.0
+    },
+    {
+     "t": "slices",
+     "lang": "en",
+     "x": 0.1688,
+     "y": 0.3,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#334155",
+     "svg_x": 190.0,
+     "svg_y": 335.0
+    },
+    {
+     "t": "4",
+     "lang": "en",
+     "x": 0.379,
+     "y": 0.2333,
+     "size": 0.0844,
+     "anchor": "middle",
+     "color": "#334155",
+     "svg_x": 460.0,
+     "svg_y": 282.0
+    },
+    {
+     "t": "slices",
+     "lang": "en",
+     "x": 0.379,
+     "y": 0.3,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#334155",
+     "svg_x": 460.0,
+     "svg_y": 335.0
+    },
+    {
+     "t": "16",
+     "lang": "en",
+     "x": 0.5867,
+     "y": 0.2333,
+     "size": 0.0844,
+     "anchor": "middle",
+     "color": "#334155",
+     "svg_x": 730.0,
+     "svg_y": 282.0
+    },
+    {
+     "t": "slices",
+     "lang": "en",
+     "x": 0.5867,
+     "y": 0.3,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#334155",
+     "svg_x": 730.0,
+     "svg_y": 335.0
+    },
+    {
+     "t": "64",
+     "lang": "en",
+     "x": 0.7977,
+     "y": 0.2333,
+     "size": 0.0844,
+     "anchor": "middle",
+     "color": "#334155",
+     "svg_x": 1000.0,
+     "svg_y": 282.0
+    },
+    {
+     "t": "slices",
+     "lang": "en",
+     "x": 0.7977,
+     "y": 0.3,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#334155",
+     "svg_x": 1000.0,
+     "svg_y": 335.0
+    },
+    {
+     "t": "128",
+     "lang": "en",
+     "x": 0.1823,
+     "y": 0.7444,
+     "size": 0.0844,
+     "anchor": "middle",
+     "color": "#334155",
+     "svg_x": 190.0,
+     "svg_y": 612.0
+    },
+    {
+     "t": "slices",
+     "lang": "en",
+     "x": 0.1823,
+     "y": 0.8087,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#334155",
+     "svg_x": 190.0,
+     "svg_y": 665.0
+    },
+    {
+     "t": "256",
+     "lang": "en",
+     "x": 0.4196,
+     "y": 0.7444,
+     "size": 0.0844,
+     "anchor": "middle",
+     "color": "#334155",
+     "svg_x": 460.0,
+     "svg_y": 612.0
+    },
+    {
+     "t": "slices",
+     "lang": "en",
+     "x": 0.4196,
+     "y": 0.8087,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#334155",
+     "svg_x": 460.0,
+     "svg_y": 665.0
+    },
+    {
+     "t": "320",
+     "lang": "en",
+     "x": 0.6569,
+     "y": 0.7444,
+     "size": 0.0844,
+     "anchor": "middle",
+     "color": "#334155",
+     "svg_x": 730.0,
+     "svg_y": 612.0
+    },
+    {
+     "t": "slices",
+     "lang": "en",
+     "x": 0.6569,
+     "y": 0.8087,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#334155",
+     "svg_x": 730.0,
+     "svg_y": 665.0
+    },
+    {
+     "t": "rows read per rotation",
+     "lang": "en",
+     "x": 0.5602,
+     "y": 0.1406,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#334155",
+     "svg_x": 1150.0,
+     "svg_y": 130.0
+    }
+   ]
+  },
+  {
+   "id": "ct04-11",
+   "title": "Rows acquired thin can be summed electronically into thicker slices, so one acquisition serves both a thin-slice read and a thicker routine read witho…",
+   "path": "ct04-11@2x.png",
+   "width": 2400,
+   "height": 1800,
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "labels": [
+    {
+     "t": "rows acquired thin",
+     "lang": "en",
+     "x": 0.9219,
+     "y": 0.2111,
+     "size": 0.0489,
+     "anchor": "end",
+     "color": "#0f766e",
+     "svg_x": 1160.0,
+     "svg_y": 150.0
+    },
+    {
+     "t": "summed into thick slices",
+     "lang": "en",
+     "x": 0.9219,
+     "y": 0.8878,
+     "size": 0.0489,
+     "anchor": "end",
+     "color": "#b45309",
+     "svg_x": 1160.0,
+     "svg_y": 800.0
+    },
+    {
+     "t": "4 rows",
+     "lang": "en",
+     "x": 0.2867,
+     "y": 0.1444,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#b45309"
+    }
+   ]
+  },
+  {
+   "id": "ct04-12",
+   "title": "Why a wide array needs a different reconstruction.",
+   "path": "ct04-12@2x.png",
+   "width": 2400,
+   "height": 1800,
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "labels": [
+    {
+     "t": "narrow beam",
+     "lang": "en",
+     "x": 0.3514,
+     "y": 0.2667,
+     "size": 0.0489,
+     "anchor": "end",
+     "color": "#334155",
+     "svg_x": 300.0,
+     "svg_y": 240.0
+    },
+    {
+     "t": "fan-like",
+     "lang": "en",
+     "x": 0.25,
+     "y": 0.3289,
+     "size": 0.0489,
+     "anchor": "end",
+     "color": "#334155"
+    },
+    {
+     "t": "wide array",
+     "lang": "en",
+     "x": 0.2973,
+     "y": 0.7111,
+     "size": 0.0489,
+     "anchor": "end",
+     "color": "#334155",
+     "svg_x": 300.0,
+     "svg_y": 640.0
+    },
+    {
+     "t": "cone angle",
+     "lang": "en",
+     "x": 0.3031,
+     "y": 0.78,
+     "size": 0.0489,
+     "anchor": "end",
+     "color": "#334155",
+     "svg_x": 300.0,
+     "svg_y": 696.0
+    },
+    {
+     "t": "outer rays oblique",
+     "lang": "en",
+     "x": 0.0781,
+     "y": 0.6056,
+     "size": 0.0489,
+     "anchor": "start",
+     "color": "#7f1d1d",
+     "svg_x": 40.0,
+     "svg_y": 545.0
+    },
+    {
+     "t": "z",
+     "lang": "en",
+     "x": 0.9111,
+     "y": 0.4287,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#334155",
+     "svg_x": 1150.0,
+     "svg_y": 400.0
+    }
+   ]
+  },
+  {
+   "id": "ct04-13",
+   "title": "Overranging: the extra rotations that run past each end of the planned range, because the beam has to be fully inside the volume before data starts.",
+   "path": "ct04-13@2x.png",
+   "width": 2400,
+   "height": 1800,
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "labels": [
+    {
+     "t": "extra rotation",
+     "lang": "en",
+     "x": 0.3583,
+     "y": 0.7667,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#b91c1c",
+     "svg_x": 460.0,
+     "svg_y": 690.0
+    },
+    {
+     "t": "extra rotation",
+     "lang": "en",
+     "x": 0.6917,
+     "y": 0.7667,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#b91c1c",
+     "svg_x": 800.0,
+     "svg_y": 690.0
+    },
+    {
+     "t": "planned range",
+     "lang": "en",
+     "x": 0.525,
+     "y": 0.8556,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#0f766e"
+    },
+    {
+     "t": "z",
+     "lang": "en",
+     "x": 0.0917,
+     "y": 0.2978,
+     "size": 0.0489,
+     "anchor": "middle",
+     "color": "#334155"
+    }
+   ]
+  }
+ ]
+}

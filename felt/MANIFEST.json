@@ -1,0 +1,89 @@
+{
+ "package": "felt-ct",
+ "build": "2026-12-24T0218",
+ "what": "Needle-felt 3D redraws of the CT lectures' inline-SVG figures: 2x RGBA PNGs with a transparent background and the labels kept as live text in JSON, not baked into the picture.",
+ "read": {
+  "pack": "figs_felt_ct.js",
+  "how": "FIGDATA[\"<figure id>\"] = the figure's final path. lec/manifest.js lists the pack in packs[] for ct4 and ct5; figload.js fetches it when the lecture opens, so it is not a script tag in the page.",
+  "labels": "window.__FELT[\"<figure id>\"] = {lec, w, h, vb:[w,h], n, labels:\"felt/ct-0N/figures.json\"}. A label is {t, lang:\"en\", x, y, size (0-1 of vb), anchor, color, rotate?}; the app draws them over the image as an svg.lblov layer.",
+  "order": "figures are listed in the pack in figure-id order; within a lecture the JSON figures[] array is the same order."
+ },
+ "lectures": [
+  {
+   "key": "ct04",
+   "dir": "felt/ct-04",
+   "figures": 13,
+   "labels": 116,
+   "json": "felt/ct-04/figures.json",
+   "order": [
+    "ct04-01",
+    "ct04-02",
+    "ct04-03",
+    "ct04-04",
+    "ct04-05",
+    "ct04-06",
+    "ct04-07",
+    "ct04-08",
+    "ct04-09",
+    "ct04-10",
+    "ct04-11",
+    "ct04-12",
+    "ct04-13"
+   ],
+   "sizes": [
+    "2400x1800",
+    "2400x1920",
+    "2400x2040"
+   ]
+  },
+  {
+   "key": "ct05",
+   "dir": "felt/ct-05",
+   "figures": 10,
+   "labels": 77,
+   "json": "felt/ct-05/figures.json",
+   "order": [
+    "ct05-01",
+    "ct05-02",
+    "ct05-03",
+    "ct05-04",
+    "ct05-05",
+    "ct05-06",
+    "ct05-07",
+    "ct05-08",
+    "ct05-09",
+    "ct05-10"
+   ],
+   "sizes": [
+    "680x156",
+    "680x184",
+    "680x192",
+    "680x216",
+    "680x220",
+    "680x320",
+    "680x328",
+    "680x336",
+    "680x380",
+    "680x416"
+   ]
+  }
+ ],
+ "header_only": [],
+ "untouched": [
+  "ct-01, ct-02, ct-03 carry no inline SVG (FIGDATA rasters) and are not in this package",
+  "ct-05's eight real <img> figures (radiographs and a dental photo) are not touched"
+ ],
+ "rules": {
+  "shapes": "every shape comes from the image model, never from code",
+  "labels": "live text over the picture, English only, never baked in",
+  "background": "transparent; the inset cream panel belongs to the app card",
+  "numbers": "English digits; violet lead and amber second, the rest from the lecture's own palette"
+ },
+ "note_header": "nothing became header-only: every packaged figure still carries its drawing (4-72 shapes in the source svg). No figure in ct-04 or ct-05 is a bare formula, so none had to stay text under the new rule.",
+ "gates": {
+  "syntax": "node --check figs_felt_ct.js",
+  "keys_files_versions": "node tools/gate_felt.js  (also --update to re-record felt/versions.json after a redraw)",
+  "repo": "node tools/gate_keys.js && node tools/gate_versions.js && python3 tools/gate_lectures.py && python3 tools/gate_inline.py"
+ },
+ "release_note": "the site's manifest.json and the build stamp are the release flow's: node tools/set_build.js stamps build.json + lec/manifest.json and regenerates manifest.json. figload.js fetches a pack with ?v=<manifest build>, so a changed pack needs the build stamp to move."
+}

@@ -48,6 +48,12 @@
   "mri2": {
    "pdf": "MRI_Pulse_Sequences_Narrated.pdf",
    "skip": "1,2,3,30"
+  },
+  "ct6": {
+   "pdf": "CT Radiography pdf 06.pdf"
+  },
+  "bio6": {
+   "pdf": "radio biology ppt 06.pdf"
   }
  }
 }

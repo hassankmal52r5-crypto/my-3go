@@ -70,12 +70,23 @@ def page_text(page):
         if not ln: continue
         thisblock=blockof[idx]
         # inside the line: join fragments whose gap is tiny
+        # the space width is a property of THIS line's font and size, not of the page: a caption
+        # set larger than the body has wider spaces, and a line written as one run has narrower
+        # ones. A page-wide threshold glued whole sentences together (ct-06 p38). So the line's own
+        # median gap is the base, and only a gap far tighter than it - or a pair the dictionary
+        # says is one word - is joined.
+        gaps=[ln[i][0]-ln[i-1][1] for i in range(1,len(ln))]
+        base=mg
+        if len(gaps)>=2:
+            g=sorted(gaps); base=g[len(g)//2]
         line=''
         for i,(x0,x1,t) in enumerate(ln):
             if i==0: line=t; continue
             gap=x0-ln[i-1][1]
-            if (thr and gap < thr) or (thr is None and merge_ok(ln[i-1][2], t)): line+=t
-            else: line+=' '+t
+            if gap < 0: join=True
+            elif base: join = gap < 0.15*base or (gap < 0.35*base and merge_ok(ln[i-1][2], t))
+            else: join = merge_ok(ln[i-1][2], t)
+            line += t if join else ' '+t
         if prev is None or thisblock!=prevblock:
             if prev is not None: out.append(cur)
             cur=line
@@ -104,13 +115,18 @@ def finalize(text, vocab):
     known=DICT|vocab
     SHORT=set('a i an am as at be by do go he if in is it me my no of on or ox so to up us we'.split())
     def core(w): return re.sub(r'[^A-Za-z]','',w).lower()
-    def is_ok(c): return (c in known and len(c)>=3) or c in SHORT
+    def is_ok(c, raw=''):
+        # a short all-caps token is a term, not a broken word: CT, MPR, PET, HU, Gy, kVp. Without
+        # this, "a CT" became "aCT" and "and MPR" became "andMPR", because the repair merged a
+        # two-letter acronym into its neighbour whenever the glued form happened to be a word.
+        if raw and len(raw) <= 5 and raw.isupper() and raw.isalpha(): return True
+        return (c in known and len(c)>=3) or c in SHORT
     toks=[t for t in text.split(' ') if t]
     for _pass in range(400):
         changed=False
         for i,w in enumerate(toks):
             c=core(w)
-            if not c or is_ok(c): continue
+            if not c or is_ok(c, w): continue
             if w[0] in '-–—' or w[-1] in '-–—': continue
             cands=[]
             if i>0 and toks[i-1][-1] not in '-–—' and is_ok(core(toks[i-1]+w)): cands.append(('L',i-1))

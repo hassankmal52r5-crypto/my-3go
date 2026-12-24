@@ -98,14 +98,24 @@ def main():
         if sheets != len(man_ids): fail("counts: %d review sheets for %d lectures" % (sheets, len(man_ids)))
         missing = [l for l in man_ids if l not in sheets_map]
         if missing: fail("counts: no sheet for " + ", ".join(missing[:6]))
-        short = []
+        # A number the gate cannot read is NOT a zero. Recording 0 for an unparsed line
+        # reported two healthy sheets as "below their own floor" for two hours tonight,
+        # so every unread number now fails loudly and names the sheet and the field.
+        short, unread = [], []
         for lid, body in sheets_map.items():
             q = re.search(r"quiz: (\d+)", body)
             r = re.search(r"recall: (\d+)", body)
             n = len(re.findall(r"\{ w: \d+, t: ", body))
-            if not q or not r: short.append("%s (no quiz/recall number)" % lid); continue
+            missing = [name for name, hit in (("quiz", q), ("recall", r)) if not hit]
+            if missing:
+                unread.append("%s: no readable %s line" % (lid, "/".join(missing)))
+                continue
+            if n == 0:
+                unread.append("%s: no readable items ({ w: N, t: ... })" % lid)
+                continue
             want = max(6, min(16, round(int(q.group(1)) / 2 + int(r.group(1)) / 4)))
             if n < want: short.append("%s %d<%d" % (lid, n, want))
+        if unread: fail("counts: could not READ the number, not a zero: " + "; ".join(unread[:6]))
         if short: fail("counts: " + str(len(short)) + " sheet(s) below their own floor: " + ", ".join(short[:6]))
         notes.append("%d sheets / %d points" % (sheets, points))
 

@@ -39,7 +39,7 @@ rm -rf "$WWW"; mkdir -p "$WWW"
 # site for the installed college app, and bundling it here tripled this APK to 181 MB.
 tar -c --exclude=./android --exclude=./.git --exclude=./.github --exclude=./.well-known \
     --exclude=./.gitignore --exclude=./README.md --exclude=./tools --exclude=./apk --exclude=./faculty \
-    --exclude=./clark.js --exclude=./clark_figs.js --exclude=./ne-clark.js --exclude=./sim.js \
+    --exclude=./_source --exclude=./clark.js --exclude=./clark_figs.js --exclude=./ne-clark.js --exclude=./sim.js \
     --exclude='./lec/clark-*' . | tar -x -C "$WWW"
 node "$(dirname "$0")/make-shell.js"
 cp manifest.json "$WWW/MANIFEST.json"

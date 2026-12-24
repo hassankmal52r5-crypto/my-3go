@@ -1,0 +1,946 @@
+{
+ "lecture": "ct-05",
+ "source": "lec/ct-05.js",
+ "recipe": "needle-felt 3D, approved sample fig-cardiac-3d",
+ "generated": "2026-12-24T02:16:26",
+ "notes": [
+  "labels are real text rendered by the app, not baked into the PNG",
+  "English only: every label is lang en (app owner rule)",
+  "x,y,size are normalized 0-1 against the source viewBox; anchor is start|middle|end",
+  "PNGs are RGBA with a transparent background; the card/inset panel is app-side",
+  "a label that sits far from the element it names carries lead:{pts,dot} - a callout line",
+  "in the same normalized space, drawn by the app like the text, never baked into the PNG"
+ ],
+ "figures": [
+  {
+   "id": "ct05-01",
+   "title": "Resolved vs.",
+   "path": "ct05-01@2x.png",
+   "width": 680,
+   "height": 220,
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    110.0
+   ],
+   "labels": [
+    {
+     "t": "Resolved:",
+     "lang": "en",
+     "x": 0.3324,
+     "y": 0.6364,
+     "size": 0.0864,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "two separate objects",
+     "lang": "en",
+     "x": 0.3324,
+     "y": 0.7455,
+     "size": 0.0818,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "Not resolved:",
+     "lang": "en",
+     "x": 0.7118,
+     "y": 0.6364,
+     "size": 0.0864,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "appears as one blob",
+     "lang": "en",
+     "x": 0.7118,
+     "y": 0.7455,
+     "size": 0.0818,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "x–y: in-plane",
+     "lang": "en",
+     "x": 0.3324,
+     "y": 0.9091,
+     "size": 0.0818,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "z: through-plane",
+     "lang": "en",
+     "x": 0.7118,
+     "y": 0.9091,
+     "size": 0.0818,
+     "anchor": "middle",
+     "color": "#6b7280"
+    }
+   ]
+  },
+  {
+   "id": "ct05-02",
+   "title": "Line-pair patterns: groups of bars that get finer from left to right, the standard way to ask how small a pair of lines a system can still show as two…",
+   "path": "ct05-02@2x.png",
+   "width": 680,
+   "height": 156,
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    78.0
+   ],
+   "labels": [
+    {
+     "t": "coarse",
+     "lang": "en",
+     "x": 0.1765,
+     "y": 0.8205,
+     "size": 0.1218,
+     "anchor": "middle",
+     "color": "#6b7280",
+     "svg_x": 60.0,
+     "svg_y": 70.0
+    },
+    {
+     "t": "fine (higher lp/cm)",
+     "lang": "en",
+     "x": 0.6324,
+     "y": 0.8205,
+     "size": 0.1218,
+     "anchor": "middle",
+     "color": "#6b7280",
+     "svg_x": 215.0,
+     "svg_y": 70.0
+    }
+   ]
+  },
+  {
+   "id": "ct05-03",
+   "title": "The modulation transfer function against spatial frequency, drawn illustratively for two kernels: a sharp kernel holds contrast out to higher line pai…",
+   "path": "ct05-03@2x.png",
+   "width": 680,
+   "height": 416,
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    208.0
+   ],
+   "labels": [
+    {
+     "t": "MTF",
+     "lang": "en",
+     "x": 0.0412,
+     "y": 0.375,
+     "size": 0.0433,
+     "anchor": "middle",
+     "color": "#1e1b4b",
+     "rotate": -90.0,
+     "svg_x": 24.0,
+     "svg_y": 78.0
+    },
+    {
+     "t": "Spatial frequency (lp/cm)",
+     "lang": "en",
+     "x": 0.5176,
+     "y": 0.75,
+     "size": 0.0433,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "0",
+     "lang": "en",
+     "x": 0.1088,
+     "y": 0.6394,
+     "size": 0.0433,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 41.0,
+     "svg_y": 133.0
+    },
+    {
+     "t": "0.2",
+     "lang": "en",
+     "x": 0.1088,
+     "y": 0.5394,
+     "size": 0.0433,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 41.0,
+     "svg_y": 112.2
+    },
+    {
+     "t": "0.4",
+     "lang": "en",
+     "x": 0.1088,
+     "y": 0.4394,
+     "size": 0.0433,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 41.0,
+     "svg_y": 91.4
+    },
+    {
+     "t": "0.6",
+     "lang": "en",
+     "x": 0.1088,
+     "y": 0.3394,
+     "size": 0.0433,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 41.0,
+     "svg_y": 70.6
+    },
+    {
+     "t": "0.8",
+     "lang": "en",
+     "x": 0.1088,
+     "y": 0.2394,
+     "size": 0.0433,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 41.0,
+     "svg_y": 49.8
+    },
+    {
+     "t": "1",
+     "lang": "en",
+     "x": 0.1088,
+     "y": 0.1394,
+     "size": 0.0433,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 41.0,
+     "svg_y": 29.0
+    },
+    {
+     "t": "2",
+     "lang": "en",
+     "x": 0.2882,
+     "y": 0.6875,
+     "size": 0.0433,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "4",
+     "lang": "en",
+     "x": 0.4412,
+     "y": 0.6875,
+     "size": 0.0433,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "6",
+     "lang": "en",
+     "x": 0.5941,
+     "y": 0.6875,
+     "size": 0.0433,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "8",
+     "lang": "en",
+     "x": 0.7471,
+     "y": 0.6875,
+     "size": 0.0433,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "10",
+     "lang": "en",
+     "x": 0.9,
+     "y": 0.6875,
+     "size": 0.0433,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "MTF (illustrative)",
+     "lang": "en",
+     "x": 0.1529,
+     "y": 0.0769,
+     "size": 0.0457,
+     "anchor": "start",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "Sharp kernel",
+     "lang": "en",
+     "x": 0.3382,
+     "y": 0.8083,
+     "size": 0.0433,
+     "anchor": "start",
+     "color": "#1e1b4b",
+     "svg_x": 59.0,
+     "svg_y": 166.0
+    },
+    {
+     "t": "Smooth kernel",
+     "lang": "en",
+     "x": 0.6029,
+     "y": 0.8083,
+     "size": 0.0433,
+     "anchor": "start",
+     "color": "#1e1b4b",
+     "svg_x": 155.0,
+     "svg_y": 166.0
+    }
+   ]
+  },
+  {
+   "id": "ct05-04",
+   "title": "The penumbra widens with the spot: every edge pays.",
+   "path": "ct05-04@2x.png",
+   "width": 680,
+   "height": 320,
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    160.0
+   ],
+   "labels": [
+    {
+     "t": "Small focal spot: narrow penumbra",
+     "lang": "en",
+     "x": 0.4706,
+     "y": 0.4,
+     "size": 0.0594,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "Large focal spot: wide penumbra",
+     "lang": "en",
+     "x": 0.4706,
+     "y": 0.9,
+     "size": 0.0594,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    }
+   ]
+  },
+  {
+   "id": "ct05-05",
+   "title": "Partial-volume effect, drawn schematically: a voxel that straddles bone and soft tissue records one averaged CT number instead of either of them, so t…",
+   "path": "ct05-05@2x.png",
+   "width": 680,
+   "height": 192,
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    96.0
+   ],
+   "labels": [
+    {
+     "t": "Bone",
+     "lang": "en",
+     "x": 0.116,
+     "y": 0.3875,
+     "size": 0.0885,
+     "anchor": "middle",
+     "color": "#ffffff",
+     "svg_x": 41.0,
+     "svg_y": 46.0
+    },
+    {
+     "t": "Soft",
+     "lang": "en",
+     "x": 0.2588,
+     "y": 0.782,
+     "size": 0.0885,
+     "anchor": "middle",
+     "color": "#1e1b4b",
+     "svg_x": 83.0,
+     "svg_y": 46.0
+    },
+    {
+     "t": "tissue",
+     "lang": "en",
+     "x": 0.2679,
+     "y": 0.6731,
+     "size": 0.0885,
+     "anchor": "middle",
+     "color": "#1e1b4b",
+     "svg_x": 83.0,
+     "svg_y": 56.0
+    },
+    {
+     "t": "Mixed voxel",
+     "lang": "en",
+     "x": 0.1824,
+     "y": 0.901,
+     "size": 0.099,
+     "anchor": "middle",
+     "color": "#6b7280",
+     "svg_x": 62.0,
+     "svg_y": 78.0
+    },
+    {
+     "t": "One averaged CT number",
+     "lang": "en",
+     "x": 0.6059,
+     "y": 0.8333,
+     "size": 0.099,
+     "anchor": "middle",
+     "color": "#b45309"
+    }
+   ]
+  },
+  {
+   "id": "ct05-06",
+   "title": "A uniform region of the same tissue, drawn schematically at two exposures: few photons leave the pixels speckled, many photons leave them smooth, and …",
+   "path": "ct05-06@2x.png",
+   "width": 680,
+   "height": 184,
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    92.0
+   ],
+   "labels": [
+    {
+     "t": "High noise: few photons",
+     "lang": "en",
+     "x": 0.2015,
+     "y": 0.8913,
+     "size": 0.1033,
+     "anchor": "middle",
+     "color": "#b45309",
+     "svg_x": 51.0,
+     "svg_y": 82.0
+    },
+    {
+     "t": "Low noise: many photons",
+     "lang": "en",
+     "x": 0.6382,
+     "y": 0.8913,
+     "size": 0.1033,
+     "anchor": "middle",
+     "color": "#0f766e"
+    }
+   ]
+  },
+  {
+   "id": "ct05-07",
+   "title": "Noise against mAs, drawn illustratively: noise falls as the square root of the exposure, so four times the mAs halves it and sixteen times would halve…",
+   "path": "ct05-07@2x.png",
+   "width": 680,
+   "height": 336,
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    168.0
+   ],
+   "labels": [
+    {
+     "t": "Relative mAs (photons N)",
+     "lang": "en",
+     "x": 0.5147,
+     "y": 0.875,
+     "size": 0.0536,
+     "anchor": "middle",
+     "color": "#1e1b4b",
+     "svg_x": 175.0,
+     "svg_y": 148.0
+    },
+    {
+     "t": "0",
+     "lang": "en",
+     "x": 0.1088,
+     "y": 0.744,
+     "size": 0.0536,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 41.0,
+     "svg_y": 125.0
+    },
+    {
+     "t": "0.2",
+     "lang": "en",
+     "x": 0.1088,
+     "y": 0.6488,
+     "size": 0.0536,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 41.0,
+     "svg_y": 109.0
+    },
+    {
+     "t": "0.4",
+     "lang": "en",
+     "x": 0.1088,
+     "y": 0.5536,
+     "size": 0.0536,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 41.0,
+     "svg_y": 93.0
+    },
+    {
+     "t": "0.6",
+     "lang": "en",
+     "x": 0.1088,
+     "y": 0.4583,
+     "size": 0.0536,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 41.0,
+     "svg_y": 77.0
+    },
+    {
+     "t": "0.8",
+     "lang": "en",
+     "x": 0.1088,
+     "y": 0.3631,
+     "size": 0.0536,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 41.0,
+     "svg_y": 60.999999999999986
+    },
+    {
+     "t": "1",
+     "lang": "en",
+     "x": 0.1088,
+     "y": 0.2679,
+     "size": 0.0536,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 41.0,
+     "svg_y": 45.0
+    },
+    {
+     "t": "1.2",
+     "lang": "en",
+     "x": 0.1088,
+     "y": 0.1726,
+     "size": 0.0536,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 41.0,
+     "svg_y": 29.0
+    },
+    {
+     "t": "1.00",
+     "lang": "en",
+     "x": 0.2301,
+     "y": 0.9455,
+     "size": 0.0565,
+     "anchor": "middle",
+     "color": "#1e1b4b",
+     "svg_x": 78.25,
+     "svg_y": 37.0
+    },
+    {
+     "t": "×1",
+     "lang": "en",
+     "x": 0.2301,
+     "y": 0.8036,
+     "size": 0.0565,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "0.71",
+     "lang": "en",
+     "x": 0.4199,
+     "y": 0.3583,
+     "size": 0.0565,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "×2",
+     "lang": "en",
+     "x": 0.4199,
+     "y": 0.8036,
+     "size": 0.0565,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "0.50",
+     "lang": "en",
+     "x": 0.6096,
+     "y": 0.4583,
+     "size": 0.0565,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "×4",
+     "lang": "en",
+     "x": 0.6096,
+     "y": 0.8036,
+     "size": 0.0565,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "0.35",
+     "lang": "en",
+     "x": 0.7993,
+     "y": 0.5,
+     "size": 0.0565,
+     "anchor": "middle",
+     "color": "#1e1b4b",
+     "svg_x": 271.75,
+     "svg_y": 89.0
+    },
+    {
+     "t": "×8",
+     "lang": "en",
+     "x": 0.7993,
+     "y": 0.8036,
+     "size": 0.0565,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "Illustrative: 4× mAs halves the noise",
+     "lang": "en",
+     "x": 0.5147,
+     "y": 0.9702,
+     "size": 0.0536,
+     "anchor": "middle",
+     "color": "#6b7280",
+     "svg_x": 175.0,
+     "svg_y": 158.0
+    }
+   ]
+  },
+  {
+   "id": "ct05-08",
+   "title": "CT number against the linear attenuation coefficient: the relation is a straight line, and the materials marked on it, air, water, acrylic and bone-eq…",
+   "path": "ct05-08@2x.png",
+   "width": 680,
+   "height": 328,
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    164.0
+   ],
+   "labels": [
+    {
+     "t": "CT number (HU)",
+     "lang": "en",
+     "x": 0.1529,
+     "y": 0.3852,
+     "size": 0.0549,
+     "anchor": "middle",
+     "color": "#1e1b4b",
+     "rotate": -90.0,
+     "svg_x": 18.0,
+     "svg_y": 74.0
+    },
+    {
+     "t": "Linear attenuation coefficient (μ)",
+     "lang": "en",
+     "x": 0.5059,
+     "y": 0.8902,
+     "size": 0.0549,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "Air",
+     "lang": "en",
+     "x": 0.2174,
+     "y": 0.6945,
+     "size": 0.0549,
+     "anchor": "start",
+     "color": "#1e1b4b",
+     "svg_x": 73.4,
+     "svg_y": 111.96000000000001
+    },
+    {
+     "t": "Water",
+     "lang": "en",
+     "x": 0.4384,
+     "y": 0.5317,
+     "size": 0.0549,
+     "anchor": "start",
+     "color": "#1e1b4b",
+     "svg_x": 147.32,
+     "svg_y": 86.19999999999999
+    },
+    {
+     "t": "Acrylic",
+     "lang": "en",
+     "x": 0.6113,
+     "y": 0.3365,
+     "size": 0.0549,
+     "anchor": "start",
+     "color": "#1e1b4b",
+     "svg_x": 210.68,
+     "svg_y": 65.96000000000001
+    },
+    {
+     "t": "Bone-equivalent plastic",
+     "lang": "en",
+     "x": 0.7988,
+     "y": 0.2563,
+     "size": 0.0549,
+     "anchor": "end",
+     "color": "#1e1b4b"
+    }
+   ]
+  },
+  {
+   "id": "ct05-09",
+   "title": "CT number sampled across a water phantom: an ideal uniform phantom would read the same number all the way across, and cupping pulls the centre down fr…",
+   "path": "ct05-09@2x.png",
+   "width": 680,
+   "height": 380,
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    190.0
+   ],
+   "labels": [
+    {
+     "t": "HU",
+     "lang": "en",
+     "x": 0.0647,
+     "y": 0.3684,
+     "size": 0.0474,
+     "anchor": "middle",
+     "color": "#1e1b4b",
+     "rotate": -90.0
+    },
+    {
+     "t": "Position (center = 0, illustrative)",
+     "lang": "en",
+     "x": 0.5147,
+     "y": 0.7579,
+     "size": 0.0474,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "-10",
+     "lang": "en",
+     "x": 0.1029,
+     "y": 0.6368,
+     "size": 0.0474,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 39.0,
+     "svg_y": 121.0
+    },
+    {
+     "t": "-5",
+     "lang": "en",
+     "x": 0.1029,
+     "y": 0.5105,
+     "size": 0.0474,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 39.0,
+     "svg_y": 97.0
+    },
+    {
+     "t": "0",
+     "lang": "en",
+     "x": 0.1029,
+     "y": 0.3842,
+     "size": 0.0474,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 39.0,
+     "svg_y": 73.0
+    },
+    {
+     "t": "5",
+     "lang": "en",
+     "x": 0.1029,
+     "y": 0.2579,
+     "size": 0.0474,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 39.0,
+     "svg_y": 49.0
+    },
+    {
+     "t": "10",
+     "lang": "en",
+     "x": 0.1029,
+     "y": 0.1316,
+     "size": 0.0474,
+     "anchor": "end",
+     "color": "#6b7280",
+     "svg_x": 39.0,
+     "svg_y": 25.0
+    },
+    {
+     "t": "-8",
+     "lang": "en",
+     "x": 0.1294,
+     "y": 0.6895,
+     "size": 0.0474,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "-6",
+     "lang": "en",
+     "x": 0.1706,
+     "y": 0.6895,
+     "size": 0.0474,
+     "anchor": "middle",
+     "color": "#6b7280",
+     "svg_x": 76.75,
+     "svg_y": 131.0
+    },
+    {
+     "t": "-4",
+     "lang": "en",
+     "x": 0.4412,
+     "y": 0.6895,
+     "size": 0.0474,
+     "anchor": "middle",
+     "color": "#6b7280",
+     "svg_x": 109.5,
+     "svg_y": 131.0
+    },
+    {
+     "t": "-2",
+     "lang": "en",
+     "x": 0.4184,
+     "y": 0.6895,
+     "size": 0.0474,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "0",
+     "lang": "en",
+     "x": 0.5147,
+     "y": 0.6895,
+     "size": 0.0474,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "2",
+     "lang": "en",
+     "x": 0.611,
+     "y": 0.6895,
+     "size": 0.0474,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "4",
+     "lang": "en",
+     "x": 0.7074,
+     "y": 0.6895,
+     "size": 0.0474,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "6",
+     "lang": "en",
+     "x": 0.8037,
+     "y": 0.6895,
+     "size": 0.0474,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "8",
+     "lang": "en",
+     "x": 0.9,
+     "y": 0.6895,
+     "size": 0.0474,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "Ideal (uniform water)",
+     "lang": "en",
+     "x": 0.1706,
+     "y": 0.8239,
+     "size": 0.0474,
+     "anchor": "start",
+     "color": "#1e1b4b",
+     "svg_x": 58.0,
+     "svg_y": 154.0
+    },
+    {
+     "t": "With cupping artifact",
+     "lang": "en",
+     "x": 0.6353,
+     "y": 0.8239,
+     "size": 0.0474,
+     "anchor": "start",
+     "color": "#1e1b4b",
+     "svg_x": 216.0,
+     "svg_y": 154.0
+    },
+    {
+     "t": "Illustrative profile",
+     "lang": "en",
+     "x": 0.5147,
+     "y": 0.8947,
+     "size": 0.0474,
+     "anchor": "middle",
+     "color": "#6b7280"
+    }
+   ]
+  },
+  {
+   "id": "ct05-10",
+   "title": "A moving object, drawn schematically.",
+   "path": "ct05-10@2x.png",
+   "width": 680,
+   "height": 216,
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    108.0
+   ],
+   "labels": [
+    {
+     "t": "Long acquisition window: blur",
+     "lang": "en",
+     "x": 0.25,
+     "y": 0.6667,
+     "size": 0.088,
+     "anchor": "middle",
+     "color": "#b45309",
+     "svg_x": 74.0,
+     "svg_y": 80.0
+    },
+    {
+     "t": "Short window: motion frozen",
+     "lang": "en",
+     "x": 0.7353,
+     "y": 0.8148,
+     "size": 0.088,
+     "anchor": "middle",
+     "color": "#0f766e",
+     "svg_x": 250.0,
+     "svg_y": 80.0
+    }
+   ]
+  }
+ ]
+}

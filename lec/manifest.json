@@ -1,5 +1,5 @@
 {
- "build": "2026-12-24T0033",
+ "build": "2026-12-24T0052",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -318,7 +318,8 @@
    "h": "8b9510",
    "slides": 36,
    "packs": [
-    "figs_felt_ct4.js"
+    "figs_felt_ct4.js",
+    "figs_felt_ct.js"
    ],
    "surfaces": {
     "file": 1,
@@ -345,7 +346,8 @@
    "bytes": 154182,
    "h": "910bea",
    "packs": [
-    "figs_lec_ct5.js"
+    "figs_lec_ct5.js",
+    "figs_felt_ct.js"
    ],
    "slides": 34,
    "surfaces": {
@@ -413,7 +415,7 @@
    "secs": 7,
    "quiz": 16,
    "recall": 8,
-   "bytes": 61737,
+   "bytes": 61745,
    "h": "af480e",
    "rejected": [
     "bio2n_01.webp",
@@ -428,7 +430,8 @@
    ],
    "slides": 32,
    "packs": [
-    "figs_felt_bio2.js"
+    "figs_felt_bio2.js",
+    "figs_felt_bio.js"
    ],
    "surfaces": {
     "file": 1,
@@ -452,14 +455,15 @@
    "secs": 8,
    "quiz": 15,
    "recall": 8,
-   "bytes": 89560,
+   "bytes": 89592,
    "h": "aeeb7e",
    "packs": [
     "figs_felt_flat.js",
     "figs_felt_svg.js",
     "figs_felt_bio3.js",
     "figs_lec_bio3.js",
-    "figs_lec_shared.js"
+    "figs_lec_shared.js",
+    "figs_felt_bio.js"
    ],
    "rejected": [
     "bio3n_04.webp",
@@ -521,12 +525,13 @@
    "secs": 12,
    "quiz": 14,
    "recall": 12,
-   "bytes": 85624,
+   "bytes": 85632,
    "h": "3acb31",
    "packs": [
     "figs_felt_bio5.js",
     "figs_lec_bio5.js",
-    "figs_felt_photo.js"
+    "figs_felt_photo.js",
+    "figs_felt_bio.js"
    ],
    "slides": 28,
    "surfaces": {
@@ -799,7 +804,7 @@
    "secs": 17,
    "quiz": 8,
    "recall": 20,
-   "bytes": 68415,
+   "bytes": 71561,
    "h": "16f05d",
    "packs": [
     "figs_lec_np9.js"
@@ -1050,7 +1055,7 @@
    "secs": 10,
    "quiz": 13,
    "recall": 11,
-   "bytes": 86246,
+   "bytes": 88947,
    "h": "869118",
    "packs": [
     "figs_felt_flat.js",
@@ -1171,7 +1176,7 @@
    "secs": 6,
    "quiz": 11,
    "recall": 10,
-   "bytes": 74385,
+   "bytes": 90639,
    "h": "372519",
    "packs": [
     "figs_felt_svg.js",
@@ -1377,7 +1382,7 @@
    "secs": 8,
    "quiz": 20,
    "recall": 9,
-   "bytes": 172241,
+   "bytes": 187363,
    "h": "51e945",
    "packs": [
     "figs_lec_tech4.js",
@@ -1946,14 +1951,15 @@
    "secs": 7,
    "quiz": 10,
    "recall": 17,
-   "bytes": 76247,
+   "bytes": 76319,
    "h": "6abece",
    "packs": [
     "figs_felt_flat.js",
     "figs_felt_svg.js",
     "figs_felt_inst3.js",
     "figs_lec_inst3.js",
-    "figs_felt_photo.js"
+    "figs_felt_photo.js",
+    "figs_felt_inst.js"
    ],
    "surfaces": {
     "file": 1,

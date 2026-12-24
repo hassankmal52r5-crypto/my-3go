@@ -25,8 +25,10 @@ def own_skips(path):
     try:
         d = json.loads(re.search(r'\)\["([a-z0-9]+)"\]=(\{.*\})\s*;?\s*$',
                                  open(path, encoding='utf-8').read(), re.S).group(2))
-    except Exception:
-        return set()
+    except Exception as e:
+        # "no skips recorded" and "could not read the skipped field" are different answers.
+        sys.exit('gate_lectures: could not read the skipped field in %s: %s'
+                 % (os.path.basename(path), e))
     return set(int(x) for x in (d.get('skipped') or []))
 
 def lecfile(lid):
@@ -85,9 +87,13 @@ def main():
     # printed 40 where the truth was 41
     try:
         _man = re.search(r'window\.__LEC_MANIFEST=(\{.*\});?\s*$', open('lec/manifest.js', encoding='utf-8').read(), re.S)
-        _n = len(json.loads(_man.group(1)).get('lectures', [])) if _man else 0
-    except Exception:
-        _n = 0
+        if not _man:
+            sys.exit('gate_lectures: could not read window.__LEC_MANIFEST from lec/manifest.js')
+        _n = len(json.loads(_man.group(1)).get('lectures', []))
+    except SystemExit:
+        raise
+    except Exception as e:
+        sys.exit('gate_lectures: could not read the lecture count from lec/manifest.js: %s' % e)
     unmapped = _n - len(src)
     print('  %d lecture(s) have no source mapping and are not gated (tools/sources.json)' % unmapped)
     if missing:
@@ -117,7 +123,8 @@ def main():
     except SystemExit:
         raise
     except Exception as e:
-        print('  count check skipped: %s' % e)
+        # A crash in the count check is not a clean count.
+        sys.exit('gate_lectures: the count check could not run: %s' % e)
     if regressions:
         for lid, p in regressions: print('  REGRESSION %s page %s' % (lid, p))
         sys.exit('gate_lectures: %d page(s) newly failing' % len(regressions))

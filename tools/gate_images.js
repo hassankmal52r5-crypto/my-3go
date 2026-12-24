@@ -31,7 +31,9 @@ for (const f of fs.readdirSync(ROOT)) {
   if (!/^figs.*\.js$/.test(f)) continue;
   const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
   const keys = new Set();
-  const re = /"([^"]+\.webp)"\]/g; let m;
+  /* a key is whatever FIGDATA names: older packs end in .webp, the felt packs use the figure id
+     (ct05-01) with no extension, so the suffix is not part of the contract */
+  const re = /FIGDATA\["([^"]+)"\]/g; let m;
   while ((m = re.exec(t))) keys.add(m[1]);
   if (keys.size) packKeys[f] = keys;
 }
@@ -59,6 +61,14 @@ for (const L of man.lectures) {
     const rel = m[1].split('?')[0].replace(/^\.?\//, '');
     if (!fs.existsSync(path.join(ROOT, rel))) bad.push(L.id + ': src ' + m[1] + ' is not a file');
   }
+}
+if (process.argv.includes('--selftest')) {
+  /* a wider key pattern must not stop the gate from catching a missing key: feed it one */
+  const reach = new Set(Object.values(packKeys).flatMap(s => [...s]));
+  const probes = ['<img alt="figure" data-f="ct05-01">', '<img alt="figure" data-f="__not_in_any_pack__.webp">'];
+  const caught = probes.map(p => { const m = p.match(/<img[^>]*data-f=\\?"([^"\\]+)\\?"/); return m && !reach.has(m[1]); });
+  console.log('selftest: a real key is accepted: ' + (caught[0] === false) + ' | a missing key is caught: ' + (caught[1] === true));
+  process.exit(caught[0] === false && caught[1] === true ? 0 : 3);
 }
 console.log('gate_images: ' + man.lectures.length + ' lecture(s), ' + refs + ' image reference(s), ' +
             Object.keys(packKeys).length + ' pack(s), ' + bad.length + ' broken');

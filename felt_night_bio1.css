@@ -1,0 +1,43 @@
+/* felt figures (bio-01) - keep labels readable in night mode.
+   Scoped to night on purpose: in day mode the labels are dark ink on a light card
+   and a dark halo would smear them (that bug was caught in the 412px day render).
+
+   The built-in night rule sets fill:#f0e8dc and stroke:none !important; this
+   selector is more specific and carries !important, so it wins on the stroke
+   without touching the fill. The <text> nodes are direct children of the <svg>. */
+html[data-theme="night"] svg.lblfelt.feltfig text{
+  paint-order: stroke fill;
+  stroke: #241a3a !important;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+html[data-theme="night"] svg.lblfelt .lead{stroke:#f0e8dc !important;stroke-width:4.5px !important}
+html[data-theme="night"] svg.lblfelt .dot{fill:#f0e8dc !important}
+
+/* If the app switches night mode with a class on <body> instead of data-theme on
+   <html>, change the two selectors above to match, and re-check day mode: the
+   halo must NOT appear there. */
+
+/* the labels are dark ink (#141b2d) for the day card; in night the card is dark too, so the halo
+   alone leaves them invisible. The felt labels carry no per-label night colour in the markup, so
+   the fill is set here, scoped to night, and the day card keeps its ink. */
+html[data-theme="night"] svg.lblfelt.bio1felt text{
+  fill: #f0e8dc !important;
+}
+html[data-theme="night"] svg.lblfelt.bio1felt polyline.lead{
+  stroke: #f0e8dc !important;
+}
+html[data-theme="night"] svg.lblfelt.bio1felt circle.dot{
+  fill: #f0e8dc !important;
+}
+
+/* the leader polylines carry no stroke of their own: in day they must be ink, in night cream.
+   Without this the day card shows dots with no lines - the label floats away from its organelle. */
+svg.lblfelt.bio1felt polyline.lead{
+  stroke: #141b2d;
+  stroke-width: 1.6px;
+}
+svg.lblfelt.bio1felt circle.dot{
+  fill: #141b2d;
+}

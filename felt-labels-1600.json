@@ -1,0 +1,2250 @@
+{
+ "note": "labels in 1600x1200 overlay pixels, contain-fit: the figure box keeps its own aspect and is centred in 1600x1200",
+ "figures": {
+  "ct04-01": {
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "png": "ct04-01@2x.png",
+   "png_size": [
+    2400,
+    1800
+   ],
+   "fit": {
+    "scale": 1.333333,
+    "box": [
+     1600.0,
+     1200.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "labels": [
+    {
+     "t": "tube",
+     "x": 242.7,
+     "y": 281.3,
+     "size": 58.7,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "slice",
+     "x": 268.0,
+     "y": 362.6,
+     "size": 58.7,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "table",
+     "x": 228.0,
+     "y": 500.0,
+     "size": 58.7,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "time",
+     "x": 268.0,
+     "y": 606.7,
+     "size": 58.7,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "tube",
+     "x": 242.7,
+     "y": 853.3,
+     "size": 58.7,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "volume",
+     "x": 182.7,
+     "y": 1006.7,
+     "size": 58.7,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "table",
+     "x": 228.0,
+     "y": 933.4,
+     "size": 58.7,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "time",
+     "x": 268.0,
+     "y": 1065.4,
+     "size": 58.7,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "axial: scan, pause, move the table",
+     "x": 125.0,
+     "y": 171.7,
+     "size": 61.3,
+     "anchor": "start",
+     "color": "#7f1d1d"
+    },
+    {
+     "t": "helical: nothing ever stops",
+     "x": 125.0,
+     "y": 706.7,
+     "size": 61.3,
+     "anchor": "start",
+     "color": "#0f766e"
+    }
+   ]
+  },
+  "ct04-02": {
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "png": "ct04-02@2x.png",
+   "png_size": [
+    2400,
+    1800
+   ],
+   "fit": {
+    "scale": 1.333333,
+    "box": [
+     1600.0,
+     1200.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "labels": [
+    {
+     "t": "no data",
+     "x": 621.3,
+     "y": 440.0,
+     "size": 58.7,
+     "anchor": "start",
+     "color": "#7f1d1d"
+    },
+    {
+     "t": "starts",
+     "x": 976.0,
+     "y": 270.7,
+     "size": 58.7,
+     "anchor": "end",
+     "color": "#0f766e"
+    },
+    {
+     "t": "z",
+     "x": 159.7,
+     "y": 274.7,
+     "size": 58.7,
+     "anchor": "end",
+     "color": "#334155"
+    },
+    {
+     "t": "axial: separate",
+     "x": 440.0,
+     "y": 176.0,
+     "size": 61.3,
+     "anchor": "middle",
+     "color": "#7f1d1d"
+    },
+    {
+     "t": "helical: one volume",
+     "x": 1120.0,
+     "y": 176.0,
+     "size": 61.3,
+     "anchor": "middle",
+     "color": "#0f766e"
+    }
+   ]
+  },
+  "ct04-03": {
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "png": "ct04-03@2x.png",
+   "png_size": [
+    2400,
+    1800
+   ],
+   "fit": {
+    "scale": 1.333333,
+    "box": [
+     1600.0,
+     1200.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "labels": [
+    {
+     "t": "pitch 0.5",
+     "x": 142.7,
+     "y": 285.4,
+     "size": 58.7,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "pitch 1",
+     "x": 198.7,
+     "y": 592.0,
+     "size": 58.7,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "pitch 2",
+     "x": 198.7,
+     "y": 898.7,
+     "size": 58.7,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "z",
+     "x": 1444.3,
+     "y": 1068.6,
+     "size": 53.3,
+     "anchor": "start",
+     "color": "#334155"
+    },
+    {
+     "t": "overlap",
+     "x": 1475.0,
+     "y": 202.7,
+     "size": 56.0,
+     "anchor": "end",
+     "color": "#7f1d1d",
+     "lead": {
+      "pts": [
+       [
+        1474.7,
+        202.7
+       ],
+       [
+        1520.0,
+        202.7
+       ],
+       [
+        1520.0,
+        277.3
+       ],
+       [
+        741.3,
+        277.3
+       ]
+      ],
+      "dot": [
+       733.3,
+       277.3
+      ]
+     }
+    },
+    {
+     "t": "0.5 beam width",
+     "x": 581.3,
+     "y": 394.7,
+     "size": 56.0,
+     "anchor": "start",
+     "color": "#b45309"
+    },
+    {
+     "t": "contiguous",
+     "x": 1475.0,
+     "y": 509.3,
+     "size": 56.0,
+     "anchor": "end",
+     "color": "#0f766e",
+     "lead": {
+      "pts": [
+       [
+        1474.7,
+        509.3
+       ],
+       [
+        1520.0,
+        509.3
+       ],
+       [
+        1520.0,
+        584.0
+       ],
+       [
+        834.7,
+        584.0
+       ]
+      ],
+      "dot": [
+       826.7,
+       584.0
+      ]
+     }
+    },
+    {
+     "t": "1 beam width",
+     "x": 674.7,
+     "y": 701.3,
+     "size": 56.0,
+     "anchor": "start",
+     "color": "#b45309"
+    },
+    {
+     "t": "gap",
+     "x": 1475.0,
+     "y": 816.0,
+     "size": 56.0,
+     "anchor": "end",
+     "color": "#7f1d1d",
+     "lead": {
+      "pts": [
+       [
+        1474.7,
+        816.0
+       ],
+       [
+        1500.0,
+        816.0
+       ],
+       [
+        1500.0,
+        833.3
+       ],
+       [
+        733.3,
+        833.3
+       ],
+       [
+        733.3,
+        890.6
+       ]
+      ],
+      "dot": [
+       733.3,
+       890.6
+      ]
+     }
+    },
+    {
+     "t": "2 beam widths",
+     "x": 861.3,
+     "y": 1008.0,
+     "size": 56.0,
+     "anchor": "start",
+     "color": "#b45309"
+    },
+    {
+     "t": "beam width",
+     "x": 661.3,
+     "y": 202.7,
+     "size": 56.0,
+     "anchor": "start",
+     "color": "#334155"
+    }
+   ]
+  },
+  "ct04-04": {
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    1020.0
+   ],
+   "png": "ct04-04@2x.png",
+   "png_size": [
+    2400,
+    2040
+   ],
+   "fit": {
+    "scale": 1.176471,
+    "box": [
+     1411.8,
+     1200.0
+    ],
+    "offset": [
+     94.1,
+     0.0
+    ]
+   },
+   "labels": [
+    {
+     "t": "pitch 0.5",
+     "x": 204.4,
+     "y": 223.6,
+     "size": 51.7,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "pitch 1",
+     "x": 252.9,
+     "y": 564.7,
+     "size": 51.7,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "pitch 2",
+     "x": 252.9,
+     "y": 894.1,
+     "size": 51.7,
+     "anchor": "start",
+     "color": "#1f2937"
+    },
+    {
+     "t": "rotation 2",
+     "x": 736.5,
+     "y": 313.0,
+     "size": 51.7,
+     "anchor": "middle",
+     "color": "#b45309"
+    },
+    {
+     "t": "rotation 1",
+     "x": 590.6,
+     "y": 140.5,
+     "size": 51.7,
+     "anchor": "middle",
+     "color": "#0f766e"
+    },
+    {
+     "t": "x2",
+     "x": 627.1,
+     "y": 228.2,
+     "size": 47.0,
+     "anchor": "middle",
+     "color": "#1e293b"
+    },
+    {
+     "t": "x2",
+     "x": 700.0,
+     "y": 228.2,
+     "size": 47.0,
+     "anchor": "middle",
+     "color": "#1e293b"
+    },
+    {
+     "t": "rotation 2",
+     "x": 882.3,
+     "y": 644.8,
+     "size": 51.7,
+     "anchor": "middle",
+     "color": "#b45309"
+    },
+    {
+     "t": "rotation 1",
+     "x": 590.6,
+     "y": 381.1,
+     "size": 51.7,
+     "anchor": "middle",
+     "color": "#0f766e"
+    },
+    {
+     "t": "9",
+     "x": 1064.7,
+     "y": 1011.7,
+     "size": 44.8,
+     "anchor": "middle",
+     "color": "#1e293b"
+    },
+    {
+     "t": "10",
+     "x": 1137.7,
+     "y": 1011.7,
+     "size": 44.8,
+     "anchor": "middle",
+     "color": "#1e293b"
+    },
+    {
+     "t": "11",
+     "x": 1210.5,
+     "y": 1011.7,
+     "size": 44.8,
+     "anchor": "middle",
+     "color": "#1e293b"
+    },
+    {
+     "t": "12",
+     "x": 1283.5,
+     "y": 1011.7,
+     "size": 44.8,
+     "anchor": "middle",
+     "color": "#1e293b"
+    },
+    {
+     "t": "rotation 2",
+     "x": 1174.1,
+     "y": 1081.2,
+     "size": 51.7,
+     "anchor": "middle",
+     "color": "#b45309"
+    },
+    {
+     "t": "rotation 1",
+     "x": 590.6,
+     "y": 760.0,
+     "size": 51.7,
+     "anchor": "middle",
+     "color": "#0f766e"
+    },
+    {
+     "t": "gap",
+     "x": 882.3,
+     "y": 785.9,
+     "size": 49.4,
+     "anchor": "middle",
+     "color": "#b91c1c"
+    },
+    {
+     "t": "slice",
+     "x": 1263.9,
+     "y": 171.7,
+     "size": 51.7,
+     "anchor": "start",
+     "color": "#334155"
+    },
+    {
+     "t": "1",
+     "x": 1361.5,
+     "y": 242.4,
+     "size": 49.4,
+     "anchor": "start",
+     "color": "#334155"
+    },
+    {
+     "t": "2",
+     "x": 1361.5,
+     "y": 303.5,
+     "size": 49.4,
+     "anchor": "start",
+     "color": "#334155"
+    },
+    {
+     "t": "3",
+     "x": 1361.5,
+     "y": 364.7,
+     "size": 49.4,
+     "anchor": "start",
+     "color": "#334155"
+    },
+    {
+     "t": "4",
+     "x": 1361.5,
+     "y": 425.9,
+     "size": 49.4,
+     "anchor": "start",
+     "color": "#334155"
+    },
+    {
+     "t": "5",
+     "x": 1361.5,
+     "y": 487.1,
+     "size": 49.4,
+     "anchor": "start",
+     "color": "#334155"
+    },
+    {
+     "t": "6",
+     "x": 1361.5,
+     "y": 548.3,
+     "size": 49.4,
+     "anchor": "start",
+     "color": "#334155"
+    },
+    {
+     "t": "7",
+     "x": 1361.5,
+     "y": 609.4,
+     "size": 49.4,
+     "anchor": "start",
+     "color": "#334155"
+    },
+    {
+     "t": "8",
+     "x": 1361.5,
+     "y": 670.6,
+     "size": 49.4,
+     "anchor": "start",
+     "color": "#334155"
+    }
+   ]
+  },
+  "ct04-05": {
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "png": "ct04-05@2x.png",
+   "png_size": [
+    2400,
+    1800
+   ],
+   "fit": {
+    "scale": 1.333333,
+    "box": [
+     1600.0,
+     1200.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "labels": [
+    {
+     "t": "T",
+     "x": 333.3,
+     "y": 549.4,
+     "size": 61.3,
+     "anchor": "middle",
+     "color": "#b45309"
+    },
+    {
+     "t": "T",
+     "x": 800.0,
+     "y": 549.4,
+     "size": 61.3,
+     "anchor": "middle",
+     "color": "#b45309"
+    },
+    {
+     "t": "T",
+     "x": 1266.7,
+     "y": 549.4,
+     "size": 61.3,
+     "anchor": "middle",
+     "color": "#b45309"
+    },
+    {
+     "t": "z",
+     "x": 1440.3,
+     "y": 949.3,
+     "size": 58.7,
+     "anchor": "start",
+     "color": "#334155"
+    },
+    {
+     "t": "6 rows",
+     "x": 333.3,
+     "y": 288.0,
+     "size": 61.3,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "12 rows",
+     "x": 800.0,
+     "y": 288.0,
+     "size": 61.3,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "24 rows",
+     "x": 1266.7,
+     "y": 288.0,
+     "size": 61.3,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "pitch = travel per rotation ÷ T",
+     "x": 800.0,
+     "y": 746.6,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#0f766e"
+    }
+   ]
+  },
+  "ct04-06": {
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    960.0
+   ],
+   "png": "ct04-06@2x.png",
+   "png_size": [
+    2400,
+    1920
+   ],
+   "fit": {
+    "scale": 1.25,
+    "box": [
+     1500.0,
+     1200.0
+    ],
+    "offset": [
+     50.0,
+     0.0
+    ]
+   },
+   "labels": [
+    {
+     "t": "2.00",
+     "x": 575.0,
+     "y": 252.5,
+     "size": 55.0,
+     "anchor": "middle",
+     "color": "#0f766e"
+    },
+    {
+     "t": "0.5",
+     "x": 575.0,
+     "y": 865.0,
+     "size": 55.0,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "1.00",
+     "x": 825.1,
+     "y": 515.0,
+     "size": 55.0,
+     "anchor": "middle",
+     "color": "#0f766e"
+    },
+    {
+     "t": "1.0",
+     "x": 825.1,
+     "y": 865.0,
+     "size": 55.0,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "0.67",
+     "x": 1075.0,
+     "y": 549.1,
+     "size": 55.0,
+     "anchor": "middle",
+     "color": "#0f766e"
+    },
+    {
+     "t": "1.5",
+     "x": 1075.0,
+     "y": 865.0,
+     "size": 55.0,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "0.50",
+     "x": 1325.0,
+     "y": 593.8,
+     "size": 55.0,
+     "anchor": "middle",
+     "color": "#0f766e"
+    },
+    {
+     "t": "2.0",
+     "x": 1325.0,
+     "y": 865.0,
+     "size": 55.0,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "relative scan time",
+     "x": 462.5,
+     "y": 165.0,
+     "size": 55.0,
+     "anchor": "start",
+     "color": "#334155"
+    },
+    {
+     "t": "pitch",
+     "x": 956.3,
+     "y": 957.5,
+     "size": 55.0,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "illustrative: time proportional to 1 / pitch,",
+     "x": 427.9,
+     "y": 1020.0,
+     "size": 42.5,
+     "anchor": "start",
+     "color": "#64748b"
+    },
+    {
+     "t": "pitch 1 is the reference (dashed line)",
+     "x": 462.5,
+     "y": 1070.0,
+     "size": 42.5,
+     "anchor": "start",
+     "color": "#64748b",
+     "lead": {
+      "pts": [
+       [
+        1343.8,
+        1070.0
+       ],
+       [
+        1543.7,
+        1070.0
+       ],
+       [
+        1543.7,
+        537.5
+       ],
+       [
+        1457.5,
+        537.5
+       ]
+      ],
+      "dot": [
+       1450.0,
+       537.5
+      ]
+     }
+    }
+   ]
+  },
+  "ct04-07": {
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "png": "ct04-07@2x.png",
+   "png_size": [
+    2400,
+    1800
+   ],
+   "fit": {
+    "scale": 1.333333,
+    "box": [
+     1600.0,
+     1200.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "labels": [
+    {
+     "t": "z",
+     "x": 1440.3,
+     "y": 768.0,
+     "size": 58.7,
+     "anchor": "start",
+     "color": "#334155"
+    },
+    {
+     "t": "low pitch",
+     "x": 746.7,
+     "y": 320.0,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#0f766e"
+    },
+    {
+     "t": "high pitch",
+     "x": 1200.0,
+     "y": 480.0,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#b45309"
+    },
+    {
+     "t": "effective slice width",
+     "x": 413.3,
+     "y": 768.0,
+     "size": 45.4,
+     "anchor": "start",
+     "color": "#334155"
+    },
+    {
+     "t": "narrow",
+     "x": 746.7,
+     "y": 888.0,
+     "size": 53.3,
+     "anchor": "middle",
+     "color": "#0f766e"
+    },
+    {
+     "t": "wide",
+     "x": 1200.0,
+     "y": 888.0,
+     "size": 53.3,
+     "anchor": "middle",
+     "color": "#b45309"
+    },
+    {
+     "t": "nominal collimation",
+     "x": 413.3,
+     "y": 941.3,
+     "size": 45.4,
+     "anchor": "start",
+     "color": "#475569"
+    },
+    {
+     "t": "same",
+     "x": 746.7,
+     "y": 1064.0,
+     "size": 53.3,
+     "anchor": "middle",
+     "color": "#475569"
+    },
+    {
+     "t": "same",
+     "x": 1200.0,
+     "y": 1064.0,
+     "size": 53.3,
+     "anchor": "middle",
+     "color": "#475569"
+    }
+   ]
+  },
+  "ct04-08": {
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "png": "ct04-08@2x.png",
+   "png_size": [
+    2400,
+    1800
+   ],
+   "fit": {
+    "scale": 1.333333,
+    "box": [
+     1600.0,
+     1200.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "labels": [
+    {
+     "t": "z",
+     "x": 266.7,
+     "y": 202.7,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "target z",
+     "x": 1050.7,
+     "y": 560.0,
+     "size": 56.0,
+     "anchor": "end",
+     "color": "#0f766e"
+    },
+    {
+     "t": "value at target z",
+     "x": 810.7,
+     "y": 469.3,
+     "size": 53.3,
+     "anchor": "start",
+     "color": "#0f766e"
+    },
+    {
+     "t": "planar slice",
+     "x": 1186.7,
+     "y": 706.7,
+     "size": 53.3,
+     "anchor": "middle",
+     "color": "#0f766e"
+    }
+   ]
+  },
+  "ct04-09": {
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "png": "ct04-09@2x.png",
+   "png_size": [
+    2400,
+    1800
+   ],
+   "fit": {
+    "scale": 1.333333,
+    "box": [
+     1600.0,
+     1200.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "labels": [
+    {
+     "t": "1 mm",
+     "x": 360.0,
+     "y": 306.7,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#b45309"
+    },
+    {
+     "t": "every 0.7 mm",
+     "x": 160.0,
+     "y": 941.3,
+     "size": 58.7,
+     "anchor": "start",
+     "color": "#b45309"
+    },
+    {
+     "t": "0.3 mm shared",
+     "x": 1475.0,
+     "y": 200.0,
+     "size": 58.7,
+     "anchor": "end",
+     "color": "#334155"
+    },
+    {
+     "t": "z",
+     "x": 1475.0,
+     "y": 1068.0,
+     "size": 58.7,
+     "anchor": "end",
+     "color": "#334155"
+    }
+   ]
+  },
+  "ct04-10": {
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "png": "ct04-10@2x.png",
+   "png_size": [
+    2400,
+    1800
+   ],
+   "fit": {
+    "scale": 1.333333,
+    "box": [
+     1600.0,
+     1200.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "labels": [
+    {
+     "t": "2",
+     "x": 253.3,
+     "y": 376.0,
+     "size": 101.3,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "slices",
+     "x": 253.3,
+     "y": 446.6,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "4",
+     "x": 613.3,
+     "y": 376.0,
+     "size": 101.3,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "slices",
+     "x": 613.3,
+     "y": 446.6,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "16",
+     "x": 973.3,
+     "y": 376.0,
+     "size": 101.3,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "slices",
+     "x": 973.3,
+     "y": 446.6,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "64",
+     "x": 1333.3,
+     "y": 376.0,
+     "size": 101.3,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "slices",
+     "x": 1333.3,
+     "y": 446.6,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "128",
+     "x": 253.3,
+     "y": 816.0,
+     "size": 101.3,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "slices",
+     "x": 253.3,
+     "y": 886.7,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "256",
+     "x": 613.3,
+     "y": 816.0,
+     "size": 101.3,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "slices",
+     "x": 613.3,
+     "y": 886.7,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "320",
+     "x": 973.3,
+     "y": 816.0,
+     "size": 101.3,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "slices",
+     "x": 973.3,
+     "y": 886.7,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#334155"
+    },
+    {
+     "t": "rows read per rotation",
+     "x": 1475.0,
+     "y": 173.3,
+     "size": 58.7,
+     "anchor": "end",
+     "color": "#334155"
+    }
+   ]
+  },
+  "ct04-11": {
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "png": "ct04-11@2x.png",
+   "png_size": [
+    2400,
+    1800
+   ],
+   "fit": {
+    "scale": 1.333333,
+    "box": [
+     1600.0,
+     1200.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "labels": [
+    {
+     "t": "rows acquired thin",
+     "x": 1475.0,
+     "y": 200.0,
+     "size": 58.7,
+     "anchor": "end",
+     "color": "#0f766e"
+    },
+    {
+     "t": "summed into thick slices",
+     "x": 1475.0,
+     "y": 1065.4,
+     "size": 58.7,
+     "anchor": "end",
+     "color": "#b45309"
+    },
+    {
+     "t": "4 rows",
+     "x": 458.7,
+     "y": 173.3,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#b45309"
+    }
+   ]
+  },
+  "ct04-12": {
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "png": "ct04-12@2x.png",
+   "png_size": [
+    2400,
+    1800
+   ],
+   "fit": {
+    "scale": 1.333333,
+    "box": [
+     1600.0,
+     1200.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "labels": [
+    {
+     "t": "narrow beam",
+     "x": 562.2,
+     "y": 320.0,
+     "size": 58.7,
+     "anchor": "end",
+     "color": "#334155"
+    },
+    {
+     "t": "fan-like",
+     "x": 400.0,
+     "y": 394.7,
+     "size": 58.7,
+     "anchor": "end",
+     "color": "#334155"
+    },
+    {
+     "t": "wide array",
+     "x": 475.7,
+     "y": 853.3,
+     "size": 58.7,
+     "anchor": "end",
+     "color": "#334155"
+    },
+    {
+     "t": "cone angle",
+     "x": 485.0,
+     "y": 928.0,
+     "size": 58.7,
+     "anchor": "end",
+     "color": "#334155"
+    },
+    {
+     "t": "outer rays oblique",
+     "x": 125.0,
+     "y": 726.7,
+     "size": 58.7,
+     "anchor": "start",
+     "color": "#7f1d1d"
+    },
+    {
+     "t": "z",
+     "x": 1457.8,
+     "y": 533.3,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#334155"
+    }
+   ]
+  },
+  "ct04-13": {
+   "viewBox": [
+    0.0,
+    0.0,
+    1200.0,
+    900.0
+   ],
+   "png": "ct04-13@2x.png",
+   "png_size": [
+    2400,
+    1800
+   ],
+   "fit": {
+    "scale": 1.333333,
+    "box": [
+     1600.0,
+     1200.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "labels": [
+    {
+     "t": "extra rotation",
+     "x": 573.3,
+     "y": 920.0,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#b91c1c"
+    },
+    {
+     "t": "extra rotation",
+     "x": 1106.7,
+     "y": 920.0,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#b91c1c"
+    },
+    {
+     "t": "planned range",
+     "x": 840.0,
+     "y": 1026.7,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#0f766e"
+    },
+    {
+     "t": "z",
+     "x": 146.7,
+     "y": 357.4,
+     "size": 58.7,
+     "anchor": "middle",
+     "color": "#334155"
+    }
+   ]
+  },
+  "ct05-01": {
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    110.0
+   ],
+   "png": "ct05-01@2x.png",
+   "png_size": [
+    680,
+    220
+   ],
+   "fit": {
+    "scale": 4.705882,
+    "box": [
+     1600.0,
+     517.6
+    ],
+    "offset": [
+     0.0,
+     341.2
+    ]
+   },
+   "labels": [
+    {
+     "t": "Resolved:",
+     "x": 531.8,
+     "y": 670.6,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "two separate objects",
+     "x": 531.8,
+     "y": 727.1,
+     "size": 42.3,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "Not resolved:",
+     "x": 1138.9,
+     "y": 670.6,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "appears as one blob",
+     "x": 1138.9,
+     "y": 727.1,
+     "size": 42.3,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "x–y: in-plane",
+     "x": 531.8,
+     "y": 811.8,
+     "size": 42.3,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "z: through-plane",
+     "x": 1138.9,
+     "y": 811.8,
+     "size": 42.3,
+     "anchor": "middle",
+     "color": "#6b7280"
+    }
+   ]
+  },
+  "ct05-02": {
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    78.0
+   ],
+   "png": "ct05-02@2x.png",
+   "png_size": [
+    680,
+    156
+   ],
+   "fit": {
+    "scale": 4.705882,
+    "box": [
+     1600.0,
+     367.1
+    ],
+    "offset": [
+     0.0,
+     416.5
+    ]
+   },
+   "labels": [
+    {
+     "t": "coarse",
+     "x": 282.4,
+     "y": 717.6,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "fine (higher lp/cm)",
+     "x": 1011.8,
+     "y": 717.6,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#6b7280"
+    }
+   ]
+  },
+  "ct05-03": {
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    208.0
+   ],
+   "png": "ct05-03@2x.png",
+   "png_size": [
+    680,
+    416
+   ],
+   "fit": {
+    "scale": 4.705882,
+    "box": [
+     1600.0,
+     978.8
+    ],
+    "offset": [
+     0.0,
+     110.6
+    ]
+   },
+   "labels": [
+    {
+     "t": "MTF",
+     "x": 65.9,
+     "y": 477.6,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#1e1b4b",
+     "rotate": -90.0
+    },
+    {
+     "t": "Spatial frequency (lp/cm)",
+     "x": 828.2,
+     "y": 863.5,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "0",
+     "x": 174.1,
+     "y": 736.4,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "0.2",
+     "x": 174.1,
+     "y": 638.6,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "0.4",
+     "x": 174.1,
+     "y": 540.7,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "0.6",
+     "x": 174.1,
+     "y": 442.8,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "0.8",
+     "x": 174.1,
+     "y": 344.9,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "1",
+     "x": 174.1,
+     "y": 247.0,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "2",
+     "x": 461.1,
+     "y": 783.5,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "4",
+     "x": 705.9,
+     "y": 783.5,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "6",
+     "x": 950.6,
+     "y": 783.5,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "8",
+     "x": 1195.4,
+     "y": 783.5,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "10",
+     "x": 1440.0,
+     "y": 783.5,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "MTF (illustrative)",
+     "x": 244.6,
+     "y": 185.9,
+     "size": 44.7,
+     "anchor": "start",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "Sharp kernel",
+     "x": 343.5,
+     "y": 1014.1,
+     "size": 42.4,
+     "anchor": "start",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "Smooth kernel",
+     "x": 753.0,
+     "y": 1014.1,
+     "size": 42.4,
+     "anchor": "start",
+     "color": "#1e1b4b"
+    }
+   ]
+  },
+  "ct05-04": {
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    160.0
+   ],
+   "png": "ct05-04@2x.png",
+   "png_size": [
+    680,
+    320
+   ],
+   "fit": {
+    "scale": 4.705882,
+    "box": [
+     1600.0,
+     752.9
+    ],
+    "offset": [
+     0.0,
+     223.5
+    ]
+   },
+   "labels": [
+    {
+     "t": "Small focal spot: narrow penumbra",
+     "x": 753.0,
+     "y": 524.7,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "Large focal spot: wide penumbra",
+     "x": 753.0,
+     "y": 901.2,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    }
+   ]
+  },
+  "ct05-05": {
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    96.0
+   ],
+   "png": "ct05-05@2x.png",
+   "png_size": [
+    680,
+    192
+   ],
+   "fit": {
+    "scale": 4.705882,
+    "box": [
+     1600.0,
+     451.8
+    ],
+    "offset": [
+     0.0,
+     374.1
+    ]
+   },
+   "labels": [
+    {
+     "t": "Bone",
+     "x": 193.0,
+     "y": 576.5,
+     "size": 40.0,
+     "anchor": "middle",
+     "color": "#ffffff"
+    },
+    {
+     "t": "Soft",
+     "x": 414.1,
+     "y": 590.6,
+     "size": 40.0,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "tissue",
+     "x": 414.1,
+     "y": 637.6,
+     "size": 40.0,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "Mixed voxel",
+     "x": 291.8,
+     "y": 741.2,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "One averaged CT number",
+     "x": 969.4,
+     "y": 750.6,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#b45309"
+    }
+   ]
+  },
+  "ct05-06": {
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    92.0
+   ],
+   "png": "ct05-06@2x.png",
+   "png_size": [
+    680,
+    184
+   ],
+   "fit": {
+    "scale": 4.705882,
+    "box": [
+     1600.0,
+     432.9
+    ],
+    "offset": [
+     0.0,
+     383.5
+    ]
+   },
+   "labels": [
+    {
+     "t": "High noise: few photons",
+     "x": 322.4,
+     "y": 769.4,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#b45309"
+    },
+    {
+     "t": "Low noise: many photons",
+     "x": 1021.1,
+     "y": 769.4,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#0f766e"
+    }
+   ]
+  },
+  "ct05-07": {
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    168.0
+   ],
+   "png": "ct05-07@2x.png",
+   "png_size": [
+    680,
+    336
+   ],
+   "fit": {
+    "scale": 4.705882,
+    "box": [
+     1600.0,
+     790.6
+    ],
+    "offset": [
+     0.0,
+     204.7
+    ]
+   },
+   "labels": [
+    {
+     "t": "Relative mAs (photons N)",
+     "x": 823.5,
+     "y": 901.2,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "0",
+     "x": 174.1,
+     "y": 792.9,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "0.2",
+     "x": 174.1,
+     "y": 717.6,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "0.4",
+     "x": 174.1,
+     "y": 642.4,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "0.6",
+     "x": 174.1,
+     "y": 567.0,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "0.8",
+     "x": 174.1,
+     "y": 491.8,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "1",
+     "x": 174.1,
+     "y": 416.5,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "1.2",
+     "x": 174.1,
+     "y": 341.2,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "1.00",
+     "x": 368.2,
+     "y": 378.8,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "×1",
+     "x": 368.2,
+     "y": 840.0,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "0.71",
+     "x": 671.8,
+     "y": 488.0,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "×2",
+     "x": 671.8,
+     "y": 840.0,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "0.50",
+     "x": 975.4,
+     "y": 567.0,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "×4",
+     "x": 975.4,
+     "y": 840.0,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "0.35",
+     "x": 1278.9,
+     "y": 600.0,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "×8",
+     "x": 1278.9,
+     "y": 840.0,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "Illustrative: 4× mAs halves the noise",
+     "x": 823.5,
+     "y": 948.3,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#6b7280"
+    }
+   ]
+  },
+  "ct05-08": {
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    164.0
+   ],
+   "png": "ct05-08@2x.png",
+   "png_size": [
+    680,
+    328
+   ],
+   "fit": {
+    "scale": 4.705882,
+    "box": [
+     1600.0,
+     771.8
+    ],
+    "offset": [
+     0.0,
+     214.1
+    ]
+   },
+   "labels": [
+    {
+     "t": "CT number (HU)",
+     "x": 141.1,
+     "y": 562.3,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#1e1b4b",
+     "rotate": -90.0
+    },
+    {
+     "t": "Linear attenuation coefficient (μ)",
+     "x": 809.4,
+     "y": 901.1,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "Air",
+     "x": 345.4,
+     "y": 741.0,
+     "size": 42.4,
+     "anchor": "start",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "Water",
+     "x": 693.3,
+     "y": 619.8,
+     "size": 42.4,
+     "anchor": "start",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "Acrylic",
+     "x": 991.4,
+     "y": 487.1,
+     "size": 42.4,
+     "anchor": "start",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "Bone-equivalent plastic",
+     "x": 1278.1,
+     "y": 411.9,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#1e1b4b"
+    }
+   ]
+  },
+  "ct05-09": {
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    190.0
+   ],
+   "png": "ct05-09@2x.png",
+   "png_size": [
+    680,
+    380
+   ],
+   "fit": {
+    "scale": 4.705882,
+    "box": [
+     1600.0,
+     894.1
+    ],
+    "offset": [
+     0.0,
+     152.9
+    ]
+   },
+   "labels": [
+    {
+     "t": "HU",
+     "x": 103.5,
+     "y": 482.3,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#1e1b4b",
+     "rotate": -90.0
+    },
+    {
+     "t": "Position (center = 0, illustrative)",
+     "x": 823.5,
+     "y": 830.6,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "-10",
+     "x": 164.6,
+     "y": 722.3,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "-5",
+     "x": 164.6,
+     "y": 609.4,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "0",
+     "x": 164.6,
+     "y": 496.5,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "5",
+     "x": 164.6,
+     "y": 383.5,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "10",
+     "x": 164.6,
+     "y": 270.6,
+     "size": 42.4,
+     "anchor": "end",
+     "color": "#6b7280"
+    },
+    {
+     "t": "-8",
+     "x": 207.0,
+     "y": 769.4,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "-6",
+     "x": 361.1,
+     "y": 769.4,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "-4",
+     "x": 515.4,
+     "y": 769.4,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "-2",
+     "x": 669.4,
+     "y": 769.4,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "0",
+     "x": 823.5,
+     "y": 769.4,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "2",
+     "x": 977.6,
+     "y": 769.4,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "4",
+     "x": 1131.8,
+     "y": 769.4,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "6",
+     "x": 1285.9,
+     "y": 769.4,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "8",
+     "x": 1440.0,
+     "y": 769.4,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#6b7280"
+    },
+    {
+     "t": "Ideal (uniform water)",
+     "x": 273.0,
+     "y": 877.6,
+     "size": 42.4,
+     "anchor": "start",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "With cupping artifact",
+     "x": 1016.5,
+     "y": 877.6,
+     "size": 42.4,
+     "anchor": "start",
+     "color": "#1e1b4b"
+    },
+    {
+     "t": "Illustrative profile",
+     "x": 823.5,
+     "y": 952.9,
+     "size": 42.4,
+     "anchor": "middle",
+     "color": "#6b7280"
+    }
+   ]
+  },
+  "ct05-10": {
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    108.0
+   ],
+   "png": "ct05-10@2x.png",
+   "png_size": [
+    680,
+    216
+   ],
+   "fit": {
+    "scale": 4.705882,
+    "box": [
+     1600.0,
+     508.2
+    ],
+    "offset": [
+     0.0,
+     345.9
+    ]
+   },
+   "labels": [
+    {
+     "t": "Long acquisition window: blur",
+     "x": 400.0,
+     "y": 684.7,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#b45309"
+    },
+    {
+     "t": "Short window: motion frozen",
+     "x": 1176.5,
+     "y": 760.0,
+     "size": 44.7,
+     "anchor": "middle",
+     "color": "#0f766e"
+    }
+   ]
+  }
+ }
+}

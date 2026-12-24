@@ -1,0 +1,153 @@
+{
+ "schema": 1,
+ "package": "my-3go felt figures: bio + inst",
+ "generated": "2026-12-24",
+ "repo_root": "files are laid out at their final paths inside the my-3go repo",
+ "files": [
+  {
+   "path": "_source/bio-02/felt_bio2_01@2x.png",
+   "bytes": 360228,
+   "sha256": "b41a083844856ce34816be93fb4b4cc1c7f5e97e59cd085e1d1eb26001d2dbae",
+   "kind": "source image (2x master, not loaded by the app)",
+   "state": "new"
+  },
+  {
+   "path": "_source/bio-03/felt_bio3_01@2x.png",
+   "bytes": 359533,
+   "sha256": "19414fa2aa06fc2c77e53864714dbfc74710536b1d86acfbcf56e4c5d1331c24",
+   "kind": "source image (2x master, not loaded by the app)",
+   "state": "new"
+  },
+  {
+   "path": "_source/bio-03/felt_bio3_02@2x.png",
+   "bytes": 1535927,
+   "sha256": "781acf55dd8649bf9444ebb7a675405fff5fa1bd5e52adaec44f5aa08341a40f",
+   "kind": "source image (2x master, not loaded by the app)",
+   "state": "new"
+  },
+  {
+   "path": "_source/bio-03/felt_bio3_03@2x.png",
+   "bytes": 1532002,
+   "sha256": "51dbac1e89853c7eac97779591edb1592916605996f457063272f8ce932fd20f",
+   "kind": "source image (2x master, not loaded by the app)",
+   "state": "new"
+  },
+  {
+   "path": "_source/bio-05/felt_bio5_01@2x.png",
+   "bytes": 1095283,
+   "sha256": "4bd4bdd6c76310c01bc72c7204cab23a6466bfa85e622732d192f4f4a8e5713a",
+   "kind": "source image (2x master, not loaded by the app)",
+   "state": "new"
+  },
+  {
+   "path": "_source/inst-03/felt_inst3_01@2x.png",
+   "bytes": 191727,
+   "sha256": "78124d5f41872fa3f14e7aee9ed11775f40db94fcda20080f46be7dfb14d0877",
+   "kind": "source image (2x master, not loaded by the app)",
+   "state": "new"
+  },
+  {
+   "path": "_source/inst-03/felt_inst3_02@2x.png",
+   "bytes": 440435,
+   "sha256": "15260d8d0e120059645bc4ee5437599221fd4e5499abb39b25116a6637c9c480",
+   "kind": "source image (2x master, not loaded by the app)",
+   "state": "new"
+  },
+  {
+   "path": "_source/inst-03/felt_svg_inst3_2_1@2x.png",
+   "bytes": 361296,
+   "sha256": "95a771c789ae1fc52fad6f414b62f6fca8320cc655d48e6049947dd16f4679fd",
+   "kind": "source image (2x master, not loaded by the app)",
+   "state": "new"
+  },
+  {
+   "path": "_source/inst-03/felt_inst3_03@2x.png",
+   "bytes": 361296,
+   "sha256": "95a771c789ae1fc52fad6f414b62f6fca8320cc655d48e6049947dd16f4679fd",
+   "kind": "source image (2x master, not loaded by the app)",
+   "state": "new"
+  },
+  {
+   "path": "_source/inst-03/felt_inst3_04@2x.png",
+   "bytes": 499033,
+   "sha256": "4459473016266c410cc585b46d796504b2e862a7b84471463f6fdaf87e3e8e0b",
+   "kind": "source image (2x master, not loaded by the app)",
+   "state": "new"
+  },
+  {
+   "path": "_source/inst-03/felt_inst3_05@2x.png",
+   "bytes": 1832545,
+   "sha256": "bea2e733a76311d951c50967c6365edd3b4bd0e304f40b4d2fb7894c69d0a56e",
+   "kind": "source image (2x master, not loaded by the app)",
+   "state": "new"
+  },
+  {
+   "path": "_source/inst-03/felt_inst3_06@2x.png",
+   "bytes": 364818,
+   "sha256": "091ae248c7d3811ba7046d88d89d298de8cdbfeb57f13e40fe94d08df0c655b2",
+   "kind": "source image (2x master, not loaded by the app)",
+   "state": "new"
+  },
+  {
+   "path": "_source/inst-03/felt_inst3_07@2x.png",
+   "bytes": 359047,
+   "sha256": "9d4a94fc741d62e6851bff9c945dafa35c46123b32406645806c8f8b14d1dc3d",
+   "kind": "source image (2x master, not loaded by the app)",
+   "state": "new"
+  },
+  {
+   "path": "_source/inst-03/felt_inst3_08@2x.png",
+   "bytes": 155744,
+   "sha256": "0ff8a2b664c1c5f0b885664773b6a52b75640ced5cbc7937c220ee757fd1809e",
+   "kind": "source image (2x master, not loaded by the app)",
+   "state": "new"
+  },
+  {
+   "path": "figs_felt_bio.js",
+   "bytes": 1522837,
+   "sha256": "6a53212b136cc22448887aaa94430c5734efeb27c407cc43a205997566e174f3",
+   "kind": "FIGDATA pack (base64 webp, same shape as figs_gen*.js)",
+   "state": "new"
+  },
+  {
+   "path": "figs_felt_inst.js",
+   "bytes": 1597715,
+   "sha256": "02d29555af031bef8b37bea8e4e0fb6df29130c9ac96ba5859d6772985d68e3c",
+   "kind": "FIGDATA pack (base64 webp, same shape as figs_gen*.js)",
+   "state": "new"
+  },
+  {
+   "path": "felt_night.css",
+   "bytes": 532,
+   "sha256": "105cb0d1216ff63e3563520cd64adcdfa1026e82d2ab0a8a8b3115834ae26a70",
+   "kind": "one rule: dark halo behind night-mode labels",
+   "state": "new"
+  },
+  {
+   "path": "tools/figures_felt.json",
+   "bytes": 26650,
+   "sha256": "a7c100e3c3289ad0e01388b27c658206b8113102ce7a70c023dcfe9c668f3532",
+   "kind": "labels + geometry + key map",
+   "state": "new"
+  }
+ ],
+ "wiring": [
+  "Add <script src=\"figs_felt_bio.js\"></script> and <script src=\"figs_felt_inst.js\"></script> after the figs_gen*.js tags in index.html.",
+  "Nothing else changes: the lecture cards already carry data-f=\"<key>\" and the label-overlay SVG.",
+  "Bump the two new files in tools/asset_versions.json / tools/figs_busters.json the way the other packs are bumped.",
+  "Link felt_night.css (or paste its one rule into the SVG template style block): without it, night-mode labels over light felt are cream on cream."
+ ],
+ "not_shipped": [
+  {
+   "key": "felt_svg_bio3_2_2.webp",
+   "lecture": "bio-03",
+   "figid": "bio-03_f01",
+   "reason": "the source figure has four labels and four leader dots but no drawing at all; no image exists to ship and no drawing was invented."
+  }
+ ],
+ "notes": [
+  "All images are 2x of the CSS display box (532 CSS px wide max, from .wrap max-width 560 minus 14px padding each side).",
+  "inst-03_f03 covers two slots (felt_svg_inst3_2_1 and felt_inst3_03): the lecture shows the same drawing twice at two sizes.",
+  "Labels are English only, live text, never baked into the images. figures_felt.json carries rot for the one rotated label and color for labels that sit on dark felt."
+ ]
+}

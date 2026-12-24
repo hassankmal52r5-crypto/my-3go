@@ -91,6 +91,10 @@ def caption_words(page):
 
 
 def words(t):
+    # the RB deck's bullet glyph is fused to the first word in the PDF's own text layer ("oThere"),
+    # so the bullet is split off before anything is compared: a bullet is furniture, like the page
+    # number, and a lecture that renders "There" must not read as a missing word.
+    t = re.sub(r'(?<![A-Za-z])o(?=[A-Z])', ' ', t)
     t = t.lower().replace("ﬁ", "fi").replace("ﬂ", "fl").replace("\u2019", "'").replace("\u2018", "'")
     t = re.sub(r"<[^>]+>", " ", t)
     out = []
