@@ -127,7 +127,14 @@ git add -A
 if git diff --cached --quiet; then
   echo "== nothing to commit"
 else
-  git -c user.name=my3go -c user.email=my3go@local commit -q -m "build $STAMP"
+  # The approval this publish rests on travels with the commit: MY3GO_APPROVED_BY names where the
+  # owner's go-ahead came from, and an empty value means no publish should be attempted at all.
+  if [ -z "${MY3GO_APPROVED_BY:-}" ]; then
+    echo "DEPLOY REFUSED: MY3GO_APPROVED_BY is not set - a publish carries the approval it rests on." >&2
+    echo "  No build stamp was written, nothing was committed, nothing was pushed." >&2
+    exit 1
+  fi
+  git -c user.name=my3go -c user.email=my3go@local commit -q -m "build $STAMP" -m "Approved-by: $MY3GO_APPROVED_BY"
   echo "== committed build $STAMP"
 fi
 if [ "$PUSH" = "1" ]; then
