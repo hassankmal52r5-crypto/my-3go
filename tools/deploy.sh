@@ -90,6 +90,11 @@ gate "node tools/gate_shape.js" node tools/gate_shape.js
 gate "node tools/lecture_contract.js" node tools/lecture_contract.js
 gate "node tools/gate_images.js" node tools/gate_images.js
 
+# 2a2. no JavaScript ships that nothing loads: a lecture file the manifest does not name, or a root
+#      script no page loads, is in the tree, in the shipped manifest, and in no gate's world. Each
+#      deliberate exception is named in tools/orphans.json with its reason.
+gate "python3 tools/gate_orphans.py" python3 tools/gate_orphans.py
+
 # 2b. the manifest's own record of each lecture (bytes and content hash) recomputed from the files
 #     being shipped: a patched lecture whose entry kept its old size and hash describes a file that
 #     no longer exists, and the hash is the cache-busting token in every lecture URL.

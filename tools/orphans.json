@@ -1,0 +1,19 @@
+{
+ "_note": "JavaScript in the tree that nothing loads and no gate reads. Each entry is a file somebody looked at and decided to keep; the reason says why. Anything not listed here fails tools/gate_orphans.py. The fourteen clark-* files are a whole course - Clark's Positioning in Radiography, lectures 1-14, with real sections and figures - that is not in lec/manifest.js, so no lecture list opens it and no gate checks it. They are held, not deleted: whether the course ships is the doctor's decision.",
+ "keep": {
+  "lec/clark-01.js": "not in lec/manifest.js - unmapped lecture files, held pending review",
+  "lec/clark-02.js": "not in lec/manifest.js - unmapped lecture files, held pending review",
+  "lec/clark-03.js": "not in lec/manifest.js - unmapped lecture files, held pending review",
+  "lec/clark-04.js": "not in lec/manifest.js - unmapped lecture files, held pending review",
+  "lec/clark-05.js": "not in lec/manifest.js - unmapped lecture files, held pending review",
+  "lec/clark-06.js": "not in lec/manifest.js - unmapped lecture files, held pending review",
+  "lec/clark-07.js": "not in lec/manifest.js - unmapped lecture files, held pending review",
+  "lec/clark-08.js": "not in lec/manifest.js - unmapped lecture files, held pending review",
+  "lec/clark-09.js": "not in lec/manifest.js - unmapped lecture files, held pending review",
+  "lec/clark-10.js": "not in lec/manifest.js - unmapped lecture files, held pending review",
+  "lec/clark-11.js": "not in lec/manifest.js - unmapped lecture files, held pending review",
+  "lec/clark-12.js": "not in lec/manifest.js - unmapped lecture files, held pending review",
+  "lec/clark-13.js": "not in lec/manifest.js - unmapped lecture files, held pending review",
+  "lec/clark-14.js": "not in lec/manifest.js - unmapped lecture files, held pending review"
+ }
+}

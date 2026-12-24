@@ -57,6 +57,12 @@ def main():
         rel = "lec/" + f
         if rel in named or rel in keep:
             continue
+        # a file the page loads by its own path - lec/loader.js, which merges the lecture files into
+        # DATA - is reachable without a manifest entry: the script tag is the manifest for that one
+        if re.search(r'(src=|data-later)="?' + re.escape(rel) + r'(\?|")', idx):
+            continue
+        if ('"' + rel + '"') in shell:
+            continue
         fails.append(rel)
 
     root_files = sorted(f for f in os.listdir(ROOT)
