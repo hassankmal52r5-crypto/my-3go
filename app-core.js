@@ -230,7 +230,8 @@ function home(){
       an Arabic line a bare 2027-01-10 is re-ordered by the bidi rules and reads as 10-01-2027, which
       is a different day to anyone looking at it. */
    const iso=(v)=>`<span dir="ltr" style="unicode-bidi:isolate">${v}</span>`;
-   const exLine=ex.state==="locked"?(ex.date?`الامتحان كان ${iso(ex.date)}`:`مقفول · مش متحدد في وضع الامتحان`):(ex.state==="open"?`امتحان ${iso(ex.date)} · فاضل ${ex.days} يوم · كل المحاضرات مفتوحة`:``);
+   const exWhen=ex.state==="open"?(ex.date?(ex.days>0?`امتحان ${iso(ex.date)} · فاضل ${ex.days} يوم`:(ex.days===0?"امتحان النهاردة":`امتحان ${iso(ex.date)}`)):"في وضع الامتحان"):"";
+   const exLine=ex.state==="locked"?"مش في وضع الامتحان · افتحها من الإعدادات":(ex.state==="open"?`${exWhen} · كل المحاضرات مفتوحة`:``);
    h+=`<button class="card subj subjc s-${subj}${lock?" exlock":""}" data-subj="${subj}" ${lock?`onclick="window.__examLocked('${subj}')"`:`onclick="goSubj('${subj}')"`}>
     <span class="stile">${ic(SUBJ_ICON[subj]||"cards")}${lock?`<span class="exlk">${ic('lock')}</span>`:""}</span><span class="stxt"><h2>${d.name||subj}</h2><div class="lec">${nT+(nT===1?" lecture":" lectures")}</div>${exLine?`<div class="exline">${exLine}</div>`:""}</span>
    </button>`;

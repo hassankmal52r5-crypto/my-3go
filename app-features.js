@@ -207,22 +207,32 @@ window.__labFromSettings=function(){
  };
  window.__examState=function(s){
   if(!on())return {state:"off"};
-  var e=entry(s);if(!e)return {state:"off"};
+  /* The mode is the list. A subject that is in it is open whatever its date: the date is a countdown,
+     not a lock. A subject that is not in it is what the mode sets aside. */
+  var e=entry(s);
+  if(!e)return {state:"locked",date:"",out:1};
   var d=e.d,t=dkey();
-  if(!d)return {state:"locked",date:""};
-  if(d>t){var n=Math.round((new Date(d+"T00:00:00")-new Date(t+"T00:00:00"))/864e5);return {state:"open",date:d,days:n}}
-  return {state:"locked",date:d};
+  if(!d)return {state:"open",date:""};
+  var n=Math.round((new Date(d+"T00:00:00")-new Date(t+"T00:00:00"))/864e5);
+  return {state:"open",date:d,days:n};
  };
  window.__examLocked=function(s){
   var e=entry(s),d=e?e.d:"",nm=(SUBJECTS[s]&&SUBJECTS[s].name)||s;
-  /* A muted subject is muted, not sealed. The mode is meant to keep a subject out of the way, never
-     to take the app away from him: the sheet always carries the way in, and taking it leaves the
-     mode on and the subject open until the mode goes off. */
-  ovOpen("exov",ovBack("exov")+'<h3>'+ic('lock')+' '+nm+'</h3><p dir="rtl" style="margin:6px 0 2px">'+(d?'الامتحان كان <span dir="ltr" style="unicode-bidi:isolate">'+d+'</span> · المادة دي خرجت من وضع الامتحان.':'المادة دي في وضع الامتحان من غير تاريخ.')+'</p><p class="small" dir="rtl">التحكم كله في الإعدادات · وضع الامتحان.</p><button class="fb" onclick="window.__examForce&&window.__examForce(\''+s+'\')">افتحها على أي حال</button> <button class="fb" style="background:#64748b" onclick="ovClose(\'exov\')">تمام</button>');
+  /* A subject the mode sets aside is set aside, not sealed. The mode is meant to keep a subject out of
+     the way, never to take the app away from him: the sheet always carries the way in, and taking it
+     leaves the mode on and opens that subject without putting it in the list. */
+  var why=e
+   ?(d?'الامتحان كان <span dir="ltr" style="unicode-bidi:isolate">'+d+'</span> · المادة دي خرجت من وضع الامتحان.':'المادة دي في وضع الامتحان من غير تاريخ.')
+   :'المادة دي مش في وضع الامتحان.';
+  ovOpen("exov",ovBack("exov")+'<h3>'+ic('lock')+' '+nm+'</h3><p dir="rtl" style="margin:6px 0 2px">'+why+'</p><p class="small" dir="rtl">التحكم كله في الإعدادات · وضع الامتحان.</p><button class="fb" onclick="window.__examForce&&window.__examForce(\''+s+'\')">افتحها على أي حال</button> <button class="fb" style="background:#64748b" onclick="ovClose(\'exov\')">تمام</button>');
  };
  var _lk=window.lecLocked;
  window.lecLocked=function(l){
-  try{var s=String(l).replace(/\d+$/,'');if(window.__examState(s).state==="open")return false}catch(e){}
+  try{
+   var s=String(l).replace(/\d+$/,''),st=window.__examState(s);
+   if(st.state==="open")return false;          /* in the list: open, whatever the date */
+   if(st.state==="locked")return true;         /* set aside by the mode: the sheet is the way in */
+  }catch(e){}
   return _lk.apply(this,arguments);
  };
  function msToMidnight(){var n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,5,0);return Math.max(1000,m-n.getTime())}
