@@ -1,5 +1,5 @@
 {
- "build": "2026-12-25T1242",
+ "build": "2026-12-25T1341",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
