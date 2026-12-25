@@ -2552,7 +2552,14 @@ setTimeout(planCardLast,400);
    every open already goes through, next to the lock and the progress. */
 function markOpened(l){try{if(!l||!DATA[l])return;S.opened=S.opened||{};if(S.opened[l])return;S.opened[l]=1;save()}catch(e){}}
 window.__opened=function(l){try{return !!(S.opened&&S.opened[l])}catch(e){return false}};
-const og=window.goLec;window.goLec=function(l,t){if(!window.__tg&&l&&DATA[l]&&window.lecLocked(l)){const L=seq(l),pv=L[L.indexOf(l)-1];toast("🔒 المحاضرة دي مقفولة. "+(function(){const q=st(pv).quizBest||0,n=DATA[pv].lec.replace(/^Lecture /,"محاضرة ");return q>=85?"عدّي البوس 👹 بتاع "+n+" بالدرجة الكاملة (تاب بوس) علشان تتفتح.":"خلّص امتحان "+n+" بـ 85% أو أكتر وعدّي البوس 👹 بتاعها بالدرجة الكاملة (تاب بوس) عشان تتفتح."})());return}markOpened(l);og(l,t)};
+const og=window.goLec;window.goLec=function(l,t){
+ /* A lecture whose subject the exam mode has set aside does not open, and it does not explain itself
+    with the previous lecture's exam: the subject's sheet is the way in, whatever route he came by
+    (the subject card, search, the next-lecture button). The older sequential lock keeps its toast. */
+ if(!window.__tg&&l&&DATA[l]&&window.lecLocked(l)){
+  try{var _s=String(l).replace(/\d+$/,'');if(window.__examState&&window.__examState(_s).state==="locked"){window.__examLocked(_s);return}}catch(e){}
+  const L=seq(l),pv=L[L.indexOf(l)-1];toast("🔒 المحاضرة دي مقفولة. "+(function(){const q=st(pv).quizBest||0,n=DATA[pv].lec.replace(/^Lecture /,"محاضرة ");return q>=85?"عدّي البوس 👹 بتاع "+n+" بالدرجة الكاملة (تاب بوس) علشان تتفتح.":"خلّص امتحان "+n+" بـ 85% أو أكتر وعدّي البوس 👹 بتاعها بالدرجة الكاملة (تاب بوس) عشان تتفتح."})());return}
+ markOpened(l);og(l,t)};
  const odn=window.labLecDocNext;
  if(odn)window.labLecDocNext=function(){const l=DR&&DR.lid,L=l?seq(l):[],nx=L[L.indexOf(l)+1],was=nx?window.lecLocked(nx):false;odn();if(nx&&was&&!window.lecLocked(nx))toast("🔓 اتفتحت: "+DATA[nx].lec.replace(/^Lecture /,"محاضرة "))};
 })();

@@ -207,6 +207,9 @@ window.__labFromSettings=function(){
  };
  window.__examState=function(s){
   if(!on())return {state:"off"};
+  /* An empty list locks nothing: the mode only starts setting subjects aside once he has put one in
+     it. Until then every subject behaves as it did before the mode existed. */
+  if(!store().examList.length)return {state:"off"};
   /* The mode is the list. A subject that is in it is open whatever its date: the date is a countdown,
      not a lock. A subject that is not in it is what the mode sets aside. */
   var e=entry(s);
