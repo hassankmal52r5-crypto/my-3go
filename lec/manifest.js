@@ -1,5 +1,5 @@
 window.__LEC_MANIFEST={
- "build": "2026-12-25T1945",
+ "build": "2026-12-25T2121",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -401,8 +401,8 @@ window.__LEC_MANIFEST={
    "secs": 16,
    "quiz": 15,
    "recall": 16,
-   "bytes": 69573,
-   "h": "d47cd2",
+   "bytes": 69873,
+   "h": "9740b3",
    "rejected": [
     "bio1g_cycle.webp",
     "bio1g_mitosis.webp",
@@ -445,8 +445,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 16,
    "recall": 8,
-   "bytes": 61481,
-   "h": "50dd3d",
+   "bytes": 61047,
+   "h": "0e564c",
    "rejected": [
     "bio2n_01.webp",
     "bio2n_02.webp",
@@ -485,8 +485,8 @@ window.__LEC_MANIFEST={
    "secs": 8,
    "quiz": 15,
    "recall": 8,
-   "bytes": 88051,
-   "h": "e1e4c6",
+   "bytes": 86982,
+   "h": "adf2a7",
    "packs": [
     "figs_felt_flat.js",
     "figs_felt_svg.js",
@@ -555,8 +555,8 @@ window.__LEC_MANIFEST={
    "secs": 12,
    "quiz": 14,
    "recall": 12,
-   "bytes": 85019,
-   "h": "d66de9",
+   "bytes": 84941,
+   "h": "60fc37",
    "packs": [
     "figs_felt_bio5.js",
     "figs_lec_bio5.js",
@@ -2008,8 +2008,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 10,
    "recall": 17,
-   "bytes": 67121,
-   "h": "34d23e",
+   "bytes": 64074,
+   "h": "0d6c40",
    "packs": [
     "figs_felt_flat.js",
     "figs_felt_svg.js",

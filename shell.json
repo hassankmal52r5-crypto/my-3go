@@ -1,5 +1,5 @@
 {
- "build": "2026-12-25T1945",
+ "build": "2026-12-25T2121",
  "files": [
   "index.html",
   "sw.js",
@@ -35,6 +35,7 @@
   "angry.js",
   "felt_night.css",
   "felt_night_bio1.css",
+  "wool_figs.css",
   "icon-192.png",
   "icon-512.png",
   "apple-touch-icon.png",

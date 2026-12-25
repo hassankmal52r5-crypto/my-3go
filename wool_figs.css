@@ -1,0 +1,70 @@
+/* Wool figures (bio-01): the object-only alpha masters.
+   The masters carry no floor shadow and no reflection now - the wool and nothing else - so the
+   shadow belongs to the card, where it can be one shadow for every figure and can change with the
+   theme. drop-shadow follows the object's own silhouette, which is why it works here and a box
+   shadow would not: the pieces are cut out, not rectangular.
+   The day rule also keeps the photograph's own paper behind the wool instead of the default white
+   .pic img background, so a cream card does not get a white rectangle inside it. Values are
+   sampled from the opaque masters' paper. */
+html[data-theme="day"] .pic img[data-f="felt_bio1_cell.webp"]{background:#f9f8f5}
+html[data-theme="day"] .pic img[data-f="felt_bio1_chrom.webp"]{background:#f8f7f4}
+html[data-theme="day"] .pic img[data-f="felt_bio1_stages.webp"]{background:#f2ede6}
+
+html[data-theme="night"] .pic img[data-f="felt_bio1_cell.webp"],
+html[data-theme="night"] .pic img[data-f="felt_bio1_chrom.webp"],
+html[data-theme="night"] .pic img[data-f="felt_bio1_stages.webp"]{
+  filter: drop-shadow(0 0 12px rgba(4,2,16,.55));
+}
+html[data-theme="day"] .pic img[data-f="felt_bio1_cell.webp"],
+html[data-theme="day"] .pic img[data-f="felt_bio1_chrom.webp"],
+html[data-theme="day"] .pic img[data-f="felt_bio1_stages.webp"]{
+  filter: drop-shadow(0 0 10px rgba(90,70,40,.18));
+}
+
+/* The measured label sets (bio-02, bio-03, bio-05, inst-03). Each label carries the ink colour
+   measured from the master pixels behind it, which is right for the day card and invisible on the
+   night card - so the night theme turns the ink cream and the night halo rule in felt_night.css
+   gives it its dark edge, exactly as the felt labels do. */
+svg.lblov.woolset polyline.lead{stroke:#141b2d;stroke-width:1.6px}
+svg.lblov.woolset circle.dot{fill:#141b2d}
+/* the wool does not change between themes, so the ink follows what is behind the label:
+   .oncard labels sit on the card and are themed; .onfelt labels sit on the drawing and keep
+   their measured ink in both themes, with no dark halo over light felt. */
+html[data-theme="night"] svg.lblov.woolset text.oncard{fill:#f0e8dc!important}
+/* a label on the drawing keeps the ink its own contrast chose, in both themes, and the shared
+   night halo is switched off for it unless that choice asked for a halo of its own */
+html[data-theme="night"] svg.lblfelt.woolset text.onfelt:not(.halo){stroke:none!important}
+html[data-theme="night"] svg.lblfelt.woolset text.halo{stroke:var(--halo)!important;stroke-width:var(--hw)!important;paint-order:stroke fill}
+svg.lblfelt.woolset text.halo{stroke:var(--halo);stroke-width:var(--hw);paint-order:stroke fill;stroke-linejoin:round}
+html[data-theme="night"] svg.lblov.woolset polyline.lead{stroke:#f0e8dc!important}
+html[data-theme="night"] svg.lblov.woolset circle.dot{fill:#f0e8dc!important}
+
+/* index.html carries the built-in night rule `html[data-theme="night"] svg.lblov text
+   {fill:#f0e8dc!important}`. That is the theme inversion the lead rejected: the wool behind a
+   label is the same cream at night as at noon, so a cream fill over wool is cream on cream.
+   Each label now carries its chosen ink in --ink, and this selector is one class more specific
+   than the built-in rule, so the ink that was measured is the ink that paints, in both themes. */
+html[data-theme="night"] svg.lblov.woolset text.onfelt{fill:var(--ink)!important}
+
+/* The label layer must sit exactly on the picture. It was sized width:100% with height from its own
+   viewBox aspect (1240x880 = 1.409) while the picture is 1400x932 = 1.502, so the layer ran ~6%
+   taller than the image: labels near the bottom of a figure landed on the card below it, and every
+   contrast measurement taken against the artwork was taken against the wrong row of pixels.
+   Tied to the picture's own box instead, the two boxes are the same rectangle and a label anchor
+   means the same place in the drawing as it does in the label set. */
+svg.lblov.lblfelt{position:absolute;inset:0;width:100%;height:100%}
+
+/* Overrides, scoped to these figures, of rules that live elsewhere and still paint over them.
+   Nothing outside this file was edited: the packs own their own styles and a rule removed from a
+   pack breaks a card nobody looked at.
+     1. felt_night.css:12  html[data-theme="night"] svg.lblfelt.feltfig text{stroke:#241a3a!important;
+        stroke-width:6px}  -> it still drew a 6px dark halo on card labels (measured on
+        "subunits side by side"). On the night card cream ink needs no halo at all.
+     2. felt_night.css:40 and felt_night_bio1.css:26-32 force fill cream !important, scoped to
+        .ctfelt / .bio1felt. Those classes are not on these figures, and the .onfelt rule above is
+        one class more specific anyway, so they cannot reach a woolset label.
+     3. lecture packs carry their own night style inside the pack file (bio-03.js ships
+        html[data-theme="night"] svg.lblfelt text{fill:#f0e8dc!important;stroke:none!important}).
+        That selector is one class and one element less specific than the rules above, so it loses
+        to them; verified by reading computed fill for every label, both themes, 0 mismatches. */
+html[data-theme="night"] svg.lblfelt.woolset text.oncard{stroke:none!important}
