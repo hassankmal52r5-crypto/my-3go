@@ -1442,9 +1442,9 @@
    "lecture": "photo-01",
    "card": null,
    "key": "felt_photo01g_25.webp",
-   "state": "wired",
+   "state": "superseded-by-code",
    "provenance": "generated",
-   "reason": "wired before this record existed; recorded on 2026-12-17 when gate_keys began failing on it. Provenance not re-checked, only the fact that a lecture references it."
+   "reason": "its function is a table: eighteen numbered stations. He called it one on 25 Dec (telegram 253694090) and approved the nine-beside-nine version at 18:09. It is now one authored <table> in lec/photo-01.js (four columns, nine rows), carrying the table treatment: English in both language states, like every table. The drawing is no longer referenced by any lecture."
   },
   {
    "figid": "photo05g_09",
