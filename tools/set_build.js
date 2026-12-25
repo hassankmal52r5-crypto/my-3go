@@ -22,6 +22,24 @@ try {
   console.error('set_build.js: refuse. A versioned script changed without its ?v= moving; nothing was stamped.');
   process.exit(3);
 }
+/* The app decides whether to update by versionCode, not by the stamp: a build stamped tonight that
+   still says versionCode 83 is invisible to a phone already running versionCode 83, and nothing
+   anywhere looks broken. Build 2026-12-25T1935 went out exactly that way. So a publish whose
+   versionCode has not moved since the last published build is refused here, the same way a changed
+   script with an unchanged ?v= is refused above - before the stamp is written, before the commit. */
+try {
+  const head = JSON.parse(cp.execFileSync('git', ['show', 'HEAD:build.json'], { cwd: ROOT, encoding: 'utf8' }));
+  const cur = JSON.parse(fs.readFileSync(path.join(ROOT, 'build.json'), 'utf8'));
+  if (head && head.versionCode === cur.versionCode) {
+    console.error(`set_build.js: refuse. versionCode is still ${cur.versionCode} - the last published build has the same one.`);
+    console.error(`  Bump versionCode (and versionName) in build.json before deploying; a new stamp with an old versionCode never reaches an installed app.`);
+    process.exit(4);
+  }
+} catch (e) {
+  if (e && e.status === 4) throw e;
+  /* no build.json in HEAD (a fresh tree) or git unavailable: nothing to compare against */
+}
+
 /* With no argument the stamp is derived from the clock, so it always moves: a build stamp that
    can be typed twice by hand is not a build stamp. Pass one only to reproduce an existing build. */
 const arg = process.argv[2] && !process.argv[2].startsWith('-') ? process.argv[2] : null;
