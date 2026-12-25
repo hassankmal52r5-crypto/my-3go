@@ -1694,7 +1694,7 @@ window.__LEC_MANIFEST={
    "secs": 26,
    "quiz": 21,
    "recall": 26,
-   "bytes": 154950,
+   "bytes": 154965,
    "h": "6f2d14",
    "packs": [
     "figs_lec_tech13.js",
