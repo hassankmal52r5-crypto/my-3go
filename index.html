@@ -5113,6 +5113,14 @@ html[data-theme="day"] #rvScrim .rv-sheet::after{
 }
 
 html[data-theme="day"] #rvScrim .rv-sheet,html[data-theme="night"] #rvScrim .rv-sheet,#rvScrim .rv-sheet{border-radius:22px!important}
+/* A label drawn inside a figure is part of the drawing, not prose: it stays English in both
+   language states. The svg overlay that carries those labels is hidden wholesale in Arabic
+   somewhere above this point, which takes the labels off the picture; this restores the
+   overlay itself and lets the late .lbl-en rules above decide which span shows. Scoped to
+   svg.lblov so the table path (table .lblov) keeps its own inline flow. */
+.show-ar svg.lblov{display:block!important}
+.show-ar .lblov .lbl-en,.show-ar .lblov .lbl-en *{display:inline!important}
+.show-ar .lblov .lbl-ar,.show-ar .lblov .lbl-ar *{display:none!important}
 </style>
 <script>document.addEventListener("DOMContentLoaded",function(){try{if(window.My3goNative&&My3goNative.started)My3goNative.started()}catch(e){}});</script>
 </body>
