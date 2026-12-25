@@ -408,7 +408,12 @@ function figInk(){
    im.dataset.inkSeen="1";
    try{
     var c=document.createElement('canvas'),w=c.width=24,h=c.height=24;
-    var x=c.getContext('2d');x.drawImage(im,0,0,w,h);
+    var x=c.getContext('2d');
+    /* measure the picture as paper, not as a bare buffer: a transparent drawing composites onto the
+       white it will be seen on, so its own transparent field cannot be counted as black and drag the
+       average below the threshold. Opaque pictures are unchanged by this - white behind them is the
+       identity - so nothing that already re-inks can flip either way. */
+    x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
     var d=x.getImageData(0,0,w,h).data,sum=0,n=0;
     for(var p=0;p<d.length;p+=4){sum+=(0.2126*d[p]+0.7152*d[p+1]+0.0722*d[p+2])/255;n++}
     if(n&&sum/n>0.62)im.classList.add("figwhite");
