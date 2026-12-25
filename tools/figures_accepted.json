@@ -1067,14 +1067,14 @@
    "figid": "t13-03",
    "lecture": "tech-13",
    "card": "tech13_13",
-   "key": "tech13g_3.webp",
+   "key": "felt_tech13g_3.webp",
    "state": "wired",
    "provenance": "generated",
    "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
-   "pack": "figs_lec_tech13.js",
-   "bytes": 81362,
+   "pack": "figs_felt_tech-13.js",
+   "bytes": 34118,
    "source": "tech-figures-handoff-15",
-   "size": "1500x1311"
+   "size": "800x405"
   },
   {
    "figid": "t15-01",
@@ -1093,27 +1093,27 @@
    "figid": "t13-01",
    "lecture": "tech-13",
    "card": "tech13_3",
-   "key": "tech13g_1.webp",
+   "key": "felt_tech13g_1.webp",
    "state": "wired",
    "provenance": "generated",
    "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
-   "pack": "figs_lec_tech13.js",
+   "pack": "figs_felt_tech-13.js",
    "source": "tech-figures-handoff-15",
-   "bytes": 73716,
-   "size": "1500x939"
+   "bytes": 35356,
+   "size": "800x373"
   },
   {
    "figid": "t13-02",
    "lecture": "tech-13",
    "card": "tech13_4",
-   "key": "tech13g_2.webp",
+   "key": "felt_tech13g_2.webp",
    "state": "wired",
    "provenance": "generated",
    "reason": "generated illustration with one label layer carrying lbl-en and lbl-ar",
-   "pack": "figs_lec_tech13.js",
+   "pack": "figs_felt_tech-13.js",
    "source": "tech-figures-handoff-15",
-   "bytes": 95344,
-   "size": "1500x1296"
+   "bytes": 71010,
+   "size": "800x691"
   },
   {
    "figid": "t11-09",
