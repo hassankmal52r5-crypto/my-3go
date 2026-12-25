@@ -590,7 +590,22 @@ function blockHtml(b,sid,i){
  /* A figure block carries no Arabic prose of its own: what sat in its "ar" field was an explanation
     of the drawing that the source never had. He asked for it to go, not to be moved, so nothing is
     printed under a figure but the figure and its caption. */
- if(/class="pic"/.test(en))return open+en+"</div>";
+ if(/class="pic"/.test(en)){
+  /* A block that is only a figure carries no Arabic prose of its own: what sat in its "ar" field was
+     an explanation of the drawing that the source never had. He asked for it to go, not to be moved.
+     A block that carries real prose AND a figure keeps its Arabic: the prose is translated, the
+     figure is not, and the Arabic box lands under the last English paragraph before the figure. */
+  const tst=document.createElement("div");tst.innerHTML=en;
+  let proseLeft=false;
+  for(let k=0;k<tst.children.length;k++){
+   const n=tst.children[k];
+   if(!/^(p|ul|ol)$/i.test(n.tagName))continue;
+   const tx=(n.textContent||"").replace(/\s+/g," ").trim();
+   if(/^(figs?|figures?|tables?|slides?|plates?)\b\.?/i.test(tx))continue;
+   if(tx.length>=40){proseLeft=true;break}
+  }
+  if(!proseLeft)return open+en+"</div>";
+ }
  try{
   const box=document.createElement("div");box.innerHTML=en;
   let kids=[].slice.call(box.childNodes);
