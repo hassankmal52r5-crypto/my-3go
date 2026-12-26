@@ -1734,7 +1734,6 @@ function labRender(){
  else{cur="lab";labRender()}
 }
 const _r=render;render=function(){if(!(cur&&cur.indexOf("lab")===0)&&TM){clearInterval(TM);TM=0}if(cur&&cur.indexOf("lab")===0){labRender();return}_r()};
-const _h=home;home=function(){_h();app.innerHTML=`<div class="dockbg"></div>`+app.innerHTML};
 })();
 /* no-repeat line generator: separate Doctor and Mistake banks, global memory across lectures and retakes */
 const LG=(function(){

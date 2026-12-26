@@ -553,8 +553,6 @@ window.__profileSave=function(){
   ovOpen("weakov",ovBack("weakov")+`<h3>⏱️ أضعف 10 في دقيقة</h3>${note}<div style="margin:10px 0">عندك 60 ثانية تجاوب 10 أسئلة.</div><button class="fb" onclick="window.__weakGo()">يلا</button> <button class="fb" style="background:#64748b" onclick="weakStop()">إلغاء</button>`)};
  window.__weakGo=function(){if(!W)return;W.end=Date.now()+60000;show()};
  window.weakStop=function(){clearInterval(tmr);W=null;ovClose("weakov")};
- HTB.push(function(){const b=window.bossStat?window.bossStat():{n:0,lec:0,sub:0};
-  return `<button class="bossbtn" onclick="goLabTo('lab:boss')"><span class="em">${ic('boss')}</span>البوس<small>${b.n?b.n+" غلطة من "+b.lec+" محاضرة":"مافيش غلطات لسه"}</small></button>`});
 })();
 /*END*/
 

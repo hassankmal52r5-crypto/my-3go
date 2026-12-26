@@ -1,0 +1,28 @@
+/* ===== THE CHIP AS A FELT PIECE (preview, 26 Dec 17:58) =====
+   The chip ships as a 26px pill wearing a 256px plate: at that size the plate is watercolour, so the
+   chip reads flat next to the felt around it. This keeps the app's coloured glow (it is the chip's
+   only subject coding) and replaces the face with fibre at chip scale, lit from above, with the
+   bottom edge going into its own shade. Thickness comes from the background gradients, not from
+   box-shadow, so the app's glow survives untouched. */
+html:root:root:not([data-theme="night"]) body #app .chip{
+  background-color:#f8f0e3!important;
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.80) 0%,rgba(255,255,255,.16) 30%,rgba(255,255,255,0) 52%,rgba(122,88,52,.10) 74%,rgba(96,64,36,.30) 100%),
+    url("felt-dense.png")!important;
+  background-size:100% 100%,34px 34px!important;
+  background-repeat:no-repeat,repeat!important;
+  background-blend-mode:normal,multiply!important;
+  border:1px dashed rgba(146,104,62,.60)!important;
+  filter:drop-shadow(0 1px 1px rgba(70,45,30,.28)) drop-shadow(0 3px 5px rgba(70,45,30,.20))!important;
+}
+html:root:root[data-theme="night"] body #app .chip{
+  background-color:#2b2452!important;
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.06) 32%,rgba(0,0,0,.10) 56%,rgba(0,0,0,.42) 100%),
+    url("felt-dense-night.png")!important;
+  background-size:100% 100%,34px 34px!important;
+  background-repeat:no-repeat,repeat!important;
+  background-blend-mode:normal,multiply!important;
+  border:1px dashed rgba(255,255,255,.26)!important;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.55)) drop-shadow(0 3px 6px rgba(0,0,0,.45))!important;
+}

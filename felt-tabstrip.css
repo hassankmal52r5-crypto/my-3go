@@ -1,0 +1,273 @@
+/* ============================================================
+   THE TAB BEADS, CUT FROM THE SAME FELT AS THE SUBJECT CARDS
+   ------------------------------------------------------------
+   Additive only: loaded last, nothing above is edited. The strip
+   keeps its geometry - same eight pieces, same row height, same
+   gaps - and only the material changes.
+   The dye is carried in --felt-dye so the per-tab colours and the
+   material rules cannot fight over specificity.
+   ============================================================ */
+
+html body #app #tabstrip button:not(#m3felt),
+html body #app .tabs button:not(#m3felt){
+  background-color:var(--felt-dye,#f2ebdc)!important;
+  background-image:
+    url("felt-bead-fuzz.png?v=1"),
+    radial-gradient(140% 96% at 50% -30%,rgba(255,255,255,.40) 0%,rgba(255,255,255,.10) 36%,rgba(255,255,255,0) 64%),
+    radial-gradient(130% 84% at 50% 132%,rgba(58,40,18,.30) 0%,rgba(58,40,18,.09) 44%,rgba(58,40,18,0) 72%),
+    radial-gradient(66% 120% at -16% 50%,rgba(58,40,18,.18) 0%,rgba(58,40,18,0) 64%),
+    radial-gradient(66% 120% at 116% 50%,rgba(58,40,18,.18) 0%,rgba(58,40,18,0) 64%),
+    url("felt-wool-512.png?v=1")!important;
+  background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,256px 256px!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat!important;
+  background-blend-mode:normal,normal,normal,normal,normal,multiply!important;
+  background-position:0 0,0 0,0 0,0 0,0 0,var(--felt-bx,0) var(--felt-by,0)!important;
+  /* the cut, not a moulding: the silhouette is a wobbled superellipse
+     with a fibre-fuzzed rim, so the piece reads as a cut shape. The
+     mask carries the silhouette; the fuzz layer carries the light. */
+  -webkit-mask-image:url("felt-bead-edge.png?v=1")!important;
+  mask-image:url("felt-bead-edge.png?v=1")!important;
+  -webkit-mask-size:100% 100%!important;
+  mask-size:100% 100%!important;
+  -webkit-mask-repeat:no-repeat!important;
+  mask-repeat:no-repeat!important;
+  filter:drop-shadow(0 2px 2px rgba(70,50,20,.20)) drop-shadow(0 5px 8px rgba(70,50,20,.12))!important;
+}
+
+/* each bead shows a different cut of the bolt, so eight of them
+   are not one stamp repeated eight times */
+html body #app .tabs button:nth-child(1){--felt-bx:-14px;--felt-by:-18px}
+html body #app .tabs button:nth-child(2){--felt-bx:-62px;--felt-by:-8px}
+html body #app .tabs button:nth-child(3){--felt-bx:-104px;--felt-by:-44px}
+html body #app .tabs button:nth-child(4){--felt-bx:-32px;--felt-by:-76px}
+html body #app .tabs button:nth-child(5){--felt-bx:-88px;--felt-by:-22px}
+html body #app .tabs button:nth-child(6){--felt-bx:-8px;--felt-by:-58px}
+html body #app .tabs button:nth-child(7){--felt-bx:-120px;--felt-by:-68px}
+html body #app .tabs button:nth-child(8){--felt-bx:-48px;--felt-by:-40px}
+
+/* ---- the dye: the eight washes the strip already carries ---- */
+html body #app #tabstrip button[data-tab="learn"],
+html body #app .tabs button[data-tab="learn"]{--felt-dye:#e2d0fd}
+html body #app #tabstrip button[data-tab="notes"],
+html body #app .tabs button[data-tab="notes"]{--felt-dye:#cfe2fe}
+html body #app #tabstrip button[data-tab="ikht"],
+html body #app .tabs button[data-tab="ikht"],
+html body #app #tabstrip button:not([data-tab]),
+html body #app .tabs button:not([data-tab]){--felt-dye:#dfe3f6}
+html body #app #tabstrip button[data-tab="quiz"],
+html body #app .tabs button[data-tab="quiz"]{--felt-dye:#f9d2c1}
+html body #app #tabstrip button[data-tab="recall"],
+html body #app .tabs button[data-tab="recall"]{--felt-dye:#bfe6e0}
+html body #app #tabstrip button[data-tab="err"],
+html body #app .tabs button[data-tab="err"]{--felt-dye:#f9c6ce}
+html body #app #tabstrip button[data-tab="tb"],
+html body #app .tabs button[data-tab="tb"]{--felt-dye:#eecaf8}
+html body #app #tabstrip button[data-tab="prog"],
+html body #app .tabs button[data-tab="prog"]{--felt-dye:#b7e3a3}
+
+/* the chosen piece: the same felt, dyed deeper - the eight
+   chosen colours the strip already uses */
+html body #app #tabstrip button[data-tab="learn"].on,
+html body #app .tabs button[data-tab="learn"].on{--felt-dye:#7c3aed}
+html body #app #tabstrip button[data-tab="notes"].on,
+html body #app .tabs button[data-tab="notes"].on{--felt-dye:#0d9b6c}
+html body #app #tabstrip button[data-tab="ikht"].on,
+html body #app .tabs button[data-tab="ikht"].on,
+html body #app #tabstrip button:not([data-tab]).on,
+html body #app .tabs button:not([data-tab]).on{--felt-dye:#64748b}
+html body #app #tabstrip button[data-tab="quiz"].on,
+html body #app .tabs button[data-tab="quiz"].on{--felt-dye:#dc2626}
+html body #app #tabstrip button[data-tab="recall"].on,
+html body #app .tabs button[data-tab="recall"].on{--felt-dye:#ea580c}
+html body #app #tabstrip button[data-tab="err"].on,
+html body #app .tabs button[data-tab="err"].on{--felt-dye:#2563eb}
+html body #app #tabstrip button[data-tab="tb"].on,
+html body #app .tabs button[data-tab="tb"].on{--felt-dye:#e11d48}
+html body #app #tabstrip button[data-tab="prog"].on,
+html body #app .tabs button[data-tab="prog"].on{--felt-dye:#475569}
+
+/* the deep dye keeps a softer top light and a stronger weight,
+   so the chosen bead reads as pressed felt, not a flat chip */
+html body #app #tabstrip button.on:not(#m3felt),
+html body #app .tabs button.on:not(#m3felt){
+  background-image:
+    url("felt-bead-fuzz.png?v=1"),
+    radial-gradient(140% 96% at 50% -30%,rgba(255,255,255,.26) 0%,rgba(255,255,255,.07) 36%,rgba(255,255,255,0) 64%),
+    radial-gradient(130% 84% at 50% 132%,rgba(0,0,0,.24) 0%,rgba(0,0,0,.07) 44%,rgba(0,0,0,0) 72%),
+    radial-gradient(66% 120% at -16% 50%,rgba(0,0,0,.14) 0%,rgba(0,0,0,0) 64%),
+    radial-gradient(66% 120% at 116% 50%,rgba(0,0,0,.14) 0%,rgba(0,0,0,0) 64%),
+    url("felt-wool-512.png?v=1")!important;
+  background-blend-mode:normal,normal,normal,normal,normal,multiply!important;
+  filter:drop-shadow(0 1.5px 2px rgba(40,24,60,.28)) drop-shadow(0 5px 9px rgba(40,24,60,.18))!important;
+}
+
+/* ---- the ring: the line of the piece's own colour, kept thin.
+   The bead is 40px wide; a 2px ring with an 11px bloom filled the
+   piece and hid the wool, which is what made it a pill. ---- */
+html body #app #tabstrip button:not(#m3felt)::before,
+html body #app .tabs button:not(#m3felt)::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:4px!important;
+  border-radius:inherit!important;
+  border:1px solid color-mix(in srgb,currentColor 26%,transparent)!important;
+  background-image:none!important;
+  box-shadow:inset 0 0 5px color-mix(in srgb,currentColor 15%,transparent)!important;
+  pointer-events:none!important;
+}
+html body #app #tabstrip button.on:not(#m3felt)::before,
+html body #app .tabs button.on:not(#m3felt)::before{
+  border-color:rgba(255,255,255,.40)!important;
+  box-shadow:inset 0 0 6px rgba(0,0,0,.14)!important;
+}
+
+/* ---- the seam: one dashed thread inside the edge, the stitch
+   the subject card is sewn with, at bead scale ---- */
+html body #app #tabstrip button:not(#m3felt)::after,
+html body #app .tabs button:not(#m3felt)::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:3px!important;
+  border-radius:inherit!important;
+  border:1px dashed rgba(120,104,76,.17)!important;
+  background:none!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.26)!important;
+  pointer-events:none!important;
+}
+html body #app #tabstrip button.on:not(#m3felt)::after,
+html body #app .tabs button.on:not(#m3felt)::after{
+  border-color:rgba(255,255,255,.50)!important;
+  box-shadow:0 1px 0 rgba(0,0,0,.16)!important;
+}
+
+/* ---- night: the same cloth in the dark ----
+   Same tuft size; the tile is blended soft-light so it textures
+   the navy instead of blacking it out. */
+html[data-theme="night"] body #app #tabstrip button:not(#m3felt),
+html[data-theme="night"] body #app .tabs button:not(#m3felt){
+  background-color:var(--felt-dye,#1b2140)!important;
+  background-image:
+    url("felt-bead-fuzz.png?v=1"),
+    radial-gradient(140% 96% at 50% -30%,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 36%,rgba(255,255,255,0) 64%),
+    radial-gradient(130% 84% at 50% 132%,rgba(0,0,0,.50) 0%,rgba(0,0,0,.16) 44%,rgba(0,0,0,0) 72%),
+    radial-gradient(66% 120% at -16% 50%,rgba(0,0,0,.32) 0%,rgba(0,0,0,0) 64%),
+    radial-gradient(66% 120% at 116% 50%,rgba(0,0,0,.32) 0%,rgba(0,0,0,0) 64%),
+    url("felt-wool-512.png?v=1")!important;
+  background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,256px 256px!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat!important;
+  background-blend-mode:normal,normal,normal,normal,normal,multiply!important;
+  background-position:0 0,0 0,0 0,0 0,0 0,var(--felt-bx,0) var(--felt-by,0)!important;
+  /* the cut, not a moulding: the silhouette is a wobbled superellipse
+     with a fibre-fuzzed rim, so the piece reads as a cut shape. The
+     mask carries the silhouette; the fuzz layer carries the light. */
+  -webkit-mask-image:url("felt-bead-edge.png?v=1")!important;
+  mask-image:url("felt-bead-edge.png?v=1")!important;
+  -webkit-mask-size:100% 100%!important;
+  mask-size:100% 100%!important;
+  -webkit-mask-repeat:no-repeat!important;
+  mask-repeat:no-repeat!important;
+  filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55)) drop-shadow(0 4px 8px rgba(0,0,0,.38))!important;
+}
+html[data-theme="night"] body #app #tabstrip button[data-tab="learn"],
+html[data-theme="night"] body #app .tabs button[data-tab="learn"]{--felt-dye:#2b2350}
+html[data-theme="night"] body #app #tabstrip button[data-tab="notes"],
+html[data-theme="night"] body #app .tabs button[data-tab="notes"]{--felt-dye:#1e2a4d}
+html[data-theme="night"] body #app #tabstrip button[data-tab="ikht"],
+html[data-theme="night"] body #app .tabs button[data-tab="ikht"],
+html[data-theme="night"] body #app #tabstrip button:not([data-tab]),
+html[data-theme="night"] body #app .tabs button:not([data-tab]){--felt-dye:#262e4a}
+html[data-theme="night"] body #app #tabstrip button[data-tab="quiz"],
+html[data-theme="night"] body #app .tabs button[data-tab="quiz"]{--felt-dye:#3a2318}
+html[data-theme="night"] body #app #tabstrip button[data-tab="recall"],
+html[data-theme="night"] body #app .tabs button[data-tab="recall"]{--felt-dye:#17383a}
+html[data-theme="night"] body #app #tabstrip button[data-tab="err"],
+html[data-theme="night"] body #app .tabs button[data-tab="err"]{--felt-dye:#3a1a1f}
+html[data-theme="night"] body #app #tabstrip button[data-tab="tb"],
+html[data-theme="night"] body #app .tabs button[data-tab="tb"]{--felt-dye:#331f3d}
+html[data-theme="night"] body #app #tabstrip button[data-tab="prog"],
+html[data-theme="night"] body #app .tabs button[data-tab="prog"]{--felt-dye:#1b3324}
+html[data-theme="night"] body #app #tabstrip button[data-tab="learn"].on,
+html[data-theme="night"] body #app .tabs button[data-tab="learn"].on{--felt-dye:#7c3aed}
+html[data-theme="night"] body #app #tabstrip button[data-tab="notes"].on,
+html[data-theme="night"] body #app .tabs button[data-tab="notes"].on{--felt-dye:#2563eb}
+html[data-theme="night"] body #app #tabstrip button[data-tab="ikht"].on,
+html[data-theme="night"] body #app .tabs button[data-tab="ikht"].on,
+html[data-theme="night"] body #app #tabstrip button:not([data-tab]).on,
+html[data-theme="night"] body #app .tabs button:not([data-tab]).on{--felt-dye:#64748b}
+html[data-theme="night"] body #app #tabstrip button[data-tab="quiz"].on,
+html[data-theme="night"] body #app .tabs button[data-tab="quiz"].on{--felt-dye:#c2410c}
+html[data-theme="night"] body #app #tabstrip button[data-tab="recall"].on,
+html[data-theme="night"] body #app .tabs button[data-tab="recall"].on{--felt-dye:#0f766e}
+html[data-theme="night"] body #app #tabstrip button[data-tab="err"].on,
+html[data-theme="night"] body #app .tabs button[data-tab="err"].on{--felt-dye:#b91c1c}
+html[data-theme="night"] body #app #tabstrip button[data-tab="tb"].on,
+html[data-theme="night"] body #app .tabs button[data-tab="tb"].on{--felt-dye:#a21caf}
+html[data-theme="night"] body #app #tabstrip button[data-tab="prog"].on,
+html[data-theme="night"] body #app .tabs button[data-tab="prog"].on{--felt-dye:#15803d}
+html[data-theme="night"] body #app #tabstrip button.on:not(#m3felt),
+html[data-theme="night"] body #app .tabs button.on:not(#m3felt){
+  background-blend-mode:normal,normal,normal,normal,normal,multiply!important;
+  background-image:
+    url("felt-bead-fuzz.png?v=1"),
+    radial-gradient(140% 96% at 50% -30%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.06) 36%,rgba(255,255,255,0) 64%),
+    radial-gradient(130% 84% at 50% 132%,rgba(0,0,0,.30) 0%,rgba(0,0,0,.09) 44%,rgba(0,0,0,0) 72%),
+    radial-gradient(66% 120% at -16% 50%,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 64%),
+    radial-gradient(66% 120% at 116% 50%,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 64%),
+    url("felt-wool-512.png?v=1")!important;
+}
+html[data-theme="night"] body #app #tabstrip button:not(#m3felt)::before,
+html[data-theme="night"] body #app .tabs button:not(#m3felt)::before{
+  border-color:color-mix(in srgb,currentColor 30%,transparent)!important;
+  box-shadow:inset 0 0 6px color-mix(in srgb,currentColor 16%,transparent)!important;
+}
+html[data-theme="night"] body #app #tabstrip button:not(#m3felt)::after,
+html[data-theme="night"] body #app .tabs button:not(#m3felt)::after{
+  border-color:rgba(226,218,255,.18)!important;
+  box-shadow:0 1px 0 rgba(0,0,0,.30)!important;
+}
+
+/* the two pieces the eye could not read at a glance:
+   اختصار was a khaki that matched nothing else on the strip, and
+   Progress sat too close to its own dye. The ink is the same ink,
+   one step darker, and the dye one step deeper. */
+html body #app #tabstrip button[data-tab="prog"]:not(#m3felt),
+html body #app .tabs button[data-tab="prog"]:not(#m3felt),
+html body #app #tabstrip button:not([data-tab]):not(.on):not(#m3felt),
+html body #app .tabs button:not([data-tab]):not(.on):not(#m3felt){color:#334155!important}
+html body #app #tabstrip button[data-tab="prog"]:not(.on):not(#m3felt),
+html body #app .tabs button[data-tab="prog"]:not(.on):not(#m3felt){color:#14532d!important}
+
+/* night ink for the two pieces lifted above: a dark ink on a dark
+   piece is the same defect as a pale ink on a pale one */
+html[data-theme="night"] body #app #tabstrip button:not([data-tab]):not(.on):not(#m3felt),
+html[data-theme="night"] body #app .tabs button:not([data-tab]):not(.on):not(#m3felt){color:#cbd5e1!important}
+html[data-theme="night"] body #app #tabstrip button[data-tab="prog"]:not(.on):not(#m3felt),
+html[data-theme="night"] body #app .tabs button[data-tab="prog"]:not(.on):not(#m3felt){color:#bbf7d0!important}
+
+/* ---- the bar carries its own backing -----------------------------------
+   The strip is sticky. With no backing of its own the lecture scrolls
+   straight through the gaps between the beads - the body text reads on the
+   bar. The backing is the page's own paper: the same two tiles at the same
+   sizes, anchored to the viewport so it lands in phase with the paper behind
+   it. At night the page under the bar is the dark base itself, so the bar is
+   that base. Between the beads at rest this is the paper that was already
+   there. The one thing it does cover: the strip's top few pixels, where the
+   header's bottom edge used to show through. */
+html body #app #tabstrip,
+html body #app .tabs#tabstrip{
+  background-color:var(--bg,#eef0fb)!important;
+  background-image:url("plush-page.png?v=3"),url("plush-page2.png?v=3")!important;
+  background-size:256px 256px,179px 179px!important;
+  background-repeat:repeat,repeat!important;
+  background-attachment:fixed,fixed!important;
+  background-blend-mode:normal,normal!important;
+  box-shadow:none!important;
+}
+html[data-theme="night"] body #app #tabstrip,
+html[data-theme="night"] body #app .tabs#tabstrip{
+  background-color:#0d0a20!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
