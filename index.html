@@ -1257,10 +1257,18 @@ table .lbl-ar,.pic .lbl-ar,.svgfig .lbl-ar,#vfull .lbl-ar{display:none!important
    decides the display - a caption is a line of text, so it stays inline rather than becoming a
    block of its own. */
 .show-ar .figcap .cap-en{display:block}
-html[data-theme="night"] html[data-theme="night"] html[data-theme="day"] html[data-theme="day"] /* A label layer carries its own ink from the drawing. On the night card that ink is dark on dark:
-   the numbers and names under a figure were unreadable in tech-05. Same treatment as the ct
-   layers - cream fill with a dark halo - applied to every label layer. */
-html[data-theme="night"] svg.lblov text{fill:#f0e8dc!important;stroke:#241a3a;stroke-width:1.2px;vector-effect:non-scaling-stroke;paint-order:stroke fill}
+/* REMOVED ON PURPOSE, 2026-12-26, and not to be restored as a "fix".
+   What stood here was four stray selector fragments - html[data-theme="night"] twice and
+   html[data-theme="day"] twice - followed by a comment and then a rule meant to give every
+   label layer cream ink with a dark halo at night. The fragments were part of the same prelude,
+   so the browser read one impossible six-level selector and the rule never ran: measured on the
+   live app at night, a label layer under svg.lblov still computes its own dark ink (#1f2937 on
+   tech-05), which is what the rule was written to change.
+   The app is accidentally right. Had that rule run, its fill:#f0e8dc!important would have forced
+   cream on every label in the app and wiped out the per-label ink that is actually doing the
+   work - including the figures pinned to a pale plate, which would have gone pale on pale.
+   Label ink is now handled per figure, in the lecture files, on purpose and by name. If a label
+   is unreadable at night, fix that figure; do not revive this rule. */
 /* A figure caption carries its own colour as an inline style on the figcap (tech-05 sets
    #1f2937), which no stylesheet rule can beat without !important - so the legend under the
    figure was near-black on the night card. Cream in night, for every caption. */
