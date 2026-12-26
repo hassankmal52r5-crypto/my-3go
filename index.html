@@ -6071,6 +6071,26 @@ html[data-theme="night"] body[data-subj="inst"]{
 <link rel="stylesheet" href="patch-chips.css?v=1">
 <link rel="stylesheet" href="snow-theme.css">
 <link rel="stylesheet" href="snow-ink.css">
+<style id="mat-frame">
+/* Frame for re-cut plates: the cream mat used to be baked into the image, which
+   read as a glowing slab on the night screen. It is now transparency, so the app
+   draws the frame and it follows the theme.
+   The plates keep their exact original pixel dimensions and the content sits at
+   its original coordinates, so nothing reflows and no box moves. */
+html:not([data-theme="night"]) body #app .pic img[data-f^="felt_"],
+html:not([data-theme="night"]) body #app .svgfig img[data-f^="felt_"]{
+  background:#e6deca!important;              /* the mat colour the plates used to carry */
+  border:1px solid #d9cfb6!important;
+  border-radius:14px!important;
+}
+html[data-theme="night"] body #app .pic img[data-f^="felt_"],
+html[data-theme="night"] body #app .svgfig img[data-f^="felt_"]{
+  background:rgba(24,20,44,.55)!important;   /* dark frame instead of a cream slab */
+  border:1px solid rgba(140,130,190,.35)!important;
+  border-radius:14px!important;
+}
+
+</style>
 </body>
 </html>
 
