@@ -68,6 +68,7 @@ window.__fillCtCards=function(){
   var cards=document.querySelectorAll(".card.sec");
   for(var i=0;i<cards.length;i++){
    var c=cards[i];
+   try{
    if(c.querySelector(".pic,.svgfig,.figslotbox"))continue;
    var h=window.__ctCards(lid,i);
    if(!h){
@@ -91,7 +92,10 @@ window.__fillCtCards=function(){
    var d=document.createElement("div");d.innerHTML=h;
    var node=d.firstChild;if(!node)continue;
    var chips=c.querySelector(".chips");
-   if(chips)c.insertBefore(node,chips);else c.appendChild(node);
+   if(chips&&chips.parentElement===c)c.insertBefore(node,chips);
+   else if(chips&&chips.parentElement)c.insertBefore(node,chips.parentElement);
+   else c.appendChild(node);
+   }catch(e){}
   }
  }catch(e){}
 };
