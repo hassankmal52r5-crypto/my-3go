@@ -403,6 +403,7 @@ function figInk(){
  var imgs=document.querySelectorAll('.pic img,.figimg img,#vfull img');
  for(var i=0;i<imgs.length;i++){(function(im){
   if(im.dataset.inkSeen)return;
+  if(window.FIGPHOTO&&window.FIGPHOTO[im.getAttribute("data-f")]){im.dataset.inkSeen="1";im.classList.add("figphoto");return}
   function go(){
    if(!im.naturalWidth)return;
    im.dataset.inkSeen="1";
@@ -522,7 +523,7 @@ function openPic(src){
  if(fullV)return;
  const o=document.createElement("div");o.id="vfull";
  o.innerHTML=`<div class="vfh"><div class="vft">Slide</div><button class="vfx" onclick="closeFull()">${ic('close')} Close</button></div><div class="svgsc"><div class="svgin"><img src="${(window.FIGDATA||{})[src]||''}" class="vimg" style="width:100%;display:block;border-radius:8px"></div></div><div class="svgz"><button onclick="picZ(-1)">−</button><button onclick="picZ(1)">+</button></div><div class="vfhint">Drag to pan · use + / − to zoom</div>`;
- document.body.appendChild(o);window.__vfull=1;history.pushState({vfull:1},"");
+ document.body.appendChild(o);if(window.FIGPHOTO&&FIGPHOTO[src])o.querySelector(".vimg").classList.add("figphoto");window.__vfull=1;history.pushState({vfull:1},"");
  fullV={V:null,o:o,z:1};picZ(0);
 }
 function picZ(d){if(!fullV)return;fullV.z=Math.max(1,Math.min(3,fullV.z+d*0.5));fullV.o.querySelector(".svgin").style.width=(fullV.z*92)+"vw"}

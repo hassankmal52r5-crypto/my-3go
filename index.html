@@ -1805,6 +1805,7 @@ var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</scrip
 })();</script>
 <header id="hdr"></header>
 <div class="wrap" id="app"></div>
+<script src="fig-photo-1.js?v=1"></script>
 <script src="app-core.js?v=53"></script>
 <script src="app-features.js?v=19"></script>
 <script src="examnet.js?v=1" defer></script>
@@ -6090,6 +6091,46 @@ html[data-theme="night"] body #app .svgfig img[data-f^="felt_"]{
   border-radius:14px!important;
 }
 
+<style id="fig-photo-1">
+/* FIGURE PHOTO - a real picture is not a negative.
+
+   ROOT CAUSE, and it is the whole class: the app measures every figure picture on white and, if the
+   average is brighter than 0.62, marks it `figwhite`. At night every `img.figwhite` is inverted and
+   screen-blended. That rule was written for line art on white paper - ink that should read as light
+   ink on a dark card. A radiograph, a photograph, a slide of a room, a tray of crystals all pass the
+   same threshold, because a film on a light box IS mostly light. So the app turns every real picture
+   in the deck into a negative: bone goes black, air goes white, and the doctor reads a film backwards.
+
+   WHAT THIS DOES: the marked pictures keep the invert off and the blend off - removed, not softened -
+   and take a mat instead: the picture sits in its frame with a hairline rim and a shadow, and a
+   uniform 10% dim over the whole picture so it does not glare off the wool at night.
+
+   THE DIM IS UNIFORM AND IT IS NOT A FILTER ON THE PIXELS. brightness(.9) multiplies every channel by
+   the same factor, which is what a 10% black scrim does (0.9v + 0.1*0.03), so the relationship between
+   one density and the next is untouched - a film that showed a hairline fracture still shows it. No
+   image file is re-encoded, recoloured or replaced. This is display treatment only, which is the
+   standing rule for every real image in this app.
+
+   DAY IS UNTOUCHED, and it is provable rather than promised: every selector in this block is scoped
+   to html[data-theme="night"], and the only thing the applier adds elsewhere is a class that carries
+   no day rule. In day the picture is the same picture it was: same field, same border, same shadow.
+   (The images also lose `figwhite`, whose only day rule was `filter:none` - the default - so even that
+   changes nothing in daylight.)
+
+   THE 123 LINE DRAWINGS ARE NOT IN THIS BLOCK. A flat drawing on white paper is the case the invert
+   was written for and it keeps the ink treatment. Only pictures with continuous tone or colour are
+   here, because a coloured anatomy plate inverted is also a negative, and a drawing is not. */
+html[data-theme="night"] .pic img.figphoto,
+html[data-theme="night"] .figimg img.figphoto,
+html[data-theme="night"] #vfull img.figphoto{
+  /* the invert and the screen blend are gone, not reduced */
+  filter:brightness(.9)!important;
+  mix-blend-mode:normal!important;
+  /* the mat: a hairline rim and a shadow so the picture reads as a plate seated in the card, not a
+     hole cut in it. The 8px the .pic already pads gives the seating. */
+  border-color:rgba(178,160,240,.22)!important;
+  box-shadow:0 0 0 1px rgba(178,160,240,.10),0 14px 28px -16px rgba(0,0,0,.85)!important;
+}
 </style>
 </body>
 </html>
