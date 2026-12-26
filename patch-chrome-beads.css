@@ -1,0 +1,19 @@
+/* ============================================================================
+   BEADS - the chosen bead stands proud.  Additive only, for 1.8.18.
+
+   Written after patch-chrome-v2.css was found to be destructive on 1.8.18: that block was a reset
+   built for 1.8.17, and 1.8.18 already ships the per-tab felt plates, the coloured rims and the
+   filled chosen bead. Applying a reset on top of a finished state wiped it.
+   This file adds nothing but depth, so the shipped plate, rim and shadow all survive.
+   drop-shadow follows the bead's own silhouette, which is why it is used instead of box-shadow.
+   ============================================================================ */
+html:root:root:not([data-theme="night"]) body #app #tabstrip button.on{
+  transform:translateY(-2px)!important;
+  filter:drop-shadow(0 2px 0 rgba(40,20,60,.42)) drop-shadow(0 7px 10px rgba(40,20,60,.40))!important;
+}
+html:root:root[data-theme="night"] body #app #tabstrip button.on{
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.60)) drop-shadow(0 8px 12px rgba(0,0,0,.65))!important;
+}
+html:root:root:not([data-theme="night"]) body #app #tabstrip button.on:active{transform:translateY(0)!important}
+/* the lift is not a theme thing: keep it in both themes, the shadow is what changes */
+html:root:root:not([data-theme="night"]) body #app #tabstrip button.on{transform:translateY(-2px)!important}

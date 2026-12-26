@@ -1,0 +1,119 @@
+/* ===== the bubble family: term bubble, Arabic bubble, notes bubble, shortcut rows =====
+
+   Four surfaces, one material: .termdef (the bubble a chip opens), .arb (the Arabic bubble in a
+   reading card), .note (the notes bubble and the memory-trick rows on the shortcuts screen).
+
+   The fault was the same on all four. Inside a card the cotton pass set .note and .arb to
+   background-image:none and background-color:transparent, so on every lecture the two bubbles were
+   not objects at all - they were the card's own cotton with a coloured rule down one side. .termdef
+   was still wearing the 256px wool-surface tile, a plate cut for a chip, on a piece twice the size.
+
+   Same laws as the headers, at bubble scale: the app's own texture, felt-dense at 42px because the
+   type inside these bubbles is 14px and the fibre has to be sized for the type, the dye multiplied
+   into the fibre, and a rim plus a drop so the piece sits on the card instead of being painted on it.
+
+   Class strings are the app's own - .termdef, .arb, .note, .note.t1, .note.t2 - all of them land on
+   the element from the templates in app-core.js and sc.js, so nothing here depends on a class being
+   added. The override law holds: repeat the id, repeat the class, sit last inside body.
+*/
+
+/* ---------- day: one piece of dyed felt ---------- */
+html:root:root:not([data-theme="night"])[data-theme="day"] body #app .termdef.termdef,
+html:root:root:not([data-theme="night"])[data-theme="day"] body #app .arb.arb,
+html:root:root:not([data-theme="night"])[data-theme="day"] body #app .card .arb.arb,
+html:root:root:not([data-theme="night"])[data-theme="day"] body #app .note.note,
+html:root:root:not([data-theme="night"])[data-theme="day"] body #app .card .note.note{
+  background-color:color-mix(in srgb,var(--sc,#6d28d9) 26%,#fff7ea)!important;
+  background-image:url("felt-dense.png")!important;
+  background-size:180px 180px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  border-radius:16px!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -6px 10px -7px rgba(92,70,42,.42),
+    0 1px 2px rgba(58,44,26,.14),
+    0 4px 9px -4px rgba(58,44,26,.20)!important;
+}
+
+/* ---------- night: the same piece, dyed deeper ---------- */
+html:root:root[data-theme="night"] body #app .termdef.termdef,
+html:root:root[data-theme="night"] body #app .arb.arb,
+html:root:root[data-theme="night"] body #app .card .arb.arb,
+html:root:root[data-theme="night"] body #app .note.note,
+html:root:root[data-theme="night"] body #app .card .note.note{
+  background-color:color-mix(in srgb,var(--sc,#a78bfa) 22%,#241d44)!important;
+  background-image:url("felt-dense-night.png")!important;
+  background-size:180px 180px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:soft-light!important;
+  border-radius:16px!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.10),
+    inset 0 -6px 10px -7px rgba(0,0,0,.55),
+    0 1px 2px rgba(0,0,0,.40),
+    0 5px 11px -5px rgba(0,0,0,.45)!important;
+}
+
+/* nothing inside a bubble is a second bubble: the English body and the Arabic line both sit on the
+   bubble's own felt, so the card-inside-a-card goes away on both themes */
+html:root:root:not([data-theme="night"]) body #app .termdef.termdef > *,
+html:root:root:not([data-theme="night"]) body #app .arb.arb > *,
+html:root:root:not([data-theme="night"]) body #app .note.note > *{
+  background-image:none!important;
+  background-color:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+
+/* the Arabic line inside the term bubble is the same bubble, not a paler box inside it */
+html:root:root:not([data-theme="night"]) body #app .termdef.termdef .ar{
+  background:none!important;
+  box-shadow:none!important;
+  border:0!important;
+}
+
+/* the number badge: white on a pale bubble measured 1.47, so the badge takes the subject's own colour
+   at full strength and keeps the white numeral */
+html:root:root:not([data-theme="night"])[data-theme="day"] body #app .note.note .nn{
+  background-color:#4c1d95!important;
+  background-color:color-mix(in srgb,var(--sc,#6d28d9) 78%,#1a0f2e)!important;
+  color:#fff!important;
+}
+html:root:root[data-theme="night"] body #app .note.note .nn{
+  background-color:#2a1a52!important;
+  background-color:color-mix(in srgb,var(--sc,#a78bfa) 52%,#120c26)!important;
+  color:#fff!important;
+}
+
+/* ---------- the ink, on the ground it actually sits on ---------- */
+html:root:root:not([data-theme="night"])[data-theme="day"] body #app .termdef.termdef,
+html:root:root:not([data-theme="night"])[data-theme="day"] body #app .termdef.termdef b{
+  color:color-mix(in srgb,var(--sc-ink,#3b1478) 78%,#0d0810)!important;
+}
+html:root:root:not([data-theme="night"])[data-theme="day"] body #app .termdef.termdef .ar{
+  color:color-mix(in srgb,var(--sc-ink,#3b1478) 82%,#0d0810)!important;
+}
+html:root:root:not([data-theme="night"])[data-theme="day"] body #app .arb.arb,
+html:root:root:not([data-theme="night"])[data-theme="day"] body #app .card .arb.arb,
+html:root:root:not([data-theme="night"])[data-theme="day"] body #app .arb.arb b{
+  color:color-mix(in srgb,var(--sc-ink,#3b1478) 80%,#0d0810)!important;
+}
+html:root:root:not([data-theme="night"])[data-theme="day"] body #app .note.note .nq{
+  color:color-mix(in srgb,var(--sc-ink,#3b1478) 74%,#0d0810)!important;
+}
+html:root:root:not([data-theme="night"])[data-theme="day"] body #app .note.note .na,
+html:root:root:not([data-theme="night"])[data-theme="day"] body #app .note.note .hl{
+  color:color-mix(in srgb,var(--sc-ink,#3b1478) 58%,#1b1b33)!important;
+}
+
+html:root:root[data-theme="night"] body #app .termdef.termdef,
+html:root:root[data-theme="night"] body #app .termdef.termdef b,
+html:root:root[data-theme="night"] body #app .termdef.termdef .ar,
+html:root:root[data-theme="night"] body #app .arb.arb,
+html:root:root[data-theme="night"] body #app .card .arb.arb,
+html:root:root[data-theme="night"] body #app .arb.arb b,
+html:root:root[data-theme="night"] body #app .note.note .nq,
+html:root:root[data-theme="night"] body #app .note.note .na{
+  color:#f2eeff!important;
+}

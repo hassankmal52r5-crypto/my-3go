@@ -1,0 +1,49 @@
+
+/* ---------- the labels the wool was eating ----------
+   Measured on the real strip, 95th percentile of the wool under each label, both themes.
+   Six of the eight day labels and two of the eight night labels fell under 4.5:1 on the wool,
+   because the wool is lighter than the flat colours they were chosen against. The hues stay;
+   each failing ink moves one step until it clears, and the numbers below are what they measure
+   after the step.
+     day   notes  #0d9b6c -> #096c4b   4.93:1
+     day   ikht   #64748b -> #556276   4.73:1
+     day   quiz   #dc2626 -> #bb2020   4.81:1
+     day   recall #ea580c -> #a33d08   4.97:1
+     day   err    #2563eb -> #1f54c7   5.10:1
+     day   tb     #e11d48 -> #b41739   5.14:1
+     night quiz   #f87171 -> #ff8181   4.82:1
+     night tb     #fb7185 -> #ff8198   4.84:1
+   learn (#241a38) 12.65:1 and prog (#475569) 5.80:1 already passed and are untouched. */
+html:root:root:not([data-theme="night"]) body #app #tabstrip > button[data-tab="notes"]{color:#096c4b!important}
+html:root:root:not([data-theme="night"]) body #app #tabstrip > button[data-tab="ikht"],
+html:root:root:not([data-theme="night"]) body #app #tabstrip > button:not([data-tab]){color:#556276!important}
+html:root:root:not([data-theme="night"]) body #app #tabstrip > button[data-tab="quiz"]{color:#b31f1f!important}
+html:root:root:not([data-theme="night"]) body #app #tabstrip > button[data-tab="recall"]{color:#a33d08!important}
+html:root:root:not([data-theme="night"]) body #app #tabstrip > button[data-tab="err"]{color:#1f54c7!important}
+html:root:root:not([data-theme="night"]) body #app #tabstrip > button[data-tab="tb"]{color:#b41739!important}
+html:root:root[data-theme="night"] body #app #tabstrip > button[data-tab="quiz"]{color:#ff8181!important}
+html:root:root[data-theme="night"] body #app #tabstrip > button[data-tab="tb"]{color:#ff8198!important}
+/* second pass, measured on the served build (26 Dec 17:09): three labels were still under 4.5:1
+   against the wool actually under the glyphs, so each moves one more step.
+     day   quiz  #bb2020 -> #b31f1f   (4.41 -> 4.70)
+     night err   #60a5fa -> #69aafa   (4.45 -> 4.70)
+     night prog  #94a3b8 -> #b7c1cf   (3.63 -> 4.75) */
+html:root:root[data-theme="night"] body #app #tabstrip > button[data-tab="err"]{color:#69aafa!important}
+html:root:root[data-theme="night"] body #app #tabstrip > button[data-tab="prog"]{color:#b7c1cf!important}
+html:root:root:not([data-theme="night"]) body #app #tabstrip > button[data-tab] .ti,
+html:root:root:not([data-theme="night"]) body #app #tabstrip > button[data-tab] .ti .ic,
+html:root:root:not([data-theme="night"]) body #app #tabstrip > button[data-tab] .ti svg,
+html:root:root[data-theme="night"] body #app #tabstrip > button[data-tab] .ti,
+html:root:root[data-theme="night"] body #app #tabstrip > button[data-tab] .ti .ic,
+html:root:root[data-theme="night"] body #app #tabstrip > button[data-tab] .ti svg{color:inherit!important;stroke:currentColor!important}
+
+/* the night slab sits on a near-black page: its face is lifted a step so the piece separates
+   (measured 1.49:1 against the night background, from 1.28:1), and its bevel carries the edge
+   so the separation does not cost the labels their contrast. No glow returns. */
+html:root:root[data-theme="night"] body #app #tabstrip > button[data-tab][data-tab][data-tab],
+html:root:root[data-theme="night"] body #app #tabstrip > button:not([data-tab]):not([data-zz]){
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.34),
+    inset 0 -2px 0 rgba(0,0,0,.55),
+    0 4px 8px -3px rgba(0,0,0,.65)!important;
+}

@@ -1,5 +1,5 @@
 {
- "build": "2026-12-26T1708",
+ "build": "2026-12-26T1725",
  "files": [
   "index.html",
   "sw.js",
@@ -40,6 +40,9 @@
   "fig-day-multiply.css",
   "patch-header-cushion.css",
   "felt-controls.css",
+  "patch-chrome-beads.css",
+  "patch-chrome-ink.css",
+  "patch-bubbles.css",
   "icon-192.png",
   "icon-512.png",
   "apple-touch-icon.png",
