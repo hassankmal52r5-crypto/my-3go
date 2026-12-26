@@ -1,0 +1,49 @@
+/* ============================================================
+   THE BEADS LIE ON THE PAGE, NOT IN A STRIP
+   ------------------------------------------------------------
+   Additive only: loaded last, nothing above is edited.
+
+   Why the selector carries :root:root - felt-tabstrip.css paints a
+   backing behind this row with `html body #app .tabs#tabstrip` and
+   `html[data-theme="night"] body #app #tabstrip`. Both are two ids
+   plus a class or an attribute, so a plain `html body #app #tabstrip`
+   loses to them and the band keeps painting: by day it hides because
+   the tiles match the paper, at night it sits flat on the dyed wall as
+   a lighter panel. Two :root pseudo-classes lift this rule above both,
+   so the backing switches off without editing that file.
+
+   The row then sits in the flow (position:static) and travels with the
+   page: nothing pinned, nothing cut at the top. Nothing is drawn behind
+   the beads - no fill, no image, no shadow, no radius - and they keep
+   their own drop-shadow so they read as pieces lying on the surface.
+   The shadow is tightened from felt-tabstrip's values so eight beads in
+   a row do not build a haze band between them.
+   ============================================================ */
+
+html:root:root body #app #tabstrip,
+html:root:root body #app .tabs#tabstrip{
+  position:static!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+
+html:root:root body #app #tabstrip::before,
+html:root:root body #app #tabstrip::after{
+  content:none!important;
+  display:none!important;
+}
+
+/* the pieces carry their own lift, and only their own */
+html:root:root body #app #tabstrip button:not(#m3felt){
+  filter:drop-shadow(0 1px 1px rgba(70,50,20,.26)) drop-shadow(0 4px 7px rgba(70,50,20,.20))!important;
+}
+html:root:root[data-theme="night"] body #app #tabstrip button:not(#m3felt){
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.65)) drop-shadow(0 3px 7px rgba(0,0,0,.50))!important;
+}

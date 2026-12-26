@@ -1,5 +1,5 @@
 {
- "build": "2026-12-26T2146",
+ "build": "2026-12-26T2233",
  "files": [
   "index.html",
   "sw.js",
@@ -48,6 +48,7 @@
   "table-felt-batch.css",
   "felt-header-hem.css",
   "felt-tabstrip.css",
+  "felt-tabs-float.css",
   "patch-chips.css",
   "snow-theme.css",
   "snow-ink.css",
