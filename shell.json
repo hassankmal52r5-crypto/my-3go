@@ -1,5 +1,5 @@
 {
- "build": "2026-12-26T1856",
+ "build": "2026-12-26T2114",
  "files": [
   "index.html",
   "sw.js",
@@ -36,6 +36,7 @@
   "felt_night.css",
   "felt_night_bio1.css",
   "wool_figs.css",
+  "felt_day_ink.css",
   "table-felt.css",
   "fig-day-multiply.css",
   "patch-header-cushion.css",
@@ -43,8 +44,12 @@
   "patch-chrome-beads.css",
   "patch-chrome-ink.css",
   "patch-bubbles.css",
+  "table-felt-batch.css",
+  "felt-header-hem.css",
   "felt-tabstrip.css",
   "patch-chips.css",
+  "snow-theme.css",
+  "snow-ink.css",
   "icon-192.png",
   "icon-512.png",
   "apple-touch-icon.png",

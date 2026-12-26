@@ -275,8 +275,18 @@ async function main() {
      edge, and no text may be cut off, at any width. The sweep opens each lecture in English at
      each width and measures the live boxes; findings carry the width they were seen at. */
   const WIDTHS = [320, 360, 414, 768, 1440];
+  /* EXCEPTION, scoped to the two table scroll boxes and nothing else.
+     A wide lecture table is allowed to be wider than the box that carries it: .tblsw (artbl/tbl)
+     and .tblscroll (slidetbl) are overflow-x:auto boxes, so the table scrolls sideways inside
+     them instead of breaking words mid-term. Measured on np11's dosimeter table at 320:
+     the box scrolls (scrollWidth 334 in clientWidth 224, scrollLeft 0 -> 110), every cell is
+     reachable at the end of the scroll (last cell 185..266 inside the box's 48..272), the box
+     clips so no pixel lands on the card, and the page itself stays at 320 (scrollWidth 320).
+     So for content inside one of these two boxes the screen-edge rule does not apply: the box,
+     not the screen, is the boundary. Do not widen this to any other container. */
   const OVERFLOW_SRC = `(()=>{
     const W = window.innerWidth, out = [];
+    const inScrollBox = (e) => { let p = e.parentElement; while (p) { if (p.classList && (p.classList.contains('tblsw') || p.classList.contains('tblscroll'))) { const cs = getComputedStyle(p); return cs.overflowX === 'auto' || cs.overflowX === 'scroll'; } p = p.parentElement; } return false; };
     const doc = document.documentElement;
     if (doc.scrollWidth > W + 1) out.push({check:'overflow', el:'document', detail:'page scrolls sideways: '+doc.scrollWidth+' wide'});
     const nodes = document.querySelectorAll('.card, .card *, .sec, .sec *');
@@ -284,7 +294,7 @@ async function main() {
       const r = e.getBoundingClientRect();
       if (!r.width && !r.height) continue;
       const name = (typeof e.className === 'string' ? e.className : e.tagName || '').trim().slice(0, 40) || e.tagName;
-      if (r.right > W + 1 || r.left < -1) out.push({check:'overflow', el:name, detail:'outside the screen edge (' + Math.round(r.left) + '..' + Math.round(r.right) + ')'});
+      if ((r.right > W + 1 || r.left < -1) && !inScrollBox(e)) out.push({check:'overflow', el:name, detail:'outside the screen edge (' + Math.round(r.left) + '..' + Math.round(r.right) + ')'});
       else {
         const cs = getComputedStyle(e);
         const hidX = cs.overflowX === 'hidden', hidY = cs.overflowY === 'hidden';

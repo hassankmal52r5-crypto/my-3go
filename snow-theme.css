@@ -1,0 +1,325 @@
+/* ============ SNOW — the app's theme. Pictures keep their wool frame and mat. ============
+   Material: a generated snow crust, tinted per subject the way the wool was (the dye is
+   multiplied into the surface, never laid on top). Night is a glow + shade pair, not an
+   inversion. No layout, text, font or position is touched anywhere. */
+
+/* ---------- 1. subject rows: snow, tinted with the subject's own colour ---------- */
+html[data-theme="day"] body .card.subj.s-ct{--snowrow:url("snow-row-ct.png");--snowglint:url("snow-glint-ct.png")}
+html[data-theme="day"] body .card.subj.s-bio{--snowrow:url("snow-row-bio.png");--snowglint:url("snow-glint-bio.png")}
+html[data-theme="day"] body .card.subj.s-np{--snowrow:url("snow-row-np.png");--snowglint:url("snow-glint-np.png")}
+html[data-theme="day"] body .card.subj.s-photo{--snowrow:url("snow-row-photo.png");--snowglint:url("snow-glint-photo.png")}
+html[data-theme="day"] body .card.subj.s-tech{--snowrow:url("snow-row-tech.png");--snowglint:url("snow-glint-tech.png")}
+html[data-theme="day"] body .card.subj.s-mri{--snowrow:url("snow-row-mri.png");--snowglint:url("snow-glint-mri.png")}
+html[data-theme="day"] body .card.subj.s-inst{--snowrow:url("snow-row-inst.png");--snowglint:url("snow-glint-inst.png")}
+html[data-theme="night"] body .card.subj.s-ct{--snowrow:url("snow-row-night-ct.png");--snowglint:url("snow-glint-night-ct.png")}
+html[data-theme="night"] body .card.subj.s-bio{--snowrow:url("snow-row-night-bio.png");--snowglint:url("snow-glint-night-bio.png")}
+html[data-theme="night"] body .card.subj.s-np{--snowrow:url("snow-row-night-np.png");--snowglint:url("snow-glint-night-np.png")}
+html[data-theme="night"] body .card.subj.s-photo{--snowrow:url("snow-row-night-photo.png");--snowglint:url("snow-glint-night-photo.png")}
+html[data-theme="night"] body .card.subj.s-tech{--snowrow:url("snow-row-night-tech.png");--snowglint:url("snow-glint-night-tech.png")}
+html[data-theme="night"] body .card.subj.s-mri{--snowrow:url("snow-row-night-mri.png");--snowglint:url("snow-glint-night-mri.png")}
+html[data-theme="night"] body .card.subj.s-inst{--snowrow:url("snow-row-night-inst.png");--snowglint:url("snow-glint-night-inst.png")}
+
+html[data-theme="day"] body .card.subj:not(#z):not(#zz){
+  background-color:#eef4fb!important;
+  background-image:radial-gradient(90% 130% at 50% 6%,rgba(255,255,255,.72) 0%,rgba(255,255,255,.24) 42%,rgba(255,255,255,0) 70%),
+    radial-gradient(60% 160% at 0% 60%,rgba(40,74,116,.26) 0%,rgba(40,74,116,0) 60%),
+    radial-gradient(60% 160% at 100% 60%,rgba(40,74,116,.26) 0%,rgba(40,74,116,0) 60%),
+    radial-gradient(150% 120% at 50% 120%,rgba(34,66,108,.36) 0%,rgba(34,66,108,.12) 46%,rgba(34,66,108,0) 74%),
+    radial-gradient(70% 90% at 50% 55%,rgba(255,255,255,.42) 0%,rgba(255,255,255,.16) 55%,rgba(255,255,255,0) 85%),
+    var(--snowglint),var(--snowrow)!important;
+  background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%!important;
+  background-repeat:no-repeat!important;
+  background-blend-mode:multiply,multiply,multiply,multiply,multiply,screen,normal!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.92),
+             inset 0 -3px 0 rgba(150,180,220,.55),
+             inset 0 -20px 24px -18px rgba(60,96,146,.30),
+             0 2px 2px rgba(40,74,120,.22),
+             0 9px 13px -6px rgba(40,74,120,.30),
+             0 18px 26px -14px rgba(40,74,120,.20)!important;
+  color:#16202f!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.75)!important;
+}
+html[data-theme="night"] body .card.subj:not(#z):not(#zz){
+  background-color:#141a2b!important;
+  background-image:linear-gradient(158deg,rgba(120,160,235,.20),rgba(120,160,235,.06) 62%),var(--snowglint),var(--snowrow)!important;
+  background-size:100% 100%,100% 100%,100% 100%!important;
+  background-repeat:no-repeat!important;
+  background-blend-mode:normal,screen,normal!important;
+  box-shadow:inset 0 2px 0 rgba(200,222,255,.34),
+             inset 0 -3px 0 rgba(0,0,0,.45),
+             inset 0 18px 24px -18px rgba(200,222,255,.18),
+             0 2px 3px rgba(0,0,0,.42),
+             0 10px 16px -8px rgba(0,0,0,.55)!important;
+}
+/* the words on snow: dark ink by day, cold white by night */
+html[data-theme="day"] body .card.subj:not(#z):not(#zz) .stxt h2,
+html[data-theme="day"] body .card.subj:not(#z):not(#zz) h2,
+html[data-theme="day"] body .card.subj:not(#z):not(#zz) .lec,
+html[data-theme="day"] body .card.subj:not(#z):not(#zz) p,
+html[data-theme="day"] body .card.subj:not(#z):not(#zz) .pct,
+html[data-theme="day"] body .card.subj:not(#z):not(#zz) small,
+html[data-theme="day"] body .card.subj:not(#z):not(#zz) b{
+  color:#182234!important;text-shadow:0 1px 0 rgba(255,255,255,.80)!important;
+}
+html[data-theme="day"] body .card.subj:not(#z):not(#zz) .lec{color:#3d4e68!important}
+html[data-theme="night"] body .card.subj .stxt h2,
+html[data-theme="night"] body .card.subj h2,
+html[data-theme="night"] body .card.subj .lec,
+html[data-theme="night"] body .card.subj:not(#z):not(#zz) p{color:#eef4ff!important;text-shadow:0 1px 2px rgba(0,0,0,.55)!important}
+
+/* ---------- 2. the stitch is wool language: it comes off every snow surface ---------- */
+html body .card::before,
+html body .card.sec::before,
+html body .card.subj::before,
+html body .card::before{
+  border-image:none!important;border:0!important;background:none!important;filter:none!important;
+}
+html body #tabstrip button:not(#z)::after,
+html body .tabs button:not(#z)::after,
+html body .card.subj::after{display:none!important;border:0!important}
+html body .card.subj{border:0!important}
+
+/* ---------- 3. the plain card: a slab of snow ---------- */
+html[data-theme="day"] body .card:not(#z):not(#zz),
+html[data-theme="day"] body .card:not(#z):not(#zz),
+html[data-theme="day"] body .card.sec:not(#z):not(#zz){
+  background-color:#f2f6fc!important;
+  background-image:radial-gradient(115% 90% at 50% 12%,rgba(255,255,255,.80) 0%,rgba(255,255,255,.32) 34%,rgba(255,255,255,0) 62%),
+    radial-gradient(150% 130% at 50% 118%,rgba(34,66,108,.26) 0%,rgba(34,66,108,.08) 42%,rgba(34,66,108,0) 68%),
+    url("snow-surface.png")!important;
+  background-size:100% 100%,100% 100%,256px 256px!important;
+  background-repeat:no-repeat,no-repeat,repeat!important;
+  background-blend-mode:normal,multiply,multiply!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.90),
+             inset 0 -3px 0 rgba(150,180,220,.50),
+             0 2px 2px rgba(40,74,120,.18),
+             0 10px 16px -8px rgba(40,74,120,.24)!important;
+}
+html[data-theme="night"] body .card:not(#z):not(#zz),
+html[data-theme="night"] body .card:not(#z):not(#zz){
+  background-color:#171c2b!important;
+  background-image:radial-gradient(115% 90% at 50% 12%,rgba(150,180,235,.20) 0%,rgba(150,180,235,.06) 34%,rgba(150,180,235,0) 62%),
+    url("snow-night-glow.png"),url("snow-night-shade.png")!important;
+  background-size:100% 100%,256px 256px,256px 256px!important;
+  background-repeat:no-repeat,repeat,repeat!important;
+  background-blend-mode:normal,normal,normal!important;
+  box-shadow:inset 0 2px 0 rgba(190,215,255,.26),
+             inset 0 -3px 0 rgba(0,0,0,.42),
+             0 2px 3px rgba(0,0,0,.40),
+             0 10px 16px -8px rgba(0,0,0,.50)!important;
+}
+
+/* ---------- 4. beads, chips, buttons: snow ---------- */
+html[data-theme="day"] body #tabstrip button:not(#z),
+html[data-theme="day"] body .tabs button:not(#z),
+html[data-theme="day"] body .chip:not(#z),
+html[data-theme="day"] body .hchip:not(#z),
+html[data-theme="day"] body .btn:not(#z),
+html[data-theme="day"] body .lbtn:not(#z),
+html[data-theme="day"] body .opt:not(#z){
+  background-image:url("snow-surface.png")!important;
+  background-size:256px 256px!important;
+  background-blend-mode:multiply!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(150,178,214,.45),0 1px 2px rgba(40,70,120,.14),0 6px 11px -5px rgba(40,70,120,.22)!important;
+}
+html[data-theme="night"] body #tabstrip button:not(#z),
+html[data-theme="night"] body .tabs button:not(#z),
+html[data-theme="night"] body .chip:not(#z),
+html[data-theme="night"] body .hchip:not(#z),
+html[data-theme="night"] body .btn:not(#z),
+html[data-theme="night"] body .lbtn:not(#z),
+html[data-theme="night"] body .opt:not(#z){
+  background-image:url("snow-night-glow.png"),url("snow-night-shade.png")!important;
+  background-size:256px 256px,256px 256px!important;
+  background-blend-mode:normal,normal!important;
+}
+
+/* ---------- 5. the header: a bank of snow with a soft broken crust ---------- */
+html[data-theme="day"] body header#hdr#hdr#hdr:not(:root)::before{
+  background-image:url("snow-hdr-home-day-fringe.png"),
+    radial-gradient(126% 120% at 34% 8%,rgba(255,255,255,.46) 0%,rgba(255,255,255,.18) 42%,rgba(255,255,255,0) 68%),
+    radial-gradient(132% 124% at 66% 108%,rgba(30,64,108,.28) 0%,rgba(30,64,108,.10) 46%,rgba(30,64,108,0) 72%),
+    url("snow-hdr-home-day-shade.png"),
+    linear-gradient(var(--hdr-dye),var(--hdr-dye))!important;
+  background-size:100% 24px,100% 100%,100% 100%,100% 100%,100% 100%!important;
+  background-position:bottom,center,center,center,center!important;
+  background-repeat:no-repeat!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light,normal!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.90),
+             inset 22px 0 28px -22px rgba(30,64,108,.34),
+             inset -22px 0 28px -22px rgba(30,64,108,.34),
+             inset 0 -8px 0 rgba(60,96,146,.18),
+             inset 0 -26px 22px -18px rgba(30,64,108,.26)!important;
+  filter:drop-shadow(0 2px 3px rgba(40,74,120,.34)) drop-shadow(0 10px 18px rgba(24,56,100,.22))!important;
+}
+html[data-theme="day"] body header#hdr#hdr#hdr[data-subj]::before{
+  background-image:url("snow-hdr-sub-day-fringe.png"),
+    radial-gradient(126% 120% at 34% 8%,rgba(255,255,255,.46) 0%,rgba(255,255,255,.18) 42%,rgba(255,255,255,0) 68%),
+    radial-gradient(132% 124% at 66% 108%,rgba(30,64,108,.28) 0%,rgba(30,64,108,.10) 46%,rgba(30,64,108,0) 72%),
+    url("snow-hdr-sub-day-shade.png"),
+    linear-gradient(var(--hdr-dye),var(--hdr-dye))!important;
+  background-size:100% 24px,100% 100%,100% 100%,100% 100%,100% 100%!important;
+  background-position:bottom,center,center,center,center!important;
+  background-repeat:no-repeat!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light,normal!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.90),
+             inset 22px 0 28px -22px rgba(30,64,108,.34),
+             inset -22px 0 28px -22px rgba(30,64,108,.34),
+             inset 0 -8px 0 rgba(60,96,146,.18),
+             inset 0 -26px 22px -18px rgba(30,64,108,.26)!important;
+  filter:drop-shadow(0 2px 3px rgba(40,74,120,.34)) drop-shadow(0 10px 18px rgba(24,56,100,.22))!important;
+}
+html[data-theme="day"] body header#hdr#hdr{--hdr-dye:color-mix(in srgb,#dde8f6 84%,var(--sc,#7c6fbe))!important}
+html[data-theme="night"] body header#hdr#hdr{--hdr-dye:color-mix(in srgb,#1b2438 74%,var(--sc,#6d28d9))!important}
+
+html[data-theme="night"] body header#hdr#hdr#hdr:not(:root)::before,
+html[data-theme="night"] body header#hdr#hdr#hdr[data-subj]::before{
+  background-image:url("snow-hdr-home-night-fringe.png"),
+    radial-gradient(126% 120% at 34% 8%,rgba(196,222,255,.30) 0%,rgba(196,222,255,.12) 44%,rgba(196,222,255,0) 70%),
+    radial-gradient(132% 124% at 66% 108%,rgba(0,0,0,.34) 0%,rgba(0,0,0,.12) 46%,rgba(0,0,0,0) 72%),
+    url("snow-hdr-home-night-shade.png"),
+    linear-gradient(var(--hdr-dye),var(--hdr-dye))!important;
+  background-size:100% 24px,100% 100%,100% 100%,100% 100%,100% 100%!important;
+  background-position:bottom,center,center,center,center!important;
+  background-repeat:no-repeat!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light,normal!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.50)) drop-shadow(0 10px 18px rgba(0,0,0,.42))!important;
+}
+html[data-theme="night"] body header#hdr#hdr#hdr[data-subj]::before{
+  background-image:url("snow-hdr-sub-night-fringe.png"),
+    radial-gradient(126% 120% at 34% 8%,rgba(196,222,255,.30) 0%,rgba(196,222,255,.12) 44%,rgba(196,222,255,0) 70%),
+    radial-gradient(132% 124% at 66% 108%,rgba(0,0,0,.34) 0%,rgba(0,0,0,.12) 46%,rgba(0,0,0,0) 72%),
+    url("snow-hdr-sub-night-shade.png"),
+    linear-gradient(var(--hdr-dye),var(--hdr-dye))!important;
+}
+html[data-theme="day"] body header#hdr#hdr#hdr h1,
+html[data-theme="day"] body header#hdr#hdr#hdr .hrow h1,
+html[data-theme="day"] body header#hdr#hdr#hdr p{
+  color:color-mix(in srgb,var(--sc-ink,#3b1478) 34%,#0f1826)!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.65)!important;
+}
+
+/* ---------- 6. the exception: a picture keeps its wool frame and mat ---------- */
+html[data-theme="day"] body .pic:not(#z),
+html[data-theme="day"] body .figwrap:not(#z),
+html[data-theme="day"] body .card > .figwrap,
+html[data-theme="day"] body .svgfig:not(#z){
+  background-color:#faf4e6!important;
+  background-image:url("wool-surface.png")!important;
+  background-size:256px 256px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -18px 24px -14px rgba(92,70,42,.34)!important;
+}
+html[data-theme="night"] body .pic:not(#z),
+html[data-theme="night"] body .figwrap:not(#z),
+html[data-theme="night"] body .card > .figwrap,
+html[data-theme="night"] body .svgfig:not(#z){
+  background-color:#191532!important;
+  background-image:url("wool-night-glow.png"),url("wool-night-shade.png")!important;
+  background-size:256px 256px,256px 256px!important;
+  background-repeat:repeat,repeat!important;
+  background-blend-mode:normal,normal!important;
+}
+
+/* the figure block itself: the wool mat the picture sits on */
+html[data-theme="day"] body .fighot:not(#z),
+html[data-theme="day"] body .fighot:not(#z):not(#zz){
+  background-color:#faf4e6!important;
+  background-image:url("wool-surface.png")!important;
+  background-size:256px 256px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.60),inset 0 -18px 24px -14px rgba(92,70,42,.34)!important;
+}
+html[data-theme="night"] body .fighot:not(#z),
+html[data-theme="night"] body .fighot:not(#z):not(#zz){
+  background-color:#191532!important;
+  background-image:url("wool-night-glow.png"),url("wool-night-shade.png")!important;
+  background-size:256px 256px,256px 256px!important;
+  background-repeat:repeat,repeat!important;
+  background-blend-mode:normal,normal!important;
+}
+
+/* ---------- 7. sheets and overlays: the subject row inside settings ---------- */
+html[data-theme="day"] body .card.subj:not(#z):not(#zz) .stxt h2,
+html[data-theme="day"] body .card.subj:not(#z):not(#zz) h2,
+html[data-theme="day"] body .card.subj:not(#z):not(#zz) .lec,
+html[data-theme="day"] body .card.subj:not(#z):not(#zz) p,
+html[data-theme="day"] body .card.subj.subjc:not(#z),
+html[data-theme="day"] body .pfblocks .card.subj:not(#z):not(#zz) .stxt h2,
+html[data-theme="day"] body .pfblocks .card.subj:not(#z):not(#zz) .lec{
+  color:#182234!important;text-shadow:0 1px 0 rgba(255,255,255,.80)!important;
+}
+html[data-theme="day"] body .card.subj:not(#z):not(#zz) .lec,
+html[data-theme="day"] body .pfblocks .card.subj:not(#z):not(#zz) .lec{color:#3d4e68!important}
+
+/* the subject button inside the settings sheet: same ink rule, and it needs to outrank
+   the sheet's own button rule, so it carries two id-level :not() boosts. */
+html[data-theme="day"] body .subjwrap button.card.subj:not(#z):not(#zz),
+html[data-theme="day"] body .subjwrap button.card.subj:not(#z):not(#zz) h2,
+html[data-theme="day"] body .subjwrap button.card.subj:not(#z):not(#zz) .stxt,
+html[data-theme="day"] body .subjwrap button.card.subj:not(#z):not(#zz) .lec,
+html[data-theme="day"] body button.card.subj.subjc:not(#z):not(#zz) h2{
+  color:#182234!important;text-shadow:0 1px 0 rgba(255,255,255,.80)!important;
+}
+html[data-theme="day"] body .subjwrap button.card.subj:not(#z):not(#zz) .lec{color:#3d4e68!important}
+html[data-theme="night"] body .subjwrap button.card.subj:not(#z):not(#zz),
+html[data-theme="night"] body .subjwrap button.card.subj:not(#z):not(#zz) h2,
+html[data-theme="night"] body .subjwrap button.card.subj:not(#z):not(#zz) .lec{color:#eef4ff!important}
+
+/* ---------- 8. the rank sheet: the last surface still on cotton ----------
+   .fcard is the rank card (#rvov > .fcard) and .rv-row are its five tinted rows.
+   The app gives both the wool surface; the theme never reached them. Same material
+   as every other card here: the row keeps its own rank tint as background-color and
+   the snow texture multiplies over it, so the tint still sits inside the surface. */
+html[data-theme="day"] body #rvov .fcard:not(#z),
+html[data-theme="day"] body #rvov .fback:not(#z),
+html[data-theme="day"] body #rvov .rv-row:not(#z){
+  background-image:url("snow-surface.png")!important;
+  background-size:256px 256px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+}
+html[data-theme="day"] body #rvov .fcard:not(#z){
+  background-color:#f2f6fc!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.90),
+             inset 0 -3px 0 rgba(150,180,220,.50),
+             0 2px 2px rgba(40,74,120,.18),
+             0 10px 16px -8px rgba(40,74,120,.24)!important;
+}
+html[data-theme="night"] body #rvov .fcard:not(#z),
+html[data-theme="night"] body #rvov .fback:not(#z),
+html[data-theme="night"] body #rvov .rv-row:not(#z){
+  background-image:url("snow-night-glow.png"),url("snow-night-shade.png")!important;
+  background-size:256px 256px,256px 256px!important;
+  background-repeat:repeat,repeat!important;
+  background-blend-mode:normal,normal!important;
+}
+html[data-theme="night"] body #rvov .fcard:not(#z){
+  background-color:#171c2b!important;
+  box-shadow:inset 0 2px 0 rgba(190,215,255,.26),
+             inset 0 -3px 0 rgba(0,0,0,.42),
+             0 2px 3px rgba(0,0,0,.40),
+             0 10px 16px -8px rgba(0,0,0,.50)!important;
+}
+
+/* ---------- 9. the night card is snow at night, not a white slab ----------
+   Measured against his standing rule (no stark white at night): the night row material is
+   opaque and lands at mean luminance 0.550 against a page ground of 0.037 - about twelve
+   times the ground, which reads as white whatever the number says. A uniform dark veil over
+   the row layers drops the surface to 0.252 (rgb 55,64,95), about six times the ground, with
+   the crust texture still reading and the ink untouched (the veil is a background layer, the
+   text colour does not move).
+   0.62 is measured, not chosen for looks: at 0.75 the surface falls to 0.179 and the crust
+   stops reading as snow, which is the floor. Do not drift this upward without re-measuring
+   against the same rule. */
+html[data-theme="night"] body .card.subj:not(#z):not(#zz){
+  background-image:linear-gradient(rgba(10,14,28,.62),rgba(10,14,28,.62)),
+    linear-gradient(158deg,rgba(120,160,235,.20),rgba(120,160,235,.06) 62%),
+    var(--snowglint),var(--snowrow)!important;
+  background-size:100% 100%,100% 100%,100% 100%,100% 100%!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-blend-mode:normal,normal,screen,normal!important;
+}

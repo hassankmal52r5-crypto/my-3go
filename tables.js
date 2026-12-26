@@ -71,7 +71,7 @@
     ],
     np1: [
       {
-        f: "np1_13.webp", slide: 13, minw: 660,
+        f: "felt_np1_13.webp", slide: 13, minw: 660,
         head: ["Particle", "Symbol", "Charge<sup>a</sup>", "Mass<sup>b</sup>", "Mass (kg)", "Energy (MeV)", "Relative mass"],
         rows: [
           ["Proton", "p", "+1", "1.007276", "1.6726 &times; 10<sup>&minus;27</sup>", "938.272", "1,836"],

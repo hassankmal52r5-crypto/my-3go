@@ -1,0 +1,9 @@
+/* felt_day_ink.css - day-mode ink for felt-figure labels.
+   Two defects, one cause: the label markup carries fill="#f0e8dc" (cream, correct on the night
+   card), and in day the attribute is what paints, because the cream is only forced by the
+   night rules. On the pale day card that is 1.08-1.42:1 - the label is there and unreadable.
+   .oncard labels sit on the card, which is pale in day, so day ink is dark.
+   .daydark labels sit on felt that the day filter lightens to pale; they keep cream at night.
+   Include after wool_figs.css. Nothing else changes - no asset, no geometry, no night rule. */
+html[data-theme="day"] svg.lblov.woolset text.oncard{fill:#141b2d!important}
+html[data-theme="day"] svg.lblov.woolset text.daydark{fill:#141b2d!important}

@@ -1,0 +1,294 @@
+/* ============================================================================
+   table-felt.css — one felt treatment for every lecture table.
+
+   DROP-IN. Nothing else changes: no markup, no lecture file, no other stylesheet.
+   Every rule is scoped to `html body #app .card` and repeats the id, because the
+   table rules already in index.html are written `html body #app table td` with
+   !important (section 6, "felt cells, no hairline anywhere"). One id more and one
+   class more beats them without a second !important war.
+
+   WHY A NEW FILE AND NOT AN EDIT
+   The existing pass gave a table cells of wool-surface multiplied over --m3-slab
+   and left it there. wool-surface is a near-flat photograph of cloth (mean 246/255,
+   sd 1.6), so a multiply changes the colour and nothing else: no seam, no depth, no
+   stitch, and border-spacing:3px broke the grid into loose pills. The table read as
+   pale glass on felt. This file keeps that pass's colours and gives the table back
+   the three things that make the rest of the app felt: a ground, a seam, and depth.
+
+   THE FOUR PIECES, same language as the cards and the sheets
+   1. THE GROUND. The table is one slab of plush, lighter than the card it lies on -
+      the same panel/row pair the sheets use (a step of about 1.06:1, kept small on
+      purpose). border-spacing goes to 0 so the slab is continuous instead of six
+      loose tiles.
+   2. THE SEAM. The app's own stitch: a 1px dashed line in rgba(122,106,78,.34), the
+      same colour the chips and the buttons are sewn with, inset 5px from the edge.
+      It follows the slab's radius, so it reads as a sewn hem, not a printed border.
+   3. THE HEADER, as its own cushion. The subject's soft colour (--sc-soft) is the
+      dye, wool-surface is the fibre, and the cushion is raised off the body with a
+      bottom edge and a cast shadow. Its text keeps the size and weight the table
+      already had.
+   4. THE CONTACT. A four-part shadow under the slab - 1px contact line, tight pass,
+      mid pass, wide spread - the same construction as the sheets' rows, so the table
+      sits on the card instead of floating over it.
+
+   THE ROWS ARE SEPARATED BY A CREASE, NOT A LINE. Each cell carries a 1px inset
+   highlight at its top and a 1px shadow at its bottom: at 1:1 that reads as one
+   piece of wool pressed into rows. No 1px border anywhere.
+
+   NIGHT IS NOT AN INVERSION. The wool does not recolour, so the night rule swaps the
+   fibre to the app's own night textures and the dye to the night palette, and the
+   ink to --m3-ink. Cream on pale felt is the failure this avoids: the night ground
+   is #241e46, not a lightened day ground.
+
+   WHAT IT DOES NOT DO: it never changes font-size, font-weight, padding, table-layout
+   or column widths. A table with eight columns is as cramped as it was; this file
+   only makes the cramping look like cloth. The one layout rule it does carry is the
+   word-wrap repair at the bottom, and it is marked as such.
+   ========================================================================= */
+
+html body #app .card{
+  --tf-ground:#fdf7e8;      /* the slab: one cut lighter than the card */
+  --tf-row:#fffdf5;
+  --tf-row-alt:#fbf2df;     /* the band on even rows, kept a small step */
+  --tf-head:var(--sc-soft,#ece2f6);
+  --tf-ink:var(--m3-ink,#1b1b33);
+  --tf-seam:rgba(122,106,78,.34);
+  --tf-crease:rgba(120,100,60,.10);
+  --tf-light:rgba(255,255,255,.62);
+  --tf-fibre:url("wool-surface.png?v=1");
+  --tf-fibre-size:200px 200px;
+  --tf-shadow:
+     0 1px 1px rgba(70,50,20,.16),
+     0 3px 6px -3px rgba(70,50,20,.22),
+     0 10px 18px -10px rgba(70,50,20,.26),
+     0 22px 36px -20px rgba(70,50,20,.26);
+}
+html[data-theme="night"] body #app .card{
+  --tf-ground:#241e46;
+  --tf-row:#2b2450;
+  --tf-row-alt:#261f47;
+  --tf-head:var(--sc-soft,#2c2550);
+  --tf-ink:var(--m3-ink,#f3efff);
+  --tf-seam:rgba(226,218,255,.20);
+  --tf-crease:rgba(0,0,0,.34);
+  --tf-light:rgba(255,255,255,.10);
+  --tf-fibre:url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1");
+  --tf-fibre-size:256px 256px,256px 256px;
+  --tf-shadow:
+     0 1px 1px rgba(0,0,0,.45),
+     0 4px 8px -4px rgba(0,0,0,.50),
+     0 12px 22px -12px rgba(0,0,0,.55),
+     0 26px 44px -22px rgba(0,0,0,.60);
+}
+
+/* ---------- 1. the ground: one slab of plush, sewn round the edge ---------- */
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl){
+  position:relative!important;
+  isolation:isolate!important;
+  border-collapse:separate!important;
+  border-spacing:0!important;
+  border:0!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  /* a six-pixel transparent frame: the felt paints under it, so the stitch has wool to lie in
+     and never crosses a word. Without it the seam cut through the header text. */
+  border:6px solid transparent!important;
+  background-clip:border-box!important;
+  border-radius:18px!important;
+  overflow:hidden!important;
+  background-color:var(--tf-ground)!important;
+  background-image:var(--tf-fibre)!important;
+  background-size:var(--tf-fibre-size)!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  box-shadow:
+    inset 0 1px 0 var(--tf-light),
+    inset 0 -1px 0 var(--tf-crease),
+    var(--tf-shadow)!important;
+  color:var(--tf-ink)!important;
+}
+html[data-theme="night"] body #app .card :is(table.artbl,table.tbl,table.slidetbl){
+  background-blend-mode:normal,normal!important;
+}
+
+/* the seam. A table cannot host a positioned pseudo-element reliably in every engine,
+   so the stitch is drawn by an inset dashed ring on the table's own border box: same
+   radius, same colour, no element added and nothing to clip. */
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl)::after{
+  content:""!important;
+  position:absolute!important;
+  inset:2px!important;
+  border:1px dashed var(--tf-seam)!important;
+  border-radius:16px!important;
+  pointer-events:none!important;
+  z-index:2!important;
+}
+
+/* the hem needs wool to lie in: without it the stitch crosses the header's own text.
+   Six pixels of margin, taken as cell padding on the four outer edges only. */
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl) :is(th,td){
+  padding:5px 7px!important;
+  /* the app rounds every cell to 12px somewhere in its own sheet. Rounded cells inside a
+     rounded slab break the grid into loose tiles - the exact fault border-spacing caused
+     before - so the cells go square and only the four corners of the slab keep a radius. */
+  border-radius:0!important;
+}
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl) tr:first-child > *{padding-top:8px!important}
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl) tr:last-child > *{padding-bottom:8px!important}
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl) tr > *:first-child{padding-left:10px!important}
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl) tr > *:last-child{padding-right:10px!important}
+
+/* ---------- 2. the header: its own cushion ---------- */
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl) th{
+  background-color:var(--tf-head)!important;
+  /* a cushion is lit from the top and sinks into shadow at its base. One gradient does that
+     over the fibre; without it the header is a dyed band of the same height as the rows. */
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.16) 42%,rgba(120,100,60,.05) 100%),
+    var(--tf-fibre)!important;
+  background-size:100% 100%,var(--tf-fibre-size)!important;
+  background-repeat:no-repeat,repeat!important;
+  background-blend-mode:normal,multiply!important;
+  color:var(--tf-ink)!important;
+  border:0!important;
+  box-shadow:
+    inset 0 2px 0 var(--tf-light),
+    inset 0 -4px 0 var(--tf-crease),
+    inset 0 4px 7px -3px rgba(255,255,255,.60),
+    0 4px 6px -2px rgba(70,50,20,.26)!important;
+}
+html[data-theme="night"] body #app .card :is(table.artbl,table.tbl,table.slidetbl) th{
+  /* the night cushion was reading as a band because it sat at the body's own value: the subject's
+     night soft (#103331 for np) and the night ground (#241e46) are the same step of light. The dye
+     is deepened and lit from the top instead, so the cushion has its own value, its own lit face
+     and its own shadow. The ink is untouched - it stays --m3-ink, cream on both. */
+  background-color:color-mix(in srgb,var(--sc-soft,#2c2550) 74%,#0a0716)!important;
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.07) 38%,rgba(0,0,0,.16) 74%,rgba(0,0,0,.34) 100%),
+    var(--tf-fibre)!important;
+  background-size:100% 100%,var(--tf-fibre-size)!important;
+  background-repeat:no-repeat,repeat!important;
+  background-blend-mode:normal,normal,normal!important;
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.18),
+    inset 0 -4px 0 rgba(0,0,0,.40),
+    inset 0 4px 8px -3px rgba(255,255,255,.16),
+    0 5px 9px -3px rgba(0,0,0,.62)!important;
+}
+
+/* a merged header (rowspan label + a colspan group, as np-03 has) puts a second row of th under
+   the cushion. Two cushions stacked read as two bands, so the second row is a flatter sub-band
+   of the same dye: it keeps the colour and takes a crease, not a cast shadow. */
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl) tr:not(:first-child) th{
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.08) 55%,rgba(120,100,60,.05) 100%),
+    var(--tf-fibre)!important;
+  box-shadow:
+    inset 0 1px 0 var(--tf-light),
+    inset 0 -1px 0 var(--tf-crease)!important;
+}
+html[data-theme="night"] body #app .card :is(table.artbl,table.tbl,table.slidetbl) tr:not(:first-child) th{
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.02) 55%,rgba(0,0,0,.14) 100%),
+    var(--tf-fibre)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    inset 0 -1px 0 rgba(0,0,0,.35)!important;
+}
+
+/* ---------- 3. the body: rows pressed into the wool, not ruled ---------- */
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl) td{
+  background-color:var(--tf-row)!important;
+  background-image:none!important;
+  color:var(--tf-ink)!important;
+  border:0!important;
+  box-shadow:
+    inset 0 1px 0 var(--tf-light),
+    inset 0 -1px 0 var(--tf-crease)!important;
+}
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl) tr:nth-child(even) td{
+  background-color:var(--tf-row-alt)!important;
+}
+html[data-theme="night"] body #app .card :is(table.artbl,table.tbl,table.slidetbl) td{
+  box-shadow:
+    inset 0 1px 0 var(--tf-light),
+    inset 0 -1px 0 var(--tf-crease)!important;
+}
+/* the last row keeps the slab's own bottom edge: its crease would sit on the hem */
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl) tr:last-child td{
+  box-shadow:inset 0 1px 0 var(--tf-light)!important;
+}
+
+/* the corner cells take the slab's radius, so the cushion and the hem agree */
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl) tr:first-child > :first-child{border-top-left-radius:18px!important}
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl) tr:first-child > :last-child{border-top-right-radius:18px!important}
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl) tr:last-child > :first-child{border-bottom-left-radius:18px!important}
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl) tr:last-child > :last-child{border-bottom-right-radius:18px!important}
+
+/* ---------- 4. THE WORD-WRAP REPAIR (the only layout rule in this file) ----------
+   index.html's FITFIX sets overflow-wrap:anywhere on every td and th. On a narrow
+   column that breaks the word instead of the line: the UNSCEAR table prints
+   "Esophagu s" and "Remaind er" at 390. The repair has two halves.
+
+   (a) A word wraps at a space, never mid-word, unless the word alone is wider than
+       its column - then break-word still lets it through instead of letting it run
+       out of the cell. hyphens stays off: a hyphenated medical term is a different
+       term.
+   (b) The label column - the first cell of every row, which is the only one that
+       holds words rather than numbers - takes a floor width of 6.2em, so "Esophagus"
+       fits in it whole and the value columns give up the pixels instead. Every table
+       in the app is laid out this way: words first, numbers after.
+
+   WHY NOT A HORIZONTAL SCROLL. A table cannot scroll itself: overflow on a display:
+   table box is ignored, so scrolling needs a wrapper element around the table, and a
+   wrapper is markup. The app already has one (div.tblsw, added by tables.js to the
+   tables that need it) and this file leaves it alone. For the tables that have no
+   wrapper, the floor width is what keeps the words whole; if a future table is wide
+   enough to need the scroll, it should get the same div.tblsw the others get. */
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl) :is(td,th){
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  hyphens:none!important;
+}
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl){
+  table-layout:auto!important;
+}
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl) :is(td,th):first-child{
+  min-width:6.2em!important;
+}
+
+/* ============================================================================
+   SECTION 12 — WIDE TABLES AT 320. The words stay whole; the table scrolls.
+
+   Measured, not guessed: at 320 thirteen of the fifty-nine tables need more room
+   than the card has even at 10px with breaking allowed (8 to 65px short), and at
+   390 two do (np11 by 13px, tech12 by 2px). Shrinking the text cannot pay for
+   that, and breaking words inside a term like "Dosimeter" or "Radiosensitivity"
+   is not a smaller font, it is a different word.
+
+   The app already wraps these tables in a horizontal scroll box (.tblsw for
+   artbl/tbl, .tblscroll for slidetbl, both overflow-x:auto). So the fix is not
+   new markup: forbid the mid-word break, and the table's min-content width grows
+   to its widest word. Where that fits, nothing moves. Where it does not, the
+   table overflows the box that is already allowed to scroll, and the reader
+   swipes sideways instead of reading "Dosim/eter".
+
+   Nothing here sets a width, a column size, a font size or a colour.
+   ========================================================================== */
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl) :is(td,th){
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  -webkit-hyphens:none!important;
+  hyphens:none!important;
+  max-width:none!important;
+}
+html body #app .card :is(table.artbl,table.tbl,table.slidetbl){
+  max-width:none!important;
+}
+/* the box that is allowed to scroll, guaranteed to scroll rather than clip */
+html body #app .card :is(.tblsw,.tblscroll){
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch;
+  max-width:100%!important;
+}
