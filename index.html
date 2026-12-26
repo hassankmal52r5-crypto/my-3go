@@ -1787,7 +1787,7 @@ var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</scrip
 })();</script>
 <header id="hdr"></header>
 <div class="wrap" id="app"></div>
-<script src="app-core.js?v=51"></script>
+<script src="app-core.js?v=52"></script>
 <script src="app-features.js?v=18"></script>
 <script src="examnet.js?v=1" defer></script>
 <script src="bossdef.js?v=5"></script>
@@ -5214,6 +5214,363 @@ html[data-theme="night"] body #app .card.subj.s-photo{background-image:linear-gr
 html[data-theme="night"] body #app .card.subj.s-tech{background-image:linear-gradient(158deg,rgba(245,158,11,.20),rgba(245,158,11,.07) 62%),url("bat-row-night-tech.png")!important;background-size:100% 100%,100% 100%!important;background-repeat:no-repeat!important;background-blend-mode:normal,normal!important}
 html[data-theme="night"] body #app .card.subj.s-mri{background-image:linear-gradient(158deg,rgba(249,115,22,.20),rgba(249,115,22,.07) 62%),url("bat-row-night-mri.png")!important;background-size:100% 100%,100% 100%!important;background-repeat:no-repeat!important;background-blend-mode:normal,normal!important}
 html[data-theme="night"] body #app .card.subj.s-inst{background-image:linear-gradient(158deg,rgba(14,165,233,.20),rgba(14,165,233,.07) 62%),url("bat-row-night-inst.png")!important;background-size:100% 100%,100% 100%!important;background-repeat:no-repeat!important;background-blend-mode:normal,normal!important}
+</style>
+<style>
+/* ===== wool-chrome v2: lectures list ink + locked state =====
+   The dye already exists in the app (cotton23-dye / cotton24-night paint .card.subj.s-<subj>).
+   The lecture cards simply never carried the subject class, so none of it applied. With the class
+   added (picker(): class="card subj s-<subj>"), the wool is right and only the ink is wrong:
+   cream on dyed wool in the day, and grey mud on the locked ones.
+   This patch does not paint wool. It only sets the ink and the locked state. */
+html[data-theme="day"] body #app > button.card.subj:not(.subjc) h2,
+html[data-theme="day"] body #app > div.card.subj:not(.subjc) h2,
+html[data-theme="night"] body #app > button.card.subj:not(.subjc) h2,
+html[data-theme="night"] body #app > div.card.subj:not(.subjc) h2{
+  color:#fff!important;text-shadow:0 1px 1px rgba(40,12,20,.45)!important;
+}
+html[data-theme="day"] body #app > button.card.subj:not(.subjc) .lec,
+html[data-theme="day"] body #app > div.card.subj:not(.subjc) .lec,
+html[data-theme="night"] body #app > button.card.subj:not(.subjc) .lec,
+html[data-theme="night"] body #app > div.card.subj:not(.subjc) .lec{
+  color:rgba(255,255,255,.94)!important;text-shadow:0 1px 1px rgba(40,12,20,.35)!important;
+}
+html[data-theme="day"] body #app > button.card.subj:not(.subjc) .pct,
+html[data-theme="day"] body #app > div.card.subj:not(.subjc) .pct,
+html[data-theme="night"] body #app > button.card.subj:not(.subjc) .pct,
+html[data-theme="night"] body #app > div.card.subj:not(.subjc) .pct{
+  color:rgba(255,255,255,.86)!important;text-shadow:0 1px 1px rgba(40,12,20,.30)!important;
+}
+/* locked: the lock is the chip and the word, not a drained colour */
+html[data-theme="day"] body #app > button.card.subj.locked:not(.subjc),
+html[data-theme="night"] body #app > button.card.subj.locked:not(.subjc),
+html[data-theme="day"] body #app > div.card.subj.locked:not(.subjc),
+html[data-theme="night"] body #app > div.card.subj.locked:not(.subjc){
+  opacity:1!important;filter:saturate(.82) brightness(.94)!important;
+}
+html[data-theme="day"] body #app > button.card.subj.locked:not(.subjc) h2,
+html[data-theme="day"] body #app > button.card.subj.locked:not(.subjc) .lec,
+html[data-theme="day"] body #app > button.card.subj.locked:not(.subjc) .pct,
+html[data-theme="night"] body #app > button.card.subj.locked:not(.subjc) h2,
+html[data-theme="night"] body #app > button.card.subj.locked:not(.subjc) .lec,
+html[data-theme="night"] body #app > button.card.subj.locked:not(.subjc) .pct{
+  color:rgba(255,255,255,.88)!important;
+}
+
+/* night: the cotton night textures are lit for a highlight, and on a full-width slab they read as
+   neon. The slab multiplies its own dye instead of adding light to it. */
+html[data-theme="night"] body #app > button.card.subj:not(.subjc),
+html[data-theme="night"] body #app > div.card.subj:not(.subjc){
+  background-color:#2b1119!important;
+  background-blend-mode:screen,multiply!important;
+  box-shadow:0 10px 20px -12px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+
+/* the coloured ring and the dashed stitch belong to the flat felt version. On a dyed slab they read
+   as a neon outline and a sewing line; the reference has neither. The slab's own edge is the light. */
+html[data-theme="day"] body #app > button.card.subj:not(.subjc)::after,
+html[data-theme="day"] body #app > div.card.subj:not(.subjc)::after,
+html[data-theme="night"] body #app > button.card.subj:not(.subjc)::after,
+html[data-theme="night"] body #app > div.card.subj:not(.subjc)::after{content:none!important;border:0!important}
+html[data-theme="day"] body #app > button.card.subj:not(.subjc)::before,
+html[data-theme="day"] body #app > div.card.subj:not(.subjc)::before,
+html[data-theme="night"] body #app > button.card.subj:not(.subjc)::before,
+html[data-theme="night"] body #app > div.card.subj:not(.subjc)::before{
+  content:""!important;position:absolute!important;inset:0!important;border-radius:inherit!important;
+  border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)!important;pointer-events:none!important;
+}
+
+/* the dye is right, the ink needs a hair more room: on the two lightest subjects (inst sky, photo
+   maroon) the brightest wool behind a title left white text at 3.58:1 and 4.47:1. A small, even
+   darkening of the slab - not a scrim, not a gradient - puts every subject over 4.5:1 and keeps the
+   wool reading as dyed fibre. */
+html[data-theme="day"] body #app > button.card.subj:not(.subjc),
+html[data-theme="day"] body #app > div.card.subj:not(.subjc){filter:brightness(.86) saturate(1.03)!important}
+html[data-theme="day"] body #app > button.card.subj.locked:not(.subjc),
+html[data-theme="day"] body #app > div.card.subj.locked:not(.subjc){filter:brightness(.82) saturate(.88)!important}
+
+/* the review badges were drawn for cream: a violet chip on a maroon slab is a patch, not a mark.
+   On the dyed slab they become the same cream wool chip as the "All subjects" pill, with the
+   subject's own ink in them. */
+html[data-theme="day"] body #app > button.card.subj:not(.subjc) .rcbadge,
+html[data-theme="day"] body #app > div.card.subj:not(.subjc) .rcbadge,
+html[data-theme="night"] body #app > button.card.subj:not(.subjc) .rcbadge,
+html[data-theme="night"] body #app > div.card.subj:not(.subjc) .rcbadge{
+  background:#f7f1e6!important;color:var(--sc-ink,#3b3352)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 2px rgba(40,20,30,.35)!important;
+}
+html[data-theme="night"] body #app > button.card.subj:not(.subjc) .rcbadge,
+html[data-theme="night"] body #app > div.card.subj:not(.subjc) .rcbadge{
+  background:#efe9f7!important;color:#2a2350!important;
+}
+
+/* the review chips: the card is a flex column, so the row stretched the chip into a full-width band.
+   A chip is a chip: it keeps its own width, sits at the start of the row, and wears cream wool. */
+body #app > button.card.subj:not(.subjc) .revrow{
+  display:flex!important;justify-content:flex-start!important;align-items:center!important;
+  margin:8px 0 0!important;gap:6px!important;
+}
+body #app > button.card.subj:not(.subjc) .revrow > .rcbadge,
+body #app > button.card.subj:not(.subjc) .rcbadge{
+  width:auto!important;flex:0 0 auto!important;align-self:flex-start!important;
+  display:inline-flex!important;align-items:center!important;gap:4px!important;
+  padding:3px 10px!important;margin:0!important;
+  background-color:#f6efe2!important;background-image:url("felt-dense.png")!important;
+  background-size:180px 180px!important;background-blend-mode:multiply!important;
+  color:color-mix(in srgb,var(--sc,#6d28d9) 82%,#2a1c3a)!important;
+  border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(120,100,70,.22),0 1px 2px rgba(60,45,20,.22)!important;
+}
+body #app > button.card.subj:not(.subjc) .rcbadge svg,
+body #app > button.card.subj:not(.subjc) .rcbadge .ic{width:12px!important;height:12px!important;stroke:currentColor!important}
+
+</style>
+<style id="fig-ink-1">
+/* FIGURE INK - the white plates the doctor photographed in night mode.
+
+   ROOT CAUSE, and it is the whole class: every plate he saw is a hand-drawn SVG card, and the card's
+   ground was a literal <rect width="W" height="H" fill="#ffffff"> inside the SVG itself. The app's
+   night ink rules only match `img.figwhite` and `.svgfig svg`. A card renders as `svg.figimg` inside
+   `.pic`, and neither selector reaches that, so the plate arrived raw white on the night card.
+   It is not a theme bug in the ink - it is a rule that exists and was never connected. Same shape of
+   fault as the lecture-card id: the styling was there, the selector never matched.
+
+   WHAT THIS DOES: the ground rect is deleted from the six cards that carry one (applier, not this
+   file), so the card's own surface shows through; ink, hairlines and fills take night values below.
+   The fills keep a step between the lit face and the shaded face, so a solid still reads as a solid
+   at night and the figure does not collapse to a wireframe. The accent colours are lifted so a
+   coloured plane still glows on the dark wool.
+
+   SECOND RULE, and it holds well beyond these cards: A WHITE FILL IS A PANEL, NOT PAPER. Once the
+   card's ground is gone, a white fill inside the figure is a surface someone drew on purpose - the
+   three panels of the 3D pipeline card (ct2g_8), for instance. Left white it is a smaller white plate
+   on the dark card, which is the same complaint at half the size. So at night a white fill takes the
+   card's own surface tone. White STROKES are left alone: a stroke is ink, and white ink on a dark
+   card still reads.
+
+   DAY IS UNTOUCHED. No rule in this block applies in day, and the day plate is the same white field
+   it has always been: the block gives the card a #fff background in day, which is exactly what the
+   deleted rect painted.
+
+   REAL IMAGES ARE NOT IN THIS BLOCK. No rule here can reach an <img>, a radiograph or a photograph. */
+html[data-theme="day"] body #app .pic > svg.figimg{background:#fff!important}
+html[data-theme="night"] .pic > svg.figimg{background:transparent}
+/* ink: titles, labels, dark strokes */
+html[data-theme="night"] .pic > svg.figimg [fill="#1f2937"],
+html[data-theme="night"] .pic > svg.figimg [fill="#2c3a38"],
+html[data-theme="night"] .pic > svg.figimg [fill="#4b5856"],
+html[data-theme="night"] .pic > svg.figimg [fill="#3d4a48"],
+html[data-theme="night"] .pic > svg.figimg [fill="#475569"],
+html[data-theme="night"] .pic > svg.figimg [fill="#6b7280"],
+html[data-theme="night"] .pic > svg.figimg [fill="#5d6b69"],
+html[data-theme="night"] .pic > svg.figimg [fill="#5d6a70"],
+html[data-theme="night"] .pic > svg.figimg [fill="#4b565b"],
+html[data-theme="night"] .pic > svg.figimg [fill="#7f8c92"],
+html[data-theme="night"] .pic > svg.figimg [fill="#7f8f95"],
+html[data-theme="night"] .pic > svg.figimg [fill="#1e1b4b"]{fill:#e9e5f6}
+html[data-theme="night"] .pic > svg.figimg [stroke="#1f2937"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#2c3a38"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#4b5856"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#3d4a48"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#475569"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#6b7280"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#5d6b69"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#5d6a70"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#4b565b"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#7f8c92"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#7f8f95"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#1e1b4b"]{stroke:#e9e5f6}
+/* hairlines and rules */
+html[data-theme="night"] .pic > svg.figimg [stroke="#8d9a97"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#b6bdb8"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#9aa5a3"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#b9c2bf"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#cbd5e1"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#e5e7eb"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#8b979d"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#8fa2a8"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#9db0b5"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#9d8f72"],
+html[data-theme="night"] .pic > svg.figimg [stroke="#b9c8bf"]{stroke:#9b93c6}
+html[data-theme="night"] .pic > svg.figimg [fill="#8d9a97"],
+html[data-theme="night"] .pic > svg.figimg [fill="#b6bdb8"],
+html[data-theme="night"] .pic > svg.figimg [fill="#9aa5a3"],
+html[data-theme="night"] .pic > svg.figimg [fill="#b9c2bf"],
+html[data-theme="night"] .pic > svg.figimg [fill="#cbd5e1"],
+html[data-theme="night"] .pic > svg.figimg [fill="#e5e7eb"],
+html[data-theme="night"] .pic > svg.figimg [fill="#8b979d"],
+html[data-theme="night"] .pic > svg.figimg [fill="#8fa2a8"],
+html[data-theme="night"] .pic > svg.figimg [fill="#9db0b5"],
+html[data-theme="night"] .pic > svg.figimg [fill="#9d8f72"],
+html[data-theme="night"] .pic > svg.figimg [fill="#b9c8bf"]{fill:#9b93c6}
+/* pale fills: the lit face of a solid */
+html[data-theme="night"] .pic > svg.figimg [fill="#eef2f1"],
+html[data-theme="night"] .pic > svg.figimg [fill="#f8fafc"],
+html[data-theme="night"] .pic > svg.figimg [fill="#e6edef"]{fill:#45406b}
+/* a white fill is a panel, not paper: it takes the same surface tone as the card */
+html[data-theme="night"] .pic > svg.figimg [fill="#ffffff"]{fill:#3f3a62}
+/* pale fills: the shaded face, one step down so the volume survives */
+html[data-theme="night"] .pic > svg.figimg [fill="#e3e9e7"],
+html[data-theme="night"] .pic > svg.figimg [fill="#dbe6e9"],
+html[data-theme="night"] .pic > svg.figimg [fill="#c3d3d7"],
+html[data-theme="night"] .pic > svg.figimg [fill="#b9c8cd"],
+html[data-theme="night"] .pic > svg.figimg [fill="#d6e0e3"],
+html[data-theme="night"] .pic > svg.figimg [fill="#e8eef5"],
+html[data-theme="night"] .pic > svg.figimg [fill="#dbeafe"],
+html[data-theme="night"] .pic > svg.figimg [fill="#dff8df"],
+html[data-theme="night"] .pic > svg.figimg [fill="#d3eefe"]{fill:#37325a}
+/* accents: lifted, hue kept */
+html[data-theme="night"] .pic > svg.figimg [fill="#2563eb"]{fill:#6f9bff}
+html[data-theme="night"] .pic > svg.figimg [stroke="#2563eb"]{stroke:#6f9bff}
+html[data-theme="night"] .pic > svg.figimg [fill="#1d4ed8"]{fill:#6f9bff}
+html[data-theme="night"] .pic > svg.figimg [stroke="#1d4ed8"]{stroke:#6f9bff}
+html[data-theme="night"] .pic > svg.figimg [fill="#16a34a"]{fill:#3ddc84}
+html[data-theme="night"] .pic > svg.figimg [stroke="#16a34a"]{stroke:#3ddc84}
+html[data-theme="night"] .pic > svg.figimg [fill="#ea580c"]{fill:#ff8a4c}
+html[data-theme="night"] .pic > svg.figimg [stroke="#ea580c"]{stroke:#ff8a4c}
+html[data-theme="night"] .pic > svg.figimg [fill="#d97706"]{fill:#ffb020}
+html[data-theme="night"] .pic > svg.figimg [stroke="#d97706"]{stroke:#ffb020}
+html[data-theme="night"] .pic > svg.figimg [fill="#2f6f6a"]{fill:#57bdb4}
+html[data-theme="night"] .pic > svg.figimg [stroke="#2f6f6a"]{stroke:#57bdb4}
+html[data-theme="night"] .pic > svg.figimg [fill="#b8802f"]{fill:#d9a35a}
+html[data-theme="night"] .pic > svg.figimg [stroke="#b8802f"]{stroke:#d9a35a}
+</style>
+<style id="headers-v3">
+/* ===== wool headers v3: the band is an object, not a fill =====
+
+   His ruling of 26 Dec 04:24: «الصوف 3d أهم حاجه» - the wool is the most important thing, colour
+   second. So the band is built as a piece of pile that sits on the screen, and the dye is applied
+   to it rather than the other way round.
+
+   Four things, all of them visible at header size:
+   - the silhouette. The wool lives on header#hdr::before, whose bottom edge is a ragged,
+     fibrous fringe baked into an alpha strip, so the band's outline is not a rounded rectangle.
+     The shadow is a drop-shadow on that same pseudo-element, which means it follows the ragged
+     edge instead of a box.
+   - the light. One direction, top left, matching the rest of the app's felt. The shading map is a
+     normal map lit from (-0.46,-0.60,0.66): the pile facing the light goes lighter, the pile
+     turned away goes darker, and the variation follows the clumps rather than a gradient.
+   - the shadow. Two of them: one tight under the edge, one soft and wide, so the band reads as
+     resting on the surface below.
+   - the fibre scale. The shading maps are generated at the header's own proportions (720px wide
+     at 2x, one per header height) and drawn at 100% 100%, so nothing tiles and no strand repeats.
+     Strands are 1-2 device pixels, legible at the size a student sees them.
+
+   The dye is still one colour per subject, mixed into the wool the same way as before.
+*/
+
+/* ---------- the band is now only a container ---------- */
+html body header#hdr#hdr{
+  background:transparent!important;
+  box-shadow:none!important;
+  border:0!important;
+  border-radius:0 0 26px 26px;
+  isolation:isolate;
+}
+
+/* ---------- the wool itself ---------- */
+html body header#hdr#hdr::before{
+  content:"";position:absolute;inset:0 0 -30px 0;z-index:-1;pointer-events:none;
+  background-repeat:no-repeat!important;
+  background-position:bottom,top,top!important;
+  background-size:100% 30px,100% calc(100% - 30px),100% 100%!important;
+  background-blend-mode:soft-light,soft-light,normal!important;
+  filter:drop-shadow(0 2px 2px rgba(46,30,16,.46)) drop-shadow(0 9px 16px rgba(30,20,60,.30))!important;
+}
+
+/* ---------- day: the home band, dyed violet ---------- */
+html[data-theme="day"] body header#hdr#hdr:not([data-subj]){
+  --hdr-dye:color-mix(in srgb,#5b21b6 88%,#f0e7dc);
+}
+html[data-theme="day"] body header#hdr#hdr:not([data-subj])::before{
+  background-image:url("wool-hdr-home-day-fringe.png"),url("wool-hdr-home-day-shade.png"),
+                   linear-gradient(var(--hdr-dye),var(--hdr-dye))!important;
+}
+
+/* ---------- day: the subject band, dyed in the subject's own colour ---------- */
+html[data-theme="day"] body header#hdr#hdr[data-subj="ct"]{--hdr-dye:color-mix(in srgb,#4338ca 40%,#f0e7dc)}
+html[data-theme="day"] body header#hdr#hdr[data-subj="bio"]{--hdr-dye:color-mix(in srgb,#7c3aed 40%,#f0e7dc)}
+html[data-theme="day"] body header#hdr#hdr[data-subj="np"]{--hdr-dye:color-mix(in srgb,#0d9488 40%,#f0e7dc)}
+html[data-theme="day"] body header#hdr#hdr[data-subj="photo"]{--hdr-dye:color-mix(in srgb,#be123c 40%,#f0e7dc)}
+html[data-theme="day"] body header#hdr#hdr[data-subj="tech"]{--hdr-dye:color-mix(in srgb,#b45309 40%,#f0e7dc)}
+html[data-theme="day"] body header#hdr#hdr[data-subj="mri"]{--hdr-dye:color-mix(in srgb,#c2410c 40%,#f0e7dc)}
+html[data-theme="day"] body header#hdr#hdr[data-subj="inst"]{--hdr-dye:color-mix(in srgb,#0ea5e9 40%,#f0e7dc)}
+html[data-theme="day"] body header#hdr#hdr[data-subj]::before{
+  background-image:url("wool-hdr-sub-day-fringe.png"),url("wool-hdr-sub-day-shade.png"),
+                   linear-gradient(var(--hdr-dye),var(--hdr-dye))!important;
+}
+
+/* ---------- night: the same pile, dyed deeper; the light is the same light ---------- */
+html[data-theme="night"] body header#hdr#hdr{
+  --hdr-dye:color-mix(in srgb,#6d28d9 70%,#1a1440);
+}
+html[data-theme="night"] body header#hdr#hdr:not([data-subj])::before{
+  background-image:url("wool-hdr-home-night-fringe.png"),url("wool-hdr-home-night-shade.png"),
+                   linear-gradient(var(--hdr-dye),var(--hdr-dye))!important;
+}
+html[data-theme="night"] body header#hdr#hdr[data-subj="ct"]{--hdr-dye:color-mix(in srgb,#4338ca 70%,#1a1440)}
+html[data-theme="night"] body header#hdr#hdr[data-subj="bio"]{--hdr-dye:color-mix(in srgb,#7c3aed 70%,#1a1440)}
+html[data-theme="night"] body header#hdr#hdr[data-subj="np"]{--hdr-dye:color-mix(in srgb,#0d9488 56%,#1a1440)}
+html[data-theme="night"] body header#hdr#hdr[data-subj="photo"]{--hdr-dye:color-mix(in srgb,#be123c 70%,#1a1440)}
+html[data-theme="night"] body header#hdr#hdr[data-subj="tech"]{--hdr-dye:color-mix(in srgb,#b45309 70%,#1a1440)}
+html[data-theme="night"] body header#hdr#hdr[data-subj="mri"]{--hdr-dye:color-mix(in srgb,#c2410c 70%,#1a1440)}
+html[data-theme="night"] body header#hdr#hdr[data-subj="inst"]{--hdr-dye:color-mix(in srgb,#0ea5e9 50%,#1a1440)}
+html[data-theme="night"] body header#hdr#hdr[data-subj]::before{
+  background-image:url("wool-hdr-sub-night-fringe.png"),url("wool-hdr-sub-night-shade.png"),
+                   linear-gradient(var(--hdr-dye),var(--hdr-dye))!important;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.60)) drop-shadow(0 10px 18px rgba(0,0,0,.50))!important;
+}
+
+/* ---------- the words on the pile ---------- */
+html body header#hdr#hdr h1,
+html body header#hdr#hdr .hrow h1{
+  color:color-mix(in srgb,var(--sc-ink,#3b1478) 18%,#0d0810)!important;
+  text-shadow:0 -1px 1px rgba(255,255,255,.22)!important;
+}
+html body header#hdr#hdr p{
+  color:color-mix(in srgb,var(--sc-ink,#3b1478) 24%,#0d0810)!important;
+  text-shadow:0 -1px 1px rgba(255,255,255,.18)!important;
+  opacity:1!important;
+}
+html[data-theme="night"] body header#hdr#hdr h1,
+html[data-theme="night"] body header#hdr#hdr p,
+html[data-theme="night"] body[data-subj] header#hdr#hdr h1,
+html[data-theme="night"] body[data-subj] header#hdr#hdr p{
+  color:#f7f3ff!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.45)!important;
+  opacity:1!important;
+}
+
+html[data-theme="day"] body header#hdr#hdr:not([data-subj]) h1,
+html[data-theme="day"] body header#hdr#hdr:not([data-subj]) .hrow h1,
+html[data-theme="day"] body header#hdr#hdr:not([data-subj]) p{
+  color:#F7F1E6!important;
+  text-shadow:0 1px 1px rgba(26,10,44,.42)!important;
+}
+
+/* ---------- the round buttons on the home band are wool pieces too ---------- */
+html body header#hdr#hdr .setbtn,
+html body header#hdr#hdr .pfp,
+html body header#hdr#hdr .rvp{
+  border:0!important;
+  background-color:color-mix(in srgb,#6d28d9 26%,#f2e9dd)!important;
+  background-image:url("plush-surface.png")!important;
+  background-size:140px 140px!important;
+  background-repeat:repeat!important;
+  background-blend-mode:multiply!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -1px 0 rgba(50,20,60,.25),
+    0 1px 2px rgba(50,30,20,.28)!important;
+}
+html[data-theme="night"] body header#hdr#hdr .setbtn,
+html[data-theme="night"] body header#hdr#hdr .pfp,
+html[data-theme="night"] body header#hdr#hdr .rvp{
+  background-color:color-mix(in srgb,#6d28d9 40%,#1a1440)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.20),
+    inset 0 -1px 0 rgba(0,0,0,.45),
+    0 1px 2px rgba(0,0,0,.45)!important;
+}
+
 </style>
 </body>
 </html>

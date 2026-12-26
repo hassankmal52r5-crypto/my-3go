@@ -359,12 +359,12 @@ function picker(subj){
    moment it is finished, while "فيه ريكول" is the spaced-recall reminder and keeps its own dates. */
    const rev=!lk&&dn?`<span class="rcbadge revbadge" role="button" tabindex="0" onclick="rbGo('${lid}',event)" onkeydown="rbKey(event,'${lid}')">${ic("refresh")} مراجعة</span>`:"";
    const rb=!lk&&rbDue(lid)?`<span class="rcbadge" role="button" onclick="rbGo('${lid}',event)">${ic("refresh")} فيه ريكول</span>`:"";
-   h+=`<button class="card subj${lk?" locked":""}${dn?" done":""}" onclick="goLec('${lid}')">
+   h+=`<button class="card subj s-${subj}${lk?" locked":""}${dn?" done":""}" onclick="goLec('${lid}')">
      <h2>${lk?LCK+" ":dn?`<span class="flame f${Math.min(5,Math.ceil(stk/2))}" style="font-size:${Math.min(54,20+stk*5)}px" onclick="event.stopPropagation();flameTap(${stk},this)" role="button" aria-label="streak ${stk}">${ic("flame")}</span> `:""}Lecture ${i+1}${rb}</h2><div class="lec">${t}</div>
      <div class="pct">${dd.slides?dd.slides+" slides · ":""}${dd.quiz.length} quiz Qs · ${dd.recall.length} recall Qs${dn?" · مكتملة · ستريك "+stk:lk?" · "+LCK+" مقفولة":""}</div>${rev?`<div class="revrow">${rev}</div>`:""}
    </button>`;
   }else{
-   h+=`<div class="card subj" style="opacity:.55;cursor:default">
+   h+=`<div class="card subj s-${subj}" style="opacity:.55;cursor:default">
      <h2>Lecture ${i+1}</h2><div class="lec">${t}</div>
      <div class="pct">not in the app yet</div>
    </div>`;
