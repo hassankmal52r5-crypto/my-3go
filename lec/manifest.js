@@ -555,7 +555,7 @@ window.__LEC_MANIFEST={
    "secs": 12,
    "quiz": 14,
    "recall": 12,
-   "bytes": 84947,
+   "bytes": 84949,
    "h": "864b97",
    "packs": [
     "figs_felt_bio5.js",

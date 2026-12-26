@@ -9,7 +9,7 @@
  },
  "app-core.js": {
   "v": "53",
-  "sha256": "63ea81fe6d202c846163ccb64035738ddb4b7644c5bfc58d87836f7c42b27109"
+  "sha256": "310043aec06e899c63def9ad12b64cbb4010a7680778ee351e9729a56846811e"
  },
  "app-features.js": {
   "v": "19",
@@ -42,6 +42,10 @@
  "extra.js": {
   "v": "76",
   "sha256": "645305387888eed4710e67fb510471754eb3265cb9fe8cf31887c35f31b7cb6e"
+ },
+ "fig-photo-1.js": {
+  "v": "1",
+  "sha256": "1e6c87d6782207048d827b0f580759cf07ce305aa86392fde07b28e07ba3c2b6"
  },
  "figcaps.js": {
   "v": "2",
