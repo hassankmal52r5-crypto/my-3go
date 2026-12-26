@@ -5937,6 +5937,23 @@ html[data-theme="night"] body #app .card .pic img {
   box-shadow: 0 2px 5px rgba(24,16,64,.16), 0 1px 2px rgba(24,16,64,.10) !important;
 }
 </style>
+<style id="stitch-off">
+/* deckle-stitch off - the grey stitched band the doctor called a wall.
+   Painter proven by blocking the asset: deckle-stitch.png.
+   Three day-only references, all card pseudo-elements, index.html lines 5137, 5160, 5164.
+   Appended to body (NOT head) so it wins on document order at equal specificity + !important.
+   Border-image removed because that is the visible band; filter removed because the drop-shadow
+   re-rasterises on press, which is the "appears and disappears" he described. */
+html:not([data-theme="night"]) body .card::before,
+html:not([data-theme="night"]) body #app .card::before,
+html:not([data-theme="night"]) body .card.sec::before,
+html:not([data-theme="night"]) body #app .card.sec::before,
+html:not([data-theme="night"]) body #app .card.subj::before{
+  border-image:none!important;
+  border-color:transparent!important;
+  filter:none!important;
+}
+</style>
 </body>
 </html>
 
