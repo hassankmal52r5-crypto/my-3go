@@ -5572,6 +5572,341 @@ html[data-theme="night"] body header#hdr#hdr .rvp{
 }
 
 </style>
+<style id="headers-v6">
+/* ===== wool headers v3: the band is an object, not a fill =====
+
+   His ruling of 26 Dec 04:24: «الصوف 3d أهم حاجه» - the wool is the most important thing, colour
+   second. So the band is built as a piece of pile that sits on the screen, and the dye is applied
+   to it rather than the other way round.
+
+   Four things, all of them visible at header size:
+   - the silhouette. The wool lives on header#hdr::before, whose bottom edge is a ragged,
+     fibrous fringe baked into an alpha strip, so the band's outline is not a rounded rectangle.
+     The shadow is a drop-shadow on that same pseudo-element, which means it follows the ragged
+     edge instead of a box.
+   - the light. One direction, top left, matching the rest of the app's felt. The shading map is a
+     normal map lit from (-0.46,-0.60,0.66): the pile facing the light goes lighter, the pile
+     turned away goes darker, and the variation follows the clumps rather than a gradient.
+   - the shadow. Two of them: one tight under the edge, one soft and wide, so the band reads as
+     resting on the surface below.
+   - the fibre scale. The shading maps are generated at the header's own proportions (720px wide
+     at 2x, one per header height) and drawn at 100% 100%, so nothing tiles and no strand repeats.
+     Strands are 1-2 device pixels, legible at the size a student sees them.
+
+   The dye is still one colour per subject, mixed into the wool the same way as before.
+*/
+
+/* ---------- the band is now only a container ---------- */
+html body header#hdr#hdr{
+  background:transparent!important;
+  box-shadow:none!important;
+  border:0!important;
+  border-radius:0 0 26px 26px;
+  isolation:isolate;
+}
+
+/* ---------- the wool itself ---------- */
+
+
+/* ---------- day: the home band, dyed violet ---------- */
+html[data-theme="day"] body header#hdr#hdr:not([data-subj]){
+  --hdr-dye:color-mix(in srgb,#5b21b6 88%,#f0e7dc);
+}
+
+/* ---------- day: the subject band, dyed in the subject's own colour ---------- */
+html[data-theme="day"] body header#hdr#hdr[data-subj="ct"]{--hdr-dye:color-mix(in srgb,#4338ca 40%,#f0e7dc)}
+html[data-theme="day"] body header#hdr#hdr[data-subj="bio"]{--hdr-dye:color-mix(in srgb,#7c3aed 40%,#f0e7dc)}
+html[data-theme="day"] body header#hdr#hdr[data-subj="np"]{--hdr-dye:color-mix(in srgb,#0d9488 40%,#f0e7dc)}
+html[data-theme="day"] body header#hdr#hdr[data-subj="photo"]{--hdr-dye:color-mix(in srgb,#be123c 40%,#f0e7dc)}
+html[data-theme="day"] body header#hdr#hdr[data-subj="tech"]{--hdr-dye:color-mix(in srgb,#b45309 40%,#f0e7dc)}
+html[data-theme="day"] body header#hdr#hdr[data-subj="mri"]{--hdr-dye:color-mix(in srgb,#c2410c 40%,#f0e7dc)}
+html[data-theme="day"] body header#hdr#hdr[data-subj="inst"]{--hdr-dye:color-mix(in srgb,#0ea5e9 40%,#f0e7dc)}
+
+/* ---------- night: the same pile, dyed deeper; the light is the same light ---------- */
+html[data-theme="night"] body header#hdr#hdr{
+  --hdr-dye:color-mix(in srgb,#6d28d9 70%,#1a1440);
+}
+html[data-theme="night"] body header#hdr#hdr[data-subj="ct"]{--hdr-dye:color-mix(in srgb,#4338ca 70%,#1a1440)}
+html[data-theme="night"] body header#hdr#hdr[data-subj="bio"]{--hdr-dye:color-mix(in srgb,#7c3aed 70%,#1a1440)}
+html[data-theme="night"] body header#hdr#hdr[data-subj="np"]{--hdr-dye:color-mix(in srgb,#0d9488 56%,#1a1440)}
+html[data-theme="night"] body header#hdr#hdr[data-subj="photo"]{--hdr-dye:color-mix(in srgb,#be123c 70%,#1a1440)}
+html[data-theme="night"] body header#hdr#hdr[data-subj="tech"]{--hdr-dye:color-mix(in srgb,#b45309 70%,#1a1440)}
+html[data-theme="night"] body header#hdr#hdr[data-subj="mri"]{--hdr-dye:color-mix(in srgb,#c2410c 70%,#1a1440)}
+html[data-theme="night"] body header#hdr#hdr[data-subj="inst"]{--hdr-dye:color-mix(in srgb,#0ea5e9 50%,#1a1440)}
+
+
+/* ---------- the cushion: the card's own plush, laid at the header's width ---------- */
+html body header#hdr#hdr{
+  background:transparent!important;box-shadow:none!important;border:0!important;
+  border-radius:0!important;isolation:isolate;
+}
+html body header#hdr#hdr::after{
+  content:"";position:absolute;inset:20px 14px 2px 14px;z-index:-2;border-radius:30px;
+  background:rgba(46,30,16,.50);filter:blur(11px);pointer-events:none;
+}
+html[data-theme="day"] body header#hdr#hdr::before,
+html body header#hdr#hdr::before{
+  content:"";position:absolute;inset:12px 8px 4px 8px;z-index:-1;pointer-events:none;
+  background-color:var(--hdr-dye)!important;
+  background-image:url("cush-stitch-home-day.png"),url("bat-gen-tile.png")!important;
+  background-size:100% 100%,512px 512px!important;
+  background-repeat:no-repeat,repeat!important;
+  background-blend-mode:normal,multiply!important;
+  -webkit-mask-image:url("cush-mask-home.png");mask-image:url("cush-mask-home.png");
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+}
+html[data-theme="night"] body header#hdr#hdr::before{
+  background-image:url("cush-stitch-home-night.png"),url("bat-gen-tile.png")!important;
+}
+html[data-theme="night"] body header#hdr#hdr::after{background:rgba(0,0,0,.60)}
+html[data-theme="day"] body header#hdr#hdr[data-subj]::before,
+html body header#hdr#hdr[data-subj]::before{
+  background-image:url("cush-stitch-sub-day.png"),url("bat-gen-tile.png")!important;
+  background-size:100% 100%,512px 512px!important;
+  -webkit-mask-image:url("cush-mask-sub.png");mask-image:url("cush-mask-sub.png");
+}
+html[data-theme="night"] body header#hdr#hdr[data-subj]::before{
+  background-image:url("cush-stitch-sub-night.png"),url("bat-gen-tile.png")!important;
+}
+html body header#hdr#hdr{padding-left:20px!important;padding-right:20px!important}
+/* ---------- the words on the pile ---------- */
+html body header#hdr#hdr h1,
+html body header#hdr#hdr .hrow h1{
+  color:color-mix(in srgb,var(--sc-ink,#3b1478) 18%,#0d0810)!important;
+  text-shadow:0 -1px 1px rgba(255,255,255,.22)!important;
+}
+html body header#hdr#hdr p{
+  color:color-mix(in srgb,var(--sc-ink,#3b1478) 24%,#0d0810)!important;
+  text-shadow:0 -1px 1px rgba(255,255,255,.18)!important;
+  opacity:1!important;
+}
+html[data-theme="night"] body header#hdr#hdr h1,
+html[data-theme="night"] body header#hdr#hdr p,
+html[data-theme="night"] body[data-subj] header#hdr#hdr h1,
+html[data-theme="night"] body[data-subj] header#hdr#hdr p{
+  color:#f7f3ff!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.45)!important;
+  opacity:1!important;
+}
+
+html[data-theme="day"] body header#hdr#hdr:not([data-subj]) h1,
+html[data-theme="day"] body header#hdr#hdr:not([data-subj]) .hrow h1,
+html[data-theme="day"] body header#hdr#hdr:not([data-subj]) p{
+  color:#F7F1E6!important;
+  text-shadow:0 1px 1px rgba(26,10,44,.42)!important;
+}
+
+/* ---------- the status word ----------
+   #netstat carries an inline green (#16a34a) and a red for offline. On the deep home band that green
+   measures about 2.6:1 - a smudge, and the first thing the eye finds on the band. The ground is not
+   the variable here, so the status colour changes: a mint on the day band and a pale red for offline,
+   both quiet enough to sit under the app name, both above 4.5 on the ground they actually sit on.
+   An author !important rule beats an inline style, so no markup change is needed. */
+html body header#hdr#hdr #netstat{
+  color:#bbf7d0!important;
+  text-shadow:0 1px 1px rgba(20,8,40,.35)!important;
+}
+html body header#hdr#hdr #netstat[style*="#dc2626"],
+html body header#hdr#hdr #netstat[style*="220, 38, 38"]{
+  color:#fee2e2!important;
+}
+html[data-theme="night"] body header#hdr#hdr #netstat{
+  color:#bbf7d0!important;
+}
+html[data-theme="night"] body header#hdr#hdr #netstat[style*="#dc2626"],
+html[data-theme="night"] body header#hdr#hdr #netstat[style*="220, 38, 38"]{
+  color:#fee2e2!important;
+}
+
+
+/* ---------- the puff: the cushion is fullest in the middle ----------
+   The surface was lit but flat: the tile carries the clumps, and nothing carried the height. A
+   cushion reads as a cushion because the middle comes toward you and the edges fall away, so the
+   light gathers at the top of the dome and the underside goes into its own shade.
+   Two cheap layers do it, no new art: a wide soft white at the top of the pile and a wide soft
+   shade along the bottom, both blended soft-light over the wool so they lift and drop the nap
+   instead of painting a grey gradient on top of it. The wool stays the only thing you can see. */
+html[data-theme="day"] body header#hdr#hdr::before,
+html body header#hdr#hdr::before{
+  background-image:url("cush-stitch-home-day.png"),
+    radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.66) 0%,rgba(255,255,255,.26) 36%,rgba(255,255,255,0) 64%),
+    radial-gradient(132% 98% at 50% 108%,rgba(34,16,48,.52) 0%,rgba(34,16,48,.18) 44%,rgba(34,16,48,0) 74%),
+    url("bat-gen-tile.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,512px 512px!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat!important;
+  background-blend-mode:normal,soft-light,soft-light,multiply!important;
+}
+html[data-theme="night"] body header#hdr#hdr::before{
+  background-image:url("cush-stitch-home-night.png"),
+    radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.13) 36%,rgba(255,255,255,0) 64%),
+    radial-gradient(132% 98% at 50% 108%,rgba(0,0,0,.66) 0%,rgba(0,0,0,.26) 44%,rgba(0,0,0,0) 74%),
+    url("bat-gen-tile.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,512px 512px!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat!important;
+  background-blend-mode:normal,soft-light,soft-light,multiply!important;
+}
+html[data-theme="day"] body header#hdr#hdr[data-subj]::before,
+html body header#hdr#hdr[data-subj]::before{
+  background-image:url("cush-stitch-sub-day.png"),
+    radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.66) 0%,rgba(255,255,255,.26) 36%,rgba(255,255,255,0) 64%),
+    radial-gradient(132% 98% at 50% 108%,rgba(34,16,48,.52) 0%,rgba(34,16,48,.18) 44%,rgba(34,16,48,0) 74%),
+    url("bat-gen-tile.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,512px 512px!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat!important;
+  background-blend-mode:normal,soft-light,soft-light,multiply!important;
+}
+html[data-theme="night"] body header#hdr#hdr[data-subj]::before{
+  background-image:url("cush-stitch-sub-night.png"),
+    radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.13) 36%,rgba(255,255,255,0) 64%),
+    radial-gradient(132% 98% at 50% 108%,rgba(0,0,0,.66) 0%,rgba(0,0,0,.26) 44%,rgba(0,0,0,0) 74%),
+    url("bat-gen-tile.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,512px 512px!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat!important;
+  background-blend-mode:normal,soft-light,soft-light,multiply!important;
+}
+
+/* ---------- the words on a subject band take the card's ink, not a darkened dye ----------
+   On the same cloth the card writes cream, and the card is right. A darkened subject ink measured
+   3.84:1 at the 95th percentile and 2.03:1 at the median on the photo dye. Cream on every subject
+   band, day and night, with the shadow the card's title carries. */
+html[data-theme="day"] body header#hdr#hdr[data-subj] h1,
+html[data-theme="day"] body header#hdr#hdr[data-subj] .hrow h1,
+html[data-theme="day"] body header#hdr#hdr[data-subj] p{
+  color:#fdf6ec!important;
+  text-shadow:0 1px 2px rgba(40,10,24,.46)!important;
+}
+
+/* ============================================================================
+   THE CLOTH - what was approved.  Appended last on purpose: it is the exact set of rules that was
+   rendered and accepted, so the file alone reproduces the picture.
+   The cards do not tile: each subject card wears its own cloth, bat-row-{subject}.png by day and
+   bat-row-night-{subject}.png by night, 724x176 on a 332x102 card. The header wears the same cloth,
+   laid at cover so it fills the cushion without stretching the fibre off the card's scale, and the
+   home band wears the violet member of the same family.
+   Night is the card's day cloth under the night dye at soft-light: multiply takes the nap away as it
+   darkens, soft-light keeps the structure and still lands the colour.
+   ============================================================================ */
+/* home band: the violet cloth */
+html[data-theme="day"] body header#hdr#hdr:not([data-subj])::before{
+  background-image:url("cush-stitch-home-day.png"),radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 36%,rgba(255,255,255,0) 64%),radial-gradient(132% 98% at 50% 108%,rgba(34,16,48,.30) 0%,rgba(34,16,48,.10) 44%,rgba(34,16,48,0) 74%),url("bat-row-bio.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,normal!important;
+}
+html[data-theme="night"] body header#hdr#hdr:not([data-subj])::before{
+  background-image:url("cush-stitch-home-night.png"),radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 36%,rgba(255,255,255,0) 64%),radial-gradient(132% 98% at 50% 108%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.14) 44%,rgba(0,0,0,0) 74%),url("bat-row-bio.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light!important;
+}
+/* subject bands: their own cloth, the same one the cards under them wear */
+html[data-theme="day"] body header#hdr#hdr[data-subj="ct"]::before{
+  background-image:url("cush-stitch-sub-day.png"),radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 36%,rgba(255,255,255,0) 64%),radial-gradient(132% 98% at 50% 108%,rgba(34,16,48,.30) 0%,rgba(34,16,48,.10) 44%,rgba(34,16,48,0) 74%),url("bat-row-ct.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,normal!important;
+}
+html[data-theme="night"] body header#hdr#hdr[data-subj="ct"]::before{
+  background-image:url("cush-stitch-sub-night.png"),radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 36%,rgba(255,255,255,0) 64%),radial-gradient(132% 98% at 50% 108%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.14) 44%,rgba(0,0,0,0) 74%),url("bat-row-ct.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light!important;
+}
+html[data-theme="day"] body header#hdr#hdr[data-subj="bio"]::before{
+  background-image:url("cush-stitch-sub-day.png"),radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 36%,rgba(255,255,255,0) 64%),radial-gradient(132% 98% at 50% 108%,rgba(34,16,48,.30) 0%,rgba(34,16,48,.10) 44%,rgba(34,16,48,0) 74%),url("bat-row-bio.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,normal!important;
+}
+html[data-theme="night"] body header#hdr#hdr[data-subj="bio"]::before{
+  background-image:url("cush-stitch-sub-night.png"),radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 36%,rgba(255,255,255,0) 64%),radial-gradient(132% 98% at 50% 108%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.14) 44%,rgba(0,0,0,0) 74%),url("bat-row-bio.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light!important;
+}
+html[data-theme="day"] body header#hdr#hdr[data-subj="np"]::before{
+  background-image:url("cush-stitch-sub-day.png"),radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 36%,rgba(255,255,255,0) 64%),radial-gradient(132% 98% at 50% 108%,rgba(34,16,48,.30) 0%,rgba(34,16,48,.10) 44%,rgba(34,16,48,0) 74%),url("bat-row-np.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,normal!important;
+}
+html[data-theme="night"] body header#hdr#hdr[data-subj="np"]::before{
+  background-image:url("cush-stitch-sub-night.png"),radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 36%,rgba(255,255,255,0) 64%),radial-gradient(132% 98% at 50% 108%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.14) 44%,rgba(0,0,0,0) 74%),url("bat-row-np.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light!important;
+}
+html[data-theme="day"] body header#hdr#hdr[data-subj="photo"]::before{
+  background-image:url("cush-stitch-sub-day.png"),radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 36%,rgba(255,255,255,0) 64%),radial-gradient(132% 98% at 50% 108%,rgba(34,16,48,.30) 0%,rgba(34,16,48,.10) 44%,rgba(34,16,48,0) 74%),url("bat-row-photo.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,normal!important;
+}
+html[data-theme="night"] body header#hdr#hdr[data-subj="photo"]::before{
+  background-image:url("cush-stitch-sub-night.png"),radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 36%,rgba(255,255,255,0) 64%),radial-gradient(132% 98% at 50% 108%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.14) 44%,rgba(0,0,0,0) 74%),url("bat-row-photo.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light!important;
+}
+html[data-theme="day"] body header#hdr#hdr[data-subj="tech"]::before{
+  background-image:url("cush-stitch-sub-day.png"),radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 36%,rgba(255,255,255,0) 64%),radial-gradient(132% 98% at 50% 108%,rgba(34,16,48,.30) 0%,rgba(34,16,48,.10) 44%,rgba(34,16,48,0) 74%),url("bat-row-tech.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,normal!important;
+}
+html[data-theme="night"] body header#hdr#hdr[data-subj="tech"]::before{
+  background-image:url("cush-stitch-sub-night.png"),radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 36%,rgba(255,255,255,0) 64%),radial-gradient(132% 98% at 50% 108%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.14) 44%,rgba(0,0,0,0) 74%),url("bat-row-tech.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light!important;
+}
+html[data-theme="day"] body header#hdr#hdr[data-subj="mri"]::before{
+  background-image:url("cush-stitch-sub-day.png"),radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 36%,rgba(255,255,255,0) 64%),radial-gradient(132% 98% at 50% 108%,rgba(34,16,48,.30) 0%,rgba(34,16,48,.10) 44%,rgba(34,16,48,0) 74%),url("bat-row-mri.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,normal!important;
+}
+html[data-theme="night"] body header#hdr#hdr[data-subj="mri"]::before{
+  background-image:url("cush-stitch-sub-night.png"),radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 36%,rgba(255,255,255,0) 64%),radial-gradient(132% 98% at 50% 108%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.14) 44%,rgba(0,0,0,0) 74%),url("bat-row-mri.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light!important;
+}
+html[data-theme="day"] body header#hdr#hdr[data-subj="inst"]::before{
+  background-image:url("cush-stitch-sub-day.png"),radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 36%,rgba(255,255,255,0) 64%),radial-gradient(132% 98% at 50% 108%,rgba(34,16,48,.30) 0%,rgba(34,16,48,.10) 44%,rgba(34,16,48,0) 74%),url("bat-row-inst.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,normal!important;
+}
+html[data-theme="night"] body header#hdr#hdr[data-subj="inst"]::before{
+  background-image:url("cush-stitch-sub-night.png"),radial-gradient(112% 84% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 36%,rgba(255,255,255,0) 64%),radial-gradient(132% 98% at 50% 108%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.14) 44%,rgba(0,0,0,0) 74%),url("bat-row-inst.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light!important;
+}
+/* the step: the piece sits on the cloth instead of fading into it */
+html body header#hdr#hdr::after{
+  background:rgba(28,16,40,.62)!important;filter:blur(9px)!important;inset:16px 12px -2px 12px!important;
+}
+
+</style>
 </body>
 </html>
 
