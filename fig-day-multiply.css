@@ -1,0 +1,27 @@
+/* DAY MULTIPLY - the paper-white figure plates, day theme only.
+
+   WHY: a drawing whose white field is baked into the image file paints over the card's wool in
+   day. No removal can take it off, because the white is not a panel the app draws - it is the
+   picture. Multiply resolves the picture's white into whatever is behind it, so the plate
+   disappears and the drawing stays.
+
+   WHO IT REACHES: only images the app has already measured and tagged figwhite. figInk() samples
+   every figure image when it loads and adds that class to the ones that are mostly near-white
+   paper. A photograph, a radiograph and a felt plate never carry it, so the rule cannot reach
+   them - verified on ct1: 4 drawings tagged, 1 photograph and 3 code cards not.
+
+   WHO IT DOES NOT REACH: svg.figimg (code-drawn cards) - they are not images. Their day ground is
+   a separate job.
+
+   NIGHT IS UNTOUCHED: the selector is scoped to [data-theme="day"]. Measured on ct1, all eight
+   figures are pixel-identical between before and after at night.
+
+   COST, measured: the drawing's pale fills darken with the wool, and mid-tone fills lose some
+   contrast against their labels. Black ink, hairlines and coloured accents survive. White inside a
+   drawing resolves to the wool tone, so a white shape on a dark fill stays visible but stops being
+   white. No figure in ct1 depends on that. */
+
+html[data-theme="day"] #app .pic img.figwhite{
+  mix-blend-mode:multiply;
+  background:transparent!important;
+}
