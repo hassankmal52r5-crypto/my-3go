@@ -418,7 +418,7 @@
       '<table class="cr-tbl">';
     var lids = Object.keys(per).sort(function (a, b) { return lecNo(a) - lecNo(b); });
     for (var j = 0; j < lids.length; j++) {
-      h += "<tr><td>محاضرة " + lecNo(lids[j]) + "</td><td>" + per[lids[j]].c + "/" + per[lids[j]].n + "</td></tr>";
+      h += "<tr><td>Lecture " + lecNo(lids[j]) + "</td><td>" + per[lids[j]].c + "/" + per[lids[j]].n + "</td></tr>";
     }
     h += "</table>";
     var miss = "";
