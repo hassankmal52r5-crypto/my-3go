@@ -129,6 +129,489 @@
    "sha256": "a7c100e3c3289ad0e01388b27c658206b8113102ce7a70c023dcfe9c668f3532",
    "kind": "labels + geometry + key map",
    "state": "new"
+  },
+  {
+   "path": "felt_bio5_litv_after.webp",
+   "bytes": 12922,
+   "sha256": "62d64e69d88cef95be5c7b56c44c2945f28977c514c3092203234afc0d4407e8",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_bio5_litv_before.webp",
+   "bytes": 12932,
+   "sha256": "9ad3ec6d30f87a80e3e7a97160f1afc8413e0944e1e689867513a4afd772f63f",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_mri2n_fastse.webp",
+   "bytes": 28328,
+   "sha256": "fcffe83d69061c036e2aeaa986a48d74eb140e0ecf47c6ac9c04b5ab64c62ca5",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_mri2n_flair.webp",
+   "bytes": 18126,
+   "sha256": "30c71a6fb67b1aa25b2209596c3bf20de9b705ae6fb19877c55650908a9897f8",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_mri2n_flair_img.webp",
+   "bytes": 22346,
+   "sha256": "79c89824da053bbfcaf3b614c784792bd5ea72e9df07fa270f76f022cd7a2299",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_mri2n_gre.webp",
+   "bytes": 11912,
+   "sha256": "8599d4b15b34b28fdd37606259596a481bee122017b45458c1f798646086ee16",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_mri2n_pd.webp",
+   "bytes": 21944,
+   "sha256": "34336cb53b409db567cbd2e6b43a32c529e05c0547e925a232f21d44a7253de9",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_mri2n_scanner.webp",
+   "bytes": 34726,
+   "sha256": "31c49cdc81f08fe05b2c2166e15b87394600495d6ceafc3e3cad4829109869ca",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_mri2n_t1_sag.webp",
+   "bytes": 64382,
+   "sha256": "e46a47f46f36bbd29671df78b7dfa896aab3104c6ac791408c38cb608ccd714a",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_mri2n_t1_sag2.webp",
+   "bytes": 49532,
+   "sha256": "b427b8f24988784f9c393015757eda29773f4724c3381bc5a966fc23321842c5",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_mri2n_t2.webp",
+   "bytes": 18412,
+   "sha256": "d50b82e988f8f558c41a1fc846605c6d9f37cb934b861658cda44da7c8eb1b5d",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_np2g_11.webp",
+   "bytes": 18194,
+   "sha256": "ed75aba3788d9ce9207e2cdf762d5c3f4738c1fb2ff89c21c98532db9199f108",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo01g_25.webp",
+   "bytes": 23506,
+   "sha256": "80d87232fda5a5a9fac14ff084ac45818f76cf9643b689b2680ec339460626ab",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo03g_12.webp",
+   "bytes": 20218,
+   "sha256": "f2921c16b067569b8aec34f65548f3b34965eb5229a82cc7fa1a66b4d00ee23b",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo04g_15.webp",
+   "bytes": 22164,
+   "sha256": "537b1a95f78fc5467aac11d41faf2c4487c013cf820a6d778ced39391093546e",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo04g_16.webp",
+   "bytes": 13214,
+   "sha256": "7f6650d76e9d4fb81a558bf99baa5336e89d30d9dbecc544dc6d74b7eecca915",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo04g_20.webp",
+   "bytes": 23698,
+   "sha256": "940c2f4c62735ecb704403d384b8c3f92e2493235091753205038f57121c0180",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo05g_09.webp",
+   "bytes": 25726,
+   "sha256": "d90c3aea72cc284098450179199f29968f4e2503c2f782eaaed4211e1cc6a1ab",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo05g_11.webp",
+   "bytes": 29118,
+   "sha256": "87f568bfb7b422f239c34a1501f52268be9fc1d2876e9e5dc723d3692e6c637b",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo05g_12.webp",
+   "bytes": 29888,
+   "sha256": "9d427a80b135fc55e1869069db795eb676a50334b50797637a419e99754f0edd",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo05g_19.webp",
+   "bytes": 46740,
+   "sha256": "a4689096028ad6dfae90ba6dd6625294f5bc82c66da3f494a2bab98eb026d00c",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo05g_20.webp",
+   "bytes": 50040,
+   "sha256": "8c7a236e18aaccabb5fa3288560db9bc4a1d13c687c035f83fd7bde5cfdae927",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo05g_21.webp",
+   "bytes": 55522,
+   "sha256": "10b331c538a86c080895eb01f72db4688573ef9dd121c705e94e1382955c621d",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo05g_22.webp",
+   "bytes": 30326,
+   "sha256": "23437ad82a3e7b7d82fc472344f2ef70b7a65a76e23039975a9f11daa7d48370",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo10p_12.webp",
+   "bytes": 91900,
+   "sha256": "a8766ab7780bb087d0940f838339850d7f5420ebbe93316271ce077fba6d2763",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo10p_2.webp",
+   "bytes": 20626,
+   "sha256": "6c2b74d6a0c22d5da25a1f50a7d199bd2ac8021f970a413c4f8cf8241d7a7a60",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo10p_21.webp",
+   "bytes": 70200,
+   "sha256": "1ad22f0b62d17d99769e95f5f87723476bf174fe5745110a22b555b0e00594af",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo10p_23.webp",
+   "bytes": 36592,
+   "sha256": "1ca2fb2229478f00b98e3086f8e986f8b8cc41b6138053ca6fb91c9e6c2f1a05",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo10p_24.webp",
+   "bytes": 58910,
+   "sha256": "9f571b2e0c2647beaab86b3844e50fc70b2f6c17d5b6770a5d12d91c3a9310d9",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo10p_25.webp",
+   "bytes": 33416,
+   "sha256": "5fc9fd5c5e74ea95e7fdc469b3e8799671ac5db897842b37429c1a02c262a438",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo10p_3.webp",
+   "bytes": 32546,
+   "sha256": "d686221b86a963c4a768e2e7d181597df7587f124baa3e07c93eac8021aa4630",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo10p_38.webp",
+   "bytes": 10220,
+   "sha256": "877bac8f399670c6a1572cdf15429069a2b8bdbb0657ff08aff9799528bda05e",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo10p_49.webp",
+   "bytes": 31976,
+   "sha256": "e8760e23fc3671860cdda27a4b6be37b3ac1f601de41b895f49e643abdfa985e",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo10p_6.webp",
+   "bytes": 143908,
+   "sha256": "470914cbe52718597a8858d7e84a9a547fc9a3f574805b5b04f323821cd1f74b",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo10p_62.webp",
+   "bytes": 52068,
+   "sha256": "772be4ad4e89ae1d2206510944850643ac3cc78d8070e9fc2ea69f412c4dc482",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo10p_8.webp",
+   "bytes": 95862,
+   "sha256": "f38041a2c6b38d5a6749240b90773b170e26069546b8a0f00d0e68613e29e771",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo10p_9.webp",
+   "bytes": 71234,
+   "sha256": "2ddca289f7bbe3cdf8aa37f40ccb921dd418fa0aadaa2e79d2fe0dcde8923ce4",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo1p_10.webp",
+   "bytes": 6144,
+   "sha256": "d058aed7e5d029239a6b5b3949b5b865e75ce721e1f7d5be46ec3fc07575189f",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo1p_11.webp",
+   "bytes": 16106,
+   "sha256": "81837904ef1888e74a99e8fee22666311bd07b6e84fcff994c084ea4ef7810b8",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo1p_12.webp",
+   "bytes": 13332,
+   "sha256": "7c7cf668b2781dcf4e1dbe0ad2f66ed454323d72c0ab1ae7c4988bcaf7a603d7",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo1p_13.webp",
+   "bytes": 24586,
+   "sha256": "060cafcb1637dda183bb02385b4f4c4fa39cac0ffca839d8070da7f27a25f113",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo1p_21.webp",
+   "bytes": 197026,
+   "sha256": "5a4e64f13778369488b82d8c6ee3c654d36558190f9664e313214ad83bfbe17b",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo1p_23.webp",
+   "bytes": 33796,
+   "sha256": "8032ffb7269b037bac7aa3780f6d3b545f5a4e882676aea86550e7372b68bc90",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo1p_24.webp",
+   "bytes": 20670,
+   "sha256": "1c716704d19fbba4d8d8a83f16ba0841917cac67f0393853648425e167cdd484",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo1p_7.webp",
+   "bytes": 47954,
+   "sha256": "bc1c3a01a5d5ac9d02a0a4afdc785c879de1cfa0038655bac5d0e5c664ae02c1",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo1p_8a.webp",
+   "bytes": 13332,
+   "sha256": "f29372d8431a963fbda1bdbb236a5877eaa94e727779b0d6aac675bede961a6d",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo1p_8b.webp",
+   "bytes": 19520,
+   "sha256": "c9fffabdc27a3b00839c6d49f507745a4bdad484c15a8166f6e17eff3f9a8696",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo3p_33.webp",
+   "bytes": 12102,
+   "sha256": "f4047f07a33593d35224ed2784361607462101ccb421fff9d468d5c19c7f6629",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo3p_34.webp",
+   "bytes": 27866,
+   "sha256": "ddee0032c08f137ebeac249caf835d9b1a2c836bd3251a04634db9991c9445aa",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo3p_36.webp",
+   "bytes": 87732,
+   "sha256": "1ada58e91bf391406a4d9b74f9744ce3240d4f3b98cf92ff2df72c1ccbc8435e",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo3p_48.webp",
+   "bytes": 80428,
+   "sha256": "cd69ad60146f9df625abd02cad91ffd31b28dbe72c0848d9ff216e0ac67450ff",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo4p_12.webp",
+   "bytes": 102372,
+   "sha256": "c0dd532d5645cc9b503b926b08153d60df9d7c1d7ae1bad72e78199a6ad0acef",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo4p_17.webp",
+   "bytes": 7598,
+   "sha256": "bbb0da6c4e61b244048beaa26a90c839734c73c8de2255ab4b636bac9b29bbde",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo4p_18.webp",
+   "bytes": 9964,
+   "sha256": "4403464cb6d796bd6014ff9663555e4c0bb8ca6c95d169e59f893bda3148ecd1",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo4p_2.webp",
+   "bytes": 47236,
+   "sha256": "f824220bc9a53c39da7f34e91e082e0b209068153bdd3adf42ccca6f1ea23260",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo4p_22.webp",
+   "bytes": 57048,
+   "sha256": "f0f4d6755521304f71b66ee0f5cce630c5f79790e70772fec7aa11b74d0b10fa",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo4p_27.webp",
+   "bytes": 34862,
+   "sha256": "12aea4e61d4b41ca9f776cd77d2fec9bcc0945460974b6a121b1816395f9d549",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo4p_30.webp",
+   "bytes": 170204,
+   "sha256": "497de853171e995ee87f59b038ab19d5cf83caead46a6634882bcd24042fc90b",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo4p_31.webp",
+   "bytes": 169430,
+   "sha256": "c248ca8983aca3bb44fce47f6d759628cd4cb69eda668381301459f2d72d77d9",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo4p_4.webp",
+   "bytes": 24722,
+   "sha256": "f04e7edfe86d469452eb4456bf1ad68e963b90f097d55c90b77d46d63f8c09ea",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo7p_15.webp",
+   "bytes": 15856,
+   "sha256": "e08977111bc6034eb94df5bac0b96f20c543133379624323335d3d16f2d67328",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo7p_17.webp",
+   "bytes": 52054,
+   "sha256": "91dde01c02ffd7f7218eeb7608e11c7a48b93e6513d4bd65ed0246400a45a942",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo7p_19.webp",
+   "bytes": 152374,
+   "sha256": "afd769ba75bd44303f5324dc2a3bc98dfcd5b2978d49cf08811ef10b8baf7d8c",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo7p_21.webp",
+   "bytes": 185314,
+   "sha256": "7919cb33f3efa216a86f96ac12d32a0cc965c86949732d8fc9d23541a95f1a76",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo8_2.webp",
+   "bytes": 56384,
+   "sha256": "cf434746d835a36ca49e6a57058218f73f71ecd6d10609621fc4d6ab40e40bb9",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo8p_3.webp",
+   "bytes": 27970,
+   "sha256": "b00601592cc9e988ee6df38ea7d05244a30dcbf090e61e59988a643cdc5123aa",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo8p_5.webp",
+   "bytes": 95664,
+   "sha256": "95dbedf234da4b315f6334cf3849c9adfc0fc1e07037e883b221335643a1eb7f",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo8p_7a.webp",
+   "bytes": 36674,
+   "sha256": "12b981d89943660e90a480124f0778cac851a9ce120d55345a76097114160849",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
+  },
+  {
+   "path": "felt_photo8p_7b.webp",
+   "bytes": 20550,
+   "sha256": "c50e8eedc2ec1be9530f7a611ac31b1c7973ba08880117c281cfd9b8ddde2167",
+   "kind": "payload",
+   "state": "re-cut: mat removed, padded to original size with transparency"
   }
  ],
  "wiring": [
@@ -149,5 +632,6 @@
   "All images are 2x of the CSS display box (532 CSS px wide max, from .wrap max-width 560 minus 14px padding each side).",
   "inst-03_f03 is carried once, as felt_inst3_03; the second key felt_svg_inst3_2_1 was the same bytes and was removed.",
   "Labels are English only, live text, never baked into the images. figures_felt.json carries rot for the one rotated label and color for labels that sit on dark felt."
- ]
+ ],
+ "note_mat_recut": "2026-12-26: 69 matted plates re-cut - the cream mat was cropped to the content box and the canvas restored to the original pixel dimensions with transparency, at the original coordinates, so the box does not move and nothing reflows; the app draws the frame from mat-frame.css (cream #e6deca by day, dark at night). 68 of the 69 have transparent corners; the 69th has content touching a corner, which is correct for that plate and not a missed crop - do not re-cut it."
 }
