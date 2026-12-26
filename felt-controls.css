@@ -1,0 +1,163 @@
+/* ============================================================================
+   felt-controls.css — the back button and the timer circle, in the same material
+   as the tables, the cards and the tabs.
+
+   DROP-IN, like table-felt.css: no markup, no lecture file, no other stylesheet.
+
+   THE MATERIAL IS THE TABLE'S MATERIAL. Same fibre (wool-surface day, the night
+   glow/shade pair at night), same dye rule, same stitched seam, same lit top,
+   same contact shadow. A button that looks like a different cloth next to an
+   approved table is worse than a flat button, so nothing here invents a second
+   felt: the four parts are copied from table-felt.css, not re-tuned by eye.
+
+   THE INK IS NOT TOUCHED, and that is what decides the dye:
+   - the back button's ink is --sc-ink (day) / #efeaff (night), a dark-on-light
+     pair, so its dye is --sc-soft - the pale cut of the subject's own wool.
+   - the timer circle's ink is white, so its dye has to stay dark enough for it.
+     This file never sets that colour at all: the app's own felt pass (its
+     section 10, `html body .pm-bub`) sets it to --m3-slab with !important, and
+     the runtime --sc / break green written by app-features.js sits under that.
+     Because no colour is written here, the idle and break states stay exactly as
+     the app has them, and only the fibre, the stitch and the depth are added.
+
+   WHY IT TAKES THIS MUCH SELECTOR TO ADD ANYTHING: app-features.js writes
+   #pm-pill's background from a <style> element it builds at runtime (FELT-RECIPE,
+   point 7), and the app's felt pass is injected after that. See the selector note
+   below - the fix is specificity, never !important on the colour itself.
+   ========================================================================= */
+
+/* SELECTOR NOTE. The app injects its own felt-chrome <style> at runtime, after any
+   stylesheet that loads with the page, so an equal-specificity rule loses on order no
+   matter where this file sits. Every rule below therefore carries one extra class
+   (`:not([data-theme="night"])` / `[data-theme="night"]`) and the element name, which
+   beats the app's `html body #hdr .back` and its night twin on specificity alone.
+   Day is written as :not(night) because the real app leaves the attribute off in day. */
+
+/* ---------- 1. the back button: a small stitched cushion ---------- */
+html:not([data-theme="night"]) body #hdr button.back{
+  position:relative!important;
+  background-color:var(--sc-soft,#f3efe2)!important;
+  background-image:
+    radial-gradient(120% 90% at 32% -12%,rgba(255,255,255,.72) 0%,rgba(255,255,255,.22) 42%,rgba(255,255,255,0) 72%),
+    linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.10) 48%,rgba(120,100,60,.10) 100%),
+    url("wool-surface.png?v=1")!important;
+  background-size:100% 100%,100% 100%,180px 180px!important;
+  background-repeat:no-repeat,no-repeat,repeat!important;
+  background-blend-mode:normal,normal,multiply!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.80),
+    inset 0 -2px 0 rgba(120,100,60,.18),
+    0 1px 1px rgba(70,50,20,.18),
+    0 3px 7px -2px rgba(70,50,20,.26)!important;
+}
+/* the seam the app already sews on this button stays, but it now sits on cloth */
+html:not([data-theme="night"]) body #hdr button.back::after{
+  content:""!important;
+  display:block!important;          /* the app sets display:none on this seam */
+  position:absolute!important;
+  inset:3px!important;
+  border:1px dashed rgba(122,106,78,.50)!important;
+  border-radius:inherit!important;
+}
+html:not([data-theme="night"]) body #hdr button.back:active{
+  transform:translateY(1px)!important;
+  box-shadow:
+    inset 0 2px 4px rgba(70,50,20,.26),
+    inset 0 -1px 0 rgba(255,255,255,.35),
+    0 1px 1px rgba(70,50,20,.10)!important;
+}
+
+html[data-theme="night"] body #hdr button.back{
+  /* the day rule's position:relative does not reach night, and without it the ::after
+     seam anchors to a further ancestor and lands off the button */
+  position:relative!important;
+  background-color:color-mix(in srgb,var(--sc-soft,#2c2550) 82%,#0a0716)!important;
+  background-image:
+    radial-gradient(120% 90% at 32% -12%,rgba(255,255,255,.20) 0%,rgba(255,255,255,.05) 46%,rgba(0,0,0,0) 76%),
+    linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 46%,rgba(0,0,0,.28) 100%),
+    url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;
+  background-size:100% 100%,100% 100%,256px 256px,256px 256px!important;
+  background-repeat:no-repeat,no-repeat,repeat,repeat!important;
+  background-blend-mode:normal,normal,normal!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -2px 0 rgba(0,0,0,.40),
+    0 2px 4px -1px rgba(0,0,0,.55),
+    0 6px 12px -4px rgba(0,0,0,.55)!important;
+}
+html[data-theme="night"] body #hdr button.back::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:3px!important;
+  border:1px dashed rgba(226,218,255,.34)!important;
+  border-radius:inherit!important;
+}
+html[data-theme="night"] body #hdr button.back:active{
+  box-shadow:
+    inset 0 3px 6px rgba(0,0,0,.60),
+    inset 0 -1px 0 rgba(255,255,255,.08)!important;
+}
+
+/* ---------- 2. the timer circle: a felt ball with a stitched ring ---------- */
+html:not([data-theme="night"]) body #pm-pill.pm-bub{
+  /* the dye is deliberately not set: the app owns it (--sc, brk green, idle) */
+  background-image:
+    radial-gradient(110% 80% at 34% -6%,rgba(255,255,255,.55) 0%,rgba(255,255,255,.10) 52%,rgba(0,0,0,0) 80%),
+    url("wool-surface.png?v=1")!important;
+  background-size:100% 100%,190px 190px!important;
+  background-repeat:no-repeat,repeat!important;
+  background-blend-mode:normal,multiply!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.60),
+    inset 0 -3px 0 rgba(0,0,0,.16),
+    0 1px 1px rgba(70,50,20,.20),
+    0 4px 8px -3px rgba(70,50,20,.26),
+    0 12px 22px -12px rgba(70,50,20,.30)!important;
+}
+/* the ring: the app's own stitch, laid just inside the silhouette so it reads as a
+   sewn hem on the ball rather than a stroke drawn round it */
+html:not([data-theme="night"]) body #pm-pill.pm-bub::after{
+  content:""!important;
+  position:absolute!important;
+  inset:5px!important;
+  /* white on cream is invisible: the day stitch is the app's own seam wool tone */
+  border:1.5px dashed rgba(122,106,78,.46)!important;
+  border-radius:50%!important;
+  pointer-events:none!important;
+}
+html:not([data-theme="night"]) body #pm-pill.pm-bub:active{
+  transform:translateY(2px) scale(.985)!important;
+  box-shadow:
+    inset 0 3px 7px rgba(0,0,0,.30),
+    inset 0 -1px 0 rgba(255,255,255,.20),
+    0 1px 1px rgba(70,50,20,.14)!important;
+}
+
+html[data-theme="night"] body #pm-pill.pm-bub{
+  background-image:
+    radial-gradient(110% 80% at 34% -6%,rgba(255,255,255,.16) 0%,rgba(255,255,255,.03) 52%,rgba(0,0,0,0) 80%),
+    url("wool-night-glow.png?v=1"),url("wool-night-shade.png?v=1")!important;
+  background-size:100% 100%,256px 256px,256px 256px!important;
+  background-repeat:no-repeat,repeat,repeat!important;
+  background-blend-mode:normal,normal!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -3px 0 rgba(0,0,0,.34),
+    0 2px 3px rgba(0,0,0,.45),
+    0 6px 14px -6px rgba(0,0,0,.55),
+    0 16px 30px -16px rgba(0,0,0,.60)!important;
+}
+html[data-theme="night"] body #pm-pill.pm-bub::after{
+  content:""!important;
+  position:absolute!important;
+  inset:5px!important;
+  border:1.5px dashed rgba(255,255,255,.40)!important;
+  border-radius:50%!important;
+  pointer-events:none!important;
+}
+html[data-theme="night"] body #pm-pill.pm-bub:active{
+  box-shadow:
+    inset 0 4px 9px rgba(0,0,0,.55),
+    inset 0 -1px 0 rgba(255,255,255,.10)!important;
+}

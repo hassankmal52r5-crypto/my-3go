@@ -1,0 +1,171 @@
+/* ===== THE HEADER AS A CUSHION (26 Dec 16:30) =====
+   Two things at once, both his: the piece starts at the top edge (the 12px top inset v6 put in goes
+   back to 0, as it was up to 1.8.18), and the piece is a stuffed cushion rather than a flat panel.
+
+   The depth language is the one he approved on the cards - MIDDLE: a hard lit top, a hard bottom
+   lip, side shading, a three-layer contact shadow. The header's lip is 10px against the card's 4px,
+   because it is a thicker piece. What makes it a cushion and not a card is the crown: the middle
+   lifts and the edges fall away, and the seam follows the crown instead of running straight - the
+   seam arcs up over the bulge, and below it the side wall goes into its own shade. That side wall is
+   what gives the piece thickness at the bottom corner, where a flat panel has nothing to show. */
+
+/* SPECIFICITY FIX (deploy lane, 2026-12-26): the app injects its headers-v6 block at runtime with
+   the SAME selector shape this file uses (html[data-theme] body header#hdr#hdr[data-subj]::before,
+   !important), so at equal specificity v6 won on source order and every background-image here was
+   dropped - the seam PNGs and the new crown never appeared while the inset and the shadow did.
+   :not(:root) adds one pseudo-class to the header selector and nothing else: same elements match,
+   same values, same order, and the cloth now beats v6 regardless of where the file sits. */
+html[data-theme="day"] body header#hdr#hdr:not(:root):not([data-subj])::before{
+  inset:0 8px 4px 8px!important;
+  background-image:url("cush-seam-home.png"),radial-gradient(124% 118% at 36% 16%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.22) 40%,rgba(255,255,255,0) 66%),radial-gradient(128% 120% at 64% 104%,rgba(18,6,28,.58) 0%,rgba(18,6,28,.22) 42%,rgba(18,6,28,0) 74%),url("bat-row-bio.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,normal!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.52),inset 20px 0 26px -20px rgba(16,6,26,.42),inset -20px 0 26px -20px rgba(16,6,26,.42),inset 0 -10px 0 rgba(16,6,26,.22),inset 0 -26px 20px -16px rgba(16,6,26,.34)!important;
+}
+html[data-theme="day"] body header#hdr#hdr:not(:root)[data-subj="ct"]::before{
+  inset:0 8px 4px 8px!important;
+  background-image:url("cush-seam-sub.png"),radial-gradient(124% 118% at 36% 16%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.22) 40%,rgba(255,255,255,0) 66%),radial-gradient(128% 120% at 64% 104%,rgba(18,6,28,.58) 0%,rgba(18,6,28,.22) 42%,rgba(18,6,28,0) 74%),url("bat-row-ct.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,normal!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.52),inset 20px 0 26px -20px rgba(16,6,26,.42),inset -20px 0 26px -20px rgba(16,6,26,.42),inset 0 -10px 0 rgba(16,6,26,.22),inset 0 -26px 20px -16px rgba(16,6,26,.34)!important;
+}
+html[data-theme="day"] body header#hdr#hdr:not(:root)[data-subj="bio"]::before{
+  inset:0 8px 4px 8px!important;
+  background-image:url("cush-seam-sub.png"),radial-gradient(124% 118% at 36% 16%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.22) 40%,rgba(255,255,255,0) 66%),radial-gradient(128% 120% at 64% 104%,rgba(18,6,28,.58) 0%,rgba(18,6,28,.22) 42%,rgba(18,6,28,0) 74%),url("bat-row-bio.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,normal!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.52),inset 20px 0 26px -20px rgba(16,6,26,.42),inset -20px 0 26px -20px rgba(16,6,26,.42),inset 0 -10px 0 rgba(16,6,26,.22),inset 0 -26px 20px -16px rgba(16,6,26,.34)!important;
+}
+html[data-theme="day"] body header#hdr#hdr:not(:root)[data-subj="np"]::before{
+  inset:0 8px 4px 8px!important;
+  background-image:url("cush-seam-sub.png"),radial-gradient(124% 118% at 36% 16%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.22) 40%,rgba(255,255,255,0) 66%),radial-gradient(128% 120% at 64% 104%,rgba(18,6,28,.58) 0%,rgba(18,6,28,.22) 42%,rgba(18,6,28,0) 74%),url("bat-row-np.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,normal!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.52),inset 20px 0 26px -20px rgba(16,6,26,.42),inset -20px 0 26px -20px rgba(16,6,26,.42),inset 0 -10px 0 rgba(16,6,26,.22),inset 0 -26px 20px -16px rgba(16,6,26,.34)!important;
+}
+html[data-theme="day"] body header#hdr#hdr:not(:root)[data-subj="photo"]::before{
+  inset:0 8px 4px 8px!important;
+  background-image:url("cush-seam-sub.png"),radial-gradient(124% 118% at 36% 16%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.22) 40%,rgba(255,255,255,0) 66%),radial-gradient(128% 120% at 64% 104%,rgba(18,6,28,.58) 0%,rgba(18,6,28,.22) 42%,rgba(18,6,28,0) 74%),url("bat-row-photo.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,normal!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.52),inset 20px 0 26px -20px rgba(16,6,26,.42),inset -20px 0 26px -20px rgba(16,6,26,.42),inset 0 -10px 0 rgba(16,6,26,.22),inset 0 -26px 20px -16px rgba(16,6,26,.34)!important;
+}
+html[data-theme="day"] body header#hdr#hdr:not(:root)[data-subj="tech"]::before{
+  inset:0 8px 4px 8px!important;
+  background-image:url("cush-seam-sub.png"),radial-gradient(124% 118% at 36% 16%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.22) 40%,rgba(255,255,255,0) 66%),radial-gradient(128% 120% at 64% 104%,rgba(18,6,28,.58) 0%,rgba(18,6,28,.22) 42%,rgba(18,6,28,0) 74%),url("bat-row-tech.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,normal!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.52),inset 20px 0 26px -20px rgba(16,6,26,.42),inset -20px 0 26px -20px rgba(16,6,26,.42),inset 0 -10px 0 rgba(16,6,26,.22),inset 0 -26px 20px -16px rgba(16,6,26,.34)!important;
+}
+html[data-theme="day"] body header#hdr#hdr:not(:root)[data-subj="mri"]::before{
+  inset:0 8px 4px 8px!important;
+  background-image:url("cush-seam-sub.png"),radial-gradient(124% 118% at 36% 16%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.22) 40%,rgba(255,255,255,0) 66%),radial-gradient(128% 120% at 64% 104%,rgba(18,6,28,.58) 0%,rgba(18,6,28,.22) 42%,rgba(18,6,28,0) 74%),url("bat-row-mri.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,normal!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.52),inset 20px 0 26px -20px rgba(16,6,26,.42),inset -20px 0 26px -20px rgba(16,6,26,.42),inset 0 -10px 0 rgba(16,6,26,.22),inset 0 -26px 20px -16px rgba(16,6,26,.34)!important;
+}
+html[data-theme="day"] body header#hdr#hdr:not(:root)[data-subj="inst"]::before{
+  inset:0 8px 4px 8px!important;
+  background-image:url("cush-seam-sub.png"),radial-gradient(124% 118% at 36% 16%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.22) 40%,rgba(255,255,255,0) 66%),radial-gradient(128% 120% at 64% 104%,rgba(18,6,28,.58) 0%,rgba(18,6,28,.22) 42%,rgba(18,6,28,0) 74%),url("bat-row-inst.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,normal!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.52),inset 20px 0 26px -20px rgba(16,6,26,.42),inset -20px 0 26px -20px rgba(16,6,26,.42),inset 0 -10px 0 rgba(16,6,26,.22),inset 0 -26px 20px -16px rgba(16,6,26,.34)!important;
+}
+html[data-theme="night"] body header#hdr#hdr:not(:root):not([data-subj])::before{
+  inset:0 8px 4px 8px!important;
+  background-image:url("cush-seam-home.png"),radial-gradient(124% 118% at 36% 16%,rgba(255,255,255,.36) 0%,rgba(255,255,255,.13) 40%,rgba(255,255,255,0) 66%),radial-gradient(128% 120% at 64% 104%,rgba(0,0,0,.70) 0%,rgba(0,0,0,.28) 42%,rgba(0,0,0,0) 74%),url("bat-row-bio.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.30),inset 20px 0 26px -20px rgba(0,0,0,.62),inset -20px 0 26px -20px rgba(0,0,0,.62),inset 0 -10px 0 rgba(0,0,0,.40),inset 0 -26px 20px -16px rgba(0,0,0,.52)!important;
+}
+html[data-theme="night"] body header#hdr#hdr:not(:root)[data-subj="ct"]::before{
+  inset:0 8px 4px 8px!important;
+  background-image:url("cush-seam-sub.png"),radial-gradient(124% 118% at 36% 16%,rgba(255,255,255,.36) 0%,rgba(255,255,255,.13) 40%,rgba(255,255,255,0) 66%),radial-gradient(128% 120% at 64% 104%,rgba(0,0,0,.70) 0%,rgba(0,0,0,.28) 42%,rgba(0,0,0,0) 74%),url("bat-row-ct.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.30),inset 20px 0 26px -20px rgba(0,0,0,.62),inset -20px 0 26px -20px rgba(0,0,0,.62),inset 0 -10px 0 rgba(0,0,0,.40),inset 0 -26px 20px -16px rgba(0,0,0,.52)!important;
+}
+html[data-theme="night"] body header#hdr#hdr:not(:root)[data-subj="bio"]::before{
+  inset:0 8px 4px 8px!important;
+  background-image:url("cush-seam-sub.png"),radial-gradient(124% 118% at 36% 16%,rgba(255,255,255,.36) 0%,rgba(255,255,255,.13) 40%,rgba(255,255,255,0) 66%),radial-gradient(128% 120% at 64% 104%,rgba(0,0,0,.70) 0%,rgba(0,0,0,.28) 42%,rgba(0,0,0,0) 74%),url("bat-row-bio.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.30),inset 20px 0 26px -20px rgba(0,0,0,.62),inset -20px 0 26px -20px rgba(0,0,0,.62),inset 0 -10px 0 rgba(0,0,0,.40),inset 0 -26px 20px -16px rgba(0,0,0,.52)!important;
+}
+html[data-theme="night"] body header#hdr#hdr:not(:root)[data-subj="np"]::before{
+  inset:0 8px 4px 8px!important;
+  background-image:url("cush-seam-sub.png"),radial-gradient(124% 118% at 36% 16%,rgba(255,255,255,.36) 0%,rgba(255,255,255,.13) 40%,rgba(255,255,255,0) 66%),radial-gradient(128% 120% at 64% 104%,rgba(0,0,0,.70) 0%,rgba(0,0,0,.28) 42%,rgba(0,0,0,0) 74%),url("bat-row-np.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.30),inset 20px 0 26px -20px rgba(0,0,0,.62),inset -20px 0 26px -20px rgba(0,0,0,.62),inset 0 -10px 0 rgba(0,0,0,.40),inset 0 -26px 20px -16px rgba(0,0,0,.52)!important;
+}
+html[data-theme="night"] body header#hdr#hdr:not(:root)[data-subj="photo"]::before{
+  inset:0 8px 4px 8px!important;
+  background-image:url("cush-seam-sub.png"),radial-gradient(124% 118% at 36% 16%,rgba(255,255,255,.36) 0%,rgba(255,255,255,.13) 40%,rgba(255,255,255,0) 66%),radial-gradient(128% 120% at 64% 104%,rgba(0,0,0,.70) 0%,rgba(0,0,0,.28) 42%,rgba(0,0,0,0) 74%),url("bat-row-photo.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.30),inset 20px 0 26px -20px rgba(0,0,0,.62),inset -20px 0 26px -20px rgba(0,0,0,.62),inset 0 -10px 0 rgba(0,0,0,.40),inset 0 -26px 20px -16px rgba(0,0,0,.52)!important;
+}
+html[data-theme="night"] body header#hdr#hdr:not(:root)[data-subj="tech"]::before{
+  inset:0 8px 4px 8px!important;
+  background-image:url("cush-seam-sub.png"),radial-gradient(124% 118% at 36% 16%,rgba(255,255,255,.36) 0%,rgba(255,255,255,.13) 40%,rgba(255,255,255,0) 66%),radial-gradient(128% 120% at 64% 104%,rgba(0,0,0,.70) 0%,rgba(0,0,0,.28) 42%,rgba(0,0,0,0) 74%),url("bat-row-tech.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.30),inset 20px 0 26px -20px rgba(0,0,0,.62),inset -20px 0 26px -20px rgba(0,0,0,.62),inset 0 -10px 0 rgba(0,0,0,.40),inset 0 -26px 20px -16px rgba(0,0,0,.52)!important;
+}
+html[data-theme="night"] body header#hdr#hdr:not(:root)[data-subj="mri"]::before{
+  inset:0 8px 4px 8px!important;
+  background-image:url("cush-seam-sub.png"),radial-gradient(124% 118% at 36% 16%,rgba(255,255,255,.36) 0%,rgba(255,255,255,.13) 40%,rgba(255,255,255,0) 66%),radial-gradient(128% 120% at 64% 104%,rgba(0,0,0,.70) 0%,rgba(0,0,0,.28) 42%,rgba(0,0,0,0) 74%),url("bat-row-mri.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.30),inset 20px 0 26px -20px rgba(0,0,0,.62),inset -20px 0 26px -20px rgba(0,0,0,.62),inset 0 -10px 0 rgba(0,0,0,.40),inset 0 -26px 20px -16px rgba(0,0,0,.52)!important;
+}
+html[data-theme="night"] body header#hdr#hdr:not(:root)[data-subj="inst"]::before{
+  inset:0 8px 4px 8px!important;
+  background-image:url("cush-seam-sub.png"),radial-gradient(124% 118% at 36% 16%,rgba(255,255,255,.36) 0%,rgba(255,255,255,.13) 40%,rgba(255,255,255,0) 66%),radial-gradient(128% 120% at 64% 104%,rgba(0,0,0,.70) 0%,rgba(0,0,0,.28) 42%,rgba(0,0,0,0) 74%),url("bat-row-inst.png")!important;
+  background-size:100% 100%,100% 100%,100% 100%,cover!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-position:center!important;
+  background-blend-mode:normal,soft-light,soft-light,soft-light!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.30),inset 20px 0 26px -20px rgba(0,0,0,.62),inset -20px 0 26px -20px rgba(0,0,0,.62),inset 0 -10px 0 rgba(0,0,0,.40),inset 0 -26px 20px -16px rgba(0,0,0,.52)!important;
+}
+/* the contact shadow, in three layers: a tight one at the edge, a mid one, a wide one for weight */
+html body header#hdr#hdr:not(:root)::after{
+  inset:2px 12px -10px 12px!important;border-radius:34px!important;
+  background:rgba(24,12,36,.46)!important;filter:blur(10px)!important;
+  box-shadow:0 2px 3px rgba(24,12,36,.30),0 9px 16px rgba(24,12,36,.26),0 20px 30px rgba(24,12,36,.18)!important;
+}
+html[data-theme="night"] body header#hdr#hdr:not(:root)::after{
+  background:rgba(0,0,0,.60)!important;
+  box-shadow:0 2px 3px rgba(0,0,0,.42),0 9px 18px rgba(0,0,0,.34),0 22px 34px rgba(0,0,0,.22)!important;
+}
