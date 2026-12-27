@@ -210,7 +210,8 @@ for (const it of ITEMS) {
       if (q.y > y1) y1 = q.y;
     }
     res.push({f: it.file, s: it.sec, i: i, t: (t.textContent || '').trim().slice(0, 60),
-              x0: x0, x1: x1, y0: y0, y1: y1, w: vb.width, h: vb.height});
+              x0: x0, x1: x1, y0: y0, y1: y1,
+              vx: vb.x, vy: vb.y, w: vb.width, h: vb.height});
   }
 }
 document.getElementById('out').textContent = JSON.stringify(res);
@@ -247,6 +248,34 @@ def clip_key(row):
     return 'clip %s :: %s' % (row['s'], row['t'])
 
 
+def clip_verdict(b):
+    """R6's decision for one measured label: the sides it leaves, empty when it is inside.
+
+    The box a label has to stay inside is the viewBox it was written against, and that box
+    does not always start at zero. A label layer that carries a margin is written
+    viewBox="-215 -10 982 531", and a callout at x = -209 is comfortably inside it. R6
+    compared against a box assumed to start at (0, 0), so it refused every margin label -
+    which is now the standard mechanism on two cards - and reported "209 left of the plate"
+    for a label that was not outside anything. min-x and min-y are read from the SVG in the
+    measuring page (vx, vy) and carried here, so the comparison is against the real box.
+    A label outside a negative-origin viewBox is still refused.
+    """
+    vx = float(b.get('vx') or 0.0)
+    vy = float(b.get('vy') or 0.0)
+    left, top = vx, vy
+    right, bottom = vx + b['w'], vy + b['h']
+    side = []
+    if b['x0'] < left - 0.5:
+        side.append('%.0f left of the plate' % (left - b['x0']))
+    if b['x1'] > right + 0.5:
+        side.append('%.0f past the right edge' % (b['x1'] - right))
+    if b['y0'] < top - 0.5:
+        side.append('%.0f above the top' % (top - b['y0']))
+    if b['y1'] > bottom + 0.5:
+        side.append('%.0f below the bottom' % (b['y1'] - bottom))
+    return side
+
+
 def check_clips():
     """R6. Returns (failures, measured_count, note)."""
     items = lecture_svgs()
@@ -255,17 +284,8 @@ def check_clips():
         return None, 0, 'no browser on this machine'
     fails = []
     for b in boxes:
-        if (b['x0'] < -0.5 or b['x1'] > b['w'] + 0.5
-                or b['y0'] < -0.5 or b['y1'] > b['h'] + 0.5):
-            side = []
-            if b['x0'] < -0.5:
-                side.append('%.0f left of the plate' % -b['x0'])
-            if b['x1'] > b['w'] + 0.5:
-                side.append('%.0f past the right edge' % (b['x1'] - b['w']))
-            if b['y0'] < -0.5:
-                side.append('%.0f above the top' % -b['y0'])
-            if b['y1'] > b['h'] + 0.5:
-                side.append('%.0f below the bottom' % (b['y1'] - b['h']))
+        side = clip_verdict(b)
+        if side:
             fails.append(({'row': '%s %s' % (b['f'].replace('.js', ''), b['s']),
                            's': b['s'], 't': b['t'], 'f': b['f'],
                            'id': clip_key(b)},
