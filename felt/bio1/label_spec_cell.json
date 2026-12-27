@@ -1,0 +1,362 @@
+{
+ "plate": "felt_bio1_cell.webp",
+ "source": "felt_bio1_cell (regenerated to the slide)",
+ "source_px": [
+  1104,
+  1024
+ ],
+ "provenance": {
+  "deck": "bio-01",
+  "card": "section 5, Cellular and tissue-system levels",
+  "slide": "15 (PDF page 14)",
+  "generated": "2026-12-27",
+  "model": "image create, smart"
+ },
+ "form": "direct labels. Each word sits in the card margin beside the plate and its own leader runs to the structure it names. No numbered discs and no legend: feltlabels.js implements direct labels only, and a legend would be painted as if its strings were plate labels.",
+ "coordinates": {
+  "units": "layer units",
+  "viewBox": [
+   -215,
+   -10,
+   982,
+   531
+  ],
+  "plate_box": [
+   0,
+   -10,
+   552,
+   521
+  ],
+  "margin_units": 215,
+  "label_inset_units": 6,
+  "size_units": 15.48,
+  "size_px_at_390": 10,
+  "why": "the layer is 982 units wide and the plate is 552 of them, centred, so there are 215 units of margin on each side. The card draws the plate at 56.2% of the box with a 21.9% left margin, which is that same 552/215 split. These are the coordinates the hand-written layer in lec/bio-01.js draws, so this spec and the drawing agree to the unit.",
+  "measured": "at 390 the eleven labels render at 10px (15.48 units at the layer's scale); none is below the 10px floor in lec/manifest.js rule 7"
+ },
+ "ink": {
+  "colour": {
+   "day": "#33312E",
+   "night": "#f0e8dc"
+  },
+  "same_in_both_themes": false,
+  "shadow": "none",
+  "why": "these labels sit on the card, not on the plate, and the card changes with the theme, so the ink follows the theme here. The chart plate is the opposite case: its labels sit on light felt panels and take dark ink in both themes."
+ },
+ "labels": [
+  {
+   "text": "Smooth endoplasmic reticulum",
+   "lines": [
+    "Smooth",
+    "endoplasmic",
+    "reticulum"
+   ],
+   "side": "left margin",
+   "x": -209.0,
+   "y": 80.0,
+   "size": 15.48,
+   "weight": 600,
+   "align": "start",
+   "leader": [
+    [
+     -8.0,
+     80.0
+    ],
+    [
+     65.5,
+     139.7
+    ],
+    [
+     139.0,
+     199.4
+    ]
+   ]
+  },
+  {
+   "text": "Mitochondrion",
+   "lines": [
+    "Mitochondrion"
+   ],
+   "side": "left margin",
+   "x": -209.0,
+   "y": 210.0,
+   "size": 15.48,
+   "weight": 600,
+   "align": "start",
+   "leader": [
+    [
+     -8.0,
+     210.0
+    ],
+    [
+     76.9,
+     246.4
+    ],
+    [
+     161.8,
+     282.9
+    ]
+   ]
+  },
+  {
+   "text": "Cytoplasm",
+   "lines": [
+    "Cytoplasm"
+   ],
+   "side": "left margin",
+   "x": -209.0,
+   "y": 262.0,
+   "size": 15.48,
+   "weight": 600,
+   "align": "start",
+   "leader": [
+    [
+     -8.0,
+     262.0
+    ],
+    [
+     134.0,
+     268.5
+    ],
+    [
+     276.0,
+     275.0
+    ]
+   ]
+  },
+  {
+   "text": "Lysosome",
+   "lines": [
+    "Lysosome"
+   ],
+   "side": "left margin",
+   "x": -209.0,
+   "y": 400.0,
+   "size": 15.48,
+   "weight": 600,
+   "align": "start",
+   "leader": [
+    [
+     -8.0,
+     400.0
+    ],
+    [
+     89.0,
+     378.0
+    ],
+    [
+     186.0,
+     356.0
+    ]
+   ]
+  },
+  {
+   "text": "Centrioles",
+   "lines": [
+    "Centrioles"
+   ],
+   "side": "left margin",
+   "x": -209.0,
+   "y": 452.0,
+   "size": 15.48,
+   "weight": 600,
+   "align": "start",
+   "leader": [
+    [
+     -8.0,
+     452.0
+    ],
+    [
+     145.0,
+     403.5
+    ],
+    [
+     298.0,
+     355.0
+    ]
+   ]
+  },
+  {
+   "text": "Nucleolus",
+   "lines": [
+    "Nucleolus"
+   ],
+   "side": "right margin",
+   "x": 558.0,
+   "y": 70.0,
+   "size": 15.48,
+   "weight": 600,
+   "align": "start",
+   "leader": [
+    [
+     558.0,
+     70.0
+    ],
+    [
+     417.0,
+     112.0
+    ],
+    [
+     276.0,
+     154.0
+    ]
+   ]
+  },
+  {
+   "text": "Nucleus",
+   "lines": [
+    "Nucleus"
+   ],
+   "side": "right margin",
+   "x": 558.0,
+   "y": 140.0,
+   "size": 15.48,
+   "weight": 600,
+   "align": "start",
+   "leader": [
+    [
+     558.0,
+     140.0
+    ],
+    [
+     449.0,
+     185.0
+    ],
+    [
+     340.0,
+     230.0
+    ]
+   ]
+  },
+  {
+   "text": "Rough endoplasmic reticulum",
+   "lines": [
+    "Rough",
+    "endoplasmic",
+    "reticulum"
+   ],
+   "side": "right margin",
+   "x": 558.0,
+   "y": 205.0,
+   "size": 15.48,
+   "weight": 600,
+   "align": "start",
+   "leader": [
+    [
+     558.0,
+     205.0
+    ],
+    [
+     473.8,
+     204.1
+    ],
+    [
+     389.5,
+     203.2
+    ]
+   ]
+  },
+  {
+   "text": "Cell membrane",
+   "lines": [
+    "Cell",
+    "membrane"
+   ],
+   "side": "right margin",
+   "x": 558.0,
+   "y": 330.0,
+   "size": 15.48,
+   "weight": 600,
+   "align": "start",
+   "leader": [
+    [
+     558.0,
+     330.0
+    ],
+    [
+     526.9,
+     336.8
+    ],
+    [
+     495.7,
+     343.6
+    ]
+   ]
+  },
+  {
+   "text": "Golgi apparatus",
+   "lines": [
+    "Golgi",
+    "apparatus"
+   ],
+   "side": "right margin",
+   "x": 558.0,
+   "y": 425.0,
+   "size": 15.48,
+   "weight": 600,
+   "align": "start",
+   "leader": [
+    [
+     558.0,
+     425.0
+    ],
+    [
+     481.3,
+     372.9
+    ],
+    [
+     404.6,
+     320.8
+    ]
+   ]
+  },
+  {
+   "text": "Ribosomes",
+   "lines": [
+    "Ribosomes"
+   ],
+   "side": "right margin",
+   "x": 558.0,
+   "y": 515.0,
+   "size": 15.48,
+   "weight": 600,
+   "align": "start",
+   "leader": [
+    [
+     558.0,
+     515.0
+    ],
+    [
+     455.0,
+     452.0
+    ],
+    [
+     352.0,
+     389.0
+    ]
+   ]
+  }
+ ],
+ "open_facts": [],
+ "page_facts_applied": [
+  "two mitochondria, blue capsules with yellow cristae, upper left and lower left",
+  "centrioles: two yellow crossed cylinders at top centre, no centrosome body, page phrase kept as the label",
+  "vacuole green open bowl and lysosome red open bowl, both cut through",
+  "smooth ER the largest organelle, broad pink fan at the centre; Golgi small yellow stack lower right"
+ ],
+ "conflict": "the correction spec described the smooth ER as a separate tubular mass to the left of the nucleus; the page read at 260 dpi shows it as the large pink fan at the centre. Followed the page. Spec needs the same edit.",
+ "night_check": {
+  "cytoplasm_median": [
+   167,
+   157,
+   172
+  ],
+  "contrast_vs_night_card": 6.92,
+  "rim_median": [
+   121,
+   98,
+   134
+  ],
+  "verdict": "read at 1:1 on the dark card: the cytoplasm is a mid mauve, not a bright cream, at 6.92:1 to the card, and the darker stitched rim gives the body a defined edge. It reads as a cell, not as a pale circle."
+ }
+}

@@ -9,7 +9,7 @@
  },
  "app-core.js": {
   "v": "55",
-  "sha256": "3fbd413bdbaee27c871d949f15311c9bed9876a5b0f9542ec18747d56db63708"
+  "sha256": "d06626d1570c85a8efe013e8a9249ecac81a0ea69e0cca9e6b360fe5598c847f"
  },
  "app-features.js": {
   "v": "19",
@@ -42,6 +42,10 @@
  "extra.js": {
   "v": "78",
   "sha256": "6e52c2f7d6d007f8dd0072e10c113e5ebc308218fa448b65b4bd2d032c763d81"
+ },
+ "feltlabels.js": {
+  "v": "2",
+  "sha256": "13e30db182850b1b16f3997182072e67de318a9abca3a1f35b1b9d865914f6fe"
  },
  "fig-photo-1.js": {
   "v": "1",
@@ -112,8 +116,8 @@
   "sha256": "7c3cb4d953e82cd2f708028b8aeccbb53262b13e3519e60fa4c4d4173322df72"
  },
  "tables.js": {
-  "v": "14",
-  "sha256": "f134009933913222ff2df0a64c49a754ddbd64117593b8cd52cd0220a3c66a0a"
+  "v": "15",
+  "sha256": "21dde6da84c229a15b86e698ba4d44095f1867a90b738dfbd2909451e9a304de"
  },
  "tap.js": {
   "v": "1",
@@ -124,7 +128,7 @@
   "sha256": "b7dae3f65399e2d22956bdb1b46daa55b9a032b84b2b2b50b8b5e3368b8f36fe"
  },
  "tapfig.js": {
-  "v": "10",
-  "sha256": "32b25e0036dcd44d53e8ba2447e0adc5f305a61ea4b57f8aafd8a8ab296283d5"
+  "v": "11",
+  "sha256": "826ef39189e6fc681aeb8bcf54b125a63404ca07a727d0a943be52175073843a"
  }
 }

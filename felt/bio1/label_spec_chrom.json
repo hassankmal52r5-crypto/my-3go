@@ -1,0 +1,136 @@
+{
+ "plate": "felt_bio1_chrom.webp",
+ "source": "felt_bio1_chrom (regenerated to the slide)",
+ "source_px": [
+  1064,
+  1418
+ ],
+ "provenance": {
+  "deck": "bio-01",
+  "card": "section 10, Chromosomes",
+  "slide": "21 (PDF page 20)",
+  "generated": "2026-12-27",
+  "model": "image edit, smart"
+ },
+ "ink": {
+  "colour": {
+   "night": "#f0e8dc",
+   "day": "#1f2937"
+  },
+  "same_in_both_themes": false,
+  "shadow": "none",
+  "why": "these four labels and the two scale texts sit on the card, not on wool, and the card does change with the theme, so the ink follows the theme here. The chart plate is the opposite case: its labels sit on light felt panels, so they take dark ink in both themes."
+ },
+ "note": "Four labels, the slide words. No Sister, no (p), no (q). 0.2-20um twice: a length bracket down the left side and a bracket under the long arm.",
+ "labels": [
+  {
+   "text": "Chromatid",
+   "x": 16,
+   "y": 47,
+   "size": 10,
+   "weight": 600,
+   "align": "center",
+   "leader": [
+    [
+     24,
+     47
+    ],
+    [
+     40,
+     45
+    ]
+   ]
+  },
+  {
+   "text": "Centromere",
+   "x": 64,
+   "y": 3.0,
+   "size": 10,
+   "weight": 600,
+   "align": "center",
+   "leader": [
+    [
+     64,
+     5.5
+    ],
+    [
+     64,
+     26
+    ]
+   ],
+   "note": "measured: the corridor between the upper arms is 52-79% wide at y 4% and narrows to 62-69% by y 20%; below y 27% the arms close. A 62px label cannot sit in the gap, so it goes above the figure with a leader down the corridor to the top of the centromere."
+  },
+  {
+   "text": "Short arm",
+   "x": 16,
+   "y": 14,
+   "size": 10,
+   "weight": 600,
+   "align": "center",
+   "leader": [
+    [
+     24,
+     14
+    ],
+    [
+     40,
+     11
+    ]
+   ]
+  },
+  {
+   "text": "Long arm",
+   "x": 16,
+   "y": 80,
+   "size": 10,
+   "weight": 600,
+   "align": "center",
+   "leader": [
+    [
+     24,
+     80
+    ],
+    [
+     40,
+     81
+    ]
+   ]
+  },
+  {
+   "text": "0.2-20\u00b5m",
+   "x": 13,
+   "y": 3.2,
+   "size": 10,
+   "weight": 600,
+   "align": "center",
+   "bracket": "left"
+  }
+ ],
+ "brackets": [
+  {
+   "id": "left",
+   "path": [
+    [
+     30,
+     6
+    ],
+    [
+     30,
+     93
+    ]
+   ],
+   "caps": true
+  }
+ ],
+ "counts": {
+  "labels": 5,
+  "words": 4,
+  "scale": 1
+ },
+ "scale": {
+  "one_measurement": true,
+  "left_bracket": "0.2-20um, the chromosome length, top of the short arm to bottom of the long arm, text beside it",
+  "removed": "the horizontal bracket under the long arm. On page 20 that bracket carries no number: it points at a chromatid and the page ties it to callout 1 (Chromatid). We label Chromatid directly with a leader, so the bracket added nothing and its number was ours, not the page.",
+  "source": "page 20 read at 220 dpi by main; the earlier correction-spec line saying the scale appears twice came from the plate, not the page"
+ }
+}
