@@ -6133,6 +6133,22 @@ html[data-theme="night"] #vfull img.figphoto{
   box-shadow:0 0 0 1px rgba(178,160,240,.10),0 14px 28px -16px rgba(0,0,0,.85)!important;
 }
 </style>
+
+<style id="sticky-tabs">
+/* 1.8.38 - the subject tab row stays at the top while a lecture scrolls. Same icons, same order,
+   same colours, same size: it pins, nothing else changes. It keeps its own space in the page, so
+   the cards never start under it and the last card is still reachable. */
+#tabstrip{position:sticky!important;top:0!important;z-index:60!important;
+ background-color:#f4ecdc!important;background-image:none!important;
+ box-shadow:0 10px 16px -12px rgba(58,44,26,.55)!important}
+html[data-theme="night"] #tabstrip{background-color:#191532!important;
+ box-shadow:0 10px 16px -12px rgba(0,0,0,.80)!important}
+/* a generated drawing's plate is a rule, not the picture: .fighot is the wrapper that still
+   carried a pale ground on three panels. Photographs match neither selector and keep theirs. */
+html:root:root body #app#app .fighot:has(img.figwhite),
+html:root:root body #app#app .fighot:has(img[data-f^="felt_"]){background:transparent!important;
+ background-image:none!important;box-shadow:none!important;border:0!important}
+</style>
 </body>
 </html>
 
