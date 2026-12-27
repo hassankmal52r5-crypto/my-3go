@@ -20,20 +20,9 @@
    a row do not build a haze band between them.
    ============================================================ */
 
-html:root:root body #app #tabstrip,
-html:root:root body #app .tabs#tabstrip{
-  position:static!important;
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  box-shadow:none!important;
-  border:0!important;
-  outline:0!important;
-  border-radius:0!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-}
-
+/* 1.8.41 - the strip floats now (sticky-tabs in index.html owns its surface), so the flattening
+   block that used to switch the backing off is gone: it was the rule that beat the pin. The beads
+   keep their own lift, and the row no longer paints the band felt-tabstrip.css drew behind it. */
 html:root:root body #app #tabstrip::before,
 html:root:root body #app #tabstrip::after{
   content:none!important;
