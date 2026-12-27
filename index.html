@@ -6135,14 +6135,28 @@ html[data-theme="night"] #vfull img.figphoto{
 </style>
 
 <style id="sticky-tabs">
-/* 1.8.38 - the subject tab row stays at the top while a lecture scrolls. Same icons, same order,
-   same colours, same size: it pins, nothing else changes. It keeps its own space in the page, so
-   the cards never start under it and the last card is still reachable. */
-html:root:root body #app #tabstrip#tabstrip{position:sticky!important;top:0!important;z-index:60!important;
- background-color:#f4ecdc!important;background-image:none!important;
- box-shadow:0 10px 16px -12px rgba(58,44,26,.55)!important}
-html:root:root[data-theme="night"] body #app #tabstrip#tabstrip{background-color:#191532!important;
- box-shadow:0 10px 16px -12px rgba(0,0,0,.80)!important}
+/* 1.8.40 - the subject tab row floats above the cards while a lecture scrolls, and sits back in
+   its own place at the top. Same icons, same order, same colours, same size: it floats, that is
+   all. It keeps its space in the page, so it never covers the first line behind it. */
+html:root:root body #app #tabstrip#tabstrip{
+ position:sticky!important;
+ top:calc(env(safe-area-inset-top, 0px) + 10px)!important;
+ z-index:90!important;
+ margin:8px 10px 12px!important;
+ padding:5px!important;
+ border-radius:18px!important;
+ box-sizing:border-box!important;
+ background-color:#f2e9d6!important;
+ background-image:url("wool-surface.png?v=1")!important;
+ background-size:256px 256px!important;
+ background-repeat:repeat!important;
+ background-blend-mode:multiply!important;
+ box-shadow:0 1px 2px rgba(58,44,26,.18),0 8px 20px -10px rgba(58,44,26,.42),inset 0 1px 0 rgba(255,255,255,.55)!important}
+html:root:root[data-theme="night"] body #app #tabstrip#tabstrip{
+ background-color:#221b46!important;
+ background-image:url("wool-surface.png?v=1")!important;
+ background-blend-mode:soft-light!important;
+ box-shadow:0 1px 2px rgba(0,0,0,.45),0 10px 22px -10px rgba(0,0,0,.75),inset 0 1px 0 rgba(180,168,240,.18)!important}
 /* a generated drawing's plate is a rule, not the picture: .fighot is the wrapper that still
    carried a pale ground on three panels. Photographs match neither selector and keep theirs. */
 html:root:root body #app#app .fighot:has(img.figwhite),
