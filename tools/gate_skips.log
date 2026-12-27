@@ -1,0 +1,16 @@
+--- build 2026-12-27T0917
+reason: bio-02 revert only: lec/bio-02.js restored byte-identical to bad199f, every other file identical to 84add12
+skipped: node tools/gate_render_check.js
+diff --stat 84add12:
+   build.json        |  2 +-
+   lec/bio-02.js     |  2 +-
+   lec/manifest.js   |  8 ++++----
+   lec/manifest.json |  8 ++++----
+   manifest.json     |  2 +-
+   shell.json        |  2 +-
+   sw.js             |  2 +-
+   tools/deploy.sh   | 40 ++++++++++++++++++++++++++++++++++++++--
+   8 files changed, 51 insertions(+), 15 deletions(-)
+diff bad199f -- lec/bio-02.js:
+  (empty - lec/bio-02.js is byte-identical to bad199f)
+

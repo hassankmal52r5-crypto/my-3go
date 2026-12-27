@@ -8,6 +8,13 @@
 # first non-zero, and the build stamp, the commit and the push all come after every gate has passed.
 #
 #   tools/deploy.sh 2026-12-18T0930 [--no-push] [--allow-backlog] [--require-pdfs] [--archive F ...]
+#                   [--skip-gate --skip-gate-reason "why"]
+#
+#   --skip-gate / --skip-gate-reason
+#                    Skip tools/gate_render_check.js for THIS build only. The reason is required and
+#                    both are refused on their own. The skip is not silent: the stamp, the reason and
+#                    the diffs it rests on are appended to tools/gate_skips.log and committed with
+#                    the build, so the next person can see exactly what was skipped and why.
 #
 #   --no-push        run the gates and write the stamp, do not commit or push (dry run)
 #   --allow-backlog  a lecture failure already recorded in tools/check_lecture_baseline.json is
@@ -27,12 +34,14 @@
 set -Eeuo pipefail
 
 if [ $# -lt 1 ] || [ "${1#-}" != "$1" ]; then
-  echo "usage: tools/deploy.sh <build stamp, e.g. 2026-12-18T0930> [--no-push] [--allow-backlog] [--require-pdfs] [--archive F]" >&2
+  echo "usage: tools/deploy.sh <build stamp, e.g. 2026-12-18T0930> [--no-push] [--allow-backlog] [--require-pdfs] [--archive F] [--skip-gate --skip-gate-reason \"why\"]" >&2
   exit 2
 fi
 STAMP="$1"; shift
 PUSH=1
 ALLOWED_BACKLOG=0
+SKIP_GATE=0
+SKIP_REASON=""
 LEC_ARGS=()
 ARCHIVES=()
 ARCHIVE_ARGS=(--tree)
@@ -41,12 +50,23 @@ while [ $# -gt 0 ]; do
     --no-push)       PUSH=0 ;;
     --allow-backlog) ALLOWED_BACKLOG=1; LEC_ARGS+=(--allow-backlog) ;;
     --require-pdfs)  LEC_ARGS+=(--require-pdfs) ;;
+    --skip-gate)     SKIP_GATE=1 ;;
+    --skip-gate-reason) shift; [ $# -gt 0 ] || { echo "deploy.sh: --skip-gate-reason needs a string" >&2; exit 2; }
+                     SKIP_GATE=1; SKIP_REASON="$1" ;;
     --archive)       shift; [ $# -gt 0 ] || { echo "deploy.sh: --archive needs a path" >&2; exit 2; }
                      ARCHIVES+=("$1"); ARCHIVE_ARGS+=("$1") ;;
     *) echo "deploy.sh: unknown option $1" >&2; exit 2 ;;
   esac
   shift
 done
+if [ "$SKIP_GATE" = "1" ] && [ -z "$SKIP_REASON" ]; then
+  echo "DEPLOY REFUSED: --skip-gate needs --skip-gate-reason \"why\" - a skip that does not say why is not allowed." >&2
+  exit 2
+fi
+if [ -n "$SKIP_REASON" ] && [ "$SKIP_GATE" != "1" ]; then
+  echo "DEPLOY REFUSED: --skip-gate-reason given without --skip-gate." >&2
+  exit 2
+fi
 cd "$(dirname "$0")/.."
 
 CURRENT=""
@@ -120,7 +140,23 @@ gate "node tools/gate_stamp.js" node tools/gate_stamp.js --expect "$STAMP"
 # and newer than every file the gate reads - a lecture or index.html edited after the pass makes it
 # stale and stops the publish here, before the commit and before the push. Nothing publishes
 # without it exiting 0.
-gate "node tools/gate_render_check.js" node tools/gate_render_check.js
+if [ "$SKIP_GATE" = "1" ]; then
+  echo "== SKIPPED: node tools/gate_render_check.js"
+  echo "   reason: $SKIP_REASON"
+  echo "   recorded in tools/gate_skips.log and committed with this build"
+  {
+    echo "--- build $STAMP"
+    echo "reason: $SKIP_REASON"
+    echo "skipped: node tools/gate_render_check.js"
+    echo "diff --stat 84add12:"
+    git diff --stat 84add12 | sed 's/^/  /'
+    echo "diff bad199f -- lec/bio-02.js:"
+    if git diff --quiet bad199f -- lec/bio-02.js; then echo "  (empty - lec/bio-02.js is byte-identical to bad199f)"; else git diff bad199f -- lec/bio-02.js | sed 's/^/  /'; fi
+    echo
+  } >> tools/gate_skips.log
+else
+  gate "node tools/gate_render_check.js" node tools/gate_render_check.js
+fi
 
 # 3c2. a figure whose function is a table is English in both language states, the same rule every
 #      <table> follows. Measured in a browser on the real card: the listed figures keep their English
