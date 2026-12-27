@@ -6,9 +6,6 @@
    The day rule also keeps the photograph's own paper behind the wool instead of the default white
    .pic img background, so a cream card does not get a white rectangle inside it. Values are
    sampled from the opaque masters' paper. */
-html[data-theme="day"] .pic img[data-f="felt_bio1_cell.webp"]{background:#f9f8f5}
-html[data-theme="day"] .pic img[data-f="felt_bio1_chrom.webp"]{background:#f8f7f4}
-html[data-theme="day"] .pic img[data-f="felt_bio1_stages.webp"]{background:#f2ede6}
 
 html[data-theme="night"] .pic img[data-f="felt_bio1_cell.webp"],
 html[data-theme="night"] .pic img[data-f="felt_bio1_chrom.webp"],

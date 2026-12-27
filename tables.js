@@ -601,6 +601,54 @@
      to tell "converted on purpose" from "missing". */
   window.TBLKEYS = window.TBLKEYS || {};
   for (var ks in TBL) for (var kq = 0; kq < TBL[ks].length; kq++) window.TBLKEYS[TBL[ks][kq].f] = 1;
+  /* The figure record decides where a section's figure comes from; when that figure is a slide this
+     file has typeset, the record asks for the table instead of the photograph. Exported so the one
+     decision can be read by the renderer without this file having to wrap anything. */
+  window.__tblCard = function (f) {
+    try {
+      for (var ks in TBL) {
+        var L = TBL[ks];
+        for (var i = 0; i < L.length; i++) if (L[i].f === f) return card(L[i]);
+      }
+    } catch (e) {}
+    return "";
+  };
+  /* The figure record decides where a section's figure comes from; when that figure is a slide this
+     file has typeset, the record asks for the table instead of the photograph. Exported so the one
+     decision can be read by the renderer without this file having to wrap anything. */
+  window.__tblCard = function (f) {
+    try {
+      for (var ks in TBL) {
+        var L = TBL[ks];
+        for (var i = 0; i < L.length; i++) if (L[i].f === f) return card(L[i]);
+      }
+    } catch (e) {}
+    return "";
+  };
+  /* The figure record decides where a section's figure comes from; when that figure is a slide this
+     file has typeset, the record asks for the table instead of the photograph. Exported so the one
+     decision can be read by the renderer without this file having to wrap anything. */
+  window.__tblCard = function (f) {
+    try {
+      for (var ks in TBL) {
+        var L = TBL[ks];
+        for (var i = 0; i < L.length; i++) if (L[i].f === f) return card(L[i]);
+      }
+    } catch (e) {}
+    return "";
+  };
+  /* The figure record decides where a section's figure comes from; when that figure is a slide this
+     file has typeset, the record asks for the table instead of the photograph. Exported so the one
+     decision can be read by the renderer without this file having to wrap anything. */
+  window.__tblCard = function (f) {
+    try {
+      for (var ks in TBL) {
+        var L = TBL[ks];
+        for (var i = 0; i < L.length; i++) if (L[i].f === f) return card(L[i]);
+      }
+    } catch (e) {}
+    return "";
+  };
 
   patch();
   setTimeout(patch, 0);

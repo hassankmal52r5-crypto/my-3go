@@ -1674,6 +1674,38 @@ window.TAPPARTS = {
    var h=o.apply(this,arguments); if(typeof h!=="string")h="";
    if(ownFigs(sid))return h;
    var all=byLec[sid]; if(!all||!all.length)return h;
+   try{
+    var pl=(typeof window.figurePlan==="function")?window.figurePlan(sid):null;
+    if(pl&&pl.length){
+     var allow={};pl.forEach(function(r){if(r.deck)allow[r.deck[0]]=1});
+     all=all.filter(function(k){return !!allow[k]});
+     if(!all.length)return h;
+    }
+   }catch(e){}
+   try{
+    var pl=(typeof window.figurePlan==="function")?window.figurePlan(sid):null;
+    if(pl&&pl.length){
+     var allow={};pl.forEach(function(r){if(r.deck)allow[r.deck[0]]=1});
+     all=all.filter(function(k){return !!allow[k]});
+     if(!all.length)return h;
+    }
+   }catch(e){}
+   try{
+    var pl=(typeof window.figurePlan==="function")?window.figurePlan(sid):null;
+    if(pl&&pl.length){
+     var allow={};pl.forEach(function(r){if(r.deck)allow[r.deck[0]]=1});
+     all=all.filter(function(k){return !!allow[k]});
+     if(!all.length)return h;
+    }
+   }catch(e){}
+   try{
+    var pl=(typeof window.figurePlan==="function")?window.figurePlan(sid):null;
+    if(pl&&pl.length){
+     var allow={};pl.forEach(function(r){if(r.deck)allow[r.deck[0]]=1});
+     all=all.filter(function(k){return !!allow[k]});
+     if(!all.length)return h;
+    }
+   }catch(e){}
    if(!i)seen[sid]={};
    seen[sid]=seen[sid]||{};
    (h.match(/data-f="([^"]+)"/g)||[]).forEach(function(x){seen[sid][x.slice(8,-1)]=1});
@@ -1696,6 +1728,50 @@ window.TAPPARTS = {
  function inject(lid){
   if(ownFigs(lid))return;
   var all=byLec[lid]; if(!all||!all.length)return;
+  /* The figure decision record owns placement. This pass may only add a photo the record actually
+     assigned to a section; a key it did not assign belongs nowhere, and adding it is how a photo
+     ended up on a card that already carried felt plates. */
+  try{
+   var pl=(typeof window.figurePlan==="function")?window.figurePlan(lid):null;
+   if(pl&&pl.length){
+    var allow={};pl.forEach(function(r){if(r.deck)allow[r.deck[0]]=1});
+    all=all.filter(function(k){return !!allow[k]});
+    if(!all.length)return;
+   }
+  }catch(e){}
+  /* The figure decision record owns placement. This pass may only add a photo the record actually
+     assigned to a section; a key the record did not assign belongs nowhere, and adding it is how a
+     photo ended up on a card that already carried felt plates. */
+  try{
+   var pl=(typeof window.figurePlan==="function")?window.figurePlan(lid):null;
+   if(pl&&pl.length){
+    var allow={};pl.forEach(function(r){if(r.deck)allow[r.deck[0]]=1});
+    all=all.filter(function(k){return !!allow[k]});
+    if(!all.length)return;
+   }
+  }catch(e){}
+  /* The figure decision record owns placement. This pass may only add a photo the record actually
+     assigned to a section; a key it did not assign belongs nowhere, and adding it is how a photo
+     ended up on a card that already carried felt plates. */
+  try{
+   var pl=(typeof window.figurePlan==="function")?window.figurePlan(lid):null;
+   if(pl&&pl.length){
+    var allow={};pl.forEach(function(r){if(r.deck)allow[r.deck[0]]=1});
+    all=all.filter(function(k){return !!allow[k]});
+    if(!all.length)return;
+   }
+  }catch(e){}
+  /* The figure decision record owns placement. This pass may only add a photo the record actually
+     assigned to a section; a key the record did not assign belongs nowhere, and adding it is how a
+     photo ended up on a card that already carried felt plates. */
+  try{
+   var pl=(typeof window.figurePlan==="function")?window.figurePlan(lid):null;
+   if(pl&&pl.length){
+    var allow={};pl.forEach(function(r){if(r.deck)allow[r.deck[0]]=1});
+    all=all.filter(function(k){return !!allow[k]});
+    if(!all.length)return;
+   }
+  }catch(e){}
   var app=document.getElementById("app"); if(!app)return;
   if(app.querySelector('[data-figfix="'+lid+'"]'))return;
   var secs=app.querySelectorAll('.sec'); if(!secs.length)return;

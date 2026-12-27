@@ -417,6 +417,15 @@ function figInk(){
     x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
     var d=x.getImageData(0,0,w,h).data,sum=0,n=0;
     for(var p=0;p<d.length;p+=4){sum+=(0.2126*d[p]+0.7152*d[p+1]+0.0722*d[p+2])/255;n++}
+    /* The panel is decided by the picture's own alpha, not by its colour. A plate with a transparent
+       field is meant to sit on the wool: it never gets a panel behind it and it is never inverted,
+       whatever its ink happens to average. A colour test guessed at this and got sixteen plates
+       wrong in five lectures, and a night invert of cream wool turned a plate navy. */
+    var a=document.createElement('canvas');a.width=a.height=24;
+    var ax=a.getContext('2d');ax.drawImage(im,0,0,24,24);
+    var ad=ax.getImageData(0,0,24,24).data,tr=0,tot=0;
+    for(var q=3;q<ad.length;q+=4){tot++;if(ad[q]<16)tr++}
+    if(tot&&tr/tot>0.02){im.setAttribute("data-alpha","1");im.classList.remove("figwhite");im.dataset.inkSeen="1";return}
     if(n&&sum/n>0.62)im.classList.add("figwhite");
    }catch(e){}
   }
@@ -451,8 +460,68 @@ window.toggleLang=toggleLang;
 function toggleTerm(el){ const n=el.nextElementSibling; n.style.display=n.style.display==="block"?"none":"block"; }
 window.toggleTerm=toggleTerm;
 
+/* ---- one figure decision per section, made once, before any block html is built ----
+   Two places used to decide where a section's figure lives - the block html and the deck map -
+   and they disagreed: a felt plate in one section switched the deck photos off for the whole
+   lecture, and a section whose plate was added later got a deck photo on top of it. The decision
+   is made here, from the lecture data and the deck map, and both readers consume it:
+     felt  - the section's blocks carry felt plates; the card draws them, no deck photo
+     own   - the section's blocks carry a figure of their own (inline image or svg); same
+     deck  - the section has no figure of its own; it draws the deck photo matched to its heading
+     none  - no figure anywhere; the section draws nothing
+   A deck key is claimed once, by heading, so one photo can never land on two cards. */
+const __figPlan={};
+function figurePlan(sid){
+ const d=DATA[sid]||{},secs=(d.sections||[]);
+ const deckAll=(window.PICS2&&window.PICS2[sid])||PICS[sid]||[];
+ /* The deck map can arrive after the first paint, so a plan built while it was still empty is not
+    cached: it is rebuilt the moment the map is there. */
+ if(__figPlan[sid]&&__figPlan[sid].__n===deckAll.length)return __figPlan[sid];
+ const plan=secs.map(function(){return {kind:"none",felt:[],own:false,deck:null}});
+ secs.forEach(function(sc,i){
+  (sc.blocks||[]).forEach(function(b){
+   const en=String(b&&b.en||"");
+   const re=/data-f=["']([^"']+)["']/g;let m;
+   while((m=re.exec(en))){ if(/^felt_/.test(m[1])){ if(plan[i].felt.indexOf(m[1])<0)plan[i].felt.push(m[1]); } else plan[i].own=true; }
+   if(/<svg[\s>]/i.test(en))plan[i].own=true;
+  });
+  if((sc.figs||[]).length)plan[i].own=true;
+ });
+ const deck=deckAll;
+ const used={};
+ deck.forEach(function(p){
+  if(!p||p.length<4||p[3]===undefined)return;
+  const h=String(p[3]).trim();
+  for(let i=0;i<secs.length;i++){
+   if(plan[i].deck||plan[i].felt.length||plan[i].own)continue;
+   if(String(secs[i].title_en||"").trim()!==h)continue;
+   if(used[p[0]])continue;
+   used[p[0]]=1;plan[i].deck=p;return;
+  }
+ });
+ plan.forEach(function(r){r.kind=r.felt.length?"felt":(r.own?"own":(r.deck?"deck":"none"))});
+ plan.__n=deck.length;
+ __figPlan[sid]=plan;return plan;
+}
+window.figurePlan=figurePlan;
+
+
+/* One caption builder for every figure drawn from the deck, so the language rule lives in one place
+   instead of four inline strings. A figure caption is English in both states - the caption names the
+   drawing and a name is not prose to translate - and the Arabic line stays in the markup, unshown, so
+   it can be restored from data alone. The shell's .show-ar class shows the English span in both
+   states; before this the four call sites wrote the Arabic string alone, so every figure drawn
+   through this path printed Arabic in English mode. */
+function figcapSlide(n){
+  return '<div class="figcap"><span class="cap-en">Slide '+n+' · tap to zoom</span><span class="cap-ar">سلايد '+n+' · اضغط للتكبير</span></div>';
+}
 function picsFor(sid,i){
  const d=DATA[sid]||{},n=(d.sections&&d.sections.length)?d.sections.length:1;
+ /* The plan decides first. A section that carries a felt plate, or a figure of its own, draws it
+    from the block html and takes no deck photo - which is what stops a photo landing on top of a
+    plate that was added later in the render. */
+ const pl=(function(){try{return figurePlan(sid)[i]||null}catch(e){return null}})();
+ if(pl&&(pl.kind==="felt"||pl.kind==="own"))return "";
  /* Guarded, additive: a figure pack can register a drawn card for one section index. Use it only
     when this section would otherwise show no figure at all - no figure of its own and no slideshow
     entry. Any section that already has a figure, and any key with no card, takes the old path
@@ -471,13 +540,19 @@ function picsFor(sid,i){
     on the card itself, so the old slideshow would print a second, staler copy underneath it.
     A lecture with no figures of its own has nothing to win with and keeps its slideshow. */
  let ps=PICS[sid];
- const hasOwn=(d.sections||[]).some(function(sc){
+ /* Per section, not per lecture. One felt plate in one block replaces that block's flat and
+    nothing else: a section that carries a figure of its own draws no slide photo under it, a
+    section that was never felted keeps its slide photo, and a lecture that was never touched
+    keeps every one of them. The old rule switched the slideshow off for the whole lecture as
+    soon as a single section had a figure, which silently deleted every other section's photo
+    in a lecture that was mid-conversion. */
+ const ownSec=function(sc){
+  if(!sc)return false;
   if((sc.figs||[]).length)return true;
-  /* A rebuilt lecture draws its figures inside the block html, not through sc.figs, so ask the
+  /* A rebuilt section draws its figures inside the block html, not through sc.figs, so ask the
      blocks. This is where a lecture's own figures actually live. */
-  return (sc.blocks||[]).some(function(b){return /data-f=/.test(String(b&&b.en||''))});
- });
- if(hasOwn)ps=null;
+  return (sc.blocks||[]).some(function(b){return /data-f=|<svg[\s>]/i.test(String(b&&b.en||''))});
+ };
  if(!ps||!ps.length){
   /* The lecture's own figure list wins outright. Only a lecture with no figures of its own may
      look in FIGDATA, and then only at keys that are its own id followed by a page number, so a
@@ -487,17 +562,29 @@ function picsFor(sid,i){
   if(!own){const re=new RegExp("^"+sid+"(_|n_|g_)\\d+$");
    Object.keys(window.FIGDATA||{}).forEach(function(k){if(re.test(k))ps.push([k,ps.length+1]);});}
  }
- if(!ps.length)return "";let h="";
+ if(!ps.length){
+  /* No shell picture list for this lecture: the plan's own deck photo is the section's figure if
+     it has one, and nothing otherwise. Returning before this point is what left a section with a
+     photo in the deck showing no figure at all. */
+  if(pl&&pl.kind==="deck"&&pl.deck){
+   const p=pl.deck;
+   if(window.TBLKEYS&&window.TBLKEYS[p[0]]&&typeof window.__tblCard==="function"){const th=window.__tblCard(p[0]);if(th)return th;}
+   if(typeof window.__hasCard==="function"&&window.__hasCard(p[0])&&typeof window.picHtml==="function")return window.picHtml(p[0]);
+   return `<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">${ic('zoom')} Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}">${figcapSlide(p[1])}</div>`;
+  }
+  return "";
+ }
+ let h="";
  ps.forEach((p,j)=>{/* A payload is placed under the heading recorded with it (p[3]), not by its position in
     the list. Positional placement is what put 12 figures under the wrong heading when the sections
     were re-cut underneath them: every payload shifted by one. The heading is checked at build time
     by tools/gate_pics.js, so a heading that no longer exists is a red build, not a silent move. */
  const at=p[3]?(d.sections[i]&&String(d.sections[i].title_en||'').trim()===p[3]):(Math.min(n-1,Math.floor((j+0.5)*n/ps.length))===i);
- if(at){
+ if(at&&!ownSec(d.sections[i])){
   /* A map entry is not always a payload filename. A code card - a figure drawn by code, with no
      image behind it - is in CARDS, and asking for it as an image builds an empty frame. */
   if(typeof window.__hasCard==="function"&&window.__hasCard(p[0])&&typeof window.picHtml==="function"){h+=window.picHtml(p[0]);return;}
-  h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">${ic('zoom')} Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}"><div class="figcap">سلايد ${p[1]} · اضغط للتكبير</div></div>`}});
+  h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">${ic('zoom')} Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}">${figcapSlide(p[1])}</div>`}});
  if(!h){
   /* A section can be left with no figure when the map the shell reads has no entry for it but the
      deck's own placement map does. Used only for a section that renders no figure of its own, and
@@ -513,10 +600,18 @@ function picsFor(sid,i){
      if(!p||p.length<4||p[3]===undefined)return;
      if(String(p[3]).trim()!==title)return;
      if(typeof window.__hasCard==="function"&&window.__hasCard(p[0])&&typeof window.picHtml==="function"){h+=window.picHtml(p[0]);return;}
-     h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">${ic('zoom')} Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}"><div class="figcap">سلايد ${p[1]} · اضغط للتكبير</div></div>`;
+     h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">${ic('zoom')} Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}">${figcapSlide(p[1])}</div>`;
     });
    }
   }catch(e){}
+ }
+ /* The plan's own deck photo for this section, claimed once by heading. Used only when nothing
+    else drew a figure here, so it can never double a felt plate or a figure of the section's own. */
+ if(!h&&pl&&pl.kind==="deck"&&pl.deck){
+  const p=pl.deck;
+  if(window.TBLKEYS&&window.TBLKEYS[p[0]]&&typeof window.__tblCard==="function"){const th=window.__tblCard(p[0]);if(th){h+=th;return h;}}
+  if(typeof window.__hasCard==="function"&&window.__hasCard(p[0])&&typeof window.picHtml==="function"){h+=window.picHtml(p[0]);}
+  else h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">${ic('zoom')} Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}">${figcapSlide(p[1])}</div>`;
  }
  return h}
 function openPic(src){
