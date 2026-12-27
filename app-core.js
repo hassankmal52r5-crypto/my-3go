@@ -1469,6 +1469,9 @@ function renderInner(){
  else body=prog(cur);
  app.innerHTML=tabsHtml(cur)+body;
  initViewers();
+ /* the card session draws itself around the Learn tab's cards; it reads the DOM the tab just made
+    and never rebuilds a card */
+ if(window.__sessMount)try{window.__sessMount()}catch(e){}
 }
 /* ---------- fun pack: streak, boss, wrapped ---------- */
 function dkey(d){d=d||new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}

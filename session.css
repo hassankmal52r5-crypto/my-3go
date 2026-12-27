@@ -1,0 +1,53 @@
+/* ---------- the card session ----------
+   The shell around one card: the two edge zones, the counter, the pips and the estimate. Every
+   surface here is the app's own - the same ink, the same muted grey, the subject accent in --nA -
+   and nothing paints a card: the card in the middle is the app's own .card.sec, unchanged. */
+body.sess-on{overflow:hidden!important}
+body.sess-on #pm-pill{display:none!important}
+
+/* The session is an overlay over the page the app already draws. #app itself becomes the
+   viewport: it keeps its own children exactly where the app put them, and it scrolls. */
+body.sess-on #app{position:fixed;left:0;right:0;bottom:0;top:var(--sess-top,0px);z-index:5;
+ max-width:560px;margin-left:auto;margin-right:auto;box-sizing:border-box;
+ overflow-y:auto;overflow-x:hidden;overscroll-behavior-x:none;-webkit-overflow-scrolling:touch;
+ padding-bottom:54px;scrollbar-width:none}
+body.sess-on #app::-webkit-scrollbar{width:0;height:0}
+.sess{position:fixed;left:0;right:0;bottom:0;top:0;z-index:40;pointer-events:none;
+ max-width:560px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+
+/* The two taps. Each is a third of the width and starts under the title row, so the title and the
+   language switch are never inside it. They draw themselves as an edge shade, a grip and a chevron;
+   the hit area is read from the pointer, not from these layers. */
+.sess-zone{position:absolute;bottom:0;top:var(--sess-top,0px);width:33.333%;pointer-events:none;z-index:3;display:flex;align-items:center;border-radius:26px}
+.sess-zone.l{left:0;background:linear-gradient(to right,rgba(46,36,92,.26),rgba(46,36,92,.07) 58%,rgba(46,36,92,0))}
+.sess-zone.r{right:0;background:linear-gradient(to left,rgba(46,36,92,.26),rgba(46,36,92,.07) 58%,rgba(46,36,92,0))}
+html[data-theme="night"] .sess-zone.l{background:linear-gradient(to right,rgba(0,0,0,.62),rgba(0,0,0,.20) 58%,rgba(0,0,0,0))}
+html[data-theme="night"] .sess-zone.r{background:linear-gradient(to left,rgba(0,0,0,.62),rgba(0,0,0,.20) 58%,rgba(0,0,0,0))}
+.sess-grip{position:absolute;top:50%;transform:translateY(-50%);width:3px;height:64px;border-radius:3px;background:rgba(var(--nA),.34)}
+.sess-zone.l .sess-grip{left:0}
+.sess-zone.r .sess-grip{right:0}
+html[data-theme="night"] .sess-grip{background:rgba(200,190,255,.34);box-shadow:0 0 12px rgba(var(--nA),.45)}
+.sess-chev{position:absolute;top:50%;transform:translateY(-50%);width:26px;height:44px;display:flex;align-items:center;justify-content:center;
+ font-size:26px;line-height:1;font-weight:700;color:rgba(var(--nA),.85);opacity:.75;text-shadow:0 1px 2px rgba(255,255,255,.5)}
+.sess-zone.l .sess-chev{left:2px}
+.sess-zone.r .sess-chev{right:2px}
+html[data-theme="night"] .sess-chev{color:rgba(210,200,255,.85);opacity:.85;text-shadow:0 0 10px rgba(var(--nA),.6)}
+
+/* Under the session: where he is, and the estimate. No clock anywhere. */
+.sess-foot{position:absolute;left:0;right:0;bottom:0;padding:9px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sess-pips{display:flex;gap:3px;align-items:center}
+.sess-pips i{display:block;width:13px;height:3.5px;border-radius:2px;background:rgba(90,70,140,.20)}
+.sess-pips i.on{background:rgba(90,70,140,.60)}
+html[data-theme="night"] .sess-pips i{background:rgba(190,180,240,.18)}
+html[data-theme="night"] .sess-pips i.on{background:rgba(200,190,255,.72)}
+.sess-line{display:flex;align-items:baseline;gap:10px;color:var(--ink,#2b2350)}
+.sess-line b{font-size:14.5px;font-weight:800;letter-spacing:.2px}
+html[data-theme="night"] .sess-line{color:#e8e3ff}
+.sess-est{font-size:11.5px;color:var(--muted,#7c7a99);opacity:.9}
+
+/* Coming back in: one chip on the card's top edge, once, then it goes. */
+.sess-toast{position:absolute;left:50%;top:0;transform:translateX(-50%) translateY(-50%);z-index:5;
+ display:flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700;
+ color:#3b2a63;background:#fdf8ec;box-shadow:0 8px 20px rgba(40,20,80,.22),inset 0 1px 0 rgba(255,255,255,.95);white-space:nowrap}
+html[data-theme="night"] .sess-toast{color:#efe9ff;background:#2a1f56;box-shadow:0 0 0 1px rgba(170,150,255,.38),0 10px 24px rgba(0,0,0,.55)}
+.sess-dot{width:7px;height:7px;border-radius:50%;background:rgba(var(--nA),1);box-shadow:0 0 0 3px rgba(var(--nA),.20)}

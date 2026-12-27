@@ -213,29 +213,134 @@ function scData(sid){
 }
 
 
-function scMne(sid){
- const m=SC_MNE[sid];if(!m||!m.length)return "";
- return `<div class="card"><div class="ntier" style="margin-top:0">${ICO('bulb')} حيل للحفظ · Memory tricks</div>`+m.map((x,i)=>`<div class="note t2"><div class="nq"><span class="nn">${i+1}</span>${x[0]}</div><div dir="ltr" class="hl" style="text-align:left;margin:4px 0;padding:6px 8px;font-weight:700">${x[1]}</div><div class="na">${x[2]}</div></div>`).join("")+`</div>`;
+/* ---------- the short sheet: one card, and the full list behind a flap ----------
+   The screen used to be five cards of equal weight holding 43 rows of plain text: 3,654px on a 390
+   phone, a paragraph at the top describing the screen, and no way to tell a mnemonic from an exam
+   fact. What he revises from - the tricks, the numbers, the words the questions keep using - is
+   about a third of that. So the sheet is one object now, and only what he revises from is printed on
+   it. The keywords and the abbreviations are not deleted: they sit behind one flap sewn across the
+   bottom edge, and the flap opens them inside the same card.
+
+   The open state is not kept here. It is one entry in the per-lecture store the viewstate block at
+   the foot of this file already keeps (OPEN[lid]), so it follows his rule without a second
+   mechanism: open stays open while the lecture is open, across a tab switch, and a lecture entered
+   fresh starts folded. */
+
+const SCS_CSS=`
+#app .scs-card{--acc:var(--sc,#6d28d9);--accd:color-mix(in srgb,var(--sc,#6d28d9) 80%,#1a0f2e);--accink:var(--sc-ink,#3b1478);
+ --ink:#2a1f38;--ink2:#4d4260;--hair:rgba(70,50,110,.20);
+ position:relative;margin:0 0 14px;padding:15px 15px 13px;border-radius:22px;color:var(--ink);font-size:14px;
+ background-color:#fdf7ea;
+ background-image:radial-gradient(120% 70% at 50% -8%,rgba(255,255,255,.75) 0%,rgba(255,255,255,.22) 42%,rgba(255,255,255,0) 72%),radial-gradient(160% 60% at 50% 112%,rgba(92,70,42,.22) 0%,rgba(92,70,42,.06) 40%,rgba(92,70,42,0) 70%),url("felt-dense.png");
+ background-size:100% 100%,100% 100%,180px 180px;background-repeat:no-repeat,no-repeat,repeat;background-blend-mode:normal,normal,multiply;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -14px 20px -14px rgba(92,70,42,.45),inset 0 14px 20px -16px rgba(255,255,255,.6),0 2px 3px rgba(58,44,26,.26),0 10px 16px -8px rgba(58,44,26,.34),0 24px 38px -20px rgba(58,44,26,.26)}
+html[data-theme="night"] #app .scs-card{--accink:#c9b8ff;--ink:#efeaff;--ink2:#c2b8e8;--hair:rgba(210,200,255,.18);--accd:color-mix(in srgb,var(--sc,#a78bfa) 55%,#120c26);
+ background-color:#1e1938;
+ background-image:radial-gradient(115% 60% at 50% -10%,rgba(170,150,255,.22) 0%,rgba(170,150,255,0) 62%),url("plush-night.png");
+ background-size:100% 100%,256px 256px;background-blend-mode:normal,soft-light;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.10),inset 0 -26px 34px -16px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.5),0 14px 26px -12px rgba(0,0,0,.6)}
+#app .scs-card::after{content:"";position:absolute;inset:5px;border-radius:18px;border:1.5px dashed rgba(120,95,60,.30);pointer-events:none}
+html[data-theme="night"] #app .scs-card::after{border-color:rgba(200,190,255,.20)}
+#app .scs-hd{padding:2px 3px 4px;direction:rtl;text-align:right}
+#app .scs-hd b svg,#app .scs-hd b .ic{width:15px;height:15px;vertical-align:-2px;stroke-width:2}
+#app .scs-hd b{display:block;font-size:15px;font-weight:800;color:var(--accink);letter-spacing:-.2px;line-height:1.25}
+#app .scs-hd i{display:block;margin-top:1px;font-style:normal;font-size:10px;font-weight:700;color:var(--accink);opacity:.62}
+#app .scs-sec{display:flex;align-items:center;gap:8px;margin:13px 0 5px;direction:rtl}
+#app .scs-sec span{font-size:12px;font-weight:800;color:var(--accink);white-space:nowrap}
+#app .scs-sec em{font-style:normal;font-size:9px;font-weight:800;color:var(--acc);opacity:.65;letter-spacing:.5px}
+#app .scs-sec b{font-size:9.5px;font-weight:800;color:var(--acc);opacity:.55}
+#app .scs-sec i{flex:1;height:0;border-top:1.5px dashed rgba(120,95,60,.42)}
+html[data-theme="night"] #app .scs-sec i{border-top-color:rgba(200,190,255,.26)}
+#app .scs-r{position:relative;padding:7px 0 8px;border-bottom:1px dotted var(--hair)}
+#app .scs-r:last-child{border-bottom:0}
+#app .scs-n{position:absolute;left:0;top:8px;width:15px;height:15px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+ font-size:9px;font-weight:800;color:#fff;background-color:var(--accd);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.25)}
+#app .scs-b{padding-left:23px}
+#app .scs-t{font-size:13px;font-weight:800;color:var(--accink);line-height:1.25}
+#app .scs-c{margin:1px 0 0;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.32;direction:ltr;text-align:left}
+#app .scs-a{position:relative;margin:3px 0 0;padding:0 8px 0 0;font-size:12px;line-height:1.45;color:var(--accink);direction:rtl;text-align:right}
+#app .scs-a::before{content:"";position:absolute;right:0;top:2px;width:2px;height:calc(100% - 5px);max-height:3.2em;border-radius:2px;background:currentColor;opacity:.4}
+#app .scs-q{font-size:12.5px;font-weight:800;color:var(--accink);line-height:1.32}
+#app .scs-an{margin:1px 0 0;font-size:12.5px;line-height:1.42;color:var(--ink2)}
+#app .scs-chips{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 0}
+#app .scs-ch{position:relative;display:inline-flex;align-items:baseline;gap:4px;padding:3px 9px 4px;border-radius:999px;font-size:11.5px;font-weight:800;color:var(--ink);
+ background-color:#f8f0e3;background-image:url("wool-surface.png");background-size:256px 256px;background-blend-mode:multiply;
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(150,178,214,.45),0 1px 2px rgba(40,70,120,.16),0 3px 6px -3px rgba(40,70,120,.22)}
+html[data-theme="night"] #app .scs-ch{background-color:#2b2452;background-image:url("wool-night-glow.png"),url("wool-night-shade.png");background-blend-mode:normal,normal;color:#efeaff;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.5)}
+#app .scs-ch s{text-decoration:none;font-size:9.5px;font-weight:800;opacity:.55}
+#app .scs-flap{display:block;width:calc(100% + 30px);margin:14px -15px -13px;padding:11px 15px 12px;border:0;border-radius:0 0 22px 22px;
+ font-family:inherit;text-align:center;cursor:pointer;color:var(--accink);
+ background-color:color-mix(in srgb,var(--sc,#6d28d9) 12%,#f6ecd8);
+ background-image:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 40%),url("wool-surface.png");
+ background-size:100% 100%,256px 256px;background-repeat:no-repeat,repeat;background-blend-mode:normal,multiply;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 3px 6px -4px rgba(92,70,42,.5),inset 0 -2px 0 rgba(120,92,52,.16)}
+html[data-theme="night"] #app .scs-flap{color:var(--accink);background-color:color-mix(in srgb,var(--sc,#a78bfa) 26%,#1b1638);
+ background-image:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 46%),url("wool-night-glow.png"),url("wool-night-shade.png");
+ background-size:100% 100%,256px 256px,256px 256px;background-repeat:no-repeat,repeat,repeat;background-blend-mode:normal,normal,normal;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.10),inset 0 3px 6px -4px rgba(0,0,0,.6),inset 0 -2px 0 rgba(0,0,0,.4)}
+#app .scs-flap b{display:block;font-size:12.5px;font-weight:800}
+#app .scs-flap em{display:block;margin-top:1px;font-style:normal;font-size:10px;font-weight:700;opacity:.62}
+#app .scs-flap::before{content:"";position:absolute;left:10px;right:10px;top:3px;height:0;border-top:1.5px dashed rgba(120,95,60,.42)}
+html[data-theme="night"] #app .scs-flap::before{border-top-color:rgba(200,190,255,.26)}
+#app .scs-fold{display:block;width:100%;margin:12px 0 -4px;padding:8px 0 9px;border:0;border-radius:12px;cursor:pointer;font-family:inherit;
+ font-size:11px;font-weight:800;color:var(--accink);background:transparent;box-shadow:inset 0 0 0 1.5px rgba(120,95,60,.26)}
+html[data-theme="night"] #app .scs-fold{box-shadow:inset 0 0 0 1.5px rgba(200,190,255,.22)}
+#app .scs-ab{display:flex;gap:6px;align-items:baseline;font-size:12.5px;line-height:1.4;color:var(--ink2)}
+#app .scs-ab b{font-size:12.5px;font-weight:800;color:var(--accink)}
+`;
+
+(function(){
+ if(document.getElementById("scs-sheet"))return;
+ const s=document.createElement("style");s.id="scs-sheet";s.textContent=SCS_CSS;document.head.appendChild(s);
+})();
+
+/* The open state lives in the per-lecture view store the other lane owns; this screen only reads it
+   when it draws and writes it when he taps. No second store, no second key, no copy of the state.
+   With no lecture open the read is false and the write does nothing, which is the rule he gave. */
+function scPanelOpen(){
+ try{return !!(window.__vsPanel&&window.__vsPanel("fullkeys"))}catch(e){return false}
+}
+function scSheetToggle(){
+ var open=scPanelOpen();
+ try{if(window.__vsPanel)window.__vsPanel("fullkeys",!open)}catch(e){}
+ render();
 }
 
-function shortcuts(sid){
- const r=scData(sid);
- let h=`<div class="card"><div dir="rtl" style="text-align:right"><b>${ICO('bolt')} اختصارات المحاضرة · Shortcuts</b><div class="small">كل اللي محتاجه تراجع بيه بسرعة قبل الامتحان: حيل للحفظ، أرقام وقواعد، اختصارات المصطلحات، وكل الكلمات المفتاحية. كله مجمّع من المحاضرة نفسها.</div></div></div>`;
- h+=scMne(sid);
- if(r.abbr.length){
-  h+=`<div class="card"><div class="ntier" style="margin-top:0">${ICO('book')} اختصارات المصطلحات · Abbreviations</div>`+r.abbr.map(x=>`<div class="nterm"><b>${x.a}</b> = ${x.f}</div>`).join("")+`</div>`;
+function scSheetHtml(sid){
+ const r=scData(sid), m=SC_MNE[sid]||[];
+ const abbr=r.abbr||[], kw=r.kw||[], focus=r.focus||[], facts=r.facts||[];
+ const nAll=abbr.length+kw.length, open=scPanelOpen();
+ let n=0, h=`<div class="scs-card">`;
+ h+=`<div class="scs-hd"><b>${ICO('bolt')} اختصارات المحاضرة · Shortcuts</b><i>كل اللي تراجعه قبل الامتحان · كله من المحاضرة نفسها</i></div>`;
+ if(m.length){
+  n++;
+  h+=`<div class="scs-sec"><em>0${n}</em><span>حيل للحفظ · Memory tricks</span><b>${m.length}</b><i></i></div>`;
+  h+=m.map((x,i)=>`<div class="scs-r"><span class="scs-n">${i+1}</span><div class="scs-b"><div class="scs-t">${x[0]}</div><div class="scs-c">${x[1]}</div><div class="scs-a">${x[2]}</div></div></div>`).join("");
  }
- if(r.facts.length){
-  h+=`<div class="card"><div class="ntier" style="margin-top:0">${ICO('target')} أرقام وقواعد سريعة · Quick facts</div>`+r.facts.map((c,i)=>`<div class="note t${c.tier===1?1:2}"><div class="nq"><span class="nn">${i+1}</span>${c.f}</div><div class="na">${c.b}</div></div>`).join("")+`</div>`;
+ if(facts.length){
+  n++;
+  h+=`<div class="scs-sec"><em>0${n}</em><span>أرقام وقواعد · Quick facts</span><b>${facts.length}</b><i></i></div>`;
+  h+=facts.map(c=>`<div class="scs-r"><div class="scs-b"><div class="scs-q">${c.f}</div><div class="scs-an">${c.b}</div></div></div>`).join("");
  }
- if(r.kw.length){
-  h+=`<div class="card"><div class="ntier" style="margin-top:0">${ICO('key')} كلمات مفتاحية · Keywords (${r.kw.length})</div>`+r.kw.map(x=>`<div class="nterm"><b>${x.t}</b> - ${x.e}${x.a?`<span class="ar">${x.a}</span>`:""}</div>`).join("")+`</div>`;
+ if(focus.length){
+  n++;
+  h+=`<div class="scs-sec"><em>0${n}</em><span>كلمات بتتكرر · Exam words</span><b>${focus.length}</b><i></i></div>`;
+  h+=`<div class="scs-chips">`+focus.map(x=>`<span class="scs-ch">${x.w} <s>×${x.n}</s></span>`).join("")+`</div>`;
  }
- if(r.focus.length){
-  h+=`<div class="card"><div class="ntier" style="margin-top:0">${ICO('pencil')} كلمات بتتكرر في أسئلة المحاضرة · Words the questions keep using</div><div class="chips" style="margin-top:6px">`+r.focus.map(x=>`<span class="chip" style="cursor:default">${x.w} <small>×${x.n}</small></span>`).join("")+`</div></div>`;
+ if(nAll&&open){
+  n++;
+  h+=`<div class="scs-sec"><em>0${n}</em><span>كلمات مفتاحية ومصطلحات · Full list</span><b>${nAll}</b><i></i></div>`;
+  if(abbr.length)h+=abbr.map(x=>`<div class="scs-r"><div class="scs-b"><div class="scs-ab"><b>${x.a}</b><span>= ${x.f}</span></div></div></div>`).join("");
+  h+=kw.map(x=>`<div class="scs-r"><div class="scs-b"><div class="scs-t">${x.t}</div><div class="scs-an">${x.e}</div>${x.a?`<div class="scs-a">${x.a}</div>`:""}</div></div>`).join("");
+  h+=`<button class="scs-fold" data-vs-panel="fullkeys" onclick="scSheetToggle()">اطوِ القائمة</button>`;
+ }else if(nAll){
+  h+=`<button class="scs-flap" data-vs-panel="fullkeys" onclick="scSheetToggle()"><b>كل الكلمات والمصطلحات · ${nAll}</b><em>افتح القائمة الكاملة</em></button>`;
  }
- return h;
+ return h+`</div>`;
 }
+
+function shortcuts(sid){return scSheetHtml(sid);}
 
 
 /* hook the new tab into the app without touching the main file */
@@ -453,4 +558,159 @@ try{history.replaceState({s:lastKey},"")}catch(e){}
    happen at all, and on the web it would land wherever it liked after we already put it back. */
 try{history.scrollRestoration="manual"}catch(e){}
 var _r=render;render=function(){var r=_r.apply(this,arguments);window.__bkSync();return r};
+})();
+
+/* ---------- where he was: the tab, the section, and the list he had opened ----------
+   Every lecture screen is drawn again from innerHTML on every render, and goLec starts a lecture on
+   tab "learn" with window.scrollTo(0,0). So the tab he was on, the section he had reached and any
+   list he had opened were thrown away the moment he went out to the lecture list and came back in:
+   he landed on section 1 of Learn. The tab strip's own sideways scroll was the only thing kept, and
+   only for as long as he stayed in the lecture.
+
+   What is kept now, per lecture, in localStorage:
+     - the tab he was on,
+     - inside each tab, the element that was at the top of the screen and how far into it he was.
+   An element plus an offset, not a pixel count: the figures above a section load and grow after the
+   first frame, and a pixel count drifts while an anchor does not.
+
+   The open state of a list is kept in memory only, for as long as the lecture is open, and dropped
+   the moment he leaves it - which is the rule he gave for the full list in Shortcuts. */
+(function(){
+if(window.__vs)return;window.__vs=1;
+var KEY="my3go.view.v1";
+var MEM={},OPEN={},busy=0,self=0,raf=0,pt=0;
+try{MEM=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){MEM={}}
+function isLec(k){try{return !!(k&&typeof DATA!=="undefined"&&DATA[k])}catch(e){return false}}
+function rec(lid){var r=MEM[lid];if(!r)r=MEM[lid]={t:"",p:{}};if(!r.p)r.p={};return r}
+function persist(){clearTimeout(pt);pt=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify(MEM))}catch(e){}},200)}
+function kids(){return [].slice.call(document.querySelectorAll("#app > *"))}
+function where(){
+ var a=kids(),i,r;
+ for(i=0;i<a.length;i++){r=a[i].getBoundingClientRect();if(r.bottom>4)return {i:i,o:-Math.round(r.top)}}
+ return {i:-1,o:0};
+}
+function save(){
+ if(!isLec(cur))return;
+ var t=(typeof tab==="string")?tab:"learn",w=where(),r=rec(cur);
+ r.t=t;r.p[t]={y:Math.round(window.scrollY||0),i:w.i,o:w.o};persist();
+}
+function spot(lid,t){var r=MEM[lid];return (r&&r.p&&r.p[t])||null}
+function put(lid,t){
+ var m=spot(lid,t);if(!m)return;
+ var y=m.y,a,el;
+ if(m.i>=0){a=kids();el=a[m.i];
+  if(el){y=Math.round(el.getBoundingClientRect().top+Math.round(window.scrollY||0))+m.o}}
+ if(y<0)y=0;
+ if(Math.abs((window.scrollY||0)-y)<6)return;
+ self=1;try{window.scrollTo(0,y)}catch(e){}
+ setTimeout(function(){self=0},80);
+}
+function top(){
+ if(!(window.scrollY||0))return;
+ self=1;try{window.scrollTo(0,0)}catch(e){}
+ setTimeout(function(){self=0},80);
+}
+function restore(lid,t,full){
+ if(!isLec(lid))return;
+ /* A tab he has not read yet opens at its top. Without this it kept whatever pixel the tab he came
+    from was at, clamped into the new page - the reason Notes and Shortcuts used to open half way
+    down when he switched from Learn. */
+ if(!spot(lid,t)){if(full)top();return}
+ busy=Date.now()+1600;
+ var d=full?[0,80,300,700,1200]:[0,120];
+ for(var i=0;i<d.length;i++)(function(ms){setTimeout(function(){if(Date.now()<busy)put(lid,t)},ms)})(d[i]);
+}
+/* He takes over the moment he touches the screen: the put ladder stops and his finger wins. */
+addEventListener("scroll",function(){
+ if(self)return;
+ if(!raf){raf=requestAnimationFrame(function(){raf=0;save()})}
+},{passive:true});
+["touchstart","pointerdown","wheel","keydown"].forEach(function(e){
+ addEventListener(e,function(){busy=0},{passive:true})});
+
+/* The open state of a list, for anything that draws a list he can open. One read, one write, and it
+   is scoped to the lecture he is in:
+     window.__vsPanel("fullkeys")        -> is it open
+     window.__vsPanel("fullkeys", true)  -> open it (false closes it)
+   The store is emptied when he leaves the lecture, so a list never has to clean up after itself. */
+window.__vsPanel=function(id,on){
+ var lid=(typeof cur==="undefined"?null:cur);
+ if(!isLec(lid))return false;
+ var o=OPEN[lid]||(OPEN[lid]={});
+ if(on===undefined)return !!o[id];
+ o[id]=!!on;return o[id];
+};
+
+/* A reload the app does to itself - the shell pull after a deploy, a new service worker taking
+   over, the phone swapping in a new copy - throws the running screen away and lands him on the home
+   screen, mid-lecture. The screen is written down on the way out and reopened on the way back, once,
+   and only for a reload: a cold start still opens at home. */
+var RK="my3go.resume";
+function markResume(){
+ try{
+  if(isLec(cur))sessionStorage.setItem(RK,JSON.stringify({l:String(cur),t:(typeof tab==="string")?tab:"learn",ts:Date.now()}));
+  else sessionStorage.removeItem(RK);
+ }catch(e){}
+}
+function resumeAfterReload(){
+ try{
+  var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];
+  if(!nav||nav.type!=="reload")return;
+  var m=JSON.parse(sessionStorage.getItem(RK)||"null");
+  sessionStorage.removeItem(RK);
+  if(!m||!m.l||Date.now()-(+m.ts||0)>120000)return;
+  var tries=0;
+  (function wait(){
+   tries++;
+   if(typeof cur==="undefined"||!window.__appPainted||!isLec(m.l)){if(tries<60)setTimeout(wait,150);return}
+   goLec(m.l,m.t||"learn");
+  })();
+ }catch(e){}
+}
+
+/* The render hook: a list he opened is open again before the screen is drawn, and the section he was
+   reading is put back after it. Entering a lecture (or changing tab) gets the full ladder because the
+   screen's height is only final once the figures have loaded; a re-draw of the same tab gets one put. */
+var lastCur=null,lastTab=null;
+var _r=window.render;
+render=function(){
+ var lid=(typeof cur==="undefined"?null:cur),t=(typeof tab==="string")?tab:"learn";
+ if(isLec(lid))notesTop=!!(OPEN[lid]&&OPEN[lid].notesAll);
+ var out=_r.apply(this,arguments);
+ var entry=(lid!==lastCur||t!==lastTab);
+ if(lastCur&&lastCur!==lid)delete OPEN[lastCur];
+ lastCur=lid;lastTab=t;
+ if(isLec(lid))restore(lid,t,entry);
+ return out;
+};
+
+/* Entering a lecture: come back to the tab he was on, then to the section inside it. goLec ends with
+   window.scrollTo(0,0), so the restore is put on the frame after it. */
+var _gl=window.goLec;
+window.goLec=function(lid,t){
+ save();
+ var r=MEM[lid]||null,want=t||(r&&r.t)||"learn";
+ var out=_gl.call(window,lid,want);
+ restore(lid,want,true);
+ return out;
+};
+var _st=window.setTab;
+window.setTab=function(t){save();var out=_st.apply(window,arguments);restore(cur,t,true);return out};
+var _gs=window.goSubj;
+window.goSubj=function(){save();return _gs.apply(window,arguments)};
+var _gh=window.goHome;
+window.goHome=function(){save();return _gh.apply(window,arguments)};
+
+/* The one list that opens and closes inside a lecture today is the Notes list (الأهم بس / عرض الكل).
+   It follows the same rule: open stays open for this lecture, and a lecture entered fresh starts
+   closed. A list built later - the full keyword list in Shortcuts - takes the same store. */
+var _tn=window.toggleNotesTop;
+window.toggleNotesTop=function(){
+ var lid=(typeof cur==="undefined"?null:cur);
+ if(isLec(lid)){var o=OPEN[lid]||(OPEN[lid]={});o.notesAll=!notesTop}
+ return _tn.apply(window,arguments);
+};
+addEventListener("pagehide",function(){save();markResume()});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){save();markResume()}});
+resumeAfterReload();
 })();
