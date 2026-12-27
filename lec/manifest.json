@@ -1,5 +1,5 @@
 {
- "build": "2026-12-27T0846",
+ "build": "2026-12-27T0852",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -445,23 +445,17 @@
    "secs": 7,
    "quiz": 16,
    "recall": 8,
-   "bytes": 61047,
-   "h": "0e564c",
-   "rejected": [
-    "bio2n_01.webp",
-    "bio2n_02.webp",
-    "bio2n_03.webp",
-    "bio2n_04.webp",
-    "bio2n_05.webp",
-    "bio2n_06.webp"
-   ],
+   "bytes": 70783,
+   "h": "304c18",
+   "rejected": [],
    "scripts": [
     "figs_gen10.js"
    ],
    "slides": 32,
    "packs": [
     "figs_felt_bio2.js",
-    "figs_felt_bio.js"
+    "figs_felt_bio.js",
+    "figs_felt_bio2n.js"
    ],
    "surfaces": {
     "file": 1,
