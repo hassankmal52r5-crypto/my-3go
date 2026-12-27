@@ -31,8 +31,8 @@ html:root:root body #app #tabstrip::after{
 
 /* the pieces carry their own lift, and only their own */
 html:root:root body #app #tabstrip button:not(#m3felt){
-  filter:drop-shadow(0 1px 1px rgba(70,50,20,.26)) drop-shadow(0 4px 7px rgba(70,50,20,.20))!important;
+  filter:drop-shadow(0 2px 2px rgba(60,42,16,.42)) drop-shadow(0 7px 12px rgba(60,42,16,.34)) drop-shadow(0 14px 22px rgba(60,42,16,.18))!important;
 }
 html:root:root[data-theme="night"] body #app #tabstrip button:not(#m3felt){
-  filter:drop-shadow(0 1px 1px rgba(0,0,0,.65)) drop-shadow(0 3px 7px rgba(0,0,0,.50))!important;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.80)) drop-shadow(0 7px 13px rgba(0,0,0,.62)) drop-shadow(0 16px 26px rgba(0,0,0,.38))!important;
 }
