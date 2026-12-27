@@ -1,0 +1,245 @@
+{
+ "note": "Callouts printed inside a figure image, transcribed from the page by a human. A page absent here is not in the census and its plates are refused on labels.",
+ "pages": {
+  "radio biology pdf 02.pdf": {
+   "20": [
+    "RADIATION",
+    "DNA",
+    "CELLULAR",
+    "TRANSFORMATION",
+    "MITOTIC CELL",
+    "DEATH",
+    "GENETIC",
+    "DAMAGE",
+    "MALIGNANT",
+    "CANCER"
+   ]
+  },
+  "radio biology pdf 03.pdf": {
+   "5": [
+    "Alpha particle",
+    "Proton",
+    "Neutron,",
+    "recoil proton",
+    "X-ray, gamma"
+   ]
+  },
+  "3 Pulse Sequences.pdf": {
+   "24": [
+    "short TI",
+    "Mz",
+    "TI",
+    "time",
+    "fat",
+    "tissue 1",
+    "fluid",
+    "long TI"
+   ]
+  },
+  "N.physics  1.pdf": {
+   "2": [
+    "magnetic field",
+    "wavelength λ",
+    "electric field"
+   ],
+   "4": [
+    "one second",
+    "",
+    "wavelength",
+    "λ1",
+    "frequency",
+    "4 Hz",
+    "λ2",
+    "8 Hz",
+    "λ3",
+    "16 Hz",
+    "(λ)(ν) = c = 3 × 10⁸ m/s"
+   ],
+   "6": [
+    "Wavelength",
+    "given",
+    "Substitute",
+    "in E = hc/λ",
+    "In electron",
+    "volts",
+    "λ = 2·10-11 m",
+    "h = 6.63·10-34 J·s",
+    "9.9·10-15 / 1.6·10-19",
+    "c = 3.00·108 m/s",
+    "= 62",
+    "keV",
+    "E = 9.9·10-15 J"
+   ],
+   "11": [
+    "proton",
+    "neutron",
+    "+",
+    "0",
+    "1.673",
+    "1.675",
+    "× 10⁻²⁷ kg",
+    "≈ 1 u",
+    "relative mass",
+    "1,836",
+    "1,839",
+    "1",
+    "the electron is about 1,840 times lighter",
+    "1H",
+    "2H",
+    "3H",
+    "1p + 1e",
+    "1p + 1n + 1e",
+    "1p + 2n + 1e",
+    "proton (red) neutron (grey) electron (violet)"
+   ],
+   "14": [
+    "1e",
+    "1p",
+    "1p + 1n",
+    "1p + 2n",
+    "1",
+    "H",
+    "Hydrogen",
+    "Deuterium",
+    "Tritium"
+   ],
+   "22": [
+    "x = emitted particle or quanta",
+    "A",
+    "B",
+    "parent nuclide",
+    "daughter",
+    "nuclide",
+    "Q = energy released",
+    "Q = [m(A) − m(B) − m(x)] × c²",
+    "positive Q: the change can happen on its own"
+   ],
+   "23": [
+    "helium nucleus out",
+    "α",
+    "A − 4, Z − 2",
+    "electron out",
+    "−",
+    "β",
+    "A same, Z + 1",
+    "energy only",
+    "γ",
+    "A, Z same"
+   ]
+  },
+  "N.physics  2.pdf": {
+   "9": [
+    "K electron",
+    "outer electron",
+    "NUCLEUS",
+    "p + e⁻ → n + ν",
+    "vacancy filled →",
+    "X-ray or Auger electron",
+    "Z drops by 1, mass number unchanged"
+   ]
+  },
+  "1.pdf": {
+   "5": [
+    "light-tight box",
+    "object",
+    "image",
+    "upside",
+    "down",
+    "hole"
+   ]
+  },
+  "3.pdf": {
+   "17": [
+    "high speed screen",
+    "detail screen",
+    "wide spread, blurred edge",
+    "narrow spread",
+    "phosphor",
+    "reflective layer",
+    "film",
+    "phosphor with dye",
+    "wide photons absorbed"
+   ],
+   "22": [
+    "atom",
+    "x-ray photon",
+    "electron raised",
+    "back to ground",
+    "light photon",
+    "seen by the film"
+   ],
+   "13": [
+    "absorption efficiency",
+    "more x-rays stopped",
+    "thicker phosphor",
+    "heavier atoms",
+    "conversion efficiency",
+    "more light per x-ray",
+    "more light per event"
+   ]
+  },
+  "4.pdf": {
+   "3": [
+    "good contact",
+    "poor contact",
+    "air gap",
+    "film on both screens",
+    "stays a point",
+    "a patch of light"
+   ]
+  },
+  "5.pdf": {
+   "4": [
+    "interstitial silver ion",
+    "free to move between sites",
+    "silver vacancy",
+    "silver ion, Ag+",
+    "bromide ion, Br-",
+    "the speck traps electrons",
+    "grain, in the dark",
+    "no charge held",
+    "no silver atom",
+    "light",
+    "grain, exposed",
+    "electrons arrive,",
+    "Ag+ becomes Ag"
+   ],
+   "15": [
+    "sensitised grains",
+    "silver forming",
+    "developed grains",
+    "silver image only"
+   ]
+  },
+  "9.pdf": {
+   "3": [
+    "Feed tray",
+    "Developing",
+    "Fixing",
+    "Washing",
+    "Drying chamber",
+    "Receiving bin",
+    "Developer replenisher",
+    "Fixer replenisher"
+   ],
+   "14": [
+    "temperature controlled processing solution",
+    "tempered water output",
+    "cold water input",
+    "processing solution",
+    "for temperature control",
+    "water jacket",
+    "heat exchanger"
+   ]
+  },
+  "10.pdf": {
+   "34": [
+    "single door",
+    "one opening at a time",
+    "corridor",
+    "darkroom",
+    "no second way out while the room is in use"
+   ]
+  }
+ }
+}
