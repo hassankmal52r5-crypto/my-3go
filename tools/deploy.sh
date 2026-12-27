@@ -7,7 +7,7 @@
 # while returning 1. This script is the chain. Every gate runs in order, set -e stops the run at the
 # first non-zero, and the build stamp, the commit and the push all come after every gate has passed.
 #
-#   tools/deploy.sh 2026-12-18T0930 [--no-push] [--allow-backlog] [--require-pdfs] [--archive F ...]
+#   tools/deploy.sh 2026-12-18T0930 [--stage N] [--no-push] [--allow-backlog] [--require-pdfs] [--archive F ...]
 #                   [--skip-gate --skip-gate-reason "why"]
 #
 #   --skip-gate / --skip-gate-reason
@@ -16,6 +16,14 @@
 #                    the diffs it rests on are appended to tools/gate_skips.log and committed with
 #                    the build, so the next person can see exactly what was skipped and why.
 #
+#   --stage N        run ONE stage and stop, recording it so the next call re-enters there.
+#                    1: package and code gates  2: content and wiring gates  3: the stamp, the
+#                    stamp check, the render check and the table-figure gate  4: the full gate
+#                    5: commit and push. A stage refuses unless every earlier stage is recorded
+#                    for the same stamp AND the same tree, so a tree that moved cannot be
+#                    resumed into a push. Without --stage the whole chain runs in one go.
+#                    Progress file: /tmp/my3go-deploy-progress.txt (override with
+#                    MY3GO_DEPLOY_PROGRESS).
 #   --no-push        run the gates and write the stamp, do not commit or push (dry run)
 #   --allow-backlog  a lecture failure already recorded in tools/check_lecture_baseline.json is
 #                    reported but does not stop the deploy; a failure that is not recorded still does
@@ -39,6 +47,7 @@ if [ $# -lt 1 ] || [ "${1#-}" != "$1" ]; then
 fi
 STAMP="$1"; shift
 PUSH=1
+STAGE=0
 ALLOWED_BACKLOG=0
 SKIP_GATE=0
 SKIP_REASON=""
@@ -48,6 +57,8 @@ ARCHIVE_ARGS=(--tree)
 while [ $# -gt 0 ]; do
   case "$1" in
     --no-push)       PUSH=0 ;;
+    --stage)         shift; [ $# -gt 0 ] || { echo "deploy.sh: --stage needs a number 1-5" >&2; exit 2; }
+                     STAGE="$1"; case "$STAGE" in 1|2|3|4|5) ;; *) echo "deploy.sh: --stage must be 1-5" >&2; exit 2 ;; esac ;;
     --allow-backlog) ALLOWED_BACKLOG=1; LEC_ARGS+=(--allow-backlog) ;;
     --require-pdfs)  LEC_ARGS+=(--require-pdfs) ;;
     --skip-gate)     SKIP_GATE=1 ;;
@@ -84,6 +95,48 @@ trap refuse ERR
 
 gate() { CURRENT="$1"; shift; echo "== $*"; "$@"; }
 
+# ---- staged runs ------------------------------------------------------------------------------
+# The chain is longer than one sandboxed command is allowed to run (about 155s against a 120s
+# cap), and a half-run chain used to mean starting over. --stage N runs one stage and stops, and
+# records it, so the next call re-enters where the last one ended. A stage refuses to run unless
+# every earlier stage is recorded for the same stamp AND the same tree: a tree that moved under a
+# resumed deploy has not been gated, and is gated again from stage 1 rather than trusted.
+PROGRESS="${MY3GO_DEPLOY_PROGRESS:-/tmp/my3go-deploy-progress.txt}"
+want() { [ "$STAGE" = "0" ] || [ "$STAGE" = "$1" ]; }
+tree_hash() {
+  # Hash the files that decide what a reader sees, not the whole working tree: several gates rewrite
+  # their own bookkeeping (tools/asset_versions.json, tools/figs_busters.json, the manifest counts),
+  # and a hash over those drifts between stages that changed nothing a reader can see.
+  { find . -maxdepth 1 -type f \( -name '*.js' -o -name '*.css' -o -name '*.html' \) -print0;
+    find lec figs_*.js -maxdepth 1 -type f -print0 2>/dev/null;
+  } | grep -zv -E '(^|/)(lec/manifest\.js|lec/manifest\.json|manifest\.webmanifest|sw\.js)$' \
+    | sort -z | xargs -0 sha256sum 2>/dev/null | sha256sum | cut -d' ' -f1
+}
+TREE_HASH="$(tree_hash)"
+progress_get() { [ -f "$PROGRESS" ] && awk -v s="$STAMP" -v st="$1" '$1==s && $2==st {h=$3} END{if(h)print h}' "$PROGRESS"; }
+progress_put() { echo "$STAMP $1 $2" >> "$PROGRESS"; }
+require_prev() {
+  i=1
+  while [ "$i" -lt "$1" ]; do
+    h="$(progress_get "$i")"
+    if [ "$h" != "$TREE_HASH" ]; then
+      echo "DEPLOY REFUSED: stage $i is not recorded for this stamp and tree." >&2
+      echo "  Run: tools/deploy.sh $STAMP --stage $i   (then $((i+1)), and so on)" >&2
+      echo "  A resumed deploy over a tree that moved has not been gated." >&2
+      exit 5
+    fi
+    i=$((i+1))
+  done
+}
+stage_end() {
+  progress_put "$1" "$TREE_HASH"
+  echo "== stage $1 complete for $STAMP (tree ${TREE_HASH:0:12})"
+  if [ "$1" -lt 5 ]; then echo "   next: tools/deploy.sh $STAMP --stage $(( $1 + 1 ))"; fi
+  exit 0
+}
+if [ "$STAGE" != "0" ]; then require_prev "$STAGE"; fi
+
+if want 1; then
 # 1. packs re-cut from their own bytes, no payload decoded
 gate "python3 tools/rechunk_packs.py" python3 tools/rechunk_packs.py
 
@@ -102,6 +155,9 @@ gate "node tools/gate_colors.js" node tools/gate_colors.js
 gate "node tools/gate_keys.js" node tools/gate_keys.js
 # a word the extractor welded together is invisible to every other gate: it reads as a typo, not a break
 gate "python3 tools/gate_glued.py" python3 tools/gate_glued.py
+stage_end 1
+fi
+if want 2; then
 gate "python3 tools/check_figs.py" python3 tools/check_figs.py
 gate "node tools/gate_edges.js" node tools/gate_edges.js
 gate "node tools/gate_pics.js" node tools/gate_pics.js
@@ -124,7 +180,13 @@ gate "node tools/refresh_manifest.js" node tools/refresh_manifest.js
 #     the settled shape, the one store, the offline cache and the features a working lecture has.
 #     A lecture that is missing any of them is refused here, by name, before it can ship.
 gate "node tools/lecture_onboard.js" node tools/lecture_onboard.js
+# one card, one figure: fails when a lecture carries both a felt plate and a PICS2 figure, which is
+# how the old flat figure ended up drawn beside the felt one (owner rule: مفيش تكرار).
+gate "node tools/gate_figdup.js" node tools/gate_figdup.js
+stage_end 2
+fi
 
+if want 3; then
 # 3. the stamp, written here and nowhere else
 CURRENT="the build stamp"
 echo "== MY3GO_DEPLOY=1 node tools/set_build.js $STAMP"
@@ -162,11 +224,17 @@ fi
 #      <table> follows. Measured in a browser on the real card: the listed figures keep their English
 #      labels and show no Arabic label with the switch off and with it on. Nothing publishes otherwise.
 gate "python3 tools/gate_tblfig.py" python3 tools/gate_tblfig.py
+stage_end 3
+fi
 
 # 3d. the full gate: every lecture opens in both themes, the counts, every reachable screen, no
 #     console exception, and the stamp reads what the server serves. Nothing publishes without it.
+if want 4; then
 gate "python3 tools/gate_full.py" python3 tools/gate_full.py --dir .
+stage_end 4
+fi
 
+if want 5; then
 # 4. commit and push, only now
 CURRENT="git commit"
 git add -A
@@ -222,4 +290,5 @@ if [ "$PUSH" = "1" ]; then
   echo "== pushed $STAMP to main and release; now verify the served site: node tools/gate_build.js"
 else
   echo "== every gate passed and the build is stamped $STAMP; push skipped (--no-push)"
+fi
 fi

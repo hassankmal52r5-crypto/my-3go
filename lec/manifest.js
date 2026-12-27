@@ -1,6 +1,16 @@
 window.__LEC_MANIFEST={
- "build": "2026-12-27T1149",
+ "build": "2026-12-27T1208",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
+ "rules": [
+  "كل رسمة فيلت تاخد مكان الرسمة القديمة بالظبط، والقديمة تتشال. مفيش حاجة تنزل في سكشن مش بتاعها. مفيش تكرار.",
+  "الفيلت بيتولّد شفاف، مش بيتولّد على لوح و يتقص بعدين.",
+  "الصور بموديل صور، مش بالكود.",
+  "مفيش أشعة و لا صورة مزيفة. الصورة الحقيقية الضعيفة تفضل زي ما هي.",
+  "الجداول تاخد فيلت التطبيق، المعادلات تتكتب نص مش صورة.",
+  "مفيش تسمية عربية في أي رسمة أو جدول.",
+  "أقل حجم خط 10px.",
+  "مفيش أبيض فاقع في الوضع الليلي."
+ ],
  "subjects": [
   {
    "key": "ct",
@@ -445,21 +455,22 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 16,
    "recall": 8,
-   "bytes": 70869,
-   "h": "d63e85",
+   "bytes": 74283,
+   "h": "70c571",
    "rejected": [],
    "scripts": [
     "figs_gen10.js"
    ],
    "slides": 32,
    "packs": [
+    "figs_gen10.js",
     "figs_felt_bio2.js",
     "figs_felt_bio.js",
     "figs_felt_bio2n.js"
    ],
    "surfaces": {
     "file": 1,
-    "packs": 3,
+    "packs": 4,
     "scripts": 1,
     "review": 12,
     "tricks": 4,
