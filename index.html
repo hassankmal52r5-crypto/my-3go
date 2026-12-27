@@ -6281,3 +6281,30 @@ html[data-theme="night"] #app .fighot img[data-alpha="1"]{filter:none!important;
 <script src="rival-lines.js?v=2" defer></script><script src="rival.js?v=22" defer></script>
 <script src="autopsy.js?v=101" defer></script>
 <script src="angry.js?v=7" defer></script>
+<script>
+/* The data-later placeholders above are loaded here, by the page itself.
+   They are <script type="text/plain" data-later="file.js?v=N">: inert until something turns them into
+   real tags, and until now the only thing that did was one line in sw.js that rewrites the served HTML.
+   So a cold browser, or a phone whose worker was mid-update, ran an app that never loaded
+   notes-unified and drew the old notes screen from the old bubble CSS - and every plain-browser
+   test was testing a different app from the one on the phone. The page now loads its own scripts.
+   The worker's injection stays as a fallback for a cached shell that predates this.
+   Each file keeps the ?v= the page names, so the bytes fetched are the bytes this build was gated
+   with; document order is preserved. */
+(function () {
+  function loadLater() {
+    var l = document.querySelectorAll('script[type="text/plain"][data-later]');
+    for (var i = 0; i < l.length; i++) {
+      var src = l[i].getAttribute("data-later");
+      if (!src) continue;
+      var s = document.createElement("script");
+      s.src = src;
+      s.defer = true;
+      s.setAttribute("data-loaded-from", "data-later");
+      l[i].parentNode.insertBefore(s, l[i].nextSibling);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadLater);
+  else loadLater();
+})();
+</script>

@@ -17,11 +17,47 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-27T1549";
+const BUILD = "2026-12-27T1637";
 const CACHE = "my3go-" + BUILD + "-r6";   /* bumped so a phone that cached the reverted build installs a fresh cache */
 const PREFIX = "my3go-";
+
+/* One token per shell file, derived from BUILD.
+
+   These URLs used to be typed by hand here while index.html typed its own, so the two drifted:
+   the worker asked for notes-unified.js?v=34 while the page named v=36, and figcaps sat at v=1
+   here and v=2 there. Nothing showed it, because the cache name moves with BUILD on every deploy,
+   so the rotation refreshed them by accident. The day a build changed one of these files without
+   the cache name moving, the phone would keep the old copy and no gate would say a word.
+
+   Derived, they cannot drift from the build they belong to: a new stamp is a new URL for every one
+   of them, and the precache list and the injected tags name the same bytes by construction. */
+const V = (f) => f + "?v=" + BUILD;
+const SHELL = {
+  notes: V("notes-unified.js"),
+  extra: V("extra.js"),
+  planv5: V("planv5.js"),
+  exportProgress: V("export-progress.js"),
+  stickers: V("stickers.js"),
+  stickers1: V("stickers-all-1.js"),
+  stickers2: V("stickers-all-2.js"),
+  figcaps: V("figcaps.js"),
+  appextras: V("appextras.js"),
+  lbloverlay: V("lbloverlay.js"),
+  planfix: V("planfix.js"),
+  review: V("review.js"),
+  gate: V("gate.js"),
+  tables: V("tables.js"),
+  tapfig: V("tapfig.js"),
+  tap: V("tap.js"),
+  figs: V("figs.js"),
+  sc: V("sc.js"),
+  summ: V("summ.js")
+};
 const CORE = ["./", "index.html", "avatar-default.jpg", "access.js?v=2", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
-const REST = ["./", "index.html", "manifest.webmanifest", "figs.js", "sc.js", "gate.js?v=1", "stickers.js", "stickers-all-1.js", "stickers-all-2.js", "extra.js?v=75", "planfix.js?v=7", "figs2.js", "review.js?v=1", "summ.js", "notes-unified.js?v=34", "appextras.js", "lbloverlay.js", "figcaps.js?v=1", "export-progress.js", "tables.js", "tapfig.js", "tap.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
+const REST = ["./", "index.html", "manifest.webmanifest", SHELL.figs, SHELL.sc, SHELL.gate,
+  SHELL.stickers, SHELL.stickers1, SHELL.stickers2, SHELL.extra, SHELL.planfix, SHELL.notes,
+  SHELL.appextras, SHELL.lbloverlay, SHELL.figcaps, SHELL.exportProgress, SHELL.tables, SHELL.tapfig,
+  SHELL.tap, "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
 // Cache each file on its own. addAll() is all-or-nothing: one failed fetch (a phone on a
 // flaky connection, a 26 MB app) killed the whole install and the new worker never activated,
 // so the old build kept being served. A miss now costs one file, never the install.
@@ -102,6 +138,13 @@ async function fill(cache) {
   const sha = await shaMap();
   const prev = await previousCache();
   let urls = CORE.slice();
+  /* A lecture's figure pack is not optional. The fill used to allow a 2% shortfall over everything
+     it owed, which is about eleven files on this app - so a 1.4 MB pack that failed to download did
+     not stop the new worker taking over, and the phone ran a build whose figures it did not have.
+     That is how a device ends up showing an empty slot on a card whose figure is published. Packs
+     are therefore must-have on their own: if one is missing the fill is short, the worker does not
+     take over, and the browser retries the install - which is the retry a missing pack needs. */
+  const PACKS = new Set();
   let optional = new Set(CORE);          /* the hand-kept lists: best effort, never a reason to refuse */
   let html = "";
   /* The file list the site publishes is the authority. Reading it first means the fill does not
@@ -155,7 +198,7 @@ async function fill(cache) {
     while ((lm2 = lre.exec(man))) {
       const one = /"([^"]+)"/g;
       let f;
-      while ((f = one.exec(lm2[1] || ""))) urls.push(f[1] + "?v=" + mb);
+      while ((f = one.exec(lm2[1] || ""))) { const u = f[1] + "?v=" + mb; urls.push(u); PACKS.add(u); }
     }
   } catch (e) {}
   const seen = new Set(), list = [];
@@ -174,8 +217,12 @@ async function fill(cache) {
   const must = list.filter((u) => !optional.has(u));
   const mustHave = must.filter((u) => direct.has(u) || got[list.indexOf(u)] === true).length;
   const slack = Math.max(1, Math.floor(must.length * 0.02));
-  const ok = shell && must.length > 0 && mustHave >= must.length - slack;
-  if (ok) { await cache.put("__fill", new Response(String(mustHave) + "/" + String(must.length) + " must, " + String(have) + "/" + String(want) + " all")).catch(() => {}); }
+  /* ...but never for a figure pack. The slack exists so one missing optional file cannot freeze
+     every future update; a pack is not optional, it is the lecture's figures. */
+  const packsMissing = [...PACKS].filter((u) => !(direct.has(u) || got[list.indexOf(u)] === true));
+  const ok = shell && must.length > 0 && mustHave >= must.length - slack && packsMissing.length === 0;
+  if (ok) { await cache.put("__fill", new Response(String(mustHave) + "/" + String(must.length) + " must, " + String(have) + "/" + String(want) + " all, 0 packs missing")).catch(() => {}); }
+  else if (packsMissing.length) { try { await cache.put("__fill", new Response("SHORT: " + packsMissing.length + " pack(s) missing: " + packsMissing.slice(0, 5).join(" "))); } catch (e) {} }
   /* the map this build's bytes were checked against, kept for the next build to compare with */
   try { if (sha) await cache.put("__sha.json", new Response(JSON.stringify(sha), { headers: { "content-type": "application/json" } })); } catch (e) {}
   return { ok: ok, have: have, want: want, shell: shell, must: must.length, mustHave: mustHave };
@@ -338,8 +385,8 @@ function inject(res, req) {
       (outT.includes("tables.js") ? outT.replace(/(<script src="tables\.js[^"]*" defer><\/script>)/, "$1" + TAPTAG) :
         (outT.includes("</body>") ? outT.replace("</body>", TAPTAG + "</body>") : outT + TAPTAG));
     const out6 = outT2.includes("updateViaCache") ? outT2 : (outT2.includes("</body>") ? outT2.replace("</body>", SWFIX + "</body>") : outT2 + SWFIX);
-    const NATAG = '<script src="notes-unified.js?v=34" defer></' + 'script><script src="appextras.js?v=9" defer></' + 'script><script src="export-progress.js?v=2" defer></' + 'script><script src="planfix.js?v=7" defer></' + 'script><script src="planv5.js?v=3" defer></' + 'script>';
-    const out7 = outT2.includes("notes-unified.js?v=34") ? out6 : (out6.includes("</body>") ? out6.replace("</body>", NATAG + "</body>") : out6 + NATAG);
+    const NATAG = '<script src="' + SHELL.notes + '" defer></' + 'script><script src="' + SHELL.appextras + '" defer></' + 'script><script src="' + SHELL.exportProgress + '" defer></' + 'script><script src="' + SHELL.planfix + '" defer></' + 'script><script src="' + SHELL.planv5 + '" defer></' + 'script>';
+    const out7 = outT2.includes("notes-unified.js") ? out6 : (out6.includes("</body>") ? out6.replace("</body>", NATAG + "</body>") : out6 + NATAG);
     // the gate last, so it is in the document before anything paints, network copy or cached copy
     const outG = (isAppShellHtml(out7) && !out7.includes("m3lock-boot"))
       ? (/<head[^>]*>/i.test(out7) ? out7.replace(/<head[^>]*>/i, (m) => m + GATE) : GATE + out7)
