@@ -117,3 +117,123 @@ html:root:root[data-theme="night"] body #app .note.note .nq,
 html:root:root[data-theme="night"] body #app .note.note .na{
   color:#f2eeff!important;
 }
+
+/* ===== the notes screen: one note, two voices ==================================================
+
+   The fault: on the Notes tab every English paragraph and every Arabic line was its own hard
+   rectangle. Two separate rules were doing it, and neither is a stylesheet you can see in the link
+   list. index.html draws the ring - a 2px line of the subject's own colour inside every .pp and
+   .naar, with a glow blooming inward and a 1px dashed seam riding the same inset ("the ring inside
+   the pillow", ~line 4108) - and its slab pass gives each of them a wool face, a 14px corner and a
+   rim (~line 3045, night keeps the fill and the rim). notes-unified.js adds a third, its own
+   .naprose .naar bubble injected at runtime. Together they read as a stack of input fields.
+
+   Treatment A, the one he picked: no surface under either language. The English is the note and the
+   Arabic is the same note in the other voice - smaller, in the subject's violet, right to left,
+   held by a 2px rail on its right side that stops at three lines so a long Arabic does not grow a
+   tall bar beside it. Nothing else moves: the headings, the card, the tabs, the header and the space
+   above and below each pair keep the geometry they had, which is why the margins below are the old
+   padding plus the old margin, not new numbers.
+
+   The override law holds: repeat the id, repeat the class, sit last inside body. These rules land
+   after patch-bubbles.css (this file is linked last) and outrank the inline ring and slab passes,
+   which are only html body #app .pp / .card > .pp. */
+
+/* ---------- day: no surface, the English in the card's ink ---------- */
+html:root:root:not([data-theme="night"]) body #app .card.naprose > .pp.pp.pp,
+html:root:root:not([data-theme="night"]) body #app .card.naprose > .naar.naar.naar{
+  background:none!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  position:relative!important;
+}
+/* the ring and its seam are pseudo-elements, so they have to be taken off by name */
+html:root:root:not([data-theme="night"]) body #app .card.naprose > .pp.pp.pp::before,
+html:root:root:not([data-theme="night"]) body #app .card.naprose > .naar.naar.naar::before,
+html:root:root:not([data-theme="night"]) body #app .card.naprose > .pp.pp.pp::after,
+html:root:root:not([data-theme="night"]) body #app .card.naprose > .naar.naar.naar::after{
+  content:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  background:none!important;
+}
+html:root:root:not([data-theme="night"]) body #app .card.naprose > .pp.pp.pp{
+  font-size:15px!important;
+  padding:0!important;
+  margin:17px 0 0!important;
+}
+/* two English paragraphs with no Arabic between them keep the gap they had */
+html:root:root:not([data-theme="night"]) body #app .card.naprose > .pp.pp.pp + .pp.pp.pp{
+  margin-top:34px!important;
+}
+html:root:root:not([data-theme="night"]) body #app .card.naprose > .naar.naar.naar{
+  font-size:13.5px!important;
+  color:var(--sc-ink,#5b21b6)!important;
+  padding:0 10px 0 0!important;
+  margin:3px 0 17px!important;
+}
+/* the rail: the note's own colour, on its right side, never taller than three lines of the Arabic */
+html:root:root:not([data-theme="night"]) body #app .card.naprose > .naar.naar.naar::before{
+  content:""!important;
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+  width:2px!important;
+  height:min(5.55em,100%)!important;
+  border:0!important;
+  border-radius:1px!important;
+  background:currentColor!important;
+  opacity:.9!important;
+  box-shadow:none!important;
+  pointer-events:none!important;
+}
+
+/* ---------- night: the same piece of paper, in the dark ---------- */
+html:root:root[data-theme="night"] body #app .card.naprose > .pp.pp.pp,
+html:root:root[data-theme="night"] body #app .card.naprose > .naar.naar.naar{
+  background:none!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  position:relative!important;
+}
+html:root:root[data-theme="night"] body #app .card.naprose > .pp.pp.pp::before,
+html:root:root[data-theme="night"] body #app .card.naprose > .naar.naar.naar::before,
+html:root:root[data-theme="night"] body #app .card.naprose > .pp.pp.pp::after,
+html:root:root[data-theme="night"] body #app .card.naprose > .naar.naar.naar::after{
+  content:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  background:none!important;
+}
+html:root:root[data-theme="night"] body #app .card.naprose > .pp.pp.pp{
+  font-size:15px!important;
+  padding:0!important;
+  margin:17px 0 0!important;
+}
+html:root:root[data-theme="night"] body #app .card.naprose > .pp.pp.pp + .pp.pp.pp{
+  margin-top:34px!important;
+}
+html:root:root[data-theme="night"] body #app .card.naprose > .naar.naar.naar{
+  font-size:13.5px!important;
+  color:var(--sc-ink,#c4b5fd)!important;
+  padding:0 10px 0 0!important;
+  margin:3px 0 17px!important;
+}
+html:root:root[data-theme="night"] body #app .card.naprose > .naar.naar.naar::before{
+  content:""!important;
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+  width:2px!important;
+  height:min(5.55em,100%)!important;
+  border:0!important;
+  border-radius:1px!important;
+  background:currentColor!important;
+  opacity:.9!important;
+  box-shadow:none!important;
+  pointer-events:none!important;
+}
