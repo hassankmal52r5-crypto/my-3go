@@ -223,3 +223,5 @@
     return (E ? english(sid, E) : '') + T;
   };
 })();
+
+/* shell refresh proof 1.8.36: this file is part of the shell list and its token moved. */

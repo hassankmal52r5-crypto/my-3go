@@ -107,3 +107,5 @@
   try { if (typeof save === "function") save(); } catch (e) {}
   try { if (typeof render === "function") render(); } catch (e) {}
 })();
+
+/* shell refresh proof 1.8.36: this file is part of the shell list and its token moved. */

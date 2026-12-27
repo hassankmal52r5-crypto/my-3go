@@ -326,3 +326,5 @@
      function still exists, but nothing puts it in his way. */
   addCss();
 })();
+
+/* shell refresh proof 1.8.36: this file is part of the shell list and its token moved. */

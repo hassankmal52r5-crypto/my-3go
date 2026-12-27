@@ -16,10 +16,14 @@ const stamp = (fs.readFileSync(path.join(root, "build.json"), "utf8").match(/"bu
 const core = ["index.html", "sw.js", "build.json", "lec/manifest.js", "manifest.webmanifest"];
 const refs = [...html.matchAll(/<script[^>]+src="([^"?#]+)[^"]*"/g)].map(m => m[1]);
 const css = [...html.matchAll(/<link[^>]+href="([^"?#]+\.css)[^"]*"/g)].map(m => m[1]);
+/* Files the page asks for later, after first paint: they are part of the shell too, and leaving
+   them out meant the update path never refreshed them (notes-unified, extra, planv5,
+   export-progress, stickers). */
+const later = [...html.matchAll(/data-later="([^"?#]+)[^"]*"/g)].map(m => m[1]);
 const icon = ["icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
 
 const files = [], skipped = [];
-for (const rel of [...new Set([...core, ...refs, ...css, ...icon])]) {
+for (const rel of [...new Set([...core, ...refs, ...css, ...later, ...icon])]) {
   if (rel.startsWith("http") || rel.startsWith("//")) continue;
   const p = path.join(root, rel);
   if (!fs.existsSync(p) || !fs.statSync(p).isFile()) continue;

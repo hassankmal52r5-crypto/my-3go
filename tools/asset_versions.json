@@ -36,12 +36,12 @@
   "sha256": "19ef7c12b72b25cc23438a5a164b55d4f2f64698f2b12ba5791858d664a74d84"
  },
  "export-progress.js": {
-  "v": "2",
-  "sha256": "7e0c8461517c3da4b714f4f73110b0eb2a18652b5da2a832eaf594d307e39cc4"
+  "v": "3",
+  "sha256": "1b55d5b6dfbecf11e425b73737a2ed880cccd4bcc69dcfbbe96c3217cec7eff0"
  },
  "extra.js": {
-  "v": "76",
-  "sha256": "645305387888eed4710e67fb510471754eb3265cb9fe8cf31887c35f31b7cb6e"
+  "v": "77",
+  "sha256": "6253f5aac766d992b7280bd4c16361b09052aa024c6f6e8ad547a101152f9e27"
  },
  "fig-photo-1.js": {
   "v": "1",
@@ -80,16 +80,16 @@
   "sha256": "555da05b67360574808261de176ad4b1a4e4aeb4ff3c7742c5906a4aa6a9b421"
  },
  "notes-unified.js": {
-  "v": "35",
-  "sha256": "1e0741b00cadf2e39840cc99676ab0dea45ebb5ec881a0c162cce1f70dab1424"
+  "v": "36",
+  "sha256": "242a8787650890c59a9cdcfb02394f61dae419e8b70eaaff46c404fe6b2f2535"
  },
  "planfix.js": {
   "v": "7",
   "sha256": "523ea2e30b3cb947e7ade5eeca70793e198d81b9ab1f04ea6e9759b176d5a502"
  },
  "planv5.js": {
-  "v": "4",
-  "sha256": "b66936ed267b04942256a016612d6d3cfa90b48cdb45ba1b4c55f6e88b70e5e8"
+  "v": "5",
+  "sha256": "197a4c515f1e309a4e7bc24857c8da30f8a8c076a74466631ab9ab27846077ef"
  },
  "review.js": {
   "v": "27",
@@ -106,6 +106,10 @@
  "sc.js": {
   "v": "2",
   "sha256": "cb053af34322889bda52369afe8b94d1fb38a24ad8bce038b8febfd72299a95e"
+ },
+ "stickers.js": {
+  "v": "1",
+  "sha256": "7c3cb4d953e82cd2f708028b8aeccbb53262b13e3519e60fa4c4d4173322df72"
  },
  "tables.js": {
   "v": "14",

@@ -1,5 +1,5 @@
 {
- "build": "2026-12-27T0852",
+ "build": "2026-12-27T0857",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "subjects": [
   {
@@ -606,8 +606,8 @@
    "secs": 12,
    "quiz": 8,
    "recall": 13,
-   "bytes": 99426,
-   "h": "62e9ad",
+   "bytes": 94513,
+   "h": "5a55f9",
    "packs": [
     "figs_felt_np1.js",
     "figs_lec_np1.js",
@@ -786,8 +786,8 @@
    "secs": 19,
    "quiz": 10,
    "recall": 21,
-   "bytes": 100484,
-   "h": "a20453",
+   "bytes": 97514,
+   "h": "c3d0c9",
    "packs": [
     "figs_lec_np7.js",
     "figs_lec_np7_2.js"
@@ -946,8 +946,8 @@
    "secs": 21,
    "quiz": 8,
    "recall": 22,
-   "bytes": 88060,
-   "h": "1bb64a",
+   "bytes": 84443,
+   "h": "8eab39",
    "packs": [
     "figs_lec_np12.js",
     "figs_lec_np12_2.js"
@@ -2002,8 +2002,8 @@
    "secs": 7,
    "quiz": 10,
    "recall": 17,
-   "bytes": 64088,
-   "h": "c0020e",
+   "bytes": 61284,
+   "h": "f07e54",
    "packs": [
     "figs_felt_flat.js",
     "figs_felt_svg.js",
@@ -2087,8 +2087,8 @@
    "secs": 7,
    "quiz": 10,
    "recall": 17,
-   "bytes": 72166,
-   "h": "7e19f4",
+   "bytes": 67913,
+   "h": "fdf79e",
    "packs": [
     "figs_lec_mri3.js",
     "figs_felt_photo.js",

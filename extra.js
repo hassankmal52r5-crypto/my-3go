@@ -1706,3 +1706,5 @@ function trLec(lid){try{if(typeof DATA!=='undefined'&&DATA[lid])trWalk(DATA[lid]
  var prev=window.__lecOne;
  window.__lecOne=function(L){try{if(prev)prev(L)}catch(e){}if(L&&L.id)trLec(L.id)};})();
 })();
+
+/* shell refresh proof 1.8.36: this file is part of the shell list and its token moved. */
