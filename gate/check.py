@@ -17,6 +17,17 @@ Four rules, from the 27 Dec audit of the live build:
                                 almost no text can only pass through the census.
   R5  the row, not the asset    a felt_svg_* label carrier and its drawing are one card and
                                 are checked as one set of labels against one page.
+  R7  a half-removed figure    a pack that carries the __FELT geometry map must have the same
+                                keys in it as in FIGDATA. A key in one and not the other is a
+                                figure that claims a size and a label file and has no picture,
+                                or a picture nothing can size. Both gates passed that state
+                                once, which is why it is a rule now.
+  R6  a label off the plate     every <text> in a label overlay is measured in a real browser,
+                                its glyph box transformed through any enclosing scale and
+                                compared with the plate's own viewBox. A label whose box leaves
+                                the viewBox is cut on the card, so the row is refused. Measured
+                                with getBBox, never estimated from character counts: the estimate
+                                said 102, the measurement says fewer.
 
 Exit code 1 on any refusal. The blind spots print on every run, pass or fail, because a
 green run that hides them is worse than a red one.
@@ -30,7 +41,9 @@ Modes
 
 usage: python3 gate/check.py [--mode strict|ratchet] [--write-baseline] [--verbose]
 """
-import json, os, re, sys, unicodedata
+import html as _html
+import glob
+import json, os, re, shutil, subprocess, sys, tempfile, unicodedata
 
 GATE = os.path.dirname(os.path.abspath(__file__))
 
@@ -99,6 +112,196 @@ def row_id(r):
     return '%s %s [%s]' % (r['row'].split(' ')[0], r['row'].split(' ')[1], '+'.join(r['plates']))
 
 
+# ---------------------------------------------------------------- R6: labels inside the plate
+
+CHROME = ('google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser',
+          '/usr/bin/google-chrome', '/usr/bin/chromium')
+
+
+def _find_chrome():
+    for c in CHROME:
+        if c.startswith('/'):
+            if os.path.exists(c):
+                return c
+        else:
+            p = shutil.which(c)
+            if p:
+                return p
+    return None
+
+
+def lecture_svgs():
+    """Every label overlay in lec/: one entry per <svg> that carries text and a viewBox."""
+    root = os.path.dirname(GATE)
+    lecdir = os.path.join(root, 'lec')
+    out = []
+    if not os.path.isdir(lecdir):
+        return out
+    for name in sorted(os.listdir(lecdir)):
+        if not name.endswith('.js') or name in ('manifest.js', 'loader.js'):
+            continue
+        try:
+            src = open(os.path.join(lecdir, name), encoding='utf-8').read()
+        except OSError:
+            continue
+        m = re.search(r'\]=\s*(\{[\s\S]*\})\s*;?\s*$', src)
+        if not m:
+            continue
+        try:
+            data = json.loads(m.group(1))
+        except Exception:
+            continue
+
+        def walk(secs):
+            for s in secs or []:
+                for b in (s.get('blocks') or []):
+                    if not isinstance(b, dict):
+                        continue
+                    for lang in ('en', 'ar'):
+                        body = b.get(lang)
+                        if not isinstance(body, str):
+                            continue
+                        for k, svg in enumerate(
+                                re.findall(r'<svg[^>]*>[\s\S]*?</svg>', body)):
+                            if 'viewBox=' in svg and '<text' in svg:
+                                out.append({'file': name, 'sec': s.get('id'), 'n': k, 'svg': svg})
+                if s.get('subsections'):
+                    walk(s['subsections'])
+
+        walk(data.get('sections'))
+    return out
+
+
+PAGE = """<!doctype html><meta charset="utf-8">
+<style>body{font-family:system-ui,-apple-system,'Segoe UI','Noto Sans Arabic','DejaVu Sans',sans-serif;margin:0}
+#host{position:absolute;left:0;top:0;width:2400px}</style>
+<div id="host"></div><pre id="out">PENDING</pre>
+<script>
+const ITEMS = %s;
+const host = document.getElementById('host');
+const res = [];
+for (const it of ITEMS) {
+  host.innerHTML = it.svg;
+  const svg = host.querySelector('svg');
+  if (!svg || !svg.viewBox || !svg.viewBox.baseVal) continue;
+  const vb = svg.viewBox.baseVal;
+  svg.setAttribute('width', vb.width);
+  svg.setAttribute('height', vb.height);
+  const base = svg.getScreenCTM();
+  if (!base) continue;
+  const inv = base.inverse();
+  const texts = svg.querySelectorAll('text');
+  for (let i = 0; i < texts.length; i++) {
+    const t = texts[i];
+    let b;
+    try { b = t.getBBox(); } catch (e) { continue; }
+    if (!b || (!b.width && !b.height)) continue;
+    const ctm = t.getScreenCTM();
+    if (!ctm) continue;
+    const m = inv.multiply(ctm);
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    const pts = [[b.x, b.y], [b.x + b.width, b.y],
+                 [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]];
+    for (const p of pts) {
+      const q = new DOMPoint(p[0], p[1]).matrixTransform(m);
+      if (q.x < x0) x0 = q.x;
+      if (q.x > x1) x1 = q.x;
+      if (q.y < y0) y0 = q.y;
+      if (q.y > y1) y1 = q.y;
+    }
+    res.push({f: it.file, s: it.sec, i: i, t: (t.textContent || '').trim().slice(0, 60),
+              x0: x0, x1: x1, y0: y0, y1: y1, w: vb.width, h: vb.height});
+  }
+}
+document.getElementById('out').textContent = JSON.stringify(res);
+</script>
+"""
+
+
+def measure_labels(items):
+    """Real glyph boxes, in viewBox units, from a headless browser. None if no browser."""
+    chrome = _find_chrome()
+    if not chrome or not items:
+        return None
+    tmp = tempfile.mkdtemp(prefix='feltgate-')
+    page = os.path.join(tmp, 'measure.html')
+    with open(page, 'w', encoding='utf-8') as f:
+        f.write(PAGE % json.dumps(items))
+    try:
+        out = subprocess.run(
+            [chrome, '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
+             '--virtual-time-budget=20000', '--dump-dom', 'file://' + page],
+            capture_output=True, text=True, timeout=300).stdout
+    except Exception:
+        return None
+    m = re.search(r'<pre id="out">([\s\S]*?)</pre>', out)
+    if not m or m.group(1).strip() in ('', 'PENDING'):
+        return None
+    try:
+        return json.loads(_html.unescape(m.group(1)))
+    except Exception:
+        return None
+
+
+def clip_key(row):
+    return 'clip %s :: %s' % (row['s'], row['t'])
+
+
+def check_clips():
+    """R6. Returns (failures, measured_count, note)."""
+    items = lecture_svgs()
+    boxes = measure_labels(items)
+    if boxes is None:
+        return None, 0, 'no browser on this machine'
+    fails = []
+    for b in boxes:
+        if (b['x0'] < -0.5 or b['x1'] > b['w'] + 0.5
+                or b['y0'] < -0.5 or b['y1'] > b['h'] + 0.5):
+            side = []
+            if b['x0'] < -0.5:
+                side.append('%.0f left of the plate' % -b['x0'])
+            if b['x1'] > b['w'] + 0.5:
+                side.append('%.0f past the right edge' % (b['x1'] - b['w']))
+            if b['y0'] < -0.5:
+                side.append('%.0f above the top' % -b['y0'])
+            if b['y1'] > b['h'] + 0.5:
+                side.append('%.0f below the bottom' % (b['y1'] - b['h']))
+            fails.append(({'row': '%s %s' % (b['f'].replace('.js', ''), b['s']),
+                           's': b['s'], 't': b['t'], 'f': b['f'],
+                           'id': clip_key(b)},
+                          'label-clipped',
+                          '%s (%s) runs %s in a %gx%g plate'
+                          % (b['t'], b['f'], ' and '.join(side), b['w'], b['h'])))
+    return fails, len(boxes), ''
+
+
+def check_pairs():
+    """R7. A key must exist in FIGDATA and __FELT, or in neither."""
+    root = os.path.dirname(GATE)
+    fails = []
+    for path in sorted(glob.glob(os.path.join(root, 'figs_*.js'))):
+        try:
+            src = open(path, encoding='utf-8', errors='ignore').read()
+        except OSError:
+            continue
+        geo = set(re.findall(r'__FELT\["([^"]+)"\]', src))
+        if not geo:
+            continue                      # this pack does not use the geometry map at all
+        data = set(re.findall(r'FIGDATA\["([^"]+)"\]', src))
+        name = os.path.basename(path)
+        for k in sorted(data - geo):
+            fails.append(({'row': '%s %s' % (name, k[:24]), 'id': 'pair %s :: %s' % (name, k)},
+                          'half-figure',
+                          '%s defines the picture for %r but no geometry entry: a figure with '
+                          'no size and no label file' % (name, k)))
+        for k in sorted(geo - data):
+            fails.append(({'row': '%s %s' % (name, k[:24]), 'id': 'pair %s :: %s' % (name, k)},
+                          'half-figure',
+                          '%s defines geometry for %r but no picture: a card that claims a size '
+                          'and draws nothing' % (name, k)))
+    return fails
+
+
 def main():
     argv = sys.argv[1:]
     verbose = '--verbose' in argv
@@ -122,7 +325,8 @@ def main():
 
     fails = []
     counts = {'pass': 0, 'human': 0, 'no-recorded-page': 0, 'page-not-in-deck': 0,
-              'page-is-title-slide': 0, 'labels-missing': 0}
+              'page-is-title-slide': 0, 'labels-missing': 0, 'label-clipped': 0,
+              'half-figure': 0}
     no_hash = 0
 
     for r in rows:
@@ -175,14 +379,31 @@ def main():
             continue
         counts['pass'] += 1
 
-    baseline = load('baseline.json') or {}
-    known = set(baseline.get('refused') or [])
-    new_fails = [f for f in fails if row_id(f[0]) not in known]
-    fixed = [r for r in known if r not in {row_id(f[0]) for f in fails}]
+    clip_fails, clip_measured, clip_note = check_clips()
+    if clip_fails is None:
+        print('felt gate: R6 NOT EVALUATED - %s.' % clip_note)
+        print('A rule that cannot run is not a pass: install a browser or fix the runner.')
+        print('Nothing publishes while this is unknown.')
+        return 2
+    counts['label-clipped'] = len(clip_fails)
+    fails.extend(clip_fails)
+    pair_fails = check_pairs()
+    counts['half-figure'] = len(pair_fails)
+    fails.extend(pair_fails)
 
-    print('felt gate - %d plates in %d rows  (mode: %s)' % (len(plates), len(rows), mode))
+    baseline = load('baseline.json') or {}
+    def fid(r):
+        return r.get('id') or row_id(r)
+
+    known = (set(baseline.get('refused') or []) | set(baseline.get('clipped') or [])
+             | set(baseline.get('unpaired') or []))
+    new_fails = [f for f in fails if fid(f[0]) not in known]
+    fixed = [r for r in known if r not in {fid(f[0]) for f in fails}]
+
+    print('felt gate - %d plates in %d rows, %d labels measured in the browser  (mode: %s)'
+          % (len(plates), len(rows), clip_measured, mode))
     for k in ('pass', 'human', 'no-recorded-page', 'page-not-in-deck',
-              'page-is-title-slide', 'labels-missing'):
+              'page-is-title-slide', 'labels-missing', 'label-clipped', 'half-figure'):
         print('  %-20s %d' % (k, counts[k]))
     print()
     for r, why, detail in fails:
@@ -199,13 +420,20 @@ def main():
     print('     only once it is transcribed in gate/page-callouts.json.')
     print('  4. gate/pages.json is generated from the deck PDFs, which CI cannot see. A deck')
     print('     that changes must be re-run through gate/build-pages.py and committed.')
-    print('  5. %d of %d rows carry no image hash: a redrawn plate is not detected until its'
+    print('  5. R6 measures with the fonts this machine has. A label sitting exactly on the')
+    print('     edge can measure a few units differently on another runner. It cannot hide a')
+    print('     label that is a whole word off the plate, which is what the rule is for.')
+    print('  6. %d of %d rows carry no image hash: a redrawn plate is not detected until its'
           % (no_hash, len(rows)))
     print('     provenance is re-recorded. Record it with gate/record-plate.py.')
     if write_baseline:
         json.dump({'note': 'Refusals that existed when the gate went in. This list may only '
-                           'shrink. A row here that starts passing must be deleted from it.',
-                   'refused': sorted({row_id(f[0]) for f in fails})},
+                           'shrink. A row here that starts passing must be deleted from it. '
+                           '"clipped" is R6: labels measured outside their plate viewBox.',
+                   'refused': sorted({fid(f[0]) for f in fails
+                                      if f[1] not in ('label-clipped', 'half-figure')}),
+                   'clipped': sorted({fid(f[0]) for f in fails if f[1] == 'label-clipped'}),
+                   'unpaired': sorted({fid(f[0]) for f in fails if f[1] == 'half-figure'})},
                   open(os.path.join(GATE, 'baseline.json'), 'w'), indent=1)
         print()
         print('baseline written: %d known refusals -> gate/baseline.json' % len(fails))

@@ -1,5 +1,5 @@
 {
- "note": "Refusals that existed when the gate went in. This list may only shrink. A row here that starts passing must be deleted from it.",
+ "note": "Refusals that existed when the gate went in. This list may only shrink. A row here that starts passing must be deleted from it. \"clipped\" is R6: labels measured outside their plate viewBox.",
  "refused": [
   "bio-01 10 [felt_bio1_chrom.webp]",
   "bio-01 10 [felt_bio1_stages.webp]",
@@ -133,5 +133,7 @@
   "tech-13 4 [felt_tech13g_2.webp]",
   "tech-13 5 [felt_tech13p_6.webp]",
   "tech-13 6 [felt_tech13p_7.webp]"
- ]
+ ],
+ "clipped": [],
+ "unpaired": []
 }
