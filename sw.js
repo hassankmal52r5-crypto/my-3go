@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-27T1637";
+const BUILD = "2026-12-27T1657";
 const CACHE = "my3go-" + BUILD + "-r6";   /* bumped so a phone that cached the reverted build installs a fresh cache */
 const PREFIX = "my3go-";
 
@@ -238,8 +238,19 @@ function isLecKey(key) {
     return /\/lec\/[^/]+\.js$/.test(u.pathname) && !/\/lec\/manifest\.(js|json)$/.test(u.pathname);
   } catch (e) { return false; }
 }
+/* A figure pack is matched strictly too. lookup() ignores the query string for shell files, which is
+   right for a script whose bytes rarely move - but a pack is versioned by the build, and answering
+   figs_felt_bio1.js?v=<new build> with the copy cached under an older build hands the app the older
+   figures. That is how a card whose plate is published can paint last build's flat image: FIGDATA
+   gets whatever the stale pack carried under the same key, and nothing on the page looks broken. */
+function isPackKey(key) {
+  try {
+    const u = new URL(typeof key === "string" ? key : key.url, self.location.href);
+    return /\/figs_[^/]*\.js$/.test(u.pathname);
+  } catch (e) { return false; }
+}
 async function lookup(key) {
-  const strict = isLecKey(key);
+  const strict = isLecKey(key) || isPackKey(key);
   try {
     const cur = await caches.open(CACHE);
     let hit = await cur.match(key);
