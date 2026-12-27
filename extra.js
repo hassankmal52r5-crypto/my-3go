@@ -86,7 +86,7 @@
 (function(){
   try{
     if(!window.PICS2||typeof PICS==="undefined")return;
-    ["ct1","ct2","ct3","bio1","bio2","bio3"].forEach(k=>{delete PICS[k]});
+    ["ct1","ct2","ct3","bio1","bio3"].forEach(k=>{delete PICS[k]});
     Object.assign(PICS, window.PICS2);
     if(typeof hydrate==="function")hydrate();
   }catch(e){}

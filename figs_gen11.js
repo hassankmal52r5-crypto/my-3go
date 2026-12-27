@@ -7,7 +7,7 @@ FIGDATA["bio3n_08.webp"]="data:image/webp;base64,UklGRgBEAABXRUJQVlA4IPRDAACQOgG
 (function(){
 var SLIDES={"bio2n_01.webp":8,"bio2n_02.webp":20,"bio2n_03.webp":21,"bio2n_04.webp":25,"bio2n_05.webp":29,"bio2n_06.webp":29,"bio3n_01.webp":7,"bio3n_02.webp":11,"bio3n_03.webp":15,"bio3n_04.webp":18,"bio3n_05.webp":19,"bio3n_06.webp":21,"bio3n_07.webp":28,"bio3n_08.webp":29,"bio4n_01.webp":7};
 var GEN={"bio2n_01.webp":1,"bio2n_02.webp":1,"bio2n_03.webp":1,"bio2n_04.webp":1,"bio2n_05.webp":1,"bio2n_06.webp":1,"bio3n_04.webp":1,"bio3n_05.webp":1,"bio3n_07.webp":1,"bio3n_08.webp":1};
-var BIOMAPS={"bio2":{"1":["bio2n_01.webp"],"3":["bio2n_02.webp"],"4":["bio2n_03.webp"],"5":["bio2n_04.webp"],"6":["bio2n_05.webp","bio2n_06.webp"]},"bio3":{"1":["bio3n_01.webp"],"2":["bio3n_02.webp","bio3n_03.webp"],"4":["bio3n_04.webp","bio3n_05.webp"],"5":["bio3n_06.webp"],"7":["bio3n_07.webp","bio3n_08.webp"]},"bio4":{"3":["bio4n_01.webp"]}};
+var BIOMAPS={"bio2":{"0":["bio2n_01.webp"],"3":["bio2n_02.webp"],"4":["bio2n_03.webp"],"5":["bio2n_04.webp"],"6":["bio2n_05.webp","bio2n_06.webp"]},"bio3":{"1":["bio3n_01.webp"],"2":["bio3n_02.webp","bio3n_03.webp"],"4":["bio3n_04.webp","bio3n_05.webp"],"5":["bio3n_06.webp"],"7":["bio3n_07.webp","bio3n_08.webp"]},"bio4":{"3":["bio4n_01.webp"]}};
 function picHtml(f){
  var s=SLIDES[f]||0;
  var cap=GEN[f]?("Generated diagram · stands in for slide "+s):("Slide image · slide "+s);

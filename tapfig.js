@@ -1615,7 +1615,14 @@ window.TAPPARTS = {
    if(!d)return false;
    if(d.figs!=null&&String(d.figs).toLowerCase()==="own")return true;
    var ss=d.sections||[];
-   for(var i=0;i<ss.length;i++){ if(ss[i]&&ss[i].figs&&ss[i].figs.length)return true; }
+   for(var i=0;i<ss.length;i++){
+    if(ss[i]&&ss[i].figs&&ss[i].figs.length)return true;
+    /* A rebuilt lecture carries its figures in the block html, not in sc.figs. Without this scan a
+       lecture with six own figures answers false here, and every pack that wraps picsFor repaints
+       it on top of them - the bug that doubled bio-02 and put the spectrum in the wrong section. */
+    var bs=(ss[i]&&ss[i].blocks)||[];
+    for(var j=0;j<bs.length;j++){ if(/data-f=/.test(String(bs[j]&&bs[j].en||"")))return true; }
+   }
    return false;
   }catch(e){ return false; }
  }
@@ -1739,3 +1746,42 @@ T["np1g_decay.webp"]={parts:[
  {"n":"Electron capture (EC)","j":"(2) \u03b2-decay: negatron (\u03b2-), positron (\u03b2+), electron capture (EC).","r":[61,41,17,37]},
  {"n":"\u03b3-decay","j":"(3) \u03b3-decay.","r":[80,41,18,37]}
 ]};})();
+
+/* Transparent bio-2 plates carry no mat of their own, so nothing may be drawn behind them and
+   the night theme must not invert them: img.figwhite is inverted at night to tame a baked white
+   mat, and inverting a transparent felt drawing only darkens the wool and its labels. Scoped to
+   these plates by file name, set inline with important so no stylesheet can win. */
+(function(){
+ function deMat(){
+  try{
+   var ims=document.querySelectorAll('img[data-f^="felt_bio2n_"]');
+   for(var i=0;i<ims.length;i++){
+    var im=ims[i];
+    im.style.setProperty('filter','none','important');
+    im.style.setProperty('box-shadow','none','important');
+    im.style.setProperty('background','none','important');
+    im.style.setProperty('border','0','important');
+    im.style.setProperty('border-radius','0','important');
+    var p=im.parentElement,n=0;
+    while(p&&n<4){
+     var cl=(p.className||'')+'';
+     if(/\b(card|sec|blk)\b/.test(cl))break;
+     p.style.setProperty('background','none','important');
+     p.style.setProperty('background-image','none','important');
+     p.style.setProperty('box-shadow','none','important');
+     p.style.setProperty('border','0','important');
+     p=p.parentElement;n++;
+    }
+   }
+  }catch(e){}
+ }
+ window.__deMat=deMat;
+ deMat();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',deMat);
+ window.addEventListener('load',deMat);
+ /* no timer: the static :has() rules in index.html do this at layout time; a timer here raced the screenshot */
+ try{
+  new MutationObserver(deMat).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+  new MutationObserver(deMat).observe(document.body,{childList:true,subtree:true});
+ }catch(e){}
+})();

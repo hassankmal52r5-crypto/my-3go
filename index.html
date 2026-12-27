@@ -1137,6 +1137,7 @@ min-width:0;width:100%;max-width:100%;box-sizing:border-box;unicode-bidi:plainte
 html[data-theme="night"] .pic,html[data-theme="night"] .pic img{background:transparent}
 html[data-theme="night"] .pic img{border-color:rgba(var(--nA),.38)}
 html[data-theme="night"] img.figwhite{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="night"] body #app img[data-f^="felt_bio2"]{filter:none!important}
 html[data-theme="day"] img.figwhite{filter:none}.pic .vexp{top:4px;right:4px;background:#ede9fe;border-color:#c4b5fd;color:#6d28d9}
 /* A figure's labels and caption follow the same language toggle the Arabic prose uses, which the
    shell already sets as .show-ar on the card. One label layer holds both languages at identical
@@ -6078,17 +6079,65 @@ html[data-theme="night"] body[data-subj="inst"]{
    draws the frame and it follows the theme.
    The plates keep their exact original pixel dimensions and the content sits at
    its original coordinates, so nothing reflows and no box moves. */
-html:not([data-theme="night"]) body #app .pic img[data-f^="felt_"],
-html:not([data-theme="night"]) body #app .svgfig img[data-f^="felt_"]{
+html:not([data-theme="night"]) body #app .pic img[data-f^="felt_"]:not([data-f^="felt_bio2"]),
+html:not([data-theme="night"]) body #app .svgfig img[data-f^="felt_"]:not([data-f^="felt_bio2"]){
   background:#e6deca!important;              /* the mat colour the plates used to carry */
   border:1px solid #d9cfb6!important;
   border-radius:14px!important;
 }
-html[data-theme="night"] body #app .pic img[data-f^="felt_"],
-html[data-theme="night"] body #app .svgfig img[data-f^="felt_"]{
+html[data-theme="night"] body #app .pic img[data-f^="felt_"]:not([data-f^="felt_bio2"]),
+html[data-theme="night"] body #app .svgfig img[data-f^="felt_"]:not([data-f^="felt_bio2"]){
   background:rgba(24,20,44,.55)!important;   /* dark frame instead of a cream slab */
   border:1px solid rgba(140,130,190,.35)!important;
   border-radius:14px!important;
+}
+
+/* The bio-2 transparent plates bring their own cream felt board inside the
+   drawing, so the .figwrap slab behind them doubled it into a second mat.
+   For those plates only: no slab, no wool texture, no drop shadow. */
+/* The figure block itself (.fighot/.blk) carries the wool mat - #191532 plus the glow/shade tiles.
+   Under a transparent plate that mat reads as a purple slab with a hard edge at the image box, which
+   is the board the transparent artwork was meant to lose. Scoped to the bio-2 plates only: other
+   lectures keep the mat until their own art is transparent. */
+html body #app .blk:has(img[data-f^="felt_bio2"]),html body #app .fighot:has(img[data-f^="felt_bio2"]){
+  background:none!important;
+  background-image:none!important;
+  background-color:transparent!important;
+  background-blend-mode:normal!important;
+  box-shadow:none!important;
+}
+html body #app .pic:has(img[data-f^="felt_bio2"]),
+html body #app .figwrap:has(img[data-f^="felt_bio2"]),
+html body #app .svgfig:has(img[data-f^="felt_bio2"]),
+html body #app .picw:has(img[data-f^="felt_bio2"]),
+html body #app .figimg:has(img[data-f^="felt_bio2"]){
+  background:none!important;
+  background-image:none!important;
+  background-color:transparent!important;
+  background-blend-mode:normal!important;
+  box-shadow:none!important;
+  border:0!important;
+}
+html body #app .card .pic img[data-f^="felt_bio2"],
+html body #app .card .svgfig img[data-f^="felt_bio2"],
+html body #app .card .picw img[data-f^="felt_bio2"],
+html body #app .card .figwrap img[data-f^="felt_bio2"],
+html body #app .pic img[data-f^="felt_bio2"],
+html body #app .svgfig img[data-f^="felt_bio2"],
+html body #app .picw img[data-f^="felt_bio2"],
+html body #app .figwrap img[data-f^="felt_bio2"]{
+  box-shadow:none!important;
+  border:0!important;
+  outline:0!important;
+  background:none!important;
+  border-radius:0!important;
+  filter:none!important;
+}
+html body #app img[data-f^="felt_bio2"]{
+  box-shadow:none!important;
+  border:0!important;
+  background:none!important;
+  border-radius:0!important;
 }
 </style>
 
@@ -6164,7 +6213,7 @@ html:root:root body #app#app .fighot:has(img[data-f^="felt_"]){background:transp
 </body>
 </html>
 
-<script src="figs2.js?v=78" defer></script><script type="text/plain" data-later="extra.js?v=77"></script><script src="tables.js?v=14" defer></script><script src="tapfig.js?v=9" defer></script><script src="tap.js?v=1" defer></script><script src="figload.js?v=6" defer></script><script src="figgen.js?v=1" defer></script><script type="text/plain" data-later="notes-unified.js?v=36"></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=1" defer></script><script src="figcaps.js?v=2" defer></script><script type="text/plain" data-later="export-progress.js?v=3"></script><script src="planfix.js?v=7" defer></script><script type="text/plain" data-later="planv5.js?v=5"></script><script src="gate.js?v=3" defer></script>
+<script src="figs2.js?v=78" defer></script><script type="text/plain" data-later="extra.js?v=78"></script><script src="tables.js?v=14" defer></script><script src="tapfig.js?v=10" defer></script><script src="tap.js?v=1" defer></script><script src="figload.js?v=6" defer></script><script src="figgen.js?v=1" defer></script><script type="text/plain" data-later="notes-unified.js?v=36"></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=1" defer></script><script src="figcaps.js?v=2" defer></script><script type="text/plain" data-later="export-progress.js?v=3"></script><script src="planfix.js?v=7" defer></script><script type="text/plain" data-later="planv5.js?v=5"></script><script src="gate.js?v=3" defer></script>
 <script src="tapadv.js?v=2" defer></script><script src="review.js?v=27" defer></script>
 <script src="cumul.js?v=16" defer></script>
 <script src="newmodes.js?v=3" defer></script>

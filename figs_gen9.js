@@ -71,23 +71,13 @@ window.__fillCtCards=function(){
    try{
    if(c.querySelector(".pic,.svgfig,.figslotbox"))continue;
    var h=window.__ctCards(lid,i);
-   if(!h){
-    /* nothing drawn for this section: use the deck's own placement map, exact heading only */
-    var m=window.PICS2&&window.PICS2[lid];
-    if(m&&window.FIGDATA){
-     var head=(c.querySelector("h3")||{}).textContent||"";
-     var title=String(head).trim();
-     var acc="";
-     for(var q=0;q<m.length;q++){
-      var p2=m[q];
-      if(!p2||p2.length<4)continue;
-      if(String(p2[3]).trim()!==title)continue;
-      if(!window.FIGDATA[p2[0]])continue;
-      acc+='<div class="pic" onclick="openPic(\''+p2[0]+'\')"><button class="vexp" type="button">\u2922 Zoom</button><img alt="slide '+p2[1]+'" data-f="'+p2[0]+'"><div class="figcap">\u0633\u0644\u0627\u064a\u062f '+p2[1]+' \u00b7 \u0627\u0636\u063a\u0637 \u0644\u0644\u062a\u0643\u0628\u064a\u0631</div></div>';
-     }
-     h=acc;
-    }
-   }
+   /* REMOVED 2026-12-27: the PICS2 heading fallback that used to sit here.
+      It appended a bare .pic into any card that showed no figure yet, matching PICS2's entry title
+      against the card's h3. Two things made it wrong. It could paint into a card before that card's
+      own block had hydrated, which is the panelled copy plus a bare copy below it the owner
+      photographed on bio-02. And it placed by title, so a section could receive a figure the
+      lecture file never puts there. Nothing paints a figure that is not placed by the lecture file.
+      __ctCards above stays: ct1, ct2 and ct3 have no blocks of their own and depend on it. */
    if(!h)continue;
    var d=document.createElement("div");d.innerHTML=h;
    var node=d.firstChild;if(!node)continue;

@@ -633,5 +633,33 @@
   "inst-03_f03 is carried once, as felt_inst3_03; the second key felt_svg_inst3_2_1 was the same bytes and was removed.",
   "Labels are English only, live text, never baked into the images. figures_felt.json carries rot for the one rotated label and color for labels that sit on dark felt."
  ],
- "note_mat_recut": "2026-12-26: 69 matted plates re-cut - the cream mat was cropped to the content box and the canvas restored to the original pixel dimensions with transparency, at the original coordinates, so the box does not move and nothing reflows; the app draws the frame from mat-frame.css (cream #e6deca by day, dark at night). 68 of the 69 have transparent corners; the 69th has content touching a corner, which is correct for that plate and not a missed crop - do not re-cut it."
+ "note_mat_recut": "2026-12-26: 69 matted plates re-cut - the cream mat was cropped to the content box and the canvas restored to the original pixel dimensions with transparency, at the original coordinates, so the box does not move and nothing reflows; the app draws the frame from mat-frame.css (cream #e6deca by day, dark at night). 68 of the 69 have transparent corners; the 69th has content touching a corner, which is correct for that plate and not a missed crop - do not re-cut it.",
+ "rules": {
+  "stated_by": "the owner, 2026-12-27, in Arabic with the English beside it",
+  "figures": [
+   {
+    "ar": "كل صورة تتبدل مكان القديمة و القديمة تتحذف",
+    "en": "each felt figure takes the old figure's exact place and the old one is deleted"
+   },
+   {
+    "ar": "مفيش صورة تنزل في مكان مش مكانها",
+    "en": "no figure is placed in a section it does not belong to"
+   },
+   {
+    "ar": "مفيش تكرار",
+    "en": "nothing appears twice"
+   },
+   {
+    "ar": "مفيش سكشن فاضي",
+    "en": "no section is left without its figure"
+   },
+   {
+    "ar": "مفيش استنتاج: أي حاجة ليها مرجع في درايف تتأكد من الدريڤ نفسه",
+    "en": "no inference: anything with a Drive reference is checked against the Drive original"
+   }
+  ],
+  "mechanism": "Nothing paints a figure that is not placed by the lecture file. Two things can, and both go once every lecture that depends on them is wired explicitly: the slide-index map assigned from window.PICS2 into PICS in extra.js, and the heading injector in figs_gen9.js.",
+  "how_a_figure_ships": "one .pic block per figure, inside the English string of its own section, carrying data-f and no src, with the felt key in the lecture's packs so hydrate fills it. Frames for all five rules reach the owner before any push.",
+  "captions": "a felt figure keeps the caption its old figure had, word for word. A felt block that loses the old figure's caption has silently dropped a line of the lecture, which is a content change, not a styling one."
+ }
 }

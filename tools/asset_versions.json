@@ -40,8 +40,8 @@
   "sha256": "1b55d5b6dfbecf11e425b73737a2ed880cccd4bcc69dcfbbe96c3217cec7eff0"
  },
  "extra.js": {
-  "v": "77",
-  "sha256": "6253f5aac766d992b7280bd4c16361b09052aa024c6f6e8ad547a101152f9e27"
+  "v": "78",
+  "sha256": "6e52c2f7d6d007f8dd0072e10c113e5ebc308218fa448b65b4bd2d032c763d81"
  },
  "fig-photo-1.js": {
   "v": "1",
@@ -124,7 +124,7 @@
   "sha256": "b7dae3f65399e2d22956bdb1b46daa55b9a032b84b2b2b50b8b5e3368b8f36fe"
  },
  "tapfig.js": {
-  "v": "9",
-  "sha256": "6ef65a911bb37bfa6485abdcce7f5811390d6386616d7ec521e04d0f26403fb2"
+  "v": "10",
+  "sha256": "32b25e0036dcd44d53e8ba2447e0adc5f305a61ea4b57f8aafd8a8ab296283d5"
  }
 }
