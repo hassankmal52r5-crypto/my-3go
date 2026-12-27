@@ -6138,10 +6138,10 @@ html[data-theme="night"] #vfull img.figphoto{
 /* 1.8.38 - the subject tab row stays at the top while a lecture scrolls. Same icons, same order,
    same colours, same size: it pins, nothing else changes. It keeps its own space in the page, so
    the cards never start under it and the last card is still reachable. */
-#tabstrip{position:sticky!important;top:0!important;z-index:60!important;
+html:root:root body #app #tabstrip#tabstrip{position:sticky!important;top:0!important;z-index:60!important;
  background-color:#f4ecdc!important;background-image:none!important;
  box-shadow:0 10px 16px -12px rgba(58,44,26,.55)!important}
-html[data-theme="night"] #tabstrip{background-color:#191532!important;
+html:root:root[data-theme="night"] body #app #tabstrip#tabstrip{background-color:#191532!important;
  box-shadow:0 10px 16px -12px rgba(0,0,0,.80)!important}
 /* a generated drawing's plate is a rule, not the picture: .fighot is the wrapper that still
    carried a pale ground on three panels. Photographs match neither selector and keep theirs. */
