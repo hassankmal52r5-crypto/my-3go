@@ -8,8 +8,8 @@
   "sha256": "b0230c933017f337e5fbeeb4d5940ff8983eddf70d5e9774f56f242ba20aa3fe"
  },
  "app-core.js": {
-  "v": "54",
-  "sha256": "ce0ea30274c55f041312ccd94eed69c78f4191796457a5c9a143130bd701c84d"
+  "v": "55",
+  "sha256": "3fbd413bdbaee27c871d949f15311c9bed9876a5b0f9542ec18747d56db63708"
  },
  "app-features.js": {
   "v": "19",
@@ -106,10 +106,6 @@
  "sc.js": {
   "v": "2",
   "sha256": "cb053af34322889bda52369afe8b94d1fb38a24ad8bce038b8febfd72299a95e"
- },
- "session.js": {
-  "v": "3",
-  "sha256": "64251a51d2017116f04490d3c63cd7ee276cecbdc0ec536c8541dc1243e31421"
  },
  "tables.js": {
   "v": "14",

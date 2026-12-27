@@ -1,5 +1,5 @@
 {
- "build": "2026-12-27T0748",
+ "build": "2026-12-27T0815",
  "files": [
   "index.html",
   "sw.js",
@@ -11,7 +11,6 @@
   "lec/loader.js",
   "fig-photo-1.js",
   "app-core.js",
-  "session.js",
   "app-features.js",
   "examnet.js",
   "bossdef.js",
@@ -35,7 +34,6 @@
   "rival.js",
   "autopsy.js",
   "angry.js",
-  "session.css",
   "felt_night.css",
   "felt_night_bio1.css",
   "wool_figs.css",

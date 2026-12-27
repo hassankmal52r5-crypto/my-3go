@@ -1471,7 +1471,8 @@ function renderInner(){
  initViewers();
  /* the card session draws itself around the Learn tab's cards; it reads the DOM the tab just made
     and never rebuilds a card */
- if(window.__sessMount)try{window.__sessMount()}catch(e){}
+/* the card-by-card session was removed on his instruction: the Learn tab goes back to the
+   plain list of cards, as it was before 1.8.35. */
 }
 /* ---------- fun pack: streak, boss, wrapped ---------- */
 function dkey(d){d=d||new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
