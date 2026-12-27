@@ -1,0 +1,486 @@
+{
+ "plate": "felt_bio1n_01.webp",
+ "source": "bio1n_01.webp",
+ "source_px": [
+  1600,
+  900
+ ],
+ "note": "No text is baked into the plate. Every word here is live text in the label layer, in the same place it sits in bio1n_01. Line breaks are part of the spec so the text fits its column at 10px on a 390 card.",
+ "min_px": 10,
+ "labels": [
+  {
+   "text": "Atomic",
+   "lines": [
+    "Atomic"
+   ],
+   "col": "Atomic",
+   "row": "header",
+   "x": 10.0,
+   "y": 10.45,
+   "size": 10.5,
+   "weight": 700,
+   "colw": 18.75,
+   "col_x": [
+    2.03,
+    20.81
+   ],
+   "band_y": [
+    4.7,
+    16.2
+   ],
+   "lh": 0.95
+  },
+  {
+   "text": "N, Ca, P, K, Na, Cl",
+   "lines": [
+    "N, Ca, P, K,",
+    "Na, Cl"
+   ],
+   "col": "Atomic",
+   "row": "N, Ca, P, K,",
+   "x": 10.0,
+   "y": 23.05,
+   "size": 10,
+   "weight": 600,
+   "colw": 18.75,
+   "col_x": [
+    2.03,
+    20.81
+   ],
+   "band_y": [
+    16.2,
+    29.9
+   ],
+   "lh": 0.9
+  },
+  {
+   "text": "H",
+   "lines": [
+    "H"
+   ],
+   "col": "Atomic",
+   "row": "H",
+   "x": 10.0,
+   "y": 36.95,
+   "size": 10,
+   "weight": 600,
+   "colw": 18.75,
+   "col_x": [
+    2.03,
+    20.81
+   ],
+   "band_y": [
+    29.9,
+    44.0
+   ],
+   "lh": 1.0
+  },
+  {
+   "text": "C",
+   "lines": [
+    "C"
+   ],
+   "col": "Atomic",
+   "row": "C",
+   "x": 10.0,
+   "y": 53.4,
+   "size": 10,
+   "weight": 600,
+   "colw": 18.75,
+   "col_x": [
+    2.03,
+    20.81
+   ],
+   "band_y": [
+    44.0,
+    62.8
+   ],
+   "lh": 1.0
+  },
+  {
+   "text": "O",
+   "lines": [
+    "O"
+   ],
+   "col": "Atomic",
+   "row": "O",
+   "x": 10.0,
+   "y": 79.0,
+   "size": 10,
+   "weight": 600,
+   "colw": 18.75,
+   "col_x": [
+    2.03,
+    20.81
+   ],
+   "band_y": [
+    62.8,
+    95.2
+   ],
+   "lh": 1.0
+  },
+  {
+   "text": "Molecular",
+   "lines": [
+    "Molecular"
+   ],
+   "col": "Molecular",
+   "row": "header",
+   "x": 29.0,
+   "y": 10.45,
+   "size": 10.5,
+   "weight": 700,
+   "colw": 17.75,
+   "col_x": [
+    22.07,
+    40.13
+   ],
+   "band_y": [
+    4.7,
+    16.2
+   ],
+   "lh": 0.95
+  },
+  {
+   "text": "Lipid",
+   "lines": [
+    "Lipid"
+   ],
+   "col": "Molecular",
+   "row": "Lipid",
+   "x": 29.0,
+   "y": 22.85,
+   "size": 10,
+   "weight": 600,
+   "colw": 17.75,
+   "col_x": [
+    22.07,
+    40.13
+   ],
+   "band_y": [
+    16.2,
+    29.5
+   ],
+   "lh": 1.0
+  },
+  {
+   "text": "Water",
+   "lines": [
+    "Water"
+   ],
+   "col": "Molecular",
+   "row": "Water",
+   "x": 29.0,
+   "y": 41.4,
+   "size": 10,
+   "weight": 600,
+   "colw": 17.75,
+   "col_x": [
+    22.07,
+    40.13
+   ],
+   "band_y": [
+    29.5,
+    53.3
+   ],
+   "lh": 1.0
+  },
+  {
+   "text": "Proteins",
+   "lines": [
+    "Proteins"
+   ],
+   "col": "Molecular",
+   "row": "Proteins",
+   "x": 29.0,
+   "y": 60.5,
+   "size": 10,
+   "weight": 600,
+   "colw": 17.75,
+   "col_x": [
+    22.07,
+    40.13
+   ],
+   "band_y": [
+    53.3,
+    67.7
+   ],
+   "lh": 1.0
+  },
+  {
+   "text": "Glycogen",
+   "lines": [
+    "Glycogen"
+   ],
+   "col": "Molecular",
+   "row": "Glycogen",
+   "x": 29.0,
+   "y": 74.7,
+   "size": 10,
+   "weight": 600,
+   "colw": 17.75,
+   "col_x": [
+    22.07,
+    40.13
+   ],
+   "band_y": [
+    67.7,
+    81.7
+   ],
+   "lh": 1.0
+  },
+  {
+   "text": "Minerals",
+   "lines": [
+    "Minerals"
+   ],
+   "col": "Molecular",
+   "row": "Minerals",
+   "x": 29.0,
+   "y": 88.85,
+   "size": 10,
+   "weight": 600,
+   "colw": 17.75,
+   "col_x": [
+    22.07,
+    40.13
+   ],
+   "band_y": [
+    81.7,
+    96.0
+   ],
+   "lh": 1.0
+  },
+  {
+   "text": "Cellular",
+   "lines": [
+    "Cellular"
+   ],
+   "col": "Cellular",
+   "row": "header",
+   "x": 49.09,
+   "y": 10.9,
+   "size": 10.5,
+   "weight": 700,
+   "colw": 21.0,
+   "col_x": [
+    41.27,
+    58.79
+   ],
+   "band_y": [
+    4.6,
+    17.2
+   ],
+   "lh": 0.95
+  },
+  {
+   "text": "Cells",
+   "lines": [
+    "Cells"
+   ],
+   "col": "Cellular",
+   "row": "Cells",
+   "x": 49.09,
+   "y": 25.75,
+   "size": 10,
+   "weight": 600,
+   "colw": 21.0,
+   "col_x": [
+    41.27,
+    58.79
+   ],
+   "band_y": [
+    17.2,
+    34.3
+   ],
+   "lh": 1.0
+  },
+  {
+   "text": "Extracellular Fluid",
+   "lines": [
+    "Extracellular",
+    "Fluid"
+   ],
+   "col": "Cellular",
+   "row": "Extracellular",
+   "x": 49.09,
+   "y": 51.9,
+   "size": 10,
+   "weight": 600,
+   "colw": 21.0,
+   "note": "hyphenated only because the word is wider than the column at 10px; the word is unchanged",
+   "col_x": [
+    41.27,
+    58.79
+   ],
+   "band_y": [
+    34.3,
+    69.5
+   ],
+   "lh": 1.0
+  },
+  {
+   "text": "Extracellular Solids",
+   "lines": [
+    "Extracellular",
+    "Solids"
+   ],
+   "col": "Cellular",
+   "row": "Extracellular",
+   "x": 49.09,
+   "y": 82.8,
+   "size": 10,
+   "weight": 600,
+   "colw": 21.0,
+   "note": "hyphenated only because the word is wider than the column at 10px; the word is unchanged",
+   "col_x": [
+    41.27,
+    58.79
+   ],
+   "band_y": [
+    69.5,
+    96.1
+   ],
+   "lh": 1.0
+  },
+  {
+   "text": "Tissue-System",
+   "lines": [
+    "Tissue-",
+    "System"
+   ],
+   "col": "Tissue-System",
+   "row": "header",
+   "x": 69.56,
+   "y": 10.9,
+   "size": 10,
+   "weight": 700,
+   "colw": 18.06,
+   "col_x": [
+    59.99,
+    78.05
+   ],
+   "band_y": [
+    4.6,
+    17.2
+   ],
+   "lh": 0.92
+  },
+  {
+   "text": "Adipose Tissue",
+   "lines": [
+    "Adipose",
+    "Tissue"
+   ],
+   "col": "Tissue-System",
+   "row": "Adipose",
+   "x": 69.56,
+   "y": 25.1,
+   "size": 10,
+   "weight": 600,
+   "colw": 18.06,
+   "col_x": [
+    59.99,
+    78.05
+   ],
+   "band_y": [
+    17.2,
+    33.0
+   ],
+   "lh": 1.0
+  },
+  {
+   "text": "Skeletal Muscle",
+   "lines": [
+    "Skeletal",
+    "Muscle"
+   ],
+   "col": "Tissue-System",
+   "row": "Skeletal",
+   "x": 69.56,
+   "y": 46.75,
+   "size": 10,
+   "weight": 600,
+   "colw": 18.06,
+   "col_x": [
+    59.99,
+    78.05
+   ],
+   "band_y": [
+    33.0,
+    60.5
+   ],
+   "lh": 1.0
+  },
+  {
+   "text": "Visceral Organs & Residual Skeleton",
+   "lines": [
+    "Visceral",
+    "Organs &",
+    "Residual",
+    "Skeleton"
+   ],
+   "col": "Tissue-System",
+   "row": "Visceral Organs",
+   "x": 69.56,
+   "y": 78.2,
+   "size": 10,
+   "weight": 600,
+   "colw": 18.06,
+   "col_x": [
+    59.99,
+    78.05
+   ],
+   "band_y": [
+    60.5,
+    95.9
+   ],
+   "lh": 0.9
+  },
+  {
+   "text": "Whole body",
+   "lines": [
+    "Whole",
+    "body"
+   ],
+   "col": "Whole body",
+   "row": "header",
+   "x": 89.41,
+   "y": 11.1,
+   "size": 10.5,
+   "weight": 700,
+   "colw": 19.63,
+   "col_x": [
+    79.19,
+    97.91
+   ],
+   "band_y": [
+    4.9,
+    17.3
+   ],
+   "lh": 0.9,
+   "note": "two lines: the phrase needs 66.4px on one line and its column is 62.0px at a 330 card; one line would also run into Tissue-System"
+  }
+ ],
+ "counts": {
+  "labels": 21,
+  "columns": 5,
+  "lines": 31
+ },
+ "provenance": {
+  "deck": "bio-01",
+  "card": "section 2, five levels of body composition",
+  "source_asset": "bio1n_01.webp (app-side redraw approved by the user)",
+  "slide_page": "UNVERIFIED",
+  "generated": "2026-12-27",
+  "model": "image edit, smart",
+  "note": "page not recorded at generation time; recorded from here on"
+ },
+ "ink": {
+  "colour": "#1f2937",
+  "same_in_both_themes": true,
+  "why": "the labels sit on light felt panels, which do not change with the theme; dark ink on a light surface is the correct pairing in both",
+  "shadow": "none",
+  "measured": "dark ink against the felt under every label at 390: 5.96 to 10.04, none under 4.5"
+ }
+}

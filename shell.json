@@ -1,5 +1,5 @@
 {
- "build": "2026-12-27T1208",
+ "build": "2026-12-27T1549",
  "files": [
   "index.html",
   "sw.js",
@@ -23,6 +23,7 @@
   "figgen.js",
   "appextras.js",
   "lbloverlay.js",
+  "feltlabels.js",
   "figcaps.js",
   "planfix.js",
   "gate.js",
