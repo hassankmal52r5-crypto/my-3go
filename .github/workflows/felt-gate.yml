@@ -1,0 +1,41 @@
+# my-3go - the felt gate.
+# Blocks any plate that cannot be traced to a source page. Runs on every push and every pull
+# request to main. Read-only token, no secrets, nothing built and nothing published here.
+#
+# The four rules and the two blind spots live in gate/check.py and print on every run.
+# This job is meant to be a required status check on main: see gate/README.md.
+name: felt-gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: felt-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  felt-gate:
+    name: felt gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Ratchet mode: the refusals that existed when the gate went in are recorded in
+      # gate/baseline.json and only count; a NEW refusal or a regression fails the job.
+      # For the strict rule as written, change the flag to --mode strict. That refuses on
+      # all 132 known refusals too, which blocks main until every plate is provenanced.
+      - name: Four rules
+        run: python3 gate/check.py --mode ratchet
