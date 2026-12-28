@@ -6308,3 +6308,98 @@ html[data-theme="night"] #app .fighot img[data-alpha="1"]{filter:none!important;
   else loadLater();
 })();
 </script>
+
+<style id="muse-fixes">
+/* ============================================================================
+   READING WEIGHT, A QUIETER PAGE, AND MIXED ARABIC/LATIN LINES
+   ----------------------------------------------------------------------------
+   The doctor's list, item 3. Three things in one pass:
+     - the sentence reads at 400 so a heading leads and a paragraph follows;
+     - the page keeps its colour and loses the speckle that crowded the small
+       lines, worst at night;
+     - a line that carries Arabic and Latin together stops fighting itself: the
+       Arabic names its own family first, carries no tracking, and keeps the
+       same 400 as the Latin beside it.
+   Additive only: nothing above is edited, so this block can be removed whole.
+   ========================================================================== */
+
+/* 3a. the sentence reads at a normal weight, so a heading leads and a paragraph
+   follows. Everything in a section came out at 600; only what the text marks
+   stays bold. ---------------------------------------------------------------- */
+html body #app .card.sec p,
+html body #app .card.sec .blk p,
+html body #app .card.sec li,
+html body #app .card p,
+html body #app .blk p{
+  font-weight:400!important;
+  line-height:1.72!important;
+}
+html body #app .card.sec b,
+html body #app .card.sec strong,
+html body #app .blk b,
+html body #app .blk strong,
+html body #app .card.sec h3,
+html body #app .card.sec .sechead h3{
+  font-weight:700!important;
+}
+
+/* 3b. a mixed line: the Latin and the Arabic are one sentence, so they must be
+   one rhythm. Three things were making them fight:
+   - the app's stack starts with -apple-system/'Segoe UI', which carry no Arabic,
+     so every Arabic run fell through to a different font with its own size and
+     weight inside the same line;
+   - a negative letter-spacing is fine on Latin and breaks the joins in Arabic,
+     which is why a mixed line looked pulled apart;
+   - the Arabic runs kept the 600 the paragraphs used to have.
+   The Arabic gets its own family named first, zero tracking, and the same 400. */
+html body #app [lang="ar"],
+html body #app .naar,
+html body #app .ar,
+html body #app .cap-ar,
+html body #app .sec-ar-title{
+  font-family:'Noto Sans Arabic','Noto Naskh Arabic','Segoe UI',system-ui,sans-serif!important;
+  letter-spacing:0!important;
+  word-spacing:0!important;
+  font-synthesis-weight:none;
+}
+html body #app .card.sec [lang="ar"],
+html body #app .card.sec .naar,
+html body #app .card.sec .ar,
+html body #app .card p [lang="ar"],
+html body #app .card.naprose [lang="ar"],
+html body #app .card.naprose .naar,
+html body #app .card .naar{
+  font-weight:400!important;
+  line-height:1.95!important;
+}
+html body #app .card.sec p,
+html body #app .card.sec .blk p,
+html body #app .card.naprose .pp{
+  letter-spacing:0!important;
+}
+
+/* 3c. the page keeps its colour and loses the speckle that crowded the small
+   lines, worst at night. ----------------------------------------------------- */
+html body{
+  background-color:var(--bg,#eef0fb)!important;
+  background-image:linear-gradient(180deg,rgba(67,56,202,.06),rgba(67,56,202,.02))!important;
+  background-size:auto!important;
+  background-repeat:no-repeat!important;
+}
+html[data-theme="night"] body{
+  background-color:#0b0918!important;
+  background-image:linear-gradient(180deg,#0d0a20,#0b0918)!important;
+}
+html body #app .figcap,
+html body #app .figcap .cap-en,
+html body #app .figcap .cap-ar{
+  font-size:12.5px!important;
+  line-height:1.55!important;
+  color:#3f3a5c!important;
+}
+html[data-theme="night"] body #app .figcap,
+html[data-theme="night"] body #app .figcap .cap-en,
+html[data-theme="night"] body #app .figcap .cap-ar{
+  color:#d6d1f0!important;
+}
+</style>
