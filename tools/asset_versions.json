@@ -8,8 +8,8 @@
   "sha256": "b0230c933017f337e5fbeeb4d5940ff8983eddf70d5e9774f56f242ba20aa3fe"
  },
  "app-core.js": {
-  "v": "55",
-  "sha256": "d06626d1570c85a8efe013e8a9249ecac81a0ea69e0cca9e6b360fe5598c847f"
+  "v": "56",
+  "sha256": "1c5d9c1fa8ba156f78b036c1e7bc957c2eefec76c894f3fa6f1e81c48066cc2f"
  },
  "app-features.js": {
   "v": "19",
@@ -60,8 +60,8 @@
   "sha256": "00eee1ef8220901bd4afa29fb6bd5fd6cb9e6fa0e5cb778b6de50260b7cb9697"
  },
  "figload.js": {
-  "v": "6",
-  "sha256": "682d05a3ab5193eb673320faf31b058b7ae8f08cec51b2e9dd8f1f79619fe8c4"
+  "v": "8",
+  "sha256": "ec3a7d3af728c6bec7b80cb17f6602f87bb38db42938a455a688e51477c2f256"
  },
  "figs.js": {
   "v": "2",
