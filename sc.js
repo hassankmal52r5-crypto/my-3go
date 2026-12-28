@@ -580,26 +580,108 @@ if(window.__vs)return;window.__vs=1;
 var KEY="my3go.view.v1";
 var MEM={},OPEN={},busy=0,self=0,raf=0,pt=0;
 try{MEM=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){MEM={}}
+/* The open lists live in the app's own session, keyed by lecture, so a reload the app does to
+   itself keeps them and a cold start does not. Nothing here outlives the session. */
+var OK="my3go.open.v1";
+try{OPEN=JSON.parse(sessionStorage.getItem(OK)||"{}")||{}}catch(e){OPEN={}}
+function opSave(){try{sessionStorage.setItem(OK,JSON.stringify(OPEN))}catch(e){}}
 function isLec(k){try{return !!(k&&typeof DATA!=="undefined"&&DATA[k])}catch(e){return false}}
 function rec(lid){var r=MEM[lid];if(!r)r=MEM[lid]={t:"",p:{}};if(!r.p)r.p={};return r}
 function persist(){clearTimeout(pt);pt=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify(MEM))}catch(e){}},200)}
-function kids(){return [].slice.call(document.querySelectorAll("#app > *"))}
+/* The children that carry the screen. The tab strip is stuck to the top edge, so it is the first
+   child at the top of every screen and it sits the same 10px from the top at every scroll position:
+   anchoring on it wrote the same entry for every tab and the way back always landed at the top of
+   the tab, which is the "back to section 1" he reported. It is a control, not content. */
+function kids(){
+ var a=[].slice.call(document.querySelectorAll("#app > *")),out=[],i,e,cs;
+ for(i=0;i<a.length;i++){
+  e=a[i];
+  try{cs=getComputedStyle(e)}catch(_){cs=null}
+  if(cs&&(cs.position==="sticky"||cs.position==="fixed"))continue;
+  out.push(e);
+ }
+ return out;
+}
 function where(){
- var a=kids(),i,r;
- for(i=0;i<a.length;i++){r=a[i].getBoundingClientRect();if(r.bottom>4)return {i:i,o:-Math.round(r.top)}}
- return {i:-1,o:0};
+ var a=kids(),i,r,best=null;
+ for(i=0;i<a.length;i++){
+  r=a[i].getBoundingClientRect();
+  if(r.bottom<=4)continue;                              /* above the screen */
+  if(r.top<=8){best={i:i,o:-Math.round(r.top)};continue} /* the one covering the top edge */
+  if(!best)best={i:i,o:-Math.round(r.top)};              /* the first one below it */
+  break;
+ }
+ return best||{i:-1,o:0};
+}
+/* The heading he is reading, so the way back can name the place instead of counting pixels. A list
+   that was open when he left and is closed when he returns takes its own section with it; the
+   heading is what survives that, and the count of headings tells us where it sat. */
+function secEls(){return [].slice.call(document.querySelectorAll("#app .scs-sec, #app .ph, #app .ntier, #app .nuh, #app .card > h2, #app .card > h3"))}
+/* The tab strip is stuck to the top of the screen, so the first ~60px of the page sit behind it:
+   the heading he is reading is the one below the strip, not the one the strip covers. vtop() is
+   that line, measured off the strip itself so it follows its real height in either theme. */
+function vtop(){
+ var a=[].slice.call(document.querySelectorAll("#app > *")),i,e,cs,r;
+ for(i=0;i<a.length;i++){
+  e=a[i];try{cs=getComputedStyle(e)}catch(_){cs=null}
+  if(!cs||(cs.position!=="sticky"&&cs.position!=="fixed"))continue;
+  try{r=e.getBoundingClientRect()}catch(_){continue}
+  if(r.bottom>0&&r.bottom<200)return Math.round(r.bottom);
+ }
+ return 0;
+}
+function sect(){
+ var a=secEls(),i,r,top=vtop(),best=null;
+ for(i=0;i<a.length;i++){
+  r=a[i].getBoundingClientRect();
+  if(!r.height&&!r.width)continue;   /* inside something collapsed: it has no place on the screen */
+  if(r.top<=top+2){best={i:i,o:top-Math.round(r.top),t:(a[i].innerText||"").replace(/\s+/g," ").trim().slice(0,60),id:a[i].id||""};continue}
+  break;
+ }
+ return best;
 }
 function save(){
  if(!isLec(cur))return;
- var t=(typeof tab==="string")?tab:"learn",w=where(),r=rec(cur);
- r.t=t;r.p[t]={y:Math.round(window.scrollY||0),i:w.i,o:w.o};persist();
+ /* The app scrolls the new screen to the top on the way in. That scroll is not him moving: while a
+    restore is in flight it would write the top of the page over the place he is being returned to. */
+ if(Date.now()<busy)return;
+ var t=(typeof tab==="string")?tab:"learn",w=where(),q=sect(),r=rec(cur);
+ r.t=t;r.p[t]={y:Math.round(window.scrollY||0),i:w.i,o:w.o,st:q?q.t:"",si:q?q.i:-1,so:q?q.o:0,sid:q?(q.id||""):""};persist();
 }
 function spot(lid,t){var r=MEM[lid];return (r&&r.p&&r.p[t])||null}
 function put(lid,t){
  var m=spot(lid,t);if(!m)return;
- var y=m.y,a,el;
- if(m.i>=0){a=kids();el=a[m.i];
-  if(el){y=Math.round(el.getBoundingClientRect().top+Math.round(window.scrollY||0))+m.o}}
+ var y=null,a,el,i,hit=null,top=vtop(),hi=-1;
+ /* 1. the heading itself: the same place on the page, whatever grew above it. A heading that
+      carries an id is found by it; the same words can head two sections, so a text match takes
+      the one nearest the count that was written down, never simply the first. */
+ if(m.st){
+  var h=secEls();
+  if(m.sid){for(i=0;i<h.length;i++){if(h[i].id===m.sid&&h[i].getBoundingClientRect().height){hi=i;break}}}
+  if(hi<0){
+   var near=-1,nd=1e9;
+   for(i=0;i<h.length;i++){
+    var rr=h[i].getBoundingClientRect();
+    if(!rr.height&&!rr.width)continue;
+    if((h[i].innerText||"").replace(/\s+/g," ").trim().slice(0,60)!==m.st)continue;
+    if(near<0)near=i;
+    var dd=Math.abs(i-(m.si<0?0:m.si));
+    if(dd<nd){nd=dd;hi=i}
+   }
+   if(hi<0&&near>=0)hi=near;
+  }
+  if(hi>=0)hit=h[hi];
+  if(!hit&&m.si>=0&&h.length){var k=Math.min(m.si,h.length-1);hit=h[k];
+   y=Math.round(hit.getBoundingClientRect().top+Math.round(window.scrollY||0))-top}
+  else if(hit)y=Math.round(hit.getBoundingClientRect().top+Math.round(window.scrollY||0))-top+m.so;
+ }
+ /* 2. the card that held it, 3. the pixel count */
+ if(y==null&&m.i>=0){a=kids();el=a[m.i];
+  if(el)y=Math.round(el.getBoundingClientRect().top+Math.round(window.scrollY||0))+m.o}
+ if(y==null)y=m.y;
+ if(y==null)return;
+ var max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ if(y>max)y=max;                       /* a screen that is still growing cannot be scrolled past */
  if(y<0)y=0;
  if(Math.abs((window.scrollY||0)-y)<6)return;
  self=1;try{window.scrollTo(0,y)}catch(e){}
@@ -610,14 +692,32 @@ function top(){
  self=1;try{window.scrollTo(0,0)}catch(e){}
  setTimeout(function(){self=0},80);
 }
+/* The figures above the anchor arrive after the first frame and push it down, and on a slow
+   connection they can arrive after the ladder has finished. While a restore is in flight the
+   screen's own growth re-puts the anchor, so the page stays on the section he was reading for as
+   long as it is still growing. His first touch stops it, like every other put. */
+var ro=null;
+function watchGrow(lid,t){
+ try{
+  if(!window.ResizeObserver)return;
+  if(!ro)ro=new ResizeObserver(function(){if(Date.now()<busy)put(lid,t)});
+  ro.disconnect();
+  var a=document.getElementById("app");
+  if(a)ro.observe(a);
+ }catch(e){}
+}
+function unwatch(){try{if(ro)ro.disconnect()}catch(e){}}
 function restore(lid,t,full){
  if(!isLec(lid))return;
  /* A tab he has not read yet opens at its top. Without this it kept whatever pixel the tab he came
     from was at, clamped into the new page - the reason Notes and Shortcuts used to open half way
     down when he switched from Learn. */
  if(!spot(lid,t)){if(full)top();return}
- busy=Date.now()+1600;
- var d=full?[0,80,300,700,1200]:[0,120];
+ busy=Date.now()+3000;
+ watchGrow(lid,t);
+ /* The figures above the anchor load after the first frame and push it down. Each put reads the
+    anchor again, so the screen stays on the section he was reading while the page grows. */
+ var d=full?[0,80,300,700,1200,1900,2700]:[0,120,400];
  for(var i=0;i<d.length;i++)(function(ms){setTimeout(function(){if(Date.now()<busy)put(lid,t)},ms)})(d[i]);
 }
 /* He takes over the moment he touches the screen: the put ladder stops and his finger wins. */
@@ -626,7 +726,7 @@ addEventListener("scroll",function(){
  if(!raf){raf=requestAnimationFrame(function(){raf=0;save()})}
 },{passive:true});
 ["touchstart","pointerdown","wheel","keydown"].forEach(function(e){
- addEventListener(e,function(){busy=0},{passive:true})});
+ addEventListener(e,function(){busy=0;unwatch()},{passive:true})});
 
 /* The open state of a list, for anything that draws a list he can open. One read, one write, and it
    is scoped to the lecture he is in:
@@ -638,7 +738,7 @@ window.__vsPanel=function(id,on){
  if(!isLec(lid))return false;
  var o=OPEN[lid]||(OPEN[lid]={});
  if(on===undefined)return !!o[id];
- o[id]=!!on;return o[id];
+ o[id]=!!on;opSave();return o[id];
 };
 
 /* A reload the app does to itself - the shell pull after a deploy, a new service worker taking
@@ -671,6 +771,12 @@ function resumeAfterReload(){
 /* The render hook: a list he opened is open again before the screen is drawn, and the section he was
    reading is put back after it. Entering a lecture (or changing tab) gets the full ladder because the
    screen's height is only final once the figures have loaded; a re-draw of the same tab gets one put. */
+/* His rule: a list stays open for as long as he has that lecture open, and a lecture entered
+   fresh starts closed. KEEP_ON_RETURN is what "as long as he has the lecture open" means once he
+   has been out to the lecture list and come back: true keeps the lecture's own view, so he returns
+   to the list exactly as he left it; false drops it the moment he leaves, the sentence read
+   literally, and a lecture re-entered starts closed. One line either way. */
+var KEEP_ON_RETURN=false;
 var lastCur=null,lastTab=null;
 var _r=window.render;
 render=function(){
@@ -678,7 +784,7 @@ render=function(){
  if(isLec(lid))notesTop=!!(OPEN[lid]&&OPEN[lid].notesAll);
  var out=_r.apply(this,arguments);
  var entry=(lid!==lastCur||t!==lastTab);
- if(lastCur&&lastCur!==lid)delete OPEN[lastCur];
+ if(lastCur&&lastCur!==lid&&!KEEP_ON_RETURN){delete OPEN[lastCur];opSave()}
  lastCur=lid;lastTab=t;
  if(isLec(lid))restore(lid,t,entry);
  return out;
@@ -707,10 +813,10 @@ window.goHome=function(){save();return _gh.apply(window,arguments)};
 var _tn=window.toggleNotesTop;
 window.toggleNotesTop=function(){
  var lid=(typeof cur==="undefined"?null:cur);
- if(isLec(lid)){var o=OPEN[lid]||(OPEN[lid]={});o.notesAll=!notesTop}
+ if(isLec(lid)){var o=OPEN[lid]||(OPEN[lid]={});o.notesAll=!notesTop;opSave()}
  return _tn.apply(window,arguments);
 };
-addEventListener("pagehide",function(){save();markResume()});
+addEventListener("pagehide",function(){save();markResume();unwatch()});
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){save();markResume()}});
 resumeAfterReload();
 })();
