@@ -1,5 +1,5 @@
 window.__LEC_MANIFEST={
- "build": "2026-12-28T0550",
+ "build": "2026-12-28T0827",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "rules": [
   "كل رسمة فيلت تاخد مكان الرسمة القديمة بالظبط، والقديمة تتشال. مفيش حاجة تنزل في سكشن مش بتاعها. مفيش تكرار.",
@@ -410,8 +410,8 @@ window.__LEC_MANIFEST={
    "secs": 16,
    "quiz": 15,
    "recall": 16,
-   "bytes": 70906,
-   "h": "a2ace8",
+   "bytes": 72840,
+   "h": "3957b9",
    "rejected": [
     "bio1g_cycle.webp",
     "bio1g_mitosis.webp",
@@ -1783,8 +1783,8 @@ window.__LEC_MANIFEST={
    "secs": 5,
    "quiz": 18,
    "recall": 9,
-   "bytes": 134726,
-   "h": "ddc6de",
+   "bytes": 134795,
+   "h": "be1ee0",
    "packs": [
     "figs_lec_tech16.js",
     "figs_lec_tech16_2.js"
@@ -2009,8 +2009,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 10,
    "recall": 17,
-   "bytes": 61284,
-   "h": "f07e54",
+   "bytes": 61358,
+   "h": "677287",
    "packs": [
     "figs_felt_flat.js",
     "figs_felt_svg.js",
@@ -2093,8 +2093,8 @@ window.__LEC_MANIFEST={
    "secs": 7,
    "quiz": 10,
    "recall": 17,
-   "bytes": 67913,
-   "h": "fdf79e",
+   "bytes": 67987,
+   "h": "675c2f",
    "packs": [
     "figs_lec_mri3.js",
     "figs_felt_photo.js",

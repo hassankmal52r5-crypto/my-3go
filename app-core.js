@@ -515,6 +515,17 @@ window.figurePlan=figurePlan;
 function figcapSlide(n){
   return '<div class="figcap"><span class="cap-en">Slide '+n+' · tap to zoom</span><span class="cap-ar">سلايد '+n+' · اضغط للتكبير</span></div>';
 }
+/* A figure key that the packs proved absent (figload removes its block and records it here) is
+   never drawn again: without this the block came back on the next render and was removed again,
+   a flicker every time the card was drawn. The record lives for the session, so a key that a
+   later build publishes draws normally on the next open. */
+function figMissing(k){try{return !!(window.__figMissing&&k&&window.__figMissing[k])}catch(e){return false}}
+/* The one place a deck figure block is built, so the rule holds on every path that draws one -
+   the plan's deck photo, the shell picture list, PICS2 and the fallback alike. */
+function picHtmlFor(key,n){
+ if(figMissing(key))return "";
+ return `<div class="pic" onclick="openPic('${key}')"><button class="vexp" type="button">${ic('zoom')} Zoom</button><img alt="slide ${n}" data-f="${key}">${figcapSlide(n)}</div>`;
+}
 function picsFor(sid,i){
  const d=DATA[sid]||{},n=(d.sections&&d.sections.length)?d.sections.length:1;
  /* The plan decides first. A section that carries a felt plate, or a figure of its own, draws it
@@ -570,7 +581,7 @@ function picsFor(sid,i){
    const p=pl.deck;
    if(window.TBLKEYS&&window.TBLKEYS[p[0]]&&typeof window.__tblCard==="function"){const th=window.__tblCard(p[0]);if(th)return th;}
    if(typeof window.__hasCard==="function"&&window.__hasCard(p[0])&&typeof window.picHtml==="function")return window.picHtml(p[0]);
-   return `<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">${ic('zoom')} Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}">${figcapSlide(p[1])}</div>`;
+   return picHtmlFor(p[0],p[1]);
   }
   return "";
  }
@@ -584,7 +595,7 @@ function picsFor(sid,i){
   /* A map entry is not always a payload filename. A code card - a figure drawn by code, with no
      image behind it - is in CARDS, and asking for it as an image builds an empty frame. */
   if(typeof window.__hasCard==="function"&&window.__hasCard(p[0])&&typeof window.picHtml==="function"){h+=window.picHtml(p[0]);return;}
-  h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">${ic('zoom')} Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}">${figcapSlide(p[1])}</div>`}});
+  h+=picHtmlFor(p[0],p[1])}});
  if(!h){
   /* A section can be left with no figure when the map the shell reads has no entry for it but the
      deck's own placement map does. Used only for a section that renders no figure of its own, and
@@ -600,7 +611,7 @@ function picsFor(sid,i){
      if(!p||p.length<4||p[3]===undefined)return;
      if(String(p[3]).trim()!==title)return;
      if(typeof window.__hasCard==="function"&&window.__hasCard(p[0])&&typeof window.picHtml==="function"){h+=window.picHtml(p[0]);return;}
-     h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">${ic('zoom')} Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}">${figcapSlide(p[1])}</div>`;
+     h+=picHtmlFor(p[0],p[1]);
     });
    }
   }catch(e){}
@@ -611,7 +622,7 @@ function picsFor(sid,i){
   const p=pl.deck;
   if(window.TBLKEYS&&window.TBLKEYS[p[0]]&&typeof window.__tblCard==="function"){const th=window.__tblCard(p[0]);if(th){h+=th;return h;}}
   if(typeof window.__hasCard==="function"&&window.__hasCard(p[0])&&typeof window.picHtml==="function"){h+=window.picHtml(p[0]);}
-  else h+=`<div class="pic" onclick="openPic('${p[0]}')"><button class="vexp" type="button">${ic('zoom')} Zoom</button><img alt="slide ${p[1]}" data-f="${p[0]}">${figcapSlide(p[1])}</div>`;
+  else h+=picHtmlFor(p[0],p[1]);
  }
  return h}
 function openPic(src){
