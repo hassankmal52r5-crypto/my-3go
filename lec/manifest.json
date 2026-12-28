@@ -1,5 +1,5 @@
 {
- "build": "2026-12-28T0550",
+ "build": "2026-12-28T0733",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "rules": [
   "كل رسمة فيلت تاخد مكان الرسمة القديمة بالظبط، والقديمة تتشال. مفيش حاجة تنزل في سكشن مش بتاعها. مفيش تكرار.",
@@ -410,8 +410,8 @@
    "secs": 16,
    "quiz": 15,
    "recall": 16,
-   "bytes": 70906,
-   "h": "a2ace8",
+   "bytes": 72840,
+   "h": "3957b9",
    "rejected": [
     "bio1g_cycle.webp",
     "bio1g_mitosis.webp",
