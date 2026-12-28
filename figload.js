@@ -206,6 +206,7 @@
         var box = pic && pic.querySelector('.figslotbox');
         if (box) box.parentNode.removeChild(box);
         clearFail(pic);
+        if (pic && pic.removeAttribute) pic.removeAttribute('data-figmiss');
         continue;
       }
       /* not here yet: the picture leaves the layout entirely and a block of its own
@@ -229,6 +230,36 @@
       /* a script that errored, or every pack settled and the key is still not here: that is the
          only thing that earns the message. A pack still in flight is a loading state, however
          long it takes - a slow phone is not a broken lecture. */
+      /* A key that is in no pack at all is not a broken figure. Every pack for this lecture has
+         finished loading and the key is still absent from FIGDATA, so nothing in the build can
+         ever fill it: the box, its caption and the retry banner are a promise the app cannot keep.
+         The block goes, and the key is logged so a dev check sees it instead of the reader seeing
+         a dead panel under "tap to zoom". A pack that failed to load keeps the retry state below -
+         that is a real load failure, and it is the only thing the banner is for. */
+      /* A key that is in no pack at all is not a broken figure. Every pack for this lecture has
+         finished loading and the key is still absent from FIGDATA, so nothing in the build can
+         ever fill it: the box, its caption and the retry banner are a promise the app cannot keep.
+         The block goes after a short grace, and the key is logged so a dev check sees it instead
+         of the reader seeing a dead panel under "tap to zoom".
+         Two things keep the old behaviour exactly: a pack that failed to load (failed), because
+         then the key may exist in a pack that never arrived, and a payload that lands inside the
+         grace window, which cancels the removal. The banner stays what it always was: a real
+         load failure, never a missing asset. */
+      if (settled && !failed && window.FIGDATA && !pic.getAttribute('data-figmiss')) {
+        pic.setAttribute('data-figmiss', String(Date.now()));
+        (function (el, key) {
+          setTimeout(function () {
+            try {
+              if (!el || !el.parentNode) return;
+              if (window.FIGDATA && window.FIGDATA[key]) { el.removeAttribute('data-figmiss'); return; }
+              console.warn('[fig] no payload for ' + key + ' - figure block removed');
+              try { window.__figMissing = window.__figMissing || {}; window.__figMissing[key] = 1; } catch (e) {}
+              try { sessionStorage.setItem('my3go.figmiss', JSON.stringify(window.__figMissing || {})); } catch (e) {}
+              el.parentNode.removeChild(el);
+            } catch (e) {}
+          }, 800);
+        })(pic, k);
+      }
       if (failed || settled) markFail(pic, lid); else markWait(pic);
     }
     try { if (window.__upgradeCodeCards) window.__upgradeCodeCards(); } catch (e) {}
@@ -262,6 +293,7 @@
   }
 
   /* any other way in (a restored lecture, a back gesture, a deep link): the render is the hook */
+  try { var mf = JSON.parse(sessionStorage.getItem('my3go.figmiss') || 'null'); if (mf) window.__figMissing = mf; } catch (e) {}
   var ren = window.render;
   if (typeof ren === 'function') {
     window.render = function () {
