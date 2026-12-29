@@ -68,7 +68,9 @@
   ('bio2n_01.webp ct1n_02.webp ct1n_03.webp ct1n_04.webp ct1n_05.webp ' +
    'ct2n_01.webp ct2n_02.webp ct2n_04.webp ct3n_02.webp ct3n_03.webp ct3n_04.webp ' +
    'ct3n_06.webp ct3n_07.webp ct3n_08.webp np10_4.webp np5_8.webp np8_14.webp ' +
-   'photo3_43.webp tech1_20.webp tech14_11.webp tech16_8.webp tech4_23.webp')
+   'photo3_43.webp tech1_20.webp tech14_11.webp tech16_8.webp tech4_23.webp ' +
+   'bio1n_01.webp bio1n_02.webp bio1n_03.webp bio1n_04.webp bio1n_05.webp bio1n_06.webp ' +
+   'bio2n_02.webp bio2n_03.webp bio2n_04.webp bio2n_05.webp bio2n_06.webp')
    .split(' ').forEach(function (k) { BAKED[k] = 1; });
 
   /* One label set per figure, enforced after the fact as well as at decorate time:
