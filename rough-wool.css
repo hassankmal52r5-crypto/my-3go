@@ -176,3 +176,9 @@ html[data-theme="night"] .rv-sheet::after,html[data-theme="night"] #sp-sheet::af
 .rv-row::after,.rv-gap::after{opacity:.38}
 .rv-gap{font-weight:800;text-shadow:0 1px 0 rgba(255,255,255,.8),0 0 6px rgba(255,255,255,.65)}
 html[data-theme="night"] .rv-gap{text-shadow:0 1px 3px rgba(0,0,0,.95)}
+
+/* label layers must sit ABOVE the picture: the readability rule above gives card images
+   position:relative;z-index:3, which buried every svg.lblov (z-index:auto) under its image,
+   so labels existed in the DOM but were invisible. Hotspot buttons likewise. */
+.picw>svg.lblov,svg.lblov.lblfelt,.fighot>svg.lblov{position:absolute;z-index:5}
+.fighot>button.fhp,.picw>button.fhp{z-index:6}
