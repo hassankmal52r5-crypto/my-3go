@@ -27,7 +27,11 @@
     + '.fhline .fhn{display:block;font-weight:800;color:#4c1d95;font-size:13.5px;margin-bottom:1px}'
     + '.fhline .fhx{float:left;border:0;background:#e9e1ff;color:#6d28d9;width:22px;height:22px;border-radius:50%;font-family:inherit;font-size:13px;font-weight:700;line-height:1;cursor:pointer}'
     + '.fhp,.fhx,.whyx,tr.tap{touch-action:manipulation}'
-    + '.fhhint{display:block;margin-top:6px;font-size:11.5px;color:#8b83a8;text-align:center;line-height:1.4}';
+    + '.fhhint{display:block;margin-top:6px;font-size:11.5px;color:#8b83a8;text-align:center;line-height:1.4}'
+    /* visible name tag for a part with no svg label layer: the hotspot alone left the
+       figure wordless until tapped, which reads as missing labels */
+    + '.fhtag{position:absolute;z-index:6;transform:translate(-50%,-50%);pointer-events:none;max-width:44%;padding:2px 7px;border-radius:999px;background:rgba(255,252,240,.94);border:1px solid rgba(70,50,120,.45);color:#1f2937;font-size:10px;font-weight:700;line-height:1.25;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}'
+    + 'html[data-theme="night"] .fhtag{background:rgba(20,24,40,.92);color:#f0e8dc;border-color:rgba(190,200,255,.5)}';
 
   function style() {
     try {
@@ -85,6 +89,17 @@
         b.style.width = wide + '%';
         b.style.height = high + '%';
         box.appendChild(b);
+        /* visible label, unless this figure already carries an svg label layer (or a
+           registered spec that will build one) or the part is a whole-image generic */
+        var hasSvg = pic.querySelector('svg.lblov') || (window.LBLSPEC && window.LBLSPEC[img.getAttribute('data-f')]);
+        if (!hasSvg && wide < 98 && !/^From the section/.test(p.n)) {
+          var tag = document.createElement('span');
+          tag.className = 'fhtag';
+          tag.textContent = p.n;
+          tag.style.left = Math.max(8, Math.min(92, left + wide / 2)) + '%';
+          tag.style.top = Math.max(4, Math.min(96, top + high / 2)) + '%';
+          box.appendChild(tag);
+        }
       }
       var line = document.createElement('div');
       line.className = 'fhline';

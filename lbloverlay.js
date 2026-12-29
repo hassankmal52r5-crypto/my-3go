@@ -10,7 +10,7 @@
   st.textContent =
     ".picw{position:relative;display:inline-block;line-height:0;max-width:100%}" +
     ".picw>img{width:100%;display:block}" +
-    ".lblov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-select:none}";
+    ".lblov{position:absolute;left:0;top:0;width:100%;height:100%;z-index:5;pointer-events:none;user-select:none;-webkit-user-select:none}";
   document.head.appendChild(st);
 
   window.__LBL = window.__LBL || {};
