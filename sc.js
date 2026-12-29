@@ -451,6 +451,12 @@ window.__bkStep=function(){
    no spent entry is left behind. The count covers the sheets that one press closes; it is cleared
    on the next task, so a sheet that never came cannot leave it standing. */
 window.__bkHold=function(n){bkHold=n||1;setTimeout(function(){bkHold=0},0)};
+/* Escape is the keyboard's back press: one press closes the top overlay only, through the same
+   history entry the phone's back button would take, so no dead entry is left behind. */
+addEventListener("keydown",function(e){
+ if(e.key!=="Escape")return;
+ if(!document.querySelector(".fov,.shov,#pm-panel,#crScrim,#sp-sheet,#tourcard"))return;
+ e.preventDefault();window.__bkStep()});
 
 addEventListener("popstate",function(){
  if(bkGuard>0){bkGuard--;return}    /* a close took back the entry it had pushed: nothing to close */
@@ -795,7 +801,7 @@ render=function(){
 var _gl=window.goLec;
 window.goLec=function(lid,t){
  save();
- var r=MEM[lid]||null,want=t||(r&&r.t)||"learn";
+ var want=t||"learn";
  var out=_gl.call(window,lid,want);
  restore(lid,want,true);
  return out;

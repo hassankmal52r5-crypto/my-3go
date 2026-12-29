@@ -397,7 +397,7 @@
         var clean = function (t) { return String(t || "").replace(/^\s*(correct|right|wrong|not quite)\s*:\s*/i, ""); };
         var pickLine = function (t) { var c = clean(t); return (c && c.replace(/[.\s]/g, "").length > 10) ? c : (q.w || c); };
         var why = (Array.isArray(q.wx) && q.wx[ord[chosen]]) ? pickLine(q.wx[ord[chosen]]) : (q.w || "");
-        if (why) h += '<div class="cr-fb bad cr-sheet"><b>ليه إجابتك غلط</b><span class="cr-why">' + why + "</span></div>";
+        if (why) h += '<div class="cr-fb bad cr-sheet">' + (window.__mixX?window.__mixX(why,'wrong'):why) + "</div>";
       }
     }
     return h + "</div>";

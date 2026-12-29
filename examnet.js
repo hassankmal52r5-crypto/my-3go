@@ -265,12 +265,12 @@
   /* ---------- the settings sheet row, built here so the sheet only has to ask for it ---------- */
   window.__xnSettingsRow = function () {
     if (!on()) {
-      return '<button class="setnav" onclick="ovClose(\'setov\');window.__safetyScreen&&window.__safetyScreen()">'
+      return '<button class="setnav" onclick="window.__safetyScreen&&window.__safetyScreen()">'
         + '<span>' + I_SHIELD + ' شبكة الأمان</span><span class="sd" style="margin:0">بتشتغل مع وضع الامتحان</span></button>';
     }
     var n = nextExam();
     var sub = n ? (nameOf(n.s) + " · " + dayText(daysTo(n.d))) : "مفيش امتحان متسجل";
-    return '<button class="setnav" onclick="ovClose(\'setov\');window.__safetyScreen&&window.__safetyScreen()">'
+    return '<button class="setnav" onclick="window.__safetyScreen&&window.__safetyScreen()">'
       + '<span>' + I_SHIELD + ' شبكة الأمان</span><span class="sd" style="margin:0">شغّالة · ' + esc(sub) + '</span></button>';
   };
   /* the top of the exam sheet: the way back, and the promise, before the list */
