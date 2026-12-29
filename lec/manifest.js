@@ -1,5 +1,5 @@
 window.__LEC_MANIFEST={
- "build": "2026-12-29T0940",
+ "build": "2026-12-29T1105",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "rules": [
   "كل رسمة فيلت تاخد مكان الرسمة القديمة بالظبط، والقديمة تتشال. مفيش حاجة تنزل في سكشن مش بتاعها. مفيش تكرار.",
@@ -410,8 +410,8 @@ window.__LEC_MANIFEST={
    "secs": 16,
    "quiz": 15,
    "recall": 16,
-   "bytes": 72840,
-   "h": "24a9c4",
+   "bytes": 76467,
+   "h": "20c0f3",
    "rejected": [
     "bio1g_cycle.webp",
     "bio1g_mitosis.webp",
