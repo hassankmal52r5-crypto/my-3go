@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-28T0827";
+const BUILD = "2026-12-29T0905";
 const CACHE = "my3go-" + BUILD + "-r6";   /* bumped so a phone that cached the reverted build installs a fresh cache */
 const PREFIX = "my3go-";
 
@@ -53,7 +53,7 @@ const SHELL = {
   sc: V("sc.js"),
   summ: V("summ.js")
 };
-const CORE = ["./", "index.html", "avatar-default.jpg", "access.js?v=2", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
+const CORE = ["./", "index.html", "notify.js?v=1", "avatar-default.jpg", "access.js?v=2", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
 const REST = ["./", "index.html", "manifest.webmanifest", SHELL.figs, SHELL.sc, SHELL.gate,
   SHELL.stickers, SHELL.stickers1, SHELL.stickers2, SHELL.extra, SHELL.planfix, SHELL.notes,
   SHELL.appextras, SHELL.lbloverlay, SHELL.figcaps, SHELL.exportProgress, SHELL.tables, SHELL.tapfig,
@@ -494,5 +494,25 @@ self.addEventListener("fetch", (e) => {
     } catch (err) {
       return Response.error();
     }
+  })());
+});
+
+/* A tapped reminder opens the app (or focuses the tab that is already open). There is no
+   push handler and no push subscription: this app has no server, so nothing can wake a
+   closed browser - notify.js says so in its settings sheet rather than pretending. */
+self.addEventListener("notificationclick", (e) => {
+  try { e.notification.close(); } catch (err) {}
+  const target = (e.notification && e.notification.data && e.notification.data.url) || "./";
+  e.waitUntil((async () => {
+    try {
+      const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      for (const w of wins) {
+        if (w.url && w.url.indexOf(self.registration.scope) === 0 && "focus" in w) {
+          await w.focus();
+          return;
+        }
+      }
+      if (self.clients.openWindow) await self.clients.openWindow(target);
+    } catch (err) {}
   })());
 });

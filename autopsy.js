@@ -973,7 +973,7 @@
       }
       h += '<button class="' + c + '" ' + (chosen !== null ? "disabled" : "") + ' onclick="__apRe(\'' + key + "'," + i + ')">' + esc(q.o[i]) + "</button>";
     }
-    if (chosen !== null && chosen !== q.a && q.w) h += '<div class="ap-p tip"><b>ليه</b><span class="ap-en">' + esc(q.w) + "</span></div>";
+    if (chosen !== null && chosen !== q.a && q.w) h += '<div class="ap-p tip">' + (window.__mixX?window.__mixX(q.w,'wrong'):esc(q.w)) + "</div>";
     if (chosen !== null && chosen === q.a) h += '<div class="ap-p ok"><b>كده صح</b>السؤال اتسجل صح في الدكتور، وهيرجعلك في معاده.</div>';
     box.innerHTML = h;   /* no "تمام" button: the card reads the explanation out and moves on by itself */
   }
@@ -1009,7 +1009,7 @@
       }
       h += '<button class="' + c + '" ' + (chosen !== null ? "disabled" : "") + ' onclick="__apRe(\'' + key + "'," + i + ')">' + esc(q.o[i]) + "</button>";
     }
-    if (chosen !== null && chosen !== q.a && q.w) h += '<div class="ap-p tip"><b>ليه</b><span class="ap-en">' + esc(q.w) + "</span></div>";
+    if (chosen !== null && chosen !== q.a && q.w) h += '<div class="ap-p tip">' + (window.__mixX?window.__mixX(q.w,'wrong'):esc(q.w)) + "</div>";
     if (chosen !== null && chosen === q.a) h += '<div class="ap-p ok"><b>كده صح</b>السؤال اتسجل صح في الدكتور، وهيرجعلك في معاده.</div>';
     box.innerHTML = h;
   }

@@ -1,0 +1,178 @@
+/* Rough 3D wool pass 2026-12-29 (Hassan): pictures stay soft; every other
+   surface gets coarse needle-felt texture (image-model assets rough-wool-*.webp),
+   stitched seams and raised edges. Loaded after fix-theme.css.
+   Texture sits in ::before at z-index:-1: above the surface background,
+   below text and below lecture pictures, so figures are untouched. */
+:root{--rough-day:url("rough-wool-day.webp");--rough-night:url("rough-wool-night.webp")}
+/* page + header: rough wool ground */
+html:not([data-theme="night"]) body{background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(219,232,248,.12) 40%,rgba(255,255,255,0)),var(--rough-day)!important;background-size:100% 100%,300px 300px!important;background-repeat:no-repeat,repeat!important;background-blend-mode:normal,normal!important}
+html[data-theme="night"] body{background-image:radial-gradient(140% 70% at 50% -6%,rgba(125,165,235,.30),rgba(16,24,46,0) 65%),var(--rough-night)!important;background-size:100% 100%,300px 300px!important;background-repeat:no-repeat,repeat!important;background-blend-mode:normal,normal!important}
+#hdr{position:relative;isolation:isolate;box-shadow:0 6px 18px rgba(30,50,90,.28),inset 0 -3px 0 rgba(255,255,255,.35),inset 0 2px 0 rgba(255,255,255,.5)!important}
+html[data-theme="night"] #hdr{box-shadow:0 6px 20px rgba(0,0,0,.6),inset 0 -2px 0 rgba(125,211,252,.45),inset 0 1px 0 rgba(255,255,255,.18)!important}
+#hdr::before{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--rough-day);background-size:240px 240px;opacity:.55;mix-blend-mode:soft-light;pointer-events:none}
+html[data-theme="night"] #hdr::before{background-image:var(--rough-night);opacity:.7;mix-blend-mode:screen}
+/* rough surfaces */
+.card,.fcard,.tabs button,.chip,.hchip,.lchip,button.btn,.opt,.rv-row,.rv-gap,.tbl,.arb,.pm-bub{position:relative;isolation:isolate}
+.card::before,.fcard::before,.tabs button::before,.chip::before,.hchip::before,.lchip::before,button.btn::before,.opt::before,.rv-row::before,.rv-gap::before,.tbl::before,.arb::before,.pm-bub::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background-image:var(--rough-day);background-size:170px 170px;opacity:.85;mix-blend-mode:overlay;pointer-events:none}
+html[data-theme="night"] .card::before,html[data-theme="night"] .fcard::before,html[data-theme="night"] .tabs button::before,html[data-theme="night"] .chip::before,html[data-theme="night"] .hchip::before,html[data-theme="night"] .lchip::before,html[data-theme="night"] button.btn::before,html[data-theme="night"] .opt::before,html[data-theme="night"] .rv-row::before,html[data-theme="night"] .rv-gap::before,html[data-theme="night"] .tbl::before,html[data-theme="night"] .arb::before,html[data-theme="night"] .pm-bub::before{background-image:var(--rough-night);opacity:.9;mix-blend-mode:overlay}
+/* small controls: finer tile so fibers read at chip/switch scale */
+.tabs button::before,.chip::before,.hchip::before,.lchip::before,.arb::before{background-size:110px 110px;opacity:.85;mix-blend-mode:overlay}
+/* stitched seams + raised tactile edges */
+.card,.fcard,.rv-row{outline:2px dashed rgba(90,110,160,.4);outline-offset:-7px;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 8px rgba(60,80,130,.16),0 10px 24px rgba(40,74,120,.20)}
+html[data-theme="night"] .card,html[data-theme="night"] .fcard,html[data-theme="night"] .rv-row{outline-color:rgba(147,197,253,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -4px 10px rgba(0,0,0,.45),0 0 18px rgba(56,189,248,.14)}
+.tabs button,.chip,.hchip,.lchip,button.btn,.opt,.arb{outline:1.5px dashed rgba(90,110,160,.35);outline-offset:-4px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -3px 5px rgba(60,80,130,.18),0 4px 10px rgba(40,74,120,.18)}
+html[data-theme="night"] .tabs button,html[data-theme="night"] .chip,html[data-theme="night"] .hchip,html[data-theme="night"] .lchip,html[data-theme="night"] button.btn,html[data-theme="night"] .opt,html[data-theme="night"] .arb{outline-color:rgba(147,197,253,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -3px 6px rgba(0,0,0,.5),0 0 12px rgba(56,189,248,.18)}
+/* tables: rough felt ground, keep real text readable */
+.tbl{box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -4px 8px rgba(60,80,130,.14)}
+html[data-theme="night"] .tbl{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -4px 10px rgba(0,0,0,.45)}
+/* flame surroundings: warm rough halo pad behind completed flame */
+.flame{border-radius:50%;background-image:var(--rough-day);background-size:90px 90px;background-blend-mode:soft-light;box-shadow:0 0 0 3px rgba(245,158,11,.35),inset 0 -2px 4px rgba(180,83,9,.35)}
+html[data-theme="night"] .flame{background-image:var(--rough-night);background-blend-mode:screen;box-shadow:0 0 0 3px rgba(245,158,11,.5),0 0 14px rgba(249,115,22,.55)}
+/* switches/toggles anywhere */
+input[type="checkbox"],[role="switch"]{filter:drop-shadow(0 2px 3px rgba(40,74,120,.35))}
+/* subject cards: inline CSS kills ::before, rough layer rides ::after */
+.card.subj::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background-image:var(--rough-day);background-size:120px 120px;opacity:.8;mix-blend-mode:overlay;pointer-events:none}
+html[data-theme="night"] .card.subj::after{background-image:var(--rough-night);opacity:.75}
+
+/* ===== Rough pass 2 (Hassan: not visible on cards/tabs/buttons) =====
+   High-contrast coarse fiber assets rough2-*.webp. Texture layer rides
+   ::after ABOVE the surface color (incl. saturated subject cards) with
+   overlay blend; text stays readable, lecture pictures untouched. */
+:root{--rough2-day:url("rough2-day.webp");--rough2-night:url("rough2-night.webp")}
+.card,.fcard,.lec,.tabs button,#tabstrip button,#sticky-tabs button,button,.btn,.chip,.hchip,.lchip,.opt,.arb,.rv-row,.rv-gap,.rv-sheet,.tbl,.pm-bub,#pm-pill,#hdr button,.setrow,.ghost,.lbtn,[role="button"],[role="switch"],select,input[type="text"],input[type="search"]{position:relative}
+.card::after,.fcard::after,.lec::after,.tabs button::after,#tabstrip button::after,#sticky-tabs button::after,button::after,.btn::after,.chip::after,.hchip::after,.lchip::after,.opt::after,.arb::after,.rv-row::after,.rv-gap::after,.tbl::after,.pm-bub::after,#pm-pill::after,.setrow::after,.ghost::after,.lbtn::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;background-image:var(--rough2-day);background-size:150px 150px;opacity:.62;mix-blend-mode:overlay;pointer-events:none}
+html[data-theme="night"] .card::after,html[data-theme="night"] .fcard::after,html[data-theme="night"] .lec::after,html[data-theme="night"] .tabs button::after,html[data-theme="night"] #tabstrip button::after,html[data-theme="night"] #sticky-tabs button::after,html[data-theme="night"] button::after,html[data-theme="night"] .btn::after,html[data-theme="night"] .chip::after,html[data-theme="night"] .hchip::after,html[data-theme="night"] .lchip::after,html[data-theme="night"] .opt::after,html[data-theme="night"] .arb::after,html[data-theme="night"] .rv-row::after,html[data-theme="night"] .rv-gap::after,html[data-theme="night"] .tbl::after,html[data-theme="night"] .pm-bub::after,html[data-theme="night"] #pm-pill::after,html[data-theme="night"] .setrow::after,html[data-theme="night"] .ghost::after,html[data-theme="night"] .lbtn::after{background-image:var(--rough2-night);opacity:.72;mix-blend-mode:overlay}
+/* small controls: smaller tile = chunkier fibers relative to size */
+.tabs button::after,#tabstrip button::after,#sticky-tabs button::after,button::after,.chip::after,.hchip::after,.lchip::after,.arb::after,#pm-pill::after{background-size:95px 95px;opacity:.7}
+html[data-theme="night"] .tabs button::after,html[data-theme="night"] button::after,html[data-theme="night"] .chip::after,html[data-theme="night"] .hchip::after,html[data-theme="night"] .lchip::after,html[data-theme="night"] .arb::after,html[data-theme="night"] #pm-pill::after{opacity:.8}
+/* subject cards strongest: saturated colors were swallowing the texture */
+.card.subj::after{background-image:var(--rough2-day);background-size:130px 130px;opacity:.78;mix-blend-mode:overlay;z-index:2}
+html[data-theme="night"] .card.subj::after{background-image:var(--rough2-night);opacity:.85}
+/* sheets/panels */
+.rv-sheet::after,#sp-sheet::after,#scs-sheet::after,#pm-panel::after{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;background-image:var(--rough2-day);background-size:190px 190px;opacity:.5;mix-blend-mode:overlay;pointer-events:none}
+html[data-theme="night"] .rv-sheet::after,html[data-theme="night"] #sp-sheet::after,html[data-theme="night"] #scs-sheet::after,html[data-theme="night"] #pm-panel::after{background-image:var(--rough2-night);opacity:.6}
+/* stitched seams + raised edges, stronger */
+.card,.fcard,.lec,.rv-row{outline:2.5px dashed rgba(70,90,150,.55);outline-offset:-8px;box-shadow:inset 0 3px 0 rgba(255,255,255,.65),inset 0 -6px 10px rgba(50,70,120,.28),0 12px 26px rgba(40,74,120,.28)}
+.tabs button,#tabstrip button,#sticky-tabs button,button,.btn,.chip,.hchip,.lchip,.opt,.arb,.ghost,.lbtn{outline:2px dashed rgba(70,90,150,.5);outline-offset:-5px;box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -4px 7px rgba(50,70,120,.3),0 5px 12px rgba(40,74,120,.25)}
+html[data-theme="night"] .card,html[data-theme="night"] .fcard,html[data-theme="night"] .lec,html[data-theme="night"] .rv-row{outline-color:rgba(125,211,252,.55);box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 -6px 12px rgba(0,0,0,.6),0 0 20px rgba(56,189,248,.22)}
+html[data-theme="night"] .tabs button,html[data-theme="night"] button,html[data-theme="night"] .btn,html[data-theme="night"] .chip,html[data-theme="night"] .hchip,html[data-theme="night"] .lchip,html[data-theme="night"] .opt,html[data-theme="night"] .arb,html[data-theme="night"] .ghost,html[data-theme="night"] .lbtn{outline-color:rgba(125,211,252,.5);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.25),inset 0 -4px 8px rgba(0,0,0,.65),0 0 14px rgba(56,189,248,.25)}
+/* switches: felt track feel */
+[role="switch"],input[type="checkbox"]{outline:2px dashed rgba(70,90,150,.5);outline-offset:2px}
+
+/* rough pass 2 fixes: .lec inside subject card is subtitle, not a card;
+   lecture pictures stay soft/clean above texture; tabs stronger */
+.card.subj .lec::after,.stxt .lec::after{content:none!important}
+.fcard img,.card img,.figwrap,.svgfig,figure{position:relative;z-index:3}
+.fcard::after{opacity:.45}
+.tabs button::after,#tabstrip button::after,#sticky-tabs button::after{background-size:70px 70px;opacity:.92}
+html[data-theme="night"] .tabs button::after{opacity:.95}
+.card.subj::after{opacity:.85}
+.lec{outline:none!important;box-shadow:none!important;background:transparent!important}
+.lec::after{content:none!important}
+
+/* rough pass 2b: chunkier fibers + contrast so it reads at phone size */
+.card::after,.fcard::after,button::after,.btn::after,.opt::after,.rv-row::after,.tbl::after{background-size:280px 280px;opacity:.9;filter:contrast(1.55) saturate(.65)}
+.card.subj::after{background-size:300px 300px;opacity:1;filter:contrast(1.6) saturate(.6)}
+.tabs button::after,#tabstrip button::after,#sticky-tabs button::after,.chip::after,.hchip::after,.lchip::after,.arb::after,#pm-pill::after{background-size:170px 170px;opacity:1;filter:contrast(1.6) saturate(.6)}
+html[data-theme="night"] .card::after,html[data-theme="night"] button::after,html[data-theme="night"] .tabs button::after,html[data-theme="night"] .chip::after{opacity:.95;filter:contrast(1.45) saturate(.8)}
+
+/* rough pass 2c: hard-light so coarse fibers survive saturated colors */
+.card::after,.fcard::after,button::after,.btn::after,.opt::after,.rv-row::after,.rv-gap::after,.tbl::after,.chip::after,.hchip::after,.lchip::after,.arb::after,.pm-bub::after,#pm-pill::after,.setrow::after,.ghost::after,.lbtn::after,.tabs button::after,#tabstrip button::after,#sticky-tabs button::after{mix-blend-mode:hard-light;opacity:.55}
+.card.subj::after{mix-blend-mode:hard-light;opacity:.6}
+.tabs button::after,#tabstrip button::after,#sticky-tabs button::after{opacity:.65}
+html[data-theme="night"] .card::after,html[data-theme="night"] button::after,html[data-theme="night"] .tabs button::after,html[data-theme="night"] .chip::after{mix-blend-mode:hard-light;opacity:.6}
+.fcard::after{opacity:.35}
+
+/* rough pass 2d: subj ::after is display:none in snow-theme; use ::before above color */
+.card.subj::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background-image:var(--rough2-day);background-size:300px 300px;opacity:.55;mix-blend-mode:hard-light;filter:contrast(1.5) saturate(.6);pointer-events:none}
+html[data-theme="night"] .card.subj::before{background-image:var(--rough2-night);opacity:.6}
+.card.subj>*{position:relative;z-index:2}
+/* content card: readable, texture present but not swallowing text */
+.fcard::after{opacity:.22}
+html[data-theme="night"] .fcard::after{opacity:.3}
+.card.subj::before{display:block!important;background-image:var(--rough2-day)!important}
+html[data-theme="night"] .card.subj::before{background-image:var(--rough2-night)!important}
+.card.sec::after{opacity:.2!important}
+html[data-theme="night"] .card.sec::after{opacity:.28!important}
+
+/* subj pseudo layers are killed by theme; texture rides the card background itself */
+html body .card.subj{background-image:var(--rough2-day),var(--snowrow,none)!important;background-size:300px 300px,cover!important;background-blend-mode:hard-light,normal!important}
+html[data-theme="night"] body .card.subj{background-image:var(--rough2-night),var(--snowrow,none)!important}
+
+/* alpha fiber layer: dark+light strands over any color, no blend washout */
+:root{--rough2-da:url("rough2-day-alpha.png");--rough2-na:url("rough2-night-alpha.png")}
+html body .card.subj{background-image:var(--rough2-da),var(--snowrow,none)!important;background-size:300px 300px,cover!important;background-blend-mode:normal,normal!important}
+html[data-theme="night"] body .card.subj{background-image:var(--rough2-na),var(--snowrow,none)!important}
+.card::after,button::after,.btn::after,.opt::after,.rv-row::after,.tbl::after,.chip::after,.hchip::after,.lchip::after,.arb::after,.tabs button::after,#tabstrip button::after,#sticky-tabs button::after{background-image:var(--rough2-da);mix-blend-mode:normal;opacity:.85;filter:none}
+html[data-theme="night"] .card::after,html[data-theme="night"] button::after,html[data-theme="night"] .tabs button::after,html[data-theme="night"] .chip::after{background-image:var(--rough2-na);opacity:.9}
+.card.sec::after{opacity:.35!important}
+html[data-theme="night"] .card.sec::after{opacity:.45!important}
+html[data-theme="day"] body .card.subj.subjc{background-image:var(--rough2-da),var(--snowrow,none),url("snow-surface.png")!important;background-size:300px 300px,cover,cover!important;background-blend-mode:normal,multiply,multiply!important}
+html[data-theme="night"] body .card.subj.subjc{background-image:var(--rough2-na),var(--snowrow,none)!important;background-size:300px 300px,cover!important;background-blend-mode:normal,normal!important}
+html[data-theme="day"] body .card.subj:not(#z):not(#zz):not(#zzz){background-image:var(--rough2-da),var(--snowglint,none),var(--snowrow,none)!important;background-size:300px 300px,cover,cover!important;background-blend-mode:normal,screen,multiply!important}
+html[data-theme="night"] body .card.subj:not(#z):not(#zz):not(#zzz){background-image:var(--rough2-na),var(--snowglint,none),var(--snowrow,none)!important;background-size:300px 300px,cover,cover!important;background-blend-mode:normal,screen,normal!important}
+html body .card.subj:not(#z):not(#zz):not(#zzz){background-repeat:repeat,no-repeat,no-repeat!important}
+.card.sec::after{opacity:.28!important}
+.tabs button:not(#z):not(#zz){background-image:var(--rough2-da)!important;background-size:170px 170px!important;background-repeat:repeat!important}
+html[data-theme="night"] .tabs button:not(#z):not(#zz){background-image:var(--rough2-na)!important}
+.chip:not(#z),.hchip:not(#z),.lchip:not(#z),.arb:not(#z),.langbtn:not(#z),.back:not(#z){background-image:var(--rough2-da)!important;background-size:150px 150px!important;background-repeat:repeat!important}
+html[data-theme="night"] .chip:not(#z),html[data-theme="night"] .hchip:not(#z),html[data-theme="night"] .lchip:not(#z),html[data-theme="night"] .arb:not(#z),html[data-theme="night"] .langbtn:not(#z),html[data-theme="night"] .back:not(#z){background-image:var(--rough2-na)!important}
+html body #app .tabs button:not(#m3felt):not(#z),html body #app #tabstrip button:not(#m3felt):not(#z){background-image:var(--rough2-da)!important;background-size:170px 170px!important;background-repeat:repeat!important}
+html[data-theme="night"] body #app .tabs button:not(#m3felt):not(#z){background-image:var(--rough2-na)!important}
+
+/* ===== Readability pass 2026-12-29 (Hassan: text not clear over rough) =====
+   Texture stays rough around text; writing sits ABOVE fibers with a soft
+   halo/backing only behind the words, stronger ink + weight. */
+/* text above fiber layer */
+.card>*,.fcard>*,.rv-row>*,.rv-sheet>*,#sp-sheet>*,#scs-sheet>*,#pm-panel>*,.tbl>*{position:relative;z-index:3}
+.tabs button>*,button>*,.chip>*,.hchip>*,.lchip>*,.opt>*,.arb>*{position:relative;z-index:3}
+/* ease fiber strength on text-heavy surfaces (still clearly rough) */
+.card::after,.rv-row::after,.opt::after,.tbl::after{opacity:.55}
+button::after,.btn::after,.chip::after,.hchip::after,.lchip::after,.arb::after{opacity:.6}
+.tabs button::after,#tabstrip button::after,#sticky-tabs button::after{opacity:.65}
+html[data-theme="night"] .card::after,html[data-theme="night"] .rv-row::after,html[data-theme="night"] .opt::after{opacity:.6}
+html[data-theme="night"] button::after,html[data-theme="night"] .tabs button::after,html[data-theme="night"] .chip::after{opacity:.68}
+/* subject cards: soft backing pad behind title+count only */
+.card.subj .stxt{position:relative;z-index:3;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.28) 75%,rgba(255,255,255,0));border-radius:14px;padding:6px 14px 7px 10px;backdrop-filter:blur(1.5px)}
+html[data-theme="night"] .card.subj .stxt{background:linear-gradient(90deg,rgba(8,14,32,.62),rgba(8,14,32,.34) 75%,rgba(8,14,32,0))}
+html body .card.subj .stxt h2{color:#101c30!important;font-weight:800!important;text-shadow:0 1px 0 rgba(255,255,255,.75),0 0 6px rgba(255,255,255,.55)}
+html body .card.subj .lec{color:#22314c!important;font-weight:700!important;font-size:14.5px!important;text-shadow:0 1px 0 rgba(255,255,255,.8),0 0 5px rgba(255,255,255,.6)}
+html[data-theme="night"] body .card.subj .stxt h2{color:#ffffff!important;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 8px rgba(56,189,248,.45)}
+html[data-theme="night"] body .card.subj .lec{color:#eaf2ff!important;text-shadow:0 1px 2px rgba(0,0,0,.9)}
+/* general ink strengthening + halo, day */
+.card,.fcard,.lec,.rv-row,.rv-sheet,#sp-sheet,#scs-sheet,#pm-panel,.tbl,.setrow{color:#16233a}
+.card h1,.card h2,.card h3,.fcard h1,.fcard h2,.fcard h3,.rv-sheet h1,.rv-sheet h2,.rv-sheet h3{color:#0e1a2e;font-weight:800;text-shadow:0 1px 0 rgba(255,255,255,.7),0 0 5px rgba(255,255,255,.45)}
+.fcard p,.fcard li,.card p,.card li,.rv-row,.setrow,.tbl td,.tbl th{text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.tabs button,#tabstrip button,#sticky-tabs button,.chip,.hchip,.lchip,.arb,.opt,button,.btn{font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.65),0 0 4px rgba(255,255,255,.4)}
+/* night ink */
+html[data-theme="night"] .card,html[data-theme="night"] .fcard,html[data-theme="night"] .rv-row,html[data-theme="night"] .rv-sheet,html[data-theme="night"] #sp-sheet,html[data-theme="night"] #scs-sheet,html[data-theme="night"] #pm-panel,html[data-theme="night"] .tbl,html[data-theme="night"] .setrow{color:#eef4ff}
+html[data-theme="night"] .card h1,html[data-theme="night"] .card h2,html[data-theme="night"] .card h3,html[data-theme="night"] .fcard h1,html[data-theme="night"] .fcard h2,html[data-theme="night"] .fcard h3,html[data-theme="night"] .rv-sheet h1,html[data-theme="night"] .rv-sheet h2,html[data-theme="night"] .rv-sheet h3{color:#ffffff;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 8px rgba(56,189,248,.4)}
+html[data-theme="night"] .fcard p,html[data-theme="night"] .fcard li,html[data-theme="night"] .card p,html[data-theme="night"] .card li,html[data-theme="night"] .rv-row,html[data-theme="night"] .setrow,html[data-theme="night"] .tbl td,html[data-theme="night"] .tbl th{text-shadow:0 1px 2px rgba(0,0,0,.85)}
+html[data-theme="night"] .tabs button,html[data-theme="night"] .chip,html[data-theme="night"] .hchip,html[data-theme="night"] .lchip,html[data-theme="night"] .arb,html[data-theme="night"] .opt,html[data-theme="night"] button,html[data-theme="night"] .btn{text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 6px rgba(56,189,248,.35)}
+/* lecture list rows + content: backing pad behind row text */
+.lecrow .ltxt,.lrow .ltxt,.lec .ltxt{background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,0));border-radius:12px;padding:4px 10px}
+html[data-theme="night"] .lecrow .ltxt,html[data-theme="night"] .lrow .ltxt{background:linear-gradient(90deg,rgba(8,14,32,.55),rgba(8,14,32,0))}
+/* header + footer small text */
+#hdr .hsub,#hdr small{font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+html[data-theme="night"] #hdr .hsub,html[data-theme="night"] #hdr small{text-shadow:0 1px 2px rgba(0,0,0,.9)}
+.foot,.footer,footer{color:#2a3a56;font-weight:600;text-shadow:0 1px 0 rgba(255,255,255,.75),0 0 6px rgba(255,255,255,.6)}
+html[data-theme="night"] .foot,html[data-theme="night"] .footer,html[data-theme="night"] footer{color:#dbe7ff;text-shadow:0 1px 2px rgba(0,0,0,.9)}
+/* tables: cell backing */
+.tbl td,.tbl th{background:rgba(255,255,255,.35)}
+html[data-theme="night"] .tbl td,html[data-theme="night"] .tbl th{background:rgba(8,14,32,.4)}
+/* readability 2: veil over fibers on subject/lecture cards, text on top */
+html[data-theme="day"] body .card.subj:not(#z):not(#zz):not(#zzz){background-image:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.30)),var(--rough2-da),var(--snowglint,none),var(--snowrow,none)!important;background-size:100% 100%,300px 300px,cover,cover!important;background-blend-mode:normal,normal,screen,multiply!important}
+html[data-theme="night"] body .card.subj:not(#z):not(#zz):not(#zzz){background-image:linear-gradient(rgba(6,12,28,.45),rgba(6,12,28,.32)),var(--rough2-na),var(--snowglint,none),var(--snowrow,none)!important;background-size:100% 100%,300px 300px,cover,cover!important;background-blend-mode:normal,normal,screen,normal!important}
+.card.subj>h2,.card.subj>.lec,.card.subj>.pct{position:relative;z-index:3;text-align:left}
+html body .card.subj>h2{color:#0d1830!important;font-weight:800!important;text-shadow:0 1px 0 rgba(255,255,255,.85),0 0 7px rgba(255,255,255,.7)}
+html body .card.subj>.lec{color:#1c2c48!important;font-weight:700!important;text-shadow:0 1px 0 rgba(255,255,255,.85),0 0 6px rgba(255,255,255,.65)}
+html body .card.subj>.pct{color:#24365a!important;font-weight:700!important;text-shadow:0 1px 0 rgba(255,255,255,.85)}
+html[data-theme="night"] body .card.subj>h2{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(56,189,248,.4)}
+html[data-theme="night"] body .card.subj>.lec,html[data-theme="night"] body .card.subj>.pct{color:#eaf2ff!important;text-shadow:0 1px 3px rgba(0,0,0,.95)}
+/* sheets: veil + ink */
+.rv-sheet,#sp-sheet,#scs-sheet,#pm-panel{background-blend-mode:normal}
+.rv-sheet::after,#sp-sheet::after,#scs-sheet::after,#pm-panel::after{opacity:.32}
+html[data-theme="night"] .rv-sheet::after,html[data-theme="night"] #sp-sheet::after,html[data-theme="night"] #scs-sheet::after,html[data-theme="night"] #pm-panel::after{opacity:.38}
+.rv-row::after,.rv-gap::after{opacity:.38}
+.rv-gap{font-weight:800;text-shadow:0 1px 0 rgba(255,255,255,.8),0 0 6px rgba(255,255,255,.65)}
+html[data-theme="night"] .rv-gap{text-shadow:0 1px 3px rgba(0,0,0,.95)}

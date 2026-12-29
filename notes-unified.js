@@ -98,8 +98,7 @@
   function english(sid, E) {
     var hasSn = /\[\[\d+\]\]/.test(JSON.stringify(E));
     var h = '<div class="card"><div class="nahead" style="direction:ltr"><div style="text-align:left"><b>Lecture notes</b>' +
-      '<div class="small">Written from the lecture slides. ' + (hasSn ? 'The small number marks the slide the point comes from. ' : '') + 'One short Arabic line is kept where the idea usually trips people up.</div></div>' +
-      '<div class="small" style="text-align:right;white-space:nowrap;flex:0 0 auto">From the slides</div></div></div>';
+      '<div class="small">Written from the lecture slides. ' + (hasSn ? 'The small number marks the slide the point comes from. ' : '') + 'One short Arabic line is kept where the idea usually trips people up. From the slides.</div></div></div></div>';
     h += '<div class="card naprose en" dir="ltr" lang="en">';
     E.forEach(function (b) {
       if (b.h) h += '<h3 class="ph">' + esc(b.h) + '</h3>';
