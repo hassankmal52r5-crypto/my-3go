@@ -510,12 +510,13 @@
     so.notif = no; save(so);
   } catch (e) {}
   try {
-    /* Opening the app kills every notification this app has pending, not just the slots: the
-       settings row's probe is scheduled as "probe-"+Date.now(), an id the page never learns, so no
-       cancel-by-id can reach it. Nothing else in the app schedules a reminder, so cancelAll is the
-       honest sweep rather than a guess, and it is what makes "opened" mean quiet. In exam mode it
-       is the same sweep for the same reason: opened means quiet, mode or no mode. */
-    try { var b0 = bridge(); if (b0 && typeof b0.cancelAll === "function") b0.cancelAll(); } catch (e) {}
+    /* Opening the app takes this file's pending notifications back off the phone, so "opened"
+       means quiet. In exam mode it is the same sweep for the same reason. */
+    /* Only this file's own ids come back off the phone. cancelAll used to be the sweep, but
+       notify.js now arms a week of late/streak/exam reminders on the same bridge, and opening
+       the app must not wipe the very reminders that fire when he stays away. The probe is a
+       stable id ("nt-probe") now, so it is cancellable by name like everything else. */
+    notifyCancel("rv-studied"); notifyCancel("rv-passed"); notifyCancel("nt-probe");
     window.__rvDisarm();                       /* opened: the window is cancelled at once */
     addEventListener("pagehide", function () { window.__rvArm(); });
     addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") window.__rvArm(); });
@@ -585,10 +586,10 @@
   /* four rivals. One line each: the name, the face file, the colour slot. A rename or an avatar is
      an edit to one line here and nothing else in the file. No face yet means the silhouette. */
   var ROSTER = [
-    { id: "r1", name: "يوسف", face: "rival-1-42.png", hdr: "rival-1-34.png", pal: 1 },
-    { id: "r2", name: "كريم", face: "rival-2-42.png", hdr: "rival-2-34.png", pal: 2 },
-    { id: "r3", name: "زياد", face: "rival-3-42.png", hdr: "rival-3-34.png", pal: 3 },
-    { id: "r4", name: "طارق", face: "rival-4-42.png", hdr: "rival-4-34.png", face3: "rival-4-126.png", hdr3: "rival-4-102.png", pal: 4 }
+    { id: "r1", name: "يوسف", pers: "هادي وبيذاكر كل يوم حبة", pace: 3, face: "rival-1-42.png", hdr: "rival-1-34.png", pal: 1 },
+    { id: "r2", name: "كريم", pers: "سريع وبيحب يسبق في آخر لحظة", pace: 4, face: "rival-2-42.png", hdr: "rival-2-34.png", pal: 2 },
+    { id: "r3", name: "زياد", pers: "عنيد، ما بيسبش سؤال يعدي", pace: 3, face: "rival-3-42.png", hdr: "rival-3-34.png", pal: 3 },
+    { id: "r4", name: "طارق", pers: "واثق وبيستفزك لما يقرب", pace: 5, face: "rival-4-42.png", hdr: "rival-4-34.png", face3: "rival-4-126.png", hdr3: "rival-4-102.png", pal: 4 }
   ];
   function faceOf(r) {
     if (r.pic) return r.pic;
@@ -628,9 +629,30 @@
     }
     return s.spk % n;
   }
+  /* Daily movement: rivals study while he is away. Deterministic per rival per day, capped,
+     and reactive: far behind him they push harder, far ahead they ease off, so races stay close.
+     Honest simulation inside the app: no network, no real users, state only in localStorage. */
+  function dailyTick(s) {
+    var todayN = dayNum(today());
+    if (typeof s.lastTick !== "number") { s.lastTick = todayN; s.streak = 1; save(s); return 0; }
+    var days = Math.min(7, Math.max(0, todayN - s.lastTick));
+    if (!days) return 0;
+    var me = userScore(), gained = 0;
+    for (var d = 1; d <= days; d++) {
+      for (var i = 0; i < ROSTER.length; i++) {
+        var r = ROSTER[i], c = rs(s, r.id);
+        var base = (r.pace || 3) + Math.floor(hash(r.id + "|day|" + (s.lastTick + d)) * 4);
+        var gap = me - c.r;
+        if (gap > 15) base += 3; else if (gap < -15) base = Math.max(0, base - 2);
+        c.r += base; c.n += base + 2; gained += base;
+      }
+    }
+    s.streak = (todayN - s.lastTick === 1) ? (s.streak || 0) + 1 : 1;
+    s.lastTick = todayN; save(s); return gained;
+  }
   window.__rvScreen = function () {
     if (!window.__nmOn || !window.__nmOn("rival")) return;
-    var s = st(); ensureSince(s);
+    var s = st(); ensureSince(s); dailyTick(s); s = st();
     var meName = "إنت";
     try { var p = window.__pfGet ? window.__pfGet() : null; if (p && p.name) meName = String(p.name); } catch (e) {}
     var rows = [{
@@ -642,7 +664,7 @@
       rows.push({
         id: r.id, name: r.name, pic: faceOf(r), me: 0,
         pal: (typeof r.pal === "number") ? r.pal : (i + 1) % PAL.length,
-        score: (typeof r.score === "function") ? (r.score(s) || 0) : rs(s, r.id).r
+        score: (typeof r.score === "function") ? (r.score(s) || 0) : rs(s, r.id).r, pers: r.pers || ""
       });
     }
     /* highest score first; a tie keeps the roster's own order so the list does not swap itself
@@ -651,14 +673,21 @@
     rows.sort(function (a, b) { return (b.score - a.score) || (a._i - b._i); });
     function row(r, i) {
       var c = PAL[r.pal % PAL.length];
-      return '<div class="rv-row" style="--rad:' + c.ad + ';--ran:' + c.an + ';--rbd:' + c.bd + ';--rbn:' + c.bn + '">'
+      return '<div class="rv-row' + (r.me ? ' rv-me' : '') + '" style="--rad:' + c.ad + ';--ran:' + c.an + ';--rbd:' + c.bd + ';--rbn:' + c.bn + '">'
         + '<span class="rv-rk">' + (i + 1) + '</span>'
         + '<span class="rv-pic">' + r.pic + '</span>'
-        + '<span class="rv-nm">' + r.name + '</span>'
+        + '<span class="rv-nm">' + r.name + (r.me ? ' (إنت)' : '') + (r.pers ? '<small style="display:block;font-weight:600;opacity:.75">' + r.pers + '</small>' : '') + '</span>'
         + '<span class="rv-sc" dir="ltr">' + r.score + '</span>'
         + '</div>';
     }
     var h = '<h3>الترتيب</h3>';
+    var myRank = rows.findIndex(function (r) { return r.me; }) + 1;
+    var above = myRank > 1 ? rows[myRank - 2] : null;
+    var below = myRank < rows.length ? rows[myRank] : null;
+    h += '<div class="rv-gap" dir="rtl">' + (above
+      ? 'إنت رقم ' + myRank + '، وفاضلك <b>' + (above.score - rows[myRank - 1].score + 1) + '</b> نقطة وتعدي ' + above.name + ' يا دكتور جينو، شد حيلك قبل ما يهرب منك 🔥'
+      : 'إنت الأول يا دكتور جينو 🏆 و' + (below ? below.name + ' وراك بـ' + (rows[myRank - 1].score - below.score) + ' نقطة، ما تنامش على كده 😹' : 'مفيش حد وراك')) + '</div>';
+    h += '<div class="rv-sim" dir="rtl">منافسين محاكاة جوه التطبيق بيتحركوا كل يوم على قد مذاكرتك، مش ناس حقيقية أونلاين. سلسلة أيامك: ' + (s.streak || 1) + ' 🔥</div>';
     if (quiet()) h += '<div class="rv-paused">وضع الامتحان شغّال · الترتيب واقف مكانه، والأرقام زي ما سيبتها</div>';
     for (var k = 0; k < rows.length; k++) h += row(rows[k], k);
     if (window.ovOpen) window.ovOpen("rvov", (window.ovBack ? window.ovBack("rvov") : "") + h);
