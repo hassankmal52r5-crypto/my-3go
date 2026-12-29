@@ -1,5 +1,5 @@
 window.__LEC_MANIFEST={
- "build": "2026-12-29T0905",
+ "build": "2026-12-29T0940",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "rules": [
   "كل رسمة فيلت تاخد مكان الرسمة القديمة بالظبط، والقديمة تتشال. مفيش حاجة تنزل في سكشن مش بتاعها. مفيش تكرار.",
