@@ -377,9 +377,10 @@ window.__labFromSettings=function(){
  /* one tap, a notification five seconds later. In a plain browser the bridge is not there, so the
    row does nothing at all: no alert, no noise, no error. */
 window.__notifTest=function(){
- try{ if(window.My3goNotify&&window.My3goNotify.test){window.My3goNotify.test();return}
-  if(window.My3goNotify&&window.My3goNotify.schedule){
-   window.My3goNotify.schedule("probe-"+Date.now(),"My 3go","الإشعارات شغّالة",Date.now()+5000);return}
+ /* notify.js owns this now: same probe on the Android bridge, and on the web it asks for
+    permission and fires through the service worker instead of doing nothing. */
+ try{ if(window.__notifyTest){window.__notifyTest();return}
+  if(window.My3goNotify&&window.My3goNotify.test){window.My3goNotify.test();return}
  }catch(e){}
 };
 window.__pfName=function(v){clearTimeout(window.__pfNameT);window.__pfNameT=setTimeout(function(){
@@ -425,7 +426,7 @@ window.__profileSave=function(){
    +'<button class="setnav" onclick="window.__hallScreen()"><span>🏛 قاعة المشاهير</span><span class="sd" style="margin:0">افتح</span></button>'
    +'<div class="setrow"><div><div class="sl">المنافس</div></div><div class="sv">'+swRival+'</div></div>'
    +'<div class="setrow"><div><div class="sl">تشريح الغلط</div></div><div class="sv">'+swAutopsy+'</div></div>'
-   +'<div class="setrow settap" onclick="window.__notifTest()"><div><div class="sl">تجربة الإشعار</div></div><div class="sv"><span class="setplus">›</span></div></div>'
+   +(window.__notifySettingsRow?window.__notifySettingsRow():'')
    +'<div class="setrow settap" onclick="window.__examScreen()"><div><div class="sl">وضع الامتحان</div><div class="sd">'+(exOn?('شغّال'+(exN?' · '+exN+' مادة في القائمة':' · مفيش مواد')):(exN?(exN+' مادة في القائمة'):'مفيش مواد · أضف مادة'))+'</div></div><div class="sv"><span class="setdiv"></span>'+swExam+'</div></div>'
    +(window.__xnSettingsRow?window.__xnSettingsRow():'')
    +'<div class="setrow settap" onclick="window.__pomoScreen()"><div><div class="sl">البومودورو</div><div class="sd">مدة الشغل · الراحة · عدد الجلسات</div></div><div class="sv"><span class="sd" style="margin:0;direction:ltr">'+pc.focus+' / '+pc.short+' / '+pc.rounds+'</span></div></div>'
