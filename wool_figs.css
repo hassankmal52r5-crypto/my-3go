@@ -7,9 +7,9 @@
    .pic img background, so a cream card does not get a white rectangle inside it. Values are
    sampled from the opaque masters' paper. */
 
-html[data-theme="night"] .pic img[data-f="felt_bio1_cell.webp"],
-html[data-theme="night"] .pic img[data-f="felt_bio1_chrom.webp"],
-html[data-theme="night"] .pic img[data-f="felt_bio1_stages.webp"]{
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="felt_bio1_cell.webp"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="felt_bio1_chrom.webp"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="felt_bio1_stages.webp"]{
   filter: drop-shadow(0 0 12px rgba(4,2,16,.55));
 }
 html[data-theme="day"] .pic img[data-f="felt_bio1_cell.webp"],
@@ -65,3 +65,35 @@ svg.lblov.lblfelt{position:absolute;inset:0;width:100%;height:100%}
         That selector is one class and one element less specific than the rules above, so it loses
         to them; verified by reading computed fill for every label, both themes, 0 mismatches. */
 html[data-theme="night"] svg.lblfelt.woolset text.oncard{stroke:none!important}
+
+/* CT felt + Bio1 last (build 2026-12-29T1620): transparent felt carrying dark baked labels (and the
+   ct-05 felt whose live labels keep dark ink) sits on a light mat inside the night card, so the
+   labels read in both themes. The zoom view gets the same light mat. */
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="ct1n_02.webp"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="ct1n_03.webp"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="ct1n_04.webp"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="ct2n_01.webp"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="ct2n_02.webp"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="ct3n_02.webp"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="ct3n_03.webp"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="ct3n_04.webp"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="ct3n_06.webp"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="ct3n_07.webp"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="bio1n_06.webp"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="ct1_5-hu"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="ct1g_31"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="ct1g_41"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="ct2g_7"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="ct2_mpr"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="ct3g_25"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="felt_ct05_01.png"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="felt_ct05_03.png"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="felt_ct05_07.png"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="felt_ct05_08.png"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="felt_ct05_09.png"],
+html:root:root[data-theme="night"] body #app#app .pic img[data-f="felt_ct05_mtf_wire.webp"]{
+  background:#f7f3ec!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+}
+.vimg{background:#f7f3ec}

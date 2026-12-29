@@ -1,5 +1,5 @@
 {
- "build": "2026-12-29T1331",
+ "build": "2026-12-29T1620",
  "files": [
   "index.html",
   "sw.js",
@@ -16,6 +16,7 @@
   "bossdef.js",
   "figs.js",
   "figs2.js",
+  "figs_restore_ct6_bio6.js",
   "tables.js",
   "tapfig.js",
   "tap.js",

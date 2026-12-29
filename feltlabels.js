@@ -271,6 +271,124 @@
      the label back to the ground rule. It runs over every layer, feltlabels' own and the hand-written
      ones, so it is not a fix for one card. */
   var FLOOR_PX = 10;
+
+  /* Label sets that repeat a word the figure already says once, found in the
+     2026-12-29 all-lecture audit: keep the first, drop the repeats. Scoped per
+     figure - the same word is a legit repeat on other figures (axis numbers,
+     two detector rows), so this is a named list, not a global dedupe. */
+  var DEDUPE = {
+    "felt_bio1_chrom.webp": { "Sister chromatid": 1 },
+    "felt_bio2n_04.webp": { "Break": 0 }
+  };
+  /* A caption that must name what numbered markers mean (bio-01 five stages:
+     numbers 1-5 with no stage names anywhere). Appended to the figure caption,
+     under the figure, covering nothing. */
+  var CAPTION_ADD = {
+    "felt_bio1_stages.webp": "1 DNA · 2 Nucleosomes · 3 Chromatin fibre · 4 Condensed chromatin · 5 Chromosome"
+  };
+
+  function fitLabels(svg, img, vb, ppu) {
+    var key = img.getAttribute("data-f");
+    var sr = svg.getBoundingClientRect();
+    if (!sr.width) return;
+    var bucket = Math.round(sr.width / 20);
+    if (svg.__lblfit === bucket) return;
+    svg.__lblfit = bucket;
+
+    /* bio-02 survival curves: DOSE sits under the x-axis arrow and is clipped by
+       the plate edge. Give the layer room below the axis instead of moving the
+       word onto the axis. */
+    if (key === "felt_bio2n_02.webp" && !svg.__vbexp) {
+      svg.__vbexp = 1;
+      svg.setAttribute("viewBox", vb.x + " " + vb.y + " " + vb.width + " " + (vb.height + 180));
+      vb = svg.viewBox.baseVal; ppu = sr.width / vb.width;
+      svg.querySelectorAll("text").forEach(function (t) {
+        if (t.textContent.trim() === "DOSE") t.setAttribute("transform", "translate(0,118)");
+      });
+    }
+
+    var texts = Array.prototype.slice.call(svg.querySelectorAll("text")).filter(function (t) {
+      return window.getComputedStyle(t).display !== "none" && t.textContent.trim();
+    });
+
+    if (DEDUPE[key]) {
+      var seen = {};
+      texts = texts.filter(function (t) {
+        var w = t.textContent.trim().replace(/\s+/g, " ");
+        if (!(w in DEDUPE[key])) return true;
+        seen[w] = (seen[w] || 0) + 1;
+        if (seen[w] > DEDUPE[key][w]) { t.style.display = "none"; return false; }
+        return true;
+      });
+    }
+    if (CAPTION_ADD[key]) {
+      /* a separate line under the caption: figcaps.js owns .figcap and trims it
+         back to a short name on every sweep, so appending there never survives */
+      var pic = svg.closest && svg.closest(".pic");
+      if (pic && !pic.querySelector(".figcap-add")) {
+        var add = document.createElement("div");
+        add.className = "figcap-add";
+        add.setAttribute("dir", "ltr");
+        add.style.cssText = "text-align:center;font-size:11.5px;line-height:1.5;opacity:.85;padding:0 6px 4px";
+        add.textContent = CAPTION_ADD[key];
+        pic.appendChild(add);
+      }
+    }
+
+    function fsOf(t) { return parseFloat(window.getComputedStyle(t).fontSize) || 0; }
+    function setFs(t, px) {
+      if (px < FLOOR_PX) t.__fitShrunk = 1;
+      t.style.fontSize = round(px / ppu) + "px";
+      var tsp = t.querySelectorAll("tspan");
+      for (var k = 1; k < tsp.length; k++) tsp[k].setAttribute("dy", String(round(px / ppu * 1.18)));
+    }
+    /* No label rendered huge over the figure (bio-03 LET orphan layer was 29px).
+       21px cap leaves legit equation/title labels (<=20.4px in the audit) alone. */
+    texts.forEach(function (t) { var px = fsOf(t) * ppu; if (px > 21) setFs(t, 21); });
+
+    /* Clamp inside the layer box: the floor lift widens labels past the plate
+       edge (photo spectrum "radio", processing grid), where the svg viewport
+       clips them. Shrink-to-fit first if wider than the box, then translate. */
+    texts.forEach(function (t) {
+      var r = t.getBoundingClientRect();
+      if (!r.width) return;
+      if (r.width > sr.width - 4) {
+        var px = Math.max(8, fsOf(t) * ppu * (sr.width - 4) / r.width);
+        setFs(t, px); r = t.getBoundingClientRect();
+      }
+      var dx = 0, dy = 0;
+      if (r.left < sr.left + 1) dx = sr.left + 1 - r.left;
+      if (r.right > sr.right - 1) dx = sr.right - 1 - r.right;
+      if (r.top < sr.top + 1) dy = sr.top + 1 - r.top;
+      if (r.bottom > sr.bottom - 1) dy = sr.bottom - 1 - r.bottom;
+      if (dx || dy) {
+        var cur = t.__lblshift || [0, 0];
+        cur = [cur[0] + dx / ppu, cur[1] + dy / ppu];
+        t.__lblshift = cur;
+        t.setAttribute("transform", "translate(" + round(cur[0]) + "," + round(cur[1]) + ")");
+      }
+    });
+
+    /* Neighbouring labels must not print over each other (processing-step grid,
+       spectrum columns): shrink an overlapping pair a step at a time, floor 8px. */
+    for (var pass = 0; pass < 6; pass++) {
+      var rects = texts.map(function (t) { return t.getBoundingClientRect(); });
+      var changed = false;
+      for (var i = 0; i < texts.length; i++) for (var j = i + 1; j < texts.length; j++) {
+        var a = rects[i], b = rects[j];
+        var ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        var oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (ox > 3 && oy > 3 && ox * oy > 0.22 * Math.min(a.width * a.height, b.width * b.height)) {
+          [i, j].forEach(function (n) {
+            var px = fsOf(texts[n]) * ppu;
+            if (px > 8.2) { setFs(texts[n], Math.max(8, px * 0.92)); changed = true; }
+          });
+        }
+      }
+      if (!changed) break;
+    }
+  }
+
   function floorLabels(){
     var svgs = document.querySelectorAll("svg.lblov");
     var lifted = 0;
@@ -290,7 +408,7 @@
         var t = texts[i];
         var fs = parseFloat(window.getComputedStyle(t).fontSize) || 0;
         if (!fs) continue;
-        if (fs * ppu < FLOOR_PX - 0.05) {
+        if (!t.__fitShrunk && fs * ppu < FLOOR_PX - 0.05) {
           t.style.fontSize = round(FLOOR_PX / ppu) + "px";
           fs = FLOOR_PX / ppu;
           lifted++;
@@ -302,6 +420,7 @@
           for (var k = 1; k < tsp.length; k++) tsp[k].setAttribute("dy", String(round(fs * 1.18)));
         }
       }
+      try { fitLabels(svg, img, vb, ppu); } catch (e) {}
     }
     stats.lifted = lifted;
     return lifted;
@@ -329,24 +448,57 @@
       try { cx.drawImage(img, 0, 0, 64, 64); } catch (e) { continue; }
       var data;
       try { data = cx.getImageData(0, 0, 64, 64).data; } catch (e) { continue; }
-      function alphaAt(fx, fy) {
+      function pxAt(fx, fy) {
         var x = Math.max(0, Math.min(63, Math.round(fx * 63))), y = Math.max(0, Math.min(63, Math.round(fy * 63)));
-        return data[(y * 64 + x) * 4 + 3];
+        var o = (y * 64 + x) * 4;
+        return [data[o], data[o + 1], data[o + 2], data[o + 3]];
       }
+      function alphaAt(fx, fy) { return pxAt(fx, fy)[3]; }
       var texts = svg.querySelectorAll("text");
       for (var i = 0; i < texts.length; i++) {
         var t = texts[i], b;
         try { b = t.getBBox(); } catch (e) { continue; }
         if (!b.width) continue;
-        var cy = (b.y + b.height / 2) / vb.height;
-        var aMid = alphaAt((b.x + b.width / 2) / vb.width, cy);
-        var aL = alphaAt((b.x + 2) / vb.width, cy);
-        var aR = alphaAt((b.x + b.width - 2) / vb.width, cy);
+        /* fractions must honour a viewBox that does not start at 0,0 (margin
+           layers), or every sample lands on the wrong part of the plate */
+        var cy = (b.y + b.height / 2 - vb.y) / vb.height;
+        var aMid = alphaAt((b.x + b.width / 2 - vb.x) / vb.width, cy);
+        var aL = alphaAt((b.x + 2 - vb.x) / vb.width, cy);
+        var aR = alphaAt((b.x + b.width - 2 - vb.x) / vb.width, cy);
         var solid = (aMid > 24 ? 1 : 0) + (aL > 24 ? 1 : 0) + (aR > 24 ? 1 : 0);
         t.classList.remove("on-card", "on-plate", "edge-straddle");
         if (solid === 0) { t.classList.add("on-card"); onCard++; }
         else if (solid === 3) { t.classList.add("on-plate"); }
         else { t.classList.add("edge-straddle"); mixed++; }
+        /* Dark ink on a dark part of the plate is invisible (bio-05 "Bone marrow
+           syndrome" in near-black on a dark purple bar). Sample the plate colour
+           under the label; if the label's own ink has no contrast against it,
+           flip the ink. Only on solid plate - card labels keep theme ink. */
+        if (solid >= 2 && !t.__inkfixed) {
+          var pts = [[0.25, 0.5], [0.5, 0.5], [0.75, 0.5], [0.5, 0.25], [0.5, 0.75]];
+          var lum = 0, n = 0;
+          pts.forEach(function (p) {
+            var px = pxAt((b.x + b.width * p[0] - vb.x) / vb.width,
+                          (b.y + b.height * p[1] - vb.y) / vb.height);
+            if (px[3] > 24) { lum += (0.2126 * px[0] + 0.7152 * px[1] + 0.0722 * px[2]) / 255; n++; }
+          });
+          if (n >= 3) {
+            lum /= n;
+            var fill = window.getComputedStyle(t).fill || "";
+            var m = fill.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);
+            if (m) {
+              var fl = (0.2126 * +m[1] + 0.7152 * +m[2] + 0.0722 * +m[3]) / 255;
+              if (Math.abs(fl - lum) < 0.32) {
+                t.__inkfixed = 1;
+                t.style.setProperty("fill", lum < 0.5 ? "#f8f4ea" : "#141b2d", "important");
+                t.style.setProperty("stroke", lum < 0.5 ? "rgba(16,12,36,0.65)" : "rgba(248,244,234,0.8)", "important");
+                t.style.setProperty("stroke-width", "0.18em", "important");
+                t.style.setProperty("paint-order", "stroke fill", "important");
+                stats.inkFlipped = (stats.inkFlipped || 0) + 1;
+              }
+            }
+          }
+        }
       }
     }
     stats.onCard = onCard; stats.straddle = mixed;
@@ -376,9 +528,9 @@
     sweep();
     [200, 900, 2000, 4000].forEach(function (ms) { setTimeout(sweep, ms); });
     /* Label packs load with their lecture, after boot: keep checking so a late pack cannot leave a figure wordless. */
-    setInterval(function(){ if (pending()) sweep(); }, 1500);
+    setInterval(function(){ sweep(); }, 1500);
     try {
-      var mo = new MutationObserver(function () { if (pending()) sweep(); });
+      var moT=null; var mo = new MutationObserver(function () { if(moT)return; moT=setTimeout(function(){moT=null;sweep();},600); });
       var app = document.getElementById("app") || document.body;
       mo.observe(app, { childList: true, subtree: true });
     } catch (e) {}
