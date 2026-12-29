@@ -27,7 +27,11 @@
     + '.fhline .fhn{display:block;font-weight:800;color:#4c1d95;font-size:13.5px;margin-bottom:1px}'
     + '.fhline .fhx{float:left;border:0;background:#e9e1ff;color:#6d28d9;width:22px;height:22px;border-radius:50%;font-family:inherit;font-size:13px;font-weight:700;line-height:1;cursor:pointer}'
     + '.fhp,.fhx,.whyx,tr.tap{touch-action:manipulation}'
-    + '.fhhint{display:block;margin-top:6px;font-size:11.5px;color:#8b83a8;text-align:center;line-height:1.4}';
+    + '.fhhint{display:block;margin-top:6px;font-size:11.5px;color:#8b83a8;text-align:center;line-height:1.4}'
+    /* visible name tag for a part with no svg label layer: the hotspot alone left the
+       figure wordless until tapped, which reads as missing labels */
+    + '.fhtag{position:absolute;z-index:6;transform:translate(-50%,-50%);pointer-events:none;max-width:44%;padding:2px 7px;border-radius:999px;background:rgba(255,252,240,.94);border:1px solid rgba(70,50,120,.45);color:#1f2937;font-size:10px;font-weight:700;line-height:1.25;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}'
+    + 'html[data-theme="night"] .fhtag{background:rgba(20,24,40,.92);color:#f0e8dc;border-color:rgba(190,200,255,.5)}';
 
   function style() {
     try {
@@ -53,7 +57,72 @@
 
   /* ---------- drawn figures: one hotspot button per named part ---------- */
 
+  /* Figures whose own image already carries a complete baked-in English label set
+     (checked figure by figure against the image, 2026-12-29 label audit). A visible
+     pill on one of these only duplicates the baked label and covers it - CT L1's
+     superimposition / back-projection / fan beam / tomographic blur figures are the
+     reported case. The hotspot buttons stay tappable; only the pill is suppressed.
+     Figures with no baked labels (photos, real scans) are NOT in this set and keep
+     their pills. */
+  var BAKED = {};
+  ('bio2n_01.webp ct1n_02.webp ct1n_03.webp ct1n_04.webp ct1n_05.webp ' +
+   'ct2n_01.webp ct2n_02.webp ct2n_04.webp ct3n_02.webp ct3n_03.webp ct3n_04.webp ' +
+   'ct3n_06.webp ct3n_07.webp ct3n_08.webp np10_4.webp np5_8.webp np8_14.webp ' +
+   'photo3_43.webp tech1_20.webp tech14_11.webp tech16_8.webp tech4_23.webp')
+   .split(' ').forEach(function (k) { BAKED[k] = 1; });
+
+  /* One label set per figure, enforced after the fact as well as at decorate time:
+     a label layer can arrive late (feltlabels builds it from a fetched spec after
+     decorate() already ran), and the pills it replaces must then go, not stack. */
+  function pruneTags() {
+    var pics = document.querySelectorAll('.pic');
+    for (var i = 0; i < pics.length; i++) {
+      var pic = pics[i];
+      var tags = pic.querySelectorAll('.fhtag');
+      if (!tags.length) continue;
+      var img = pic.querySelector('img[data-f]');
+      var key = img && img.getAttribute('data-f');
+      if (pic.querySelector('svg.lblov') || BAKED[key] ||
+          (window.LBLSPEC && window.LBLSPEC[key]) ||
+          (window.__FELT && window.__FELT[key])) {
+        for (var j = 0; j < tags.length; j++) tags[j].parentNode.removeChild(tags[j]);
+      }
+    }
+  }
+
+  /* Pills that stay (unlabelled photos/scans) must not land on each other: a pill is
+     centred on its hotspot, and neighbouring hotspots are often closer than the pill
+     is wide. Nudge colliding pills apart vertically, then clamp inside the figure. */
+  function declutter(box) {
+    var tags = box.querySelectorAll('.fhtag');
+    if (tags.length < 2) return;
+    var br = box.getBoundingClientRect();
+    if (!br.width || !br.height) return;
+    var placed = [];
+    for (var i = 0; i < tags.length; i++) {
+      var t = tags[i], r = t.getBoundingClientRect();
+      var cx = r.left - br.left + r.width / 2, cy = r.top - br.top + r.height / 2;
+      for (var pass = 0; pass < 24; pass++) {
+        var hit = null;
+        for (var j = 0; j < placed.length; j++) {
+          var q = placed[j];
+          if (Math.abs(cx - q.cx) < (r.width + q.w) / 2 + 2 &&
+              Math.abs(cy - q.cy) < (r.height + q.h) / 2 + 2) { hit = q; break; }
+        }
+        if (!hit) break;
+        cy = hit.cy + (hit.h + r.height) / 2 + 3;
+        if (cy + r.height / 2 > br.height - 2) cy = hit.cy - (hit.h + r.height) / 2 - 3;
+      }
+      cx = Math.max(r.width / 2 + 2, Math.min(br.width - r.width / 2 - 2, cx));
+      cy = Math.max(r.height / 2 + 2, Math.min(br.height - r.height / 2 - 2, cy));
+      t.style.left = (cx / br.width * 100) + '%';
+      t.style.top = (cy / br.height * 100) + '%';
+      placed.push({ cx: cx, cy: cy, w: r.width, h: r.height });
+    }
+  }
+
   function decorate() {
+    pruneTags();
     var pics = document.querySelectorAll('.pic');
     for (var i = 0; i < pics.length; i++) {
       var pic = pics[i];
@@ -85,10 +154,24 @@
         b.style.width = wide + '%';
         b.style.height = high + '%';
         box.appendChild(b);
+        /* visible label, unless this figure already carries an svg label layer (or a
+           registered spec that will build one) or the part is a whole-image generic */
+        var key = img.getAttribute('data-f');
+        var hasSvg = pic.querySelector('svg.lblov') || BAKED[key] ||
+          (window.LBLSPEC && window.LBLSPEC[key]) || (window.__FELT && window.__FELT[key]);
+        if (!hasSvg && wide < 98 && !/^From the section/.test(p.n)) {
+          var tag = document.createElement('span');
+          tag.className = 'fhtag';
+          tag.textContent = p.n;
+          tag.style.left = Math.max(8, Math.min(92, left + wide / 2)) + '%';
+          tag.style.top = Math.max(4, Math.min(96, top + high / 2)) + '%';
+          box.appendChild(tag);
+        }
       }
       var line = document.createElement('div');
       line.className = 'fhline';
       box.parentNode.insertBefore(line, box.nextSibling);
+      (function (bx) { setTimeout(function () { try { declutter(bx); } catch (e) {} }, 350); })(box);
     }
   }
 
@@ -263,5 +346,6 @@
     var app = document.getElementById('app') || document.body;
     new MutationObserver(function () { boot(); }).observe(app, { childList: true, subtree: true });
   } catch (e) {}
+  setInterval(function(){try{pruneTags()}catch(e){}},1500);
   window.tapDecorate = boot;
 })();
