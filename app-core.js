@@ -173,7 +173,7 @@ function verHtml(){var v=verText();if(!v)return '';
    }
   }catch(e){}
  }).catch(function(){});})();
-function headerHome(){ try{hdr.removeAttribute("data-subj");document.body.removeAttribute("data-subj")}catch(e){} hdr.innerHTML=`<div class="hrow"><h1>My 3go</h1><button class="setbtn rvp" type="button" onclick="window.__rvScreen&&window.__rvScreen()" aria-label="الترتيب" style="margin-inline-end:8px;padding:0;overflow:hidden">${(function(){var f="";try{f=(window.__rvFace?window.__rvFace():"")||""}catch(e){f=""}return f?'<img class="rvh" src="'+f+'" alt="" width="34" height="34"'+(function(){var r=(window.__rvRoster||[]);for(var i=0;i<r.length;i++)if(r[i].hdr===f&&r[i].hdr3)return ' srcset="'+f+' 1x, '+r[i].hdr3+' 3x"';return ''})()+'>':'<svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5.4 17.6l-1.3-9.9 4.8 3.5L12 4.6l3.1 6.6 4.8-3.5-1.3 9.9z"/><path d="M5.2 20.2h13.6" fill="none" stroke-width="2.2"/></svg>'})()}</button><button class="setbtn pfp" style="margin-inline-start:8px" type="button" onclick="window.__profileScreen()" aria-label="البروفايل">${window.__pfAvatar?window.__pfAvatar():'<img class="pfimg" src="avatar-default.jpg" alt="">'}</button></div><p>${verHtml()}Semester 1 · Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#16a34a':'#dc2626'}">${navigator.onLine?'online':'offline'}</span></p>`; }
+function headerHome(){ try{hdr.removeAttribute("data-subj");document.body.removeAttribute("data-subj")}catch(e){} hdr.innerHTML=`<div class="hrow"><h1>My 3go</h1><button class="setbtn rvp" type="button" onclick="window.__rvScreen&&window.__rvScreen()" aria-label="الترتيب" title="الترتيب" style="margin-inline-end:8px;padding:0;overflow:hidden">${(function(){var f="";try{f=(window.__rvFace?window.__rvFace():"")||""}catch(e){f=""}return f?'<img class="rvh" src="'+f+'" alt="" width="34" height="34"'+(function(){var r=(window.__rvRoster||[]);for(var i=0;i<r.length;i++)if(r[i].hdr===f&&r[i].hdr3)return ' srcset="'+f+' 1x, '+r[i].hdr3+' 3x"';return ''})()+'>':'<svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5.4 17.6l-1.3-9.9 4.8 3.5L12 4.6l3.1 6.6 4.8-3.5-1.3 9.9z"/><path d="M5.2 20.2h13.6" fill="none" stroke-width="2.2"/></svg>'})()}</button><button class="setbtn pfp" style="margin-inline-start:8px" type="button" onclick="window.__profileScreen()" aria-label="البروفايل" title="البروفايل">${window.__pfAvatar?window.__pfAvatar():'<img class="pfimg" src="avatar-default.jpg" alt="">'}</button></div><p>${verHtml()}Semester 1 · Faculty of Radiography · <span id="netstat" style="color:${navigator.onLine?'#047857':'#b91c1c'};font-weight:800">${navigator.onLine?'online':'offline'}</span></p>`; }
 function headerSubj(sid){ const d=DATA[sid]; const subj=sid.replace(/\d+$/,''); try{hdr.setAttribute("data-subj",subj);document.body.setAttribute("data-subj",subj)}catch(e){} const nsec=(d.sections||[]).length, nsl=Number(d.slides)>0?Number(d.slides):nsec; hdr.innerHTML=`<button class="back" onclick="goSubj('${subj}')">&#8592; Lectures</button><div class="hrow"><h1>${d.name}</h1></div><p style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0"><span style="min-width:0;overflow-wrap:anywhere">${d.lec}</span><span dir="rtl" class="hchip" style="flex:0 0 auto;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap">${nsl} سلايد · ${nsec} سكشن</span></p>`; }
 
 window.__BUILD=window.__BUILD||null;
@@ -212,7 +212,7 @@ window.__pfBlocks=function(){
    for(var j=0;j<L.length;j++){if(window.lecDone&&window.lecDone(L[j]))done++}
    out+='<div class="card subj subjc s-'+subj+'" data-subj="'+subj+'">'
     +'<span class="stile">'+ic(SUBJ_ICON[subj]||"cards")+'</span>'
-    +'<span class="stxt"><h2>'+(d.name||subj)+'</h2><div class="lec">'+done+' من '+(nT||L.length)+'</div></span></div>';
+    +'<span class="stxt"><h2>'+(d.name||subj)+'</h2><div class="lec" dir="rtl" style="unicode-bidi:isolate"><bdi>'+done+'</bdi> من <bdi>'+(nT||L.length)+'</bdi></div></span></div>';
   }catch(e){}
  }
  return out};
@@ -360,7 +360,7 @@ function picker(subj){
    const rev=!lk&&dn?`<span class="rcbadge revbadge" role="button" tabindex="0" onclick="rbGo('${lid}',event)" onkeydown="rbKey(event,'${lid}')">${ic("refresh")} مراجعة</span>`:"";
    const rb=!lk&&rbDue(lid)?`<span class="rcbadge" role="button" onclick="rbGo('${lid}',event)">${ic("refresh")} فيه ريكول</span>`:"";
    h+=`<button class="card subj s-${subj}${lk?" locked":""}${dn?" done":""}" onclick="goLec('${lid}')">
-     <h2>${lk?LCK+" ":dn?`<span class="flame f${Math.min(5,Math.ceil(stk/2))}" style="font-size:${Math.min(54,20+stk*5)}px" onclick="event.stopPropagation();flameTap(${stk},this)" role="button" aria-label="streak ${stk}">${ic("flame")}</span> `:""}Lecture ${i+1}${rb}</h2><div class="lec">${t}</div>
+     <h2>${lk?LCK+" ":dn?`<span class="flame f${Math.min(5,Math.ceil(stk/2))}" style="--fl:${Math.min(54,20+stk*5)}px" onclick="event.stopPropagation();flameTap(${stk},this)" role="button" aria-label="streak ${stk}"><img class="flameimg" src="flame-felt.webp" alt=""></span> `:""}Lecture ${i+1}${rb}</h2><div class="lec">${t}</div>
      <div class="pct">${dd.slides?dd.slides+" slides · ":""}${dd.quiz.length} quiz Qs · ${dd.recall.length} recall Qs${dn?" · مكتملة · ستريك "+stk:lk?" · "+LCK+" مقفولة":""}</div>${rev?`<div class="revrow">${rev}</div>`:""}
    </button>`;
   }else{
@@ -857,6 +857,43 @@ function qperm(n,k){var a=[],i,s=qseed(k)||1;for(i=0;i<n;i++)a.push(i);for(i=n-1
 function shufQo(q,key){var m=qperm((q.o||[]).length,key);return {o:m.map(function(i){return q.o[i]}),a:m.indexOf(q.a),m:m}}
 window.__qperm=qperm;
 
+/* ===== adaptive question count (Hassan, 2026-12-29) =====
+   Round size follows lecture size (slides; sections/quiz bank as fallback for new lectures
+   that carry no slide count yet), capped by the questions actually available:
+     Doctor  clamp(round(slides/3), 6, 20)    Boss    clamp(round(slides/6), 5, 12)
+     Mistake clamp(round(slides/4), 6, 15)    Recall  clamp(round(slides/2), 8, 25)
+   A new lecture inherits this automatically from its own slides/sections. */
+function qCount(lid,kind,avail){const d=DATA[lid]||{};const sl=d.slides||((d.sections||[]).length*2)||((d.quiz||[]).length*3)||12;
+ const f={doctor:[3,6,20],boss:[6,5,12],mistake:[4,6,15],recall:[2,8,25]}[kind]||[3,6,20];
+ let n=Math.max(f[1],Math.min(f[2],Math.round(sl/f[0])));
+ if(avail!=null)n=Math.min(n,avail);return n}
+window.__qCount=qCount;
+/* Balanced correct-answer positions for a round: positions cycle 0..opts-1 in shuffled
+   blocks, so over a round (and over many rounds) the correct answer lands in every slot
+   roughly evenly instead of clustering, and every new attempt reshuffles. */
+function balPos(n,opts){const out=[];while(out.length<n){const b=[];for(let i=0;i<opts;i++)b.push(i);
+  for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=b[i];b[i]=b[j];b[j]=t}
+  for(const x of b){if(out.length<n)out.push(x)}}return out}
+window.__balPos=balPos;
+
+
+/* ===== explanation mix (Hassan, 2026-12-29) =====
+   Questions and choices/answers stay exactly English. Only the explanation/reason around them
+   is rendered in the mix: a flowing Arabic lead and bottom line, with the lecture's own English
+   explanation kept verbatim but split sentence by sentence, every sentence isolated in its own
+   bdi so segments never flip or split across lines inside the Arabic. New lectures inherit it. */
+function mixEsc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function mixX(text,kind){
+ const t=String(text||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+ if(!t)return "";
+ const lead=kind==="wrong"?"اختيارك مش هو الصح، لأن الشرح بيقول:":kind==="right"?"إجابتك صح، والشرح بيقول:":"الشرح بيقول:";
+ const parts=t.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[t];
+ const body=parts.map(x=>`<bdi dir="ltr">${mixEsc(x.trim())}</bdi>`).join(" ");
+ const bottom=t.length>90?`<span class="mix-bottom">الخلاصة: احفظ المصطلح بصيغته الإنجليزية زي ما هييجي في الامتحان.</span>`:"";
+ return `<span class="mix-x" dir="rtl">${lead} ${body}${bottom}</span>`;
+}
+window.__mixX=mixX;
+
 function quiz(sid){
  const d=DATA[sid], s=st(sid);
  const Q=d.quiz;
@@ -870,7 +907,7 @@ function quiz(sid){
    <p class="small">Best score: ${s.quizBest}% · attempts: ${s.quizAtt}</p>
    <button class="btn" onclick="restartQuiz()">حاول تاني · Retry</button></div>`;
   if(qmiss.length){
-   h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+qmiss.map(m=>`<div class="missed"><b>${m.q}</b><br>Correct: ${m.o[m.a]}<span class="ar" dir="auto" style="display:block">${m.w}</span></div>`).join("")+`</div>`;
+   h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+qmiss.map(m=>`<div class="missed"><b>${m.q}</b><br>Correct: ${m.o[m.a]}${mixX(m.w,"explain")}</div>`).join("")+`</div>`;
   }
   return h;
  }
@@ -895,7 +932,7 @@ function quiz(sid){
      from that option's own reason in the lecture, never invented. */
   if(!rightNow){
    const whyWrong=(q.wx&&q.wx[q.sel])?q.wx[q.sel]:(q.w||"");
-   if(whyWrong)h+=`<div class="fb bad">${ic('cross')} Why yours is wrong<span class="ar" dir="auto">${whyWrong}</span></div>`;
+   if(whyWrong)h+=`<div class="fb bad">${ic('cross')} ${mixX(whyWrong,"wrong")}</div>`;
   }
   h+=`<button class="btn" onclick="nextQ()">${qi+1===Q.length?'See result':'Next'}</button>`;
  }
@@ -914,7 +951,9 @@ function restartQuiz(){reseed();qi=0;qscore=0;qmiss=[];qlock=false;DATA[cur].qui
 window.restartQuiz=restartQuiz;
 
 /* ---------- recall ---------- */
-function getRdeck(sid){ if(!rdeck){rdeck=DATA[sid].recall.map((c,i)=>i)} return rdeck; }
+function getRdeck(sid){ if(!rdeck){const all=DATA[sid].recall.map((c,i)=>i);
+  for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=all[i];all[i]=all[j];all[j]=t}
+  rdeck=all.slice(0,qCount(sid,"recall",all.length))} return rdeck; }
 /* The recall card is an ordinary card in the page flow that turns over in 3D. Both faces sit in
    one grid cell inside a clipping stage, so the card is exactly as tall as its taller face and the
    near edge can never poke outside it mid-turn. Every class name is rc-prefixed: .fcard is the
@@ -943,7 +982,7 @@ function recall(sid){
   <div class="rc-bk">
    <div class="rc-prog">${prog}</div>
    <div class="rc-qb">${c.q}</div>
-   <div class="rc-a">${c.a}</div>
+   <div class="rc-a">${c.a}</div><div class="rc-mix" dir="rtl">الخلاصة: احفظ الإجابة بصيغتها الإنجليزية زي ما هييجي في الامتحان.</div>
    <div class="rc-btns"><button class="rc-b rc-no" onclick="rcGrade('${sid}',false)">${RC_X}<span>معرفتهاش</span></button><button class="rc-b rc-ok" onclick="rcGrade('${sid}',true)"><span>عرفتها</span>${RC_TICK}</button></div>
    <div class="rc-stamp"></div>
   </div>
@@ -1531,7 +1570,7 @@ window.__bootFail=function(msg){try{window.__bootBusy=0;window.__bootShown=1}cat
 }catch(e){}};
 function bootOff(){var b=document.getElementById("boot");if(!b||b.__off)return;
  /* the ten seconds belong to the verse: the app may be ready behind it, and it waits */
- try{if(Date.now()-(window.__BOOT0||0)<10000)return}catch(e){}
+ try{if(Date.now()-(window.__BOOT0||0)<1200)return}catch(e){}
  if(window.__bootBusy&&!window.__bootShown)return;
  if(!window.__bootReady)return;
  /* two conditions, in either order: the app has a screen behind this one, and he has finished
@@ -1668,7 +1707,7 @@ function runView(){
   let h=`<div class="card center"><div class="score-big">${R.score}/${R.n}</div><p><b>${p}%</b> · ${R.n?(p>=80?"جامد جوي 🔥":p>=60?"كويس، كمّل 👌":"محتاج مراجعة، بس هتظبط 💪"):"لساته ما جاوبتش حاجة"}</p>`;
   if(R.mode==="blitz")h+=`<p>${R.newBest?"🏆 رقم قياسي جديد!":"أفضل رقم ليك"}: <b>${LB().best60[R.sj]||0}</b> إجابة صح في 60 ثانية</p>`;
   h+=`<button class="btn" onclick="labAgain()">كمان مرة</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`;
-  if(R.wrong.length){h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+R.wrong.map(it=>`<div class="missed"><b>${it.q}</b><br>${it.o?"Correct: "+it.o[it.a]:it.ans}${it.w?`<span class="ar" dir="auto" style="display:block">${it.w}</span>`:""}</div>`).join("")+`</div>`}
+  if(R.wrong.length){h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+R.wrong.map(it=>`<div class="missed"><b>${it.q}</b><br>${it.o?"Correct: "+it.o[it.a]:it.ans}${it.w?mixX(it.w,"explain"):""}</div>`).join("")+`</div>`}
   return h}
  const it=itemOf(R.keys[R.k]);
  const _bp=R.mode==="boss"?R.keys[R.k].split("|"):null;
@@ -1682,12 +1721,12 @@ function runView(){
    h+=`<button class="${c}" ${R.lock?"disabled":""} onclick="labAns(${i})">${op}</button>`});
   if(R.lock){const right=_right;
    if(!right){const wx=(it.wx&&it.wx[R.sel])?it.wx[R.sel]:(it.w||"");
-    if(wx)h+=`<div class="fb bad">${ic('cross')} Why yours is wrong<span class="ar" dir="auto">${wx}</span></div>`;
+    if(wx)h+=`<div class="fb bad">${ic('cross')} ${mixX(wx,"wrong")}</div>`;
     h+=`<div class="small" dir="rtl" class="warnink" style="margin-top:4px">🪤 اتسجل في بنك الفخاخ، هيرجعلك بعد يوم.</div>`}
    if(window.__tapAdv)window.__tapAdv.set(labNext);}
  }else{
   if(!R.show)h+=`<button class="btn" onclick="labShow()">اعرض الإجابة</button>`;
-  else h+=`<div class="fb ok" style="direction:ltr;text-align:left">${it.ans}${it.w?`<span class="ar">${it.w}</span>`:""}</div><div class="tn2"><button class="btn" onclick="labGrade(1)">عرفتها ✅</button><button class="btn ghost" onclick="labGrade(0)">ماعرفتهاش ❌</button></div>`;
+  else h+=`<div class="fb ok" style="direction:ltr;text-align:left">${it.ans}${it.w?mixX(it.w,"explain"):""}</div><div class="tn2"><button class="btn" onclick="labGrade(1)">عرفتها ✅</button><button class="btn ghost" onclick="labGrade(0)">ماعرفتهاش ❌</button></div>`;
  }
  return h+`</div>`}
 function advance(){R.k++;R.lock=false;R.sel=null;R.show=false;if(R.k>=R.keys.length)finish();else render()}
@@ -1998,27 +2037,30 @@ const ANGRY=["😏","😈","😡","👹","💀"];const FREAK=["😳","🤨"];
 const ANGRY_L=["غلطتين ورا بعض؟ أنا بدأت أتعصب! 😤","تلاتة غلط ورا بعض!! أنا هتجنن 🤬","أربعة؟! مافيش فايدة فيك!!! 👹","كل غلطة بتقصّر عمري 💀"];
 const MOOD=["😡","😠","😐","😊","😊"];
 let DR=null;window.__DR=function(){return DR};
-window.labDoc=function(sj){const p=shuf(qpool(sj)).slice(0,8).map(shufQ);if(!p.length){alert("مفيش أسئلة للمادة دي");return}DR={sj:sj,q:p,k:0,mood:1,pts:0,sel:null,lock:false,say:LG.open(),done:false,last:{}};goLabTo("lab2:doc")};
+window.labDoc=function(sj){const _sl=lecsOf(sj).reduce((a,l)=>a+(DATA[l].slides||0),0);
+ const _n=Math.max(8,Math.min(20,Math.round(_sl/40)||8));
+ const p=shuf(qpool(sj)).slice(0,_n).map(shufQ);if(!p.length){alert("مفيش أسئلة للمادة دي");return}DR={sj:sj,q:p,k:0,mood:1,pts:0,sel:null,lock:false,say:LG.open(),done:false,last:{}};goLabTo("lab2:doc")};
 function docView(){
  if(!DR)return `<div class="card center">مفيش جلسة.</div>`;
  if(DR.done){if(DR.lid)return lecDocDone();const r=DR.pts/DR.q.length,cat=r>=0.85?"top":r>=0.6?"pass":r>=0.3?"low":"zero",msg=VX.vv(DR,cat,bagPick("fin_"+cat,FINAL[cat])),pass=r>=0.6;
   return `<div class="card center"><div class="score-big">${DR.pts}/${DR.q.length}</div><button class="btn" onclick="labDoc('${DR.sj}')">كمان مرة</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`}
  const it=DR.q[DR.k];
- let h=`<div class="card doccard"><div class="small">سؤال ${DR.k+1}/${DR.q.length}${(DR.lid&&it.lid===DR.lid)?"":" · "+DATA[it.lid].lec} <span class="qtime" id="dqtime">${DR.lock?"":fmtLeft(DR)}</span></div><div class="q" style="margin-top:8px">${it.q}</div>`;
+ let h=`<div class="card doccard" onpointerdown="docArm()" onkeydown="docArm()"><div class="small">سؤال ${DR.k+1}/${DR.q.length}${(DR.lid&&it.lid===DR.lid)?"":" · "+DATA[it.lid].lec} <span class="qtime" id="dqtime">${DR.lock?"":fmtLeft(DR)}</span></div><div class="q" style="margin-top:8px">${it.q}</div>`;
  const _dr=DR.lock&&DR.sel===it.a;
  it.o.forEach((op,i)=>{let c="opt";
   if(DR.lock){if(_dr){if(i!==it.a)return;c+=" ok"}else{if(i!==it.a&&i!==DR.sel)return;c+=(i===it.a)?" ok":" bad"}}
   h+=`<button class="${c}" ${DR.lock?"disabled":""} onclick="labDocAns(${i})">${op}</button>`});
  if(DR.lock){const ok=DR.sel===it.a;const wx=Array.isArray(it.wx)?it.wx:null;const cln=s=>String(s||"").replace(/^\s*(correct|right|wrong|not quite)\s*:\s*/i,"");const pick=(s)=>{const t=cln(s);return t&&t.replace(/[.\s]/g,"").length>10?t:(it.w||t)};const my=wx&&DR.sel>=0?pick(wx[DR.sel]):"";const ry=wx?pick(wx[it.a]):(it.w||"");
-  if(!ok){h+=`<div class="fb bad">${ic('cross')} ${DR.sel<0?"\u23f1 Time up":"Why yours is wrong"}<span class="ar" dir="auto">${my||ry}</span></div>`;}}
+  if(!ok){h+=`<div class="fb bad">${ic('cross')} ${DR.sel<0?"الوقت خلص،":""} ${mixX(my||ry,"wrong")}</div>`;}}
  if(DR.lock&&!DR.wait)docAdvance();   /* the answer is in: the next tap moves on */
  return h+`</div>`}
 
 /* per-question timer: visible while answering, and running out locks the question as a miss */
 function qtimer(it){try{const w=(((it&&it.q)||"")+" "+(((it&&it.o)||[]).join(" "))).replace(/<[^>]*>/g," ").trim().split(/\s+/).filter(Boolean).length;return Math.max(20,Math.min(60,Math.ceil(w/3)+15))}catch(e){return 20}}
 window.qtimer=qtimer;
+window.docArm=function(){if(!DR||DR.lock||DR.tend)return;docStartQ()};
 window.docStartQ=function(){if(!DR)return;const it=DR.q[DR.k];DR.tq=qtimer(it);DR.tend=Date.now()+DR.tq*1000;docTick();if(DQ)clearInterval(DQ);DQ=setInterval(docTick,500)};
-window.fmtLeft=function(d){if(!d||d.lock||!d.tend)return "";const s=Math.max(0,Math.ceil((d.tend-Date.now())/1000));return pad2(Math.floor(s/60))+":"+pad2(s%60)};
+window.fmtLeft=function(d){if(!d||d.lock)return "";const s=d.tend?Math.max(0,Math.ceil((d.tend-Date.now())/1000)):(d.tq||qtimer(d.q[d.k]));return pad2(Math.floor(s/60))+":"+pad2(s%60)};
 window.docTick=function(){if(!DR||DR.lock||!DR.tend){if(DQ){clearInterval(DQ);DQ=null}return}const el=document.getElementById("dqtime");const s=Math.max(0,Math.ceil((DR.tend-Date.now())/1000));if(el){el.textContent=pad2(Math.floor(s/60))+":"+pad2(s%60);el.classList.toggle("hot",s<=10)}if(s<=0)labDocTimeout()};
 /* how long فوزي's explanation gets: the same seven seconds a right answer gets, plus time for every
    word past a short line, so a long explanation is never cut off and a short one never drags. */
@@ -2044,7 +2086,7 @@ window.labDocAns=function(i){if(!DR||DR.lock)return;const it=DR.q[DR.k],ok=i===i
  {let c=null;const V=window.VX;if(V){if(ok&&DR.streak>=3)c=V.pick(V.melt(DR.streak),"melt"+DR.streak);else if(ok){if(Math.random()<.5)c=V.pick(V.ids(/^R/),"right")}else{const w=DR.wrun;if(w>=2)c=V.pick(V.angry(w),"ang"+w);else if(was>=3&&Math.random()<.5)c=V.pick(V.ids(/^C/),"gotcha");else c=V.pick(V.ids(/^G/),"glee")}}
  if(c){DR.say=c.t+((ok&&DR.streak>=3)||(ok)?"":" "+LG.doc("wrong"));c.play()}}
  DR.rs=ok?stkPick(true):stkAny();DR.wait=(!ok&&typeof window.__apPick==="function")?1:0;render();/* the draw empties the tap slot, so the advance is armed again after it: without this the tap he makes to move on found an empty slot and the question never changed */try{if(DR.lock&&window.__tapAdv){var _s2=DR,_k2=DR.k;window.__tapAdv.set(function(){try{if(DR!==_s2||_s2.k!==_k2||!DR.lock)return;labDocNext()}catch(e){}})}}catch(e){};};
-window.labDocNext=function(){DR.k++;DR.lock=false;DR.sel=null;DR.stk=null;DR.wait=0;docStartQ();if(DR.k>=DR.q.length){DR.done=true;if(DR.pts/DR.q.length>=0.6)ach("docPass");if(DR.lid){const s=st(DR.lid),p=DR.ownN?Math.round((DR.ownPts||0)*100/DR.ownN):pct(DR.pts,DR.q.length);if(p>s.quizBest)s.quizBest=p;s.quizAtt++}save()}else{DR.rs=(DR.wrun||0)>0?stkAny():stkPick(true);DR.say=LG.next((DR.streak||0)>=3);if((DR.streak||0)<3){DR.face=null;DR.melt=false;DR.glee=false}}render();window.scrollTo(0,0)};
+window.labDocNext=function(){DR.k++;DR.lock=false;DR.sel=null;DR.stk=null;DR.wait=0;DR.tend=null;DR.tq=DR.k<DR.q.length?qtimer(DR.q[DR.k]):0;if(DQ){clearInterval(DQ);DQ=null}if(DR.k>=DR.q.length){DR.done=true;if(DR.pts/DR.q.length>=0.6)ach("docPass");if(DR.lid){const s=st(DR.lid),p=DR.ownN?Math.round((DR.ownPts||0)*100/DR.ownN):pct(DR.pts,DR.q.length);if(p>s.quizBest)s.quizBest=p;s.quizAtt++}save()}else{DR.rs=(DR.wrun||0)>0?stkAny():stkPick(true);DR.say=LG.next((DR.streak||0)>=3);if((DR.streak||0)<3){DR.face=null;DR.melt=false;DR.glee=false}}render();window.scrollTo(0,0)};
 /* one Doctor round: the question order and the option order change every attempt, so a repeat cannot be
    answered from memory of "the right one was the second". A lecture's exam asks only that lecture's own
    questions: no question from another lecture ever joins the round. Every option keeps its own
@@ -2054,23 +2096,31 @@ function shufQ(src){const m=shuf(src.o.map(function(_,i){return i}));const o={li
  o.o=m.map(function(i){return src.o[i]});
  if(Array.isArray(src.wx))o.wx=m.map(function(i){return src.wx[i]});
  return o}
+function shufQAt(src,pos){const wrong=shuf(src.o.map(function(_,i){return i}).filter(function(i){return i!==src.a}));
+ const m=[];let wi=0;for(let i=0;i<src.o.length;i++)m.push(i===pos?src.a:wrong[wi++]);
+ const o={lid:src.lid,i:src.i,q:src.q,a:pos,w:src.w,t:src.t,k:src.k,orig:m};
+ o.o=m.map(function(i){return src.o[i]});
+ if(Array.isArray(src.wx))o.wx=m.map(function(i){return src.wx[i]});
+ return o}
 function docRound(lid){
- const own=shuf(DATA[lid].quiz.map(function(_,i){return i})).map(function(i){return shufQ(docQ(lid,i))});
+ const idx=shuf(DATA[lid].quiz.map(function(_,i){return i})).slice(0,qCount(lid,"doctor",DATA[lid].quiz.length));
+ const pos=balPos(idx.length,4);
+ const own=idx.map(function(i,k){return shufQAt(docQ(lid,i),pos[k]%DATA[lid].quiz[i].o.length)});
  return {q:own,ownN:own.length};
 }
 window.labLecDoc=function(lid){const Q=DATA[lid].quiz;if(!Q.length)return `<div class="card center">مفيش أسئلة للمحاضرة دي.</div>`;
- if(!DR||DR.lid!==lid||DR.fresh){const r=docRound(lid);DR={sj:null,lid:lid,q:r.q,ownN:r.ownN,ownPts:0,k:0,mood:1,pts:0,sel:null,lock:false,say:LG.open(),done:false,last:{},miss:[]};docStartQ()}
+ if(!DR||DR.lid!==lid||DR.fresh){const r=docRound(lid);DR={sj:null,lid:lid,q:r.q,ownN:r.ownN,ownPts:0,k:0,mood:1,pts:0,sel:null,lock:false,say:LG.open(),done:false,last:{},miss:[]};DR.tq=qtimer(DR.q[0])}
  return docView()};
 window.labLecDocNew=function(){const l=DR.lid;DR=null;render();window.scrollTo(0,0)};
 function lecDocDone(){const r=DR.pts/DR.q.length,cat=r>=0.85?"top":r>=0.6?"pass":r>=0.3?"low":"zero",msg=VX.vv(DR,cat,bagPick("fin_"+cat,FINAL[cat])),pass=r>=0.6,s=st(DR.lid);
  if(DR.pts===DR.q.length)DR.fm="جامد جوي يا جينو 🔥 درجة كاملة!";else if(!DR.fm)DR.fm=msg;
  if(DR.fun===undefined){DR.fun=null;try{const L=builtLecs(DR.lid.replace(/\d+$/,"")),i=L.indexOf(DR.lid);let n=0;for(let k=i-1;k>=0&&(st(L[k]).quizBest||0)>=85;k--)n++;if(r<0.85&&(s.quizBest||0)<85&&n>=1)DR.fun={n:n,t:LG.fun(n)}}catch(e){}}
  let h=`<div class="card center"><div class="score-big">${DR.pts}/${DR.q.length}</div><p><b>${pct(DR.pts,DR.q.length)}%</b> · Best score: ${s.quizBest}% · attempts: ${s.quizAtt}</p>${DR.fun?`<div class="card center" style="background:#1f1d2b;color:#fff;margin:10px 0"><div style="font-size:44px">🪦</div><div class="small" style="color:#fbbf24">ستريك ${DR.fun.n} 🔥 ماتت</div><img class="stk-react" src="${DR.funS=DR.funS||stkAny()}" alt=""></div>`:""}<button class="btn" onclick="labLecDocNew()">كمان مرة</button></div>`;
- if(DR.miss.length)h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+DR.miss.map(m=>`<div class="missed"><b>${DR.lid&&m.lid!==DR.lid?"["+DATA[m.lid].lec+"] ":""}${m.q}</b><br>Correct: ${m.o[m.a]}<span class="ar" dir="auto" style="display:block">${m.w||""}</span></div>`).join("")+`</div>`;
+ if(DR.miss.length)h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+DR.miss.map(m=>`<div class="missed"><b>${DR.lid&&m.lid!==DR.lid?"["+DATA[m.lid].lec+"] ":""}${m.q}</b><br>Correct: ${m.o[m.a]}${mixX(m.w,"explain")}</div>`).join("")+`</div>`;
  return h}
 window.labLecErr=function(lid){if(!ER||ER.lid!==lid){const cards=[];DATA[lid].flash.forEach(c=>{if(/\d/.test(c.b)&&c.b.length<260)cards.push({lid:lid,f:c.f,b:c.b})});
  if(cards.length<2)return `<div class="card center" dir="rtl">المحاضرة دي مفيهاش معلومات فيها أرقام كفاية للعبة دي. جرّب لعبة «امسك الغلطة» في المعمل لمادة كاملة.</div>`;
- const pick=shuf(cards).slice(0,10).map((c,i)=>({c:c,pl:i%2===0?plant(c.b):null}));
+ const pick=shuf(cards).slice(0,qCount(lid,"mistake",cards.length)).map((c,i)=>({c:c,pl:i%2===0?plant(c.b):null}));
  ER={sj:null,lid:lid,it:shuf(pick),k:0,score:0,ans:null,done:false}}
  return errView()};
 window.labLecErrNew=function(){ER=null;render();window.scrollTo(0,0)};
@@ -2177,7 +2227,7 @@ function mockView(){
   h+=`<div class="tn2"><button class="btn ghost" ${MK.k?"":"disabled"} onclick="labMockGo(-1)">السابق</button>${MK.k>=MK.qs.length-1?`<button class="btn" onclick="labMockSubmit()">سلّم الامتحان</button>`:``}</div><div class="qgrid">`+MK.qs.map((_,j)=>`<button class="qn ${MK.ans[j]!==undefined?"dn":""} ${j===MK.k?"on":""}" onclick="labMockJump(${j})">${j+1}</button>`).join("")+`</div><button class="btn ghost" onclick="if(confirm('تسلّم الامتحان دلوأتي؟'))labMockSubmit()">سلّم دلوك</button></div>`;if(MK.ans[MK.k]!==undefined&&MK.k<MK.qs.length-1&&window.__tapAdv){const _m=MK,_k=MK.k;window.__tapAdv.set(function(){try{if(MK!==_m||_m.k!==_k||_m.phase!=="run")return;labMockGo(1)}catch(e){}})}return h}
  const R=MK.res;let h=`<div class="card center"><div class="score-big">${R.c}/${R.n}</div><p><b>${R.p}%</b> · ${R.p>=80?"ممتاز 🔥":R.p>=60?"ناجح 👌":"محتاج مراجعة 💪"}</p><p class="small" dir="rtl">حد النجاح 60% افتراضي مني، مش من الكلية. وقت الحل: ${R.mins} دقيقة. ${R.un?`سؤال من غير إجابة: ${R.un}.`:""}</p><button class="btn" onclick="labMockSetup('${MK.sj}')">امتحان جديد</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`;
  h+=`<div class="card"><b>تحليل المحاضرات:</b>`+R.per.map(o=>`<div class="mrow"><div dir="ltr" style="text-align:left"><b>${DATA[o.l].lec}</b><div class="small">${o.c}/${o.n} صح</div></div><div class="bar"><div style="width:${pct(o.c,o.n)}%;background:${pct(o.c,o.n)>=60?"#22c55e":"#ef4444"}"></div></div></div>`).join("")+`</div>`;
- if(R.wrong.length)h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+R.wrong.map(it=>`<div class="missed"><b>${it.q.q}</b><br>${it.pick===undefined?"<i>من غير إجابة</i>":"إجابتك: "+it.q.o[it.pick]}<br>Correct: ${it.q.o[it.q.a]}${it.q.w?`<span class="ar" dir="auto" style="display:block">${it.q.w}</span>`:""}</div>`).join("")+`</div>`;
+ if(R.wrong.length)h+=`<div class="card"><b>راجع الأسئلة دي:</b>`+R.wrong.map(it=>`<div class="missed"><b>${it.q.q}</b><br>${it.pick===undefined?"<i>من غير إجابة</i>":"إجابتك: "+it.q.o[it.pick]}<br>Correct: ${it.q.o[it.q.a]}${it.q.w?mixX(it.q.w,"explain"):""}</div>`).join("")+`</div>`;
  return h}
 window.labMockAns=function(i){MK.ans[MK.k]=i;mSave();render();};
 window.labMockGo=function(d){MK.k=Math.max(0,Math.min(MK.qs.length-1,MK.k+d));mSave();render();window.scrollTo(0,0)};
@@ -2265,9 +2315,9 @@ function errView(){
  if(ER.done&&ER.lid)return `<div class="card center"><div class="score-big">${ER.score}/${ER.it.length}</div><p><b>${ER.score===ER.it.length?"عينك ما بتفوتهاش حاجة 🕵️":ER.score>=7?"عين حلوة 👌":"محتاج تركّز أكتر في الأرقام 💪"}</b></p><p class="small" dir="rtl">الأخطاء المزروعة أرقام متغيرة بس في معلومات من المحاضرة دي.</p><button class="btn" onclick="labLecErrNew()">كمان مرة</button></div>`;
  if(ER.done)return `<div class="card center"><div class="score-big">${ER.score}/${ER.it.length}</div><p><b>${ER.score===ER.it.length?"عينك ما بتفوتهاش حاجة 🕵️":ER.score>=7?"عين حلوة 👌":"محتاج تركّز أكتر في الأرقام 💪"}</b></p><p class="small" dir="rtl">الأخطاء المزروعة هنا أرقام متغيرة بس (التطبيق بيبدّل رقم في معلومة من المحاضرة)، فدي بتدرّبك على حفظ الأرقام.</p><button class="btn" onclick="labErr('${ER.sj}')">كمان مرة</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`;
  const o=ER.it[ER.k];
- let h=`<div class="card">${ER.ans!==null?`<div class="docface solo">${ER.face||MOOD[3]}</div>`:""}<div class="ltop"><b>${ic('mistake')} امسك الغلطة${ER.lid?"":" · "+SUBJECTS[ER.sj].short}</b><span class="small">${ER.k+1}/${ER.it.length}</span></div><div class="small">${ER.lid?"":DATA[o.c.lid].lec}</div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b>: ${ER.ans===null?(o.pl?o.pl.html.replace(/<\/?mark>/g,""):o.c.b):(o.pl?o.pl.html:o.c.b)}</div>`;
+ let h=`<div class="card">${ER.ans!==null?`<div class="docface solo">${ER.face||MOOD[3]}</div>`:""}<div class="ltop"><b><img class="mistakefelt" src="mistake-felt.webp" alt=""> امسك الغلطة${ER.lid?"":" · "+SUBJECTS[ER.sj].short}</b><span class="small">${ER.k+1}/${ER.it.length}</span></div><div class="small">${ER.lid?"":DATA[o.c.lid].lec}</div><div class="q" dir="ltr" style="text-align:left"><b>${o.c.f}</b>: ${ER.ans===null?(o.pl?o.pl.html.replace(/<\/?mark>/g,""):o.c.b):(o.pl?o.pl.html:o.c.b)}</div>`;
  if(ER.ans===null)h+=`<div class="tn2"><button class="btn" onclick="labErrAns(0)">${ic('check')} المعلومة صح</button><button class="btn ghost" onclick="labErrAns(1)">${ic('mistake')} فيها غلط</button></div>`;
- else{const ok=(ER.ans===1)===!!o.pl;h+=`<div class="fb ${ok?"ok":"bad"}" dir="rtl">${ok?"✅ ":"❌ "}<br>${o.pl?"فيها غلطة مزروعة: الرقم اتغير من <b>"+o.pl.was+"</b> إلى <b>"+o.pl.now+"</b>.":"المعلومة دي سليمة ومتغيرتش."}</div><div class="small" dir="ltr" style="text-align:left;margin:6px 0">الأصل من السلايد: ${o.c.b}</div>`}
+ else{const ok=(ER.ans===1)===!!o.pl;h+=`<div class="fb ${ok?"ok":"bad"}" dir="rtl">${ok?"✅ ":"❌ "}<br>${o.pl?"فيها غلطة مزروعة: الرقم اتغير من <b>"+o.pl.was+"</b> إلى <b>"+o.pl.now+"</b>.":"المعلومة دي سليمة ومتغيرتش."}</div><div class="small" dir="rtl" style="margin:6px 0">الأصل من السلايد بيقول: <bdi dir="ltr">${mixEsc(o.c.b)}</bdi></div>`}
  if(ER.ans!==null&&window.__tapAdv){const _e=ER,_k=_e.k;window.__tapAdv.set(function(){try{if(ER!==_e||_e.k!==_k)return;labErrNext()}catch(e){}})}
  return h+`</div>`}
 window.labErrAns=function(a){const o=ER.it[ER.k];ER.ans=a;const okk=(a===1)===!!o.pl;ER.say=okk?LG.err("r"):(o.pl?LG.err("m"):LG.err("f"));ER.face=okk?MOOD[3]:MOOD[0];if(okk){ER.score++;addXP(1)}logAct("f",(a===1)===!!o.pl,o.c.lid);render();};
@@ -2545,9 +2595,11 @@ function tbBuildable(lid,pool){
    the round. */
 window.labTbBoss=function(lid){if((window.__lecBest?window.__lecBest(lid):(st(lid).quizBest||0))<TB_OPEN)return;const sj=lid.replace(/\d+$/,"");const pool=tbSubjPool(sj);
  const mine=tbBuildable(lid,pool).slice();
- const picked=tbPickW(mine.map(function(c){return {c:c,w:1}}),TB_N).map(function(c){return c});
+ const picked=tbPickW(mine.map(function(c){return {c:c,w:1}}),qCount(lid,"boss",mine.length)).map(function(c){return c});
  const items=picked.map(c=>tbMake(c,pool)).filter(Boolean);
- TB={boss:1,lid:lid,it:items,k:0,score:0,ans:null,done:false,short:items.length<TB_MIN};render();window.scrollTo(0,0)};
+ const _bp=balPos(items.length,3);items.forEach(function(it,k){const ci=it.opts.findIndex(function(o){return o.ok});
+  const want=_bp[k]%it.opts.length;if(ci>=0&&ci!==want){const t=it.opts[want];it.opts[want]=it.opts[ci];it.opts[ci]=t}});
+ TB={boss:1,lid:lid,it:items,k:0,score:0,ans:null,done:false,short:items.length<Math.min(TB_MIN,qCount(lid,"boss",mine.length))};render();window.scrollTo(0,0)};
 function tbZ(){const z=Z2();if(!z.tbp)z.tbp={};if(!z.tbg)z.tbg={};return z}
 function tbAct(l){const s=st(l);return !!(s.quizAtt>0||(s.read&&s.read.length)||Object.keys(s.flash||{}).length||Object.keys(s.recall||{}).length)}
 /* The one-time Boss reset, made safe.
@@ -2584,7 +2636,7 @@ window.labLecTb=function(lid){
  const forgot=Object.keys(z.tbw||{}).filter(k=>k.split("|")[0]===lid&&z.tbw[k]>0).length;
  const L=builtLecs(lid.replace(/\d+$/,"")),nx=L[L.indexOf(lid)+1];
  const _pool=tbSubjPool(lid.replace(/\d+$/,""));
- const n=Math.min(TB_N,tbBuildable(lid,_pool).length);
+ const n=qCount(lid,"boss",tbBuildable(lid,_pool).length);
  const nb=tbBuildable(lid,_pool).length;
  if(nb<3)return `<div class="card center" dir="rtl"><div style="font-size:48px">👹</div><h3 style="margin:6px 0">البوس: اشرحها بدماغك</h3>
  <div class="fb bad" dir="rtl">البوس مش جاهز للمحاضرة دي: مافيش غير ${nb} سؤال ممكن يتبني من غير شرح غلط. مش هنفتح جولة ناقصة.</div></div>`;
@@ -2607,8 +2659,8 @@ function tbView(){
   h+=`<button class="${cls} tb-opt" dir="ltr" ${TB.ans!==null?"disabled":""} onclick="labTbAns(${i})">${TB.ans===null?p.html.replace(/<\/?mark>/g,""):p.html}</button>`;
   /* The revealed answer keeps its full bilingual line: neutral colour, and direction from its own
      first strong character so the Arabic half lays out on the correct edge. */
-  if(TB.ans!==null&&p.ok&&p.full&&p.full!==p.html)h+=`<div class="small tb-full" dir="auto">${p.full}</div>`;
-  if(TB.ans!==null&&!p.ok&&i===TB.ans){const w=p.w;h+=`<div class="small tb-why" dir="rtl">${w.k==="other"?"دا شرح «"+w.of+"» مش «"+o.c.f+"».":(w.k==="num"?"الرقم اتغيّر من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.":"الكلمة اتغيّرت من <b>"+w.was+"</b> إلى <b>"+w.now+"</b>.")}</div>`}});
+  if(TB.ans!==null&&p.ok)h+=`<div class="small tb-full" dir="rtl">الخلاصة: ده الشرح الصح، واحفظ المصطلح بصيغته الإنجليزية زي ما هييجي في الامتحان.${p.full&&p.full!==p.html?` <bdi dir="ltr">${esc(p.full)}</bdi>`:""}</div>`;
+  if(TB.ans!==null&&!p.ok&&i===TB.ans){const w=p.w;const iso=x=>`<bdi dir="ltr"><b>${esc(x)}</b></bdi>`;h+=`<div class="small tb-why" dir="rtl">${w.k==="other"?"ده شرح "+iso(w.of)+" مش شرح "+iso(o.c.f)+"، فالمصطلح نفسه مختلف.":(w.k==="num"?"الرقم اتبدّل، كان "+iso(w.was)+" وبقى "+iso(w.now)+"، فالقيمة بقت غلط.":"الكلمة اتبدّلت، كانت "+iso(w.was)+" وبقت "+iso(w.now)+"، وده بيقلب المعنى.")}</div>`}});
  if(TB.ans!==null){const ok=o.opts[TB.ans].ok;h+=``}
  return h+`</div>`}
 /* One clock lives on the Boss, deliberately different from the Doctor's: a right answer moves on by
@@ -2643,7 +2695,7 @@ window.labOffRefresh=async function(){const o=document.getElementById("offres");
 window.__s2=function(){return{CH:CH,MK:MK,DR:DR,ER:ER,ST:ST}};
 /* ===== hub additions + router ===== */
 function hub2(){
- let h=`<div class="card lab-doc"><h3 style="margin-top:0">${ic('pill')} الدكتور الغاضب · امتحان شفهي</h3><p class="small" dir="rtl">دكتور عصبي بيسألك 8 أسئلة تسميع من المادة. اكتب إجابتك والدكتور هوّ اللي يصحح (بالكلمات المفتاحية) ويرد عليك بروست، ومزاجه بيتغير حسب أدائك.</p>${subjBtns("labDoc")}</div>`;
+ let h=`<div class="card lab-doc"><h3 style="margin-top:0">${ic('pill')} الدكتور الغاضب · امتحان شفهي</h3><p class="small" dir="rtl">دكتور عصبي بيسألك أسئلة على قد حجم المادة تسميع من المادة. اكتب إجابتك والدكتور هوّ اللي يصحح (بالكلمات المفتاحية) ويرد عليك بروست، ومزاجه بيتغير حسب أدائك.</p>${subjBtns("labDoc")}</div>`;
  h+=`<div class="card lab-mock"><h3 style="margin-top:0">${ic('pencil')} امتحان تجريبي لكل مادة</h3>${mockOpen()}<p class="small" dir="rtl">امتحان مؤقت من أسئلة المادة بس، وتحليل لكل محاضرة في الآخر. اختار المادة:</p>${subjBtns("labMockSetup")}</div>`;
  h+=`<div class="card lab-err"><h3 style="margin-top:0">${ic('mistake')} مناظرة: امسك الغلطة</h3><p class="small" dir="rtl">معلومة من السلايدات، ساعات بتتغير فيها رقم عمدًا. قول صح ولا فيها غلط.</p>${subjBtns("labErr")}</div>`;
   h+=`<div class="card lab-off"><h3 style="margin-top:0">${ic('offline')} جاهز أوفلاين؟</h3><p class="small" dir="rtl">افحص إن التطبيق متخزن على موبايلك ويشتغل من غير نت. التحديث بيحتاج نت.</p><div class="tn2"><button class="btn" onclick="labOffCheck()">افحص</button><button class="btn ghost" onclick="labOffRefresh()">حدّث التخزين</button></div><div id="offres"></div></div>`;
