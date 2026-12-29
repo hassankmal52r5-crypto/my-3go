@@ -375,6 +375,8 @@
   function boot(){
     sweep();
     [200, 900, 2000, 4000].forEach(function (ms) { setTimeout(sweep, ms); });
+    /* Label packs load with their lecture, after boot: keep checking so a late pack cannot leave a figure wordless. */
+    setInterval(function(){ if (pending()) sweep(); }, 1500);
     try {
       var mo = new MutationObserver(function () { if (pending()) sweep(); });
       var app = document.getElementById("app") || document.body;
