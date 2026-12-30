@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-30T2000";
+const BUILD = "2026-12-30T2100";
 const CACHE = "my3go-" + BUILD + "-r7";   /* r7: the stylesheet moved to a new file name, and a cache name that moves again makes sure no old cache can answer for it */
 const PREFIX = "my3go-";
 
