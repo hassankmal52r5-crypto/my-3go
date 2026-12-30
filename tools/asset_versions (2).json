@@ -1,0 +1,142 @@
+{
+ "access.js": {
+  "v": "2",
+  "sha256": "c92f1113354fcd6d5a0df39948255ab24ebf52cdde764d0ca1055d2a16d2a649"
+ },
+ "angry.js": {
+  "v": "7",
+  "sha256": "b0230c933017f337e5fbeeb4d5940ff8983eddf70d5e9774f56f242ba20aa3fe"
+ },
+ "app-core.js": {
+  "v": "57",
+  "sha256": "4c08217e3b007ef484b3401392d0b0e8374d96faaa6b68c75f102e1ed5f55b3b"
+ },
+ "app-features.js": {
+  "v": "20",
+  "sha256": "ce3363aee8118ebb9f05e937d7224e520a5c5b44bdc595bb298e7c6c709d1687"
+ },
+ "appextras.js": {
+  "v": "9",
+  "sha256": "cab9a0d8e2a3894259961ebe02cff00784c6408d1abc63f084cb391a7736343f"
+ },
+ "autopsy.js": {
+  "v": "102",
+  "sha256": "455a561bfd61dc0f611b7d167ea90bcf11266d1334342934bc833753db616126"
+ },
+ "bossdef.js": {
+  "v": "5",
+  "sha256": "c000733efd16fc6dd22d55b96ac84dd39e0283cb5c830e560199562e7ae6478f"
+ },
+ "cumul.js": {
+  "v": "17",
+  "sha256": "c951ed6879f5a90c1b7d17f95c1478862c5217d93ca99b72072d1e89b9ea1682"
+ },
+ "examnet.js": {
+  "v": "2",
+  "sha256": "335403bb812a823f2ba7363d09427f5bde1273d403c3542f33e2eac204ad75f4"
+ },
+ "export-progress.js": {
+  "v": "3",
+  "sha256": "1b55d5b6dfbecf11e425b73737a2ed880cccd4bcc69dcfbbe96c3217cec7eff0"
+ },
+ "extra.js": {
+  "v": "79",
+  "sha256": "67a37eadd3b05cb840189100c6b31768fe2c2595e60ed79798b351e69f0553bd"
+ },
+ "feltlabels.js": {
+  "v": "3",
+  "sha256": "aa5e48607ede456d451ee6b91c9a88272c13a6faf2a0f983261bcc92fd0f5dad"
+ },
+ "fig-photo-1.js": {
+  "v": "3",
+  "sha256": "bc643c37e934e4193564ff0b2a01c44c510268bff7dae8e99b09963389fa0262"
+ },
+ "figcaps.js": {
+  "v": "3",
+  "sha256": "3fb87c881e030baf7ea9a97a48b5d47b92fc45163ef2ad94f0ee811cf6732866"
+ },
+ "figgen.js": {
+  "v": "1",
+  "sha256": "00eee1ef8220901bd4afa29fb6bd5fd6cb9e6fa0e5cb778b6de50260b7cb9697"
+ },
+ "figload.js": {
+  "v": "8",
+  "sha256": "ec3a7d3af728c6bec7b80cb17f6602f87bb38db42938a455a688e51477c2f256"
+ },
+ "figs.js": {
+  "v": "2",
+  "sha256": "6dea6e7ed74673075e7bd0eca5f0a3c9ac0b54287f6539e0ce049a950f410ce5"
+ },
+ "figs2.js": {
+  "v": "78",
+  "sha256": "5a60e8b39904fc1d76724649f5389ab0bc07cbc614c0d11966463a71ecb3c897"
+ },
+ "figs_restore_ct6_bio6.js": {
+  "v": "1",
+  "sha256": "baac6ee5b8b76c92b9f241d21e006cb47fa6ba83672fdc6fa182a6daa4e15ffa"
+ },
+ "gate.js": {
+  "v": "3",
+  "sha256": "f9c98b43b0322cdf4cc7652c9be0c1b82f9c645982a08eabcfc28e87c6907dcb"
+ },
+ "lbloverlay.js": {
+  "v": "3",
+  "sha256": "2107a6a8eb52673697ae79bb13b5f1f0ddb89134c86b59a7919a7f26f05b72b1"
+ },
+ "newmodes.js": {
+  "v": "3",
+  "sha256": "555da05b67360574808261de176ad4b1a4e4aeb4ff3c7742c5906a4aa6a9b421"
+ },
+ "notes-unified.js": {
+  "v": "37",
+  "sha256": "9febdfabf8b499b171560159a35aab76507a4dbc1d8f3d635a8d9d53481fd188"
+ },
+ "notify.js": {
+  "v": "1",
+  "sha256": "38517c423e4124b1fce54a74385c961cf830b1b4d02e0c5b9581b822ec04b81b"
+ },
+ "planfix.js": {
+  "v": "7",
+  "sha256": "523ea2e30b3cb947e7ade5eeca70793e198d81b9ab1f04ea6e9759b176d5a502"
+ },
+ "planv5.js": {
+  "v": "5",
+  "sha256": "197a4c515f1e309a4e7bc24857c8da30f8a8c076a74466631ab9ab27846077ef"
+ },
+ "review.js": {
+  "v": "27",
+  "sha256": "87cfb9e8211f872edc5b8235cdd77f9c16a967c61c7720b8a4d56c99c88277fe"
+ },
+ "rival-lines.js": {
+  "v": "2",
+  "sha256": "e3a71d7661c2fa2a3266294f7fe0afb678f4dab43bec59931480319b5e07a228"
+ },
+ "rival.js": {
+  "v": "23",
+  "sha256": "311c242e72353b913d8fe0dd46a2129e422ff694dd7ec112edaea9076b9c8e1a"
+ },
+ "sc.js": {
+  "v": "4",
+  "sha256": "38098283337f75dbea6fffd57f170973cb3e8396313bd13166533eb2e63be01b"
+ },
+ "stickers.js": {
+  "v": "1",
+  "sha256": "7c3cb4d953e82cd2f708028b8aeccbb53262b13e3519e60fa4c4d4173322df72"
+ },
+ "tables.js": {
+  "v": "16",
+  "sha256": "523ca95270db5561367aa70ad93fab63310b9b461a167a086264c12a0ddbbf45"
+ },
+ "tap.js": {
+  "v": "3",
+  "sha256": "c892166d6e43959a19e61d59cf5fd0b9ed0a1d2c6b64b1fc744f040a582fbb7c"
+ },
+ "tapadv.js": {
+  "v": "2",
+  "sha256": "b7dae3f65399e2d22956bdb1b46daa55b9a032b84b2b2b50b8b5e3368b8f36fe"
+ },
+ "tapfig.js": {
+  "v": "11",
+  "sha256": "826ef39189e6fc681aeb8bcf54b125a63404ca07a727d0a943be52175073843a"
+ }
+}
