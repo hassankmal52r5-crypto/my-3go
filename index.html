@@ -646,7 +646,7 @@ html[data-theme="day"] .score-big{filter:drop-shadow(0 0 8px rgba(124,58,237,.50
 
 </script>
 
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="sc.js?v=3" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="sc.js?v=4" defer></script>
 <style id="jl-mask-css">.qtime{display:inline-block;margin-inline-start:8px;padding:1px 8px;border-radius:999px;background:#eef2ff;color:#4338ca;font-weight:800;font-size:11px;font-variant-numeric:tabular-nums}
 .qtime.hot{background:#fee2e2;color:#b91c1c}
 .fbr{font-size:12.5px;line-height:1.6;margin-top:5px;text-align:start}
@@ -1825,10 +1825,10 @@ var el=document.getElementById("bootdua");if(el)el.textContent=P[n];})();</scrip
 })();</script>
 <header id="hdr"></header>
 <div class="wrap" id="app"></div>
-<script src="fig-photo-1.js?v=2"></script>
-<script src="app-core.js?v=56"></script>
-<script src="app-features.js?v=19"></script><script src="notify.js?v=1" defer></script>
-<script src="examnet.js?v=1" defer></script>
+<script src="fig-photo-1.js?v=3"></script>
+<script src="app-core.js?v=57"></script>
+<script src="app-features.js?v=20"></script><script src="notify.js?v=1" defer></script>
+<script src="examnet.js?v=2" defer></script>
 <script src="bossdef.js?v=5"></script>
 <script src="figs.js?v=2" defer></script>
 <script type="text/plain" data-later="stickers.js?v=1"></script><script>/* The 2.6 MB of celebration stickers used to be two script tags, so every cold open downloaded and
@@ -6173,6 +6173,25 @@ html body #app img[data-f^="felt_"]{
   background:none!important;
   border-radius:0!important;
 }
+/*CSS:FITWIDTH*/
+/* A figure renders at its source width and never wider: no upscaling past 1x, so a small source
+   stays sharp instead of being stretched into blur. Height always follows the source aspect. */
+html body #app .pic img,html body #app .figimg img,html body #app .figwrap img,html body #app .picw img{
+  width:auto!important;max-width:100%!important;height:auto!important;
+  margin-left:auto!important;margin-right:auto!important;
+}
+/* The figure column takes the card's inner width instead of a 278px column: the block's 12px side
+   padding and the plate's 8px side padding are given back to the figure. Prose keeps its inset. */
+html body #app .blk>.pic,html body #app .blk>.figimg,html body #app .blk>.figwrap,
+html body #app .blk>.svgfig,html body #app .blk>.picw{
+  max-width:none!important;padding-left:0!important;padding-right:0!important;
+  margin-left:-12px!important;margin-right:-12px!important;
+}
+/* A genuinely wide plate (aspect 2:1 or wider, source at least 700px) uses the full card width. */
+html body #app .blk>.pic.m3wide,html body #app .blk>.figimg.m3wide,html body #app .blk>.figwrap.m3wide,
+html body #app .blk>.svgfig.m3wide,html body #app .blk>.picw.m3wide{
+  max-width:none!important;margin-left:-34px!important;margin-right:-34px!important;
+}
 </style>
 
 <style id="fig-photo-1">
@@ -6271,15 +6290,35 @@ html[data-theme="night"] #app .fighot img[data-alpha="1"]{filter:none!important;
  -webkit-filter:none!important;mix-blend-mode:normal!important}
 
 </style>
-<style>html[data-theme="night"] img[data-f^="felt_"]:not([data-alpha="1"]){filter:invert(1)!important}</style><style>html[data-theme="night"] #app#app img[data-f^="felt_"]:not([data-alpha="1"]){filter:invert(1)!important}</style></body>
+<style>html[data-theme="night"] img[data-f^="felt_"]:not([data-alpha="1"]){filter:invert(1)!important}</style><style>html[data-theme="night"] #app#app img[data-f^="felt_"]:not([data-alpha="1"]){filter:invert(1)!important}</style><script>
+/*CSS:FITWIDE*/
+/* The wide-plate class: a plate whose source is at least 700px wide and 2:1 or wider takes the
+   full card width. Everything else keeps the card's inner width. Pure presentation, no data. */
+(function(){
+  var MINW=700, MINAR=2.0;
+  function fit(im){
+    var w=im.parentElement; if(!w||!im.naturalWidth) return;
+    if(!/\b(pic|figimg|figwrap|svgfig|picw)\b/.test(w.className||'')) return;
+    var wide=(im.naturalWidth>=MINW && im.naturalWidth/im.naturalHeight>=MINAR);
+    if(wide!==w.classList.contains('m3wide')) w.classList.toggle('m3wide',wide);
+  }
+  function scan(){ var n=document.querySelectorAll('.pic img,.figimg img,.figwrap img,.picw img'); for(var i=0;i<n.length;i++) fit(n[i]); }
+  document.addEventListener('load',function(e){ if(e.target&&e.target.tagName==='IMG') fit(e.target); },true);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',scan); else scan();
+  var t=null;
+  try{ new MutationObserver(function(){ if(t) return; t=setTimeout(function(){t=null;scan();},120); })
+        .observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+})();
+</script>
+</body>
 </html>
 
-<script src="figs2.js?v=78" defer></script><script src="figs_restore_ct6_bio6.js?v=1" defer></script><script type="text/plain" data-later="extra.js?v=78"></script><script src="tables.js?v=15" defer></script><script src="tapfig.js?v=11" defer></script><script src="tap.js?v=3" defer></script><script src="figload.js?v=8" defer></script><script src="figgen.js?v=1" defer></script><script type="text/plain" data-later="notes-unified.js?v=36"></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=3" defer></script><script src="feltlabels.js?v=3" defer></script><script src="figcaps.js?v=3" defer></script><script type="text/plain" data-later="export-progress.js?v=3"></script><script src="planfix.js?v=7" defer></script><script type="text/plain" data-later="planv5.js?v=5"></script><script src="gate.js?v=3" defer></script>
+<script src="figs2.js?v=78" defer></script><script src="figs_restore_ct6_bio6.js?v=1" defer></script><script type="text/plain" data-later="extra.js?v=79"></script><script src="tables.js?v=16" defer></script><script src="tapfig.js?v=11" defer></script><script src="tap.js?v=3" defer></script><script src="figload.js?v=8" defer></script><script src="figgen.js?v=1" defer></script><script type="text/plain" data-later="notes-unified.js?v=37"></script><script src="appextras.js?v=9" defer></script><script src="lbloverlay.js?v=3" defer></script><script src="feltlabels.js?v=3" defer></script><script src="figcaps.js?v=3" defer></script><script type="text/plain" data-later="export-progress.js?v=3"></script><script src="planfix.js?v=7" defer></script><script type="text/plain" data-later="planv5.js?v=5"></script><script src="gate.js?v=3" defer></script>
 <script src="tapadv.js?v=2" defer></script><script src="review.js?v=27" defer></script>
-<script src="cumul.js?v=16" defer></script>
+<script src="cumul.js?v=17" defer></script>
 <script src="newmodes.js?v=3" defer></script>
-<script src="rival-lines.js?v=2" defer></script><script src="rival.js?v=22" defer></script>
-<script src="autopsy.js?v=101" defer></script>
+<script src="rival-lines.js?v=2" defer></script><script src="rival.js?v=23" defer></script>
+<script src="autopsy.js?v=102" defer></script>
 <script src="angry.js?v=7" defer></script>
 <script>
 /* The data-later placeholders above are loaded here, by the page itself.
@@ -6402,6 +6441,148 @@ html[data-theme="night"] body #app .figcap .cap-en,
 html[data-theme="night"] body #app .figcap .cap-ar{
   color:#d6d1f0!important;
 }
+/* NIGHT PLATE FOR ALPHA FIGURES ---------------------------------------------
+   A picture with a transparent field (data-alpha="1") is never inverted at night,
+   so its dark ink would otherwise land straight on the night card. Give the picture
+   itself a light surface to sit on: the same plate radius the image already has,
+   tight padding, nothing else on the page changes. Day is untouched, and the zoom
+   view already does this (see .vimg). */
+html:root:root[data-theme="night"] body #app#app .pic img[data-alpha="1"],
+html:root:root[data-theme="night"] body #app#app .figimg img[data-alpha="1"]{
+  background:#fbfaff!important;
+  border-radius:10px!important;
+  padding:8px!important;
+  box-sizing:border-box!important;
+  box-shadow:0 2px 6px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.45)!important;
+}
+/* PLATE FOR OPAQUE DIAGRAMS --------------------------------------------------
+   These diagrams are drawn on white and cannot be cut out: the white is the ground the
+   line work sits on, so removing it leaves dark ink floating on the night card. They keep
+   their pixels and get a light rounded surface instead, in both themes, sized to the
+   figure. Nothing here touches an image file, and removing this block reverts it. */
+html body #app#app .card :is(.pic,.figimg) img[data-f="bio1_cell_orig.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="bio1_chrom_orig.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="bio1_nucleus_orig.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="bio1_stages_orig.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="bio2n_01.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="bio2n_02.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="bio2n_03.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="bio2n_04.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="bio2n_05.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="bio2n_06.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="bio3_dose.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="mri2n_scanner.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="np10_4.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="np12i_10.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="np2g_11.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="np5_8.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="np6g_1.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="photo05g_09.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="photo2g_01.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="photo2g_02.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="photo2g_03.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="photo2g_04.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="photo2g_05.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="photo2g_06.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="photo2g_07.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="photo2g_08.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="photo2g_09.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="photo6g_01.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="photo6g_02.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="photo6g_03.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="photo6g_04.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="photo8_2.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="photo8p_3.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="photo8p_5.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech10_sternum.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech10p_28.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech10p_36.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech10p_44.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech11g_10.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech11g_11.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech11g_1c.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech11g_2.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech11g_3c.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech11g_4c.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech11g_5.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech11g_6.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech11g_7.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech11g_8.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech11g_9.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech11gen.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech12g_01.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13g_1.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13g_2.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13g_3.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_10.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_12.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_14.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_16.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_18.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_21.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_22.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_23.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_24.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_25.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_26.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_27.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_28.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_30.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_34.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_39.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_40.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_41.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_42.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_5.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_6.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_7.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech13p_8.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech15g_1.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech15p_4.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech16g_01.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech16g_02.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech16g_03.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech16g_04.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech16g_05.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech16g_06.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech16g_07.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech16g_08.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech17_spine.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech17g_02.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech17g_03.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech17g_04.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech17g_06.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech17g_07.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech17g_08.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech17g_09.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech17g_10.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech17g_11.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech17g_12.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech17g_13.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech17g_14.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech18g_01.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech18g_02.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech19g_01.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech19g_02.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech1p_14.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech1p_24.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech1p_26.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech1p_27.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech3p_19.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech3p_20.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech3p_22.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech3p_28.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech3p_30.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech3p_32.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech4p_22.webp"],
+html body #app#app .card :is(.pic,.figimg) img[data-f="tech4p_23.webp"]{
+  background:#fbfaff!important;
+  border-radius:10px!important;
+  padding:8px!important;
+  box-sizing:border-box!important;
+  box-shadow:0 2px 6px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.3)!important;
+}
+
 </style>
 
 <link rel="stylesheet" href="fix-theme.css?v=1">
