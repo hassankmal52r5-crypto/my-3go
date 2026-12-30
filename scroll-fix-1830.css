@@ -1,0 +1,123 @@
+/* Fix pass 2026-12-29: snowy 3D wool theme completed in both modes + audit fixes.
+   Loaded last. Intentional design kept: hidden active-tab label, translucent sticky bar. */
+/* 4: no horizontal overflow anywhere, without making body a scroll container.
+   overflow-x:hidden with overflow-y:visible computes overflow-y to auto, body then scrolls instead
+   of the window, and the sticky tab strip (which sticks to its nearest scrollport) never sticks.
+   clip is the one value that does not do that: it forbids horizontal scrolling outright and leaves
+   the vertical axis alone, so the window keeps the scrolling and the strip stays pinned.
+   Never put overflow-y:clip on html or body: it makes the root non-scrollable for the user, and
+   the whole app stops scrolling to touch while window.scrollTo still moves it. Measured: a touch
+   drag on a plain tall page scrolls 733px with no css, 747 with overflow-x:clip, and 0 with
+   overflow-y:clip. */
+html,body{overflow-x:clip!important;max-width:100vw}
+/* the pomodoro bubble is fixed by its own runtime style (.pm-bub{position:fixed}), but the
+   bare button rule in rough-wool.css pins every button to position:relative, so the bubble was
+   laid out in the page flow after #app: it added its own 48px of scroll below the last card and
+   was drawn at its static position plus a viewport-pixel top, i.e. off the bottom of the page. */
+#pm-pill.pm-bub{position:fixed!important}
+#app,.wrap{overflow-x:clip}
+#app img,#app svg,#app table{max-width:100%}
+#app .card{overflow-wrap:break-word}
+/* 14 day: snowy wool page + header */
+html:not([data-theme="night"]) body{
+  background-color:#e9f0fa!important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(219,232,248,.25) 40%,rgba(255,255,255,0)),
+    url("snow-surface.png"),url("wool-surface.png")!important;
+  background-size:100% 100%,340px 340px,260px 260px!important;
+  background-repeat:no-repeat,repeat,repeat!important;
+  background-blend-mode:normal,multiply,soft-light!important;
+}
+html:not([data-theme="night"]) #hdr{
+  background-image:url("snow-hdr-home-day-shade.png"),url("snow-surface.png")!important;
+  background-size:100% 100%,300px 300px!important;background-blend-mode:multiply,soft-light!important;
+}
+/* 14 night: dark snowy wool, snow visible again */
+html[data-theme="night"] body{
+  background-color:#10182e!important;
+  background-image:radial-gradient(140% 70% at 50% -6%,rgba(125,165,235,.38),rgba(16,24,46,0) 65%),
+    url("snow-night-glow.png"),url("snow-surface.png"),url("wool-surface.png")!important;
+  background-size:100% 100%,520px 520px,340px 340px,260px 260px!important;
+  background-repeat:no-repeat,repeat,repeat,repeat!important;
+  background-blend-mode:normal,screen,soft-light,soft-light!important;
+}
+html[data-theme="night"] #hdr{
+  background-image:url("snow-hdr-home-night-shade.png"),url("snow-surface.png")!important;
+  background-size:100% 100%,300px 300px!important;background-blend-mode:screen,soft-light!important;
+}
+/* sheets/cards keep wool in both modes */
+html:not([data-theme="night"]) .fcard{background-image:url("wool-surface.png")!important;background-size:260px 260px!important;background-blend-mode:soft-light!important}
+html[data-theme="night"] .fcard{background-color:#16203c!important;background-image:url("snow-night-shade.png"),url("wool-surface.png")!important;background-size:100% 100%,260px 260px!important;background-blend-mode:screen,soft-light!important;color:#eef4ff!important}
+/* 2: header subtitle readable */
+#hdr p{font-size:13.5px!important;line-height:1.5!important;font-weight:600!important}
+html:not([data-theme="night"]) #hdr p{color:#2c3a55!important;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+html[data-theme="night"] #hdr p{color:#dbe7ff!important;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#netstat{font-size:13.5px}
+#hdr .setbtn{min-width:44px;min-height:44px}
+/* 3: All subjects pill */
+#hdr button.back{font-size:15px!important;font-weight:800!important;padding:9px 16px!important;border-radius:999px!important;line-height:1.3!important;overflow:visible!important;white-space:nowrap}
+html:not([data-theme="night"]) #hdr button.back{background:#fff!important;color:#1d2b45!important;box-shadow:0 2px 8px rgba(40,74,120,.25),inset 0 1px 0 #fff!important;opacity:1!important}
+html[data-theme="night"] #hdr button.back{background:#22335c!important;color:#eef4ff!important;box-shadow:0 2px 8px rgba(0,0,0,.5)!important;opacity:1!important}
+/* 6: shortcuts bidi isolation */
+#app .scs-t,#app .scs-q,#app .scs-ab b{direction:ltr;text-align:left;unicode-bidi:isolate}
+#app .scs-an,#app .scs-c{direction:ltr;text-align:left;unicode-bidi:isolate}
+#app .scs-a{direction:rtl;text-align:right;unicode-bidi:isolate}
+#app .scs-ab span{unicode-bidi:isolate}
+/* 10: sheets not clipped, quiet scrollbar */
+.fcard{padding-bottom:34px!important;scrollbar-width:thin;scrollbar-color:rgba(120,140,180,.45) transparent}
+.fcard::-webkit-scrollbar{width:5px}
+.fcard::-webkit-scrollbar-thumb{background:rgba(120,140,180,.45);border-radius:99px}
+.fcard::-webkit-scrollbar-track{background:transparent}
+#setov .fcard,#profov .fcard{max-height:92dvh!important}
+/* mistake felt icon */
+.mistakefelt{width:30px;height:30px;object-fit:contain;vertical-align:-8px}
+.pfimg{object-fit:cover}
+#verline{font-size:12.5px!important;opacity:1!important;font-weight:700}
+#hdr{height:auto!important;min-height:0!important;padding-bottom:14px!important;overflow:visible!important}
+#hdr p{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+#tabstrip,.tabs{max-width:100vw;box-sizing:border-box}
+.wrap,#app{box-sizing:border-box;width:100%}
+/* new subjects inherit snow wool without per-subject CSS */
+html:not([data-theme="night"]) body .card.subj{background-color:#eef4fb;background-image:radial-gradient(90% 130% at 50% 6%,rgba(255,255,255,.7),rgba(255,255,255,0) 70%),url("snow-surface.png"),url("wool-surface.png");background-size:100% 100%,320px 320px,260px 260px;background-blend-mode:normal,multiply,soft-light}
+html[data-theme="night"] body .card.subj{background-color:#141a2b;background-image:linear-gradient(158deg,rgba(120,160,235,.2),rgba(120,160,235,.05) 62%),url("snow-surface.png"),url("wool-surface.png");background-size:100% 100%,320px 320px,260px 260px;background-blend-mode:normal,soft-light,soft-light}
+body[data-subj]{--sc-soft:#e8eefb;--sc-line:rgba(90,120,180,.4);--sc-ink:#2c3a55}
+html[data-theme="night"] body[data-subj]{--sc-soft:#1b2440;--sc-line:rgba(140,170,235,.45);--sc-ink:#c9d9ff}
+.rv-me{outline:3px solid #f59e0b!important;box-shadow:0 0 0 4px rgba(245,158,11,.25),0 8px 20px rgba(0,0,0,.18)!important}
+.rv-gap{margin:10px 0;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#fff7e0,#ffe9c2);color:#5b3a00;font-weight:800;line-height:1.7;text-align:right}
+html[data-theme="night"] .rv-gap{background:linear-gradient(135deg,#3a2c10,#2a2110);color:#ffe1a3}
+.rv-sim{margin:0 0 10px;font-size:12.5px;opacity:.8;text-align:right;line-height:1.6}
+/* real felt flame: flicker, hover/tap burst, streak intensity, reduced motion */
+.flame{display:inline-flex!important;width:var(--fl,28px);height:var(--fl,28px);vertical-align:-6px;animation:flk 1.15s ease-in-out infinite;filter:drop-shadow(0 0 5px rgba(249,115,22,.75))}
+.flameimg{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.flame:hover{animation-duration:.55s;filter:drop-shadow(0 0 12px rgba(249,115,22,.95)) drop-shadow(0 0 4px #fde047)}
+.flame.pop{animation:flp .6s ease-out!important}
+.flame.f3,.flame.f4{filter:drop-shadow(0 0 10px rgba(249,115,22,.9))}
+.flame.f5{filter:drop-shadow(0 0 16px rgba(239,68,68,.95)) drop-shadow(0 0 6px #fde047)}
+html[data-theme="night"] .flame{filter:drop-shadow(0 0 10px rgba(249,115,22,.95)) drop-shadow(0 0 3px #fde047)}
+@media (prefers-reduced-motion:reduce){.flame,.flame:hover,.flame.pop{animation:none!important}}
+/* opened vs locked vs done gradients, consistent */
+.card.subj.locked{opacity:.62!important;filter:grayscale(.65) brightness(.96)!important}
+.card.subj.done{background-image:linear-gradient(135deg,rgba(255,183,77,.38),rgba(255,112,67,.18) 55%,rgba(255,255,255,0)),url("snow-surface.png"),url("wool-surface.png")!important;background-size:100% 100%,320px 320px,260px 260px!important;background-blend-mode:normal,multiply,soft-light!important;box-shadow:inset 0 0 0 2px rgba(245,158,11,.55),0 10px 24px rgba(180,83,9,.22)!important}
+.card.subj:not(.locked):not(.done){box-shadow:inset 0 0 0 1.5px rgba(59,130,246,.35),0 10px 24px rgba(40,74,120,.20)!important}
+html[data-theme="night"] .card.subj.locked{opacity:.55!important;filter:grayscale(.7) brightness(.8)!important}
+html[data-theme="night"] .card.subj.done{background-image:linear-gradient(135deg,rgba(245,158,11,.34),rgba(239,68,68,.16) 60%,rgba(0,0,0,0)),url("snow-surface.png"),url("wool-surface.png")!important;box-shadow:inset 0 0 0 2px rgba(245,158,11,.8),0 0 22px rgba(249,115,22,.35)!important}
+html[data-theme="night"] .card.subj:not(.locked):not(.done){box-shadow:inset 0 0 0 1.5px rgba(125,211,252,.55),0 0 20px rgba(56,189,248,.22)!important}
+/* night neon tuning: readable labels, consistent glow (active tab label stays hidden by design) */
+html[data-theme="night"] body{color:#eef4ff}
+html[data-theme="night"] .card{box-shadow:inset 0 0 0 1px rgba(147,197,253,.28),0 0 18px rgba(56,189,248,.14)}
+html[data-theme="night"] .tabs button:not(.on){color:#dbe7ff!important;text-shadow:0 1px 2px rgba(0,0,0,.7)!important}
+html[data-theme="night"] .small,html[data-theme="night"] .pct,html[data-theme="night"] .lec{color:#c3d4f5!important}
+html[data-theme="night"] button.btn{box-shadow:0 0 16px rgba(124,58,237,.45)}
+html[data-theme="night"] .opt{color:#eef4ff!important}
+html[data-theme="night"] .card.subj h2{color:#f2f7ff!important;text-shadow:0 1px 3px rgba(0,0,0,.65)}
+html[data-theme="night"] .card.subj .lec,html[data-theme="night"] .card.subj .pct{color:#d7e5ff!important}
+html[data-theme="night"] .card.subj.locked{opacity:.78!important}
+html[data-theme="night"] #hdr h1{color:#f6faff!important}
+
+/* 5: the beads can never be painted over the header (2026-12-30).
+   The strip carries z-index 90 from the page's own #sticky-tabs block and the header carries none,
+   so in any state where the two overlap - even for one frame, even by a pixel - the beads win and
+   the header's lecture line disappears under them. The header now sits above the strip, so a
+   geometry slip shows the header, never the beads on top of it. This is a guard, not the fix: the
+   fix is the header keeping its own band in the flow (the script in index.html). */
+html:root:root:root body header#hdr#hdr#hdr{z-index:95!important}
+
