@@ -1,7 +1,16 @@
 /* Fix pass 2026-12-29: snowy 3D wool theme completed in both modes + audit fixes.
    Loaded last. Intentional design kept: hidden active-tab label, translucent sticky bar. */
-/* 4: no horizontal overflow anywhere */
-html,body{overflow-x:hidden!important;max-width:100vw}
+/* 4: no horizontal overflow anywhere. overflow-y:clip is what keeps this from making body a
+   scroll container: with overflow-x:hidden and overflow-y:visible the used value of overflow-y
+   becomes auto, body then scrolls instead of the window, and the sticky tab strip (which sticks
+   to its nearest scrollport) never sticks at all. clip does not scroll, so the window keeps the
+   scrolling and the strip stays pinned. */
+html,body{overflow-x:hidden!important;overflow-y:clip!important;max-width:100vw}
+/* the pomodoro bubble is fixed by its own runtime style (.pm-bub{position:fixed}), but the
+   bare button rule in rough-wool.css pins every button to position:relative, so the bubble was
+   laid out in the page flow after #app: it added its own 48px of scroll below the last card and
+   was drawn at its static position plus a viewport-pixel top, i.e. off the bottom of the page. */
+#pm-pill.pm-bub{position:fixed!important}
 #app,.wrap{overflow-x:clip}
 #app img,#app svg,#app table{max-width:100%}
 #app .card{overflow-wrap:break-word}
