@@ -949,6 +949,10 @@ css.textContent="#sp-dim{position:fixed;inset:0;z-index:1000;background:rgba(30,
 +"#app .glx{position:absolute;font-size:10px;line-height:1.2;color:#a09ab6;font-weight:700;white-space:nowrap;direction:rtl;cursor:pointer;user-select:none;-webkit-user-select:none;z-index:4;letter-spacing:0;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff,0 0 2px #fff;pointer-events:auto}"
 
 +"#app .glm{text-decoration:underline dotted #b3a9c9;text-underline-offset:2px}"
++"#sp-sheet .arpron{font-size:14px;color:#6b7280;margin-top:2px}"
++"html[data-theme=\"night\"] #sp-sheet{background:#1e1b33;color:#efeaff}"
++"html[data-theme=\"night\"] #sp-sheet .en{color:#efeaff}"
++"html[data-theme=\"night\"] #sp-sheet .ar{color:#c4b5fd}"
 +"#sp-sheet .mtag{display:inline-block;font-size:11px;font-weight:700;color:#8b7fae;background:#f3f0fa;border-radius:7px;padding:2px 7px;margin-inline-start:8px;vertical-align:middle;direction:rtl}";
 document.head.appendChild(css);
 var dim=document.createElement("div");dim.id="sp-dim";
@@ -963,46 +967,17 @@ function close(){open=false;gen++;dim.style.display="none";sh.style.display="non
  try{var s=getSelection();if(s)s.removeAllRanges()}catch(e){}curW=null}
 dim.addEventListener("click",close);dim.addEventListener("touchend",function(e){e.preventDefault();close()});
 function wc(t){return t.split(/\s+/).filter(Boolean).length}
-async function gtx(q){
- var r;try{r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q="+encodeURIComponent(q))}catch(e){var er=new Error("net");er.k="net";throw er}
- if(!r.ok){var e2=new Error("http");e2.k=r.status===429?"rate":"api";e2.d="translate "+r.status;throw e2}
- var j=await r.json();var rows=j[0]||[];
- var src=rows.map(function(x){return x[1]||""}).join(" ").replace(/\s+/g," ").trim().toLowerCase();
- var want=String(q).replace(/\s+/g," ").trim().toLowerCase();
- if(src&&src.indexOf(want)<0&&want.indexOf(src)<0){var em=new Error("mismatch");em.k="mismatch";em.d="response not for this word";throw em}
- var t=rows.map(function(x){return x[0]||""}).join("").trim();
- if(!t||!/[\u0600-\u06FF]/.test(t)){var e3=new Error("empty");e3.d="empty translation";throw e3}return t;
-}
-async function ipaOf(w){
- if(!/^[A-Za-z-]+$/.test(w))return "";
- try{var c=new AbortController();var tm=setTimeout(function(){c.abort()},4500);
-  var u="https://en.wiktionary.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvslots=main&rvprop=content&origin=*&titles="+encodeURIComponent(w.toLowerCase());
-  var r=await fetch(u,{signal:c.signal});clearTimeout(tm);
-  if(!r.ok)return "";
-  var j=await r.json();var pg=(j.query&&j.query.pages&&j.query.pages[0])||null;
-  if(!pg||pg.missing||!pg.revisions||!pg.revisions[0])return "";
-  var sl=pg.revisions[0].slots||{};var txt=(sl.main&&sl.main.content)||"";
-  var m=txt.match(/^==\s*English\s*==\s*$/m);if(!m)return "";
-  var rest=txt.slice(m.index+m[0].length);var nx=rest.search(/^==[^=]/m);
-  var sec=nx>=0?rest.slice(0,nx):rest;
-  var re=/\{\{\s*IPA\s*\|([^}]*)\}\}/g,mm,out="";
-  while((mm=re.exec(sec))&&!out){
-   var parts=mm[1].split("|");
-   for(var i=0;i<parts.length;i++){var t=parts[i].trim();
-    if(t.length>2&&((t.charAt(0)==="/"&&t.charAt(t.length-1)==="/")||(t.charAt(0)==="["&&t.charAt(t.length-1)==="]"))){out=t;break}}
-  }
-  return out;
- }catch(e){return ""}
-}
+/* Offline only: translation and IPA come from dict_ar.json (bundled + service-worker cached).
+   No network translation or pronunciation lookup at runtime. */
 async function translate(text,word){
- var ar=await gtx(text);var o={ar:ar};
- if(word){var ip=await ipaOf(text);if(ip)o.ipa=ip}
- return o;
+ var dh=dictHit(await loadDict(),text);
+ if(!dh){var e=new Error("offline-miss");e.k="net";throw e}
+ return {ar:dh.ar,src:dh.src,ipa:dh.ipa||"",arpron:dh.arpron||""};
 }
 function voice(){
  try{var v=speechSynthesis.getVoices()||[];
   var en=v.filter(function(x){return /^en[-_]US/i.test(x.lang)});
-  var pick=en.find(function(x){return /google/i.test(x.name)})||en.find(function(x){return x.localService===false})||en[0]||v.find(function(x){return /^en/i.test(x.lang)});
+  var pick=en.find(function(x){return x.localService===true})||en[0]||v.find(function(x){return /^en/i.test(x.lang)});
   return pick||null}catch(e){return null}
 }
 function speak(text,btn){
@@ -1018,9 +993,7 @@ try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){}}cat
 function play(text,btn){speak(text,btn)}
 function saveItem(it){var l=jget(SK,[]);if(!l.some(function(x){return x.t.toLowerCase()===it.t.toLowerCase()}))l.unshift(it);jset(SK,l.slice(0,300))}
 function errHtml(e){
- var off=!("onLine" in navigator)||!navigator.onLine;
- var m=(e&&e.k==="net")?(off?"مفيش ترجمة أوفلاين للكلمة دي، ومفيش نت دلوقتي.":"محتاج نت عشان الترجمة (أول مرة بس لكل كلمة، وبعدها بتتحفظ للأوفلاين)."):(e&&e.k==="rate"?"الخدمة مشغولة دلوقتي. جرب تاني بعد شوية.":(off?"مفيش ترجمة أوفلاين للكلمة دي، ومفيش نت دلوقتي.":"حصلت مشكلة في الترجمة. جرب تاني."));
- return '<div class="msg">'+m+'</div>'+(e&&e.d?'<div class="src" style="font-size:11px;opacity:.7">'+esc(e.d)+'</div>':'');
+ return '<div class="msg">الكلمة دي مش في القاموس الأوفلاين لسه.</div>';
 }
 /* One step back on the word sheet too. It had a grab handle, a dimmed area and nothing on it that
    said how to leave; the handle implies a swipe that was never wired. Same 34x34 chevron as every
@@ -1035,7 +1008,7 @@ async function show(text){
  if(o&&(Date.now()-(o.at||0))>259200000)o=null;
  if(!o){
   var dj=await loadDict(),dh=dictHit(dj,text);
-  if(dh){o={ar:dh.ar,src:dh.src,at:Date.now()};ck[key]=o;jset(TK,ck)}
+  if(dh){o={ar:dh.ar,src:dh.src,ipa:dh.ipa||"",arpron:dh.arpron||"",at:Date.now()};ck[key]=o;jset(TK,ck)}
  }
  if(!o){
   shell(head+'<div class="ld"></div>');
@@ -1047,7 +1020,7 @@ async function show(text){
   o.at=Date.now();ck[key]=o;var ks=Object.keys(ck);if(ks.length>400)delete ck[ks[0]];jset(TK,ck);
  }
  if(word){
-  shell(head.replace('</div></div><button','</div>'+(o.ipa?'<div class="ipa">'+esc(o.ipa)+'</div>':'')+'</div><button')+'<div class="ar">'+esc(o.ar||"")+(o.src==="m"?'<span class="mtag">ترجمة آلية</span>':"")+'</div>'+'<button class="b" id="sp-add">أضف للمصطلحات</button>');
+  shell(head.replace('</div></div><button','</div>'+(o.ipa?'<div class="ipa">'+esc(o.ipa)+'</div>':'')+(o.arpron?'<div class="arpron">النطق: '+esc(o.arpron)+'</div>':'')+'</div><button')+'<div class="ar">'+esc(o.ar||"")+(o.src==="m"?'<span class="mtag">ترجمة آلية</span>':"")+'</div>'+'<button class="b" id="sp-add">أضف للمصطلحات</button>');
  }else{
   var bars=[8,16,24,14,20,9,15].map(function(h){return '<i style="height:'+h+'px"></i>'}).join("");
   shell('<div class="row"><div class="pill">جملة · '+wc(text)+' كلمة</div><div style="display:flex;align-items:center;gap:10px"><div class="wave">'+bars+'</div><button class="play" id="sp-play">'+SPK+'</button></div></div><div class="ar s">'+esc(o.ar||"")+'</div><div class="src">'+esc(text)+'</div><button class="b" id="sp-add">أضف للملاحظات</button>');
@@ -1090,11 +1063,11 @@ function check(){
 document.addEventListener("selectionchange",function(){clearTimeout(tmr);tmr=setTimeout(check,350)});
 document.addEventListener("contextmenu",function(e){var el=e.target&&(e.target.nodeType===1?e.target:e.target.parentElement);if(el&&el.closest&&el.closest("#app")&&!el.closest("input,textarea"))e.preventDefault()},true);
 /* ---------- inline glosses: permanent Arabic above the tapped word ---------- */
-var GK="my3go.gl.v3",DK="my3go.dict.v1",dict=null,dictLoad=null;
+var GK="my3go.gl.v3",DK="my3go.dict.v2",dict=null,dictLoad=null;
 function loadDict(){
  if(dict)return Promise.resolve(dict);
  if(dictLoad)return dictLoad;
- dictLoad=fetch("dict_ar.json").then(function(r){return r.ok?r.json():null}).then(function(j){
+ dictLoad=fetch("dict_ar.json?v=2").then(function(r){return r.ok?r.json():null}).then(function(j){
   if(j&&j.c&&j.m){dict=j;try{jset(DK,j)}catch(e){}}
   return dict;
  }).catch(function(){
@@ -1105,11 +1078,27 @@ function loadDict(){
  });
  return dictLoad;
 }
+function lemmaForms(w){
+ var out=[w];
+ if(w.slice(-2)==="'s")out.push(w.slice(0,-2));
+ var rules=[["ies","y"],["ied","y"],["ing",""],["ing","e"],["ed",""],["ed","e"],["es",""],["s",""],["ly",""],["er",""],["est",""],["isation","ization"],["ise","ize"],["ae","e"],["oe","e"]];
+ for(var i=0;i<rules.length;i++){var s=rules[i][0];if(w.length>s.length+2&&w.slice(-s.length)===s)out.push(w.slice(0,-s.length)+rules[i][1])}
+ if(w.length>5&&w.slice(-3)==="ing"&&w.charAt(w.length-4)===w.charAt(w.length-5))out.push(w.slice(0,-4));
+ if(w.length>4&&w.slice(-2)==="ed"&&w.charAt(w.length-3)===w.charAt(w.length-4))out.push(w.slice(0,-3));
+ return out;
+}
 function dictHit(j,text){
  if(!j)return null;
- var w=String(text).toLowerCase().replace(/\s+/g," ").trim();
- if(j.c&&j.c[w])return {ar:j.c[w],src:"c"};
- if(j.m&&j.m[w])return {ar:j.m[w],src:"m"};
+ var w=String(text).toLowerCase().replace(/\s+/g," ").trim().replace(/^[.,;:!?()\[\]"']+|[.,;:!?()\[\]"']+$/g,"");
+ var forms=lemmaForms(w);
+ for(var i=0;i<forms.length;i++){
+  var f=forms[i],ar=null,src=null;
+  if(j.c&&j.c[f]){ar=j.c[f];src="c"}else if(j.m&&j.m[f]){ar=j.m[f];src="m"}
+  if(ar){
+   var pr=(j.p&&(j.p[w]||j.p[f]))||"",pp=pr.split("|");
+   return {ar:ar,src:src,ipa:pp[0]||"",arpron:pp[1]||"",lemma:f};
+  }
+ }
  return null;
 }
 function gStore(){return jget(GK,{})}
@@ -1209,15 +1198,9 @@ function wrapWord(card,word,ar,occ,src){
  sp.appendChild(g);return true;
 }
 async function lookupAr(text){
- var key="w2|"+String(text).toLowerCase(),ck=jget(TK,{}),o=ck[key];
- if(o&&(Date.now()-(o.at||0))>259200000)o=null;
- if(o&&o.ar)return {ar:o.ar,src:o.src||"c"};
  var dh=dictHit(await loadDict(),text);
- if(dh){o={ar:dh.ar,src:dh.src,at:Date.now()};ck[key]=o;jset(TK,ck);return dh}
- var ar=await gtx(text);
- o=o||{};o.ar=ar;o.src="m";o.at=Date.now();ck[key]=o;
- var ks=Object.keys(ck);if(ks.length>400)delete ck[ks[0]];
- jset(TK,ck);return {ar:ar,src:"m"};
+ if(!dh)throw new Error("offline-miss");
+ return dh;
 }
 async function addGloss(text,card,occ,kind){
  var key=gKey(card,text,occ,kind),all=gStore();
@@ -1234,6 +1217,52 @@ document.addEventListener("click",function(e){
  if(!el)return;e.preventDefault();e.stopPropagation();
  show(el.getAttribute("data-w")||el.textContent);
 },true);
+/* Tap a word: single tap on English lecture text opens the offline sheet.
+   Guards keep figure hotspots, table taps, buttons/links/inputs, quiz options and
+   selection/glosses working exactly as before. */
+function wordAtPoint(x,y){
+ var node=null,off=0;
+ if(document.caretRangeFromPoint){var r=document.caretRangeFromPoint(x,y);if(r){node=r.startContainer;off=r.startOffset}}
+ else if(document.caretPositionFromPoint){var cp=document.caretPositionFromPoint(x,y);if(cp){node=cp.offsetNode;off=cp.offset}}
+ if(!node||node.nodeType!==3)return null;
+ var txt=node.nodeValue||"";
+ var re=/[A-Za-z]+(?:[-'][A-Za-z]+)*/g,m;
+ while((m=re.exec(txt))){
+  if(off>=m.index&&off<=m.index+m[0].length){
+   /* multiword term: try 3- and 2-word phrases around the tapped word */
+   var words=[],mm,re2=/[A-Za-z]+(?:[-'][A-Za-z]+)*/g;
+   while((mm=re2.exec(txt)))words.push({w:mm[0],i:mm.index});
+   var idx=words.findIndex(function(o){return o.i===m.index});
+   return {word:m[0],words:words,idx:idx,node:node};
+  }
+ }
+ return null;
+}
+document.addEventListener("click",function(e){
+ if(open)return;
+ var el=e.target&&e.target.nodeType===1?e.target:(e.target&&e.target.parentElement);
+ if(!el||!el.closest)return;
+ if(el.closest("#sp-sheet,#sp-dim,button,a,input,textarea,select,label,.fhp,.fhline,tr.tap,.glt,.glx,.tabs,.opt"))return;
+ var card=el.closest("#app .card");
+ if(!card||card.classList.contains("subj"))return;
+ var sel=getSelection();
+ if(sel&&!sel.isCollapsed&&sel.toString().trim().length>1)return;
+ var hit=wordAtPoint(e.clientX,e.clientY);
+ if(!hit||hit.word.length<2)return;
+ /* prefer a known multiword term containing the tapped word */
+ loadDict().then(function(j){
+  var phrase=null;
+  if(j&&hit.idx>=0){
+   for(var n=3;n>=2&&!phrase;n--){
+    for(var s=Math.max(0,hit.idx-n+1);s<=hit.idx&&s+n<=hit.words.length;s++){
+     var cand=hit.words.slice(s,s+n).map(function(o){return o.w}).join(" ");
+     if(dictHit(j,cand)&&(j.c[cand.toLowerCase()]||j.m[cand.toLowerCase()])){phrase=cand;break}
+    }
+   }
+  }
+  show(phrase||hit.word);
+ });
+},false);
 window.addEventListener("resize",function(){clearTimeout(gTmr);gTmr=setTimeout(paintGlosses,200)});
 var gTmr=null;
 function gWatch(){
