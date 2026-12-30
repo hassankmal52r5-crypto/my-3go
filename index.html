@@ -6290,6 +6290,26 @@ html[data-theme="night"] #app .fighot img[data-alpha="1"]{filter:none!important;
  -webkit-filter:none!important;mix-blend-mode:normal!important}
 
 </style>
+<script id="hdr-minh">
+/* The header keeps its own band in the page flow even for the moment when its innerHTML is being
+   replaced on every render. If it is ever laid out empty, #app starts at 0, the tab strip's static
+   position collapses to 22px, and because the strip carries z-index 90 it paints over the header
+   band and its lecture line - which is the state he caught. The guard is the header's own measured
+   height, written once per screen as a min-height: it never shrinks the band, only stops it
+   collapsing, and it is re-measured when the header changes subject or the viewport changes. */
+(function(){
+ var h=document.getElementById('hdr'); if(!h) return;
+ var top=0;
+ function measure(){ var r=h.getBoundingClientRect(); if(r.height>top){ top=Math.round(r.height); h.style.minHeight=top+'px'; } }
+ function soon(){ try{requestAnimationFrame(measure)}catch(e){measure()} }
+ function reset(){ top=0; h.style.minHeight=''; soon(); }
+ measure();
+ try{ new MutationObserver(soon).observe(h,{childList:true,subtree:true}); }catch(e){}
+ try{ new MutationObserver(reset).observe(h,{attributes:true,attributeFilter:['data-subj']}); }catch(e){}
+ window.addEventListener('resize',reset);
+ window.addEventListener('orientationchange',function(){setTimeout(reset,250)});
+})();
+</script>
 <style>html[data-theme="night"] img[data-f^="felt_"]:not([data-alpha="1"]){filter:invert(1)!important}</style><style>html[data-theme="night"] #app#app img[data-f^="felt_"]:not([data-alpha="1"]){filter:invert(1)!important}</style><script>
 /*CSS:FITWIDE*/
 /* The wide-plate class: a plate whose source is at least 700px wide and 2:1 or wider takes the
@@ -6590,5 +6610,5 @@ html body #app#app .card :is(.pic,.figimg) img[data-f="tech4p_23.webp"]{
 
 </style>
 
-<link rel="stylesheet" href="fix-theme.css?v=2">
+<link rel="stylesheet" href="fix-theme.css?v=3">
 <link rel="stylesheet" href="rough-wool.css?v=21">
