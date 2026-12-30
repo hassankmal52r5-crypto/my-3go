@@ -108,3 +108,12 @@ html[data-theme="night"] .card.subj h2{color:#f2f7ff!important;text-shadow:0 1px
 html[data-theme="night"] .card.subj .lec,html[data-theme="night"] .card.subj .pct{color:#d7e5ff!important}
 html[data-theme="night"] .card.subj.locked{opacity:.78!important}
 html[data-theme="night"] #hdr h1{color:#f6faff!important}
+
+/* 5: the beads can never be painted over the header (2026-12-30).
+   The strip carries z-index 90 from the page's own #sticky-tabs block and the header carries none,
+   so in any state where the two overlap - even for one frame, even by a pixel - the beads win and
+   the header's lecture line disappears under them. The header now sits above the strip, so a
+   geometry slip shows the header, never the beads on top of it. This is a guard, not the fix: the
+   fix is the header keeping its own band in the flow (the script in index.html). */
+html:root:root:root body header#hdr#hdr#hdr{z-index:95!important}
+

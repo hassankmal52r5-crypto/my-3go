@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-30T1630";
+const BUILD = "2026-12-30T1700";
 const CACHE = "my3go-" + BUILD + "-r6";   /* bumped so a phone that cached the reverted build installs a fresh cache */
 const PREFIX = "my3go-";
 
