@@ -1,1 +1,2130 @@
-{"build":"2026-12-30T2000","total":500,"bytes":150832478,"files":{"MANIFEST-felt.json":{"sha1":"fb594819b21b429b5938498cdba6955abf3b09e1","bytes":24522},"access.js":{"sha1":"e7ea695f2a84881648082cdd2f303d3346dc39db","bytes":8553},"angry.js":{"sha1":"198a1cca54d7f7226882b01e448ef958d4cd5172","bytes":29648},"app-core.js":{"sha1":"39e5b519b55aba8dfa0abb35a815e015dc17b3c0","bytes":472538},"app-features.js":{"sha1":"ba42fef168dada029af2d9829b8c7f582949ca7c","bytes":111551},"appextras.js":{"sha1":"e8f867141265a7f6da7dba33e5f391a4f606fdb2","bytes":3508},"apple-touch-icon.png":{"sha1":"303b3fef1775577bc934b71cbea37d166f357fca","bytes":30268},"autopsy.js":{"sha1":"a31f4ca516a07e6f1c7d837483e33c7a60acb73d","bytes":64935},"avatar-default.jpg":{"sha1":"c4c5784d75b2cf09087aca40a078a34bce59c31f","bytes":5912},"bat-card-bio.png":{"sha1":"6f20b35903cf86204fd2b151c460f6782fc5c76c","bytes":441718},"bat-card-ct.png":{"sha1":"d32885e9e726590d47e8f524792098487300d9a0","bytes":434206},"bat-card-inst.png":{"sha1":"e4d1aab6cbac5f9a42cd79de8d918751bb5a1a90","bytes":463384},"bat-card-mri.png":{"sha1":"0e85692ba8ae3d3eb1e3402b00e59e387f4996bc","bytes":488796},"bat-card-np.png":{"sha1":"fdbc65d7c5695964c1f6c761e996ed09fb04dfc1","bytes":469626},"bat-card-photo.png":{"sha1":"b86ab684f1c018fb4f7e48f97023731766e61831","bytes":451721},"bat-card-tech.png":{"sha1":"df3de1babd47255a2499d759f8d4a3bc80c3b2f7","bytes":454295},"bat-gen-tile.png":{"sha1":"3d8b49d26791e1508afdb847cdc5ae19c4e3a008","bytes":420450},"bat-row-bio.png":{"sha1":"ac7a9603ce518cac58b61c5bb25947c72dbf2925","bytes":216659},"bat-row-ct.png":{"sha1":"647258951d405e07db8a83571cf391f7a04eddfb","bytes":220340},"bat-row-inst.png":{"sha1":"bd82d563d456a144b65950d8a5235e2d31060287","bytes":223465},"bat-row-mri.png":{"sha1":"5a5042b33e2e43b685a6e238f23d46cdb33c9bfe","bytes":200955},"bat-row-night-bio.png":{"sha1":"ab77b60444cf7852e7ccf015c898c398d266b0fd","bytes":214661},"bat-row-night-ct.png":{"sha1":"d7c54a36fbec9c2757dacd83576f290648d027b2","bytes":214429},"bat-row-night-inst.png":{"sha1":"62116fb0e68b390d92123177c7dd5064a14a7065","bytes":218216},"bat-row-night-mri.png":{"sha1":"5c9521a16ac234a43839175a491fb2efe7b67622","bytes":207244},"bat-row-night-np.png":{"sha1":"166acc8f2553e0aaed0d0bd1288439395da93b9e","bytes":214993},"bat-row-night-photo.png":{"sha1":"f390464c59f71dbd65f12d8a4fd7ed7d78a56ecf","bytes":218306},"bat-row-night-tech.png":{"sha1":"b6a12c298ddcae74380466708357ac00b1cdb52a","bytes":212688},"bat-row-np.png":{"sha1":"d81c918d9e899b3207410e81e15684b5ca0dd1fa","bytes":209958},"bat-row-photo.png":{"sha1":"efcc88336e4f3cad9e7abaad554d5f5fdf488b0e","bytes":208283},"bat-row-tech.png":{"sha1":"4a8b8d532a29b37cd7b10458f4a292b72f5d7c44","bytes":212824},"bat-row.png":{"sha1":"9c39c0304ca425105aface3b36fcd7acf179c0a7","bytes":60411},"bossdef.js":{"sha1":"e1b92d462b0804ac9748cdc20690195edaf8d31f","bytes":180116},"build.json":{"sha1":"8476837c16ef322f348fe3062dd7c02b8690a1ac","bytes":68},"cumul.js":{"sha1":"85d07719e47a4e64d22a08b6e4564c9cfb4a0e72","bytes":43560},"cush-mask-home.png":{"sha1":"5798e6d70516a460e02a68f9c181f52d87661058","bytes":7634},"cush-mask-sub.png":{"sha1":"0d3ed285e56ae88a75f350f5eb13908b2a877e0d","bytes":8143},"cush-seam-home.png":{"sha1":"7e0a3758fff80240806e95856575406526d7a4d5","bytes":2249},"cush-seam-sub.png":{"sha1":"1de8d5683afe21b1ca8c44099a810c3c4705e33f","bytes":2520},"cush-stitch-home-day.png":{"sha1":"82c988073e674693cc4de4cf9d600eae06bdf061","bytes":4979},"cush-stitch-home-night.png":{"sha1":"82c988073e674693cc4de4cf9d600eae06bdf061","bytes":4979},"cush-stitch-sub-day.png":{"sha1":"4c87b2eb45d8d4339cbd7b33d188f1827dc782da","bytes":5853},"cush-stitch-sub-night.png":{"sha1":"4c87b2eb45d8d4339cbd7b33d188f1827dc782da","bytes":5853},"deckle-stitch.png":{"sha1":"ff65ee2841bdc44d3ec24597cc75ca7f356439c5","bytes":285794},"dict_ar.json":{"sha1":"bb1b97c3eafcb73ef4ef911e29c740f5cacaaff1","bytes":668104},"examnet.js":{"sha1":"5d232c9728c4f35a8daf167b8ae8004fb0c5525a","bytes":19879},"export-progress.js":{"sha1":"d6c84ffc6dec5594c4b65211536577848f97681c","bytes":15461},"extra.js":{"sha1":"93b0a9956d31a571ab23b712c0ba76d15c188dfa","bytes":87661},"favicon-32.png":{"sha1":"5978be99882771b37beb18cae0c2f8cd64c7f6ce","bytes":1862},"felt/bio1/label_spec.json":{"sha1":"d0c2238a4306dd7ac49ffb29c7aa05919d70cacf","bytes":7285},"felt/bio1/label_spec_cell.json":{"sha1":"b8e7039b3bc53ab219dc6af767c47956732d8c7d","bytes":6284},"felt/bio1/label_spec_chrom.json":{"sha1":"afa3db7efe855c184c2dffa0a53cd11c50fc4130","bytes":2827},"felt/ct-04/ct04-01@2x.png":{"sha1":"d89c3f1c419c5748da251da22a80eb16a35066c2","bytes":1154483},"felt/ct-04/ct04-02@2x.png":{"sha1":"08d773ae573b1019a4b862e3b835118f5425f141","bytes":1191952},"felt/ct-04/ct04-03@2x.png":{"sha1":"da9c0565be3c4424cfdd365412485ab2f2f49906","bytes":1081834},"felt/ct-04/ct04-04@2x.png":{"sha1":"38c4ca49869c6435c3864ae1b807919419caf2fc","bytes":1752513},"felt/ct-04/ct04-05@2x.png":{"sha1":"e88c427458414f19571cfb1fa1f21c8a2c347e85","bytes":915407},"felt/ct-04/ct04-06@2x.png":{"sha1":"7ee5238793a1cb013af4bde91b4c6d7e70892923","bytes":853276},"felt/ct-04/ct04-07@2x.png":{"sha1":"4df423d5227f7acb77bcdb739cbb3c7a6cbaab94","bytes":728928},"felt/ct-04/ct04-08@2x.png":{"sha1":"73aa792f505930e4103a147ac798a2a811ded251","bytes":715673},"felt/ct-04/ct04-09@2x.png":{"sha1":"b02ccb403c38099f34dc7320c7dcc1727c471eea","bytes":1311540},"felt/ct-04/ct04-10@2x.png":{"sha1":"17b03b4acd47b2f29f090635370a77ecbeb10158","bytes":1703263},"felt/ct-04/ct04-11@2x.png":{"sha1":"8599cb8d9247003cc3bb7a486631f8a346e3882d","bytes":1666919},"felt/ct-04/ct04-12@2x.png":{"sha1":"56b6cf617d9dba1af0191c27423ad5ab7377b701","bytes":828469},"felt/ct-04/ct04-13@2x.png":{"sha1":"851160fae671563670fe91a1d9e048bbc5445925","bytes":1188008},"felt/ct-04/figures.json":{"sha1":"99a7189e43e353077c6b0b63106d36693735813e","bytes":28510},"felt/ct-05/ct05-01@2x.png":{"sha1":"8b6aef67fa0433cdbc1e8ca1315d0e5d22279e1c","bytes":20823},"felt/ct-05/ct05-02@2x.png":{"sha1":"ec029ca923237e980d3748a85325c96ee287e276","bytes":35754},"felt/ct-05/ct05-03@2x.png":{"sha1":"8497b7e9874019ae392bcf3a7572d993bf1d7c6f","bytes":100411},"felt/ct-05/ct05-04@2x.png":{"sha1":"b6f7b5e71e06ad159925da68dfa3041d2a031678","bytes":71871},"felt/ct-05/ct05-05@2x.png":{"sha1":"12e6e016037539a79c36ccad0455d2c645a6562e","bytes":25041},"felt/ct-05/ct05-06@2x.png":{"sha1":"108ee7a9857dcd65abbe3b06eb7e47ed28ab3399","bytes":37460},"felt/ct-05/ct05-07@2x.png":{"sha1":"66a2f5098699f73e0751112e6e538b145d9f2cad","bytes":67710},"felt/ct-05/ct05-08@2x.png":{"sha1":"4d2406d38ce87561ddddad975cf7a0036b0c41ad","bytes":44262},"felt/ct-05/ct05-09@2x.png":{"sha1":"8304167481064a245fcf09aae6f81c9baf433599","bytes":57962},"felt/ct-05/ct05-10@2x.png":{"sha1":"7f6675750174c09cf1144ec77f9312ba5ff18a23","bytes":26117},"felt/ct-05/figures.json":{"sha1":"728b5836a50e804d244604836d211c8fd0afe687","bytes":17897},"felt/np-01/np1_s1_b2.png":{"sha1":"7fd5b94cad90ac800a057c4b495c6d5c1061dd24","bytes":1530721},"felt/np-01/np1_s4_b1.png":{"sha1":"adb5ef7cb9a194eff0293e8e0f0ceb618a09a41e","bytes":177506},"felt/np-01/np1_s5_b2.png":{"sha1":"d8ee3ee7ee613dbe339b2ab5b7730aaa86e10577","bytes":2061673},"felt/np-01/np1_s6_b3.png":{"sha1":"5091cddd69228c92cfca44ca470e3d69380a74f5","bytes":102908},"felt/versions.json":{"sha1":"de50404c18e78898a23d12209ba0fcc5b62cde6f","bytes":3291},"felt-bead-edge.png":{"sha1":"90f0d3b8b1186d8ec3169cabcdd97815dda7ad15","bytes":1203},"felt-bead-fuzz.png":{"sha1":"aa8f374dea07a38ed77a5f632a787db04b06891a","bytes":2002},"felt-controls.css":{"sha1":"3405afcdbf3d422778560322b47052bf03dce0f8","bytes":7737},"felt-day-a.png":{"sha1":"2aa5c87051bd9c61d7de9329358a9c4b141adb96","bytes":52195},"felt-day-b.png":{"sha1":"f1af6e5a13478b91f8d360a9dbfc979065671231","bytes":52443},"felt-dense-night.png":{"sha1":"28f0e3091d1187c9243ff272fbce37fc86e4d672","bytes":242567},"felt-dense.png":{"sha1":"e279fc6cbd0dbdb1f2320b2c7dda03b353978aed","bytes":167122},"felt-header-hem.css":{"sha1":"2a59af663190a888593ed8c72084172890bc7edf","bytes":21303},"felt-labels-1600.json":{"sha1":"f775ad276abbc62d0a477ae2f6b67766b8110a90","bytes":34730},"felt-labels-ct04-full.json":{"sha1":"aeb22989b3b9b43c1a61e00d816b875f5c0ef43a","bytes":72240},"felt-light.png":{"sha1":"b9b7a14573be3d7464f00208044d5f81ad297bd2","bytes":9053},"felt-night-a.png":{"sha1":"e5915c2acb63951ede564ef49c87f529a78810e1","bytes":56396},"felt-night-b.png":{"sha1":"288b0585c08137ae5a09a1a0b8bd92c19b640f1a","bytes":56277},"felt-night.png":{"sha1":"33d4b24b1dd4cd759561f2e6414bddee701332a2","bytes":11073},"felt-row-light.png":{"sha1":"c91fc8b962878c178e7f92863fb182ac80d0172e","bytes":45524},"felt-row-night.png":{"sha1":"5d9a4e849aee694191f474daefc930a9ff1412c3","bytes":38213},"felt-row-shade.png":{"sha1":"358817451dfd0a0fc03a7bb8781791f0b3747ff6","bytes":46272},"felt-tabs-float.css":{"sha1":"8e1ea7b1411af500b3bc23dce21e8cf536c63588","bytes":2086},"felt-tabstrip.css":{"sha1":"50a00161aa5f8d733dd9095fcb3c57f6a0c34569","bytes":15878},"felt-wool-512.png":{"sha1":"11557d5862b339137c4eb2bba66b515547ea67ec","bytes":109101},"felt_day_ink.css":{"sha1":"31c60be6f76328a97e4d136bbd734272aa8b86c8","bytes":763},"felt_night.css":{"sha1":"429a9d3a41ef5934fc815f8899991374a15d15d2","bytes":2351},"felt_night_bio1.css":{"sha1":"d582d44fbe9e7a144ae7473549048f03509d899e","bytes":1882},"feltlabels.js":{"sha1":"e788217f9861c684ed0013d47a6d9bc4b4705b45","bytes":28540},"fig-day-multiply.css":{"sha1":"bd12d5c6d98fa23e92619c5b3bfe3e978bc34402","bytes":1493},"fig-photo-1.js":{"sha1":"4015632d46724b325d300c8e556fabb274ff733a","bytes":6488},"figcaps.js":{"sha1":"cb7ae65b3294a4c282177bb3abe0c534fee8fa86","bytes":12687},"figgen.js":{"sha1":"5ad0189536573fe86b1abc5f1f9f583dcfd681cd","bytes":415},"figload.js":{"sha1":"12334d9f0c33649946130566771b68711386e60d","bytes":15534},"figs/bio1_nucleus_orig.png":{"sha1":"b5c188439e8eeaee475f1b228e0acb48860abf33","bytes":217523},"figs.js":{"sha1":"69980c23c6e58ca61e06c31e7839578e3aafd587","bytes":93610},"figs2.js":{"sha1":"c2ee7f0ac1b75a85dbba065b2cbd418c5621876e","bytes":2153},"figs_felt_bio.js":{"sha1":"8c0aa912d869e726a97018849ce275c57e20cc7e","bytes":844629},"figs_felt_bio1.js":{"sha1":"f60dd9e64abd1bdfd264e5f8ffda6f8e50191afb","bytes":1314966},"figs_felt_bio2n.js":{"sha1":"f15b9c50b5b5c2394f46f582227a6fc296b98670","bytes":2066623},"figs_felt_ct-05.js":{"sha1":"b7387289bd2c79b07b3f9a191474a1c23ae8e609","bytes":1060335},"figs_felt_ct.js":{"sha1":"8fe8e230b1f1e9cde096606e84528aa250bc4f96","bytes":2605},"figs_felt_flat.js":{"sha1":"299be09eee96bc548232f5a081fc3a91706da1bb","bytes":3971419},"figs_felt_inst.js":{"sha1":"6adb707f7a6de9a84e98c0e22b7625b543dd3b31","bytes":1916329},"figs_felt_mri-03.js":{"sha1":"a4f9245ebac5191e071e50390e49733782c10698","bytes":6150084},"figs_felt_np1.js":{"sha1":"ecd4fba6b3844a8be38d9799546cf3ea86532118","bytes":1353991},"figs_felt_np2.js":{"sha1":"aa33c91c4beff26fe16a4bfdbccd73f991d29f91","bytes":290079},"figs_felt_photo.js":{"sha1":"43cb2b59448bfcde101c10110bb3314b9f8ccded","bytes":3843184},"figs_felt_photo1.js":{"sha1":"8b87215bbdaee932a450fbbcfe193bea4cea7b1b","bytes":749549},"figs_felt_photo10.js":{"sha1":"7218eef36614ed7f6e7517c3e89bcdf9a8511a8f","bytes":1167610},"figs_felt_photo3.js":{"sha1":"e6455587de2c1f868d094334567fd4c83ae67c9e","bytes":1252747},"figs_felt_photo4.js":{"sha1":"97c8d7edf1380b30bc27ddd1b0f83269faf446a7","bytes":485649},"figs_felt_photo5.js":{"sha1":"b9fc66dd90a7287015a9a15cd7ec15ca2b226df9","bytes":618037},"figs_felt_photo7.js":{"sha1":"3f08e2c14a4fef4a59c3108c202d4d21331ff59c","bytes":847739},"figs_felt_photo8.js":{"sha1":"f45abe4f5f8a4a59c458bc78e8671df1a9179215","bytes":396481},"figs_felt_photo9.js":{"sha1":"7da78763af4388b8c12b9e59ed94be9f112ff492","bytes":705999},"figs_felt_svg.js":{"sha1":"9b160f53efa7fa9e7a662ac793e89a78b4afb60a","bytes":3427990},"figs_felt_tech-08.js":{"sha1":"93c2458178b17e05d0c835db1cbb5e69fc33b480","bytes":720229},"figs_felt_tech-13.js":{"sha1":"ab7f699aaaeafd774b5543b778ba3b115f62a847","bytes":1367602},"figs_gen1.js":{"sha1":"7d5cb9838168dbbcd0828785212bc8a18431a675","bytes":280197},"figs_gen10.js":{"sha1":"bf344c3e97fbe2345e1066a6a02e3b41a9d7e079","bytes":202020},"figs_gen11.js":{"sha1":"a159e16de69c80c29a340976c83c9289d7b15463","bytes":112832},"figs_gen12.js":{"sha1":"5432cf23fec3f913410d35a1dbefd1ebcbf8dae5","bytes":10652},"figs_gen13.js":{"sha1":"050a62b458b8406827516e3d36e922f1b449819d","bytes":334},"figs_gen14.js":{"sha1":"330fcb78ef6dc2ba647f94c2a2852a8d4aadd021","bytes":335},"figs_gen15.js":{"sha1":"deb757dd922003ff60346b97cb071b13775dc0d6","bytes":334},"figs_gen16.js":{"sha1":"38db7a60fae5267a692c44ad3f85217b11c89d8e","bytes":335},"figs_gen17.js":{"sha1":"d36b4243d2e6751b54fa3dbe3d450f8057ab3555","bytes":1539},"figs_gen18.js":{"sha1":"0cfdba3b95f705730845dde0e3cca2b2be9d2d70","bytes":736},"figs_gen19.js":{"sha1":"ebafa0a09597bcc1a7e0dc72ec23a69e6b5ce381","bytes":248},"figs_gen2.js":{"sha1":"ed0ec449bbbc1141d9ee1d445ac6c278b06ae889","bytes":480849},"figs_gen20.js":{"sha1":"87af73832148764739577383cbcd77545b7b621f","bytes":249},"figs_gen21.js":{"sha1":"e3294a1592850ad814c103b9cacf877a44ee7bcb","bytes":2179},"figs_gen22.js":{"sha1":"28b6932fbb9a8cbd6c170f244e04cd55650fc9c5","bytes":275},"figs_gen23.js":{"sha1":"28b6932fbb9a8cbd6c170f244e04cd55650fc9c5","bytes":275},"figs_gen24.js":{"sha1":"0c6eaee7fbb28ae66798c137750655affc05f5d8","bytes":384},"figs_gen25.js":{"sha1":"760c50074f191118c1bc81d91e00d25b461c4a26","bytes":346},"figs_gen26.js":{"sha1":"daefd958fc83cba250c7ceef533a0f3c72deb2ed","bytes":234},"figs_gen27.js":{"sha1":"aff8b69b2e96a5d1539088c0f3df8f2a87399c5f","bytes":237},"figs_gen28.js":{"sha1":"fa1eb9db3141e2e1e1497cb35830130dc9e8b9d5","bytes":217},"figs_gen29.js":{"sha1":"744fff0e2b77f8b66ad0fe9664e25544d43b45aa","bytes":215},"figs_gen3.js":{"sha1":"aa14fff8e6fd0762852649898a8d70a363c5746e","bytes":128537},"figs_gen30.js":{"sha1":"6387c1d1404148534fcd4e89edfaaf73747fb147","bytes":225},"figs_gen31.js":{"sha1":"436717e653af646625054454deb3cbce70bd7114","bytes":158},"figs_gen32.js":{"sha1":"59341da3e977de53e51ce5f3bd890ba5246cb04f","bytes":239},"figs_gen33.js":{"sha1":"05ab1b042b59c41ea0e9efa6d9d43db5dd117921","bytes":618177},"figs_gen4.js":{"sha1":"871dea5349eb93fd5dbc92d98e2b2f5a731c7de0","bytes":907001},"figs_gen5.js":{"sha1":"43ca56ce585dbfc10cdfa47801a4d26887653bcc","bytes":774968},"figs_gen6.js":{"sha1":"1d7df97706dd222eb2489a5a38e18d3934f89b13","bytes":54384},"figs_gen7.js":{"sha1":"ef6237241143d62c5e8e0c37031bbe94c5a71725","bytes":346536},"figs_gen8.js":{"sha1":"c40a5ec6efecbbd5e65410afe63afe5887c309e7","bytes":353828},"figs_gen9.js":{"sha1":"92599436f3d60b33e8e84b4cb6f6ae671ab27268","bytes":191729},"figs_lec_bio1.js":{"sha1":"6a5acf7005f1acc938abd4bf6b6819e44902b432","bytes":166392},"figs_lec_bio3.js":{"sha1":"d3459a440d66228c0cee6acbab25011994402736","bytes":216845},"figs_lec_bio4.js":{"sha1":"d731814c8b96144601a31fbafa9138af929e0f79","bytes":843136},"figs_lec_bio5.js":{"sha1":"c140a3c35bc854cec7b8c2fb162ad30a2c99bd1c","bytes":28519},"figs_lec_ct1.js":{"sha1":"f4e5dd4d720e9fa8d699d23576b8289a49376b61","bytes":41386},"figs_lec_ct2.js":{"sha1":"a0028d6d823fa52c42fed5d4fc5e84422d1f8801","bytes":148768},"figs_lec_ct3.js":{"sha1":"b192607a8a84ae4f031cc0464c7df4c7bb33c884","bytes":23642},"figs_lec_ct5.js":{"sha1":"0ad101bc2c40e161a9edc1e4da21a1d8b7f68a10","bytes":280653},"figs_lec_inst3.js":{"sha1":"cfc379005690ff71824e60a4400cba02169f7619","bytes":439378},"figs_lec_mri3.js":{"sha1":"8a316abb6cf312e51e207f6d22d50bbc7a0dcbf1","bytes":439377},"figs_lec_np1.js":{"sha1":"6fd1c238252510dd21f21cc247b032484f3cbf25","bytes":60173},"figs_lec_np10.js":{"sha1":"de1ddbd7bf8a35dae28047fb1e8760c8114c816b","bytes":656479},"figs_lec_np12.js":{"sha1":"50353a84f6a2a0a2e011b036311a4764cbd0f4ac","bytes":1428059},"figs_lec_np12_2.js":{"sha1":"245c6876187893a3fbd0f1ee2d3b35a1cdf1f2e2","bytes":638992},"figs_lec_np2.js":{"sha1":"2d42962825592869565824079ced116c10db8791","bytes":281109},"figs_lec_np3.js":{"sha1":"c941cd1c7f2f6aef82535ed09d06ff4c0378d1ca","bytes":30524},"figs_lec_np4.js":{"sha1":"a8652a18b16a12a40959afe6166c828f888d44c3","bytes":22231},"figs_lec_np5.js":{"sha1":"e22db421a7a571982afcd5fb4ec236b06b0a7288","bytes":16015},"figs_lec_np6.js":{"sha1":"831d897d5fe0eab82c824d557d68459273bbd30d","bytes":77649},"figs_lec_np7.js":{"sha1":"b83b36b0eab5ea5f9639a3b035c3ede481c76ca7","bytes":1486820},"figs_lec_np7_2.js":{"sha1":"db06bec172936262673ae79282a7b241505de619","bytes":24087},"figs_lec_np8.js":{"sha1":"5e1160525bf8fc539ea86c42e7169a8694c17be9","bytes":107785},"figs_lec_np9.js":{"sha1":"3628facffa793bb285a73dc07f1ff86a7b13b246","bytes":376807},"figs_lec_photo1.js":{"sha1":"bce04d11ae93c0837f3cc0be1f660142d1eb4a1d","bytes":1478249},"figs_lec_photo10.js":{"sha1":"41a258683b541da168edbf11accb271061b83b11","bytes":978506},"figs_lec_photo11.js":{"sha1":"857db39cda01170016765b0b1e203becbfe78aea","bytes":1318764},"figs_lec_photo11_2.js":{"sha1":"cc5795b5a37f0552e20d3b2aab73791d756f9a32","bytes":1211378},"figs_lec_photo11_3.js":{"sha1":"de02a2a58ef8c33eee121774d047d36827fcc5bc","bytes":1380231},"figs_lec_photo11_4.js":{"sha1":"966c2f5b953f39967c93a0a054ae1977fdeb61da","bytes":409775},"figs_lec_photo12.js":{"sha1":"202b7ebb70a63cadbb9db677073495cdc707efea","bytes":1380338},"figs_lec_photo12_2.js":{"sha1":"9fd275a8f9dbca5172740fb2cf3c35af3e64fc2f","bytes":1494690},"figs_lec_photo12_3.js":{"sha1":"f22865b7753ee97f47be173d186f519106261168","bytes":417219},"figs_lec_photo1_2.js":{"sha1":"a864b7f43b95d93649b799e6d906ade61794647b","bytes":409883},"figs_lec_photo2.js":{"sha1":"4dd268337ad3a23c2759f99c41f66dcdb97a8136","bytes":1497368},"figs_lec_photo2_2.js":{"sha1":"d1caadea4e76026458a33ba92aad6eddd9127232","bytes":146005},"figs_lec_photo3.js":{"sha1":"56eb1d93acb0977d665f95d6dde3a5e698507abe","bytes":869154},"figs_lec_photo4.js":{"sha1":"3544ca5c635cfb62f4d1b57fcf1514a3110e22c4","bytes":1472407},"figs_lec_photo4_2.js":{"sha1":"cb91175e5bdfa6273e0e87c0395923d036082590","bytes":1289465},"figs_lec_photo4_3.js":{"sha1":"8c2d7d4ecd2147c6656d16efd57803cdb8c1bbcc","bytes":977075},"figs_lec_photo5.js":{"sha1":"9e072044cfe36bd9e49e3daabe9c9a87b7fa7bcd","bytes":1271285},"figs_lec_photo6.js":{"sha1":"a225b2f76c0d543e84ca5ac3c9a5e92340b64f5c","bytes":487611},"figs_lec_photo7.js":{"sha1":"df0d8f66204ab6560b3112e238eecbc36e72c8fd","bytes":1387176},"figs_lec_photo7_2.js":{"sha1":"fefd40ccb5af05cb84c9af789c62a686bdc0dc90","bytes":952238},"figs_lec_photo8.js":{"sha1":"c7bbb63d24b1a3273a138430ff50945bddbc4880","bytes":359526},"figs_lec_photo9.js":{"sha1":"5b29761b9978373b40e8c2a790f557533cc0a0a1","bytes":74651},"figs_lec_shared.js":{"sha1":"869e97fed5a24b9457ebcfe7680108ff1981fd0c","bytes":123049},"figs_lec_tech1.js":{"sha1":"e52fdc539579f98f9613609eb4ae3dab6efb70a6","bytes":427824},"figs_lec_tech10.js":{"sha1":"17a014c202caecb9c3020a65063e3e788a3ab1b6","bytes":1429097},"figs_lec_tech10_2.js":{"sha1":"fa1d52fa5dc5221fe32ccb9079b418e4b725db31","bytes":156480},"figs_lec_tech11.js":{"sha1":"e623be7cc1b1bfb56b71cdda6f4da7752c60a47e","bytes":1382163},"figs_lec_tech11_2.js":{"sha1":"62eb9ed7ac4dccb3acff5fd2de7b67f9988c2db5","bytes":472796},"figs_lec_tech12.js":{"sha1":"164de9eb32f24909ee4e12543f511e8a86eae4b2","bytes":1296375},"figs_lec_tech13.js":{"sha1":"fcc82afd2ad312bcccf30e1347881a7a0a0db58c","bytes":1966848},"figs_lec_tech13_2.js":{"sha1":"fc9eff838b4bcb7e51c7745a5ee9acc3b58cb563","bytes":1509895},"figs_lec_tech13_3.js":{"sha1":"e261811f31b09b29448732704dc5889bbd587a5d","bytes":632945},"figs_lec_tech14.js":{"sha1":"d0de19578e1c8ae61973fee1fd51730ac2d70c54","bytes":1442290},"figs_lec_tech14_2.js":{"sha1":"b8c93d25eee9ab593b1564dd48fb8d48df38afa0","bytes":221839},"figs_lec_tech15.js":{"sha1":"74b884474b1269d6c44cc0193377797a2fa24d21","bytes":432145},"figs_lec_tech16.js":{"sha1":"703df6ac5d2ae910324dac3e82752a3a112c8382","bytes":1369168},"figs_lec_tech16_2.js":{"sha1":"372c0ad7376c85ea98aebddff0f3f3c763eec492","bytes":581525},"figs_lec_tech17.js":{"sha1":"5275800d4117c83b0e3951371bc5af1d026f20f5","bytes":1453418},"figs_lec_tech17_2.js":{"sha1":"5980b93cac42fd3242363500ef3ee42abbc1582a","bytes":1224978},"figs_lec_tech18.js":{"sha1":"3bebf9f6f717ea0d0724c0189cf4ea34dc5ed69e","bytes":1264148},"figs_lec_tech18_2.js":{"sha1":"1e11b025f52008a40cb72a47ef76f9c375c1a287","bytes":1090041},"figs_lec_tech19.js":{"sha1":"e2810c994299ad49ff593443167b6d108610c240","bytes":1355892},"figs_lec_tech19_2.js":{"sha1":"f4f6134cc4bbafa95efecef0b86e99342929078d","bytes":738303},"figs_lec_tech2.js":{"sha1":"d38f12757e63e17f6a4bba7bc4a2338d3af45c66","bytes":310233},"figs_lec_tech3.js":{"sha1":"348bfed5d0818ec5683a8928858928a0649eb2d3","bytes":722081},"figs_lec_tech4.js":{"sha1":"4323168343e8d59c7ebfa36394af72cc7d663935","bytes":1432095},"figs_lec_tech4_2.js":{"sha1":"b7b160ad7e982883516c43efeb055954e26fa6a1","bytes":710190},"figs_lec_tech5.js":{"sha1":"825f22ba82443af4bf91ebeebb8e3162aecac201","bytes":590686},"figs_lec_tech6.js":{"sha1":"7fa1801d13e87d1f6ef423f95c93515a5f832787","bytes":244956},"figs_lec_tech8.js":{"sha1":"e7b0c89a4786875dfadfa00490e04dd7a6b5194c","bytes":296753},"figs_lec_tech9.js":{"sha1":"08095c870b5ecc813ac1c4b99d4817489af589cb","bytes":1360598},"figs_lec_tech9_2.js":{"sha1":"6c6831f3bbe1185b02a2f1e642d311369484bd81","bytes":1408597},"figs_lec_tech9_3.js":{"sha1":"7c5a368bf0de54ae86e5c49c00d81d72f6a5b721","bytes":494791},"figs_orig_bio1.js":{"sha1":"ed4b0b9264689fb4914c8d879740265617fc4356","bytes":438704},"figs_restore_ct6_bio6.js":{"sha1":"94da7da9fe958cbda08831108b5b7374c6c3636b","bytes":546911},"fix-theme.css":{"sha1":"795331a3c0a40d6ce947dd00a3edeb51c7451a7c","bytes":10654},"gate/baseline.json":{"sha1":"6553e07c79d91acf8514a32b9eadfc897ff9259b","bytes":5229},"gate/page-callouts.json":{"sha1":"1b8a7308ed0eb104c3d8b890fc4feef9b62af0f7","bytes":4309},"gate/pages.json":{"sha1":"e02d2aa918d28a0fff47ed6dd1adbc8eb8a92c76","bytes":149830},"gate/provenance.json":{"sha1":"60c7c9384061e95f214b0d27c65a9a5bfb31c2d1","bytes":55602},"gate.js":{"sha1":"a55a90b6801f1032ec90b7fa55040ba2ee774343","bytes":22070},"icon-192.png":{"sha1":"acc479f5965510576c5820bff2cad692202304ea","bytes":35317},"icon-192.svg":{"sha1":"67b9912ee37e25e2ae9d2869057f3fda598e676d","bytes":23021},"icon-512.png":{"sha1":"fc1b9a08cca64337fa0113071f6304b945ef2e83","bytes":166889},"icon-512.svg":{"sha1":"795c2004656705caf16ef483d416d87b2a73bf36","bytes":111217},"icon-maskable-512.svg":{"sha1":"a34de6070eade8e7d343ceaadcf890a828bf26bd","bytes":83661},"icon-quiz-192.png":{"sha1":"90e2b69e7e693ef5d3e7cf298127b300397fb142","bytes":29569},"index.html":{"sha1":"242d7709b8c6a462f9f1690a2d3f1c0882df93a0","bytes":472383},"lbloverlay.js":{"sha1":"b00436f14d4f0980aee5350366fecc134272158a","bytes":4718},"lec/bio-01.js":{"sha1":"9ac6d14245ab4a4f6748d6523d82b36cee2bdec9","bytes":65505},"lec/bio-02.js":{"sha1":"1ce539ec4a22ef36194e7e2f1f07c62a51fe2f76","bytes":67279},"lec/bio-03.js":{"sha1":"e8de1b3d5a2eb280b086027b8aa6716e3154d5d5","bytes":93712},"lec/bio-04.js":{"sha1":"9a770cd467b913a0038d798a431ecdd127e9f4c4","bytes":77191},"lec/bio-05.js":{"sha1":"0d0c19379066e20c751541120026cb7dcdbb9f65","bytes":88953},"lec/bio-06.js":{"sha1":"fe8bac7538db047b6e2bf2d29078c03622820fc6","bytes":71556},"lec/ct-01.js":{"sha1":"45c52bffb931055dc7ab64b294c5bced712ae85c","bytes":74133},"lec/ct-02.js":{"sha1":"b60698173cea7f62f11ae24f96d392ecd4cb288b","bytes":80100},"lec/ct-03.js":{"sha1":"d170f40297b1e1d6652b763731b455c9e6a777af","bytes":80762},"lec/ct-04.js":{"sha1":"17558d4e925b288efe1dc7510d1877db88c1d84d","bytes":182293},"lec/ct-05.js":{"sha1":"1f2933b632d7967ce31dc0e2c91b4d23ad498dd3","bytes":146229},"lec/ct-06.js":{"sha1":"43098a3470d6bc1e5724757bbefc7f5a5a726de9","bytes":82108},"lec/inst-01.js":{"sha1":"b856738369268084a1879324c28084f9962cb6a9","bytes":36852},"lec/inst-02.js":{"sha1":"171d2a22776d297f582c6dc4e7c91291f8eda842","bytes":56337},"lec/inst-03.js":{"sha1":"a03026aeaaf6c5da9b64a86666d65a8b8007e0af","bytes":83729},"lec/inst-04.js":{"sha1":"8bdc9dc3d80014dcd3a18aaa640dd3d0b935d372","bytes":36931},"lec/inst-05.js":{"sha1":"16af0c946fcd2098f18f5a8bf55d2affc17198ff","bytes":65285},"lec/loader.js":{"sha1":"4941bc0414635a17147354f399f12f30d1f3a1c3","bytes":3687},"lec/manifest.js":{"sha1":"7628efcf6e913f01f2d424485b82317ceb398673","bytes":38184},"lec/mri-01.js":{"sha1":"028fcae5a288ceb4ccf2b163a4dc122e9019f00f","bytes":39475},"lec/mri-02.js":{"sha1":"2ae6027110bc42b039bd9d1623a6349506638430","bytes":47799},"lec/mri-03.js":{"sha1":"7bc9e66c90f07dde296f8cf30910c55dfd22371f","bytes":83834},"lec/mri-04.js":{"sha1":"b695565e932e31402319545ef494025a42497d23","bytes":38886},"lec/mri-05.js":{"sha1":"2124bb25de83649179135ff0573695a79e09a307","bytes":39302},"lec/np-01.js":{"sha1":"dd480e5129226bf52a84e3f8cb7ab474b25178fd","bytes":147760},"lec/np-02.js":{"sha1":"0aa474df503f2c85892a011e454863025ef17725","bytes":120106},"lec/np-03.js":{"sha1":"42b35ccc7f3b42b86bdeb877f48383de2424bd76","bytes":175741},"lec/np-04.js":{"sha1":"469c029771ebb63e80905798d12f0a6454cd4b86","bytes":69642},"lec/np-05.js":{"sha1":"3742ade369ec683b110b59a782268fd240003079","bytes":72590},"lec/np-06.js":{"sha1":"9d4a99c0a18ddd999cf2da977cc4e98c891bf327","bytes":59386},"lec/np-07.js":{"sha1":"efc8b24863cd24c01e018c43f20931fca18f59d9","bytes":98270},"lec/np-08.js":{"sha1":"de2b183934d328d5f5ddedb0610f7a7a4f061288","bytes":67699},"lec/np-09.js":{"sha1":"0a072192e5f2b1d70d76a07a103a776d1367f194","bytes":65387},"lec/np-10.js":{"sha1":"e05af632e4071d7e45cde556caac98d64187f653","bytes":302055},"lec/np-11.js":{"sha1":"5b38b9403ad4b1c66588d160ea1f5bc8ba0ee99f","bytes":40931},"lec/np-12.js":{"sha1":"c10d856a828b59542c363ed156d330de68397ef1","bytes":85106},"lec/photo-01.js":{"sha1":"63d97934e4ab6749a102c51f0c051988389e7dae","bytes":75868},"lec/photo-02.js":{"sha1":"57cdbb12d8ef08d864791a473bd55f853a70eed3","bytes":103416},"lec/photo-03.js":{"sha1":"2ddf68a12500d8292b9e6af3db0f23fe4dff5aa6","bytes":105226},"lec/photo-04.js":{"sha1":"466ddab8d768244f578e13d35aa6b54e4a9184e3","bytes":86497},"lec/photo-05.js":{"sha1":"d64007a85fc52091e1ef823e88bccb74fd6f321f","bytes":79661},"lec/photo-06.js":{"sha1":"06560809c301baa22fd3e4718a3719a7dbc3251e","bytes":77539},"lec/photo-07.js":{"sha1":"afd83a7066a6c53bc4c20bbb5cf47fa860590a6c","bytes":75265},"lec/photo-08.js":{"sha1":"91b7b87fecef0bdfde981dafcc966570898ea57b","bytes":68459},"lec/photo-09.js":{"sha1":"31abce5fcc4c76ffeb11cc48c280ca28177f50a5","bytes":88976},"lec/photo-10.js":{"sha1":"aaa0cb290a81c7e7bafaf39df92e74efb9ec7bf9","bytes":121031},"lec/photo-11.js":{"sha1":"1033ade18175ed57773721f260a7eb6a102a67ae","bytes":52071},"lec/photo-12.js":{"sha1":"a329095d6b3aef5dcd0490609509c29348bb9757","bytes":129334},"lec/tech-01.js":{"sha1":"31798d32cc6c013678d2cfc4f1a775873a6e9c29","bytes":44556},"lec/tech-02.js":{"sha1":"f685bca13da733e02334e99d94961eecb7a40099","bytes":52962},"lec/tech-03.js":{"sha1":"155eb0b025dbe7cc2042b24a16dedf20d41a2b0b","bytes":63203},"lec/tech-04.js":{"sha1":"88e40228f2d1a3fe3283e6b2ad6c9c306a65e223","bytes":176825},"lec/tech-05.js":{"sha1":"2be0dc6b31c484c7b162de8d055db3266b954373","bytes":81285},"lec/tech-06.js":{"sha1":"fbc0214fdd98fd65d58e3713ba67373edf20f071","bytes":56802},"lec/tech-07.js":{"sha1":"74552c5143fd2e3819de7c2a6ec32076f47ae14a","bytes":188921},"lec/tech-08.js":{"sha1":"a052b2635e63eccf10681432c9c760e65fdc8928","bytes":42939},"lec/tech-09.js":{"sha1":"8558597baa8c6af47764ab773eeb4f332d34a242","bytes":68752},"lec/tech-10.js":{"sha1":"da9d5f57309ab9decd1fc46f027690c74b1a893c","bytes":119848},"lec/tech-11.js":{"sha1":"2c92f5416a2bb9a50d927b3aba49662a4bcef894","bytes":103705},"lec/tech-12.js":{"sha1":"1b0b4ac17d7ca25a1db9327a852c32337ff3ec43","bytes":73830},"lec/tech-13.js":{"sha1":"751074fd82de3c0ac55b40bc4f032ff46d5d003f","bytes":147358},"lec/tech-14.js":{"sha1":"3a211e820c04597fcff77eff311776d312fc26bc","bytes":155046},"lec/tech-15.js":{"sha1":"967b6b901e53a8fcee07bed5328e8de64b2a685a","bytes":51184},"lec/tech-16.js":{"sha1":"82e92268fcf9e613a028cb24134234c666aa7fdc","bytes":135576},"lec/tech-17.js":{"sha1":"a8d4451793b7a25d6f5939105ecc7bbe8048de22","bytes":109539},"lec/tech-18.js":{"sha1":"1e9edc79b9264e72d8e4184fc1b21edf98acbae3","bytes":96932},"lec/tech-19.js":{"sha1":"70dede287d89d7dc91cde80661c65e43cb09aa7c","bytes":91405},"manifest.webmanifest":{"sha1":"35cb3c418212483c925e8106dd372c43760d3db3","bytes":942},"mri1data.js":{"sha1":"a0dbe42e0c3052a0ff582704af3ee53037b1ae64","bytes":10219},"na-bio.js":{"sha1":"21d51284a8062e5ca6434fb1ea04ca6731c5d9f8","bytes":43376},"na-ct.js":{"sha1":"0bd547417e9fc7fa2537e650b58f6beb528f2241","bytes":49643},"na-np.js":{"sha1":"a88d2a275a06b8d8918e1946317c2a317223db37","bytes":100445},"na-photo.js":{"sha1":"f2531c25c4343c516752427ab4970be8ada6fab7","bytes":77268},"na-tech.js":{"sha1":"986cb226700818b8aaacfdc1f5aaef4fac94586c","bytes":123056},"ne-bio.js":{"sha1":"fdbcaf4c3e38916f8693e41c6e57320b07036ca9","bytes":59863},"ne-ct.js":{"sha1":"f35bcd232ece8e986179117f7b9b220cfde2ec4c","bytes":83287},"ne-inst.js":{"sha1":"cfe905fb202f754452677fdc13f5c62e2d8b92dd","bytes":46495},"ne-mri.js":{"sha1":"1135dbdc4e0d18ce5316f60d6a57d60fe7273702","bytes":43031},"ne-np.js":{"sha1":"8da768b0c972252a6c96e6360d33677a660e5655","bytes":108123},"ne-photo.js":{"sha1":"ec66aa09b378d6b72f69eebf69831342c8fb8330","bytes":65233},"ne-tech.js":{"sha1":"00177fb83d3e1f19406d1db9bb8c4d7fb6328769","bytes":99741},"newmodes.js":{"sha1":"2ce041479933483ffd73ee297cc827343a8f158f","bytes":2054},"notes-unified.js":{"sha1":"a8dc53e1ccec32d0ee3f1bb835d610b27d540800","bytes":10995},"notify.js":{"sha1":"422703506cbab27d56529751c0a9d0fc041bd3fa","bytes":16382},"patch-bubbles.css":{"sha1":"3246ff888f7ae1426d6f79ee545fd910c4cc76ec","bytes":11534},"patch-chips.css":{"sha1":"56a9c1351116e7e02d5ea9c9b665c23956669115","bytes":1702},"patch-chrome-beads.css":{"sha1":"ec665ce29e20c03ade8b8f93b22521c38f86b706","bytes":1382},"patch-chrome-ink.css":{"sha1":"fafe86873321133f1253851c1affce781724e378","bytes":3588},"patch-header-cushion.css":{"sha1":"f4922805f85ae901bfa35877e166d337b9cde051","bytes":16029},"planfix.js":{"sha1":"9bc25a1f2490e4b5ce5f4efe344b82cb6cf5b88f","bytes":7023},"planv5.js":{"sha1":"4555ade2538b8f43a89785a62114aa9c16dee59f","bytes":5232},"plush-night.png":{"sha1":"6c5f4fbef009c10c69e11c4c1aff97e1b7173df4","bytes":246097},"plush-page.png":{"sha1":"c89d582bdd523b3bb7720299fe172a33df46b287","bytes":182450},"plush-page2.png":{"sha1":"9bc4ea754ffa41f6b4e1a94abd5b530e51074c89","bytes":182063},"plush-surface.png":{"sha1":"3e1411f7ae803057258a1e48802a89a7db32b48a","bytes":205350},"plush-surface2.png":{"sha1":"925de7423789be2d8dbc394699aa26c30519709a","bytes":205763},"reset.html":{"sha1":"fb34e4da78b74823423338ef5db751a53a962094","bytes":2578},"review.js":{"sha1":"046fe576fe878c2d566ca7390c1460f97241d921","bytes":523579},"rival-1-34.png":{"sha1":"bf57628ab80bf221b83f61f2999ef9879f6923ed","bytes":3233},"rival-1-42.png":{"sha1":"3918d39def09878d521b6f3de025dc870ab46fa4","bytes":4572},"rival-2-34.png":{"sha1":"367d01445f3b98617dcb71ddefe66af803a13f3b","bytes":3369},"rival-2-42.png":{"sha1":"4ea21fe8f0059fb2739fe83706e48f6828e13494","bytes":4868},"rival-3-34.png":{"sha1":"807241b92b3b7b018daf6e644443c714f41fd01d","bytes":3241},"rival-3-42.png":{"sha1":"475523c64bbe834df2cc6d6311309be7fc105628","bytes":4616},"rival-4-102.png":{"sha1":"48f59b8d1314aba44ab8f1bbb044507e336a1c25","bytes":15937},"rival-4-126.png":{"sha1":"ac6ac946d94ccf432359357442877285647cbc27","bytes":22812},"rival-4-34.png":{"sha1":"b71a30016cf797e35196cc1065f455fbc6cbd4c3","bytes":2960},"rival-4-42.png":{"sha1":"463165fc712ca9f3dd7b7d7605ae45491f3ec902","bytes":4077},"rival-lines.js":{"sha1":"08ab97f7a289583928592c92b8537c742a74f2ae","bytes":91273},"rival.js":{"sha1":"df74dd9a121d961b8351df17784dd94d8dd9376f","bytes":56553},"rough-wool.css":{"sha1":"6cd485eb2860c00fd921555ba647234e33266c30","bytes":892498},"sc.js":{"sha1":"a88b59daf7d4138e0f2776d17c974ed6872f3599","bytes":70598},"scroll-fix-1830.css":{"sha1":"8be3fbb706737c19ecfcc2d97626b827c1ec6c96","bytes":11483},"search.js":{"sha1":"56fc99d6226bfbd928ea6a41fc8d896066eb7fff","bytes":28342},"session.css":{"sha1":"859dea48eb4dd5c47253520873fbbfc17b8e97ba","bytes":4301},"session.js":{"sha1":"93b038be11c05e743fcf7ca11ccf0228fb07d105","bytes":9302},"snow-glint-bio.png":{"sha1":"35eef321f4183bd53c466055e4d3d1f4a6b10cd0","bytes":18398},"snow-glint-ct.png":{"sha1":"35eef321f4183bd53c466055e4d3d1f4a6b10cd0","bytes":18398},"snow-glint-inst.png":{"sha1":"35eef321f4183bd53c466055e4d3d1f4a6b10cd0","bytes":18398},"snow-glint-mri.png":{"sha1":"35eef321f4183bd53c466055e4d3d1f4a6b10cd0","bytes":18398},"snow-glint-night-bio.png":{"sha1":"ce5b35ecc8ad6e61c70cb22c37ad3b29660dc535","bytes":18809},"snow-glint-night-ct.png":{"sha1":"ce5b35ecc8ad6e61c70cb22c37ad3b29660dc535","bytes":18809},"snow-glint-night-inst.png":{"sha1":"ce5b35ecc8ad6e61c70cb22c37ad3b29660dc535","bytes":18809},"snow-glint-night-mri.png":{"sha1":"ce5b35ecc8ad6e61c70cb22c37ad3b29660dc535","bytes":18809},"snow-glint-night-np.png":{"sha1":"ce5b35ecc8ad6e61c70cb22c37ad3b29660dc535","bytes":18809},"snow-glint-night-photo.png":{"sha1":"ce5b35ecc8ad6e61c70cb22c37ad3b29660dc535","bytes":18809},"snow-glint-night-tech.png":{"sha1":"ce5b35ecc8ad6e61c70cb22c37ad3b29660dc535","bytes":18809},"snow-glint-np.png":{"sha1":"35eef321f4183bd53c466055e4d3d1f4a6b10cd0","bytes":18398},"snow-glint-photo.png":{"sha1":"35eef321f4183bd53c466055e4d3d1f4a6b10cd0","bytes":18398},"snow-glint-tech.png":{"sha1":"35eef321f4183bd53c466055e4d3d1f4a6b10cd0","bytes":18398},"snow-hdr-home-day-fringe.png":{"sha1":"7f6218bd4024c0e2874920c5ae31d51d25e4b6d9","bytes":48032},"snow-hdr-home-day-shade.png":{"sha1":"b2edf57f966b5c0e0bce923e1b59d6d2a64a52b6","bytes":58307},"snow-hdr-home-night-fringe.png":{"sha1":"5183d2731d766f0b4bdf6ffe1a2c6ac1aabb4878","bytes":58238},"snow-hdr-home-night-shade.png":{"sha1":"b2a1eabf8a8b3998df2b31194edfa16a5778664f","bytes":58385},"snow-hdr-sub-day-fringe.png":{"sha1":"db408ce191756313dfefa5325417bcdfcc8d5784","bytes":48987},"snow-hdr-sub-day-shade.png":{"sha1":"57080641346d2b85226c3d84bbcdb0e207de020a","bytes":77717},"snow-hdr-sub-night-fringe.png":{"sha1":"3407efe54970fe99c46d1c26d27b9ce1fd05203e","bytes":58560},"snow-hdr-sub-night-shade.png":{"sha1":"1f8c9e262266363061cd617aafac60dbdaa840de","bytes":77818},"snow-ink.css":{"sha1":"b5db093dfbcdb733b0d3ad80d82adab196ba0bbf","bytes":6446},"snow-night-glow.png":{"sha1":"6bf434af0ac8d4a1f953983bce863ddf45484530","bytes":242859},"snow-night-shade.png":{"sha1":"4330e4337d724eb25147068b543f61a5b43d7f85","bytes":232312},"snow-row-bio.png":{"sha1":"af6e9057e7a4846b28e54d620206586e5dccef71","bytes":189353},"snow-row-ct.png":{"sha1":"7f1dc36a43a2a1310baeb1fa930fba197c7fc161","bytes":185836},"snow-row-inst.png":{"sha1":"ff0098e927fddfc2b9d05d852248da563bd7aa81","bytes":177113},"snow-row-mri.png":{"sha1":"47be4ea3dfd58d631d7017f0eaa21961a4225b7b","bytes":197245},"snow-row-night-bio.png":{"sha1":"bca986c694826dc97e352e9403fc57e10d5b59c9","bytes":225921},"snow-row-night-ct.png":{"sha1":"94ef67956f2d6b6c0edc88eb2100a1bad9b3c249","bytes":227875},"snow-row-night-inst.png":{"sha1":"ca44343dfb9efedf166865add86b1e53c9c767ef","bytes":207147},"snow-row-night-mri.png":{"sha1":"9ad48288e6d0e88e0d6db995d6eb24deb19211d1","bytes":236052},"snow-row-night-np.png":{"sha1":"0e47c4537a841aa574b913bf442ea24c99f0945f","bytes":233792},"snow-row-night-photo.png":{"sha1":"1ced59a6f7234317fea8ec6cf0bfb58946dd9bdf","bytes":230386},"snow-row-night-tech.png":{"sha1":"dc1e278df084fb6b0c89bae22df9350a280ac62a","bytes":233317},"snow-row-np.png":{"sha1":"9bd5e691b79152378fcfa29878a565310902f3a6","bytes":195009},"snow-row-photo.png":{"sha1":"4b047396a4031c1b4470e9af74da630b9f114e21","bytes":184980},"snow-row-tech.png":{"sha1":"2ef78f9293e4782426aed657d02defeeb1a8063f","bytes":196777},"snow-surface.png":{"sha1":"cb7332f36d22ef8be407cc46b1c97a48231b346e","bytes":345315},"snow-theme.css":{"sha1":"71493abf281d305cc4823dbb49622c70605c3b06","bytes":26848},"stickers-all-1.js":{"sha1":"dd0534666c6d5b8bddbac82a59403fa6aec86e70","bytes":1254779},"stickers-all-2.js":{"sha1":"9e28cc5681f3881165a9f729f9be83a74a0f6a4b","bytes":1341319},"stickers.js":{"sha1":"3b46c5f3566d06da23cd613650594bf4a8aac67e","bytes":403911},"study/fundamentals-lec1.html":{"sha1":"bbfac16d677090c920ebb257e3a53404eb0be27e","bytes":3552199},"summ.js":{"sha1":"cce94750cac7e0ea7793f9728b8a351487ca0c77","bytes":207310},"tab-err-day.webp":{"sha1":"7d3e62d70b421732c9295d1229eec6110940a830","bytes":5376},"tab-err-night.webp":{"sha1":"931bd8550ede51107f7c2f31d2c60192328bd890","bytes":4830},"tab-ikht-day.webp":{"sha1":"7d3e62d70b421732c9295d1229eec6110940a830","bytes":5376},"tab-ikht-night.webp":{"sha1":"931bd8550ede51107f7c2f31d2c60192328bd890","bytes":4830},"tab-learn-day.webp":{"sha1":"7d3e62d70b421732c9295d1229eec6110940a830","bytes":5376},"tab-learn-night.webp":{"sha1":"931bd8550ede51107f7c2f31d2c60192328bd890","bytes":4830},"tab-notes-day.webp":{"sha1":"7d3e62d70b421732c9295d1229eec6110940a830","bytes":5376},"tab-notes-night.webp":{"sha1":"931bd8550ede51107f7c2f31d2c60192328bd890","bytes":4830},"tab-prog-day.webp":{"sha1":"7d3e62d70b421732c9295d1229eec6110940a830","bytes":5376},"tab-prog-night.webp":{"sha1":"931bd8550ede51107f7c2f31d2c60192328bd890","bytes":4830},"tab-quiz-day.webp":{"sha1":"7d3e62d70b421732c9295d1229eec6110940a830","bytes":5376},"tab-quiz-night.webp":{"sha1":"931bd8550ede51107f7c2f31d2c60192328bd890","bytes":4830},"tab-recall-day.webp":{"sha1":"7d3e62d70b421732c9295d1229eec6110940a830","bytes":5376},"tab-recall-night.webp":{"sha1":"931bd8550ede51107f7c2f31d2c60192328bd890","bytes":4830},"tab-tb-day.webp":{"sha1":"7d3e62d70b421732c9295d1229eec6110940a830","bytes":5376},"tab-tb-night.webp":{"sha1":"931bd8550ede51107f7c2f31d2c60192328bd890","bytes":4830},"table-felt-batch.css":{"sha1":"e545873e3e2113874588b952cfd0c80e7f3ae97c","bytes":14998},"table-felt.css":{"sha1":"fc51ab1b8042c12768f213f81c728c2af4a1ed55","bytes":14409},"tables.js":{"sha1":"1cd79ed2492447c53dd1febddcca51f93e587e15","bytes":56732},"tabon-err-day.webp":{"sha1":"b71716bfccc0b025e980ba98f3a6d641bbb86fed","bytes":6766},"tabon-err-night.webp":{"sha1":"7496057f8ccdb9d6acd295b23d73d3616b8787d0","bytes":5822},"tabon-ikht-day.webp":{"sha1":"1595a5377d0b7f2c21f2651fbc6dde927e852d80","bytes":6990},"tabon-ikht-night.webp":{"sha1":"08f8333dd2f1b496cee32bc636bc062dc2cec4b0","bytes":6060},"tabon-learn-day.webp":{"sha1":"4dfa8c413302ce016a63c4ac95f2d31d8474d27c","bytes":6646},"tabon-learn-night.webp":{"sha1":"0371805cd8d519d8d16ab557c6062c5d5ef81772","bytes":6816},"tabon-notes-day.webp":{"sha1":"adc95160533ad430ff962102cbf631dc3c90aad3","bytes":6718},"tabon-notes-night.webp":{"sha1":"8b1d997165ceb87a1df6cbbb1032446cc24eb2ad","bytes":5614},"tabon-prog-day.webp":{"sha1":"717b6bafc3ddfa69c27d4fd8603d8e3510d45336","bytes":6372},"tabon-prog-night.webp":{"sha1":"fe3b8d02dd0771d3812f822ded3eff860d05aed4","bytes":6138},"tabon-quiz-day.webp":{"sha1":"3c4d4fb7d3bcf6adbd014a8c96f3a4cc2604c27f","bytes":6370},"tabon-quiz-night.webp":{"sha1":"e1f825a43355b261c5b0870cdc9495c9744b9b7a","bytes":6302},"tabon-recall-day.webp":{"sha1":"a1a5b13e6896dd31f139eeb4192085222beecd5a","bytes":6744},"tabon-recall-night.webp":{"sha1":"d03432539c154936d3157dea507cc63e20f1ff7b","bytes":6302},"tabon-tb-day.webp":{"sha1":"c9b6c9999e160031c18e57f7dcecb11bbf9d8d25","bytes":5956},"tabon-tb-night.webp":{"sha1":"d952b1e2c04240157e147a339999ad42770bf8a2","bytes":5462},"tabonpress-err-day.webp":{"sha1":"6eb2ad52fa58ec9e11973fc6a03f6527746c4c9c","bytes":7516},"tabonpress-err-night.webp":{"sha1":"4943c3c4813d3b1cfc270c46b8e3a0919b425f0e","bytes":6094},"tabonpress-ikht-day.webp":{"sha1":"921468eef7b00bb7ff84f67949173e4f130f934d","bytes":7610},"tabonpress-ikht-night.webp":{"sha1":"91156ca288d614109f95432d89b2d4d3ff35d85a","bytes":6782},"tabonpress-learn-day.webp":{"sha1":"97c4019dd18eb3b7f72b986192e3385dd4f6ae12","bytes":7258},"tabonpress-learn-night.webp":{"sha1":"5456fa4075a42d35f4a451f4f2cde520475960b1","bytes":6838},"tabonpress-notes-day.webp":{"sha1":"389df9979ced9c273d31be9a46dfd16224fa86d6","bytes":7830},"tabonpress-notes-night.webp":{"sha1":"04447339b73964f6fe7c3fd1d9c76d9032dc0fbd","bytes":6064},"tabonpress-prog-day.webp":{"sha1":"e57a8783791598b0d007551dd4c6b43bc4c4d40c","bytes":6824},"tabonpress-prog-night.webp":{"sha1":"37119aa02be3f97a520287210f7191e18ca2f456","bytes":5706},"tabonpress-quiz-day.webp":{"sha1":"463b8e2cc399a029eec36247c97a96a110d8dfca","bytes":6686},"tabonpress-quiz-night.webp":{"sha1":"f09042fa452668640092aa17a844c86e2067695a","bytes":6090},"tabonpress-recall-day.webp":{"sha1":"96446989325ece7e9407528c46b7d6e154fbacdd","bytes":7050},"tabonpress-recall-night.webp":{"sha1":"f0d3f45f7cca848de3131761ac43d442039b4360","bytes":6254},"tabonpress-tb-day.webp":{"sha1":"1c0108b287fdb3bec97f69c1c2a8f92044e863ed","bytes":6696},"tabonpress-tb-night.webp":{"sha1":"e092ca88f47c4f696b5d7d4db0b4689eb9701145","bytes":5766},"tabpress-day.webp":{"sha1":"ecbc04a698318088ba23fcd8419041d9228edffe","bytes":5444},"tabpress-night.webp":{"sha1":"0a6d68e906ee6882bd5db8a3e18563f015027d30","bytes":4978},"tap.js":{"sha1":"e2354b6b63dc42fb2c7d861f62f15f557a49e7ae","bytes":16737},"tapadv.js":{"sha1":"3f1cb7bd384195af4ffbcadaca4badce67dff4f3","bytes":6115},"tapfig.js":{"sha1":"e247fd86f9a068d88b97ae26d274e0a8ba820cbf","bytes":168752},"tests/cases.js":{"sha1":"604b089a61c39045ba74cc96e675d975bf118069","bytes":18181},"tests/felt-labels.html":{"sha1":"0f288b7e8fe9794785387ac950d4c00e617a8b3e","bytes":8781},"unotes-bio.js":{"sha1":"7c96e24e6f6cbf320ff871ff8fe7e74f64ac76a8","bytes":15926},"unotes-ct.js":{"sha1":"59120ea4cffca3a4625c4f9d0314532cd688f76d","bytes":14003},"unotes-mri.js":{"sha1":"6ace4c476cf4d10385f0596e44b2a42cf43f7f7f","bytes":2883},"unotes-np.js":{"sha1":"ff95b6e14dc09136a5e1abbc215c8bbd8d033e23","bytes":30052},"unotes-photo.js":{"sha1":"df7e2a8a8fad4aeb97cc9388b16d96bbb487574c","bytes":22593},"unotes-tech.js":{"sha1":"bd107bdcaf7c31d61d156bef82d501735d8c3751","bytes":36039},"wool-hdr-home-day-fringe.png":{"sha1":"1d9fd8181209706e54142b8f225f413a6d04bfea","bytes":44228},"wool-hdr-home-day-shade.png":{"sha1":"891195029bbe816c580b08b4e22c218e8833532f","bytes":74856},"wool-hdr-home-night-fringe.png":{"sha1":"8d03d03e47bd1c82468deb19f3ed6244d297edbf","bytes":48333},"wool-hdr-home-night-shade.png":{"sha1":"c140a4fb7d6984bfe7591c6dfdc09a85bade6da9","bytes":82592},"wool-hdr-sub-day-fringe.png":{"sha1":"d78bc9218690f40407d1da52342a6423fea612c8","bytes":44434},"wool-hdr-sub-day-shade.png":{"sha1":"a72901753fd0be923f55800df145cdceb2b8018f","bytes":97766},"wool-hdr-sub-night-fringe.png":{"sha1":"d561c2e44d9471136d59ae937a553c08eb8f5056","bytes":48837},"wool-hdr-sub-night-shade.png":{"sha1":"51b0b931403b1b0aa0c4921837c30aa50f8d49d9","bytes":107422},"wool-night-glow.png":{"sha1":"2a3405b36868c291804bf925aca06c83c31f6989","bytes":130760},"wool-night-shade.png":{"sha1":"0152e0c4956ecc9ee1bc9e831a3c74607416c374","bytes":2199},"wool-night.png":{"sha1":"59e949dff6e638e50c0b9459310b2e782ad81986","bytes":168354},"wool-surface.png":{"sha1":"6016b961be09e35c298e52282b93e5c78ee882cf","bytes":146914},"wool_figs.css":{"sha1":"d97f0a7e9c601068d532707b00ce45709a63a719","bytes":7419}}}
+{
+ "build": "2026-12-30T2000",
+ "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
+ "rules": [
+  "كل صورة ترجع لأصلها من السلايد أو الرسمة الأصلية، ومفيش فيلت في صور المحاضرات. مفيش حاجة تنزل في سكشن مش بتاعها. مفيش تكرار.",
+  "الفيلت بيتولّد شفاف، مش بيتولّد على لوح و يتقص بعدين.",
+  "الصور بموديل صور، مش بالكود.",
+  "مفيش أشعة و لا صورة مزيفة. الصورة الحقيقية الضعيفة تفضل زي ما هي.",
+  "الجداول تاخد فيلت التطبيق، المعادلات تتكتب نص مش صورة.",
+  "مفيش تسمية عربية في أي رسمة أو جدول.",
+  "أقل حجم خط 10px.",
+  "مفيش أبيض فاقع في الوضع الليلي."
+ ],
+ "subjects": [
+  {
+   "key": "ct",
+   "name": "Basic CT Radiography",
+   "short": "CT",
+   "titles": [
+    "CT introduction, principles and history",
+    "Digital image processing, reconstruction and system physics",
+    "CT instrumentation and system components",
+    "Helical / spiral CT and multislice CT (MSCT)",
+    "CT Image Quality",
+    "CT Artifacts"
+   ]
+  },
+  {
+   "key": "bio",
+   "name": "Radiobiology",
+   "short": "Radio",
+   "titles": [
+    "Radiobiology basics, the human body and the cell",
+    "Types of ionizing radiation, cellular and molecular effects",
+    "Factors modifying radiation effects and tissue radiosensitivity",
+    "Acute radiation syndrome, early lethal effects and the prodromal syndrome",
+    "Haematopoietic, pulmonary and cutaneous syndromes, and late effects",
+    "Somatic effects: cancer, cataract, and the embryo and fetus"
+   ]
+  },
+  {
+   "key": "np",
+   "name": "Nuclear Medicine Physics",
+   "short": "NM",
+   "titles": [
+    "Introduction to Nuclear Physics",
+    "Types of radioactive decay",
+    "Radiation dose quantities and units",
+    "Mathematics of decay law",
+    "Radionuclide generators",
+    "Production of radioisotopes (cyclotron)",
+    "Nuclear medicine general concepts",
+    "The gamma camera",
+    "SPECT",
+    "Positron Emission Tomography",
+    "Radiation physics and dosimetry (safety)",
+    "Radiation protection"
+   ]
+  },
+  {
+   "key": "photo",
+   "name": "Radiographic Photography",
+   "short": "Photo",
+   "titles": [
+    "Introduction and historical background",
+    "X-ray films",
+    "Intensifying screens",
+    "Cassettes",
+    "Processing chemistry 1",
+    "Processing chemistry 2",
+    "Processing chemistry 3",
+    "Automatic processors 1",
+    "Automatic processors 2",
+    "Radiographic Photography I - Darkroom",
+    "Image artifacts 1",
+    "Image artifacts 2"
+   ]
+  },
+  {
+   "key": "tech",
+   "name": "Radiographic Technique II",
+   "short": "Tech",
+   "titles": [
+    "Introduction and course contents",
+    "X-ray equipment features",
+    "Intraoral radiographs",
+    "Paralleling technique",
+    "Abdomen technique",
+    "Abdomen projections and pathology",
+    "Introduction to image review",
+    "Approach to diagnostic imaging",
+    "Image artifacts",
+    "Chest anatomy",
+    "Chest anatomy and technique",
+    "Chest general review",
+    "Skull anatomy",
+    "Skull positioning 1",
+    "Paranasal sinuses and temporal bones",
+    "Skull positioning 2",
+    "Vertebral column anatomy",
+    "Vertebral column techniques 1",
+    "Vertebral column techniques 2"
+   ]
+  },
+  {
+   "key": "mri",
+   "name": "MRI Physics",
+   "short": "MRI",
+   "titles": [
+    "Introduction to MRI physics",
+    "Magnetic resonance imaging instrumentation",
+    "Pulse sequences mechanisms",
+    "MRI artifact",
+    "MRI principle of image production"
+   ]
+  },
+  {
+   "key": "inst",
+   "name": "MRI Instrumentation",
+   "short": "Inst",
+   "titles": [
+    "Specialized x-ray equipment",
+    "Specialized x-ray equipment 2",
+    "Pulse sequences",
+    "Ultrasound equipment",
+    "Computed tomography components"
+   ]
+  }
+ ],
+ "surfaces": {
+  "file": {
+   "what": "the lecture file the loader fetches",
+   "src": "manifest field",
+   "need": "derived"
+  },
+  "packs": {
+   "what": "figure packs fetched for the lecture",
+   "src": "manifest field",
+   "need": "derived"
+  },
+  "scripts": {
+   "what": "extra figure scripts fetched for it",
+   "src": "manifest field",
+   "need": "derived"
+  },
+  "notes": {
+   "what": "the Notes tab",
+   "src": "the lecture file",
+   "need": "derived"
+  },
+  "picker": {
+   "what": "the picker card and its number",
+   "src": "manifest order",
+   "need": "derived"
+  },
+  "progress": {
+   "what": "the progress store key",
+   "src": "the lecture id",
+   "need": "derived"
+  },
+  "colour": {
+   "what": "subject colour tokens, day and night",
+   "src": "index.html",
+   "need": "must"
+  },
+  "review": {
+   "what": "the review sheet and its points",
+   "src": "review.js SHEETS",
+   "need": "must"
+  },
+  "tricks": {
+   "what": "memory tricks",
+   "src": "sc.js SC_MNE",
+   "need": "must"
+  },
+  "boss": {
+   "what": "boss map wrong options",
+   "src": "bossdef.js",
+   "need": "must"
+  },
+  "tables": {
+   "what": "typeset tables",
+   "src": "tables.js TBLKEYS",
+   "need": "declared"
+  },
+  "captions": {
+   "what": "figure captions",
+   "src": "figcaps.js",
+   "need": "declared"
+  },
+  "pageobj": {
+   "what": "figure page geometry for tools/lint.js",
+   "src": "tools/pageobjects.json",
+   "need": "declared"
+  }
+ },
+ "lectures": [
+  {
+   "id": "ct1",
+   "subj": "ct",
+   "num": 1,
+   "file": "lec/ct-01.js",
+   "title": "CT introduction, principles and history",
+   "secs": 20,
+   "quiz": 11,
+   "recall": 20,
+   "bytes": 73238,
+   "h": "8fca8b",
+   "packs": [
+    "figs_lec_ct1.js"
+   ],
+   "rejected": [
+    "ct1n_02.webp",
+    "ct1n_03.webp",
+    "ct1n_04.webp",
+    "ct1n_05.webp",
+    "ct1n_06.webp",
+    "ct1n_07.webp"
+   ],
+   "scripts": [
+    "figs_gen9.js",
+    "figs_gen4.js"
+   ],
+   "slides": 44,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 2,
+    "review": 27,
+    "tricks": 4,
+    "boss": 11,
+    "tables": 0,
+    "captions": 5,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "ct2",
+   "subj": "ct",
+   "num": 2,
+   "file": "lec/ct-02.js",
+   "title": "Digital image processing, reconstruction and system physics",
+   "secs": 23,
+   "quiz": 12,
+   "recall": 23,
+   "bytes": 79230,
+   "h": "2cddd2",
+   "packs": [
+    "figs_lec_ct2.js"
+   ],
+   "rejected": [
+    "ct2n_01.webp",
+    "ct2n_02.webp",
+    "ct2n_03.webp",
+    "ct2n_04.webp",
+    "ct2n_06.webp"
+   ],
+   "scripts": [
+    "figs_gen9.js",
+    "figs_gen5.js",
+    "figs_gen6.js"
+   ],
+   "slides": 47,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 3,
+    "review": 11,
+    "tricks": 4,
+    "boss": 6,
+    "tables": 0,
+    "captions": 2,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "ct3",
+   "subj": "ct",
+   "num": 3,
+   "file": "lec/ct-03.js",
+   "title": "CT instrumentation and system components",
+   "secs": 23,
+   "quiz": 10,
+   "recall": 23,
+   "bytes": 79604,
+   "h": "9c6a93",
+   "packs": [
+    "figs_lec_ct3.js"
+   ],
+   "rejected": [
+    "ct3n_02.webp",
+    "ct3n_03.webp",
+    "ct3n_04.webp",
+    "ct3n_05.webp",
+    "ct3n_06.webp",
+    "ct3n_07.webp",
+    "ct3n_08.webp"
+   ],
+   "scripts": [
+    "figs_gen9.js",
+    "figs_gen7.js",
+    "figs_gen8.js"
+   ],
+   "slides": 41,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 3,
+    "review": 10,
+    "tricks": 4,
+    "boss": 8,
+    "tables": 0,
+    "captions": 1,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "ct4",
+   "subj": "ct",
+   "num": 4,
+   "file": "lec/ct-04.js",
+   "title": "Helical / spiral CT and multislice CT (MSCT)",
+   "secs": 10,
+   "quiz": 9,
+   "recall": 10,
+   "bytes": 114420,
+   "h": "147da8",
+   "slides": 36,
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 23,
+    "tricks": 4,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "ct5",
+   "subj": "ct",
+   "num": 5,
+   "file": "lec/ct-05.js",
+   "title": "CT Image Quality",
+   "secs": 10,
+   "quiz": 13,
+   "recall": 11,
+   "bytes": 99049,
+   "h": "dfec7c",
+   "packs": [
+    "figs_lec_ct5.js"
+   ],
+   "slides": 34,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 10,
+    "tricks": 4,
+    "boss": 5,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "ct6",
+   "subj": "ct",
+   "num": 6,
+   "file": "lec/ct-06.js",
+   "title": "CT Artifacts",
+   "secs": 17,
+   "quiz": 12,
+   "recall": 17,
+   "bytes": 80120,
+   "h": "94dfe2",
+   "packs": [],
+   "slides": 41,
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 4,
+    "boss": 8,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   },
+   "scripts": [
+    "figs_restore_ct6_bio6.js"
+   ]
+  },
+  {
+   "id": "bio1",
+   "subj": "bio",
+   "num": 1,
+   "file": "lec/bio-01.js",
+   "title": "Radiobiology basics, the human body and the cell",
+   "secs": 16,
+   "quiz": 15,
+   "recall": 16,
+   "bytes": 76467,
+   "h": "20c0f3",
+   "rejected": [
+    "bio1g_cycle.webp",
+    "bio1g_mitosis.webp",
+    "bio1n_01.webp",
+    "bio1n_02.webp",
+    "bio1n_03.webp",
+    "bio1n_04.webp",
+    "bio1n_05.webp",
+    "bio1n_06.webp"
+   ],
+   "scripts": [
+    "figs_gen1.js",
+    "figs_gen2.js",
+    "figs_gen3.js"
+   ],
+   "slides": 30,
+   "packs": [
+    "figs_lec_bio1.js",
+    "figs_orig_bio1.js"
+   ],
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 3,
+    "review": 11,
+    "tricks": 4,
+    "boss": 6,
+    "tables": 0,
+    "captions": 6,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "bio2",
+   "subj": "bio",
+   "num": 2,
+   "file": "lec/bio-02.js",
+   "title": "Types of ionizing radiation, cellular and molecular effects",
+   "secs": 7,
+   "quiz": 16,
+   "recall": 8,
+   "bytes": 74283,
+   "h": "6a3ffe",
+   "rejected": [],
+   "scripts": [
+    "figs_gen10.js"
+   ],
+   "slides": 32,
+   "packs": [
+    "figs_gen10.js"
+   ],
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 1,
+    "review": 12,
+    "tricks": 4,
+    "boss": 7,
+    "tables": 0,
+    "captions": 6,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "bio3",
+   "subj": "bio",
+   "num": 3,
+   "file": "lec/bio-03.js",
+   "title": "Factors modifying radiation effects and tissue radiosensitivity",
+   "secs": 8,
+   "quiz": 15,
+   "recall": 8,
+   "bytes": 80966,
+   "h": "c26804",
+   "packs": [
+    "figs_lec_bio3.js",
+    "figs_lec_shared.js"
+   ],
+   "rejected": [
+    "bio3n_04.webp",
+    "bio3n_05.webp",
+    "bio3n_07.webp",
+    "bio3n_08.webp"
+   ],
+   "scripts": [
+    "figs_gen11.js"
+   ],
+   "slides": 29,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 1,
+    "review": 13,
+    "tricks": 4,
+    "boss": 5,
+    "tables": 4,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "bio4",
+   "subj": "bio",
+   "num": 4,
+   "file": "lec/bio-04.js",
+   "title": "Acute radiation syndrome, early lethal effects and the prodromal syndrome",
+   "secs": 15,
+   "quiz": 15,
+   "recall": 15,
+   "bytes": 75309,
+   "h": "e45742",
+   "packs": [
+    "figs_lec_bio4.js"
+   ],
+   "slides": 29,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 4,
+    "boss": 4,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "bio5",
+   "subj": "bio",
+   "num": 5,
+   "file": "lec/bio-05.js",
+   "title": "Haematopoietic, pulmonary and cutaneous syndromes, and late effects",
+   "secs": 12,
+   "quiz": 14,
+   "recall": 12,
+   "bytes": 84949,
+   "h": "c30b12",
+   "packs": [
+    "figs_lec_bio5.js"
+   ],
+   "slides": 28,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 4,
+    "boss": 13,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "bio6",
+   "subj": "bio",
+   "num": 6,
+   "file": "lec/bio-06.js",
+   "title": "Somatic effects: cancer, cataract, and the embryo and fetus",
+   "secs": 14,
+   "quiz": 12,
+   "recall": 14,
+   "bytes": 70438,
+   "h": "71f987",
+   "packs": [],
+   "slides": 34,
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 4,
+    "boss": 8,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   },
+   "scripts": [
+    "figs_restore_ct6_bio6.js"
+   ]
+  },
+  {
+   "id": "np1",
+   "subj": "np",
+   "num": 1,
+   "file": "lec/np-01.js",
+   "title": "Introduction to Nuclear Physics",
+   "secs": 12,
+   "quiz": 8,
+   "recall": 13,
+   "bytes": 94513,
+   "h": "697a26",
+   "packs": [
+    "figs_lec_np1.js",
+    "figs_lec_shared.js"
+   ],
+   "rejected": [
+    "np1g_decay.webp"
+   ],
+   "slides": 22,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 12,
+    "tricks": 3,
+    "boss": 13,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "np2",
+   "subj": "np",
+   "num": 2,
+   "file": "lec/np-02.js",
+   "title": "Types of radioactive decay",
+   "secs": 15,
+   "quiz": 9,
+   "recall": 18,
+   "bytes": 105262,
+   "h": "d6aa44",
+   "packs": [
+    "figs_lec_np2.js"
+   ],
+   "slides": 34,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 9,
+    "tricks": 4,
+    "boss": 12,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "np3",
+   "subj": "np",
+   "num": 3,
+   "file": "lec/np-03.js",
+   "title": "Radiation dose quantities and units",
+   "secs": 17,
+   "quiz": 8,
+   "recall": 18,
+   "bytes": 175457,
+   "h": "fd42f4",
+   "packs": [
+    "figs_lec_shared.js",
+    "figs_lec_np3.js"
+   ],
+   "rejected": [
+    "np3g_ladder.webp"
+   ],
+   "slides": 21,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 10,
+    "tricks": 4,
+    "boss": 14,
+    "tables": 1,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "np4",
+   "subj": "np",
+   "num": 4,
+   "file": "lec/np-04.js",
+   "title": "Mathematics of decay law",
+   "secs": 7,
+   "quiz": 8,
+   "recall": 12,
+   "bytes": 69348,
+   "h": "d89293",
+   "packs": [
+    "figs_lec_np4.js"
+   ],
+   "slides": 12,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 8,
+    "tricks": 3,
+    "boss": 10,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "np5",
+   "subj": "np",
+   "num": 5,
+   "file": "lec/np-05.js",
+   "title": "Radionuclide generators",
+   "secs": 11,
+   "quiz": 8,
+   "recall": 16,
+   "bytes": 72362,
+   "h": "869cb3",
+   "packs": [
+    "figs_lec_shared.js",
+    "figs_lec_np5.js"
+   ],
+   "slides": 19,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 9,
+    "tricks": 3,
+    "boss": 12,
+    "tables": 1,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "np6",
+   "subj": "np",
+   "num": 6,
+   "file": "lec/np-06.js",
+   "title": "Production of radioisotopes (cyclotron)",
+   "secs": 7,
+   "quiz": 8,
+   "recall": 11,
+   "bytes": 59068,
+   "h": "d44347",
+   "packs": [
+    "figs_lec_np6.js"
+   ],
+   "slides": 15,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 9,
+    "tricks": 3,
+    "boss": 11,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "np7",
+   "subj": "np",
+   "num": 7,
+   "file": "lec/np-07.js",
+   "title": "Nuclear medicine general concepts",
+   "secs": 19,
+   "quiz": 10,
+   "recall": 21,
+   "bytes": 97514,
+   "h": "3321e0",
+   "packs": [
+    "figs_lec_np7.js",
+    "figs_lec_np7_2.js"
+   ],
+   "rejected": [
+    "np7g_dualhead.webp",
+    "np7g_hybrid.webp",
+    "np7g_imaging.webp",
+    "np7g_injection.webp",
+    "np7g_marking.webp",
+    "np7g_positioning.webp"
+   ],
+   "slides": 34,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 3,
+    "boss": 11,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "np8",
+   "subj": "np",
+   "num": 8,
+   "file": "lec/np-08.js",
+   "title": "The gamma camera",
+   "secs": 12,
+   "quiz": 8,
+   "recall": 15,
+   "bytes": 66873,
+   "h": "1eef82",
+   "packs": [
+    "figs_lec_np8.js"
+   ],
+   "rejected": [
+    "np8g_panels.webp"
+   ],
+   "slides": 18,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 8,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "np9",
+   "subj": "np",
+   "num": 9,
+   "file": "lec/np-09.js",
+   "title": "SPECT",
+   "secs": 17,
+   "quiz": 8,
+   "recall": 20,
+   "bytes": 64782,
+   "h": "fbb5e2",
+   "packs": [
+    "figs_lec_np9.js"
+   ],
+   "rejected": [
+    "np9g_brainscan.webp",
+    "np9g_console.webp",
+    "np9g_gantry.webp"
+   ],
+   "slides": 18,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 3,
+    "boss": 5,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "np10",
+   "subj": "np",
+   "num": 10,
+   "file": "lec/np-10.js",
+   "title": "Positron Emission Tomography",
+   "secs": 8,
+   "quiz": 8,
+   "recall": 12,
+   "bytes": 301587,
+   "h": "9d07ea",
+   "packs": [
+    "figs_lec_np10.js"
+   ],
+   "rejected": [
+    "np10g_room.webp"
+   ],
+   "slides": 11,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 12,
+    "tricks": 3,
+    "boss": 6,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "np11",
+   "subj": "np",
+   "num": 11,
+   "file": "lec/np-11.js",
+   "title": "Radiation physics and dosimetry (safety)",
+   "secs": 6,
+   "quiz": 8,
+   "recall": 12,
+   "bytes": 40560,
+   "h": "04a956",
+   "packs": [
+    "figs_lec_shared.js"
+   ],
+   "slides": 16,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 9,
+    "tricks": 3,
+    "boss": 5,
+    "tables": 1,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "np12",
+   "subj": "np",
+   "num": 12,
+   "file": "lec/np-12.js",
+   "title": "Radiation protection",
+   "secs": 21,
+   "quiz": 8,
+   "recall": 22,
+   "bytes": 84443,
+   "h": "757e9e",
+   "packs": [
+    "figs_lec_np12.js",
+    "figs_lec_np12_2.js"
+   ],
+   "rejected": [
+    "np12g_bench.webp",
+    "np12g_pig.webp"
+   ],
+   "slides": 27,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 17,
+    "tricks": 3,
+    "boss": 8,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "photo1",
+   "subj": "photo",
+   "num": 1,
+   "file": "lec/photo-01.js",
+   "title": "Introduction and historical background",
+   "secs": 9,
+   "quiz": 13,
+   "recall": 11,
+   "bytes": 73094,
+   "h": "53a2f9",
+   "packs": [
+    "figs_lec_photo1.js",
+    "figs_lec_photo1_2.js"
+   ],
+   "slides": 24,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 3,
+    "boss": 10,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "photo2",
+   "subj": "photo",
+   "num": 2,
+   "file": "lec/photo-02.js",
+   "title": "X-ray films",
+   "secs": 14,
+   "quiz": 16,
+   "recall": 14,
+   "bytes": 103367,
+   "h": "4bd075",
+   "packs": [
+    "figs_lec_photo2.js",
+    "figs_lec_photo2_2.js"
+   ],
+   "slides": 30,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 3,
+    "boss": 10,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "photo3",
+   "subj": "photo",
+   "num": 3,
+   "file": "lec/photo-03.js",
+   "title": "Intensifying screens",
+   "secs": 15,
+   "quiz": 25,
+   "recall": 16,
+   "bytes": 100131,
+   "h": "7c5559",
+   "packs": [
+    "figs_lec_photo3.js"
+   ],
+   "slides": 55,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 19,
+    "tricks": 4,
+    "boss": 9,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "photo4",
+   "subj": "photo",
+   "num": 4,
+   "file": "lec/photo-04.js",
+   "title": "Cassettes",
+   "secs": 11,
+   "quiz": 19,
+   "recall": 13,
+   "bytes": 81724,
+   "h": "0f0248",
+   "packs": [
+    "figs_lec_photo4.js",
+    "figs_lec_photo4_2.js",
+    "figs_lec_photo4_3.js"
+   ],
+   "slides": 36,
+   "surfaces": {
+    "file": 1,
+    "packs": 3,
+    "scripts": 0,
+    "review": 15,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "photo5",
+   "subj": "photo",
+   "num": 5,
+   "file": "lec/photo-05.js",
+   "title": "Processing chemistry 1",
+   "secs": 10,
+   "quiz": 13,
+   "recall": 11,
+   "bytes": 79842,
+   "h": "bb0c39",
+   "packs": [
+    "figs_lec_photo5.js"
+   ],
+   "slides": 26,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 10,
+    "tricks": 3,
+    "boss": 4,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "photo6",
+   "subj": "photo",
+   "num": 6,
+   "file": "lec/photo-06.js",
+   "title": "Processing chemistry 2",
+   "secs": 11,
+   "quiz": 16,
+   "recall": 13,
+   "bytes": 77098,
+   "h": "2db9f1",
+   "packs": [
+    "figs_lec_photo6.js"
+   ],
+   "slides": 31,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 15,
+    "tricks": 3,
+    "boss": 6,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "photo7",
+   "subj": "photo",
+   "num": 7,
+   "file": "lec/photo-07.js",
+   "title": "Processing chemistry 3",
+   "secs": 13,
+   "quiz": 16,
+   "recall": 14,
+   "bytes": 77835,
+   "h": "87f2d1",
+   "packs": [
+    "figs_lec_photo7.js",
+    "figs_lec_photo7_2.js"
+   ],
+   "slides": 31,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 16,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "photo8",
+   "subj": "photo",
+   "num": 8,
+   "file": "lec/photo-08.js",
+   "title": "Automatic processors 1",
+   "secs": 11,
+   "quiz": 11,
+   "recall": 13,
+   "bytes": 57867,
+   "h": "b3cdea",
+   "packs": [
+    "figs_lec_photo8.js"
+   ],
+   "slides": 11,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 3,
+    "boss": 2,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "photo9",
+   "subj": "photo",
+   "num": 9,
+   "file": "lec/photo-09.js",
+   "title": "Automatic processors 2",
+   "secs": 6,
+   "quiz": 11,
+   "recall": 10,
+   "bytes": 89179,
+   "h": "9e89ee",
+   "packs": [
+    "figs_lec_photo9.js"
+   ],
+   "slides": 22,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 10,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "photo10",
+   "subj": "photo",
+   "num": 10,
+   "file": "lec/photo-10.js",
+   "title": "Radiographic Photography I - Darkroom",
+   "secs": 17,
+   "quiz": 25,
+   "recall": 17,
+   "bytes": 123069,
+   "h": "4a2066",
+   "packs": [
+    "figs_lec_photo10.js"
+   ],
+   "slides": 63,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 18,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "photo11",
+   "subj": "photo",
+   "num": 11,
+   "file": "lec/photo-11.js",
+   "title": "Image artifacts 1",
+   "secs": 11,
+   "quiz": 13,
+   "recall": 12,
+   "bytes": 51213,
+   "h": "93325e",
+   "packs": [
+    "figs_lec_photo11.js",
+    "figs_lec_photo11_2.js",
+    "figs_lec_photo11_3.js",
+    "figs_lec_photo11_4.js"
+   ],
+   "slides": 25,
+   "surfaces": {
+    "file": 1,
+    "packs": 4,
+    "scripts": 0,
+    "review": 10,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "photo12",
+   "subj": "photo",
+   "num": 12,
+   "file": "lec/photo-12.js",
+   "title": "Image artifacts 2",
+   "secs": 18,
+   "quiz": 26,
+   "recall": 19,
+   "bytes": 126899,
+   "h": "342f95",
+   "packs": [
+    "figs_lec_photo12.js",
+    "figs_lec_photo12_2.js",
+    "figs_lec_photo12_3.js"
+   ],
+   "slides": 43,
+   "surfaces": {
+    "file": 1,
+    "packs": 3,
+    "scripts": 0,
+    "review": 19,
+    "tricks": 3,
+    "boss": 4,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech1",
+   "subj": "tech",
+   "num": 1,
+   "file": "lec/tech-01.js",
+   "title": "Introduction and course contents",
+   "secs": 6,
+   "quiz": 15,
+   "recall": 8,
+   "bytes": 43682,
+   "h": "684dde",
+   "packs": [
+    "figs_lec_tech1.js"
+   ],
+   "slides": 22,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 3,
+    "boss": 12,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech2",
+   "subj": "tech",
+   "num": 2,
+   "file": "lec/tech-02.js",
+   "title": "X-ray equipment features",
+   "secs": 4,
+   "quiz": 16,
+   "recall": 9,
+   "bytes": 51881,
+   "h": "6e6b14",
+   "packs": [
+    "figs_lec_tech2.js"
+   ],
+   "slides": 29,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 3,
+    "boss": 11,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech3",
+   "subj": "tech",
+   "num": 3,
+   "file": "lec/tech-03.js",
+   "title": "Intraoral radiographs",
+   "secs": 4,
+   "quiz": 17,
+   "recall": 8,
+   "bytes": 62162,
+   "h": "3c7c07",
+   "packs": [
+    "figs_lec_tech3.js"
+   ],
+   "slides": 31,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 3,
+    "boss": 6,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech4",
+   "subj": "tech",
+   "num": 4,
+   "file": "lec/tech-04.js",
+   "title": "Paralleling technique",
+   "secs": 8,
+   "quiz": 20,
+   "recall": 9,
+   "bytes": 175568,
+   "h": "c81aca",
+   "packs": [
+    "figs_lec_tech4.js",
+    "figs_lec_tech4_2.js"
+   ],
+   "slides": 37,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 3,
+    "boss": 5,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech5",
+   "subj": "tech",
+   "num": 5,
+   "file": "lec/tech-05.js",
+   "title": "Abdomen technique",
+   "secs": 7,
+   "quiz": 18,
+   "recall": 10,
+   "bytes": 79623,
+   "h": "8bde68",
+   "packs": [
+    "figs_lec_tech5.js"
+   ],
+   "slides": 34,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 3,
+    "boss": 7,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech6",
+   "subj": "tech",
+   "num": 6,
+   "file": "lec/tech-06.js",
+   "title": "Abdomen projections and pathology",
+   "secs": 7,
+   "quiz": 14,
+   "recall": 10,
+   "bytes": 55622,
+   "h": "58df73",
+   "packs": [
+    "figs_lec_tech6.js"
+   ],
+   "slides": 26,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 16,
+    "tricks": 3,
+    "boss": 6,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech7",
+   "subj": "tech",
+   "num": 7,
+   "file": "lec/tech-07.js",
+   "title": "Introduction to image review",
+   "secs": 4,
+   "quiz": 10,
+   "recall": 9,
+   "bytes": 188527,
+   "h": "f94337",
+   "slides": 11,
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 8,
+    "tricks": 3,
+    "boss": 4,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech8",
+   "subj": "tech",
+   "num": 8,
+   "file": "lec/tech-08.js",
+   "title": "Approach to diagnostic imaging",
+   "secs": 4,
+   "quiz": 10,
+   "recall": 9,
+   "bytes": 42420,
+   "h": "96c2b4",
+   "packs": [
+    "figs_lec_tech8.js"
+   ],
+   "slides": 17,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 7,
+    "tricks": 3,
+    "boss": 7,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech9",
+   "subj": "tech",
+   "num": 9,
+   "file": "lec/tech-09.js",
+   "title": "Image artifacts",
+   "secs": 6,
+   "quiz": 20,
+   "recall": 10,
+   "bytes": 68024,
+   "h": "b95c31",
+   "packs": [
+    "figs_lec_tech9.js",
+    "figs_lec_tech9_2.js",
+    "figs_lec_tech9_3.js"
+   ],
+   "slides": 38,
+   "surfaces": {
+    "file": 1,
+    "packs": 3,
+    "scripts": 0,
+    "review": 18,
+    "tricks": 2,
+    "boss": 8,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech10",
+   "subj": "tech",
+   "num": 10,
+   "file": "lec/tech-10.js",
+   "title": "Chest anatomy",
+   "secs": 17,
+   "quiz": 23,
+   "recall": 23,
+   "bytes": 119270,
+   "h": "f08e31",
+   "packs": [
+    "figs_lec_tech10.js",
+    "figs_lec_tech10_2.js"
+   ],
+   "slides": 43,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 15,
+    "tricks": 4,
+    "boss": 7,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech11",
+   "subj": "tech",
+   "num": 11,
+   "file": "lec/tech-11.js",
+   "title": "Chest anatomy and technique",
+   "secs": 9,
+   "quiz": 15,
+   "recall": 17,
+   "bytes": 102853,
+   "h": "9ee63b",
+   "packs": [
+    "figs_lec_tech11.js",
+    "figs_lec_tech11_2.js"
+   ],
+   "slides": 25,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 13,
+    "tricks": 3,
+    "boss": 7,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech12",
+   "subj": "tech",
+   "num": 12,
+   "file": "lec/tech-12.js",
+   "title": "Chest general review",
+   "secs": 16,
+   "quiz": 15,
+   "recall": 17,
+   "bytes": 73182,
+   "h": "0fba22",
+   "packs": [
+    "figs_lec_tech12.js"
+   ],
+   "slides": 28,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 15,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech13",
+   "subj": "tech",
+   "num": 13,
+   "file": "lec/tech-13.js",
+   "title": "Skull anatomy",
+   "secs": 26,
+   "quiz": 21,
+   "recall": 26,
+   "bytes": 147881,
+   "h": "1af5c5",
+   "packs": [
+    "figs_lec_tech13.js",
+    "figs_lec_tech13_2.js",
+    "figs_lec_tech13_3.js"
+   ],
+   "slides": 40,
+   "surfaces": {
+    "file": 1,
+    "packs": 3,
+    "scripts": 0,
+    "review": 14,
+    "tricks": 4,
+    "boss": 6,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech14",
+   "subj": "tech",
+   "num": 14,
+   "file": "lec/tech-14.js",
+   "title": "Skull positioning 1",
+   "secs": 52,
+   "quiz": 24,
+   "recall": 53,
+   "bytes": 154222,
+   "h": "5d0d32",
+   "packs": [
+    "figs_lec_tech14.js",
+    "figs_lec_tech14_2.js"
+   ],
+   "slides": 44,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 21,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech15",
+   "subj": "tech",
+   "num": 15,
+   "file": "lec/tech-15.js",
+   "title": "Paranasal sinuses and temporal bones",
+   "secs": 5,
+   "quiz": 10,
+   "recall": 9,
+   "bytes": 50924,
+   "h": "dcea5e",
+   "packs": [
+    "figs_lec_tech15.js"
+   ],
+   "slides": 13,
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 10,
+    "tricks": 3,
+    "boss": 4,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech16",
+   "subj": "tech",
+   "num": 16,
+   "file": "lec/tech-16.js",
+   "title": "Skull positioning 2",
+   "secs": 5,
+   "quiz": 18,
+   "recall": 9,
+   "bytes": 134795,
+   "h": "1581eb",
+   "packs": [
+    "figs_lec_tech16.js",
+    "figs_lec_tech16_2.js"
+   ],
+   "slides": 33,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 12,
+    "tricks": 3,
+    "boss": 4,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech17",
+   "subj": "tech",
+   "num": 17,
+   "file": "lec/tech-17.js",
+   "title": "Vertebral column anatomy",
+   "secs": 5,
+   "quiz": 13,
+   "recall": 9,
+   "bytes": 109125,
+   "h": "afaed5",
+   "packs": [
+    "figs_lec_tech17.js",
+    "figs_lec_tech17_2.js"
+   ],
+   "slides": 23,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 10,
+    "tricks": 4,
+    "boss": 1,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech18",
+   "subj": "tech",
+   "num": 18,
+   "file": "lec/tech-18.js",
+   "title": "Vertebral column techniques 1",
+   "secs": 9,
+   "quiz": 19,
+   "recall": 9,
+   "bytes": 96270,
+   "h": "37269e",
+   "packs": [
+    "figs_lec_tech18.js",
+    "figs_lec_tech18_2.js"
+   ],
+   "slides": 35,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 14,
+    "tricks": 3,
+    "boss": 0,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "tech19",
+   "subj": "tech",
+   "num": 19,
+   "file": "lec/tech-19.js",
+   "title": "Vertebral column techniques 2",
+   "secs": 12,
+   "quiz": 23,
+   "recall": 12,
+   "bytes": 90470,
+   "h": "e7f9c6",
+   "packs": [
+    "figs_lec_tech19.js",
+    "figs_lec_tech19_2.js"
+   ],
+   "slides": 44,
+   "surfaces": {
+    "file": 1,
+    "packs": 2,
+    "scripts": 0,
+    "review": 20,
+    "tricks": 3,
+    "boss": 3,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "mri1",
+   "subj": "mri",
+   "num": 1,
+   "file": "lec/mri-01.js",
+   "title": "Introduction to MRI physics",
+   "secs": 4,
+   "quiz": 10,
+   "recall": 8,
+   "bytes": 39400,
+   "h": "dec370",
+   "rejected": [
+    "mri1g_align.webp",
+    "mri1g_precess.webp",
+    "mri1g_water.webp"
+   ],
+   "slides": 14,
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 10,
+    "tricks": 4,
+    "boss": 2,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 1,
+    "colour": 1
+   }
+  },
+  {
+   "id": "mri2",
+   "subj": "mri",
+   "num": 2,
+   "file": "lec/mri-02.js",
+   "title": "Magnetic resonance imaging instrumentation",
+   "secs": 9,
+   "quiz": 10,
+   "recall": 13,
+   "bytes": 47217,
+   "h": "ae173b",
+   "packs": [],
+   "slides": 29,
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 9,
+    "tricks": 4,
+    "boss": 7,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
+  },
+  {
+   "id": "inst1",
+   "subj": "inst",
+   "num": 1,
+   "file": "lec/inst-01.js",
+   "title": "Specialized x-ray equipment",
+   "slides": 26,
+   "secs": 11,
+   "quiz": 10,
+   "recall": 13,
+   "bytes": 35934,
+   "h": "5dab45",
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 4,
+    "boss": 7,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
+  },
+  {
+   "id": "inst2",
+   "subj": "inst",
+   "num": 2,
+   "file": "lec/inst-02.js",
+   "title": "Specialized x-ray equipment 2",
+   "slides": 44,
+   "secs": 19,
+   "quiz": 10,
+   "recall": 20,
+   "bytes": 55444,
+   "h": "ab62cc",
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 19,
+    "tricks": 4,
+    "boss": 8,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
+  },
+  {
+   "id": "inst3",
+   "subj": "inst",
+   "num": 3,
+   "file": "lec/inst-03.js",
+   "title": "Pulse sequences",
+   "slides": 26,
+   "secs": 7,
+   "quiz": 10,
+   "recall": 17,
+   "bytes": 61358,
+   "h": "48f69c",
+   "packs": [
+    "figs_lec_inst3.js"
+   ],
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 8,
+    "tricks": 4,
+    "boss": 13,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
+  },
+  {
+   "id": "inst4",
+   "subj": "inst",
+   "num": 4,
+   "file": "lec/inst-04.js",
+   "title": "Ultrasound equipment",
+   "slides": 20,
+   "secs": 8,
+   "quiz": 10,
+   "recall": 13,
+   "bytes": 36319,
+   "h": "c85d05",
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 8,
+    "tricks": 4,
+    "boss": 15,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
+  },
+  {
+   "id": "inst5",
+   "subj": "inst",
+   "num": 5,
+   "file": "lec/inst-05.js",
+   "title": "Computed tomography components",
+   "slides": 53,
+   "secs": 20,
+   "quiz": 10,
+   "recall": 20,
+   "bytes": 64961,
+   "h": "06ae5e",
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 20,
+    "tricks": 4,
+    "boss": 2,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
+  },
+  {
+   "id": "mri3",
+   "subj": "mri",
+   "num": 3,
+   "file": "lec/mri-03.js",
+   "title": "Pulse sequences mechanisms",
+   "slides": 26,
+   "secs": 7,
+   "quiz": 10,
+   "recall": 17,
+   "bytes": 67987,
+   "h": "576ce6",
+   "packs": [
+    "figs_lec_mri3.js"
+   ],
+   "surfaces": {
+    "file": 1,
+    "packs": 1,
+    "scripts": 0,
+    "review": 8,
+    "tricks": 4,
+    "boss": 13,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
+  },
+  {
+   "id": "mri4",
+   "subj": "mri",
+   "num": 4,
+   "file": "lec/mri-04.js",
+   "title": "MRI artifact",
+   "slides": 31,
+   "secs": 11,
+   "quiz": 10,
+   "recall": 13,
+   "bytes": 38325,
+   "h": "14c70d",
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 4,
+    "boss": 11,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
+  },
+  {
+   "id": "mri5",
+   "subj": "mri",
+   "num": 5,
+   "file": "lec/mri-05.js",
+   "title": "MRI principle of image production",
+   "slides": 29,
+   "secs": 11,
+   "quiz": 10,
+   "recall": 13,
+   "bytes": 38717,
+   "h": "d93475",
+   "packs": [],
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 11,
+    "tricks": 4,
+    "boss": 12,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
+  }
+ ]
+}
