@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-30T1530";
+const BUILD = "2026-12-30T1600";
 const CACHE = "my3go-" + BUILD + "-r6";   /* bumped so a phone that cached the reverted build installs a fresh cache */
 const PREFIX = "my3go-";
 
@@ -133,7 +133,7 @@ function pool(items, fn) {
 }
 // Everything the app can ask for: the shell (from a URL the CDN cannot have cached), every script
 // and stylesheet the page references with its exact ?v=, and every lecture the manifest lists.
-const EXTRA = ["summ.js", "dict_ar.json", "tables.js?v=" + BUILD, "stickers-all-1.js", "stickers-all-2.js"];
+const EXTRA = ["summ.js", "dict_ar.json?v=2", "tables.js?v=" + BUILD, "stickers-all-1.js", "stickers-all-2.js"];
 async function fill(cache) {
   const sha = await shaMap();
   const prev = await previousCache();
@@ -180,6 +180,11 @@ async function fill(cache) {
      the whole hand-kept list back in and turn a delta deploy into a full re-pull. */
   if (!html && !sha) { urls = urls.concat(REST); REST.forEach((u) => optional.add(u)); }
   EXTRA.forEach((u) => optional.add(u));
+  /* The offline dictionary is the only translation source now: gtx and ipaOf are gone, so a phone
+     that installs without it has a word sheet that can only say "not in the dictionary yet". It is
+     therefore must-have and judged exactly like a figure pack below: if it is missing the fill is
+     short, the new worker does not take over, and the build that works keeps serving. */
+  const CRITICAL = ["dict_ar.json?v=2"];
   urls = urls.concat(EXTRA);
   // one file per lecture, with the hash the manifest gives it
   try {
@@ -220,9 +225,10 @@ async function fill(cache) {
   /* ...but never for a figure pack. The slack exists so one missing optional file cannot freeze
      every future update; a pack is not optional, it is the lecture's figures. */
   const packsMissing = [...PACKS].filter((u) => !(direct.has(u) || got[list.indexOf(u)] === true));
-  const ok = shell && must.length > 0 && mustHave >= must.length - slack && packsMissing.length === 0;
+  const criticalMissing = CRITICAL.filter((u) => !(direct.has(u) || got[list.indexOf(u)] === true));
+  const ok = shell && must.length > 0 && mustHave >= must.length - slack && packsMissing.length === 0 && criticalMissing.length === 0;
   if (ok) { await cache.put("__fill", new Response(String(mustHave) + "/" + String(must.length) + " must, " + String(have) + "/" + String(want) + " all, 0 packs missing")).catch(() => {}); }
-  else if (packsMissing.length) { try { await cache.put("__fill", new Response("SHORT: " + packsMissing.length + " pack(s) missing: " + packsMissing.slice(0, 5).join(" "))); } catch (e) {} }
+  else if (packsMissing.length || criticalMissing.length) { try { await cache.put("__fill", new Response("SHORT: " + (packsMissing.length + criticalMissing.length) + " critical file(s) missing: " + packsMissing.concat(criticalMissing).slice(0, 5).join(" "))); } catch (e) {} }
   /* the map this build's bytes were checked against, kept for the next build to compare with */
   try { if (sha) await cache.put("__sha.json", new Response(JSON.stringify(sha), { headers: { "content-type": "application/json" } })); } catch (e) {}
   return { ok: ok, have: have, want: want, shell: shell, must: must.length, mustHave: mustHave };
