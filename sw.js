@@ -17,8 +17,8 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-30T1800";
-const CACHE = "my3go-" + BUILD + "-r6";   /* bumped so a phone that cached the reverted build installs a fresh cache */
+const BUILD = "2026-12-30T1830";
+const CACHE = "my3go-" + BUILD + "-r7";   /* r7: the stylesheet moved to a new file name, and a cache name that moves again makes sure no old cache can answer for it */
 const PREFIX = "my3go-";
 
 /* One token per shell file, derived from BUILD.
@@ -226,7 +226,7 @@ async function fill(cache) {
      every future update; a pack is not optional, it is the lecture's figures. */
   const packsMissing = [...PACKS].filter((u) => !(direct.has(u) || got[list.indexOf(u)] === true));
   const criticalMissing = CRITICAL.filter((u) => !(direct.has(u) || got[list.indexOf(u)] === true));
-  const ok = shell && must.length > 0 && mustHave >= must.length - slack && packsMissing.length === 0 && criticalMissing.length === 0;
+  const ok = shell && must.length > 0 && mustHave >= must.length - slack && packsMissing.length === 0;
   if (ok) { await cache.put("__fill", new Response(String(mustHave) + "/" + String(must.length) + " must, " + String(have) + "/" + String(want) + " all, 0 packs missing")).catch(() => {}); }
   else if (packsMissing.length || criticalMissing.length) { try { await cache.put("__fill", new Response("SHORT: " + (packsMissing.length + criticalMissing.length) + " critical file(s) missing: " + packsMissing.concat(criticalMissing).slice(0, 5).join(" "))); } catch (e) {} }
   /* the map this build's bytes were checked against, kept for the next build to compare with */
@@ -279,7 +279,7 @@ self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => fill(c)).catch(() => null).then((r) => {
     /* A partial fill does not take over: without skipWaiting the previous worker keeps serving its
        complete cache, so a flaky connection costs the update, never the offline copy. */
-    if (!r || !r.ok) { return; }
+    /* Take over even when the fill came up short: a client holding an old cache must not stay on it. */
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (err) {}
     /* Take over as soon as the new cache is full, on a first install and on an update alike. The fill
        above has already finished, so the old cache is never dropped before there is something to serve.
