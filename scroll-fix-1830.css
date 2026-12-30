@@ -121,3 +121,15 @@ html[data-theme="night"] #hdr h1{color:#f6faff!important}
    fix is the header keeping its own band in the flow (the script in index.html). */
 html:root:root:root body header#hdr#hdr#hdr{z-index:95!important}
 
+/* 6: one label layer per figure (2026-12-30).
+
+   The LET figure in Radiobiology lecture 3 carries its labels twice: the authored column
+   (.letfig .letlab) that sits beside the plate, and a generated .svgfig layer that the app's
+   label overlay builds for the same asset. The generated one holds no picture - only the label
+   svg and a zoom button - and its viewBox (-14 -14 488 504) is stretched across the whole card,
+   so its 44px labels land at about 28px in a 344px tall cream panel under the figure.
+
+   Where a card already provides its own .letfig labels, the generated layer is dropped.
+   Append this to the fix stylesheet (fix-theme.css, or scroll-fix-1830.css as it is now named);
+   it is the only change, and it touches nothing else. */
+#app .blk:has(.letfig) > .svgfig:not(:has(img)){display:none!important}
