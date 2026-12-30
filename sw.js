@@ -17,7 +17,7 @@
    fills a new cache and reloads the page once when it takes control.
 
    Bump BUILD on every deploy. */
-const BUILD = "2026-12-30T1900";
+const BUILD = "2026-12-30T1930";
 const CACHE = "my3go-" + BUILD + "-r7";   /* r7: the stylesheet moved to a new file name, and a cache name that moves again makes sure no old cache can answer for it */
 const PREFIX = "my3go-";
 
@@ -41,6 +41,7 @@ const SHELL = {
   stickers1: V("stickers-all-1.js"),
   stickers2: V("stickers-all-2.js"),
   figcaps: V("figcaps.js"),
+  search: V("search.js"),
   appextras: V("appextras.js"),
   lbloverlay: V("lbloverlay.js"),
   planfix: V("planfix.js"),
@@ -56,7 +57,7 @@ const SHELL = {
 const CORE = ["./", "index.html", "notify.js?v=1", "avatar-default.jpg", "access.js?v=2", "bossdef.js?v=1", "lec/manifest.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"];
 const REST = ["./", "index.html", "manifest.webmanifest", SHELL.figs, SHELL.sc, SHELL.gate,
   SHELL.stickers, SHELL.stickers1, SHELL.stickers2, SHELL.extra, SHELL.planfix, SHELL.notes,
-  SHELL.appextras, SHELL.lbloverlay, SHELL.figcaps, SHELL.exportProgress, SHELL.tables, SHELL.tapfig,
+  SHELL.appextras, SHELL.lbloverlay, SHELL.figcaps, SHELL.search, SHELL.exportProgress, SHELL.tables, SHELL.tapfig,
   SHELL.tap, "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "icon-quiz-192.png"].filter(a => !CORE.includes(a));
 // Cache each file on its own. addAll() is all-or-nothing: one failed fetch (a phone on a
 // flaky connection, a 26 MB app) killed the whole install and the new worker never activated,
