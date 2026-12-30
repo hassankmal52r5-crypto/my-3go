@@ -119,6 +119,10 @@
   "v": "4",
   "sha256": "38098283337f75dbea6fffd57f170973cb3e8396313bd13166533eb2e63be01b"
  },
+ "search.js": {
+  "v": "1",
+  "sha256": "26bbe6f1d3d3d8823128de1a8f773ea0e011f5e286a5dbe0815d32838fd77e2d"
+ },
  "stickers.js": {
   "v": "1",
   "sha256": "7c3cb4d953e82cd2f708028b8aeccbb53262b13e3519e60fa4c4d4173322df72"
