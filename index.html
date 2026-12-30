@@ -6581,6 +6581,11 @@ html body #app#app .card :is(.pic,.figimg) img[data-f="tech4p_23.webp"]{
   padding:8px!important;
   box-sizing:border-box!important;
   box-shadow:0 2px 6px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.3)!important;
+  /* figInk gives an opaque bright figure .figwhite, and the night theme inverts that class.
+     Inverting these diagrams puts white ink on a black field and hides the plate behind it,
+     so the figure keeps its own colours here. */
+  filter:none!important;
+  -webkit-filter:none!important;
 }
 
 </style>
