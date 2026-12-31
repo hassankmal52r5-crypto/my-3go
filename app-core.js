@@ -2045,6 +2045,9 @@ function docView(){
  if(DR.done){if(DR.lid)return lecDocDone();const r=DR.pts/DR.q.length,cat=r>=0.85?"top":r>=0.6?"pass":r>=0.3?"low":"zero",msg=VX.vv(DR,cat,bagPick("fin_"+cat,FINAL[cat])),pass=r>=0.6;
   return `<div class="card center"><div class="score-big">${DR.pts}/${DR.q.length}</div><button class="btn" onclick="labDoc('${DR.sj}')">كمان مرة</button><button class="btn ghost" onclick="goLab()">رجوع للمعمل</button></div>`}
  const it=DR.q[DR.k];
+ /* the per-question clock starts when the question is shown, not on first tap: arming only on
+    pointerdown left the pill frozen while he read, which read as a broken timer */
+ if(!DR.lock&&!DR.tend){const _dr0=DR,_k0=DR.k;setTimeout(function(){try{if(DR===_dr0&&DR.k===_k0&&!DR.lock&&!DR.tend&&document.getElementById("dqtime"))docArm()}catch(e){}},0)}
  let h=`<div class="card doccard" onpointerdown="docArm()" onkeydown="docArm()"><div class="small">سؤال ${DR.k+1}/${DR.q.length}${(DR.lid&&it.lid===DR.lid)?"":" · "+DATA[it.lid].lec} <span class="qtime" id="dqtime">${DR.lock?"":fmtLeft(DR)}</span></div><div class="q" style="margin-top:8px">${it.q}</div>`;
  const _dr=DR.lock&&DR.sel===it.a;
  it.o.forEach((op,i)=>{let c="opt";
