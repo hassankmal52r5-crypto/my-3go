@@ -1,5 +1,5 @@
 {
- "build": "2026-12-30T2100",
+ "build": "2026-12-31T1136",
  "note": "Add a lecture: drop lec/<course>-<nn>.js and add its line to lectures[]. Nothing else to bump.",
  "rules": [
   "كل صورة ترجع لأصلها من السلايد أو الرسمة الأصلية، ومفيش فيلت في صور المحاضرات. مفيش حاجة تنزل في سكشن مش بتاعها. مفيش تكرار.",
@@ -35,7 +35,8 @@
     "Factors modifying radiation effects and tissue radiosensitivity",
     "Acute radiation syndrome, early lethal effects and the prodromal syndrome",
     "Haematopoietic, pulmonary and cutaneous syndromes, and late effects",
-    "Somatic effects: cancer, cataract, and the embryo and fetus"
+    "Somatic effects: cancer, cataract, and the embryo and fetus",
+    "Heritable effects of radiation (genetic effects)"
    ]
   },
   {
@@ -520,11 +521,11 @@
    "num": 4,
    "file": "lec/bio-04.js",
    "title": "Acute radiation syndrome, early lethal effects and the prodromal syndrome",
-   "secs": 15,
+   "secs": 14,
    "quiz": 15,
-   "recall": 15,
-   "bytes": 75309,
-   "h": "e45742",
+   "recall": 14,
+   "bytes": 74876,
+   "h": "eadb7f",
    "packs": [
     "figs_lec_bio4.js"
    ],
@@ -576,11 +577,11 @@
    "num": 6,
    "file": "lec/bio-06.js",
    "title": "Somatic effects: cancer, cataract, and the embryo and fetus",
-   "secs": 14,
+   "secs": 13,
    "quiz": 12,
-   "recall": 14,
-   "bytes": 70438,
-   "h": "71f987",
+   "recall": 13,
+   "bytes": 69425,
+   "h": "bfa5dc",
    "packs": [],
    "slides": 34,
    "surfaces": {
@@ -598,6 +599,32 @@
    "scripts": [
     "figs_restore_ct6_bio6.js"
    ]
+  },
+  {
+   "id": "bio7",
+   "subj": "bio",
+   "num": 7,
+   "file": "lec/bio-07.js",
+   "title": "Heritable effects of radiation (genetic effects)",
+   "secs": 13,
+   "quiz": 12,
+   "recall": 14,
+   "bytes": 52910,
+   "h": "cf05f8",
+   "packs": [],
+   "slides": 25,
+   "surfaces": {
+    "file": 1,
+    "packs": 0,
+    "scripts": 0,
+    "review": 0,
+    "tricks": 0,
+    "boss": 0,
+    "tables": 0,
+    "captions": 0,
+    "pageobj": 0,
+    "colour": 1
+   }
   },
   {
    "id": "np1",
@@ -1490,11 +1517,11 @@
    "num": 7,
    "file": "lec/tech-07.js",
    "title": "Introduction to image review",
-   "secs": 4,
+   "secs": 3,
    "quiz": 10,
-   "recall": 9,
-   "bytes": 188527,
-   "h": "f94337",
+   "recall": 8,
+   "bytes": 186993,
+   "h": "85a8b5",
    "slides": 11,
    "packs": [],
    "surfaces": {
@@ -1660,11 +1687,11 @@
    "num": 13,
    "file": "lec/tech-13.js",
    "title": "Skull anatomy",
-   "secs": 26,
+   "secs": 25,
    "quiz": 21,
-   "recall": 26,
-   "bytes": 147881,
-   "h": "1af5c5",
+   "recall": 25,
+   "bytes": 145515,
+   "h": "f3041b",
    "packs": [
     "figs_lec_tech13.js",
     "figs_lec_tech13_2.js",
@@ -2084,8 +2111,8 @@
    "secs": 11,
    "quiz": 10,
    "recall": 13,
-   "bytes": 38325,
-   "h": "14c70d",
+   "bytes": 38509,
+   "h": "7a0f06",
    "packs": [],
    "surfaces": {
     "file": 1,
